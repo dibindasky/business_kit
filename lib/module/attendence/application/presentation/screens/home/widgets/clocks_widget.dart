@@ -23,113 +23,109 @@ class ClocksContainerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (attendenceHomeConroller.clockIn.value) {
       return decoration
-          ? Container(
-              width: 100.w,
-              height: 90.h,
-              decoration: decoration
-                  ? BoxDecoration(
-                      color: lightGrey,
-                      borderRadius: kBorderRadius5,
-                      border: Border.all(
-                        color: neonShade,
-                      ),
-                    )
-                  : const BoxDecoration(),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    imageUrl,
-                    width: 40,
-                    height: 40,
-                  ),
-                  adjustHieght(8.h),
-                  Text(
-                    text1,
-                    style: const TextStyle(
-                        fontSize: 15, fontWeight: FontWeight.bold),
-                  ),
-                  Text(
-                    text2,
-                    style: const TextStyle(
-                        fontSize: 12, fontWeight: FontWeight.w200),
-                  ),
-                  adjustHieght(4.h),
-                ],
-              ),
-            )
-          : FadeIn(
-              child: Container(
+          ? Card(
+              elevation: 0,
+              child: SizedBox(
                 width: 100.w,
                 height: 90.h,
-                decoration: decoration
-                    ? BoxDecoration(
-                        color: lightGrey,
-                        borderRadius: kBorderRadius5,
-                        border: Border.all(
-                          color: neonShade,
-                        ),
-                      )
-                    : const BoxDecoration(),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Image.asset(
                       imageUrl,
-                      width: 40,
+                      width: 35,
                       height: 40,
+                      color: kblack,
                     ),
                     adjustHieght(8.h),
                     Text(
                       text1,
-                      style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.bold),
+                      style:
+                          Theme.of(context).textTheme.displayMedium?.copyWith(
+                                fontSize: 14.sp,
+                              ),
                     ),
                     Text(
                       text2,
-                      style: const TextStyle(
-                          fontSize: 12, fontWeight: FontWeight.w200),
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                            fontSize: 11.sp,
+                          ),
                     ),
                     adjustHieght(4.h),
                   ],
                 ),
               ),
+            )
+          : FadeIn(
+              child: Card(
+                elevation: 0,
+                child: SizedBox(
+                  width: 100.w,
+                  height: 90.h,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                        imageUrl,
+                        width: 35,
+                        height: 40,
+                        color: kblack,
+                      ),
+                      adjustHieght(8.h),
+                      Text(
+                        text1,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displayMedium
+                            ?.copyWith(fontSize: 14.sp),
+                      ),
+                      Text(
+                        text2,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 11.sp),
+                      ),
+                      adjustHieght(4.h),
+                    ],
+                  ),
+                ),
+              ),
             );
     } else {
       return FadeIn(
-        child: Container(
-          width: 100.w,
-          height: 90.h,
-          decoration: decoration
-              ? BoxDecoration(
-                  color: lightGrey,
-                  borderRadius: kBorderRadius5,
-                  border: Border.all(
-                    color: neonShade,
-                  ),
-                )
-              : const BoxDecoration(),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(
-                imageUrl,
-                width: 40,
-                height: 40,
-              ),
-              adjustHieght(8.h),
-              Text(
-                text1,
-                style:
-                    const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-              ),
-              Text(
-                text2,
-                style:
-                    const TextStyle(fontSize: 12, fontWeight: FontWeight.w200),
-              ),
-              adjustHieght(4.h),
-            ],
+        child: Card(
+          elevation: 0,
+          child: SizedBox(
+            width: 100.w,
+            height: 90.h,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  imageUrl,
+                  width: 35,
+                  height: 40,
+                  color: kblack,
+                ),
+                adjustHieght(8.h),
+                Text(
+                  text1,
+                  style: Theme.of(context)
+                      .textTheme
+                      .displayMedium
+                      ?.copyWith(fontSize: 14.sp),
+                ),
+                Text(
+                  text2,
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 11.sp),
+                ),
+                adjustHieght(4.h),
+              ],
+            ),
           ),
         ),
       );

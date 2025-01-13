@@ -1,9 +1,11 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/clocks_widget.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/three_cards.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../../utils/constants/colors.dart';
@@ -27,82 +29,91 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
             adjustHieght(14.h),
             Center(
               child: Obx(
-                () => Text(
-                  controller
-                      .notifications[controller.currentNotificationIndex.value],
-                  key: ValueKey<int>(controller.currentNotificationIndex.value),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: neonShade,
-                  ),
+                () => FadeIn(
+                  animate: true,
+                  child: Text(
+                      controller.notifications[
+                          controller.currentNotificationIndex.value],
+                      key: ValueKey<int>(
+                          controller.currentNotificationIndex.value),
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                          fontSize: 13.sp,
+                          color: Theme.of(context).colorScheme.surface)),
                 ),
               ),
             ),
             adjustHieght(16.h),
             Center(
-              child: Text(
-                time,
-                style: const TextStyle(fontSize: 40),
-              ),
+              child: Text(time,
+                  style: Theme.of(context)
+                      .textTheme
+                      .displayMedium
+                      ?.copyWith(fontSize: 40.sp)),
             ),
+            adjustHieght(8.h),
             Center(
-              child: Text(
-                date,
-                style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w100,
-                    color: klightgrey),
-              ),
+              child: Text(date,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontSize: 13.sp,
+                        color: Theme.of(context).colorScheme.secondary,
+                      )),
             ),
             adjustHieght(19.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                AttendenceHSThreeCard(
-                  width: 80,
-                  height: 80,
-                  imageUrl: attendenceBreakBtn,
-                  onTap: () {
-                    showBreakDialog(context: context);
-                  },
+                FadeIn(
+                  animate: true,
+                  child: AttendenceHSThreeCard(
+                    width: 80,
+                    height: 80,
+                    imageUrl: attendenceBreakBtn,
+                    onTap: () {
+                      showBreakDialog(context: context);
+                    },
+                  ),
                 ),
-                AttendenceHSThreeCard(
-                  width: 130,
-                  height: 130,
-                  imageUrl: controller.clockIn.value
-                      ? attendenceClockInBtn
-                      : attendenceClockOutBtn,
-                  onTap: () {
-                    if (controller.clockIn.value) {
-                      showTrunOnLocationDialog(context: context);
-                    } else {
-                      showClockOutSuccessDialog(
-                        context: context,
-                        attendenceHomeConroller: controller,
-                      );
-                    }
-                  },
+                FadeIn(
+                  animate: true,
+                  child: AttendenceHSThreeCard(
+                    width: 130,
+                    height: 130,
+                    imageUrl: controller.clockIn.value
+                        ? attendenceClockInBtn
+                        : attendenceClockOutBtn,
+                    onTap: () {
+                      if (controller.clockIn.value) {
+                        showTrunOnLocationDialog(context: context);
+                      } else {
+                        showClockOutSuccessDialog(
+                          context: context,
+                          attendenceHomeConroller: controller,
+                        );
+                      }
+                    },
+                  ),
                 ),
-                AttendenceHSThreeCard(
-                  width: 80,
-                  height: 80,
-                  imageUrl: attendenceLeaveBtn,
-                  onTap: () {},
+                FadeIn(
+                  animate: true,
+                  child: AttendenceHSThreeCard(
+                    width: 80,
+                    height: 80,
+                    imageUrl: attendenceLeaveBtn,
+                    onTap: () {},
+                  ),
                 ),
               ],
             ),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.location_on,
+                const Icon(
+                  Iconsax.location5,
                   size: 21,
                 ),
-                Text(
-                  'Zikrabyte Technologies',
-                  style: TextStyle(fontWeight: FontWeight.w200, fontSize: 13),
-                ),
+                adjustWidth(5.w),
+                Text('Zikrabyte Technologies',
+                    style: Theme.of(context).textTheme.displaySmall),
               ],
             ),
             adjustHieght(19.h),

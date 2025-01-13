@@ -18,13 +18,39 @@ class _OutsideOfficeDialogState extends State<OutsideOfficeDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: kblack,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            'Mode of work',
+            style: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(fontSize: 14.sp),
+          ),
+          GestureDetector(
+            onTap: () {
+              Navigator.of(context).pop();
+            },
+            child: const CircleAvatar(
+              radius: 20,
+              backgroundColor: kblack,
+              child: Icon(
+                Icons.close,
+                size: 18,
+                color: kwhite,
+              ),
+            ),
+          )
+        ],
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
       ),
       content: SizedBox(
         width: 320.w,
-        height: 360.h,
+        height: 330.h,
         child: Column(
           mainAxisSize: MainAxisSize.max,
           children: [
@@ -39,84 +65,77 @@ class _OutsideOfficeDialogState extends State<OutsideOfficeDialog> {
                       fit: BoxFit.cover,
                     ),
                     adjustHieght(13.h),
-                    Container(
-                      width: 290.w,
-                      height: 40.h,
-                      decoration: BoxDecoration(
-                        color: lightColr,
-                        borderRadius: kBorderRadius5,
-                      ),
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton<String>(
-                          isExpanded: true,
-                          hint: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Text(
-                              _selectedModeOfWork ?? 'Mode of work',
-                              style:
-                                  const TextStyle(color: kwhite, fontSize: 14),
-                            ),
-                          ),
-                          items: <String>[
-                            'Work from home',
-                            'Project Work',
-                            'Field work',
-                            'Other'
-                          ].map<DropdownMenuItem<String>>((String value) {
-                            return DropdownMenuItem<String>(
-                              value: value,
-                              child: Text(
-                                value,
-                                style: const TextStyle(
-                                    color: kwhite, fontSize: 14),
+                    Card(
+                      elevation: 0,
+                      child: SizedBox(
+                        width: 290.w,
+                        height: 40.h,
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            isExpanded: true,
+                            icon: const Padding(
+                              padding: EdgeInsets.only(right: 5),
+                              child: Icon(
+                                Icons.arrow_drop_down,
+                                color: kblack,
                               ),
-                            );
-                          }).toList(),
-                          onChanged: (String? value) {
-                            setState(() {
-                              _selectedModeOfWork = value;
-
-                              Future.delayed(
-                                const Duration(milliseconds: 700),
-                                () {
-                                  Navigator.of(context).pop();
-                                  showTimeMangementDialog(context: context);
-                                },
+                            ),
+                            hint: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 16),
+                              child: Text(
+                                _selectedModeOfWork ?? 'Mode of work',
+                                style: Theme.of(context).textTheme.displaySmall,
+                              ),
+                            ),
+                            items: <String>[
+                              'Work from home',
+                              'Project Work',
+                              'Field work',
+                              'Other'
+                            ].map<DropdownMenuItem<String>>((String value) {
+                              return DropdownMenuItem<String>(
+                                value: value,
+                                child: Text(
+                                  value,
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ),
                               );
-                            });
-                          },
+                            }).toList(),
+                            onChanged: (String? value) {
+                              setState(() {
+                                _selectedModeOfWork = value;
+
+                                Future.delayed(
+                                  const Duration(milliseconds: 700),
+                                  () {
+                                    Navigator.of(context).pop();
+                                    showTimeMangementDialog(context: context);
+                                  },
+                                );
+                              });
+                            },
+                          ),
                         ),
                       ),
                     ),
                     adjustHieght(16.h),
-                    const Text(
+                    Text(
                       'You’re outside the attendance area',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
-                      ),
+                      style: Theme.of(context).textTheme.displaySmall,
                       textAlign: TextAlign.center,
                     ),
                     adjustHieght(20.h),
-                    const Text(
+                    Text(
                       'Sorry, it looks like you are outside the office area. To continue, please do so with permission.',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w200,
-                      ),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(color: kGreyNormal),
                       textAlign: TextAlign.center,
                     ),
                   ],
-                ),
-                Positioned(
-                  top: 0,
-                  right: 0,
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: const Icon(Icons.close),
-                  ),
                 ),
               ],
             ),

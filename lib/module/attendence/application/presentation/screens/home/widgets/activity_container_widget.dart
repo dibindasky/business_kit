@@ -30,64 +30,71 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width.w,
-      height: height.h,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: kBorderRadius20,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 10.0, right: 10.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: const Color(0xFFFEC8C3),
-                  child: Icon(
-                    icon,
-                    color: const Color(0xFFFC4C3C),
+    return Card(
+      elevation: 0,
+      child: Container(
+        width: width.w,
+        height: height.h,
+        decoration: BoxDecoration(
+          // color: color,
+          borderRadius: kBorderRadius20,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 10.0, right: 10.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 20,
+                    backgroundColor: const Color(0xFFFEC8C3),
+                    child: Icon(
+                      icon,
+                      size: 19,
+                      color: const Color(0xFFFC4C3C),
+                    ),
                   ),
-                ),
-                adjustWidth(10.w),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: textThinStyle1.copyWith(
-                        fontSize: 15.sp,
+                  adjustWidth(10.w),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title,
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 15.sp)),
+                      Text(
+                        subTitle,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 11.sp, color: kGreyNormal),
                       ),
-                    ),
-                    Text(
-                      subTitle,
-                      style: textThinStyle1.copyWith(
-                          color: kgrey, fontSize: 12.sp),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  trailingTime,
-                  style: textThinStyle1.copyWith(
-                    fontSize: 15.sp,
+                    ],
                   ),
-                ),
-                Text(
-                  trailingStatus,
-                  style: textThinStyle1.copyWith(color: kgrey, fontSize: 12.sp),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(trailingTime,
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(fontSize: 14.sp)),
+                  Text(
+                    trailingStatus,
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(fontSize: 11.sp, color: kGreyNormal),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -10,38 +10,37 @@ class AttedenceMsLeavesAndRequestsTabsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 320.w,
-      height: 40.h,
-      child: TabBar(
-        indicatorSize: TabBarIndicatorSize.tab,
-        controller: tabController,
-        dividerColor: kblack,
-        indicatorColor: neonShade,
-        labelColor: kblack,
-        unselectedLabelColor: kgrey,
-        labelStyle: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.bold,
-        ),
-        unselectedLabelStyle: const TextStyle(
-          fontSize: 13,
-        ),
-        indicator: const BoxDecoration(
-          color: neonShade,
-          gradient: LinearGradient(colors: [neonShade, neonShade]),
-          borderRadius: BorderRadius.all(
-            Radius.circular(8),
+    return Card(
+      elevation: 0,
+      child: SizedBox(
+        width: 320.w,
+        height: 40.h,
+        child: TabBar(
+          indicatorSize: TabBarIndicatorSize.tab,
+          controller: tabController,
+          dividerColor: knill,
+          // indicatorColor: neonShade,
+
+          unselectedLabelColor: kgrey,
+
+          labelStyle: Theme.of(context).textTheme.bodySmall,
+          unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
+          indicator: BoxDecoration(
+            color: neonShade,
+            gradient: neonNewLinearGradient,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(8),
+            ),
           ),
+          tabs: const [
+            Text(
+              'Upcoming',
+            ),
+            Text(
+              'Past requests',
+            ),
+          ],
         ),
-        tabs: const [
-          Text(
-            'Upcoming',
-          ),
-          Text(
-            'Past requests',
-          ),
-        ],
       ),
     );
   }

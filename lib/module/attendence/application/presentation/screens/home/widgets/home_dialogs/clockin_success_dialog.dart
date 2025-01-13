@@ -17,7 +17,7 @@ showClockInSuccessDialog({required BuildContext context}) {
       return BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
         child: AlertDialog(
-          backgroundColor: kblack,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
@@ -35,29 +35,28 @@ showClockInSuccessDialog({required BuildContext context}) {
                       children: [
                         Image.asset(
                           clockInSuccessDialogimg,
-                          width: 90,
-                          height: 90,
+                          width: 120,
+                          height: 120,
                           fit: BoxFit.cover,
                         ),
                         adjustHieght(13.h),
-                        const Text(
-                          'Attendance Successful!',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
+                        Text('Attendance Successful!',
+                            style: Theme.of(context).textTheme.displayMedium),
                         adjustHieght(14.h),
-                        const Text(
-                          "Great job! Your attendance has been successfully recorded. You're all set for today.",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 13,
-                          ),
-                        ),
+                        Text(
+                            "Great job! Your attendance has been successfully recorded. You're all set for today.",
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(color: kGreyNormal)),
                         adjustHieght(10.h),
                         EventButton(
+                          color: const LinearGradient(
+                            colors: [kblack, kblack],
+                          ),
+                          borderRadius: 5,
+                          textColr: kwhite,
                           text: 'Done',
                           onTap: () {
                             controller.clockinOrClockout();
@@ -67,6 +66,11 @@ showClockInSuccessDialog({required BuildContext context}) {
                         ),
                         adjustHieght(12.h),
                         EventButton(
+                          borderRadius: 5,
+                          color: const LinearGradient(
+                            colors: [kblack, kblack],
+                          ),
+                          textColr: kwhite,
                           text: 'Go to Task Module',
                           onTap: () {
                             Navigator.of(context).pop();

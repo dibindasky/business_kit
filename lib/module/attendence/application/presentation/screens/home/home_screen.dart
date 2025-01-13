@@ -1,4 +1,5 @@
 import 'package:bizkit/module/attendence/application/presentation/widgets/attendence_appbar.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,58 +14,69 @@ class AttendenceHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.only(left: 14.0, right: 14.0, top: 24),
-          child: ListView(
-            children: [
-              const AttendenceAppBar(
-                title: 'Welcome\nGuest',
-              ),
-              adjustHieght(18.h),
-              AttendenceHomeMiddleSection(),
-              adjustHieght(29.h),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Your Activity',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+        child: RefreshIndicator(
+          onRefresh: () async {},
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10),
+            child: ListView(
+              children: [
+                const AttendenceAppBar(),
+                adjustHieght(18.h),
+                AttendenceHomeMiddleSection(),
+                adjustHieght(29.h),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Your Activity',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 16.sp),
+                      ),
+                      adjustHieght(5.h),
+                      Text('Yesterday',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(
+                                color: kGreyNormal,
+                              )),
+                    ],
                   ),
-                  adjustHieght(5.h),
-                  const Text(
-                    'Yesterday',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400),
+                ),
+                adjustHieght(10.h),
+                SizedBox(
+                  height: 350.h,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: ListView.separated(
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) {
+                          return AttendenceActivityContainerWidget(
+                            color: lightColr,
+                            icon: (index == 1 || index == 3)
+                                ? Icons.coffee
+                                : Icons.logout,
+                            title: (index == 1 || index == 3)
+                                ? 'Coffee Break'
+                                : 'Clock-Out',
+                            subTitle: '31 Septermber 2023',
+                            trailingStatus: (index == 1 || index == 3)
+                                ? 'Break'
+                                : 'On-time',
+                            trailingTime: '7 : 30',
+                          );
+                        },
+                        separatorBuilder: (context, index) => kHeight5,
+                        itemCount: 10),
                   ),
-                ],
-              ),
-              adjustHieght(15.h),
-              AttendenceActivityContainerWidget(
-                color: lightColr,
-                icon: Icons.logout,
-                title: 'Clock-Out',
-                subTitle: '31 Septermber 2023',
-                trailingStatus: 'On-time',
-                trailingTime: '7 : 30',
-              ),
-              adjustHieght(13.h),
-              AttendenceActivityContainerWidget(
-                color: lightColr,
-                icon: Icons.coffee,
-                title: 'Coffee Break',
-                subTitle: '31 Septermber 2023',
-                trailingStatus: 'Break',
-                trailingTime: '4 : 00',
-              ),
-              adjustHieght(13.h),
-              AttendenceActivityContainerWidget(
-                color: lightColr,
-                icon: Icons.logout,
-                title: 'Clock-Out',
-                subTitle: '31 Septermber 2023',
-                trailingStatus: 'On-time',
-                trailingTime: '7 : 00',
-              ),
-            ],
+                ),
+                kHeight40
+              ],
+            ),
           ),
         ),
       ),

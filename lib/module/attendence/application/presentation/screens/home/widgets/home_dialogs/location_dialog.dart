@@ -11,13 +11,39 @@ showTrunOnLocationDialog({required BuildContext context}) {
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: kblack,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Enable Location',
+              style: Theme.of(context)
+                  .textTheme
+                  .displaySmall
+                  ?.copyWith(fontSize: 14.sp),
+            ),
+            GestureDetector(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              child: const CircleAvatar(
+                radius: 20,
+                backgroundColor: kblack,
+                child: Icon(
+                  Icons.close,
+                  size: 18,
+                  color: kwhite,
+                ),
+              ),
+            )
+          ],
+        ),
         content: SizedBox(
           width: 300.w,
-          height: 250.h,
+          height: 240.h,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.max,
@@ -28,47 +54,35 @@ showTrunOnLocationDialog({required BuildContext context}) {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Image.asset(
-                        clockInLocationDialogimg, // Update with your image path
+                        clockInLocationDialogimg,
                         width: 180,
                         height: 150,
                         fit: BoxFit.cover,
                       ),
                       adjustHieght(10.h),
-                      const Text(
+                      Text(
                         'Enable Location for Seamless Attendance',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
+                        style: Theme.of(context).textTheme.displaySmall,
                         textAlign: TextAlign.center,
                       ),
                       adjustHieght(10.h),
                       EventButton(
                         text: 'Trun on location',
+                        textColr: kwhite,
                         onTap: () {
                           Navigator.of(context).pop();
                           showOutSideOrOfficeDialog(context: context);
                         },
                         color: const LinearGradient(
                           colors: [
-                            neonShade,
-                            neonShade,
+                            kblack,
+                            kblack,
                           ],
                         ),
                         width: 300.w,
                       ),
                       const SizedBox(height: 20),
                     ],
-                  ),
-                  Positioned(
-                    top: 10,
-                    right: 5,
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: const Icon(Icons.close),
-                    ),
                   ),
                 ],
               ),

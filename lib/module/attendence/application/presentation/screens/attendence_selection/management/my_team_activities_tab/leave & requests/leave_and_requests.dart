@@ -33,11 +33,11 @@ class _AttendenceMSLeaveAndRequestsScreenState
               const AttendenceMsLeavesAppbar(title: 'Leaves Requests'),
               adjustHieght(20.h),
               const AttendenceMsLeaveRequestsSearchBar(),
-              adjustHieght(20.h),
+              adjustHieght(10.h),
               AttedenceMsLeavesAndRequestsTabsSection(
                 tabController: tabController,
               ),
-              adjustHieght(25.h),
+              adjustHieght(5.h),
               AttedenceMsLeavesAndRequestsTabsViewsSection(
                 tabController: tabController,
               )

@@ -138,7 +138,7 @@ class TaskHomeAppBar extends StatelessWidget {
                   color: Theme.of(context).colorScheme.onTertiary,
                 ),
                 child: Obx(() => Center(
-                  child: Badge(
+                      child: Badge(
                         isLabelVisible:
                             taskController.receivedRequests.isNotEmpty,
                         child: const Icon(
@@ -146,7 +146,7 @@ class TaskHomeAppBar extends StatelessWidget {
                           size: 21,
                         ),
                       ),
-                )),
+                    )),
               ),
             ),
             adjustWidth(9.w),
