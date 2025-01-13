@@ -24,7 +24,7 @@ class CardsbasedOnUserConnection extends StatelessWidget {
         children: [
           adjustHieght(5.h),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 5),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -32,23 +32,36 @@ class CardsbasedOnUserConnection extends StatelessWidget {
                     style: Theme.of(context)
                         .textTheme
                         .displaySmall
-                        ?.copyWith(fontSize: 14)),
-                IconButton(
-                    onPressed: () {
-                      GoRouter.of(context).pop(context);
-                    },
-                    icon: const Icon(Icons.close))
+                        ?.copyWith(fontSize: 14.sp)),
+                GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context).pop();
+                  },
+                  child: const CircleAvatar(
+                    radius: 18,
+                    backgroundColor: kblack,
+                    child: Icon(
+                      Icons.close,
+                      color: kwhite,
+                      size: 17,
+                    ),
+                  ),
+                )
               ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            child: Divider(
+              color: kGreyNormal.withOpacity(0.3),
+              thickness: 1,
             ),
           ),
           ...List.generate(
             (card?.length ?? 0),
-            (index) => Container(
-              margin: EdgeInsets.all(7.w),
-              decoration: BoxDecoration(
-                border: Border.all(color: neonShade),
-                borderRadius: kBorderRadius20,
-              ),
+            (index) => Card(
+              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              elevation: 1,
               child: ListTile(
                 onTap: () {
                   final id = card?.map((e) => e.toCard ?? '').toList();
@@ -59,8 +72,10 @@ class CardsbasedOnUserConnection extends StatelessWidget {
                           'fromPreview': 'false'
                         }
                       : <String, String>{};
-                  Get.find<ConnectionsController>().getConnectionCardDetail(uid: card?.first.toUser??'',
-                      cardId: id?[index] ?? '', refresh: true);
+                  Get.find<ConnectionsController>().getConnectionCardDetail(
+                      uid: card?.first.toUser ?? '',
+                      cardId: id?[index] ?? '',
+                      refresh: true);
 
                   GoRouter.of(context)
                       .pushNamed(Routes.cardDetailView, pathParameters: map);
@@ -68,13 +83,28 @@ class CardsbasedOnUserConnection extends StatelessWidget {
                 },
                 leading: CircleAvatar(
                   radius: 18,
-                  backgroundColor: lightGrey,
+                  backgroundColor: kblack,
                   child: ClipOval(
                     child: card?[index].imageUrl != null
                         ? NetworkImageWithLoader(
-                            card?[index].imageUrl,
+                            card?[index].imageUrl ?? '',
+                            errorWidget: Image.asset(
+                              userProfileDummy,
+                              height: 30,
+                              fit: BoxFit.cover,
+                            ),
                           )
-                        : const Icon(Icons.person, color: neonShade),
+                        : const CircleAvatar(
+                            // radius: 33,
+                            backgroundColor: kblack,
+                            child: Image(
+                              image: AssetImage(
+                                userProfileDummy,
+                              ),
+                              height: 30,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                   ),
                 ),
                 title: Text(
