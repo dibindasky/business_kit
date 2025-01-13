@@ -1,6 +1,7 @@
 import 'package:bizkit/module/task/domain/model/chat/current_location/current_location_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/file/file_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll.dart';
+import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/text/text_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
@@ -12,6 +13,7 @@ class Message {
   FileMessage? file;
   VoiceMessage? voiceMessage;
   CurrentLocationMessage? currentLocation;
+  List<Reactions>? reactions;
   bool isLoadMore;
   bool deleted;
   bool? sender;
@@ -28,6 +30,7 @@ class Message {
     this.file,
     this.voiceMessage,
     this.currentLocation,
+    this.reactions,
     this.sender,
     this.messageId,
     this.isLoadMore = false,
@@ -55,6 +58,7 @@ class Message {
       'timestamp': timestamp,
       'task_id': taskId,
       'local_id': localId,
+      'reactions': reactions?.map((e) => e.toJson()).toList(),
     };
   }
 
@@ -80,6 +84,9 @@ class Message {
           ? CurrentLocationMessage.fromJson(
               json['current_location'] as Map<String, dynamic>)
           : null,
+      reactions: (json['reactions'] as List<dynamic>?)
+          ?.map((e) => Reactions.fromJson((e as Map<String, dynamic>)))
+          .toList(),
       localId: json['local_id'] as String?,
       sender: json['sender'] as bool?,
       messageId: json['message_id'] as String?,

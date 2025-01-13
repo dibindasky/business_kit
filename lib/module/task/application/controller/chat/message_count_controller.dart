@@ -33,7 +33,7 @@ class MessageCountController extends GetxController {
       webSocketService.connect(
         headers: {'Authorization': 'Bearer $accessToken'},
         listener: (data) {
-          log('TASK NOTIFICATIONS : $data', name: 'TASK NOTIFICATION');
+          // log('TASK NOTIFICATIONS : $data', name: 'TASK NOTIFICATION');
 
           final decodedData =
               jsonDecode(data as String) as Map<String, dynamic>;
@@ -46,7 +46,7 @@ class MessageCountController extends GetxController {
               if (index == -1) {
                 taskNotification.add(task);
                 if (task.notificationType != null) {
-                  log('TASK MODULE NOTIFICATION ', name: 'TASK NOTIFICATION');
+                  // log('TASK MODULE NOTIFICATION ', name: 'TASK NOTIFICATION');
 
                   audioPlayerHandler
                       .showNotificationWithSound(task.message ?? '');
@@ -74,7 +74,7 @@ class MessageCountController extends GetxController {
           }
         },
       );
-      log('TASK NOTIFICATION CONNECTED', name: 'TASK NOTIFICATION');
+      // log('TASK NOTIFICATION CONNECTED', name: 'TASK NOTIFICATION');
     } catch (e) {
       log('Failed to connect: $e');
       _error = 'Failed to connect: $e';

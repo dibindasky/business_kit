@@ -9,6 +9,7 @@ import 'package:bizkit/module/task/application/controller/task/task_controller.d
 import 'package:bizkit/module/task/domain/model/chat/current_location/current_location_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/file/file_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll_answer.dart';
+import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/create_poll.dart';
@@ -145,7 +146,7 @@ class ChatController extends GetxController {
                 jsonDecode(message as String) as Map<String, dynamic>;
 
             bool doAnimate = true;
-            print(decodedMessage);
+            print(" decoded message ==> $decodedMessage");
             // WebSocket connection established successfully
             if (decodedMessage['type'] == 'connection_success') {
               connectionLoading.value = false;
@@ -221,6 +222,9 @@ class ChatController extends GetxController {
             messageType: 'text',
             taskId: chatTaskId,
             isLoadMore: false,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e))
+                .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -904,6 +908,16 @@ class ChatController extends GetxController {
   }
 
   void selectOrUnselectMessage({required Message message}) {
+    if (selectedMessages.isEmpty) {
+      selectedMessages.add(message);
+      return;
+    }
+    if (selectedMessages.length == 1 &&
+        (selectedMessages.first.sender == false) &&
+        selectedMessages.first.messageId == message.messageId) {
+      clearSelectedMessages();
+      return;
+    }
     if (!(message.sender ?? true)) {
       return;
     }
@@ -918,6 +932,19 @@ class ChatController extends GetxController {
 
   void clearSelectedMessages() {
     selectedMessages.value = [];
+  }
+
+  /// choose reacion
+  void addReaction({required String emoji, required Message message}) async {
+    final user = await SecureStorage.getToken();
+    List<Reactions> reactions = message.reactions ?? [];
+    reactions.add(Reactions(emoji: emoji, name: user.name, userId: user.uid));
+    message.reactions = reactions;
+    addMessageToChannel(data: {
+      "message_type": "update_reaction",
+      "message_id": message.messageId ?? '',
+      "reaction": emoji
+    }, message: message.toJson());
   }
 
   void getCurrentLocation() async {

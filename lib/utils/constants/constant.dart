@@ -25,6 +25,9 @@ const image =
 const imageDummyNetwork =
     'https://lh5.googleusercontent.com/p/AF1QipPTbbL0IONA4Y6MLSe6cHV0n_MXWsJY-N1P9D4G=w426-h240-k-no';
 
+const chatBackgroundImg =
+    'asset/images/Default WhatsApp background for people who lost it_ Requested by u_Marvin_der_kuhle_.jpg';
+
 void formatWebsiteUrl(String url, TextEditingController controller) {
   String formattedUrl = url.replaceAll(' ', '');
   formattedUrl = formattedUrl.toLowerCase();

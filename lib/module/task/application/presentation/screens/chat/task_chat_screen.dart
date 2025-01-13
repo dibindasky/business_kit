@@ -49,17 +49,14 @@ class ScreenTaskChat extends StatelessWidget {
                           thickness: 1,
                           color: kGrayLight,
                         ),
-                        adjustHieght(5.h),
+                        // adjustHieght(5.h),
                         Expanded(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 15.0.w),
-                            child: Obx(
-                              () {
-                                return chatController.loadedImages.isNotEmpty
-                                    ? const PreviewContainer()
-                                    : ChatListView(active: active);
-                              },
-                            ),
+                          child: Obx(
+                            () {
+                              return chatController.loadedImages.isNotEmpty
+                                  ? const PreviewContainer()
+                                  : ChatListView(active: active);
+                            },
                           ),
                         ),
                         adjustHieght(5.h),
