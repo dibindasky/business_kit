@@ -8,30 +8,38 @@ class TabsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 320.w,
-      height: 50.h,
-      child: TabBar(
-        dividerColor: kblack,
-        indicatorSize: TabBarIndicatorSize.tab,
-        controller: tabController,
-        indicator: BoxDecoration(
-          color: neonShade,
-          gradient: neonShadeLinearGradient,
-          borderRadius: const BorderRadius.all(
+    return Card(
+      elevation: 0,
+      child: Container(
+        decoration: const BoxDecoration(
+          borderRadius: BorderRadius.all(
             Radius.circular(5),
           ),
         ),
-        tabs: [
-          Text(
-            'My Activities',
-            style: textThinStyle1.copyWith(color: kwhite),
+        // width: 320.w,
+        height: 43.h,
+        child: TabBar(
+          automaticIndicatorColorAdjustment: true,
+          dividerColor: knill,
+          indicatorSize: TabBarIndicatorSize.tab,
+          controller: tabController,
+          labelStyle: Theme.of(context).textTheme.bodySmall?.copyWith(),
+          indicator: BoxDecoration(
+            color: kblack,
+            gradient: neonNewLinearGradient,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(5),
+            ),
           ),
-          Text(
-            'My Team Activities',
-            style: textThinStyle1.copyWith(color: kwhite),
-          ),
-        ],
+          tabs: const [
+            Text(
+              'My Activities',
+            ),
+            Text(
+              'My Team Activities',
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -11,14 +11,14 @@ showTimeMangementDialog({required BuildContext context}) {
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: kblack,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
         content: SingleChildScrollView(
           child: SizedBox(
             width: 300.w,
-            height: 370.h,
+            height: 350.h,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               mainAxisSize: MainAxisSize.max,
@@ -35,49 +35,42 @@ showTimeMangementDialog({required BuildContext context}) {
                           fit: BoxFit.cover,
                         ),
                         adjustHieght(10.h),
-                        const Text(
+                        Text(
                           'You are late by 20mins. Deductions may be  applicable.',
-                          style: TextStyle(
-                            fontWeight: FontWeight.normal,
-                            fontSize: 13,
-                          ),
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(color: kGreyNormal),
                           textAlign: TextAlign.center,
                         ),
                         adjustHieght(12.h),
                         GestureDetector(
                           onTap: () {},
-                          child: Container(
-                            width: 290.w,
+                          child: SizedBox(
+                            width: 300.w,
                             height: 40.h,
-                            decoration: BoxDecoration(
-                              color: lightColr,
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 8),
-                              child: TextField(
-                                decoration: InputDecoration(
-                                  hintText: 'State your reason here',
-                                  hintStyle: TextStyle(fontSize: 15),
-                                  border: InputBorder.none,
-                                ),
-                                autofocus: false,
+                            child: TextField(
+                              style: Theme.of(context).textTheme.displaySmall,
+                              decoration: InputDecoration(
+                                hintText: 'State your reason here',
+                                hintStyle:
+                                    Theme.of(context).textTheme.displaySmall,
+                                border: InputBorder.none,
                               ),
+                              autofocus: false,
                             ),
                           ),
                         ),
                         adjustHieght(14.h),
                         EventButton(
                           text: 'Check In',
+                          textColr: kwhite,
                           onTap: () {
                             Navigator.of(context).pop();
                             showClockInSuccessDialog(context: context);
                           },
                           color: const LinearGradient(
-                            colors: [
-                              neonShade,
-                              neonShade,
-                            ],
+                            colors: [kblack, kblack],
                           ),
                           width: 300.w,
                         ),
@@ -85,16 +78,23 @@ showTimeMangementDialog({required BuildContext context}) {
                       ],
                     ),
                     Positioned(
-                      // left: 20,
-                      top: -5,
-                      right: 4,
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: const Icon(Icons.close),
-                      ),
-                    ),
+                        // left: 20,
+                        top: 0,
+                        right: 4,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const CircleAvatar(
+                            radius: 20,
+                            backgroundColor: kblack,
+                            child: Icon(
+                              Icons.close,
+                              size: 18,
+                              color: kwhite,
+                            ),
+                          ),
+                        )),
                   ],
                 ),
               ],

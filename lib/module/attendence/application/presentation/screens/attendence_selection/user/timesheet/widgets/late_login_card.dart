@@ -1,6 +1,5 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LateLoginCard extends StatelessWidget {
   final int duration;
@@ -17,7 +16,7 @@ class LateLoginCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: lightColr,
+      elevation: 0,
       child: Padding(
         padding: const EdgeInsets.all(15),
         child: Column(
@@ -28,14 +27,24 @@ class LateLoginCard extends StatelessWidget {
               children: [
                 Text(
                   'Date',
-                  style: textThinStyle1,
+                  style: Theme.of(context).textTheme.displaySmall,
                 ),
-                Text('Approved', style: textThinStyle1.copyWith(color: kgreen)),
+                Text(
+                  'Approved',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(color: kgreen),
+                ),
               ],
             ),
             adjustHieght(8),
-            Text('Late Login by $duration Mins',
-                style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(
+              'Late Login by $duration Mins',
+              style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+            ),
             adjustHieght(8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -45,13 +54,12 @@ class LateLoginCard extends StatelessWidget {
                   children: [
                     Text(
                       'Reason',
-                      style: textThinStyle1.copyWith(fontSize: 12.sp),
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                     adjustHieght(4),
                     Text(
                       reason,
-                      style:
-                          textThinStyle1.copyWith(fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ],
                 ),
@@ -60,13 +68,12 @@ class LateLoginCard extends StatelessWidget {
                   children: [
                     Text(
                       'Approved By',
-                      style: textThinStyle1.copyWith(fontSize: 12.sp),
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                     adjustHieght(4),
                     Text(
                       approvedBy,
-                      style:
-                          textThinStyle1.copyWith(fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ],
                 ),

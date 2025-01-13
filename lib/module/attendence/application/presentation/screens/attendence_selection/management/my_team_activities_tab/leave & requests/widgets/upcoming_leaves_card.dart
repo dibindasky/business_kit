@@ -32,168 +32,166 @@ class UpcomingLeavesCard extends StatelessWidget {
       onTap: () {
         Get.toNamed(Routes.attendenceMsLeaveRequestDetailedView, id: 22);
       },
-      child: Container(
-        width: 320.w,
-        height: 185.h,
-        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-        decoration: BoxDecoration(
-          color: lightColr,
-          borderRadius: kBorderRadius15,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 12),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 23,
-                    backgroundColor: klightGreyClr,
-                    backgroundImage: AssetImage(
-                      imageUrl,
+      child: Card(
+        elevation: 0,
+        child: Container(
+          width: 320.w,
+          height: 185.h,
+          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          decoration: BoxDecoration(
+            borderRadius: kBorderRadius15,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 12),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 23,
+                      backgroundColor: klightGreyClr,
+                      backgroundImage: AssetImage(
+                        imageUrl,
+                      ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          employeeName,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        adjustHieght(3.h),
-                        Text(
-                          date,
-                          style: const TextStyle(
-                            fontSize: 11,
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            employeeName,
+                            style: Theme.of(context).textTheme.displayMedium,
                           ),
-                        ),
-                        adjustHieght(1.h),
-                        Text(
-                          reason,
-                          style: const TextStyle(
-                            fontSize: 11,
+                          adjustHieght(3.h),
+                          Text(
+                            date,
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
-                        ),
-                      ],
+                          adjustHieght(1.h),
+                          Text(
+                            reason,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(fontSize: 11),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            const Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Divider(
-                color: kgrey,
-                height: 1,
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Divider(
+                  color: kgrey.withOpacity(0.2),
+                  height: 1,
+                ),
               ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Applied Days',
-                      style: TextStyle(
-                        fontSize: 12,
-                      ),
-                    ),
-                    adjustHieght(6.h),
-                    Text(
-                      '$appliedDays Days',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Leave Balance',
-                      style: TextStyle(
-                        fontSize: 12,
-                      ),
-                    ),
-                    adjustHieght(6.h),
-                    Text(
-                      '$leaveBalance Days',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Last Leave',
-                      style: TextStyle(
-                        fontSize: 12,
-                      ),
-                    ),
-                    adjustHieght(6.h),
-                    Text(
-                      lastLeave,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            adjustHieght(12.h),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      width: 135.w,
-                      height: 36.h,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: neonShade),
-                        borderRadius: kBorderRadius5,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Applied Days',
+                        style: Theme.of(context).textTheme.displaySmall,
                       ),
-                      child: const Center(
-                        child: Text(
-                          'Decline',
-                          style: TextStyle(color: neonShade),
-                        ),
+                      adjustHieght(6.h),
+                      Text(
+                        '$appliedDays Days',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displayMedium
+                            ?.copyWith(fontSize: 12),
                       ),
-                    ),
+                    ],
                   ),
-                  GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      width: 135.w,
-                      height: 36.h,
-                      decoration: BoxDecoration(
-                          color: neonShade, borderRadius: kBorderRadius5),
-                      child: const Center(
-                        child: Text(
-                          'Approve',
-                          style: TextStyle(color: kblack),
-                        ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Leave Balance',
+                        style: Theme.of(context).textTheme.displaySmall,
                       ),
-                    ),
-                  )
+                      adjustHieght(6.h),
+                      Text(
+                        '$leaveBalance Days',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displayMedium
+                            ?.copyWith(fontSize: 12),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Last Leave',
+                        style: Theme.of(context).textTheme.displaySmall,
+                      ),
+                      adjustHieght(6.h),
+                      Text(
+                        lastLeave,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displayMedium
+                            ?.copyWith(fontSize: 12),
+                      ),
+                    ],
+                  ),
                 ],
               ),
-            )
-          ],
+              adjustHieght(12.h),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    GestureDetector(
+                      onTap: () {},
+                      child: Container(
+                        width: 135.w,
+                        height: 33.h,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: neonShade),
+                          borderRadius: kBorderRadius5,
+                        ),
+                        child: Center(
+                          child: Text(
+                            'Decline',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(color: neonShade),
+                          ),
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () {},
+                      child: Container(
+                        width: 135.w,
+                        height: 33.h,
+                        decoration: BoxDecoration(
+                            color: neonShade, borderRadius: kBorderRadius5),
+                        child: Center(
+                          child: Text(
+                            'Approve',
+                            style: Theme.of(context).textTheme.displaySmall,
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

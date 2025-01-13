@@ -17,9 +17,7 @@ class AttendenceSelection extends StatelessWidget {
           padding: const EdgeInsets.only(left: 14.0, right: 14.0, top: 24),
           child: Column(
             children: [
-              const AttendenceAppBar(
-                title: 'Welcome\nGuest',
-              ),
+              const AttendenceAppBar(),
               adjustHieght(45.h),
               AttendenceSelectionGridView(
                 images: imageUrls,

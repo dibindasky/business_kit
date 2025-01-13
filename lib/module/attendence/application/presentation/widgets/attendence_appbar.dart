@@ -1,31 +1,62 @@
+import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
+import 'package:bizkit/module/module_manager/application/presentation/screen/auth/account_switching/account_switching_sheet.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:get/get.dart';
 
 // import '../../../../../core/routes/routes.dart';
 import '../../../../../utils/constants/colors.dart';
-import '../../../../task/application/presentation/widgets/circle_avatar.dart';
 
 class AttendenceAppBar extends StatelessWidget {
-  final String title;
-  const AttendenceAppBar({super.key, required this.title});
+  const AttendenceAppBar({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final authController = Get.find<AuthenticationController>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          title,
-          style: textHeadStyle1,
+        GestureDetector(
+          onTap: () => accountSwitchingBottomSheet(context),
+          child: Row(
+            children: [
+              Text(
+                "Hello ${authController.userName.value}",
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(fontSize: 15.5),
+              ),
+              const Icon(Icons.arrow_drop_down)
+            ],
+          ),
         ),
-        CustomCircleAvatar(
-          backgroundColor: lightGrey,
-          onTap: () {
-            // Get.toNamed(Routes.attendencNotification, id: 22);
-          },
-          backgroundColorInner: kneonShade,
-        ),
+        GestureDetector(
+          onTap: () {},
+          child: Container(
+            width: 45.w,
+            height: 45.h,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: klightgrey),
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
+            child: const Padding(
+              padding: EdgeInsets.all(10),
+              child: Center(
+                child: Icon(
+                  Iconsax.notification,
+                  size: 20,
+                ),
+              ),
+            ),
+          ),
+        )
       ],
     );
   }

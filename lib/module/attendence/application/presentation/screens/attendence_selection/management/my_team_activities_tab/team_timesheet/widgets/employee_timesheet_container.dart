@@ -1,6 +1,5 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EmployeeTimeSheetContainer extends StatelessWidget {
   const EmployeeTimeSheetContainer({
@@ -21,28 +20,33 @@ class EmployeeTimeSheetContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: lightColr,
+      elevation: 0,
       child: ListTile(
         leading: CircleAvatar(
-          radius: 25,
+          radius: 20,
           backgroundColor: kblack,
           backgroundImage: AssetImage(employeProfile),
         ),
-        title: Text(
-          employeName,
-          style: textThinStyle1.copyWith(fontSize: 13.sp, color: neonShade),
-        ),
-        subtitle: Text(
-          employeDesignation,
-          style: textThinStyle1.copyWith(color: kgrey, fontSize: 10.sp),
-        ),
+        title: Text(employeName,
+            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  fontSize: 13,
+                )),
+        subtitle: Text(employeDesignation,
+            style: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(color: kGreyNormal, fontSize: 11)),
         trailing: Card(
+          elevation: 0,
           color: attendenceColor,
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 7),
+            padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 7),
             child: Text(
               attendence,
-              style: textThinStyle1.copyWith(fontSize: 10.sp, color: kblack),
+              style: Theme.of(context)
+                  .textTheme
+                  .displaySmall
+                  ?.copyWith(fontSize: 10),
             ),
           ),
         ),

@@ -14,7 +14,7 @@ class AttendenceMsTeamTimesheetScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 17.0, right: 17.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
           child: Column(
             children: [
               const AttendenceMsTeamTimesheetAppbar(),

@@ -29,7 +29,9 @@ class ContactConnectionsTab extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Center(
-                  child: CircularProgressIndicator(),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 3,
+                  ),
                 ),
                 adjustHieght(20),
                 Text(
@@ -42,7 +44,9 @@ class ContactConnectionsTab extends StatelessWidget {
           }
           if (contactController.fetchingLoading.value) {
             return const Center(
-              child: CircularProgressIndicator(),
+              child: CircularProgressIndicator(
+                strokeWidth: 3,
+              ),
             );
           } else if (contactController.contactList == null &&
               contactController.contactList.isEmpty) {
@@ -76,7 +80,6 @@ class ContactConnectionsTab extends StatelessWidget {
                   .toList(),
               alignment: LetterAlignment.right,
               itemExtent: 50,
-
               unselectedTextStyle:
                   TextStyle(fontSize: kwidth * .040, color: koffWhite),
               selectedTextStyle:
@@ -124,13 +127,25 @@ class ContactConnectionsTab extends StatelessWidget {
                             data.profilePicture!.isEmpty)
                         ? const CircleAvatar(
                             backgroundColor: kblack,
-                            child: Icon(Icons.person, color: kneon),
+                            child: Image(
+                              image: AssetImage(
+                                userProfileDummy,
+                              ),
+                              height: 30,
+                              fit: BoxFit.cover,
+                            ),
                           )
                         : netWorkProtileUrl
                             ? CircleAvatar(
+                                backgroundColor: kblack,
                                 child: NetworkImageWithLoader(
                                   data.profilePicture ?? '',
                                   radius: 50,
+                                  errorWidget: Image.asset(
+                                    userProfileDummy,
+                                    height: 30,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               )
                             : CircleAvatar(

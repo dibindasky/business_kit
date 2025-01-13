@@ -105,7 +105,10 @@ class _BizcardCreateOrUpdateScreenState
           Obx(
             () => Expanded(
               child: Get.find<CardController>().isLoading.value
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const Center(
+                      child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                    ))
                   : TabBarView(
                       controller: tabController,
                       children: [

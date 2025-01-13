@@ -27,7 +27,10 @@ class ConnectionsTab extends StatelessWidget {
       body: Obx(
         () {
           if (connectionsController.searchConnectionsLoading.value) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+                child: CircularProgressIndicator(
+              strokeWidth: 3,
+            ));
           } else if (connectionsController.connectionsSearchList.isEmpty) {
             return ErrorRefreshIndicator(
               onRefresh: () async {
@@ -70,8 +73,8 @@ class ConnectionsTab extends StatelessWidget {
                         return Card(
                           elevation: 0,
                           child: ListTile(
-                            
-                            contentPadding: EdgeInsets.symmetric(horizontal: -10 ), 
+                            contentPadding:
+                                const EdgeInsets.symmetric(horizontal: -10),
                             onTap: () {
                               final currentConnection =
                                   connectionsController.myConnections[index];
@@ -116,24 +119,29 @@ class ConnectionsTab extends StatelessWidget {
                                         ?.isNotEmpty ==
                                     true
                                 ? Padding(
-                                  padding: const EdgeInsets.only(left: 15),
-                                  child: CircleAvatar(
-                                      backgroundColor:
-                                          kGreyNormal.withOpacity(0.3),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(1.0),
-                                        child: NetworkImageWithLoader(
-                                          connectionsController
-                                                  .connectionsSearchList[index]
-                                                  .cards!
-                                                  .first
-                                                  .imageUrl ??
-                                              '',
-                                          radius: 50,
-                                          errorWidget: const Icon(Icons.person),
-                                        ),
-                                      )),
-                                )
+                                    padding: const EdgeInsets.only(left: 15),
+                                    child: CircleAvatar(
+                                        backgroundColor:
+                                            kGreyNormal.withOpacity(0.3),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(1.0),
+                                          child: NetworkImageWithLoader(
+                                            connectionsController
+                                                    .connectionsSearchList[
+                                                        index]
+                                                    .cards!
+                                                    .first
+                                                    .imageUrl ??
+                                                '',
+                                            radius: 50,
+                                            errorWidget: Image.asset(
+                                              userProfileDummy,
+                                              height: 50,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                        )),
+                                  )
                                 : const CircleAvatar(
                                     backgroundColor: kGreyDark,
                                     child: Icon(Icons.person),
@@ -168,9 +176,9 @@ class ConnectionsTab extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.displaySmall,
                             ),
-                            trailing: Container(
+                            trailing: SizedBox(
                               // color: Colors.amber,
-                              width: 40 ,
+                              width: 40,
                               child: PopupMenuButton(
                                 enabled: internetConnectinController
                                     .isConnectedToInternet.value,
@@ -186,7 +194,8 @@ class ConnectionsTab extends StatelessWidget {
                                           onPressed: () {
                                             connectionsController.unfollowRequest(
                                                 toUserId: connectionsController
-                                                    .connectionsSearchList[index]
+                                                    .connectionsSearchList[
+                                                        index]
                                                     .toUser,
                                                 context: context,
                                                 unfollowRequest:

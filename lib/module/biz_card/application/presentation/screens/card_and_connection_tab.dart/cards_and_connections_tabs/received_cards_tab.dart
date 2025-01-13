@@ -31,7 +31,9 @@ class ReceivedCardsTab extends StatelessWidget {
         () {
           if (receivedCardController.loadingForVisitingCard.value) {
             return const Center(
-              child: CircularProgressIndicator(),
+              child: CircularProgressIndicator(
+                strokeWidth: 3,
+              ),
             );
           } else if (!internetConnectinController.isConnectedToInternet.value &&
               receivedCardController.filterdVisitingCards.isEmpty) {

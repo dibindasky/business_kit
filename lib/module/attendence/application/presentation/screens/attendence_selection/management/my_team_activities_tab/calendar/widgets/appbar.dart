@@ -1,6 +1,7 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../../../utils/constants/colors.dart';
 
@@ -16,7 +17,7 @@ class AttendenceMsCalendarAppbar extends StatelessWidget {
           children: [
             IconButton(
               onPressed: () {
-                Get.back(id: 22);
+                GoRouter.of(context).pop(context);
               },
               icon: const Icon(Icons.arrow_back_ios),
             ),

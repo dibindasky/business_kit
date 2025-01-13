@@ -15,6 +15,7 @@ class EmployeeStatsBar extends StatelessWidget {
           child: Row(
             children: [
               _buildStatsCard(
+                context: context,
                 title: 'Total working days',
                 value: '200',
                 total: '204',
@@ -23,31 +24,36 @@ class EmployeeStatsBar extends StatelessWidget {
               ),
               adjustWidth(12),
               _buildStatsCard(
+                  context: context,
                   title: 'Overtime',
                   value: '22 hrs',
                   valueColor: Colors.amber,
                   borderColor: kyellow),
               adjustWidth(12),
               _buildStatsCard(
+                context: context,
                 valueColor: neonShade,
                 title: 'Late Login',
                 value: '18 Hrs',
-                isDashed: true,
+                // isDashed: true,
               ),
               adjustWidth(12),
               _buildStatsCard(
+                context: context,
                 title: 'Penalty',
                 value: '1600',
                 valueColor: neonShade,
               ),
               adjustWidth(12),
               _buildStatsCard(
+                context: context,
                 title: 'Overtime Bonus',
                 value: '1900',
                 valueColor: neonShade,
               ),
               adjustWidth(12),
               _buildStatsCard(
+                context: context,
                 title: 'Overall Bonus',
                 value: '300',
                 valueColor: neonShade,
@@ -59,20 +65,20 @@ class EmployeeStatsBar extends StatelessWidget {
     );
   }
 
-  Widget _buildStatsCard({
-    required String title,
-    required String value,
-    String? total,
-    required Color valueColor,
-    Color? borderColor,
-    bool isDashed = false,
-  }) {
+  Widget _buildStatsCard(
+      {required String title,
+      required String value,
+      String? total,
+      required Color valueColor,
+      Color? borderColor,
+      bool isDashed = false,
+      required BuildContext context}) {
     return Container(
       width: 190.w,
       height: 70.h,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: lightColr,
+        // color: lightColr,
         border: borderColor != null
             ? Border.all(color: borderColor)
             : isDashed
@@ -81,29 +87,33 @@ class EmployeeStatsBar extends StatelessWidget {
                     style: BorderStyle.solid,
                     width: 1,
                   )
-                : null,
+                : Border.all(
+                    color: kGreyNormal.withOpacity(0.2),
+                    style: BorderStyle.solid,
+                    width: 1,
+                  ),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: textThinStyle1.copyWith(color: kwhite),
-          ),
+          Text(title, style: Theme.of(context).textTheme.displaySmall),
           const SizedBox(height: 4),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(value,
-                  style: textThinStyle1.copyWith(
-                      color: valueColor,
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold)),
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.bold,
+                      color: valueColor)),
               if (total != null)
                 Text(
                   '/$total',
-                  style: const TextStyle(color: kred, fontSize: 13),
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(color: kred, fontSize: 13),
                 ),
             ],
           ),

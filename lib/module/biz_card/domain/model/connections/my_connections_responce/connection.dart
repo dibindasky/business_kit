@@ -15,7 +15,12 @@ class MyConnection {
   @JsonKey(name: 'last_connected')
   String? lastConnected;
 
-  MyConnection({this.toUser, this.username, this.cards, this.localId, this.lastConnected});
+  MyConnection(
+      {this.toUser,
+      this.username,
+      this.cards,
+      this.localId,
+      this.lastConnected});
 
   factory MyConnection.fromJson(Map<String, dynamic> json) {
     return _$MyConnectionFromJson(json);

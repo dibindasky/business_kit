@@ -26,7 +26,10 @@ class SharedCardsTab extends StatelessWidget {
         child: Obx(
           () {
             if (controller.sharedCardLoading.value) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(
+                  child: CircularProgressIndicator(
+                strokeWidth: 3,
+              ));
             } else if (!internetConnectinController
                     .isConnectedToInternet.value &&
                 controller.filteredSharedCards.isEmpty) {

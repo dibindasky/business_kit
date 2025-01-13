@@ -1,5 +1,18 @@
 import 'package:bizkit/core/routes/fade_transition/fade_transition.dart';
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/managementside_attendence_selection.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/calendar/calendar_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/leave_and_requests.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/pelt&pell/pelt_and_pell.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/team_timesheet.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_last_month_view.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_today_view.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/calender_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/leaves_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/pelt_and_pell_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/report_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/rules/rules_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/time_sheet_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/home_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/navbar/navbar.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/onboarding/onboarding_screen.dart';
@@ -951,18 +964,184 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.attendenceNavbar,
       path: Routes.attendenceNavbar,
-      builder: (context, state) => const AttendenceNavbarModuleScreen(),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceNavbarModuleScreen(),
+        );
+      },
     ),
     //Home
     GoRoute(
       name: Routes.attendenceHome,
       path: Routes.attendenceHome,
-      builder: (context, state) => const AttendenceHomeScreen(),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceHomeScreen(),
+        );
+      },
     ),
     GoRoute(
       name: Routes.attendenceOnboaring,
       path: Routes.attendenceOnboaring,
       builder: (context, state) => const AttendenceOnboardingScreen(),
+    ),
+
+    // Attendence selection Mangment side
+    GoRoute(
+      name: Routes.attendenceSelectionManagementSide,
+      path: Routes.attendenceSelectionManagementSide,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceSelectionManagementSide(),
+        );
+      },
+    ),
+    // Attendence leave and requests Mangment side
+    GoRoute(
+      name: Routes.attendenceMSLeaveAndRequests,
+      path: Routes.attendenceMSLeaveAndRequests,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceMSLeaveAndRequestsScreen(),
+        );
+      },
+    ),
+    // Attendence Calender Screen Mangment side
+    GoRoute(
+      name: Routes.attendenceMsCalendar,
+      path: Routes.attendenceMsCalendar,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceMsCalendarScreen(),
+        );
+      },
+    ),
+    // Attendence Team Time Sheet Screen Mangment side
+    GoRoute(
+      name: Routes.attendenceMsTeamTimeSheet,
+      path: Routes.attendenceMsTeamTimeSheet,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceMsTeamTimesheetScreen(),
+        );
+      },
+    ),
+    // Attendence PELT & PELL Screen Mangment side
+    GoRoute(
+      name: Routes.attendenceMsPeltAndPell,
+      path: Routes.attendenceMsPeltAndPell,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceMsPeltAndPellScreen(),
+        );
+      },
+    ),
+
+    // Attendence Time Sheet Screen User side
+    GoRoute(
+      name: Routes.attendenceTimeSheet,
+      path: Routes.attendenceTimeSheet,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceTimeSheetScreen(),
+        );
+      },
+    ),
+
+    // Attendence Leaves Screen User side
+    GoRoute(
+      name: Routes.attendenceLeaves,
+      path: Routes.attendenceLeaves,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceLeavesScreeen(),
+        );
+      },
+    ),
+
+    // Attendence Rules Screen User side
+    GoRoute(
+      name: Routes.attendenceRules,
+      path: Routes.attendenceRules,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceRulesScreen(),
+        );
+      },
+    ),
+
+    // Attendence Report Screen User side
+    GoRoute(
+      name: Routes.attendenceReport,
+      path: Routes.attendenceReport,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceReportScreen(),
+        );
+      },
+    ),
+
+    // Attendence Calender Screen User side
+    GoRoute(
+      name: Routes.attendenceCalender,
+      path: Routes.attendenceCalender,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceCalenderScreen(),
+        );
+      },
+    ),
+
+    // Attendence PELT & PELL Screen User side
+    GoRoute(
+      name: Routes.attendencePeltAndPell,
+      path: Routes.attendencePeltAndPell,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendencePeltAndPellScreen(),
+        );
+      },
+    ),
+
+    GoRoute(
+      name: Routes.attendenceEmployeeAttendanceLastMonthCard,
+      path: Routes.attendenceEmployeeAttendanceLastMonthCard,
+      pageBuilder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>;
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: EmployeeAttendanceLastMonthCard(
+            arguments: extra,
+          ),
+        );
+      },
+    ),
+
+    GoRoute(
+      name: Routes.attendenceEmployeeAttendanceTodayCard,
+      path: Routes.attendenceEmployeeAttendanceTodayCard,
+      pageBuilder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>;
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: EmployeeAttendanceTodayCard(
+            arguments: extra,
+          ),
+        );
+      },
     ),
   ];
 

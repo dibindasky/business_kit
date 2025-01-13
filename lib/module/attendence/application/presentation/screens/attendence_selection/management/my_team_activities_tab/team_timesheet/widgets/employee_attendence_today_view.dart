@@ -2,10 +2,11 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/activity_container_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class EmployeeAttendanceTodayCard extends StatefulWidget {
   final Map<String, dynamic>? arguments;
@@ -26,139 +27,178 @@ class _EmployeeAttendanceTodayCardState
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 17.0, right: 17.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () {
-                            Get.back(id: 22);
-                          },
-                          icon: const Icon(Icons.arrow_back_ios),
+                    GestureDetector(
+                      onTap: () {
+                        GoRouter.of(context).pop(context);
+                      },
+                      child: CircleAvatar(
+                        backgroundColor:
+                            Theme.of(context).colorScheme.onPrimary,
+                        child: Icon(
+                          Icons.arrow_back_ios_new,
+                          size: 18.sp,
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
-                        Text(
-                          widget.arguments?['employeeName'],
-                          style: const TextStyle(fontSize: 16),
-                        ),
-                      ],
+                      ),
                     ),
+                    adjustWidth(20.w),
+                    Text(
+                      widget.arguments?['employeeName'],
+                      style: Theme.of(context).textTheme.displayMedium,
+                    )
                   ],
                 ),
                 adjustHieght(10.h),
                 Row(
                   children: [
-                    Container(
-                      width: 140.w,
-                      height: 30.h,
-                      decoration: BoxDecoration(
-                        color: lightColr,
-                        border: Border.all(color: neonShade),
-                        borderRadius: kBorderRadius5,
-                      ),
-                      child: DropdownButtonHideUnderline(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: DropdownButton<String>(
-                            dropdownColor: klightDarkGrey,
-                            isExpanded: true,
-                            borderRadius: kBorderRadius5,
-                            hint: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 6),
-                              child: Text(
-                                _selectedModeOfWork ?? 'Today',
-                                style: textThinStyle1.copyWith(color: kwhite),
-                              ),
-                            ),
-                            items: <String>[
-                              'Today',
-                              'Last week',
-                              'Last month',
-                              'Two month',
-                            ].map<DropdownMenuItem<String>>((String value) {
-                              return DropdownMenuItem<String>(
-                                value: value,
+                    Card(
+                      elevation: 0,
+                      child: Container(
+                        width: 140.w,
+                        height: 30.h,
+                        decoration: BoxDecoration(
+                          borderRadius: kBorderRadius5,
+                        ),
+                        child: DropdownButtonHideUnderline(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: DropdownButton<String>(
+                              isExpanded: true,
+                              borderRadius: kBorderRadius5,
+                              hint: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 6),
                                 child: Text(
-                                  value,
-                                  style: textThinStyle1.copyWith(color: kwhite),
+                                  _selectedModeOfWork ?? 'Today',
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
                                 ),
-                              );
-                            }).toList(),
-                            onChanged: (String? value) {
-                              setState(() {
-                                _selectedModeOfWork = value;
-                              });
-                            },
+                              ),
+                              items: <String>[
+                                'Today',
+                                'Last week',
+                                'Last month',
+                                'Two month',
+                              ].map<DropdownMenuItem<String>>((String value) {
+                                return DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(
+                                    value,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (String? value) {
+                                setState(() {
+                                  _selectedModeOfWork = value;
+                                });
+                              },
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ],
                 ),
-                adjustHieght(6.h),
-                EasyDateTimeLine(
-                  dayProps: EasyDayProps(
-                    dayStructure: DayStructure.dayStrDayNum,
-                    todayStyle: DayStyle(
-                      decoration: BoxDecoration(
-                        color: lightColr,
-                        border: Border.all(color: neonShade),
-                        borderRadius: kBorderRadius15,
-                      ),
-                      dayNumStyle: textThinStyle1.copyWith(
-                          color: kwhite, fontSize: 12.sp),
-                      dayStrStyle: textThinStyle1.copyWith(
-                          color: kwhite, fontSize: 12.sp),
-                    ),
-                    todayHighlightColor: kwhite,
-                    activeDayStyle: DayStyle(
-                      dayNumStyle: textThinStyle1.copyWith(
-                          color: kblack,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.bold),
-                      dayStrStyle: textThinStyle1.copyWith(
-                          color: kblack, fontSize: 12.sp),
-                      decoration: BoxDecoration(
-                        color: neonShade,
-                        borderRadius: kBorderRadius15,
-                        border: Border.all(color: neonShade),
-                      ),
-                    ),
-                    inactiveDayStyle: DayStyle(
-                      decoration: BoxDecoration(
-                        color: lightColr,
-                        borderRadius: kBorderRadius15,
-                      ),
-                      dayNumStyle: textThinStyle1.copyWith(
-                          color: kwhite, fontWeight: FontWeight.bold),
-                      dayStrStyle: textThinStyle1.copyWith(
-                          color: kwhite, fontSize: 12.sp),
-                    ),
-                  ),
+                // adjustHieght(6.h),
+                EasyInfiniteDateTimeLine(
                   timeLineProps: const EasyTimeLineProps(
-                    vPadding: 22,
+                    vPadding: 20,
+                    hPadding: 0,
                   ),
-                  headerProps: const EasyHeaderProps(
-                    showSelectedDate: false,
-                    showHeader: false,
-                  ),
-                  activeColor: neonShade,
-                  initialDate: DateTime.now(),
-                  onDateChange: (selectedDate) {
-                    // log(selectedDate.toString());
+                  firstDate: DateTime.now(),
+                  lastDate: DateTime.now().add(const Duration(days: 31)),
+                  focusDate: DateTime.now(),
+                  showTimelineHeader: false,
+                  itemBuilder: (context, date, isSelected, onTap) {
+                    return GestureDetector(
+                      onTap: () {
+                        onTap();
+                      },
+                      child: Card(
+                        elevation: 1,
+                        margin: const EdgeInsets.all(1),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          decoration: BoxDecoration(
+                            borderRadius: kBorderRadius5,
+                            color: isSelected
+                                ? Theme.of(context).colorScheme.primary
+                                : Theme.of(context).colorScheme.onTertiary,
+                          ),
+                          padding: const EdgeInsets.all(5),
+                          margin: EdgeInsets.symmetric(
+                              vertical: isSelected ? 0 : 5.h,
+                              horizontal: isSelected ? 0 : 3.w),
+                          height: 70.h,
+                          width: isSelected ? 90.w : 70.w,
+                          child: Center(
+                            child: FittedBox(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Text(
+                                        DateTimeFormater.getMonth(date.month),
+                                        style: textThinStyle1.copyWith(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
+                                          color: isSelected ? kwhite : kblack,
+                                        ),
+                                      ),
+                                      adjustWidth(5.w),
+                                      Text(
+                                        date.day.toString(),
+                                        style: textHeadStyle1.copyWith(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                          color: isSelected ? kwhite : kblack,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  adjustHieght(3.h),
+                                  Row(
+                                    children: [
+                                      Text(
+                                        DateTimeFormater.getWeekDay(
+                                            date.weekday),
+                                        style: textHeadStyle1.copyWith(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                          color: isSelected ? kwhite : kblack,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
                   },
+                  activeColor: kneon,
+                  selectionMode: const SelectionMode.autoCenter(),
+                  onDateChange: (selectedDate) {},
                 ),
                 SizedBox(
                   child: SingleChildScrollView(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 5.0, vertical: 10),
+                          horizontal: 5.0, vertical: 0),
                       child: Column(
                         children: [
                           AttendenceActivityContainerWidget(
@@ -171,7 +211,6 @@ class _EmployeeAttendanceTodayCardState
                             width: 350,
                             height: 72,
                           ),
-                          adjustHieght(10.h),
                           AttendenceActivityContainerWidget(
                             color: lightColr,
                             icon: Icons.food_bank,
@@ -182,7 +221,6 @@ class _EmployeeAttendanceTodayCardState
                             width: 350,
                             height: 72,
                           ),
-                          adjustHieght(10.h),
                           AttendenceActivityContainerWidget(
                             color: lightColr,
                             icon: Icons.coffee,
@@ -193,7 +231,6 @@ class _EmployeeAttendanceTodayCardState
                             width: 350,
                             height: 72,
                           ),
-                          adjustHieght(10.h),
                           AttendenceActivityContainerWidget(
                             color: lightColr,
                             icon: Icons.logout,
@@ -204,13 +241,13 @@ class _EmployeeAttendanceTodayCardState
                             width: 350,
                             height: 72,
                           ),
-                          adjustHieght(10.h),
+                          adjustHieght(5.h),
                           const LateLoginCard(
                             duration: 20,
                             reason: 'Traffic',
                             approvedBy: 'Joshua',
                           ),
-                          adjustHieght(10.h),
+                          adjustHieght(5.h),
                           const LateLoginCard(
                             duration: 20,
                             reason: 'Traffic',

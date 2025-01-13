@@ -26,10 +26,10 @@ class _AttendenceSelectionManagementSideState
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 14.0, right: 14.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10),
           child: Column(
             children: [
-              const AttendenceAppBar(title: 'Welcome Guest'),
+              const AttendenceAppBar(),
               adjustHieght(25.h),
               TabsSection(tabController: tabController),
               adjustHieght(25.h),
