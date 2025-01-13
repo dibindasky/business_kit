@@ -35,7 +35,7 @@ class BizcardNotificationController extends GetxController {
       final accessToken = token.accessToken ?? '';
 
       bizcardNotifications.value = [];
-      webSocketService = WebSocketService(SocketEndpoints.messageCount);
+      webSocketService = WebSocketService(SocketEndpoints.bizcardNotification);
 
       webSocketService.connect(
         headers: {'Authorization': 'Bearer $accessToken'},
