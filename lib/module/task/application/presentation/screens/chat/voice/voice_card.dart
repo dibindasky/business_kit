@@ -150,7 +150,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
                     : Text(
                         message.username ?? '',
                         style: textThinStyle1.copyWith(
-                            fontSize: 8.sp, color: kwhite.withOpacity(0.7)),
+                            fontSize: 8.sp, color: kblack.withOpacity(0.7)),
                       ),
                 Row(
                   children: [
