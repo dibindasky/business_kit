@@ -102,7 +102,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       Obx(
                         () => Stack(
                           children: [
-                            InkWell(
+                            GestureDetector(
                               onTap: () {
                                 (personalController.personalImages.isNotEmpty ||
                                         cardController

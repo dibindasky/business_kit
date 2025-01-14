@@ -20,62 +20,62 @@ class AttendanceRecordItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 5),
-      decoration: BoxDecoration(
-        color: lightColr,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                date,
-                style: textThinerStyle1.copyWith(fontSize: 12.sp),
+    return Card(
+      elevation: 0,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 5),
+        decoration: BoxDecoration(
+          // color: lightColr,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  date,
+                  style: Theme.of(context).textTheme.displaySmall,
+                ),
+                Text(location, style: Theme.of(context).textTheme.displaySmall),
+              ],
+            ),
+            SizedBox(
+              height: 30.h,
+              child: VerticalDivider(
+                color: kGreyNormal.withOpacity(0.3),
+                thickness: 1,
               ),
-              Text(
-                location,
-                style: textThinStyle1.copyWith(fontWeight: FontWeight.bold),
+            ),
+            Text(
+              checkIn,
+              style: Theme.of(context).textTheme.displaySmall,
+            ),
+            SizedBox(
+              height: 30.h,
+              child: VerticalDivider(
+                color: kGreyNormal.withOpacity(0.3),
+                thickness: 1,
               ),
-            ],
-          ),
-          SizedBox(
-            height: 30.h,
-            child: const VerticalDivider(
-              color: kwhite,
-              thickness: 1,
             ),
-          ),
-          Text(
-            checkIn,
-            style: textThinerStyle1.copyWith(fontSize: 12.sp),
-          ),
-          SizedBox(
-            height: 30.h,
-            child: const VerticalDivider(
-              color: kwhite,
-              thickness: 1,
+            Text(
+              checkOut,
+              style: Theme.of(context).textTheme.displaySmall,
             ),
-          ),
-          Text(
-            checkOut,
-            style: textThinerStyle1.copyWith(fontSize: 12.sp),
-          ),
-          SizedBox(
-            height: 30.h,
-            child: const VerticalDivider(
-              color: kwhite,
-              thickness: 1,
+            SizedBox(
+              height: 30.h,
+              child: VerticalDivider(
+                color: kGreyNormal.withOpacity(0.3),
+                thickness: 1,
+              ),
             ),
-          ),
-          Text(
-            totalHours,
-            style: textThinerStyle1.copyWith(fontSize: 12.sp),
-          )
-        ],
+            Text(
+              totalHours,
+              style: Theme.of(context).textTheme.displaySmall,
+            )
+          ],
+        ),
       ),
     );
   }

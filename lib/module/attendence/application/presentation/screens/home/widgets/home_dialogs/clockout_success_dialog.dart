@@ -17,13 +17,12 @@ showClockOutSuccessDialog(
       return BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
         child: AlertDialog(
-          backgroundColor: kblack,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
           content: SizedBox(
-            width: 300.w,
-            height: 300.h,
+            height: 220.h,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               mainAxisSize: MainAxisSize.max,
@@ -35,30 +34,26 @@ showClockOutSuccessDialog(
                       children: [
                         Image.asset(
                           clockInSuccessDialogimg,
-                          width: 90,
-                          height: 90,
+                          width: 110,
+                          height: 110,
                           fit: BoxFit.cover,
                         ),
                         adjustHieght(13.h),
-                        const Text(
+                        Text(
                           'Clock out Successful!',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
+                          style: Theme.of(context).textTheme.displayMedium,
                         ),
                         adjustHieght(14.h),
-                        const Text(
+                        Text(
                           "You've successfully clocked out. Have a great day!",
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 13,
-                          ),
+                          style: Theme.of(context).textTheme.displaySmall,
                         ),
                         adjustHieght(10.h),
                         EventButton(
                           text: 'Done',
+                          textColr: kwhite,
+                          color: const LinearGradient(colors: [kblack, kblack]),
                           onTap: () {
                             attendenceHomeConroller.clockinOrClockout();
                             Navigator.of(context).pop();

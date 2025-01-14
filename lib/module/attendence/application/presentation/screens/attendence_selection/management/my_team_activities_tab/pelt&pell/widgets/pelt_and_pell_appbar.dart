@@ -1,8 +1,10 @@
+import 'package:bizkit/core/routes/route_generator.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class AttendenceMsPeltAndPellAppbar extends StatelessWidget {
   final String title;
@@ -19,7 +21,7 @@ class AttendenceMsPeltAndPellAppbar extends StatelessWidget {
           children: [
             IconButton(
               onPressed: () {
-                Get.back(id: 22);
+                GoRouter.of(context).pop(context);
               },
               icon: const Icon(Icons.arrow_back_ios),
             ),

@@ -188,55 +188,66 @@ class MyConnectionSection extends StatelessWidget {
                         return Column(
                           children: [
                             InkWell(
-                              onTap: () {
-                                if ((connection.cards?.length ?? 0) > 1) {
-                                  // Show dialog for multiple cards
-                                  showDialog(
-                                    context: context,
-                                    builder: (context) => Dialog(
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius: kBorderRadius10),
-                                      child: CardsbasedOnUserConnection(
-                                        card: connection.cards,
+                                onTap: () {
+                                  if ((connection.cards?.length ?? 0) > 1) {
+                                    // Show dialog for multiple cards
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) => Dialog(
+                                        backgroundColor: Theme.of(context)
+                                            .scaffoldBackgroundColor,
+                                        shape: RoundedRectangleBorder(
+                                            borderRadius: kBorderRadius10),
+                                        child: CardsbasedOnUserConnection(
+                                          card: connection.cards,
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                } else {
-                                  GoRouter.of(context).pushNamed(
-                                      Routes.cardDetailView,
-                                      pathParameters: {
-                                        'cardId':
-                                            connection.cards?.first.toCard ??
+                                    );
+                                  } else {
+                                    GoRouter.of(context).pushNamed(
+                                        Routes.cardDetailView,
+                                        pathParameters: {
+                                          'cardId':
+                                              connection.cards?.first.toCard ??
+                                                  '',
+                                          'myCard': 'false',
+                                          'fromPreview': 'false'
+                                        });
+                                    connectionsController
+                                        .getConnectionCardDetail(
+                                            uid: connection
+                                                    .cards?.first.toUser ??
                                                 '',
-                                        'myCard': 'false',
-                                        'fromPreview': 'false'
-                                      });
-                                  connectionsController.getConnectionCardDetail(
-                                      uid: connection.cards?.first.toUser ?? '',
-                                      cardId:
-                                          connection.cards?.first.toCard ?? '');
-                                }
-                              },
-                              child: card?.imageUrl != null
-                                  ? CircleAvatar(
-                                      radius: 33,
-                                      backgroundColor:
-                                          kGreyNormal.withOpacity(0.3),
-                                      child: NetworkImageWithLoader(
-                                        card?.imageUrl ?? '',
-                                        radius: 50,
-                                        errorWidget: const Icon(Icons.person),
-                                      ),
-                                    )
-                                  : const CircleAvatar(
-                                      radius: 33,
-                                      backgroundColor: kblack,
-                                      child: Icon(
-                                        Icons.person,
-                                        color: kwhite,
-                                      ),
-                                    ),
-                            ),
+                                            cardId: connection
+                                                    .cards?.first.toCard ??
+                                                '');
+                                  }
+                                },
+                                child: card?.imageUrl != null
+                                    ? CircleAvatar(
+                                        radius: 33,
+                                        backgroundColor: kblack,
+                                        child: NetworkImageWithLoader(
+                                          card?.imageUrl ?? '',
+                                          radius: 50,
+                                          errorWidget: Image.asset(
+                                            userProfileDummy,
+                                            height: 50,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                      )
+                                    : const CircleAvatar(
+                                        radius: 33,
+                                        backgroundColor: kblack,
+                                        child: Image(
+                                          image: AssetImage(
+                                            userProfileDummy,
+                                          ),
+                                          height: 50,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      )),
                             adjustHieght(5.h),
                             Text(
                               connection.username ?? '',

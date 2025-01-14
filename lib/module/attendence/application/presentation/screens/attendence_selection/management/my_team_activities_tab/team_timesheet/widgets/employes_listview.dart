@@ -1,10 +1,9 @@
 import 'package:bizkit/core/routes/routes.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_last_month_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_timesheet_container.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class EmployesListView extends StatelessWidget {
   const EmployesListView({
@@ -27,10 +26,14 @@ class EmployesListView extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
-                      Get.toNamed(
+                      // Get.toNamed(
+                      //     Routes.attendenceEmployeeAttendanceLastMonthCard,
+                      //     id: 22,
+                      //     arguments: {'employeeName': 'Darrell Steward'});
+
+                      GoRouter.of(context).pushNamed(
                           Routes.attendenceEmployeeAttendanceLastMonthCard,
-                          id: 22,
-                          arguments: {'employeeName': 'Darrell Steward'});
+                          extra: {'employeeName': 'Darrell Steward'});
                     },
                     child: const EmployeeTimeSheetContainer(
                       employeProfile: chatSectionPersonDummyImg1,
@@ -78,12 +81,12 @@ class EmployesListView extends StatelessWidget {
                 itemCount: 1,
                 shrinkWrap: true,
                 itemBuilder: (context, index) {
-                  return const EmployeeTimeSheetContainer(
+                  return EmployeeTimeSheetContainer(
                     employeProfile: dummyImg3,
                     attendence: 'Off Day',
                     employeDesignation: 'Software Developer',
                     employeName: 'Leslie Alexander',
-                    attendenceColor: kgrey,
+                    attendenceColor: kGreyNormal.withOpacity(0.3),
                   );
                 },
               ),

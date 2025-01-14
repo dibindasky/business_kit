@@ -151,29 +151,3 @@ const List<String> myActivitiesTitles = [
   'Calendar',
   'PELT&PELL',
 ];
-List<void Function()> myActivitiesOnTaps = [
-  () {
-    log("Timesheet");
-    Get.toNamed(Routes.attendenceTimeSheet, id: 22);
-  },
-  () {
-    log('Leaves');
-    Get.toNamed(Routes.attendenceLeaves, id: 22);
-  },
-  () {
-    log('Rules');
-    Get.toNamed(Routes.attendenceRules, id: 22);
-  },
-  () {
-    log('Reports');
-    Get.toNamed(Routes.attendenceReport, id: 22);
-  },
-  () {
-    log('Calendar');
-    Get.toNamed(Routes.attendenceCalender, id: 22);
-  },
-  () {
-    log('PELT&PELL');
-    Get.toNamed(Routes.attendencePeltAndPell, id: 22);
-  },
-];

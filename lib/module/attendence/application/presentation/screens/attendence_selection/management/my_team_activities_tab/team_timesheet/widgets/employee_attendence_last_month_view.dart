@@ -5,7 +5,7 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class EmployeeAttendanceLastMonthCard extends StatefulWidget {
   final Map<String, dynamic>? arguments;
@@ -26,86 +26,86 @@ class _EmployeeAttendanceLastMonthCardState
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 17.0, right: 17.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () {
-                          Get.back(id: 22);
-                        },
-                        icon: const Icon(Icons.arrow_back_ios),
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).pop(context);
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                      child: Icon(
+                        Icons.arrow_back_ios_new,
+                        size: 18.sp,
+                        color: Theme.of(context).colorScheme.onTertiary,
                       ),
-                      Text(
-                        widget.arguments?['employeeName'],
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                    ],
+                    ),
                   ),
+                  adjustWidth(20.w),
+                  Text(
+                    widget.arguments?['employeeName'],
+                    style: Theme.of(context).textTheme.displayMedium,
+                  )
                 ],
               ),
               adjustHieght(10.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    width: 140.w,
-                    height: 30.h,
-                    decoration: BoxDecoration(
-                      color: lightColr,
-                      border: Border.all(color: neonShade),
-                      borderRadius: kBorderRadius5,
-                    ),
-                    child: DropdownButtonHideUnderline(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: DropdownButton<String>(
-                          dropdownColor: klightDarkGrey,
-                          isExpanded: true,
-                          borderRadius: kBorderRadius5,
-                          hint: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6),
-                            child: Text(
-                              _selectedModeOfWork ?? 'Today',
-                              style: textThinStyle1.copyWith(color: kwhite),
-                            ),
-                          ),
-                          items: <String>[
-                            'Today',
-                            'Last week',
-                            'Last month',
-                            'Two month',
-                          ].map<DropdownMenuItem<String>>((String value) {
-                            return DropdownMenuItem<String>(
-                              value: value,
+                  Card(
+                    elevation: 0,
+                    child: Container(
+                      width: 140.w,
+                      height: 30.h,
+                      decoration: BoxDecoration(
+                        // color: lightColr,
+                        // border: Border.all(color: neonShade),
+                        borderRadius: kBorderRadius5,
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: DropdownButton<String>(
+                            // dropdownColor: klightDarkGrey,
+                            isExpanded: true,
+                            borderRadius: kBorderRadius5,
+                            hint: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 6),
                               child: Text(
-                                value,
-                                style: textThinStyle1.copyWith(color: kwhite),
+                                _selectedModeOfWork ?? 'Today',
+                                style: Theme.of(context).textTheme.displaySmall,
                               ),
-                            );
-                          }).toList(),
-                          onChanged: (String? value) {
-                            setState(() {
-                              _selectedModeOfWork = value;
-                            });
-                          },
+                            ),
+                            items: <String>[
+                              'Today',
+                              'Last week',
+                              'Last month',
+                              'Two month',
+                            ].map<DropdownMenuItem<String>>((String value) {
+                              return DropdownMenuItem<String>(
+                                value: value,
+                                child: Text(
+                                  value,
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ),
+                              );
+                            }).toList(),
+                            onChanged: (String? value) {
+                              setState(() {
+                                _selectedModeOfWork = value;
+                              });
+                            },
+                          ),
                         ),
                       ),
                     ),
                   ),
-                  const CircleAvatar(
-                    radius: 20,
-                    backgroundColor: lightColr,
-                    child: Icon(
-                      Icons.filter_alt,
-                      color: neonShade,
-                    ),
-                  )
                 ],
               ),
               adjustHieght(20.h),
@@ -120,19 +120,19 @@ class _EmployeeAttendanceLastMonthCardState
                         children: [
                           Text(
                             'Location',
-                            style: textThinStyle1.copyWith(color: neonShade),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                           Text(
                             'Checkin',
-                            style: textThinStyle1.copyWith(color: neonShade),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                           Text(
                             'Checkout',
-                            style: textThinStyle1.copyWith(color: neonShade),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                           Text(
                             'Total Hours',
-                            style: textThinStyle1.copyWith(color: neonShade),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         ],
                       ),
@@ -146,13 +146,21 @@ class _EmployeeAttendanceLastMonthCardState
                               return GestureDetector(
                                 onTap: () {
                                   if (index < 2) {
-                                    Get.toNamed(
+                                    // Get.toNamed(
+                                    //     Routes
+                                    //         .attendenceEmployeeAttendanceTodayCard,
+                                    //     id: 22,
+                                    //     arguments: {
+                                    //       'employeeName':
+                                    //           widget.arguments?['employeeName'],
+                                    //     });
+
+                                    GoRouter.of(context).pushNamed(
                                         Routes
                                             .attendenceEmployeeAttendanceTodayCard,
-                                        id: 22,
-                                        arguments: {
+                                        extra: {
                                           'employeeName':
-                                              widget.arguments?['employeeName'],
+                                              widget.arguments?['employeeName']
                                         });
                                   }
                                 },
@@ -165,7 +173,7 @@ class _EmployeeAttendanceLastMonthCardState
                                 ),
                               );
                             },
-                            separatorBuilder: (context, index) => kHeight10,
+                            separatorBuilder: (context, index) => kHeight5,
                             itemCount: 10),
                       )
                     ],

@@ -52,10 +52,28 @@ class BizCardViewsListPopUp extends StatelessWidget {
                     ),
                     child: ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: kgrey,
+                        backgroundColor: kblack,
                         child: data.photo != null
-                            ? NetworkImageWithLoader(data.photo ?? '')
-                            : const Icon(Icons.person),
+                            ? NetworkImageWithLoader(
+                                radius: 50,
+                                data.photo ?? '',
+                                errorWidget: Image.asset(
+                                  userProfileDummy,
+                                  height: 30,
+                                  fit: BoxFit.cover,
+                                ),
+                              )
+                            : const CircleAvatar(
+                                // radius: 33,
+                                backgroundColor: kblack,
+                                child: Image(
+                                  image: AssetImage(
+                                    userProfileDummy,
+                                  ),
+                                  height: 30,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
                       ),
                       title: Text(
                         data.name ?? 'name',

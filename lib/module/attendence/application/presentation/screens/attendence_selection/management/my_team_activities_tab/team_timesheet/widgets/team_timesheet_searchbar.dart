@@ -2,8 +2,6 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../../../../../../utils/constants/colors.dart';
-
 class AttendenceMsTeamTimesheetSearchBar extends StatelessWidget {
   const AttendenceMsTeamTimesheetSearchBar({super.key});
 
@@ -13,23 +11,17 @@ class AttendenceMsTeamTimesheetSearchBar extends StatelessWidget {
       width: 320.w,
       height: 45.h,
       decoration: BoxDecoration(
-        color: lightColr,
         borderRadius: kBorderRadius15,
       ),
-      child: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 17, vertical: 3),
-        child: TextField(
-          decoration: InputDecoration(
-              border: InputBorder.none,
-              hintText: 'Search Employee',
-              hintStyle: TextStyle(
-                fontSize: 15,
-              ),
-              suffixIcon: Icon(
-                Icons.search,
-                color: neonShade,
-              )),
-        ),
+      child: TextField(
+        style: Theme.of(context).textTheme.displaySmall,
+        decoration: InputDecoration(
+            border: InputBorder.none,
+            hintText: 'Search Employee',
+            hintStyle: Theme.of(context).textTheme.displaySmall,
+            suffixIcon: const Icon(
+              Icons.search,
+            )),
       ),
     );
   }

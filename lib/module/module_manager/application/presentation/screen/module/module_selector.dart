@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/module_manager/application/controller/module_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -25,14 +26,14 @@ class ScreenModuleSelector extends StatelessWidget {
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.task),
-    // _ListItemData(
-    //     color: blackShadeGradient,
-    //     height: 210.h,
-    //     imageUrl: 'https://via.placeholder.com/50',
-    //     title: 'Attendance',
-    //     subtitle:
-    //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-    //     module: Module.attendance),
+    _ListItemData(
+        color: blackShadeGradient,
+        height: 100.h,
+        imageUrl: flutterIcon,
+        title: 'Attendance',
+        subtitle:
+            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+        module: Module.attendance),
   ];
 
   @override
@@ -167,42 +168,45 @@ class ListItem extends StatelessWidget {
       //     ],
       //   ),
       // ),
-      child: Container(
-        height: item.height,
-        margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 0.h),
-        decoration: BoxDecoration(
-          gradient: item.color,
-          borderRadius: BorderRadius.circular(10.0),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          child: Center(
-            child: ListTile(
-              tileColor: kGreyNormal.withOpacity(0.1),
-              leading: Container(
-                width: 55.0,
-                height: 50.0,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: kblack.withOpacity(0.2),
+      child: FadeInLeft(
+        animate: true,
+        child: Container(
+          height: item.height,
+          margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 0.h),
+          decoration: BoxDecoration(
+            gradient: item.color,
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            child: Center(
+              child: ListTile(
+                leading: Container(
+                  width: 55.0,
+                  height: 50.0,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: kblack.withOpacity(0.2),
+                  ),
+                  child: const Icon(Icons.logo_dev, color: Colors.white),
                 ),
-                child: const Icon(Icons.logo_dev, color: Colors.white),
-              ),
-              // leading: Image.network(item.imageUrl, height: 40.h),
-              title: Text(
-                item.title,
-                style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                    fontSize: 19,
-                    color: item.color == whiteShadeGradient ? kblack : kwhite),
-              ),
-              subtitle: Text(
-                item.subtitle,
-                style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                      fontSize: 12,
-                      color: item.color == whiteShadeGradient
-                          ? kblack
-                          : klightgrey,
-                    ),
+                // leading: Image.network(item.imageUrl, height: 40.h),
+                title: Text(
+                  item.title,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontSize: 19,
+                      color:
+                          item.color == whiteShadeGradient ? kblack : kwhite),
+                ),
+                subtitle: Text(
+                  item.subtitle,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontSize: 12,
+                        color: item.color == whiteShadeGradient
+                            ? kblack
+                            : klightgrey,
+                      ),
+                ),
               ),
             ),
           ),

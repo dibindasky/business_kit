@@ -45,7 +45,9 @@ class _ConnectionRequestsTabState extends State<ConnectionRequestsTab> {
           () {
             if (connectionController.recievedConnectionRequestLoading.value) {
               return const Center(
-                child: CircularProgressIndicator(),
+                child: CircularProgressIndicator(
+                  strokeWidth: 3,
+                ),
               );
             } else if (!internetConnectinController
                     .isConnectedToInternet.value &&

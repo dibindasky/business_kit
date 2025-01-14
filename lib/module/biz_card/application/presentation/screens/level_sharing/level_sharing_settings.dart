@@ -58,7 +58,8 @@ class _BizCardLevelSharingScreenState extends State<BizCardLevelSharingScreen>
                     ? levelSharingController.individualLevelSharingLoading.value
                     : levelSharingController.commonLevelSharingLoading.value) {
                   return const Expanded(
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(
+                        child: CircularProgressIndicator(strokeWidth: 3)),
                   );
                 } else if (accessController.userRole.value == 'user') {
                   return Expanded(

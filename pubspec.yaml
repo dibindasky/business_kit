@@ -99,7 +99,7 @@ dependencies:
   flutter_speed_dial: ^7.0.0
   internet_connection_checker: ^1.0.0+1
   floating_draggable_widget: ^2.3.0
-  flutter_chat_reactions: ^0.1.1
+  social_media_recorder: ^1.1.13
   
   
 

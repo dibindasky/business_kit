@@ -158,8 +158,8 @@ class PersonalDetailsController extends GetxController {
       return;
     }
     isLoading.value = true;
-    final personalController = Get.find<PersonalDetailsController>();
     final cardController = Get.find<CardController>();
+
     PersonalDetailsRequestModel personalDetailsRequestModel =
         PersonalDetailsRequestModel(
       personalDetailsId: personalDetailsId,
@@ -168,7 +168,9 @@ class PersonalDetailsController extends GetxController {
       bloodGroup: bloodGroupController.text,
       dob: dOBController.text,
       email: personalEmailController.text,
-      images: personalController.personalImages,
+      images: personalImages.isEmpty
+          ? (cardController.bizcardDetail.value.personalDetails?.images ?? [])
+          : personalImages,
       name: personalNameController.text,
       phone: personalPhoneNumbers,
       personalStory: myStoryController.text,

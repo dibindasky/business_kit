@@ -18,30 +18,29 @@ class AttendenceGridContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        width: 100.w,
-        height: 95.h,
-        decoration: BoxDecoration(
-          color: lightColr,
-          border: Border.all(color: neonShade),
-          borderRadius: kBorderRadius15,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(
-              imageUrl,
-              width: 47.w,
-              height: 50.h,
-            ),
-            adjustHieght(1.h),
-            Text(
-              title,
-              maxLines: 2,
-              textAlign: TextAlign.center,
-              style: textThinStyle1.copyWith(color: kwhite),
-            )
-          ],
+      child: Card(
+        elevation: 1,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: kBorderRadius10,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset(
+                imageUrl,
+                width: 47.w,
+                height: 30.h,
+              ),
+              adjustHieght(5.h),
+              Text(
+                title,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.displaySmall,
+              )
+            ],
+          ),
         ),
       ),
     );
