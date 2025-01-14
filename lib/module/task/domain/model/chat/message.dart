@@ -134,6 +134,8 @@ class Message {
     return null;
   }
 
+  String getUniqueMessageId()=>(messageId??'')+(localId??'');
+
   // Method to check if the message is a load more type
   bool get isLoadMoreMessage {
     return isLoadMore;

@@ -47,7 +47,7 @@ class ChatListView extends StatelessWidget {
                   ),
                 );
               }
-              
+
               Message message = chatController.messages[index];
               bool showArrow = true;
               if (index != 0 && index != chatController.messages.length - 1) {
