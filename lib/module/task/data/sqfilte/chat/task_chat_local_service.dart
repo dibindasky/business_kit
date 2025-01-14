@@ -6,6 +6,7 @@ import 'package:bizkit/module/task/domain/model/chat/message.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll_answer.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll_supporter.dart';
+import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/text/text_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
@@ -46,6 +47,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
           deleted: (data[i][Message.colDeleted] as int?) == 1 ? true : false,
           timestamp: data[i][Message.colTimestamp] as String?,
           localId: localId,
+          reactions: await _getReactions(messageId: messageId, taskId: taskId),
           textMessage: (type == 'text')
               ? await _getTextMessage(messageId: messageId, localId: localId)
               : null,
@@ -125,20 +127,26 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         message.localId ?? '',
         message.deleted ? 1 : 0,
       ]);
+      await _insertReactionsList(
+          reactions: message.reactions ?? [],
+          taskId: message.taskId ?? '',
+          localId: message.localId ?? '',
+          messageId: message.messageId ?? '');
+
       switch (message.messageType) {
         case 'text':
-          insertOrUpdateTextMessage(textMessage: message.textMessage!);
+          await insertOrUpdateTextMessage(textMessage: message.textMessage!);
         case 'file':
-          insertOrUpdateFileMessage(fileMessage: message.file!);
+          await insertOrUpdateFileMessage(fileMessage: message.file!);
         case 'poll':
-          insertOrUpdatePoll(poll: message.poll!);
+          await insertOrUpdatePoll(poll: message.poll!);
         case 'time_expense':
-          insertOrUpdateTimeExpense(timeExpense: message.timeExpence!);
+          await insertOrUpdateTimeExpense(timeExpense: message.timeExpence!);
         case 'location':
-          insertOrUpdateCurrentLocationMessage(
+          await insertOrUpdateCurrentLocationMessage(
               currentLocationMessage: message.currentLocation!);
         case 'voice':
-          insertOrUpdateVoiceMessage(voiceMessage: message.voiceMessage!);
+          await insertOrUpdateVoiceMessage(voiceMessage: message.voiceMessage!);
         default:
           log('nothing to be inserted');
       }
@@ -172,20 +180,25 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         message.messageId ?? '',
         message.localId ?? '',
       ]);
+      await _insertReactionsList(
+          reactions: message.reactions ?? [],
+          taskId: message.taskId ?? '',
+          localId: message.localId ?? '',
+          messageId: message.messageId ?? '');
       switch (message.messageType) {
         case 'text':
-          _updateTextMessage(textMessage: message.textMessage!);
+          await _updateTextMessage(textMessage: message.textMessage!);
         case 'file':
-          _updateFileMessage(fileMessage: message.file!);
+          await _updateFileMessage(fileMessage: message.file!);
         case 'poll':
-          _updatePollMessage(poll: message.poll!);
+          await _updatePollMessage(poll: message.poll!);
         case 'time_expense':
-          _updateTimeExpense(timeExpense: message.timeExpence!);
+          await _updateTimeExpense(timeExpense: message.timeExpence!);
         case 'location':
-          _updateCurrentLocationMessage(
+          await _updateCurrentLocationMessage(
               currentLocationMessage: message.currentLocation!);
         case 'voice':
-          _updateVoiceMessage(voiceMessage: message.voiceMessage!);
+          await _updateVoiceMessage(voiceMessage: message.voiceMessage!);
         default:
           log('nothing to be inserted');
       }
@@ -1207,6 +1220,128 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
     } catch (e) {
       log('_getPollAnswerSupporters exception => ${e.toString()}');
       return [];
+    }
+  }
+
+  Future<void> _insertReactionsList(
+      {required List<Reactions> reactions,
+      required String taskId,
+      required String localId,
+      required String messageId}) async {
+    await _deleteReactions(taskId: taskId);
+    for (var reaction in reactions) {
+      await _insertReaction(
+          reaction: reaction,
+          taskId: taskId,
+          localId: localId,
+          messageId: messageId);
+    }
+  }
+
+  /// get [Reactions] list
+  Future<List<Reactions>> _getReactions(
+      {required String messageId, required String taskId}) async {
+    try {
+      const String query = '''
+      SELECT * FROM ${TaskSql.taskMessageReactions}
+      WHERE ${Reactions.colMessageId} = ?
+      AND ${Reactions.colTaskId} = ?
+    ''';
+
+      final List<Map<String, dynamic>> result =
+          await localService.rawQuery(query, [messageId, taskId]);
+
+      return result.map((json) => Reactions.fromJson(json)).toList();
+    } catch (e) {
+      log('getReactions exception => \${e.toString()}');
+      return [];
+    }
+  }
+
+  /// insert [Reactions]
+  Future<int?> _insertReaction(
+      {required Reactions reaction,
+      required String taskId,
+      required String localId,
+      required String messageId}) async {
+    try {
+      const String query = '''
+      INSERT INTO ${TaskSql.taskMessageReactions} (
+        ${Reactions.colEmoji},
+        ${Reactions.colUserId},
+        ${Reactions.colReactedTime},
+        ${Reactions.colUserName},
+        ${Reactions.colProfilePicture},
+        ${Reactions.colTaskId},
+        ${Reactions.colMessageId},
+        ${Reactions.colLocalId}
+      )
+      VALUES (?,?,?,?,?,?,?,?)
+    ''';
+
+      return await localService.rawInsert(query, [
+        reaction.emoji ?? '',
+        reaction.userId ?? '',
+        reaction.reactedTime ?? '',
+        reaction.name ?? '',
+        reaction.profilePicture ?? '',
+        taskId,
+        messageId,
+        localId,
+      ]);
+    } catch (e) {
+      log('insertReaction exception => ${e.toString()}');
+      return null;
+    }
+  }
+
+  /// Update [Reactions]
+  Future<int?> _deleteReactions({required String taskId}) async {
+    try {
+      const String query = '''
+      DELETE FROM ${TaskSql.taskMessageReactions} 
+      WHERE
+        ${Reactions.colTaskId} = ?
+    ''';
+      return await localService.rawDelete(query, [taskId]);
+    } catch (e) {
+      log('deleteReactions exception => ${e.toString()}');
+      return null;
+    }
+  }
+
+  /// update [Reminder]
+  Future<int?> _updateReaction(
+      {required Reactions reaction,
+      required String messageId,
+      required String localId}) async {
+    try {
+      const String query = '''
+      UPDATE ${TaskSql.taskMessageReactions}
+      SET
+        ${Reactions.colEmoji} = ?,
+        ${Reactions.colUserId} = ?,
+        ${Reactions.colReactedTime} = ?,
+        ${Reactions.colUserName} = ?,
+        ${Reactions.colProfilePicture} = ?,
+      WHERE 
+        (${Reactions.colMessageId} = ? AND ${Reactions.colMessageId} != '')
+        OR
+        (${Reactions.colLocalId} = ? AND ${Reactions.colLocalId} != '')
+    ''';
+
+      return await localService.rawUpdate(query, [
+        reaction.emoji ?? '',
+        reaction.userId ?? '',
+        reaction.reactedTime ?? '',
+        reaction.name ?? '',
+        reaction.profilePicture ?? '',
+        messageId,
+        localId,
+      ]);
+    } catch (e) {
+      log('updateReaction exception => \${e.toString()}');
+      return null;
     }
   }
 }

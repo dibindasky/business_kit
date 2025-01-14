@@ -6,6 +6,8 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/poll/ch
 import 'package:bizkit/module/task/application/presentation/screens/chat/time_expence/time_expence_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/voice/voice_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/deleted_message_container.dart';
+import 'package:bizkit/module/task/domain/model/chat/message.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -45,7 +47,8 @@ class ChatListView extends StatelessWidget {
                   ),
                 );
               }
-              final message = chatController.messages[index];
+
+              Message message = chatController.messages[index];
               bool showArrow = true;
               if (index != 0 && index != chatController.messages.length - 1) {
                 if (message.sender ==
@@ -55,7 +58,8 @@ class ChatListView extends StatelessWidget {
               }
               // deleted message
               if (message.deleted) {
-                return DeletedChatMessageContainer(message: message);
+                return kempty;
+                // return DeletedChatMessageContainer(message: message);
               }
               // text message
               if (message.textMessage != null) {

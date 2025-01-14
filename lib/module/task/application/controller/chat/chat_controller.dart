@@ -9,6 +9,7 @@ import 'package:bizkit/module/task/application/controller/task/task_controller.d
 import 'package:bizkit/module/task/domain/model/chat/current_location/current_location_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/file/file_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll_answer.dart';
+import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/create_poll.dart';
@@ -145,7 +146,7 @@ class ChatController extends GetxController {
                 jsonDecode(message as String) as Map<String, dynamic>;
 
             bool doAnimate = true;
-            print(decodedMessage);
+            print(" decoded message ==> $decodedMessage");
             // WebSocket connection established successfully
             if (decodedMessage['type'] == 'connection_success') {
               connectionLoading.value = false;
@@ -221,6 +222,9 @@ class ChatController extends GetxController {
             messageType: 'text',
             taskId: chatTaskId,
             isLoadMore: false,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e))
+                .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -235,6 +239,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
+            update(['chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -263,6 +268,9 @@ class ChatController extends GetxController {
             messageId: m.messageId,
             messageType: 'file',
             taskId: chatTaskId,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e))
+                .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -278,6 +286,7 @@ class ChatController extends GetxController {
             mess.file?.filePath = messages[index].file?.filePath;
             messages[index] = mess;
             doAnimate = false;
+            update(['chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -299,6 +308,9 @@ class ChatController extends GetxController {
             messageId: m.messageId,
             messageType: m.messageType,
             taskId: chatTaskId,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e))
+                .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -313,6 +325,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
+            update(['chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -336,6 +349,9 @@ class ChatController extends GetxController {
             messageId: m.messageId,
             messageType: m.messageType,
             taskId: chatTaskId,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e))
+                .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -350,6 +366,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
+            update(['chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -371,6 +388,9 @@ class ChatController extends GetxController {
             messageId: m.messageId,
             messageType: m.messageType,
             taskId: chatTaskId,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e))
+                .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -385,6 +405,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
+            update(['chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -406,6 +427,9 @@ class ChatController extends GetxController {
             messageId: m.messageId,
             messageType: m.messageType,
             taskId: chatTaskId,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e))
+                .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -420,6 +444,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
+            update(['chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -469,6 +494,22 @@ class ChatController extends GetxController {
             await taskChatLocalService.insertOrUpdateMessage(
                 message: messages[index]);
           }
+        }
+        break;
+
+      case 'reaction_update':
+        final index = messages.indexWhere(
+            (m) => m.messageId == (decodedMessage['message_id'] as String?));
+        if (index != -1) {
+          doAnimate = false;
+          messages[index].reactions =
+              (decodedMessage['reactions'] as List<dynamic>?)
+                  ?.map((e) => Reactions.fromJson(e))
+                  .toList();
+          update([messages[index].localId ?? '']);
+          update(['chat']);
+          await taskChatLocalService.insertOrUpdateMessage(
+              message: messages[index]);
         }
         break;
 
@@ -555,7 +596,7 @@ class ChatController extends GetxController {
       Map<String, dynamic>? message}) async {
     try {
       if (message != null) {
-        // log('message => ${message.toJson().toString()}');
+        print('message in add to channel => ${message}');
         await _addMessageToListByCheckingType(
           decodedMessage: message,
           uid: _uid,
@@ -904,6 +945,17 @@ class ChatController extends GetxController {
   }
 
   void selectOrUnselectMessage({required Message message}) {
+    if (selectedMessages.isEmpty) {
+      selectedMessages.add(message);
+      update(['chat']);
+      return;
+    }
+    if (selectedMessages.length == 1 &&
+        (selectedMessages.first.sender == false) &&
+        selectedMessages.first.messageId == message.messageId) {
+      clearSelectedMessages();
+      return;
+    }
     if (!(message.sender ?? true)) {
       return;
     }
@@ -914,10 +966,37 @@ class ChatController extends GetxController {
     } else {
       selectedMessages.removeWhere((m) => m.messageId == message.messageId);
     }
+    update(['chat']);
   }
 
   void clearSelectedMessages() {
     selectedMessages.value = [];
+    update(['chat']);
+  }
+
+  /// choose reacion
+  void addReaction({required String emoji, required Message message}) async {
+    final user = await SecureStorage.getToken();
+    List<Reactions> reactions = message.reactions ?? [];
+    int index = reactions.indexWhere((e) => e.userId == user.uid);
+    if (index != -1) {
+      reactions[index] =
+          (Reactions(emoji: emoji, name: user.name, userId: user.uid));
+    } else {
+      reactions.add(Reactions(emoji: emoji, name: user.name, userId: user.uid));
+    }
+    message.reactions = reactions;
+    update([message.localId ?? '']);
+    print('while reacting --> ${message.toJson()}');
+    addMessageToChannel(
+      data: {
+        "message_type": "update_reaction",
+        "message_id": message.messageId ?? '',
+        "reaction": emoji
+      },
+      //  message: message.toJson()
+    );
+    clearSelectedMessages();
   }
 
   void getCurrentLocation() async {

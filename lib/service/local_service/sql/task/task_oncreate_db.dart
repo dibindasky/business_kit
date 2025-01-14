@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:bizkit/module/task/domain/model/chat/current_location/current_location_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/file/file_model.dart';
+import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/module/task/domain/model/dashboard/get_recent_tasks_responce/get_recent_tasks_responce.dart';
 import 'package:bizkit/module/task/domain/model/quick_task/quick_tasks_responce/assigned_to.dart';
 import 'package:bizkit/module/task/domain/model/quick_task/quick_tasks_responce/quick_tasks.dart';
@@ -40,6 +41,7 @@ class TaskSql {
   static const taskMessagePoll = 'task_message_poll';
   static const taskMessagePollAnswer = 'task_message_poll_answer';
   static const taskMessagePollSupporters = 'task_message_poll_supporters';
+  static const taskMessageReactions = 'task_message_reactions';
 
   // Quick Task
   static const quickTasksTable = 'quick_tasks';
@@ -67,6 +69,7 @@ class TaskSql {
       await db.execute(_currentLocationMessageTableCreation);
       await db.execute(_taskMessagePollAnswersTableCreation);
       await db.execute(_taskMessagePollSupportersTableCreation);
+      await db.execute(_taskMessageReactionsTableCreation);
     } catch (e) {
       log('onCreate ==> ${e.toString()}');
     }
@@ -382,6 +385,22 @@ class TaskSql {
      ${Supporter.colMessageId} TEXT,
      ${Supporter.colUserId} TEXT,
      ${Supporter.colAnswerId} TEXT
+   )
+  ''';
+
+  /// Table for [Reactions]
+  static const String _taskMessageReactionsTableCreation = '''
+   CREATE TABLE IF NOT EXISTS $taskMessageReactions(
+     ${Reactions.colLocalDbId} INTEGER PRIMARY KEY AUTOINCREMENT,
+     ${Reactions.colLocalId} TEXT,
+     ${Reactions.colEmoji} TEXT,
+     ${Reactions.colUserId} TEXT,
+     ${Reactions.colUserName} TEXT,
+     ${Reactions.colReactedTime} TEXT,
+     ${Reactions.colProfilePicture} TEXT,
+     ${Reactions.colTaskId} TEXT,
+     ${Reactions.colMessageId} TEXT,
+     ${Reactions.colCurrentUserId} TEXT
    )
   ''';
 

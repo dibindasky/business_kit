@@ -36,7 +36,7 @@ class WebSocketService {
         if (this.onErrors != null) {
           this.onErrors!(error);
         }
-        _handleConnectionError();
+        // _handleConnectionError();
       },
       onDone: () {
         // log('WebSocket connection closed.');
