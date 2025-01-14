@@ -139,6 +139,7 @@ class _ConnectionRequestsTabState extends State<ConnectionRequestsTab> {
                                 if (internetConnectinController
                                     .isConnectedToInternet.value) {
                                   showConfirmationDialog(
+                                    title: "Connection Request",
                                     context,
                                     heading:
                                         'Are you sure do you want to reject this connection request',

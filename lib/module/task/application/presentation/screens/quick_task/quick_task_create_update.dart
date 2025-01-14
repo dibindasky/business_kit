@@ -138,7 +138,7 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                           adjustHieght(3.h),
                           ContainerTextFieldDummy(
                               text: 'Assign to',
-                              suffixIcon: Icons.arrow_right,
+                              suffixIcon: Icons.arrow_drop_down,
                               onTap: () {
                                 showModalBottomSheet(
                                   constraints:

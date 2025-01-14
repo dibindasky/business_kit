@@ -407,14 +407,22 @@ class NADCreateAndUpdateDialog extends StatelessWidget {
                 .displaySmall
                 ?.copyWith(fontSize: 14),
           ),
-          IconButton(
-            onPressed: () {
+          GestureDetector(
+            onTap: () {
               taskController.nexActiondateDescriptionController.clear();
               taskController.nextActionDate.value = '';
-              Navigator.pop(context);
+              GoRouter.of(context).pop();
             },
-            icon: const Icon(Icons.close),
-          ),
+            child: const CircleAvatar(
+              radius: 18,
+              backgroundColor: kblack,
+              child: Icon(
+                Icons.close,
+                color: kwhite,
+                size: 17,
+              ),
+            ),
+          )
         ],
       ),
       content: Form(

@@ -239,8 +239,6 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                                                                     '',
                                                             status: 'accepted'),
                                                     context: context);
-                                                GoRouter.of(context)
-                                                    .pop(context);
                                               },
                                             );
                                           } else {
@@ -285,7 +283,6 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                                                                     '',
                                                             status: 'rejected'),
                                                     context: context);
-                                                Navigator.pop(context);
                                               },
                                             );
                                           } else {

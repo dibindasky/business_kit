@@ -18,6 +18,7 @@ import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class TaskFolderSection extends StatelessWidget {
   TaskFolderSection(
@@ -93,7 +94,7 @@ class TaskFolderSection extends StatelessWidget {
           position: PopupMenuPosition.under,
           enabled: internetConnectinController.isConnectedToInternet.value,
           onSelected: (value) {
-            if (value == 'Add New Task to Folder') {
+            if (value == 'Add Task to Folder') {
               taskcontroller.searchTasks();
               showTaskSelectionBottomSheet(context, folderId, '', false);
             } else if (value == 'Edit folder name') {
@@ -105,6 +106,7 @@ class TaskFolderSection extends StatelessWidget {
           icon: const Icon(
             Icons.more_vert,
           ),
+          // elevation: 0,
           itemBuilder: (context) {
             return [
               // const PopupMenuItem<String>(
@@ -115,9 +117,9 @@ class TaskFolderSection extends StatelessWidget {
               //   ),
               // ),
               const PopupMenuItem<String>(
-                value: 'Add New Task to Folder',
+                value: 'Add Task to Folder',
                 child: Text(
-                  'Add New Task to Folder',
+                  'Add task to folder',
                   style: TextStyle(color: kblack),
                 ),
               ),
@@ -131,7 +133,7 @@ class TaskFolderSection extends StatelessWidget {
               PopupMenuItem<String>(
                 value: 'Delete Folder',
                 child: const Text(
-                  'Delete Folder',
+                  'Delete folder',
                   style: TextStyle(color: kblack),
                 ),
                 onTap: () {
@@ -179,7 +181,7 @@ void showTaskSelectionBottomSheet(
   final folderController = Get.find<TaskFolderController>();
   final internetConnectinController = Get.find<InternetConnectionController>();
   taskController.selectedTasks.clear();
-
+  taskController.taskSearchController.clear();
   showModalBottomSheet(
     enableDrag: true,
     context: context,
@@ -204,13 +206,22 @@ void showTaskSelectionBottomSheet(
                     style: Theme.of(context)
                         .textTheme
                         .displaySmall
-                        ?.copyWith(fontSize: 14),
+                        ?.copyWith(fontSize: 15),
                   ),
-                  IconButton(
-                      onPressed: () {
-                        Navigator.of(context).pop(context);
-                      },
-                      icon: const Icon(Icons.close))
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                    },
+                    child: const CircleAvatar(
+                      radius: 18,
+                      backgroundColor: kblack,
+                      child: Icon(
+                        Icons.close,
+                        color: kwhite,
+                        size: 17,
+                      ),
+                    ),
+                  )
                 ],
               ),
             ),
@@ -227,7 +238,7 @@ void showTaskSelectionBottomSheet(
                 fillColor: textFieldFillColr,
                 suffixIcon: IconButton(
                   onPressed: () {},
-                  icon: const Icon(Icons.search, color: neonShade),
+                  icon: const Icon(Icons.search),
                 ),
               ),
             ),
@@ -289,7 +300,7 @@ void showTaskSelectionBottomSheet(
                         } else {
                           return Padding(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 2),
+                                horizontal: 10, vertical: 0),
                             child: Card(
                               elevation: 1,
                               child: ListTile(

@@ -1,3 +1,4 @@
+import 'package:bizkit/core/routes/route_generator.dart';
 import 'package:bizkit/module/task/application/controller/generate_report/generate_report.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -5,6 +6,7 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
@@ -37,7 +39,7 @@ class DateContainer extends StatelessWidget {
                     builder: (BuildContext context) {
                       return SizedBox(
                         width: double.infinity,
-                        height: khieght * 0.6,
+                        height: khieght * 0.5,
                         child: SfDateRangePicker(
                             backgroundColor:
                                 Theme.of(context).scaffoldBackgroundColor,
@@ -45,12 +47,12 @@ class DateContainer extends StatelessWidget {
                               controllerr.selectedRange = null;
                               controller.fromDate.text = '';
                               controller.toDate.text = '';
-                              Navigator.of(context).pop();
+                              GoRouter.of(context).pop(context);
                             },
                             cancelText: 'Cancel',
                             confirmText: 'Ok',
                             onSubmit: (p0) {
-                              Navigator.of(context).pop();
+                              GoRouter.of(context).pop(context);
                               controllerr.selectedRange = null;
                             },
                             showActionButtons: true,

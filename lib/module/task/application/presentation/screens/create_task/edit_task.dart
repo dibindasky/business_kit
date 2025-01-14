@@ -195,8 +195,8 @@ class ScreenEditTask extends StatelessWidget {
                           adjustHieght(15.h),
                           Center(
                             child: EventButton(
-                              color:
-                                  const LinearGradient(colors: [kneon, kneon]),
+                              textColr: kwhite,
+                              color: neonNewLinearGradient,
                               width: 300.w,
                               text: 'Edit Task',
                               onTap: () {
@@ -227,7 +227,9 @@ class ScreenEditTask extends StatelessWidget {
                   BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
                     child: const Center(
-                      child: CircularProgressIndicator(),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 3,
+                      ),
                     ),
                   ),
               ],
