@@ -27,7 +27,7 @@ class ChatBubble extends StatelessWidget {
     return GetBuilder<ChatController>(
       id: message.localId ?? "",
       builder: (controller) {
-        final selected = controller.selectedMessages
+        bool selected = controller.selectedMessages
                 .indexWhere((t) => t.messageId == this.message.messageId) !=
             -1;
         print('building chat message');
@@ -60,7 +60,7 @@ class ChatBubble extends StatelessWidget {
           ),
         ];
         return ColoredBox(
-          color: selected?kneon:knill,
+          color: selected ? kneon : knill,
           child: Align(
             alignment:
                 message.sender ? Alignment.centerRight : Alignment.centerLeft,
@@ -82,6 +82,9 @@ class ChatBubble extends StatelessWidget {
                     }
                   },
                   child: Obx(() {
+                    selected = controller.selectedMessages.indexWhere(
+                            (t) => t.messageId == this.message.messageId) !=
+                        -1;
                     return MessageWithReactions(
                       message: this.message,
                       sender: message.sender,
