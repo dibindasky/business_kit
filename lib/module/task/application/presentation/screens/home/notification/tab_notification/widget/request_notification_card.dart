@@ -1,6 +1,8 @@
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
+import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/home/notification/send_and_received_req/widget/request_dicline_dailog.dart';
 import 'package:bizkit/module/task/application/presentation/screens/home/notification/send_and_received_req/widget/request_mark_dailog.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -33,6 +35,7 @@ class NotificationRequestCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final internetConnectinController =
         Get.find<InternetConnectionController>();
+    final notificationController = Get.find<CreateTaskController>();
     return GestureDetector(
       onTap: () {
         // log('Task id ------- >>> $taskId');
@@ -120,61 +123,68 @@ class NotificationRequestCard extends StatelessWidget {
                   ],
                 ),
               ),
-              CircleAvatar(
-                radius: 17.w,
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                child: IconButton(
-                  icon: Icon(
-                    Icons.check,
-                    color: kblack,
-                    size: 19.w,
-                    weight: 800,
-                  ),
-                  color: neonShade,
-                  onPressed: () {
-                    if (internetConnectinController
-                        .isConnectedToInternet.value) {
-                      requestMarkingDailog(
-                        context,
-                        taskId: taskId,
-                      );
-                    } else {
-                      showCustomToast(
-                          message:
-                              'You must be online to accept this task. Please check your internet connection.',
-                          backgroundColor: kred);
-                    }
-                  },
-                ),
-              ),
-              adjustWidth(10.w),
-              CircleAvatar(
-                radius: 17.w,
-                backgroundColor: kred,
-                child: IconButton(
-                  icon: Icon(
-                    Icons.cancel,
-                    size: 19.w,
-                    weight: 800,
-                  ),
-                  color: const Color.fromARGB(255, 255, 169, 169),
-                  onPressed: () {
-                    if (internetConnectinController
-                        .isConnectedToInternet.value) {
-                      requestDiclineShowDailog(
-                        context,
-                        taskId: taskId,
-                        isAccepted: isAccepted,
-                      );
-                    } else {
-                      showCustomToast(
-                          message:
-                              'You must be online to rejected this task. Please check your internet connection.',
-                          backgroundColor: kred);
-                    }
-                  },
-                ),
-              ),
+              notificationController.loadingListReqSend.contains(taskId)
+                  ? const LoadingAnimation()
+                  : Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 17.w,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
+                          child: IconButton(
+                            icon: Icon(
+                              Icons.check,
+                              color: kblack,
+                              size: 19.w,
+                              weight: 800,
+                            ),
+                            color: neonShade,
+                            onPressed: () {
+                              if (internetConnectinController
+                                  .isConnectedToInternet.value) {
+                                requestMarkingDailog(
+                                  context,
+                                  taskId: taskId,
+                                );
+                              } else {
+                                showCustomToast(
+                                    message:
+                                        'You must be online to accept this task. Please check your internet connection.',
+                                    backgroundColor: kred);
+                              }
+                            },
+                          ),
+                        ),
+                        adjustWidth(10.w),
+                        CircleAvatar(
+                          radius: 17.w,
+                          backgroundColor: kred,
+                          child: IconButton(
+                            icon: Icon(
+                              Icons.cancel,
+                              size: 19.w,
+                              weight: 800,
+                            ),
+                            color: const Color.fromARGB(255, 255, 169, 169),
+                            onPressed: () {
+                              if (internetConnectinController
+                                  .isConnectedToInternet.value) {
+                                requestDiclineShowDailog(
+                                  context,
+                                  taskId: taskId,
+                                  isAccepted: isAccepted,
+                                );
+                              } else {
+                                showCustomToast(
+                                    message:
+                                        'You must be online to rejected this task. Please check your internet connection.',
+                                    backgroundColor: kred);
+                              }
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
             ],
           ),
         ),

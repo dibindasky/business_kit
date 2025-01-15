@@ -34,7 +34,7 @@ class TabNotificationItemBuilder extends StatelessWidget {
             },
             child: Column(
               children: [
-                taskController.loadingForSendRequests.value?
+                taskController.loadingForRecivedRequests.value?
                 Text('Data Syncing',style: Theme.of(context).textTheme.titleMedium ):const SizedBox( ),
                 Expanded(
                   child: ListView.separated(
