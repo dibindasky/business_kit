@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-
+import 'package:go_router/go_router.dart';
 import '../../../../../../../../../../core/routes/routes.dart';
 import '../../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../../utils/constants/constant.dart';
@@ -30,14 +29,15 @@ class UpcomingLeavesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Get.toNamed(Routes.attendenceMsLeaveRequestDetailedView, id: 22);
+        GoRouter.of(context)
+            .pushNamed(Routes.attendenceMsLeaveRequestDetailedView);
       },
       child: Card(
         elevation: 0,
         child: Container(
           width: 320.w,
           height: 185.h,
-          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          margin: const EdgeInsets.symmetric(horizontal: 1),
           decoration: BoxDecoration(
             borderRadius: kBorderRadius15,
           ),
@@ -62,12 +62,18 @@ class UpcomingLeavesCard extends StatelessWidget {
                         children: [
                           Text(
                             employeeName,
-                            style: Theme.of(context).textTheme.displayMedium,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayMedium
+                                ?.copyWith(fontSize: 13),
                           ),
                           adjustHieght(3.h),
                           Text(
                             date,
-                            style: Theme.of(context).textTheme.displaySmall,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(fontSize: 10),
                           ),
                           adjustHieght(1.h),
                           Text(
@@ -75,7 +81,7 @@ class UpcomingLeavesCard extends StatelessWidget {
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall
-                                ?.copyWith(fontSize: 11),
+                                ?.copyWith(fontSize: 10),
                           ),
                         ],
                       ),
@@ -98,7 +104,10 @@ class UpcomingLeavesCard extends StatelessWidget {
                     children: [
                       Text(
                         'Applied Days',
-                        style: Theme.of(context).textTheme.displaySmall,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 11),
                       ),
                       adjustHieght(6.h),
                       Text(
@@ -115,7 +124,10 @@ class UpcomingLeavesCard extends StatelessWidget {
                     children: [
                       Text(
                         'Leave Balance',
-                        style: Theme.of(context).textTheme.displaySmall,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 11),
                       ),
                       adjustHieght(6.h),
                       Text(
@@ -132,7 +144,10 @@ class UpcomingLeavesCard extends StatelessWidget {
                     children: [
                       Text(
                         'Last Leave',
-                        style: Theme.of(context).textTheme.displaySmall,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 11),
                       ),
                       adjustHieght(6.h),
                       Text(
@@ -146,43 +161,47 @@ class UpcomingLeavesCard extends StatelessWidget {
                   ),
                 ],
               ),
-              adjustHieght(12.h),
+              adjustHieght(6.h),
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.symmetric(vertical: 7),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     GestureDetector(
                       onTap: () {},
-                      child: Container(
-                        width: 135.w,
-                        height: 33.h,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: neonShade),
-                          borderRadius: kBorderRadius5,
-                        ),
-                        child: Center(
-                          child: Text(
-                            'Decline',
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(color: neonShade),
+                      child: Expanded(
+                        child: Container(
+                          width: 135.w,
+                          height: 33.h,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: neonShade),
+                            borderRadius: kBorderRadius5,
+                          ),
+                          child: Center(
+                            child: Text(
+                              'Decline',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: neonShade),
+                            ),
                           ),
                         ),
                       ),
                     ),
                     GestureDetector(
                       onTap: () {},
-                      child: Container(
-                        width: 135.w,
-                        height: 33.h,
-                        decoration: BoxDecoration(
-                            color: neonShade, borderRadius: kBorderRadius5),
-                        child: Center(
-                          child: Text(
-                            'Approve',
-                            style: Theme.of(context).textTheme.displaySmall,
+                      child: Expanded(
+                        child: Container(
+                          width: 135.w,
+                          height: 33.h,
+                          decoration: BoxDecoration(
+                              color: neonShade, borderRadius: kBorderRadius5),
+                          child: Center(
+                            child: Text(
+                              'Approve',
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
                           ),
                         ),
                       ),

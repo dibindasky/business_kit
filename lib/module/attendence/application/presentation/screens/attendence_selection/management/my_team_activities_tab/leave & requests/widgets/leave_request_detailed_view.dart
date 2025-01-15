@@ -23,24 +23,27 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Leave Type',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(fontSize: 13),
                     ),
                     adjustHieght(10.h),
-                    Container(
-                      width: 320.w,
-                      height: 50.h,
-                      decoration: BoxDecoration(
-                        color: lightColr,
-                        borderRadius: kBorderRadius5,
-                      ),
-                      child: const Padding(
-                        padding: EdgeInsets.all(12.0),
-                        child: Text('Sick Leave'),
+                    Card(
+                      elevation: 0,
+                      child: Container(
+                        width: 320.w,
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          borderRadius: kBorderRadius5,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Text('Sick Leave',
+                              style: Theme.of(context).textTheme.displaySmall),
+                        ),
                       ),
                     ),
                   ],
@@ -49,55 +52,79 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Date',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(fontSize: 13),
                     ),
                     adjustHieght(10.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Container(
-                          width: 140.w,
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            color: lightColr,
-                            borderRadius: kBorderRadius5,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 12),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Text('From :'),
-                                adjustHieght(4.h),
-                                const Text('14-06-24'),
-                              ],
+                        Card(
+                          elevation: 0,
+                          child: Container(
+                            width: 140.w,
+                            height: 50.h,
+                            decoration: BoxDecoration(
+                              borderRadius: kBorderRadius5,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'From :',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                  adjustHieght(4.h),
+                                  Text(
+                                    '14-06-24',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                         adjustWidth(10.w),
-                        Container(
-                          width: 140.w,
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            color: lightColr,
-                            borderRadius: kBorderRadius5,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 12),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Text('To :'),
-                                adjustHieght(4.h),
-                                const Text('17-06-24'),
-                              ],
+                        Card(
+                          elevation: 0,
+                          child: Container(
+                            width: 140.w,
+                            height: 50.h,
+                            decoration: BoxDecoration(
+                              borderRadius: kBorderRadius5,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'To :',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                  adjustHieght(4.h),
+                                  Text(
+                                    '17-06-24',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -107,24 +134,29 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Reason',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                          ),
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(fontSize: 13),
                         ),
                         adjustHieght(10.h),
-                        Container(
-                          width: 320.w,
-                          height: 90.h,
-                          decoration: BoxDecoration(
-                            color: lightColr,
-                            borderRadius: kBorderRadius5,
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.all(12.0),
-                            child: Text('Getting Operated for sinusitis.'),
+                        Card(
+                          elevation: 0,
+                          child: Container(
+                            width: 320.w,
+                            height: 90.h,
+                            decoration: BoxDecoration(
+                              borderRadius: kBorderRadius5,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: Text(
+                                'Getting Operated for sinusitis.',
+                                style: Theme.of(context).textTheme.displaySmall,
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -135,59 +167,76 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Attachments :'),
+                    Text(
+                      'Attachments :',
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(fontSize: 13),
+                    ),
                     adjustHieght(10.h),
                     Row(
                       children: [
-                        Container(
-                          width: 75.w,
-                          height: 79.h,
-                          decoration: BoxDecoration(
-                            borderRadius: kBorderRadius5,
-                            color: lightColr,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                attendenceSolidPdfImg,
-                                width: 35.w,
-                                height: 35.h,
-                              ),
-                              adjustWidth(5.h),
-                              const Text(
-                                textAlign: TextAlign.center,
-                                'Medical position.pdf',
-                                style: TextStyle(fontSize: 9),
-                              )
-                            ],
+                        Card(
+                          elevation: 0,
+                          child: Container(
+                            width: 75.w,
+                            height: 79.h,
+                            decoration: BoxDecoration(
+                              borderRadius: kBorderRadius5,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  attendenceSolidPdfImg,
+                                  color: kneonDark,
+                                  width: 30.w,
+                                  height: 30.h,
+                                ),
+                                adjustWidth(5.h),
+                                Text(
+                                  textAlign: TextAlign.center,
+                                  'Medical position.pdf',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 10),
+                                )
+                              ],
+                            ),
                           ),
                         ),
                         adjustWidth(10.h),
-                        Container(
-                          width: 75.w,
-                          height: 79.h,
-                          decoration: BoxDecoration(
-                            color: lightColr,
-                            borderRadius: kBorderRadius5,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                attendenceMedicalBillImg,
-                                width: 45.w,
-                                height: 45.h,
-                              ),
-                              adjustWidth(5.h),
-                              const Text(
-                                maxLines: 2,
-                                softWrap: true,
-                                textAlign: TextAlign.center,
-                                'Medical bill.JPG',
-                                style: TextStyle(fontSize: 10),
-                              )
-                            ],
+                        Card(
+                          elevation: 0,
+                          child: Container(
+                            width: 75.w,
+                            height: 79.h,
+                            decoration: BoxDecoration(
+                              borderRadius: kBorderRadius5,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  attendenceMedicalBillImg,
+                                  width: 45.w,
+                                  height: 45.h,
+                                ),
+                                adjustWidth(5.h),
+                                Text(
+                                  maxLines: 2,
+                                  softWrap: true,
+                                  textAlign: TextAlign.center,
+                                  'Medical bill.JPG',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 10),
+                                )
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -195,12 +244,12 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                   ],
                 ),
                 adjustHieght(35.h),
-                const Text(
+                Text(
                   'Leave History',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
+                  style: Theme.of(context)
+                      .textTheme
+                      .displayMedium
+                      ?.copyWith(fontSize: 13),
                 ),
                 adjustHieght(15.h),
                 SizedBox(
@@ -209,83 +258,93 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                     separatorBuilder: (context, index) => kHeight10,
                     itemCount: 12,
                     shrinkWrap: true,
-                    itemBuilder: (context, index) => Container(
-                      width: 390.w,
-                      height: 130.h,
-                      decoration: BoxDecoration(
-                        borderRadius: kBorderRadius10,
-                        color: lightColr,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
+                    itemBuilder: (context, index) => Card(
+                      elevation: 0,
+                      child: Container(
+                        width: 390.w,
+                        height: 130.h,
+                        decoration: BoxDecoration(
+                          borderRadius: kBorderRadius10,
+                          // color: lightColr,
+                        ),
                         child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Column(
-                            // mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text('Date'),
-                                  Text(
-                                    'Pendings',
-                                    style: TextStyle(color: kyellow),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 0,
+                            horizontal: 5,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text('Date',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall),
+                                    Text('Pendings',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kyellow)),
+                                  ],
+                                ),
+                                adjustHieght(15.h),
+                                Text('06 Dec 2023 - 09 Dec 2023',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayMedium
+                                        ?.copyWith(fontSize: 13)),
+                                adjustHieght(10.h),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 45),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text('Apply Days',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(fontSize: 11)),
+                                      Text('Approved by',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(fontSize: 11)),
+                                    ],
                                   ),
-                                ],
-                              ),
-                              adjustHieght(10.h),
-                              const Text(
-                                '06 Dec 2023 - 09 Dec 2023',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.bold, fontSize: 15),
-                              ),
-                              adjustHieght(7.h),
-                              const Padding(
-                                padding: EdgeInsets.only(right: 45),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      'Apply Days',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w300,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                    Text(
-                                      'Approved by',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w300,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ],
                                 ),
-                              ),
-                              adjustHieght(7.h),
-                              const Padding(
-                                padding: EdgeInsets.only(right: 45),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      '3 Days',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                    Text(
-                                      'Arun',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  ],
+                                adjustHieght(8.h),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 45),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        '3 Days',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(fontSize: 12),
+                                      ),
+                                      Text(
+                                        'Arun',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(fontSize: 12),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),

@@ -26,15 +26,15 @@ class ClocksContainerWidget extends StatelessWidget {
           ? Card(
               elevation: 0,
               child: SizedBox(
-                width: 100.w,
-                height: 90.h,
+                width: 90.w,
+                height: 80.h,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Image.asset(
                       imageUrl,
                       width: 35,
-                      height: 40,
+                      height: 30,
                       color: kblack,
                     ),
                     adjustHieght(8.h),
@@ -60,15 +60,15 @@ class ClocksContainerWidget extends StatelessWidget {
               child: Card(
                 elevation: 0,
                 child: SizedBox(
-                  width: 100.w,
-                  height: 90.h,
+                  width: 90.w,
+                  height: 80.h,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Image.asset(
                         imageUrl,
                         width: 35,
-                        height: 40,
+                        height: 30,
                         color: kblack,
                       ),
                       adjustHieght(8.h),
@@ -97,15 +97,15 @@ class ClocksContainerWidget extends StatelessWidget {
         child: Card(
           elevation: 0,
           child: SizedBox(
-            width: 100.w,
-            height: 90.h,
+            width: 90.w,
+            height: 80.h,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset(
                   imageUrl,
                   width: 35,
-                  height: 40,
+                  height: 30,
                   color: kblack,
                 ),
                 adjustHieght(8.h),
@@ -114,8 +114,9 @@ class ClocksContainerWidget extends StatelessWidget {
                   style: Theme.of(context)
                       .textTheme
                       .displayMedium
-                      ?.copyWith(fontSize: 14.sp),
+                      ?.copyWith(fontSize: 12.sp),
                 ),
+                adjustHieght(2.h),
                 Text(
                   text2,
                   style: Theme.of(context)

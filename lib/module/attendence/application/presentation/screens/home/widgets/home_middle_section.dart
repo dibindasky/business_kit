@@ -48,14 +48,13 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                   style: Theme.of(context)
                       .textTheme
                       .displayMedium
-                      ?.copyWith(fontSize: 40.sp)),
+                      ?.copyWith(fontSize: 30.sp)),
             ),
             adjustHieght(8.h),
             Center(
               child: Text(date,
                   style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                        fontSize: 13.sp,
-                        color: Theme.of(context).colorScheme.secondary,
+                        fontSize: 12.sp,
                       )),
             ),
             adjustHieght(19.h),
@@ -65,8 +64,8 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                 FadeIn(
                   animate: true,
                   child: AttendenceHSThreeCard(
-                    width: 80,
-                    height: 80,
+                    width: 75,
+                    height: 75,
                     imageUrl: attendenceBreakBtn,
                     onTap: () {
                       showBreakDialog(context: context);
@@ -76,8 +75,8 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                 FadeIn(
                   animate: true,
                   child: AttendenceHSThreeCard(
-                    width: 130,
-                    height: 130,
+                    width: 110,
+                    height: 110,
                     imageUrl: controller.clockIn.value
                         ? attendenceClockInBtn
                         : attendenceClockOutBtn,
@@ -96,8 +95,8 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                 FadeIn(
                   animate: true,
                   child: AttendenceHSThreeCard(
-                    width: 80,
-                    height: 80,
+                    width: 75,
+                    height: 75,
                     imageUrl: attendenceLeaveBtn,
                     onTap: () {},
                   ),
@@ -108,8 +107,8 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(
-                  Iconsax.location5,
-                  size: 21,
+                  Icons.location_on,
+                  size: 20,
                 ),
                 adjustWidth(5.w),
                 Text('Zikrabyte Technologies',
@@ -118,7 +117,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
             ),
             adjustHieght(19.h),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 ClocksContainerWidget(
                   attendenceHomeConroller: controller,

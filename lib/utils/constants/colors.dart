@@ -108,7 +108,7 @@ LinearGradient neonNewLinearGradient = const LinearGradient(
 LinearGradient neonShadeLinearGradient = const LinearGradient(
   colors: [
     Color.fromRGBO(5, 202, 173, 1),
-    Color.fromRGBO(43, 89, 115, 1),
+    Color.fromRGBO(42, 90, 118, 1),
   ],
   begin: Alignment.centerLeft,
   end: Alignment.centerRight,

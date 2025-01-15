@@ -48,17 +48,18 @@ showConfirmationDialog(
                 // const SizedBox(width: 30),
                 adjustWidth(15),
                 Expanded(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: kblack,
-                      // padding: const EdgeInsets.symmetric(horizontal: 40),
-                    ),
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                        backgroundColor: knill, overlayColor: knill
+
+                        // padding: const EdgeInsets.symmetric(horizontal: 40),
+                        ),
                     onPressed: () {
                       GoRouter.of(context).pop();
                     },
                     child: Text(
                       'Cancel',
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ),
                 ),
@@ -66,16 +67,17 @@ showConfirmationDialog(
                 Expanded(
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: kblack,
-                      // padding: const EdgeInsets.symmetric(horizontal: 40),
-                    ),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        overlayColor: knill
+                        // padding: const EdgeInsets.symmetric(horizontal: 40),
+                        ),
                     onPressed: () {
                       onPressed?.call(); // Invoke onPressed function
                       GoRouter.of(context).pop(false);
                     },
                     child: Text(
                       actionButton ?? '',
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ),
                 ),
