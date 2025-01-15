@@ -63,6 +63,7 @@ class NotoficationBuilder extends StatelessWidget {
                               notificationController.taskNotification.length,
                           itemBuilder: (context, index) {
                             return NotificationCard(
+                              type: notificationController.taskNotification[index].notificationType,
                               taskTitle: notificationController
                                   .taskNotification[index].taskTitle,
                               title: notificationController

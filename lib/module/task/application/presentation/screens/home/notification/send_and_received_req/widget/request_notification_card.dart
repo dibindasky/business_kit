@@ -1,8 +1,11 @@
+import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/home/notification/send_and_received_req/widget/request_dicline_dailog.dart';
 import 'package:bizkit/module/task/application/presentation/screens/home/notification/send_and_received_req/widget/request_mark_dailog.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class NotificationRequestCard extends StatelessWidget {
   const NotificationRequestCard(
@@ -28,6 +31,7 @@ class NotificationRequestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final notificationController=Get.find<CreateTaskController>(); 
     return GestureDetector(
       onTap: () {
         // log('Task id ------- >>> $taskId');
@@ -109,44 +113,50 @@ class NotificationRequestCard extends StatelessWidget {
                   ],
                 ),
               ),
-              CircleAvatar(
-                radius: 17.w,
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                child: IconButton(
-                  icon: Icon(
-                    Icons.check,
-                    color: kblack,
-                    size: 19.w,
-                    weight: 800,
+              notificationController.loadingListReqSend.contains(taskId)?
+             const LoadingAnimation():
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 17.w,
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    child: IconButton(
+                      icon: Icon(
+                        Icons.check,
+                        color: kblack,
+                        size: 19.w,
+                        weight: 800,
+                      ),
+                      color: neonShade,
+                      onPressed: () {
+                        requestMarkingDailog(
+                          context,
+                          taskId: taskId,
+                        );
+                      },
+                    ),
                   ),
-                  color: neonShade,
-                  onPressed: () {
-                    requestMarkingDailog(
-                      context,
-                      taskId: taskId,
-                    );
-                  },
-                ),
-              ),
-              adjustWidth(10.w),
-              CircleAvatar(
-                radius: 17.w,
-                backgroundColor: kred,
-                child: IconButton(
-                  icon: Icon(
-                    Icons.cancel,
-                    size: 19.w,
-                    weight: 800,
+                  adjustWidth(10.w),
+                  CircleAvatar(
+                    radius: 17.w,
+                    backgroundColor: kred,
+                    child: IconButton(  
+                      icon: Icon(
+                        Icons.cancel,
+                        size: 19.w,
+                        weight: 800,
+                      ),
+                      color: const Color.fromARGB(255, 255, 169, 169),
+                      onPressed: () {
+                        requestDiclineShowDailog(
+                          context,
+                          taskId: taskId,
+                          isAccepted: isAccepted,
+                        );
+                      },
+                    ),
                   ),
-                  color: const Color.fromARGB(255, 255, 169, 169),
-                  onPressed: () {
-                    requestDiclineShowDailog(
-                      context,
-                      taskId: taskId,
-                      isAccepted: isAccepted,
-                    );
-                  },
-                ),
+                ],
               ),
             ],
           ),
