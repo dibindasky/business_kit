@@ -118,6 +118,8 @@ class BusinesDetailsController extends GetxController {
     isLoading.value = true;
     final cardController = Get.find<CardController>();
     BusinessDetialInitial businessInitial = BusinessDetialInitial(
+      businessCategory: businessCategory.text,
+      designation: companyDesignation.text,
       businessEmail: companyEmail.text,
       bussinessPhone: businessPhoneNumbers,
       businessName: businessName.text,

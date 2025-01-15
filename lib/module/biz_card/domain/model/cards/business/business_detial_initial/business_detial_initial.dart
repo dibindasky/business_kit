@@ -18,6 +18,10 @@ class BusinessDetialInitial {
   String? businessDetailsId;
   @JsonKey(name: 'company_story')
   String? companyStory;
+  @JsonKey(name: 'business_category')
+  String? businessCategory; // New field
+  @JsonKey(name: 'designation')
+  String? designation; // New field
 
   BusinessDetialInitial({
     this.websiteLink,
@@ -27,6 +31,8 @@ class BusinessDetialInitial {
     this.businessDetailsId,
     this.companyName,
     this.companyStory,
+    this.businessCategory, // Initialize new field
+    this.designation, // Initialize new field
   });
 
   factory BusinessDetialInitial.fromJson(Map<String, dynamic> json) {
