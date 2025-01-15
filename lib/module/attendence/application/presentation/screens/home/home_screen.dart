@@ -34,15 +34,16 @@ class AttendenceHomeScreen extends StatelessWidget {
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
-                            ?.copyWith(fontSize: 16.sp),
+                            ?.copyWith(fontSize: 14.sp),
                       ),
-                      adjustHieght(5.h),
+                      adjustHieght(3.h),
                       Text('Yesterday',
                           style: Theme.of(context)
                               .textTheme
                               .displaySmall
                               ?.copyWith(
                                 color: kGreyNormal,
+                                fontSize: 11.sp,
                               )),
                     ],
                   ),
@@ -51,7 +52,7 @@ class AttendenceHomeScreen extends StatelessWidget {
                 SizedBox(
                   height: 350.h,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    padding: const EdgeInsets.only(top: 5, bottom: 10),
                     child: ListView.separated(
                         shrinkWrap: true,
                         itemBuilder: (context, index) {

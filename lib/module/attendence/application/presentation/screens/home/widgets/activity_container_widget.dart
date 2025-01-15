@@ -24,7 +24,7 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
     required this.trailingTime,
     required this.trailingStatus,
     required this.color,
-    this.height = 78,
+    this.height = 65,
     this.width = 200,
   });
 
@@ -40,7 +40,7 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
           borderRadius: kBorderRadius20,
         ),
         child: Padding(
-          padding: const EdgeInsets.only(left: 10.0, right: 10.0),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -64,13 +64,14 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
                           style: Theme.of(context)
                               .textTheme
                               .displaySmall
-                              ?.copyWith(fontSize: 15.sp)),
+                              ?.copyWith(fontSize: 14.sp)),
+                      adjustHieght(3.h),
                       Text(
                         subTitle,
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
-                            ?.copyWith(fontSize: 11.sp, color: kGreyNormal),
+                            ?.copyWith(color: kGreyNormal),
                       ),
                     ],
                   ),
@@ -84,6 +85,7 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
                           .textTheme
                           .displaySmall
                           ?.copyWith(fontSize: 14.sp)),
+                  adjustHieght(3.h),
                   Text(
                     trailingStatus,
                     style: Theme.of(context)

@@ -26,7 +26,7 @@ class TabsSection extends StatelessWidget {
           labelStyle: Theme.of(context).textTheme.bodySmall?.copyWith(),
           indicator: BoxDecoration(
             color: kblack,
-            gradient: neonNewLinearGradient,
+            gradient: neonShadeLinearGradient,
             borderRadius: const BorderRadius.all(
               Radius.circular(5),
             ),

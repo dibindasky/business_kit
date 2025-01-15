@@ -23,11 +23,13 @@ class AttedenceMsLeavesAndRequestsTabsSection extends StatelessWidget {
 
           unselectedLabelColor: kgrey,
 
-          labelStyle: Theme.of(context).textTheme.bodySmall,
-          unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
+          labelStyle:
+              Theme.of(context).textTheme.displayMedium?.copyWith(fontSize: 12),
+          unselectedLabelStyle:
+              Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 12),
           indicator: BoxDecoration(
-            color: neonShade,
-            gradient: neonNewLinearGradient,
+            color: Theme.of(context).colorScheme.primary,
+            // gradient: neonNewLinearGradient,
             borderRadius: const BorderRadius.all(
               Radius.circular(8),
             ),
