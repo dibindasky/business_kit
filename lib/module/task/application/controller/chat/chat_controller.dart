@@ -223,7 +223,7 @@ class ChatController extends GetxController {
             taskId: chatTaskId,
             isLoadMore: false,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
-                ?.map((e) => Reactions.fromJson(e))
+                ?.map((e) => Reactions.fromJson(e,uid))
                 .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
@@ -269,7 +269,7 @@ class ChatController extends GetxController {
             messageType: 'file',
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
-                ?.map((e) => Reactions.fromJson(e))
+                ?.map((e) => Reactions.fromJson(e,uid))
                 .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
@@ -309,7 +309,7 @@ class ChatController extends GetxController {
             messageType: m.messageType,
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
-                ?.map((e) => Reactions.fromJson(e))
+                ?.map((e) => Reactions.fromJson(e,uid))
                 .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
@@ -350,7 +350,7 @@ class ChatController extends GetxController {
             messageType: m.messageType,
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
-                ?.map((e) => Reactions.fromJson(e))
+                ?.map((e) => Reactions.fromJson(e,uid))
                 .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
@@ -389,7 +389,7 @@ class ChatController extends GetxController {
             messageType: m.messageType,
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
-                ?.map((e) => Reactions.fromJson(e))
+                ?.map((e) => Reactions.fromJson(e,uid))
                 .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
@@ -428,7 +428,7 @@ class ChatController extends GetxController {
             messageType: m.messageType,
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
-                ?.map((e) => Reactions.fromJson(e))
+                ?.map((e) => Reactions.fromJson(e,uid))
                 .toList(),
             timestamp: m.timestamp);
         if (fromSend) {
@@ -980,14 +980,14 @@ class ChatController extends GetxController {
     List<Reactions> reactions = message.reactions ?? [];
     int index = reactions.indexWhere((e) => e.userId == user.uid);
     if (index != -1) {
-      reactions[index] =
-          (Reactions(emoji: emoji, name: user.name, userId: user.uid));
+      reactions[index] = (Reactions(
+          emoji: emoji, name: user.name, userId: user.uid, myReaciton: true));
     } else {
-      reactions.add(Reactions(emoji: emoji, name: user.name, userId: user.uid));
+      reactions.add(Reactions(
+          emoji: emoji, name: user.name, userId: user.uid, myReaciton: true));
     }
     message.reactions = reactions;
     update([message.localId ?? '']);
-    print('while reacting --> ${message.toJson()}');
     addMessageToChannel(
       data: {
         "message_type": "update_reaction",
@@ -997,6 +997,19 @@ class ChatController extends GetxController {
       //  message: message.toJson()
     );
     clearSelectedMessages();
+  }
+
+  /// remove reations
+  void removeReaction({required Message message}) async {
+    List<Reactions> reactions = message.reactions ?? [];
+    reactions.removeWhere((e) => e.myReaciton);
+    message.reactions = reactions;
+    update([message.localId ?? '']);
+    addMessageToChannel(data: {
+      "message_type": "update_reaction",
+      "message_id": message.messageId,
+      "to_delete": true
+    });
   }
 
   void getCurrentLocation() async {

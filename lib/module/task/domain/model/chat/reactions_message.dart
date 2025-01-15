@@ -4,6 +4,7 @@ class Reactions {
   final String? reactedTime;
   final String? name;
   final String? profilePicture;
+  final bool myReaciton;
 
   Reactions({
     this.emoji,
@@ -11,15 +12,18 @@ class Reactions {
     this.reactedTime,
     this.name,
     this.profilePicture,
+    this.myReaciton = false,
   });
 
-  factory Reactions.fromJson(Map<String, dynamic> json) {
+  factory Reactions.fromJson(Map<String, dynamic> json, [String? uid]) {
+    final userId = json['user_id'] as String?;
     return Reactions(
       emoji: json['emogi'] as String?,
-      userId: json['user_id'] as String?,
+      userId: userId,
       reactedTime: json['reacted_time'] as String?,
       name: json['name'] as String?,
       profilePicture: json['profile_picture'] as String?,
+      myReaciton: (userId != null) && userId == uid,
     );
   }
 
