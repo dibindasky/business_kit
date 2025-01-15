@@ -1349,6 +1349,7 @@ class CreateTaskController extends GetxController {
       (success) {
         log("${success.message}");
         receivedRequests.removeWhere((data)=>data.taskId==acceptOrReject.taskId);
+           
         isAccept == true
             ? showCustomToast(
                 message: 'Task Accepted successfully',
@@ -1365,7 +1366,6 @@ class CreateTaskController extends GetxController {
       },
     );
   }
-
   
 
 

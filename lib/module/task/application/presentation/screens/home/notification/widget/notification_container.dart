@@ -9,17 +9,16 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class NotificationCard extends StatelessWidget {
-  const NotificationCard({
-    super.key,
-    this.title,
-    this.message,
-    this.assignedUsers,
-    this.createdAt,
-    this.taskId,
-    this.notificationId,
-    this.taskTitle,
-    this.type
-  });
+  const NotificationCard(
+      {super.key,
+      this.title,
+      this.message,
+      this.assignedUsers,
+      this.createdAt,
+      this.taskId,
+      this.notificationId,
+      this.taskTitle,
+      this.type});
 
   final String? title;
   final String? taskId;
@@ -42,15 +41,14 @@ class NotificationCard extends StatelessWidget {
           taskController.fetchSingleTask(
             singleTaskModel: GetSingleTaskModel(taskId: taskId),
           );
-          if(type=='new_task_assigned'){
+          if (type == 'new_task_assigned') {
             GoRouter.of(context).pushNamed(Routes.taskTabNotification);
-            
+          } else {
+            GoRouter.of(context).pushNamed(
+              Routes.taskDeail,
+              pathParameters: {"taskId": '$taskId'},
+            );
           }
-          
-          GoRouter.of(context).pushNamed(
-            Routes.taskDeail,
-            pathParameters: {"taskId": '$taskId'},
-          );
           taskNotification.clearNotification([notificationId]);
         },
         child: Dismissible(
