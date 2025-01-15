@@ -18,6 +18,8 @@ BusinessDetialInitial _$BusinessDetialInitialFromJson(
       businessDetailsId: json['business_details_id'] as String?,
       companyName: json['company_name'] as String?,
       companyStory: json['company_story'] as String?,
+      businessCategory: json['business_category'] as String?, // New field
+      designation: json['designation'] as String?, // New field
     );
 
 Map<String, dynamic> _$BusinessDetialInitialToJson(
@@ -30,4 +32,6 @@ Map<String, dynamic> _$BusinessDetialInitialToJson(
       'business_website': instance.websiteLink,
       'business_details_id': instance.businessDetailsId,
       'company_story': instance.companyStory,
+      'business_category': instance.businessCategory, // New field
+      'designation': instance.designation, // New field
     };
