@@ -12,6 +12,7 @@ import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class AddParticipentBottomSheet extends StatefulWidget {
   const AddParticipentBottomSheet({
@@ -57,11 +58,21 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                       .textTheme
                       .displaySmall
                       ?.copyWith(fontSize: 14)),
-              IconButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  icon: const Icon(Icons.close_outlined))
+              GestureDetector(
+                onTap: () {
+                  taskController.searchController.clear();
+                  GoRouter.of(context).pop();
+                },
+                child: const CircleAvatar(
+                  radius: 18,
+                  backgroundColor: kblack,
+                  child: Icon(
+                    Icons.close,
+                    color: kwhite,
+                    size: 17,
+                  ),
+                ),
+              )
             ],
           ),
           kHeight10,

@@ -127,13 +127,10 @@ class TaskStatusChangeDialog extends StatelessWidget {
                   onTap: () {
                     GoRouter.of(context).pop();
                   },
-                  child: CircleAvatar(
+                  child: const CircleAvatar(
                     radius: 20,
-                    backgroundColor: kGreyNormal.withOpacity(0.2),
-                    child: const Icon(
-                      Icons.close,
-                      size: 18,
-                    ),
+                    backgroundColor: kblack,
+                    child: Icon(Icons.close, size: 18, color: kwhite),
                   ),
                 )
               ],

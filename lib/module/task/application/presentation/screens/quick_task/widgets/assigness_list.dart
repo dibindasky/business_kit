@@ -1,5 +1,6 @@
 import 'package:bizkit/module/task/domain/model/quick_task/quick_tasks_responce/assigned_to.dart';
 import 'package:bizkit/module/task/domain/model/quick_task/quick_tasks_responce/quick_tasks.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 
@@ -26,7 +27,7 @@ class AssinessQuickTaskList extends StatelessWidget {
                 leading: CircleAvatar(
                   child: NetworkImageWithLoader(
                     item.profilePicture ?? '',
-                    errorWidget: const Icon(Icons.person),
+                    errorWidget: Image.asset(userProfileDummy),
                     radius: 50,
                   ),
                 ),

@@ -1,8 +1,10 @@
+import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/create_task/pop_up/sub_task_creation.dart';
 import 'package:bizkit/module/task/application/presentation/screens/create_task/pop_up/sub_task_detail_view.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -18,6 +20,8 @@ class SubTaskBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final internetConnectinController =
+        Get.find<InternetConnectionController>();
     final controller = Get.find<CreateTaskController>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,11 +40,21 @@ class SubTaskBuilder extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 7),
                 child: InkWell(
                   onTap: () {
-                    showDialog(
-                        context: context,
-                        builder: (context) => const SubTaskCreationCustomDialog(
-                              afterTaskCreation: false,
-                            ));
+                    if (internetConnectinController
+                        .isConnectedToInternet.value) {
+                      showDialog(
+                          context: context,
+                          builder: (context) =>
+                              const SubTaskCreationCustomDialog(
+                                afterTaskCreation: false,
+                              ));
+                    } else {
+                      showCustomToast(
+                        message:
+                            'You must be online to create a subtask. Please check your internet connection.',
+                        backgroundColor: kred,
+                      );
+                    }
                   },
                   child: Card(
                     elevation: 0,
@@ -95,8 +109,7 @@ class SubTaskBuilder extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  controller.subTasks[index].title ??
-                                      'SubTask Title',
+                                  controller.subTasks[index].title ?? '',
                                   style:
                                       Theme.of(context).textTheme.displaySmall,
                                 ),
@@ -131,11 +144,19 @@ class SubTaskBuilder extends StatelessWidget {
           alignment: Alignment.bottomRight,
           child: InkWell(
             onTap: () {
-              showDialog(
-                  context: context,
-                  builder: (context) => const SubTaskCreationCustomDialog(
-                        afterTaskCreation: false,
-                      ));
+              if (internetConnectinController.isConnectedToInternet.value) {
+                showDialog(
+                    context: context,
+                    builder: (context) => const SubTaskCreationCustomDialog(
+                          afterTaskCreation: false,
+                        ));
+              } else {
+                showCustomToast(
+                  message:
+                      'You must be online to create a subtask. Please check your internet connection.',
+                  backgroundColor: kred,
+                );
+              }
             },
             child: ClipRRect(
               borderRadius: kBorderRadius5,

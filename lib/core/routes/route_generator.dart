@@ -528,7 +528,12 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.cardCreation,
       path: Routes.cardCreation,
-      builder: (context, state) => const BizcardCreateScreen(),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const BizcardCreateScreen(),
+        );
+      },
     ),
 
     // card creation starting page

@@ -66,6 +66,9 @@ class QuickTasksAppBar extends StatelessWidget {
             adjustWidth(9.w),
             GestureDetector(
               onTap: () {
+                taskController.titleController.clear();
+                taskController.descriptionController.clear();
+                taskController.userslistNew.clear();
                 GoRouter.of(context).pushNamed(
                   Routes.quickTaskCreateUpdate,
                   extra: {

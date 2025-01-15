@@ -28,6 +28,7 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -130,6 +131,8 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
     final taskController = Get.find<CreateTaskController>();
     final internetConnectinController =
         Get.find<InternetConnectionController>();
+
+    final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     void showInnerFolderDialog({String? initialName, String? innerFolderId}) {
       TextEditingController folderNameController = TextEditingController(
         text: initialName ?? '',
@@ -138,65 +141,101 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text(
-              innerFolderId == null
-                  ? 'Create Inner Folder'
-                  : 'Edit Inner Folder',
-              style: textThinStyle1.copyWith(fontSize: 15.sp),
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            title: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  innerFolderId == null
+                      ? 'Create Inner Folder'
+                      : 'Edit Inner Folder',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 15.sp),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context).pop();
+                  },
+                  child: const CircleAvatar(
+                    radius: 18,
+                    backgroundColor: kblack,
+                    child: Icon(
+                      Icons.close,
+                      color: kwhite,
+                      size: 17,
+                    ),
+                  ),
+                )
+              ],
             ),
-            content: TaskTextField(
-              hintText: 'Folder name',
-              controller: folderNameController,
+            content: Form(
+              key: _formKey,
+              child: TaskTextField(
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return 'Folder name is required';
+                  }
+
+                  return null;
+                },
+                hintText: 'Enter your folder name',
+                controller: folderNameController,
+              ),
             ),
             actions: <Widget>[
-              TextButton(
-                child: const Text('Cancel'),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
-              TextButton(
-                child: Text(innerFolderId == null ? 'Create' : 'Update'),
-                onPressed: () {
-                  String innerFolderName = folderNameController.text;
-                  if (innerFolderName.isNotEmpty) {
-                    if (innerFolderId == null) {
-                      controller.createNewFolderInsideFolder(
-                        folderId: folderId ?? '',
-                        createNewFolderInsideFolder: CreateFolderInsideAFolder(
-                          folderId: folderId ?? '',
-                          innerFolderName: innerFolderName,
-                          innerFolderTasks: [],
-                        ),
-                      );
-
-                      // log('After inner folder creation ====> ${controller.deadlineDate.value} // $folderId');
-                      // controller.filterInnerFolderByDeadline(
-                      //     filterInnerFolder: FilterInnerFolderModel(
-                      //         folderId: folderId ?? '',
-                      //         filterDate: controller.deadlineDate.value));
-                    } else {
-                      controller.editInnerFolderName(
-                          folderId: folderId ?? '',
-                          editInnerFolderName: EditInnerFolderModel(
+              Center(
+                child: EventButton(
+                  color: neonNewLinearGradient,
+                  width: 160.w,
+                  textColr: kwhite,
+                  text:
+                      innerFolderId == null ? 'Create Folder' : 'Save Changes',
+                  onTap: () {
+                    if (_formKey.currentState!.validate()) {
+                      String innerFolderName = folderNameController.text;
+                      if (innerFolderName.isNotEmpty) {
+                        if (innerFolderId == null) {
+                          controller.createNewFolderInsideFolder(
                             folderId: folderId ?? '',
-                            innerFolderId: innerFolderId,
-                            innerFolderName: innerFolderName,
-                          ));
-                      // controller.filterInnerFolderByDeadline(
-                      //     filterInnerFolder: FilterInnerFolderModel(
-                      //         folderId: folderId ?? '',
-                      //         filterDate: controller.deadlineDate.value));
+                            createNewFolderInsideFolder:
+                                CreateFolderInsideAFolder(
+                              folderId: folderId ?? '',
+                              innerFolderName: innerFolderName,
+                              innerFolderTasks: [],
+                            ),
+                          );
+
+                          // log('After inner folder creation ====> ${controller.deadlineDate.value} // $folderId');
+                          // controller.filterInnerFolderByDeadline(
+                          //     filterInnerFolder: FilterInnerFolderModel(
+                          //         folderId: folderId ?? '',
+                          //         filterDate: controller.deadlineDate.value));
+                        } else {
+                          controller.editInnerFolderName(
+                              folderId: folderId ?? '',
+                              editInnerFolderName: EditInnerFolderModel(
+                                folderId: folderId ?? '',
+                                innerFolderId: innerFolderId,
+                                innerFolderName: innerFolderName,
+                              ));
+                          // controller.filterInnerFolderByDeadline(
+                          //     filterInnerFolder: FilterInnerFolderModel(
+                          //         folderId: folderId ?? '',
+                          //         filterDate: controller.deadlineDate.value));
+                        }
+
+                        controller.fetchTasksInsideFolder(
+                            taskInsideFolder: GetTaskInsideAFolderParamsModel(
+                          folderId: folderId ?? '',
+                        ));
+
+                        GoRouter.of(context).pop();
+                      }
                     }
-
-                    controller.fetchTasksInsideFolder(
-                        taskInsideFolder: GetTaskInsideAFolderParamsModel(
-                      folderId: folderId ?? '',
-                    ));
-
-                    Navigator.of(context).pop();
-                  }
-                },
+                  },
+                ),
               ),
             ],
           );
@@ -676,6 +715,8 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                     icon: const Icon(
                                                       Icons.more_vert,
                                                     ),
+                                                    // elevation: 0,
+
                                                     itemBuilder: (context) {
                                                       return [
                                                         const PopupMenuItem<
@@ -683,7 +724,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                           value:
                                                               'Add New Task to Folder',
                                                           child: Text(
-                                                            'Add New Task to Folder',
+                                                            'Add task to folder',
                                                             style: TextStyle(
                                                                 color: kblack),
                                                           ),
@@ -693,7 +734,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                           value:
                                                               'Edit Inner Folder Name',
                                                           child: Text(
-                                                            'Edit Inner Folder Name',
+                                                            'Edit inner folder name',
                                                             style: TextStyle(
                                                                 color: kblack),
                                                           ),
@@ -702,7 +743,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                           value:
                                                               'Delete Inner Folder',
                                                           child: const Text(
-                                                            'Delete Inner Folder',
+                                                            'Delete inner folder',
                                                             style: TextStyle(
                                                                 color: kblack),
                                                           ),

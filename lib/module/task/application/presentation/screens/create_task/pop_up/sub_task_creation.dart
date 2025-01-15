@@ -9,6 +9,7 @@ import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class SubTaskCreationCustomDialog extends StatelessWidget {
   const SubTaskCreationCustomDialog({
@@ -52,28 +53,34 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Center(
-                    child: Text(isEdit ? 'Edit Sub Task' : 'Sub Task',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displayMedium
-                            ?.copyWith(fontSize: 15, color: kneon)),
+                  Text(
+                    isEdit ? 'Edit Sub Task' : 'Sub Task',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(fontSize: 15),
                   ),
-                  IconButton(
-                    icon: const Icon(
-                      Icons.close,
-                      color: kneon,
-                    ),
-                    onPressed: () {
+                  GestureDetector(
+                    onTap: () {
                       controller.subTaskLoading.value = false;
-                      Navigator.of(context).pop();
+                      GoRouter.of(context).pop();
                     },
-                  ),
+                    child: const CircleAvatar(
+                      radius: 18,
+                      backgroundColor: kblack,
+                      child: Icon(
+                        Icons.close,
+                        color: kwhite,
+                        size: 17,
+                      ),
+                    ),
+                  )
                 ],
               ),
               SizedBox(height: 9.h),
               TaskTextField(
-                hintText: 'Add Subtask Title here',
+                // onTapOutside: () => FocusScope.of(context).unfocus(),
+                hintText: 'Subtask Title',
                 controller: titleController,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -87,15 +94,16 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               ),
               SizedBox(height: 10.h),
               TaskTextField(
+                // onTapOutside: () => FocusScope.of(context).unfocus(),
                 textCapitalization: TextCapitalization.sentences,
                 hintText: 'Description',
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Subtask Description is required';
                   }
-                  if (value.length < 4) {
-                    return 'Subtask description must have at least 4 characters';
-                  }
+                  // if (value.length < 5) {
+                  //   return 'Subtask description must have at least 4 characters';
+                  // }
                   return null;
                 },
                 controller: descriptionController,
@@ -105,7 +113,8 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: Obx(() => EventButton(
-                      color: const LinearGradient(colors: [kneon, kneon]),
+                      textColr: Theme.of(context).colorScheme.onTertiary,
+                      color: neonNewLinearGradient,
                       text: controller.subTaskLoading.value
                           ? 'Loading....'
                           : isEdit
@@ -150,6 +159,7 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
                                   isCompleted: false,
                                 ),
                               );
+                              FocusScope.of(context).unfocus();
                               // GoRouter.of(context).pop();
                             }
                           }

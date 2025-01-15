@@ -259,12 +259,12 @@ class CompletedQuickTasksTab extends StatelessWidget {
                                                                               null
                                                                           ? NetworkImageWithLoader(
                                                                               radius: 50,
+                                                                              errorWidget: Image.asset(userProfileDummy),
                                                                               completedQuickTasks.assignedTo?[index].profilePicture ?? '',
                                                                             )
-                                                                          : const Icon(
-                                                                              Icons.person,
-                                                                              size: 19,
-                                                                            ),
+                                                                          : CircleAvatar(
+                                                                              radius: 20,
+                                                                              child: Image.asset(userProfileDummy)),
                                                                 ),
                                                               ),
                                                             ),

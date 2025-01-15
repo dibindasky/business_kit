@@ -385,22 +385,35 @@ class SubTaskTileDetailPage extends StatelessWidget {
                             },
                           ),
                         )
-                      : CheckboxMenuButton(
-                          value: isSubTaskCompleted,
-                          onChanged: (value) {
-                            taskController.completedSubTask(
-                              completedSubTask: CompletedSubTask(
-                                isCompleted: value,
-                                subTaskId: subTaskId ?? '',
-                                taskId: taskId ?? '',
-                                totalTimeTaken:
-                                    formatDateTimeWithTimeZone(DateTime.now()),
-                              ),
-                              context: context,
-                            );
-                          },
-                          child: const Text(''),
-                        ),
+                      : taskController.singleTask.value.isCompleted != true
+                          ? CheckboxMenuButton(
+                              value: isSubTaskCompleted,
+                              onChanged: (value) {
+                                showCustomConfirmationDialogue(
+                                  description:
+                                      'Are you sure you want to complete this subtask ?',
+                                  buttonText: 'Complete',
+                                  context: context,
+                                  onTap: () {
+                                    taskController.completedSubTask(
+                                      completedSubTask: CompletedSubTask(
+                                        isCompleted: value,
+                                        subTaskId: subTaskId ?? '',
+                                        taskId: taskId ?? '',
+                                        totalTimeTaken:
+                                            formatDateTimeWithTimeZone(
+                                                DateTime.now()),
+                                      ),
+                                      context: context,
+                                    );
+                                  },
+                                  title: 'Complete Subtask',
+                                  buttonColor: neonShade,
+                                );
+                              },
+                              child: const Text(''),
+                            )
+                          : kempty,
               ],
             ),
           ),

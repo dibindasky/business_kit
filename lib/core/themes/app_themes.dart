@@ -43,10 +43,10 @@ class AppThemes {
       ),
       navigationBarTheme: const NavigationBarThemeData(backgroundColor: kwhite),
       appBarTheme: const AppBarTheme(
-        backgroundColor: kwhite,
-        foregroundColor: kblack,
-        elevation: 0,
-      ),
+          backgroundColor: kwhite,
+          foregroundColor: kblack,
+          elevation: 0,
+          surfaceTintColor: knill),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: neonShade,

@@ -90,6 +90,7 @@ class _BizCardHomeScreenState extends State<BizCardHomeScreen>
                     adjustHieght(30.h),
                     const BizcardsListSection(),
                     const MyConnectionSection(),
+                    adjustHieght(55.h),
                   ],
                 ),
               ),

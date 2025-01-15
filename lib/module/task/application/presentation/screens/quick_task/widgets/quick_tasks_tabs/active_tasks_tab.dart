@@ -74,10 +74,11 @@ class ActiveQuickTasksTab extends StatelessWidget {
                     children: [
                       kHeight5,
                       Obx(() => AnimatedContainer(
-                            height:
-                                taskController.loadingForQuickTakSyncing.value
-                                    ? null
-                                    : 0,
+                            height: taskController
+                                        .loadingForQuickTakSyncing.value ||
+                                    taskController.errorQuickTakSyncing.value
+                                ? null
+                                : 0,
                             duration: const Duration(milliseconds: 300),
                             child: taskController
                                     .loadingForQuickTakSyncing.value
@@ -271,13 +272,11 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                                                                 color: kwhite)
                                                                             : quickTask.assignedTo?[index].profilePicture != null
                                                                                 ? NetworkImageWithLoader(
+                                                                                    errorWidget: Image.asset(userProfileDummy),
                                                                                     radius: 50,
                                                                                     quickTask.assignedTo?[index].profilePicture ?? '',
                                                                                   )
-                                                                                : const Icon(
-                                                                                    Icons.person,
-                                                                                    size: 19,
-                                                                                  ),
+                                                                                : CircleAvatar(radius: 20, child: Image.asset(userProfileDummy)),
                                                                       ),
                                                                     ),
                                                                   ),
@@ -294,12 +293,14 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Text(
-                                              'Created at : ${DateTimeFormater.formatTimeAMPMDate(quickTask.createdAt)}',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall
-                                                  ?.copyWith(fontSize: 9),
+                                            Expanded(
+                                              child: Text(
+                                                'Created at : ${DateTimeFormater.formatTimeAMPMDate(quickTask.createdAt)}',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall
+                                                    ?.copyWith(fontSize: 9),
+                                              ),
                                             ),
                                             Align(
                                               alignment: AlignmentDirectional

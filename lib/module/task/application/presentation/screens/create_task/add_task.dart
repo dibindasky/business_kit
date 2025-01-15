@@ -172,6 +172,7 @@ class ScreenAddTask extends StatelessWidget {
                                   text: 'Assign to',
                                   suffixIcon: Icons.arrow_right,
                                   onTap: () {
+                                    controller.searchController.clear();
                                     showModalBottomSheet(
                                       constraints: BoxConstraints(
                                           maxHeight: khieght * 0.8),
@@ -254,7 +255,9 @@ class ScreenAddTask extends StatelessWidget {
                   BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
                     child: const Center(
-                      child: CircularProgressIndicator(),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 3,
+                      ),
                     ),
                   ),
               ],

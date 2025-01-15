@@ -1,6 +1,7 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 showCustomConfirmationDialogue(
@@ -28,43 +29,47 @@ showCustomConfirmationDialogue(
               style: Theme.of(context)
                   .textTheme
                   .displayMedium
-                  ?.copyWith(fontWeight: FontWeight.w600, fontSize: 13),
+                  ?.copyWith(fontWeight: FontWeight.w600, fontSize: 14),
             ),
-            adjustHieght(10),
+            // SizedBox(
+            //   height: 150,
+            //   child: Image.asset('asset/images/yes_or_no.png'),
+            // ),
+            adjustHieght(15.h),
             Text(
               description ?? '',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.displaySmall,
             ),
+            adjustHieght(5.h),
             FittedBox(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                        side: BorderSide(
-                            color: Theme.of(context).colorScheme.primary)),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kblack,
+                    ),
                     onPressed: () {
                       GoRouter.of(context).pop();
                     },
                     child: Text(
                       'Cancel',
-                      style: Theme.of(context).textTheme.displaySmall,
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
                   adjustWidth(10),
-                  OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                        side: BorderSide(
-                            color: buttonColor ??
-                                Theme.of(context).colorScheme.primary)),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kblack,
+                    ),
                     onPressed: () {
                       GoRouter.of(context).pop();
                       onTap();
                     },
                     child: Text(
                       buttonText,
-                      style: Theme.of(context).textTheme.displaySmall,
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   )
                 ],

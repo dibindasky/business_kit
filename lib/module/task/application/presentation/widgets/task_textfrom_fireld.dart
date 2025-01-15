@@ -45,6 +45,7 @@ class TaskTextField extends StatelessWidget {
     return TextFormField(
       showCursor: true,
       enabled: enabled,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       textCapitalization: textCapitalization ?? TextCapitalization.words,
       style: Theme.of(context).textTheme.displaySmall,
       maxLines: maxLines,
@@ -65,7 +66,10 @@ class TaskTextField extends StatelessWidget {
         labelText: labelText,
         labelStyle: TextStyle(color: textColor),
         filled: true,
-        // fillColor: fillColor ?? klightDarkGrey,
+        errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(width: 1, color: kred)),
+        fillColor: fillColor ?? Theme.of(context).scaffoldBackgroundColor,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide:

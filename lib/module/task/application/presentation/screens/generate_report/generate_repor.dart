@@ -106,14 +106,17 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
     }).toList();
     if (formattedPriorityType.isEmpty ||
         formattedTaskTypes.isEmpty ||
-        formattedOptionCategory.isEmpty ||
-        taskGenerateReportController.fromDate.text.isEmpty) {
+        formattedOptionCategory.isEmpty) {
       log('message');
-      // Get.snackbar('Failed', 'Please select any of the Fields');
-
       showCustomToast(
           message: 'Please select any of the Fields', backgroundColor: kred);
+      // Get.snackbar('Failed', 'Please select any of the Fields');
+
       return;
+    } else if (taskGenerateReportController.toDate.text.isEmpty ||
+        taskGenerateReportController.fromDate.text.isEmpty) {
+      showCustomToast(
+          message: 'Please select date range', backgroundColor: kred);
     } else {
       log('getreport print');
       controller.getReport(
@@ -145,7 +148,7 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
             children: [
               Text(
                 'Get report for your tasks',
-                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                style: Theme.of(context).textTheme.displayMedium?.copyWith(
                       fontSize: 18,
                       color: kneonDark,
                     ),

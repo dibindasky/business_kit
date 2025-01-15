@@ -44,7 +44,7 @@ class ContainerTextFieldDummy extends StatelessWidget {
               suffixIcon != null
                   ? Icon(
                       suffixIcon!,
-                      color: kneon,
+                      // color: kneon,
                     )
                   : kempty,
             ],

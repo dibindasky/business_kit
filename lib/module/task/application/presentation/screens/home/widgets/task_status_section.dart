@@ -32,6 +32,7 @@ class TaskStatusSection extends StatelessWidget {
           height: 40.h,
           child: GestureDetector(
             onTap: () {
+              taskController.taskSearchController.clear();
               taskController.searchTasks();
               FocusScope.of(context).unfocus();
               GoRouter.of(context).pushNamed(Routes.taskSearch);

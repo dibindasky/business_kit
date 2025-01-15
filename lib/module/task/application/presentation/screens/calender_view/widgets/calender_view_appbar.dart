@@ -11,6 +11,7 @@ import 'package:bizkit/module/task/domain/model/folders/merge_folder_model/merge
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -115,7 +116,7 @@ class TaskLongPressAppBarItems extends StatelessWidget {
   final String? folderId;
 
   final bool? mergeInnerFolder;
-
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   void _showMergeFoldersDialog(BuildContext context) {
     TextEditingController folderNameController = TextEditingController();
 
@@ -131,51 +132,99 @@ class TaskLongPressAppBarItems extends StatelessWidget {
           );
         } else {
           return AlertDialog(
-            title: Text(
-              'Merge Folders',
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 14),
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            title: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Merge Folders',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 15.sp),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context).pop();
+                  },
+                  child: const CircleAvatar(
+                    radius: 18,
+                    backgroundColor: kblack,
+                    child: Icon(
+                      Icons.close,
+                      color: kwhite,
+                      size: 17,
+                    ),
+                  ),
+                )
+              ],
             ),
-            content: TextField(
-              style: Theme.of(context).textTheme.displaySmall,
-              controller: folderNameController,
-              decoration: InputDecoration(
-                hintText: "Enter new folder name",
-                hintStyle: Theme.of(context).textTheme.displaySmall,
+            content: Form(
+              key: _formKey,
+              child: TextFormField(
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return 'Folder name is required';
+                  }
+
+                  return null;
+                },
+                style: Theme.of(context).textTheme.displaySmall,
+                controller: folderNameController,
+                decoration: InputDecoration(
+                  hintText: "Enter new folder name",
+                  fillColor: knill,
+                  hintStyle: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(color: kGreyNormal),
+                ),
               ),
             ),
             actions: <Widget>[
-              TextButton(
-                child: Text(
-                  'Cancel',
-                  style: Theme.of(context).textTheme.displaySmall,
+              // TextButton(
+              //   child: Text(
+              //     'Cancel',
+              //     style: Theme.of(context).textTheme.displaySmall,
+              //   ),
+              //   onPressed: () {
+              //     Navigator.of(context).pop();
+              //   },
+              // ),
+              // TextButton(
+              //   child: Text(
+              //     'Create',
+              //     style: Theme.of(context).textTheme.displaySmall,
+              //   ),
+              //   onPressed: () {
+
+              //   },
+              // ),
+
+              Center(
+                child: EventButton(
+                  color: neonNewLinearGradient,
+                  width: 160.w,
+                  textColr: kwhite,
+                  text: 'Create',
+                  onTap: () {
+                    if (_formKey.currentState!.validate()) {
+                      String newFolderName = folderNameController.text;
+                      if (newFolderName.isNotEmpty) {
+                        folderController.mergeFolders(
+                          mergeFolders: MergeFolderModel(
+                            folderName: newFolderName,
+                            folders: folderController.selectedFolderIds,
+                          ),
+                        );
+                        controller.selectedIndices.clear();
+                        controller.selectedFolderContainer.value = false;
+                        GoRouter.of(context).pop();
+                      }
+                    }
+                  },
                 ),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
-              TextButton(
-                child: Text(
-                  'Create',
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-                onPressed: () {
-                  String newFolderName = folderNameController.text;
-                  if (newFolderName.isNotEmpty) {
-                    folderController.mergeFolders(
-                      mergeFolders: MergeFolderModel(
-                        folderName: newFolderName,
-                        folders: folderController.selectedFolderIds,
-                      ),
-                    );
-                    controller.selectedIndices.clear();
-                    controller.selectedFolderContainer.value = false;
-                    Navigator.of(context).pop();
-                  }
-                },
-              ),
+              )
             ],
           );
         }
@@ -198,50 +247,79 @@ class TaskLongPressAppBarItems extends StatelessWidget {
           );
         } else {
           return AlertDialog(
-            title: Text(
-              'Merge Inner Folders',
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 14),
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            title: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Merge Inner Folders',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 15.sp),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context).pop();
+                  },
+                  child: const CircleAvatar(
+                    radius: 18,
+                    backgroundColor: kblack,
+                    child: Icon(
+                      Icons.close,
+                      color: kwhite,
+                      size: 17,
+                    ),
+                  ),
+                )
+              ],
             ),
-            content: TextField(
-              style: Theme.of(context).textTheme.displaySmall,
-              controller: folderNameController,
-              decoration: InputDecoration(
+            content: Form(
+              key: _formKey,
+              child: TextFormField(
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return 'Folder name is required';
+                  }
+
+                  return null;
+                },
+                style: Theme.of(context).textTheme.displaySmall,
+                controller: folderNameController,
+                decoration: InputDecoration(
                   hintText: "Enter new folder name",
-                  hintStyle: Theme.of(context).textTheme.displaySmall),
+                  hintStyle: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(color: kGreyNormal),
+                ),
+              ),
             ),
             actions: <Widget>[
-              TextButton(
-                child: Text(
-                  'Cancel',
-                  style: Theme.of(context).textTheme.displaySmall,
+              Center(
+                child: EventButton(
+                  color: neonNewLinearGradient,
+                  width: 160.w,
+                  textColr: kwhite,
+                  text: 'Create',
+                  onTap: () {
+                    if (_formKey.currentState!.validate()) {
+                      String newFolderName = folderNameController.text;
+                      if (newFolderName.isNotEmpty) {
+                        folderController.mergeInnerFolders(
+                          folderId: folderId ?? '',
+                          mergeInnerFolders: MergeInnerFolderModel(
+                            folderId: folderId,
+                            innerFolders:
+                                folderController.selectedInnerFolderIds,
+                            newInnerFolderName: newFolderName,
+                          ),
+                        );
+                        GoRouter.of(context).pop();
+                      }
+                    }
+                  },
                 ),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
-              TextButton(
-                child: Text(
-                  'Create',
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-                onPressed: () {
-                  String newFolderName = folderNameController.text;
-                  if (newFolderName.isNotEmpty) {
-                    folderController.mergeInnerFolders(
-                      folderId: folderId ?? '',
-                      mergeInnerFolders: MergeInnerFolderModel(
-                        folderId: folderId,
-                        innerFolders: folderController.selectedInnerFolderIds,
-                        newInnerFolderName: newFolderName,
-                      ),
-                    );
-
-                    Navigator.of(context).pop();
-                  }
-                },
               ),
             ],
           );

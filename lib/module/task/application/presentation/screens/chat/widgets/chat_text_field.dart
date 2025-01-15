@@ -7,6 +7,8 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:social_media_recorder/audio_encoder_type.dart';
+import 'package:social_media_recorder/screen/social_media_recorder.dart';
 
 class ChatTextfieldContainer extends StatefulWidget {
   const ChatTextfieldContainer({
@@ -183,3 +185,195 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
     }
   }
 }
+
+
+
+
+
+
+
+
+// class ChatTextfieldContainer extends StatefulWidget {
+//   const ChatTextfieldContainer({
+//     super.key,
+//   });
+
+//   @override
+//   State<ChatTextfieldContainer> createState() => _ChatTextfieldContainerState();
+// }
+
+// class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
+//   int maxLines = 1;
+//   final int maxAllowedLines = 5;
+//   bool typing = false;
+//   bool isRecording = false;
+
+//   @override
+//   Widget build(BuildContext context) {
+//     final controller = Get.find<ChatController>();
+//     return AnimatedContainer(
+//       duration: const Duration(milliseconds: 500),
+//       height: 50.h + maxLines * 10.h,
+//       width: double.infinity,
+//       decoration: const BoxDecoration(
+//         border: Border(
+//           top: BorderSide(color: kGrayLight, width: 1),
+//         ),
+//       ),
+//       child: Row(
+//         children: [
+//           if (!isRecording)
+//             IconButton(
+//               onPressed: () {
+//                 showDialog(
+//                     context: context,
+//                     builder: (context) => const AttachmentsChatDialog());
+//               },
+//               icon: const Icon(Icons.add, color: neonShade),
+//             ),
+//           Expanded(
+//             child: Padding(
+//               padding: EdgeInsets.symmetric(vertical: 10.h),
+//               child: ClipRRect(
+//                 borderRadius: kBorderRadius25,
+//                 child: isRecording
+//                     ? _buildRecordingUI()
+//                     : TextField(
+//                         onTap: () {
+//                           Timer(const Duration(milliseconds: 200), () {
+//                             if (controller.loadedImages.isEmpty) {
+//                               controller.chatScrollController.animateTo(
+//                                 controller.chatScrollController.position
+//                                     .minScrollExtent,
+//                                 duration: const Duration(milliseconds: 300),
+//                                 curve: Curves.ease,
+//                               );
+//                             }
+//                           });
+//                         },
+//                         controller: controller.controller,
+//                         onChanged: onChanged,
+//                         textInputAction: TextInputAction.newline,
+//                         maxLines: maxLines == 1 ? null : maxLines,
+//                         style: textStyle1.copyWith(color: kblack),
+//                         decoration: InputDecoration(
+//                           focusColor: knill,
+//                           focusedBorder: InputBorder.none,
+//                           contentPadding: EdgeInsets.symmetric(
+//                               horizontal: 10.w, vertical: 0),
+//                           hintText: 'Send message ...',
+//                           hintStyle: Theme.of(context).textTheme.displaySmall,
+//                           filled: true,
+//                           enabledBorder: InputBorder.none,
+//                           fillColor: kwhite,
+//                           border: InputBorder.none,
+//                         ),
+//                       ),
+//               ),
+//             ),
+//           ),
+//           Obx(
+//             () => controller.loadedImages.isNotEmpty ||
+//                     controller.controller.text != ''
+//                 ? IconButton(
+//                     onPressed: () {
+//                       controller.loadedImages.isNotEmpty
+//                           ? controller.sendImageBase64()
+//                           : controller.sendTextMessage();
+//                       setState(() {
+//                         maxLines = 1;
+//                       });
+//                     },
+//                     icon: const Icon(Icons.send, color: neonShade),
+//                   )
+//                 : Row(
+//                     mainAxisSize: MainAxisSize.min,
+//                     children: [
+//                       IconButton(
+//                         onPressed: () {
+//                           controller.getImageBase64(camera: true);
+//                         },
+//                         icon: const Icon(Icons.camera_alt_outlined,
+//                             color: neonShade),
+//                       ),
+//                       Container(
+//                         margin: EdgeInsets.only(right: 8.w),
+//                         child: SocialMediaRecorder(
+//                           sendRequestFunction: (soundFile, time) {
+//                             // Handle the recorded audio file here
+//                             setState(() => isRecording = false);
+//                             // Add your audio sending logic here
+//                           },
+//                           encode: AudioEncoderType.AAC,
+//                           recordIcon: const Icon(
+//                             Icons.mic,
+//                             color: neonShade,
+//                           ),
+//                           startRecording: () {
+//                             setState(() => isRecording = true);
+//                           },
+//                           stopRecording: (time) {
+//                             setState(() => isRecording = false);
+//                           },
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//           )
+//         ],
+//       ),
+//     );
+//   }
+
+//   Widget _buildRecordingUI() {
+//     return Container(
+//       decoration: BoxDecoration(
+//         color: kwhite,
+//         borderRadius: kBorderRadius25,
+//       ),
+//       child: Row(
+//         mainAxisAlignment: MainAxisAlignment.center,
+//         children: [
+//           Icon(Icons.mic, color: neonShade),
+//           SizedBox(width: 8.w),
+//           Text(
+//             'Recording...',
+//             style: textStyle1.copyWith(color: neonShade),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+
+//   void onChanged(String value) {
+//     if (value == '') {
+//       setState(() {
+//         maxLines = 1;
+//       });
+//       return;
+//     }
+
+//     TextSpan span = TextSpan(
+//       style: textStyle1.copyWith(color: kblack),
+//       text: value,
+//     );
+
+//     TextPainter tp = TextPainter(
+//       text: span,
+//       textDirection: TextDirection.ltr,
+//       maxLines: maxAllowedLines,
+//     );
+
+//     tp.layout(maxWidth: MediaQuery.of(context).size.width - ((16 + 24) * 3));
+
+//     if (tp.didExceedMaxLines) {
+//       setState(() {
+//         maxLines = maxAllowedLines;
+//       });
+//     } else {
+//       setState(() {
+//         maxLines = tp.computeLineMetrics().length;
+//       });
+//     }
+//   }
+// }

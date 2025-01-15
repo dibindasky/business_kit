@@ -218,6 +218,9 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
             label: 'New Quick Task',
             labelStyle: Theme.of(context).textTheme.bodySmall,
             onTap: () {
+              taskController.titleController.clear();
+              taskController.descriptionController.clear();
+              taskController.userslistNew.clear();
               GoRouter.of(context).pushNamed(
                 Routes.quickTaskCreateUpdate,
                 extra: {

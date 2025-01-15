@@ -232,8 +232,8 @@ class TaskContainer extends StatelessWidget {
                                                       tasksInsideFolder
                                                               ?.spotlightOn ==
                                                           true
-                                                  ? 'Spot light Task Off'
-                                                  : 'Spot light Task On',
+                                                  ? 'Spot Light Off'
+                                                  : 'Spot Light On',
                                           child: Text(
                                             typeTask?.spotlightOn == true ||
                                                     tasksInsideInnerFolder
@@ -242,8 +242,8 @@ class TaskContainer extends StatelessWidget {
                                                     tasksInsideFolder
                                                             ?.spotlightOn ==
                                                         true
-                                                ? 'Spot light Task Off'
-                                                : 'Spot light Task On',
+                                                ? 'Spot Light Off'
+                                                : 'Spot Light On',
                                             style:
                                                 const TextStyle(color: kblack),
                                           ),
@@ -295,7 +295,7 @@ class TaskContainer extends StatelessWidget {
                                             );
                                           },
                                           child: const Text(
-                                            'Pin the task',
+                                            'Pin the Task',
                                             style: TextStyle(color: kblack),
                                           ),
                                         ),
@@ -321,23 +321,27 @@ class TaskContainer extends StatelessWidget {
                                             style: TextStyle(color: kblack),
                                           ),
                                         ),
-                                      PopupMenuItem<String>(
-                                        onTap: () {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) =>
-                                                SubTaskCreationCustomDialog(
-                                              afterTaskCreation: true,
-                                              taskId: typeTask?.id ?? '',
-                                            ),
-                                          );
-                                        },
-                                        value: 'Add Sub Task',
-                                        child: const Text(
-                                          'Add Sub Task',
-                                          style: TextStyle(color: kblack),
+                                      if (typeTask?.isOwned == true ||
+                                          tasksInsideFolder?.isOwned == true ||
+                                          tasksInsideInnerFolder?.isOwned ==
+                                              true)
+                                        PopupMenuItem<String>(
+                                          onTap: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (context) =>
+                                                  SubTaskCreationCustomDialog(
+                                                afterTaskCreation: true,
+                                                taskId: typeTask?.id ?? '',
+                                              ),
+                                            );
+                                          },
+                                          value: 'Add Sub Task',
+                                          child: const Text(
+                                            'Add Sub Task',
+                                            style: TextStyle(color: kblack),
+                                          ),
                                         ),
-                                      ),
                                       if (tabIndex != 1 &&
                                           tabIndex != 2 &&
                                           tabIndex != 3 &&
@@ -346,7 +350,7 @@ class TaskContainer extends StatelessWidget {
                                           onTap: () {
                                             showCustomConfirmationDialogue(
                                               description:
-                                                  'Are you sure you want to remove this task?',
+                                                  'Are you sure you want to remove this task from the ${isInnerFolderTask == true ? "inner folder" : "folder"}? ',
                                               buttonText: 'Remove',
                                               context: context,
                                               onTap: () {
@@ -407,12 +411,12 @@ class TaskContainer extends StatelessWidget {
                                           value: 'Remove task',
                                           child: isInnerFolderTask == true
                                               ? const Text(
-                                                  'Remove task from inner folder',
+                                                  'Remove Task',
                                                   style:
                                                       TextStyle(color: kblack),
                                                 )
                                               : const Text(
-                                                  'Remove task from folder',
+                                                  'Remove Task ',
                                                   style:
                                                       TextStyle(color: kblack),
                                                 ),

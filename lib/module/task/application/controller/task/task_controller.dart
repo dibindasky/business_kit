@@ -629,7 +629,6 @@ class CreateTaskController extends GetxController {
       return Attachment(
         attachment: base64Encode(File(file.path!).readAsBytesSync()),
         type: file.extension == 'jpg' ? 'image' : file.extension,
-        
       );
     }).toList();
   }
@@ -847,8 +846,8 @@ class CreateTaskController extends GetxController {
 
   // Fetches the list of received requests
   void fetchReceivedRequests() async {
-    if(receivedRequests.isEmpty){
-    loadingForRecivedRequests.value = true;
+    if (receivedRequests.isEmpty) {
+      loadingForRecivedRequests.value = true;
     }
     final result = await taskService.getReceivedRequests();
     result.fold(
@@ -2093,7 +2092,7 @@ class CreateTaskController extends GetxController {
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
 
-        fetchAllQuickTasks();
+        fetchQuickTaskRequests();
       },
     );
   }
@@ -2124,7 +2123,7 @@ class CreateTaskController extends GetxController {
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
-        fetchAllQuickTasks();
+        fetchQuickTaskRequests();
       },
     );
   }
