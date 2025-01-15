@@ -23,19 +23,19 @@ class CustomRadioButton extends StatelessWidget {
         children: [
           !selected
               ? const CircleAvatar(
-                  backgroundColor: kneon,
+                  backgroundColor: kblack,
                   radius: 8,
                   child: CircleAvatar(
-                    backgroundColor: kblack,
-                    radius: 6,
+                    backgroundColor: kwhite,
+                    radius: 7,
                   ),
                 )
               : const CircleAvatar(
-                  backgroundColor: kneon,
-                  radius: 10,
+                  backgroundColor: kblack,
+                  radius: 8,
                   child: CircleAvatar(
                     backgroundColor: kblack,
-                    radius: 9,
+                    radius: 7,
                     child: CircleAvatar(
                       backgroundColor: kneon,
                       radius: 8,

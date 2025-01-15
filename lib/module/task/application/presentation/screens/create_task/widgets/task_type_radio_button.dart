@@ -27,17 +27,17 @@ class TaskTypeRadioButtons extends StatelessWidget {
           kWidth10,
           CustomRadioButton(
               selected: controller.createTaskTupe.value == TaskType.personal,
-              text: 'Personal',
+              text: 'Unofficial',
               onChanged: () {
                 controller.changeTaskType(TaskType.personal);
               }),
-          kWidth10,
-          CustomRadioButton(
-              selected: controller.createTaskTupe.value == TaskType.others,
-              text: 'Others',
-              onChanged: () {
-                controller.changeTaskType(TaskType.others);
-              }),
+          // kWidth10,
+          // CustomRadioButton(
+          //     selected: controller.createTaskTupe.value == TaskType.others,
+          //     text: 'Others',
+          //     onChanged: () {
+          //       controller.changeTaskType(TaskType.others);
+          //     }),
         ],
       );
     });

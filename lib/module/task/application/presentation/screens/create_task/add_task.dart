@@ -150,9 +150,8 @@ class ScreenAddTask extends StatelessWidget {
                                   )),
                           adjustHieght(5.h),
                           const TaskTypeRadioButtons(),
-                          adjustHieght(10.h),
+                          adjustHieght(15.h),
                           const PriorityRecurringDropDownItems(),
-                          adjustHieght(10.h),
                           adjustHieght(10.h),
                           controller.createTaskTupe.value == TaskType.personal
                               ? kempty

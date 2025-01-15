@@ -39,7 +39,7 @@ class _TagsContainerState extends State<TagsContainer> {
                 fontWeight: FontWeight.w400,
               ),
         ),
-        kHeight10,
+        kHeight5,
         Card(
           elevation: 0,
           child: Container(
@@ -52,6 +52,29 @@ class _TagsContainerState extends State<TagsContainer> {
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: CupertinoTextField(
+                    onSubmitted: (value) {
+                      if (widget.tagsForEdit) {
+                          final tag = tagController.text.trim();
+
+                          if (tag.isNotEmpty &&
+                              !controller.tagsForEdit.contains(tag)) {
+                            controller.tagsForEdit.add(tag);
+                            // FocusScope.of(context).unfocus();
+                            log('Tags For Edit =====> ${controller.tagsForEdit}');
+                          }
+                          tagController.clear();
+                        } else {
+                          final tag = tagController.text.trim();
+
+                          if (tag.isNotEmpty &&
+                              !controller.tags.contains(tag)) {
+                            controller.tags.add(tag);
+                            // FocusScope.of(context).unfocus();
+                          }
+                          tagController.clear();
+                        }
+                        setState(() {});
+                    },
                     placeholder: 'Add your tags',
                     placeholderStyle: Theme.of(context).textTheme.displaySmall,
                     suffix: GestureDetector(
