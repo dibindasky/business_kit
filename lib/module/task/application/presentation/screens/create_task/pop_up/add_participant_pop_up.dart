@@ -7,6 +7,7 @@ import 'package:bizkit/module/task/application/presentation/widgets/task_textfro
 import 'package:bizkit/core/model/userSearch/user_search_success_responce/user_search_success_responce.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
@@ -96,12 +97,12 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
             controller: taskController.searchController,
             hintText: 'Find your Participant',
             showBorder: true,
-            fillColor: textFieldFillColr,
+            fillColor: knill,
             suffixIcon: IconButton(
               onPressed: () {
                 FocusScope.of(context).unfocus();
               },
-              icon: const Icon(Icons.search, color: neonShade),
+              icon: const Icon(Icons.search),
             ),
           ),
           adjustHieght(10.h),
@@ -190,8 +191,14 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: ListTile(
-                              leading: const CircleAvatar(
-                                backgroundImage: AssetImage(userProfileDummy),
+                              leading: CircleAvatar(
+                                backgroundColor: kblack,
+                                // radius: 20,
+                                child: NetworkImageWithLoader(
+                                  user.photo ?? '',
+                                  radius: 50,
+                                  errorWidget: Image.asset(userProfileDummy),
+                                ),
                               ),
                               title: Text(
                                 user.name ?? 'No Name',
@@ -327,8 +334,14 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                             return Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: ListTile(
-                                leading: const CircleAvatar(
-                                  backgroundImage: AssetImage(userProfileDummy),
+                                leading: CircleAvatar(
+                                  backgroundColor: kblack,
+                                  // radius: 20,
+                                  child: NetworkImageWithLoader(
+                                    user.photo ?? '',
+                                    radius: 50,
+                                    errorWidget: Image.asset(userProfileDummy),
+                                  ),
                                 ),
                                 title: Text(
                                   user.name ?? 'No Name',
@@ -471,9 +484,15 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                               return Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: ListTile(
-                                  leading: const CircleAvatar(
-                                    backgroundImage:
-                                        AssetImage(userProfileDummy),
+                                  leading: CircleAvatar(
+                                    backgroundColor: kblack,
+                                    // radius: 20,
+                                    child: NetworkImageWithLoader(
+                                      user.photo ?? '',
+                                      radius: 50,
+                                      errorWidget:
+                                          Image.asset(userProfileDummy),
+                                    ),
                                   ),
                                   title: Text(
                                     user.name ?? 'No Name',

@@ -8,6 +8,7 @@ import 'package:bizkit/module/task/application/presentation/screens/create_task/
 import 'package:bizkit/module/task/application/presentation/widgets/task_textfrom_fireld.dart';
 import 'package:bizkit/module/task/domain/model/folders/edit_task_responce/edit_task_responce.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -142,6 +143,7 @@ class ScreenEditTask extends StatelessWidget {
                               suffixIcon: Icons.arrow_right,
                               onTap: () {
                                 createTaskController.searchParticipants();
+                                createTaskController.searchController.clear();
                                 showModalBottomSheet(
                                   constraints:
                                       BoxConstraints(maxHeight: khieght * 0.8),
@@ -194,28 +196,32 @@ class ScreenEditTask extends StatelessWidget {
                           ),
                           adjustHieght(15.h),
                           Center(
-                            child: EventButton(
-                              textColr: kwhite,
-                              color: neonNewLinearGradient,
-                              width: 300.w,
-                              text: 'Edit Task',
-                              onTap: () {
-                                if (_formKey.currentState!.validate()) {
-                                  createTaskController.editTask(
-                                      context: context,
-                                      taskModel: EditTaskModel(
-                                        deadLine: createTaskController
-                                            .deadlineDateForTaskEdit.value,
-                                        assignedTo: [],
-                                        tags: [],
-                                        taskId: taskId ?? '',
-                                        title: titleController.text,
-                                        description: descriptionController.text,
-                                      ),
-                                      taskId: taskId ?? '');
-                                }
-                              },
-                            ),
+                            child: isLoading
+                                ? const LoadingAnimation()
+                                : EventButton(
+                                    textColr: kwhite,
+                                    color: neonNewLinearGradient,
+                                    width: 300.w,
+                                    text: 'Edit Task',
+                                    onTap: () {
+                                      if (_formKey.currentState!.validate()) {
+                                        createTaskController.editTask(
+                                            context: context,
+                                            taskModel: EditTaskModel(
+                                              deadLine: createTaskController
+                                                  .deadlineDateForTaskEdit
+                                                  .value,
+                                              assignedTo: [],
+                                              tags: [],
+                                              taskId: taskId ?? '',
+                                              title: titleController.text,
+                                              description:
+                                                  descriptionController.text,
+                                            ),
+                                            taskId: taskId ?? '');
+                                      }
+                                    },
+                                  ),
                           ),
                           adjustHieght(17.h),
                         ],
@@ -223,15 +229,6 @@ class ScreenEditTask extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (isLoading)
-                  BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                    child: const Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 3,
-                      ),
-                    ),
-                  ),
               ],
             );
           },

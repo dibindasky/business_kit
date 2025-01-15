@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:bizkit/module/task/application/controller/caleder_view/calender_view.dart';
 import 'package:bizkit/module/task/data/service/folder/folder_service.dart';
 import 'package:bizkit/module/task/domain/model/folders/all_folders_responce/datum.dart';
 import 'package:bizkit/module/task/domain/model/folders/delete_folder_model/delete_folder_model.dart';
@@ -271,6 +272,10 @@ class TaskFolderController extends GetxController {
     result.fold(
       (failure) {
         isLoading.value = false;
+        Get.find<TaskCalenderViewController>().selectedIndices.clear();
+        selectedFolderIds.clear();
+        Get.find<TaskCalenderViewController>().selectedFolderContainer.value =
+            false;
         showCustomToast(
           message: errorMessage,
           backgroundColor: kred,
@@ -544,6 +549,9 @@ class TaskFolderController extends GetxController {
     result.fold(
       (failure) {
         isLoading.value = false;
+        selectedIndices.clear();
+        selectedInnerFolderIds.clear();
+        selectedFolderContainer.value = false;
         showCustomToast(
           message: errorMessage,
           backgroundColor: kred,

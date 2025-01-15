@@ -7,11 +7,13 @@ import 'package:bizkit/module/task/application/presentation/widgets/task_textfro
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../domain/model/quick_task/quick_tasks_responce/assigned_to.dart';
 
@@ -58,11 +60,21 @@ class _AddParticipentForTaskEditBottomSheetState
                       .textTheme
                       .displaySmall
                       ?.copyWith(fontSize: 14)),
-              IconButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  icon: const Icon(Icons.close_outlined))
+              GestureDetector(
+                onTap: () {
+                  taskController.searchController.clear();
+                  GoRouter.of(context).pop();
+                },
+                child: const CircleAvatar(
+                  radius: 18,
+                  backgroundColor: kblack,
+                  child: Icon(
+                    Icons.close,
+                    color: kwhite,
+                    size: 17,
+                  ),
+                ),
+              )
             ],
           ),
           kHeight10,
@@ -85,10 +97,10 @@ class _AddParticipentForTaskEditBottomSheetState
             controller: taskController.searchController,
             hintText: 'Find your Participant',
             showBorder: true,
-            fillColor: textFieldFillColr,
+            fillColor: knill,
             suffixIcon: IconButton(
               onPressed: () {},
-              icon: const Icon(Icons.search, color: neonShade),
+              icon: const Icon(Icons.search),
             ),
           ),
           adjustHieght(10.h),
@@ -171,8 +183,14 @@ class _AddParticipentForTaskEditBottomSheetState
                       return Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: ListTile(
-                          leading: const CircleAvatar(
-                            backgroundImage: AssetImage(userProfileDummy),
+                          leading: CircleAvatar(
+                            backgroundColor: kblack,
+                            // radius: 20,
+                            child: NetworkImageWithLoader(
+                              user.photo ?? '',
+                              radius: 50,
+                              errorWidget: Image.asset(userProfileDummy),
+                            ),
                           ),
                           title: Text(
                             user.name ?? 'No Name',
@@ -302,8 +320,14 @@ class _AddParticipentForTaskEditBottomSheetState
                         return Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: ListTile(
-                            leading: const CircleAvatar(
-                              backgroundImage: AssetImage(userProfileDummy),
+                            leading: CircleAvatar(
+                              backgroundColor: kblack,
+                              // radius: 20,
+                              child: NetworkImageWithLoader(
+                                user.photo ?? '',
+                                radius: 50,
+                                errorWidget: Image.asset(userProfileDummy),
+                              ),
                             ),
                             title: Text(
                               user.name ?? 'No Name',
@@ -442,8 +466,14 @@ class _AddParticipentForTaskEditBottomSheetState
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: ListTile(
-                              leading: const CircleAvatar(
-                                backgroundImage: AssetImage(userProfileDummy),
+                              leading: CircleAvatar(
+                                backgroundColor: kblack,
+                                // radius: 20,
+                                child: NetworkImageWithLoader(
+                                  user.photo ?? '',
+                                  radius: 50,
+                                  errorWidget: Image.asset(userProfileDummy),
+                                ),
                               ),
                               title: Text(
                                 user.name ?? 'No Name',
@@ -565,11 +595,21 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                       .textTheme
                       .displaySmall
                       ?.copyWith(fontSize: 14)),
-              IconButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  icon: const Icon(Icons.close_outlined))
+              GestureDetector(
+                onTap: () {
+                  taskController.searchController.clear();
+                  GoRouter.of(context).pop();
+                },
+                child: const CircleAvatar(
+                  radius: 18,
+                  backgroundColor: kblack,
+                  child: Icon(
+                    Icons.close,
+                    color: kwhite,
+                    size: 17,
+                  ),
+                ),
+              )
             ],
           ),
           kHeight10,
@@ -592,10 +632,10 @@ class _AddParticipentForQuickTaskEditBottomSheetState
             controller: taskController.searchController,
             hintText: 'Find your Participant',
             showBorder: true,
-            fillColor: textFieldFillColr,
+            fillColor: knill,
             suffixIcon: IconButton(
               onPressed: () {},
-              icon: const Icon(Icons.search, color: neonShade),
+              icon: const Icon(Icons.search),
             ),
           ),
           adjustHieght(10.h),
@@ -679,8 +719,14 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                       return Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: ListTile(
-                          leading: const CircleAvatar(
-                            backgroundImage: AssetImage(userProfileDummy),
+                          leading: CircleAvatar(
+                            backgroundColor: kblack,
+                            // radius: 20,
+                            child: NetworkImageWithLoader(
+                              user.photo ?? '',
+                              radius: 50,
+                              errorWidget: Image.asset(userProfileDummy),
+                            ),
                           ),
                           title: Text(
                             user.name ?? 'No Name',
@@ -809,8 +855,14 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                         return Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: ListTile(
-                            leading: const CircleAvatar(
-                              backgroundImage: AssetImage(userProfileDummy),
+                            leading: CircleAvatar(
+                              backgroundColor: kblack,
+                              // radius: 20,
+                              child: NetworkImageWithLoader(
+                                user.photo ?? '',
+                                radius: 50,
+                                errorWidget: Image.asset(userProfileDummy),
+                              ),
                             ),
                             title: Text(
                               user.name ?? 'No Name',
@@ -949,8 +1001,14 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: ListTile(
-                              leading: const CircleAvatar(
-                                backgroundImage: AssetImage(userProfileDummy),
+                              leading: CircleAvatar(
+                                backgroundColor: kblack,
+                                // radius: 20,
+                                child: NetworkImageWithLoader(
+                                  user.photo ?? '',
+                                  radius: 50,
+                                  errorWidget: Image.asset(userProfileDummy),
+                                ),
                               ),
                               title: Text(
                                 user.name ?? 'No Name',

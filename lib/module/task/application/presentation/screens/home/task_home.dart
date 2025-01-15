@@ -98,9 +98,7 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
           children: [
             RefreshIndicator(
               onRefresh: () async {
-                homeController.progresBar();
-                messageCoutController.sendReqForUnread();
-                await homeController.fetchRecentTasks();
+                await apicall(homeController, messageCoutController);
               },
               child: FadeIn(
                 animate: true,
@@ -152,6 +150,13 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
         ),
       ),
     );
+  }
+
+  Future<void> apicall(TaskHomeScreenController homeController,
+      MessageCountController messageCoutController) async {
+    await homeController.progresBar();
+    await messageCoutController.sendReqForUnread();
+    await homeController.fetchRecentTasks();
   }
 
   void onDragEnd(DraggableDetails details, Size screenSize) {

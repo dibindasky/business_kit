@@ -14,6 +14,7 @@ import 'package:bizkit/module/task/application/presentation/widgets/task_textfro
 import 'package:bizkit/module/task/domain/model/task/task_model/task_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
@@ -226,24 +227,26 @@ class ScreenAddTask extends StatelessWidget {
                           SubTaskBuilder(),
                           adjustHieght(10.h),
                           Center(
-                            child: EventButton(
-                              textColr: kwhite,
-                              color: neonNewLinearGradient,
-                              width: 300.w,
-                              text: edit ? 'Edit Task' : 'Create Task',
-                              onTap: () {
-                                if (internetConnectinController
-                                    .isConnectedToInternet.value) {
-                                  createNewTask(controller, context);
-                                } else {
-                                  showCustomToast(
-                                    message:
-                                        'You must be online to create a new task. Please check your internet connection.',
-                                    backgroundColor: kred,
-                                  );
-                                }
-                              },
-                            ),
+                            child: isLoading
+                                ? const LoadingAnimation()
+                                : EventButton(
+                                    textColr: kwhite,
+                                    color: neonNewLinearGradient,
+                                    width: 300.w,
+                                    text: edit ? 'Edit Task' : 'Create Task',
+                                    onTap: () {
+                                      if (internetConnectinController
+                                          .isConnectedToInternet.value) {
+                                        createNewTask(controller, context);
+                                      } else {
+                                        showCustomToast(
+                                          message:
+                                              'You must be online to create a new task. Please check your internet connection.',
+                                          backgroundColor: kred,
+                                        );
+                                      }
+                                    },
+                                  ),
                           ),
                           adjustHieght(50.h),
                         ],
@@ -251,15 +254,6 @@ class ScreenAddTask extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (isLoading)
-                  BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                    child: const Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 3,
-                      ),
-                    ),
-                  ),
               ],
             );
           },

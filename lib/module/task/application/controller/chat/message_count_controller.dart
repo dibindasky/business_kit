@@ -115,7 +115,7 @@ class MessageCountController extends GetxController {
   }
 
   // call socket for the count of all unread messages
-  void sendReqForUnread() {
+  Future<void> sendReqForUnread() async {
     Timer(const Duration(seconds: 5), () {
       try {
         addMessageToChannel(data: {"message_type": "unread_count"});
