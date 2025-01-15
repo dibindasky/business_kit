@@ -188,35 +188,36 @@ class BizcardCreateScreen extends StatelessWidget {
                     ],
                   ),
                   Align(
-                    child: Obx(() =>
-                        textExtractionController.pickedImageUrl.length == 2
-                            ? kempty
-                            : GestureDetector(
-                                onTap: () {
-                                  textExtractionController.pickImageScanning(
-                                      camera: true);
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                      borderRadius: kBorderRadius10,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .surface),
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 40, vertical: 10),
-                                  height: 50.h,
-                                  // width: double.infinity,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(Icons.camera_alt_rounded),
-                                      kWidth5,
-                                      const Text('Use Camera')
-                                    ],
-                                  ),
-                                ),
-                              )),
+                    child: Obx(() => textExtractionController
+                                .pickedImageUrl.length ==
+                            2
+                        ? kempty
+                        : GestureDetector(
+                            onTap: () {
+                              textExtractionController.pickImageScanning(
+                                  camera: true);
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                  borderRadius: kBorderRadius10,
+                                  color: Theme.of(context).colorScheme.surface),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 40, vertical: 10),
+                              height: 50.h,
+                              // width: double.infinity,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.camera_alt_rounded),
+                                  kWidth5,
+                                  Text('Use Camera',
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall)
+                                ],
+                              ),
+                            ),
+                          )),
                   ),
                 ],
               ),

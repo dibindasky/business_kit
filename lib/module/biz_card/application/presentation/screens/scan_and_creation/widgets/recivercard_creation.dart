@@ -88,7 +88,10 @@ class RecivercardCreation extends StatelessWidget {
                     children: [
                       const Icon(Icons.camera_alt_rounded),
                       kWidth5,
-                      const Text('Use Camera')
+                      Text(
+                        'Use Camera',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      )
                     ],
                   ),
                 ),
@@ -136,10 +139,12 @@ class RecivercardCreation extends StatelessWidget {
             ),
             // Text('ydjhd',style: TextStyle(color: Colors.amber),),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 35),
               child: EventButton(
+                  textColr: kwhite,
+                  color: const LinearGradient(colors: [kblack, kblack]),
                   text: 'Create card without image',
-                  showGradiant: false,
+                  // showGradiant: false,
                   width: double.infinity,
                   onTap: () {
                     textExtractionController.pickedImageUrl.clear();

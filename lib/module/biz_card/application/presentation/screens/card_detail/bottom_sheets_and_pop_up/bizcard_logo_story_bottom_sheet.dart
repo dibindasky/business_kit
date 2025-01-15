@@ -58,6 +58,7 @@ class _BizcardLogoStoryViewBottomSheetState
                 color: Theme.of(context).colorScheme.primary,
                 borderRadius: kBorderRadius20,
               ),
+              tabAlignment: TabAlignment.start,
               isScrollable: true,
               tabs: [
                 Tab(

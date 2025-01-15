@@ -32,7 +32,8 @@ class BizcardDeatilWebsiteDialoge extends StatelessWidget {
                 kHeight10,
                 Text(
                   cardController
-                      .bizcardDetail.value.businessDetails!.websiteLink!,
+                          .bizcardDetail.value.businessDetails?.websiteLink ??
+                      '',
                   style: Theme.of(context)
                       .textTheme
                       .displaySmall
