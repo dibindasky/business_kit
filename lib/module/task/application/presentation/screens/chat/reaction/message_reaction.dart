@@ -3,6 +3,7 @@ import 'package:bizkit/module/task/domain/model/chat/message.dart';
 import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -42,47 +43,59 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
     final int reactionLength = currentReactions.length;
     return Align(
       alignment: widget.sender ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: kBorderRadius360,
-          border: Border.all(
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () {
+          print('show message reactions');
+          showModalBottomSheet(
+            context: context,
+            enableDrag: true,
+            isDismissible: true,
+            showDragHandle: true,
+            builder: (context) => ChatTaskReactionList(
+                currentReactions: currentReactions, message: widget.message),
+          );
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: kBorderRadius360,
+            border: Border.all(
+              color: (widget.sender
+                  ? neonShade.withGreen(190)
+                  : kgrey.withOpacity(0.3)),
+            ),
             color: (widget.sender
-                ? neonShade.withGreen(190)
-                : kgrey.withOpacity(0.3)),
+                ? neonShade.withGreen(190).withOpacity(0.3)
+                : kwhite),
           ),
-          color: (widget.sender
-              ? neonShade.withGreen(190).withOpacity(0.3)
-              : kwhite),
-        ),
-        padding: EdgeInsets.symmetric(horizontal: 5.h, vertical: 1.h),
-        margin: EdgeInsets.only(left: sender ? 0 : 10, right: sender ? 10 : 0),
-        child: Wrap(
-          spacing: 0,
-          children: List.generate(
-            reactionLength == 1
-                ? 1
-                : ((reactionLength < 4) ? reactionLength : 4) + 1,
-            (index) {
-              if (index >= reactionLength) {
-                return Text(
-                  reactionLength.toString(),
-                  style: Theme.of(context).textTheme.displaySmall,
-                );
-              }
-              final reaction = currentReactions[index];
-              return InkWell(
-                onTap: () => widget.onReactionSelected(reaction.emoji ?? ''),
-                child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 5.h, vertical: 0.h),
+          margin:
+              EdgeInsets.only(left: sender ? 0 : 10, right: sender ? 10 : 0),
+          child: Wrap(
+            spacing: 0,
+            children: List.generate(
+              reactionLength == 1
+                  ? 1
+                  : ((reactionLength < 4) ? reactionLength : 4) + 1,
+              (index) {
+                if (index >= reactionLength) {
+                  return Text(
+                    reactionLength.toString(),
+                    style: Theme.of(context).textTheme.displaySmall,
+                  );
+                }
+                final reaction = currentReactions[index];
+                return Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
                     reaction.emoji ?? '',
-                    style: TextStyle(fontSize: 12.sp),
+                    style: TextStyle(fontSize: 15.sp),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -140,9 +153,82 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
             ],
           ),
           // if (!widget.showReactionButton && (currentReactions.isNotEmpty))
-            _buildReactionDisplay(widget.sender),
+          _buildReactionDisplay(widget.sender),
         ],
       ),
+    );
+  }
+}
+
+class ChatTaskReactionList extends StatefulWidget {
+  const ChatTaskReactionList(
+      {super.key, required this.currentReactions, required this.message});
+
+  final List<Reactions> currentReactions;
+  final Message message;
+
+  @override
+  State<ChatTaskReactionList> createState() => _ChatTaskReactionListState();
+}
+
+class _ChatTaskReactionListState extends State<ChatTaskReactionList> {
+  List<Reactions> currentReactions = [];
+  @override
+  void initState() {
+    for (var e in widget.currentReactions) {
+      if (e.myReaciton) {
+        currentReactions.insert(0, e);
+      } else {
+        currentReactions.add(e);
+      }
+    }
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: currentReactions.length,
+      itemBuilder: (context, index) {
+        final reaction = currentReactions[index];
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          transitionBuilder: (child, animation) =>
+              ScaleTransition(scale: animation, child: child),
+          child: ListTile(
+            onTap: () {
+              final controller = Get.find<ChatController>();
+              if (reaction.myReaciton) {
+                setState(() {
+                  currentReactions.removeAt(index);
+                });
+                controller.removeReaction(message: widget.message);
+              }
+            },
+            leading: SizedBox(
+              height: 30.h,
+              width: 30.h,
+              child: NetworkImageWithLoader(
+                reaction.profilePicture ?? '',
+                radius: 100,
+                errorWidget: const Icon(Icons.person),
+              ),
+            ),
+            title: Text(reaction.name ?? '',
+                style: Theme.of(context).textTheme.titleSmall),
+            subtitle: reaction.myReaciton
+                ? Text(
+                    'Tap to remove',
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleSmall
+                        ?.copyWith(color: kgrey),
+                  )
+                : null,
+            trailing: Text(reaction.emoji ?? ''),
+          ),
+        );
+      },
     );
   }
 }
