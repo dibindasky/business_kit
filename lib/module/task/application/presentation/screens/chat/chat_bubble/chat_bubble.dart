@@ -59,79 +59,89 @@ class ChatBubble extends StatelessWidget {
             ],
           ),
         ];
-        return ColoredBox(
-          color: selected ? kneon : knill,
-          child: Align(
-            alignment:
-                message.sender ? Alignment.centerRight : Alignment.centerLeft,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.0.w),
-              child: Padding(
-                padding: EdgeInsets.only(
-                    top: 5.0.w,
-                    bottom: 0.w,
-                    left: message.sender ? 50.w : 0.w,
-                    right: !message.sender ? 50.w : 0.w),
-                child: GestureDetector(
-                  onLongPress: () {
-                    controller.selectOrUnselectMessage(message: this.message);
-                  },
-                  onTap: () {
-                    if (controller.selectedMessages.isNotEmpty) {
+        return  GestureDetector(
+                    onLongPress: () {
                       controller.selectOrUnselectMessage(message: this.message);
-                    }
-                  },
-                  child: Obx(() {
-                    selected = controller.selectedMessages.indexWhere(
-                            (t) => t.messageId == this.message.messageId) !=
-                        -1;
-                    return MessageWithReactions(
-                      message: this.message,
-                      sender: message.sender,
-                      showReactionButton:
-                          selected && (controller.selectedMessages.length == 1),
-                      onReactionSelected: (value) {},
-                      child: ClipPath(
-                        clipper: ChatBubbleClipper(
-                            isSender: message.sender, showArrow: showArrow),
-                        child: Container(
-                            color: selected
-                                ? kblue
-                                : message.sender
-                                    ? neonShade.withGreen(190)
-                                    : kwhite,
-                            padding: EdgeInsets.only(
-                                left: message.sender ? 10.w : 20.w,
-                                right: !message.sender ? 10.w : 20.w,
-                                top: 5.w,
-                                bottom: 5.w),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                message.sender
-                                    ? kempty
-                                    : Text(
-                                        message.username ?? '',
-                                        style: textThinStyle1.copyWith(
-                                            fontSize: 8.sp, color: kblack),
-                                      ),
-                                showCol
-                                    ? Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: data,
-                                      )
-                                    : Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: data,
-                                      )
-                              ],
-                            )),
-                      ),
-                    );
-                  }),
+                    },
+                    onTap: () {
+                      if (controller.selectedMessages.isNotEmpty) {
+                        controller.selectOrUnselectMessage(message: this.message);
+                      }
+                    },
+          child: ColoredBox(
+            color: selected ? kneon : knill,
+            child: Align(
+              alignment:
+                  message.sender ? Alignment.centerRight : Alignment.centerLeft,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15.0.w),
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      top: 5.0.w,
+                      bottom: 0.w,
+                      left: message.sender ? 50.w : 0.w,
+                      right: !message.sender ? 50.w : 0.w),
+                  child: GestureDetector(
+                    // onLongPress: () {
+                    //   controller.selectOrUnselectMessage(message: this.message);
+                    // },
+                    // onTap: () {
+                    //   if (controller.selectedMessages.isNotEmpty) {
+                    //     controller.selectOrUnselectMessage(message: this.message);
+                    //   }
+                    // },
+                    child: Obx(() {
+                      selected = controller.selectedMessages.indexWhere(
+                              (t) => t.messageId == this.message.messageId) !=
+                          -1;
+                      return MessageWithReactions(
+                        message: this.message,
+                        sender: message.sender,
+                        showReactionButton:
+                            selected && (controller.selectedMessages.length == 1),
+                        onReactionSelected: (value) {},
+                        child: ClipPath(
+                          clipper: ChatBubbleClipper(
+                              isSender: message.sender, showArrow: showArrow),
+                          child: Container(
+                              color: selected
+                                  ? kblue
+                                  : message.sender
+                                      ? neonShade.withGreen(190)
+                                      : kwhite,
+                              padding: EdgeInsets.only(
+                                  left: message.sender ? 10.w : 20.w,
+                                  right: !message.sender ? 10.w : 20.w,
+                                  top: 5.w,
+                                  bottom: 5.w),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  message.sender
+                                      ? kempty
+                                      : Text(
+                                          message.username ?? '',
+                                          style: textThinStyle1.copyWith(
+                                              fontSize: 8.sp, color: kblack),
+                                        ),
+                                  showCol
+                                      ? Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: data,
+                                        )
+                                      : Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: data,
+                                        )
+                                ],
+                              )),
+                        ),
+                      );
+                    }),
+                  ),
                 ),
               ),
             ),
