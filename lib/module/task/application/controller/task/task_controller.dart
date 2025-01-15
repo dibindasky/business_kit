@@ -236,6 +236,10 @@ class CreateTaskController extends GetxController {
   final TextEditingController nexActiondateDescriptionController =
       TextEditingController();
 
+
+      ///This variable list for loading the task request.
+      RxList<String?> loadingListReqSend=<String?>[].obs;
+
   @override
   void onInit() {
     getTasksCountWithoutDate(); // Fetch task counts without date filtering
@@ -1328,13 +1332,14 @@ class CreateTaskController extends GetxController {
     required bool isAccept,
     required BuildContext context,
   }) async {
-    isLoading.value = true;
-
+    // isLoading.value = true;
+    loadingListReqSend.add(acceptOrReject.taskId);
     final result =
         await taskService.acceptOrReject(acceptOrReject: acceptOrReject);
     result.fold(
       (error) {
-        isLoading.value = false;
+        // isLoading.value = false;
+        loadingListReqSend.remove(acceptOrReject.taskId);
         showCustomToast(
           message: errorMessage,
           backgroundColor: kred,
@@ -1343,7 +1348,7 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         log("${success.message}");
-
+        receivedRequests.removeWhere((data)=>data.taskId==acceptOrReject.taskId);
         isAccept == true
             ? showCustomToast(
                 message: 'Task Accepted successfully',
@@ -1355,11 +1360,14 @@ class CreateTaskController extends GetxController {
                 backgroundColor: Get.isDarkMode ? klightGrey : kblack,
                 textColor: Get.isDarkMode ? kblack : kwhite,
               );
-        isLoading.value = false;
-        fetchReceivedRequests();
+        // isLoading.value = false;
+        loadingListReqSend.remove(acceptOrReject.taskId);
       },
     );
   }
+
+  
+
 
   void addUserToRecentlySearched(
       {required UserSearchSuccessResponce user}) async {

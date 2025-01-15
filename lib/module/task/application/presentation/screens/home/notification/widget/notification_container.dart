@@ -4,7 +4,6 @@ import 'package:bizkit/module/task/application/controller/task/task_controller.d
 import 'package:bizkit/module/task/domain/model/requests/send_requests_responce/assigned_user.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
-import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +18,7 @@ class NotificationCard extends StatelessWidget {
     this.taskId,
     this.notificationId,
     this.taskTitle,
+    this.type
   });
 
   final String? title;
@@ -28,6 +28,7 @@ class NotificationCard extends StatelessWidget {
   final String? createdAt;
   final String? notificationId;
   final String? taskTitle;
+  final String? type;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +42,11 @@ class NotificationCard extends StatelessWidget {
           taskController.fetchSingleTask(
             singleTaskModel: GetSingleTaskModel(taskId: taskId),
           );
-
+          if(type=='new_task_assigned'){
+            GoRouter.of(context).pushNamed(Routes.taskTabNotification);
+            
+          }
+          
           GoRouter.of(context).pushNamed(
             Routes.taskDeail,
             pathParameters: {"taskId": '$taskId'},
