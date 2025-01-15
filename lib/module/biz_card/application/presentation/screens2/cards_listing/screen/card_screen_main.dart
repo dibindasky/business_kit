@@ -258,6 +258,8 @@ class _ScreenCardsListsState extends State<ScreenCardsLists>
                                                       PopupMenuItem(
                                                         onTap: () {
                                                           showConfirmationDialog(
+                                                            title:
+                                                                'Set Default Confirmation',
                                                             actionButton:
                                                                 'Default',
                                                             heading:
@@ -284,10 +286,12 @@ class _ScreenCardsListsState extends State<ScreenCardsLists>
                                                       PopupMenuItem(
                                                           onTap: () {
                                                             showConfirmationDialog(
+                                                              title:
+                                                                  'Archive Confirmation',
                                                               actionButton:
                                                                   'Archive',
                                                               heading:
-                                                                  'Are you sure you want to archive your card',
+                                                                  'Are you sure you want to archive your card?',
                                                               context,
                                                               onPressed: () {
                                                                 controller
@@ -310,8 +314,10 @@ class _ScreenCardsListsState extends State<ScreenCardsLists>
                                                       PopupMenuItem(
                                                           onTap: () =>
                                                               showConfirmationDialog(
+                                                                title:
+                                                                    'Delete Confirmation',
                                                                 heading:
-                                                                    'Are you sure you want to delete your card',
+                                                                    'Are you sure you want to delete your card?',
                                                                 context,
                                                                 onPressed: () {
                                                                   controller

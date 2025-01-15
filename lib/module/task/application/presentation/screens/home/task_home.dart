@@ -9,6 +9,7 @@ import 'package:bizkit/module/task/application/presentation/screens/home/widgets
 import 'package:bizkit/module/task/application/presentation/screens/home/widgets/task_home_appbar.dart';
 import 'package:bizkit/module/task/application/presentation/screens/home/widgets/task_status_section.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
@@ -97,9 +98,7 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
           children: [
             RefreshIndicator(
               onRefresh: () async {
-                homeController.progresBar();
-                messageCoutController.sendReqForUnread();
-                await homeController.fetchRecentTasks();
+                await apicall(homeController, messageCoutController);
               },
               child: FadeIn(
                 animate: true,
@@ -115,7 +114,19 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
                         adjustHieght(1.h),
                         const RecentTasksSection(),
                         adjustHieght(30.h),
-                        const GenerateReportButton(),
+                        Obx(() {
+                          if (homeController.progresBarCounts.value.selfToSelf?.all != null ||
+                              homeController.progresBarCounts.value.othersToSelf
+                                      ?.all !=
+                                  null ||
+                              homeController.progresBarCounts.value.selfToOthers
+                                      ?.all !=
+                                  null) {
+                            return const GenerateReportButton();
+                          } else {
+                            return kempty;
+                          }
+                        }),
                         adjustHieght(60.h),
                       ],
                     ),
@@ -139,6 +150,13 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
         ),
       ),
     );
+  }
+
+  Future<void> apicall(TaskHomeScreenController homeController,
+      MessageCountController messageCoutController) async {
+    await homeController.progresBar();
+    await messageCoutController.sendReqForUnread();
+    await homeController.fetchRecentTasks();
   }
 
   void onDragEnd(DraggableDetails details, Size screenSize) {

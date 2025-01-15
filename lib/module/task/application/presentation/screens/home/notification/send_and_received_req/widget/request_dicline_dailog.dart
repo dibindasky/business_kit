@@ -13,6 +13,7 @@ Future<dynamic> requestDiclineShowDailog(
 
   return showConfirmationDialog(
     context,
+    title: 'Decline Task Confirmation',
     heading: 'Are you sure do you want to decline this task',
     actionButton: 'Reject',
     onPressed: () {

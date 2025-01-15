@@ -86,7 +86,7 @@ class TaskHomeScreenController extends GetxController {
     update();
   }
 
-  void progresBar() async {
+  Future<void> progresBar() async {
     isLoading.value = true;
     final result = await homeService.progresBar();
     result.fold(

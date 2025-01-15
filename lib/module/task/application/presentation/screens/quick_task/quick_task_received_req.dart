@@ -223,6 +223,7 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                                           if (internetConnectinController
                                               .isConnectedToInternet.value) {
                                             showConfirmationDialog(
+                                              title: 'Accept Task Confirmation',
                                               context,
                                               heading:
                                                   'Do you want to accept this task?',
@@ -267,9 +268,11 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                                           if (internetConnectinController
                                               .isConnectedToInternet.value) {
                                             showConfirmationDialog(
+                                              title:
+                                                  'Decline Task Confirmation',
                                               context,
                                               heading:
-                                                  'Are you sure do you want to decline this task',
+                                                  'Are you sure you want to decline this task?',
                                               actionButton: 'Reject',
                                               onPressed: () {
                                                 taskController.rejectQuickTaskRequest(

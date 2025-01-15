@@ -115,7 +115,7 @@ class HeirarchyTaskFolderDataRow extends StatelessWidget {
             return const Expanded(
               child: Center(
                 child: CircularProgressIndicator(
-                  strokeWidth: 3,
+                  strokeWidth: 2,
                 ),
               ),
             );
@@ -157,12 +157,16 @@ class HeirarchyTaskFolderDataRow extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onLongPress: () {
-                      controller.longPress(index);
-                      taskFolderController.toggleFolderSelection(
-                        taskFolderController
-                                .filteredFoldersByDeadline[index].folderId ??
-                            '',
-                      );
+                      if (taskFolderController
+                              .filteredFoldersByDeadline.length >
+                          1) {
+                        controller.longPress(index);
+                        taskFolderController.toggleFolderSelection(
+                          taskFolderController
+                                  .filteredFoldersByDeadline[index].folderId ??
+                              '',
+                        );
+                      }
                     },
                     onTap: () {
                       if (controller.selectedFolderContainer.value) {

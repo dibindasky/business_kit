@@ -180,8 +180,9 @@ class ProfileScreen extends StatelessWidget {
                 heading: 'Log Out',
                 onTap: () {
                   showConfirmationDialog(
-                    actionButton: 'Log Out',
-                    heading: 'Are you sure want to logout',
+                    title: 'Logout Confirmation',
+                    actionButton: 'Logout',
+                    heading: 'Are you sure you want to log out?',
                     context,
                     onPressed: () {
                       Get.find<AuthenticationController>().logOut(context);

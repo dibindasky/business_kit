@@ -105,9 +105,11 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                   PopupMenuItem(
                                                     onTap: () {
                                                       showConfirmationDialog(
+                                                        title:
+                                                            'Set Default Confirmation',
                                                         actionButton: 'Default',
                                                         heading:
-                                                            'Are you sure you want to set as defult card',
+                                                            'Are you sure you want to set as default card',
                                                         context,
                                                         onPressed: () {
                                                           cardController.setDefaultCard(
@@ -129,10 +131,12 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                   PopupMenuItem(
                                                       onTap: () {
                                                         showConfirmationDialog(
+                                                          title:
+                                                              'Archive Confirmation',
                                                           actionButton:
                                                               'Archive',
                                                           heading:
-                                                              'Are you sure you want to archive your card',
+                                                              'Are you sure you want to archive your card?',
                                                           context,
                                                           onPressed: () {
                                                             cardController
@@ -156,8 +160,10 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                   PopupMenuItem(
                                                       onTap: () =>
                                                           showConfirmationDialog(
+                                                            title:
+                                                                'Delete Confirmation',
                                                             heading:
-                                                                'Are you sure you want to delete your card',
+                                                                'Are you sure you want to delete your card?',
                                                             context,
                                                             onPressed: () {
                                                               cardController
@@ -220,9 +226,10 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                 PopupMenuItem(
                                     onTap: () {
                                       showConfirmationDialog(
+                                        title: 'Unfollow Confirmation',
                                         actionButton: 'Unfollow',
                                         heading:
-                                            'Are you sure you want to unfollw this card',
+                                            'Are you sure you want to unfollw this card?',
                                         context,
                                         onPressed: () {
                                           connectionsController.unfollowRequest(

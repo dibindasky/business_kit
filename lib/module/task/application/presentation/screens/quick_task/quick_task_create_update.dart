@@ -10,6 +10,7 @@ import 'package:bizkit/module/task/application/presentation/widgets/task_textfro
 import 'package:bizkit/module/task/domain/model/quick_task/create_quick_task/create_quick_task.dart';
 import 'package:bizkit/module/task/domain/model/quick_task/update_quick_task_model/update_quick_task_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
@@ -140,6 +141,8 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                               text: 'Assign to',
                               suffixIcon: Icons.arrow_drop_down,
                               onTap: () {
+                                taskController.searchController.clear();
+
                                 showModalBottomSheet(
                                   constraints:
                                       BoxConstraints(maxHeight: khieght * 0.8),
@@ -206,63 +209,70 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                                 }),
                           adjustHieght(50.h),
                           Center(
-                            child: EventButton(
-                              color: neonNewLinearGradient,
-                              width: 300.w,
-                              textColr: kwhite,
-                              text: edit == true
-                                  ? 'Edit Quick Task'
-                                  : 'Create Quick Task',
-                              onTap: () {
-                                if (_formKey.currentState!.validate()) {
-                                  if (edit == true) {
-                                    if (internetConnectinController
-                                        .isConnectedToInternet.value) {
-                                      taskController.updateQuickTask(
-                                        context: context,
-                                        updateQuickTask: UpdateQuickTaskModel(
-                                            quickTaskId: quickTaskId,
-                                            title: taskController
-                                                .titleController.text,
-                                            description: taskController
-                                                .descriptionController.text,
-                                            assignedTo: []),
-                                      );
-                                    } else {
-                                      showCustomToast(
-                                        message:
-                                            'You cannot edit the quick task while offline. Please check your internet connection.',
-                                        backgroundColor: kred,
-                                      );
-                                    }
-                                  } else {
-                                    if (internetConnectinController
-                                        .isConnectedToInternet.value) {
-                                      taskController.createQuickTask(
-                                        context: context,
-                                        createQuickTask: CreateQuickTask(
-                                          title: taskController
-                                              .titleController.text,
-                                          description: taskController
-                                              .descriptionController.text,
-                                          assignedTo: [],
-                                        ),
-                                      );
-                                    } else {
-                                      showCustomToast(
-                                        message:
-                                            'You must be online to create a new quick task. Please check your internet connection.',
-                                        backgroundColor: kred,
-                                      );
-                                      taskController.titleController.clear();
-                                      taskController.descriptionController
-                                          .clear();
-                                      taskController.userslistNew.clear();
-                                    }
-                                  }
-                                }
-                              },
-                            ),
+                            child: taskController.loadingForQuickTask.value
+                                ? const LoadingAnimation()
+                                : EventButton(
+                                    color: neonNewLinearGradient,
+                                    width: 300.w,
+                                    textColr: kwhite,
+                                    text: edit == true
+                                        ? 'Edit Quick Task'
+                                        : 'Create Quick Task',
+                                    onTap: () {
+                                      if (_formKey.currentState!.validate()) {
+                                        if (edit == true) {
+                                          if (internetConnectinController
+                                              .isConnectedToInternet.value) {
+                                            taskController.updateQuickTask(
+                                              context: context,
+                                              updateQuickTask:
+                                                  UpdateQuickTaskModel(
+                                                      quickTaskId: quickTaskId,
+                                                      title:
+                                                          taskController
+                                                              .titleController
+                                                              .text,
+                                                      description: taskController
+                                                          .descriptionController
+                                                          .text,
+                                                      assignedTo: []),
+                                            );
+                                          } else {
+                                            showCustomToast(
+                                              message:
+                                                  'You cannot edit the quick task while offline. Please check your internet connection.',
+                                              backgroundColor: kred,
+                                            );
+                                          }
+                                        } else {
+                                          if (internetConnectinController
+                                              .isConnectedToInternet.value) {
+                                            taskController.createQuickTask(
+                                              context: context,
+                                              createQuickTask: CreateQuickTask(
+                                                title: taskController
+                                                    .titleController.text,
+                                                description: taskController
+                                                    .descriptionController.text,
+                                                assignedTo: [],
+                                              ),
+                                            );
+                                          } else {
+                                            showCustomToast(
+                                              message:
+                                                  'You must be online to create a new quick task. Please check your internet connection.',
+                                              backgroundColor: kred,
+                                            );
+                                            taskController.titleController
+                                                .clear();
+                                            taskController.descriptionController
+                                                .clear();
+                                            taskController.userslistNew.clear();
+                                          }
+                                        }
+                                      }
+                                    },
+                                  ),
                           ),
                           adjustHieght(10.h),
                         ],
@@ -270,13 +280,6 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (taskController.loadingForQuickTask.value)
-                  BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                    child: const Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                  ),
               ],
             );
           },

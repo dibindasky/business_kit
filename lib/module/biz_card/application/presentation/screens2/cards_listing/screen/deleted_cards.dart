@@ -196,8 +196,10 @@ class _DeletedCardsState extends State<DeletedCards>
                                         InkWell(
                                           onTap: () {
                                             showConfirmationDialog(
+                                              title: 'Restore Confirmation',
+                                              heading:
+                                                  'Are you sure you want to restore this card?',
                                               actionButton: 'Restore',
-                                              heading: 'Restore Deleted cards',
                                               context,
                                               onPressed: () {
                                                 controller.deleteACard(
@@ -335,9 +337,10 @@ class _DeletedCardsState extends State<DeletedCards>
                                           InkWell(
                                             onTap: () {
                                               showConfirmationDialog(
-                                                actionButton: 'Restore',
+                                                title: 'Restore Confirmation',
                                                 heading:
-                                                    'Restore Deleted cards',
+                                                    'Are you sure you want to restore this card?',
+                                                actionButton: 'Restore',
                                                 context,
                                                 onPressed: () {
                                                   controller.deleteVisitingCard(

@@ -1,5 +1,7 @@
 import 'package:bizkit/module/module_manager/application/presentation/screen/module/module_selector.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/profile_screen.dart';
+import 'package:bizkit/module/task/application/controller/caleder_view/calender_view.dart';
+import 'package:bizkit/module/task/application/controller/folder/folder_controller.dart';
 import 'package:bizkit/module/task/application/controller/navbar/navbar_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/calender_view/calender_view.dart';
 import 'package:bizkit/module/task/application/presentation/screens/home/task_home.dart';
@@ -26,6 +28,8 @@ class _ScreenNavbarTaskModuleState extends State<ScreenNavbarTaskModule> {
   ];
   @override
   Widget build(BuildContext context) {
+    final taskCalenderViewController = Get.find<TaskCalenderViewController>();
+    final folderController = Get.find<TaskFolderController>();
     return GetBuilder<TaskNavbarController>(
       builder: (controller) {
         return PopScope(
@@ -36,8 +40,16 @@ class _ScreenNavbarTaskModuleState extends State<ScreenNavbarTaskModule> {
               return;
             }
 
-            if (controller.taskBottomIndex.value == 2 ||
-                controller.taskBottomIndex.value == 3) {
+            if (controller.taskBottomIndex.value == 2) {
+              if (!taskCalenderViewController.selectedFolderContainer.value) {
+                controller.changeBottomIndex(1);
+              } else {
+                taskCalenderViewController.selectedIndices.clear();
+                folderController.selectedFolderIds.clear();
+                taskCalenderViewController.selectedFolderContainer.value =
+                    false;
+              }
+            } else if (controller.taskBottomIndex.value == 3) {
               controller.changeBottomIndex(1);
             } else if (controller.taskBottomIndex.value == 1) {
               controller.changeBottomIndex(0);
