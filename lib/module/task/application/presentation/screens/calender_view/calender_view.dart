@@ -227,7 +227,7 @@ class ScreenTaskCalenderView extends StatelessWidget {
                                   width: 12,
                                   height: 12,
                                   child: CircularProgressIndicator(
-                                    strokeWidth: 2,
+                                    strokeWidth: 1,
                                   ),
                                 )
                               ],

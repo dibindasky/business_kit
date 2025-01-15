@@ -29,19 +29,18 @@ showConfirmationDialog(
               style: Theme.of(context)
                   .textTheme
                   .displayMedium
-                  ?.copyWith(fontWeight: FontWeight.w500, fontSize: 13.sp),
+                  ?.copyWith(fontSize: 13.sp),
             ),
             // SizedBox(
-            //   height: 120,
+            //   height: 140,
             //   child: Image.asset('asset/images/yes_or_no.png'),
             // ),
             adjustHieght(10.h),
             Text(heading ?? '',
                 textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 11.sp)),
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontSize: 11.sp,
+                    )),
             adjustHieght(6.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
