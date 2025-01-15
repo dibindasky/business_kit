@@ -170,8 +170,10 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                                           logo: card.logo,
                                           ontap: () {
                                             showConfirmationDialog(
+                                              title: 'Restore Confirmation',
+                                              heading:
+                                                  'Are you sure you want to restore this card?',
                                               actionButton: 'Restore',
-                                              heading: 'Restore Deleted cards',
                                               context,
                                               onPressed: () {
                                                 controller.deleteACard(
@@ -248,9 +250,11 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                                                 logo: visitingCards.cardImage,
                                                 ontap: () {
                                                   showConfirmationDialog(
-                                                    actionButton: 'Restore',
+                                                    title:
+                                                        'Restore Confirmation',
                                                     heading:
-                                                        'Restore Deleted cards',
+                                                        'Are you sure you want to restore this card?',
+                                                    actionButton: 'Restore',
                                                     context,
                                                     onPressed: () {
                                                       controller.deleteVisitingCard(

@@ -97,24 +97,31 @@ class _ConnectionTileState extends State<ConnectionTile> {
           GestureDetector(
             onTap: () {
               if (internetConnectinController.isConnectedToInternet.value) {
-                  showConfirmationDialog(
-                    actionButton:widget.fromPendingRequests
+                showConfirmationDialog(
+                  title: widget.fromPendingRequests
+                      ? widget.allSendRequests?.requestId != null
+                          ? 'Remove Connection Request'
+                          : 'Send Connection Request'
+                      : widget.data?.connectionRequestId != null
+                          ? 'Remove Connection Request'
+                          : 'Send Connection Request',
+                  actionButton: widget.fromPendingRequests
                       ? widget.allSendRequests?.requestId != null
                           ? 'Remove'
                           : 'Send'
                       : widget.data?.connectionRequestId != null
                           ? 'Remove'
                           : 'Send',
-                    heading:widget.fromPendingRequests
+                  heading: widget.fromPendingRequests
                       ? widget.allSendRequests?.requestId != null
-                          ? 'Remove Connection Request'
-                          : 'Send Connection Request'
+                          ? 'Are you sure you want to cancel this connection request?'
+                          : 'Do you want to send a new connection request?'
                       : widget.data?.connectionRequestId != null
-                          ? 'Remove Connection'
-                          : 'Send Connection Request',
-                    context,
-                    onPressed: () {
-                      if (widget.fromPendingRequests) {
+                          ? 'Are you sure you want to cancel this connection request?'
+                          : 'Do you want to send a new connection request?',
+                  context,
+                  onPressed: () {
+                    if (widget.fromPendingRequests) {
                       connectionController.cancelConnectionRequest(
                           fromSendrequests: true,
                           cancelConnectionRequest: CancelConnectionRequestModel(
@@ -136,8 +143,8 @@ class _ConnectionTileState extends State<ConnectionTile> {
                             context: context);
                       }
                     }
-                    },
-                  );
+                  },
+                );
               } else {
                 showCustomToast(
                   message:

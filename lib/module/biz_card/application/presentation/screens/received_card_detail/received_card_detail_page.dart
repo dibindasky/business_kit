@@ -136,8 +136,9 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                             ),
                             PopupMenuItem(
                               onTap: () => showConfirmationDialog(
+                                title: 'Delete Confirmation',
                                 heading:
-                                    'Are you sure you want to delete your visiting card',
+                                    'Are you sure you want to delete your receiver card',
                                 context,
                                 onPressed: () {
                                   visitingCardController.deleteVisitingCard(

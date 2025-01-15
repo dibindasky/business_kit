@@ -11,6 +11,7 @@ Future<dynamic> requestMarkingDailog(
   final taskController = Get.find<CreateTaskController>();
 
   return showConfirmationDialog(
+    title: 'Accept Task Confirmation',
     context,
     heading: 'Do you want to accept this task?',
     actionButton: 'Accept',

@@ -91,7 +91,9 @@ class _ArchivedCardScreenState extends State<ArchivedCardScreen> {
                               logo: card.logo,
                               ontap: () {
                                 showConfirmationDialog(
-                                  heading: 'Restore Card',
+                                  title: 'Restore Confirmation',
+                                  heading:
+                                      'Are you sure you want to restore this card?',
                                   actionButton: 'Restore',
                                   context,
                                   onPressed: () {

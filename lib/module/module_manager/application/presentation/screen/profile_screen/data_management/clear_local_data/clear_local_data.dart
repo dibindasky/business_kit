@@ -60,9 +60,10 @@ class ClearAllLocalDataScreen extends StatelessWidget {
                       IconButton(
                           onPressed: () {
                             showConfirmationDialog(
+                              title: 'Clear Local Data Confirmation',
                               actionButton: 'Yes',
                               heading:
-                                  'Are you sure want to clear "Bizcard Module" all local data ?',
+                                  'Are you sure you want to clear all local data for "Bizcard Module"?',
                               context,
                               onPressed: () {
                                 profileController
@@ -94,9 +95,10 @@ class ClearAllLocalDataScreen extends StatelessWidget {
                       IconButton(
                           onPressed: () {
                             showConfirmationDialog(
+                              title: 'Clear Local Data Confirmation',
                               actionButton: 'Yes',
                               heading:
-                                  'Are you sure want to clear "Task Module" all local data ?',
+                                  'Are you sure you want to clear all local data for the "Task Module"?',
                               context,
                               onPressed: () {
                                 profileController

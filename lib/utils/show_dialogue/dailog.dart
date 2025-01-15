@@ -20,7 +20,7 @@ showConfirmationDialog(
         decoration: BoxDecoration(
           borderRadius: kBorderRadius10,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -29,7 +29,7 @@ showConfirmationDialog(
               style: Theme.of(context)
                   .textTheme
                   .displayMedium
-                  ?.copyWith(fontWeight: FontWeight.w600, fontSize: 14),
+                  ?.copyWith(fontWeight: FontWeight.w500, fontSize: 13.sp),
             ),
             // SizedBox(
             //   height: 120,
@@ -38,16 +38,21 @@ showConfirmationDialog(
             adjustHieght(10.h),
             Text(heading ?? '',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.displaySmall),
-            adjustWidth(15.h),
-            FittedBox(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const SizedBox(width: 30),
-                  ElevatedButton(
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(fontSize: 11.sp)),
+            adjustHieght(6.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // const SizedBox(width: 30),
+                adjustWidth(15),
+                Expanded(
+                  child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: kblack,
+                      // padding: const EdgeInsets.symmetric(horizontal: 40),
                     ),
                     onPressed: () {
                       GoRouter.of(context).pop();
@@ -57,10 +62,13 @@ showConfirmationDialog(
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
-                  adjustWidth(10),
-                  ElevatedButton(
+                ),
+                adjustWidth(10),
+                Expanded(
+                  child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: kblack,
+                      // padding: const EdgeInsets.symmetric(horizontal: 40),
                     ),
                     onPressed: () {
                       onPressed?.call(); // Invoke onPressed function
@@ -71,9 +79,10 @@ showConfirmationDialog(
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
-                  const SizedBox(width: 20),
-                ],
-              ),
+                ),
+                adjustWidth(15),
+                // const SizedBox(width: 20),
+              ],
             ),
           ],
         ),

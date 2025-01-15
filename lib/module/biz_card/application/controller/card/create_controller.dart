@@ -382,6 +382,7 @@ class CardController extends GetxController {
       (_) =>
           //  connectionExist.value? GoRouter.of(context).pushNamed(Routes.matchoMeterConnectionScreen):
           showConfirmationDialog(
+        title: 'Add Selfie',
         context,
         heading: 'Add a Selfie Together or Details About This Connection.',
         actionButton: 'Add Details',

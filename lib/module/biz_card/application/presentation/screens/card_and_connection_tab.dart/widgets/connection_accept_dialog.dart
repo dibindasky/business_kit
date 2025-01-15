@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:bizkit/module/biz_card/application/controller/connections/connections_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/level_sharing/level_sharing_controller.dart';
 import 'package:bizkit/module/biz_card/domain/model/connections/accept_or_reject_connection_request/accept_or_reject_connection_request.dart';
@@ -429,9 +431,10 @@ void showConnectionAcceptDialog(
 
                               if (followBackPossible == true) {
                                 showConfirmationDialog(
-                                  actionButton: 'Follow',
+                                  title: 'Follow Confirmation',
+                                  actionButton: 'Follow Back',
                                   mainDialogContext,
-                                  heading: 'Follow Back to Connect',
+                                  heading: 'Confirm Follow Back Request',
                                   onPressed: () {
                                     connectionController.followbackRequest(
                                       folowbackRequest: FollowBackRequestModel(

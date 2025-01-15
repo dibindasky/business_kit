@@ -187,10 +187,11 @@ class ConnectionsTab extends StatelessWidget {
                                     PopupMenuItem(
                                       onTap: () {
                                         showConfirmationDialog(
+                                          title: 'Unfollow Confirmation',
                                           context,
                                           actionButton: 'Unfollow',
                                           heading:
-                                              'Are you sure want to Unfollow',
+                                              'Are you sure want to unfollow?',
                                           onPressed: () {
                                             connectionsController.unfollowRequest(
                                                 toUserId: connectionsController
