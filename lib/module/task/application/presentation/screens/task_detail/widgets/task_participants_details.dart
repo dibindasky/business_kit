@@ -137,10 +137,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                       FittedBox(
                                         fit: BoxFit.scaleDown,
                                         child: Text(
-                                          (DateTimeFormater.formatDateOnly(
-                                                  task.createdAt ?? '') +
-                                              DateTimeFormater.formatTimeOnly(
-                                                  task.createdAt ?? '')),
+                                          ('${DateTimeFormater.formatDateOnly(task.createdAt ?? '')} ${DateTimeFormater.formatTimeOnly(task.createdAt ?? '')}'),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall
@@ -191,53 +188,57 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                             ),
                           ),
                           adjustWidth(7.w),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (taskController.isLoading.value)
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 5),
-                                  child: ShimmerLoaderTile(
-                                      height: 9.h, width: 50.w),
-                                )
-                              else
-                                Text(
-                                  'Assigned By',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                              if (taskController.isLoading.value)
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 5),
-                                  child: ShimmerLoaderTile(
-                                      height: 9.h, width: 50.w),
-                                )
-                              else
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      task.createdUserDetails?.name ??
-                                          'Unknown',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                    ),
-                                    FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Text(
-                                        ('${DateTimeFormater.formatDateOnly(task.createdAt ?? '')} ${DateTimeFormater.formatTimeOnly(task.createdAt ?? '')}'),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (taskController.isLoading.value)
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.symmetric(vertical: 5),
+                                    child: ShimmerLoaderTile(
+                                        height: 9.h, width: 50.w),
+                                  )
+                                else
+                                  Text(
+                                    'Assigned By',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                if (taskController.isLoading.value)
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.symmetric(vertical: 5),
+                                    child: ShimmerLoaderTile(
+                                        height: 9.h, width: 50.w),
+                                  )
+                                else
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        task.createdUserDetails?.name ??
+                                            'Unknown',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .displaySmall
-                                            ?.copyWith(fontSize: 10),
+                                            .displaySmall,
                                       ),
-                                    )
-                                  ],
-                                ),
-                            ],
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          ('${DateTimeFormater.formatDateOnly(task.createdAt ?? '')} ${DateTimeFormater.formatTimeOnly(task.createdAt ?? '')}'),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(fontSize: 10),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                              ],
+                            ),
                           ),
                         ],
                       ),

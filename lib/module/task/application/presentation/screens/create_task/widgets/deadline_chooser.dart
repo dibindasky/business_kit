@@ -16,10 +16,12 @@ class DeadlineChooserCreateTask extends StatelessWidget {
       {super.key,
       required this.onPressed,
       this.showTitle = false,
-      this.deadlineFromEdit = false});
+      this.deadlineFromEdit = false,
+      this.fromCreate = false});
 
   final Function(String) onPressed;
   final bool showTitle;
+  final bool fromCreate;
   final bool? deadlineFromEdit;
   @override
   Widget build(BuildContext context) {
@@ -44,9 +46,11 @@ class DeadlineChooserCreateTask extends StatelessWidget {
             isScrollControlled: true,
             builder: (BuildContext context) {
               log('date : ${controller.singleTask.value.deadLine}');
-              final date = controller.singleTask.value.deadLine == ''
+              final date = fromCreate
                   ? []
-                  : controller.singleTask.value.deadLine?.split('-') ?? [];
+                  : controller.singleTask.value.deadLine == ''
+                      ? []
+                      : controller.singleTask.value.deadLine?.split('-') ?? [];
               return DatePickingBottomSheet(
                 year: 0,
                 last: 500,
