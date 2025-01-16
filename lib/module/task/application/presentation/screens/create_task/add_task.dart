@@ -139,7 +139,7 @@ class ScreenAddTask extends StatelessWidget {
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
                           ),
-                          adjustHieght(10.h) ,
+                          adjustHieght(10.h),
                           Text('Task Type',
                               style: Theme.of(context)
                                   .textTheme
@@ -212,6 +212,7 @@ class ScreenAddTask extends StatelessWidget {
                           }),
                           DeadlineChooserCreateTask(
                             showTitle: true,
+                            fromCreate: true,
                             onPressed: (date) {
                               controller.deadlineDateForTaskCreation.value =
                                   date;

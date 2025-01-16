@@ -7,8 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 const Color koffWhite = Color.fromARGB(255, 245, 247, 250);
 const Color kblack = Colors.black;
 const Color kGreyDark = Color.fromARGB(255, 19, 19, 20);
-const Color kneon = Color.fromARGB(255, 25, 255, 221);
-const Color kneonDark = Color.fromARGB(255, 6, 199, 172);
+const Color kneon = Color.fromARGB(255, 60, 189, 189);
+const Color kneonDark =Color.fromARGB(255, 40, 121, 117);
 const Color kblue = Colors.blue;
 const Color kgrey = Color.fromARGB(255, 117, 115, 115);
 const Color kred = Color.fromARGB(255, 255, 0, 0);
@@ -30,10 +30,10 @@ const Color kwhite = Colors.white;
 const Color kgreen = Colors.green;
 const Color kyellow = Color(0xFFFFCE30);
 const Color klightGrey = Color(0xFFF5F5F5);
-const Color neonShade = Color.fromRGBO(6, 199, 172, 1);
-const Color kneonShade = Color.fromRGBO(1, 253, 220, 1);
+const Color neonShade = Color.fromARGB(255, 40, 121, 117);
+const Color kneonShade = Color.fromARGB(255, 60, 189, 189);
 const Color klightred = Color(0xFFFFECEF);
-const Color kneonShade2 = Color.fromRGBO(25, 255, 221, 1);
+const Color kneonShade2 = Color.fromARGB(255, 60, 189, 189);
 const Color knill = Colors.transparent;
 const Color backgroundColour = Color.fromRGBO(41, 41, 41, 1);
 const Color lightColr = Color.fromRGBO(53, 53, 53, .42);
@@ -97,9 +97,10 @@ LinearGradient neonShadeGradient = const LinearGradient(
 
 LinearGradient neonNewLinearGradient = const LinearGradient(
   colors: [
-    Color(0xFF59FBFB),
-    Color(0xFF379D98),
-    Color(0xFF59F6FB),
+    Color.fromARGB(255, 60, 189, 189),
+    Color.fromARGB(255, 40, 121, 117),
+    Color.fromARGB(255, 40, 121, 117),
+    Color.fromARGB(255, 60, 189, 189),
   ],
   begin: Alignment.bottomLeft,
   end: Alignment.topRight,
