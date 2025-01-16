@@ -10,6 +10,7 @@ import 'package:bizkit/module/task/domain/model/folders/inner_folder/task_add_or
 import 'package:bizkit/module/task/domain/model/folders/task_add_to_folder_model/task_add_to_folder_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
@@ -124,7 +125,7 @@ class TaskFolderSection extends StatelessWidget {
                 ),
               ),
               const PopupMenuItem<String>(
-                value: 'Edit folder name',
+                value: 'Edit folder name', 
                 child: Text(
                   'Edit folder name',
                   style: TextStyle(color: kblack),
@@ -137,21 +138,34 @@ class TaskFolderSection extends StatelessWidget {
                   style: TextStyle(color: kblack),
                 ),
                 onTap: () {
-                  showCustomConfirmationDialogue(
-                    description:
-                        'Are you sure you want to delete this folder ?',
-                    buttonText: 'Delete',
-                    buttonColor: kneon,
-                    context: context,
-                    onTap: () {
+                  showConfirmationDialog(
+                    context,
+                    heading: 'Are you sure you want to delete this folder ?',
+                    title: 'Delete Folder',
+                    actionButton: 'Delete',
+                    onPressed: () {
                       folderController.deleteFolder(
                         deleteFolder: DeleteFolderModel(
                           folderId: folderId,
                         ),
                       );
                     },
-                    title: 'Delete Folder',
                   );
+                  // showCustomConfirmationDialogue(
+                  //   description:
+                  //       'Are you sure you want to delete this folder ?',
+                  //   buttonText: 'Delete',
+                  //   buttonColor: kneon,
+                  //   context: context,
+                  //   onTap: () {
+                  //     folderController.deleteFolder(
+                  //       deleteFolder: DeleteFolderModel(
+                  //         folderId: folderId,
+                  //       ),
+                  //     );
+                  //   },
+                  //   title: 'Delete Folder',
+                  // );
                 },
               ),
               // const PopupMenuItem<String>(
