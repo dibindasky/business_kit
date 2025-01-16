@@ -1,5 +1,6 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
+import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/participants_list_bottom_sheet.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
@@ -9,6 +10,9 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:bizkit/utils/widgets/circle_status_percentage.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -83,7 +87,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                           ? task.createdUserDetails!.name!
                                               .substring(0, 2)
                                               .toUpperCase()
-                                          : 'NA',
+                                          : '',
                                       style: textHeadStyle1,
                                     ),
                             ),
@@ -180,7 +184,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                           ? task.createdUserDetails!.name!
                                               .substring(0, 2)
                                               .toUpperCase()
-                                          : 'NA',
+                                          : '',
                                       style: textHeadStyle1.copyWith(
                                           color: kwhite),
                                     ),
@@ -211,10 +215,30 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                       height: 9.h, width: 50.w),
                                 )
                               else
-                                Text(
-                                  task.createdUserDetails?.name ?? 'Unknown',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      task.createdUserDetails?.name ??
+                                          'Unknown',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    ),
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        (DateTimeFormater.formatDateOnly(
+                                                task.createdAt ?? '') +
+                                            DateTimeFormater.formatTimeOnly(
+                                                task.createdAt ?? '')),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(fontSize: 10),
+                                      ),
+                                    )
+                                  ],
                                 ),
                             ],
                           ),
@@ -342,71 +366,200 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                   ),
                   kWidth20,
                   Expanded(
-                    child: SizedBox(
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            child: Padding(
-                              padding: EdgeInsets.all(1.w),
-                              child: const CircleAvatar(
-                                backgroundColor: kneon,
-                                child: Icon(
-                                  Iconsax.edit,
+                    child: GestureDetector(
+                      onTap: () {
+                        final internetConnectinController =
+                            Get.find<InternetConnectionController>();
+                        if ((taskController.singleTask.value.isCompleted !=
+                                    true &&
+                                taskController.singleTask.value.isKilled !=
+                                    true) &&
+                            taskController.singleTask.value.isOwned == true) {
+                          if (internetConnectinController
+                              .isConnectedToInternet.value) {
+                            showDialog(
+                                context: context,
+                                builder: (context) {
+                                  return Dialog(
+                                    insetAnimationCurve: Curves.easeIn,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(13),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              left: 15,
+                                              top: 5,
+                                            ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  ((taskController.singleTask
+                                                              .value.status
+                                                              .replaceAll(
+                                                                  ' ', ''))
+                                                          .isEmpty)
+                                                      ? 'Current Status 0%'
+                                                      : "Current Status ${taskController.singleTask.value.status}%",
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .titleSmall
+                                                      ?.copyWith(fontSize: 14),
+                                                ),
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    GoRouter.of(context).pop();
+                                                  },
+                                                  child: const CircleAvatar(
+                                                    radius: 20,
+                                                    backgroundColor: kblack,
+                                                    child: Icon(
+                                                      Icons.close,
+                                                      color: kwhite,
+                                                      size: 18,
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                          kHeight10,
+                                          Obx(() => SizedBox(
+                                                width: double.infinity,
+                                                child: CircularSlider(
+                                                  isOwned: taskController
+                                                          .singleTask
+                                                          .value
+                                                          .isOwned ??
+                                                      false,
+                                                  statusUpdate: true,
+                                                  initialValue:
+                                                      (double.tryParse(
+                                                              taskController
+                                                                  .singleTask
+                                                                  .value
+                                                                  .status) ??
+                                                          0.0),
+                                                  onChanged: (value) {
+                                                    taskController
+                                                        .statusValueChanged(
+                                                            value: value);
+                                                  },
+                                                ),
+                                              )),
+                                          kHeight20,
+                                          if (taskController
+                                                  .singleTask.value.isOwned ==
+                                              true)
+                                            Center(
+                                              child: EventButton(
+                                                // width: double.infinity,
+                                                borderRadius: 10,
+                                                color: const LinearGradient(
+                                                    colors: [kneon, kneon]),
+                                                // showGradiant: false,
+                                                text: 'Update',
+                                                onTap: () {
+                                                  taskController.statusChange(
+                                                      context: context,
+                                                      taskId: taskController
+                                                              .singleTask
+                                                              .value
+                                                              .id ??
+                                                          '');
+                                                  GoRouter.of(context).pop();
+                                                },
+                                              ),
+                                            ),
+                                          kHeight15
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                });
+                          } else {
+                            showCustomToast(
+                              message:
+                                  'You must be online to change the task status. Please check your internet connection.',
+                              backgroundColor: kred,
+                            );
+                          }
+                        }
+                      },
+                      child: SizedBox(
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              child: Padding(
+                                padding: EdgeInsets.all(1.w),
+                                child: const CircleAvatar(
+                                  backgroundColor: kneon,
+                                  child: Icon(
+                                    Iconsax.edit,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          adjustWidth(10.w),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Task Status',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                              if (taskController.isLoading.value)
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 5),
-                                  child: ShimmerLoaderTile(
-                                      height: 9.h, width: 50.w),
-                                )
-                              else
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                ((taskController.singleTask.value.status
-                                            .replaceAll(' ', ''))
-                                        .isEmpty)
-                                    ? '0%'
-                                    : '${taskController.singleTask.value.status}%',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(fontSize: 10),
-                              ),
-                                    // Text(
-                                    //   DateTimeFormater.formatDateOnly(
-                                    //       task.createdAt ?? 'No createdAt'),
-                                    //   style: Theme.of(context)
-                                    //       .textTheme
-                                    //       .displaySmall
-                                    //       ?.copyWith(fontSize: 10),
-                                    // ),
-                                    // Text(
-                                    //   DateTimeFormater.formatTimeOnly(
-                                    //       task.createdAt ?? 'No createdAt'),
-                                    //   style: Theme.of(context)
-                                    //       .textTheme
-                                    //       .displaySmall
-                                    //       ?.copyWith(fontSize: 10),
-                                    // ),
-                                  ],
+                            adjustWidth(10.w),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Task Status',
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
                                 ),
-                            ],
-                          ),
-                        ],
+                                if (taskController.isLoading.value)
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.symmetric(vertical: 5),
+                                    child: ShimmerLoaderTile(
+                                        height: 9.h, width: 50.w),
+                                  )
+                                else
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        ((taskController.singleTask.value.status
+                                                    .replaceAll(' ', ''))
+                                                .isEmpty)
+                                            ? '0%'
+                                            : '${taskController.singleTask.value.status}%',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(fontSize: 10),
+                                      ),
+                                      // Text(
+                                      //   DateTimeFormater.formatDateOnly(
+                                      //       task.createdAt ?? 'No createdAt'),
+                                      //   style: Theme.of(context)
+                                      //       .textTheme
+                                      //       .displaySmall
+                                      //       ?.copyWith(fontSize: 10),
+                                      // ),
+                                      // Text(
+                                      //   DateTimeFormater.formatTimeOnly(
+                                      //       task.createdAt ?? 'No createdAt'),
+                                      //   style: Theme.of(context)
+                                      //       .textTheme
+                                      //       .displaySmall
+                                      //       ?.copyWith(fontSize: 10),
+                                      // ),
+                                    ],
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
