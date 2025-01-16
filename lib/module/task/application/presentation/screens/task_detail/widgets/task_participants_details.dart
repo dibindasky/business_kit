@@ -228,10 +228,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                     FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: Text(
-                                        (DateTimeFormater.formatDateOnly(
-                                                task.createdAt ?? '') +
-                                            DateTimeFormater.formatTimeOnly(
-                                                task.createdAt ?? '')),
+                                        ('${DateTimeFormater.formatDateOnly(task.createdAt ?? '')} ${DateTimeFormater.formatTimeOnly(task.createdAt ?? '')}'),
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall
@@ -270,7 +267,12 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                             children: [
                               Text(
                                 'Deadline',
-                                style: Theme.of(context).textTheme.displaySmall,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                               ),
                               if (taskController.isLoading.value)
                                 Padding(
@@ -335,12 +337,13 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    'Participants',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
+                                  Text('Participants',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            overflow: TextOverflow.ellipsis,
+                                          )),
                                   if (taskController.isLoading.value)
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -498,10 +501,13 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                             CircleAvatar(
                               child: Padding(
                                 padding: EdgeInsets.all(1.w),
-                                child: const CircleAvatar(
+                                child: CircleAvatar(
                                   backgroundColor: kneon,
                                   child: Icon(
-                                    Iconsax.edit,
+                                    taskController.singleTask.value.isOwned ==
+                                            true
+                                        ? Iconsax.edit
+                                        : Iconsax.status_up,
                                   ),
                                 ),
                               ),
@@ -510,11 +516,13 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  'Task Status',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
+                                Text('Task Status',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(
+                                          overflow: TextOverflow.ellipsis,
+                                        )),
                                 if (taskController.isLoading.value)
                                   Padding(
                                     padding:
@@ -611,6 +619,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               adjustWidth(8.w),
                               Expanded(
                                 child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     FittedBox(
                                       child: Text(
@@ -690,13 +699,15 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                   ),
                                 ),
                               ),
+                              adjustWidth(8.w),
                               Expanded(
                                 child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: Text(
-                                        'Expense',
+                                        'Expense For the Task',
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall,
