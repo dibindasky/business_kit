@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/caleder_view/calender_view.dart';
 import 'package:bizkit/module/task/application/controller/folder/folder_controller.dart';
 // import 'package:bizkit/module/task/application/controller/folder/folder_controller.dart';
@@ -212,16 +213,20 @@ class ScreenTaskCalenderView extends StatelessWidget {
                                       1
                           ? Row(
                               children: [
-                                Text(
-                                    calendercontroller
-                                                .taskTabChangeIndex.value ==
-                                            2
-                                        ? 'Processing'
-                                        : 'Syncing ....',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleSmall
-                                        ?.copyWith(fontSize: 10)),
+                                Flash(
+                                  animate: true,
+                                  infinite: true,
+                                  child: Text(
+                                      calendercontroller
+                                                  .taskTabChangeIndex.value ==
+                                              2
+                                          ? 'Processing'
+                                          : 'Syncing ....',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall
+                                          ?.copyWith(fontSize: 10)),
+                                ),
                                 kWidth10,
                                 const SizedBox(
                                   width: 12,
