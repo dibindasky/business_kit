@@ -4,6 +4,7 @@ import 'package:bizkit/module/task/application/presentation/screens/create_task/
 import 'package:bizkit/module/task/application/presentation/screens/create_task/pop_up/sub_task_detail_view.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -115,7 +116,16 @@ class SubTaskBuilder extends StatelessWidget {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    controller.subTasks.removeAt(index);
+                                    showConfirmationDialog(
+                                      context,
+                                      heading:
+                                          'Are you sure you want to remove',
+                                      title: 'Delete Confirmation',
+                                      actionButton: 'Delete',
+                                      onPressed: () {
+                                        controller.subTasks.removeAt(index);
+                                      },
+                                    );
                                   },
                                   child: const CircleAvatar(
                                     backgroundColor: kblack,
