@@ -23,7 +23,7 @@ class _AttendenceMsCalendarScreenState extends State<AttendenceMsCalendarScreen>
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 17.0, right: 17.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
           child: Column(
             children: [
               const AttendenceMsCalendarAppbar(),

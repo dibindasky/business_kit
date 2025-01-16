@@ -2,9 +2,11 @@ import 'package:bizkit/core/routes/fade_transition/fade_transition.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/managementside_attendence_selection.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/calendar/calendar_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/calendar/widgets/add_new_holiday_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/leave_and_requests.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/widgets/leave_request_detailed_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/pelt&pell/pelt_and_pell.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/pelt&pell/widgets/change_pelt_and_pell_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/team_timesheet.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_last_month_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_today_view.dart';
@@ -1050,6 +1052,18 @@ class GoRouterConfig {
         );
       },
     ),
+
+    // Attendence Add New Holiday Screen Mangment side
+    GoRoute(
+      name: Routes.attendenceMsAddNewHoliday,
+      path: Routes.attendenceMsAddNewHoliday,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceMsAddNewHolidayScreen(),
+        );
+      },
+    ),
     // Attendence PELT & PELL Screen Mangment side
     GoRoute(
       name: Routes.attendenceMsPeltAndPell,
@@ -1058,6 +1072,18 @@ class GoRouterConfig {
         return FadeTransitionPage(
           key: state.pageKey,
           child: const AttendenceMsPeltAndPellScreen(),
+        );
+      },
+    ),
+
+    // Attendence PELT & PELL Chanage Screen Mangment side
+    GoRoute(
+      name: Routes.attendenceMsChangePeltAndPell,
+      path: Routes.attendenceMsChangePeltAndPell,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceMsChangePeltAndPellView(),
         );
       },
     ),

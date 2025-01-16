@@ -1,5 +1,6 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
@@ -15,34 +16,39 @@ class AttendenceMsCalendarAppbar extends StatelessWidget {
       children: [
         Row(
           children: [
-            IconButton(
-              onPressed: () {
+            GestureDetector(
+              onTap: () {
                 GoRouter.of(context).pop(context);
               },
-              icon: const Icon(Icons.arrow_back_ios),
+              child: CircleAvatar(
+                backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                child: Icon(
+                  Icons.arrow_back_ios_new,
+                  size: 18.sp,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
             ),
-            const Text(
+            adjustWidth(20.w),
+            Text(
               'Calendar',
-              style: TextStyle(fontSize: 16),
-            ),
+              style: Theme.of(context).textTheme.displayMedium,
+            )
           ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(right: 10),
-          child: GestureDetector(
-            onTap: () {
-              Get.toNamed(Routes.attendenceMsAddNewHoliday, id: 22);
-            },
+        GestureDetector(
+          onTap: () {
+            GoRouter.of(context).pushNamed(Routes.attendenceMsAddNewHoliday);
+          },
+          child: CircleAvatar(
+            radius: 25,
+            backgroundColor: kGreyNormal.withOpacity(0.3),
             child: const CircleAvatar(
-              radius: 25,
-              backgroundColor: Colors.grey,
-              child: CircleAvatar(
-                backgroundColor: klightDarkGrey,
-                radius: 17,
-                child: Icon(
-                  Icons.add,
-                  color: neonShade,
-                ),
+              backgroundColor: kGreyDark,
+              radius: 17,
+              child: Icon(
+                Icons.add,
+                color: neonShade,
               ),
             ),
           ),

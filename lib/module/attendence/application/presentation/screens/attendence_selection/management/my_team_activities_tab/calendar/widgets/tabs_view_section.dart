@@ -18,27 +18,31 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
           SingleChildScrollView(
             child: Column(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                      color: lightColr, borderRadius: kBorderRadius20),
-                  child: CalendarDatePicker(
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime.now()
-                        .subtract(const Duration(days: 100 * 365)),
-                    lastDate: 500 != 0
-                        ? DateTime.now().add(
-                            const Duration(days: 365 * 500),
-                          )
-                        : 100 == 0
-                            ? DateTime.now().add(
-                                const Duration(days: 365 * 100),
-                              )
-                            : DateTime.now(),
-                    currentDate: DateTime.now(),
-                    onDateChanged: (date) {},
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius20,
+                    ),
+                    child: CalendarDatePicker(
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime.now()
+                          .subtract(const Duration(days: 100 * 365)),
+                      lastDate: 500 != 0
+                          ? DateTime.now().add(
+                              const Duration(days: 365 * 500),
+                            )
+                          : 100 == 0
+                              ? DateTime.now().add(
+                                  const Duration(days: 365 * 100),
+                                )
+                              : DateTime.now(),
+                      // currentDate: DateTime.now(),
+                      onDateChanged: (date) {},
+                    ),
                   ),
                 ),
-                adjustHieght(20.h),
+                adjustHieght(10.h),
                 const HolidayOrLeaveCard(
                   borderClr: holidayBorderClr,
                   avatars: [],
@@ -46,7 +50,6 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
                   names: 'Adam , Joshua',
                   title: 'Regional Holiday',
                 ),
-                adjustHieght(10.h),
                 const HolidayOrLeaveCard(
                   borderClr: leaveBorderClr,
                   avatars: [],
@@ -54,7 +57,6 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
                   names: 'Adam madam',
                   title: 'Leave',
                 ),
-                adjustHieght(10.h),
                 const HolidayOrLeaveCard(
                   borderClr: holidayBorderClr,
                   avatars: [],
@@ -62,6 +64,7 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
                   names: '3:30PM-5:00PM',
                   title: 'Columbus Day',
                 ),
+                adjustHieght(10.h),
               ],
             ),
           ),
@@ -69,7 +72,7 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
             itemCount: 10,
             itemBuilder: (context, index) {
               return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 2),
                 child: HolidayOrLeaveCard(
                   borderClr: holidayBorderClr,
                   avatars: [],
@@ -84,7 +87,7 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
             itemCount: 10,
             itemBuilder: (context, index) {
               return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 2),
                 child: HolidayOrLeaveCard(
                   borderClr: leaveBorderClr,
                   avatars: [],

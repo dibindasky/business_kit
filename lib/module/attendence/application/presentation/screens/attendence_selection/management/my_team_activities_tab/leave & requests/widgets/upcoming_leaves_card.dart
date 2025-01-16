@@ -174,7 +174,8 @@ class UpcomingLeavesCard extends StatelessWidget {
                           width: 135.w,
                           height: 33.h,
                           decoration: BoxDecoration(
-                            border: Border.all(color: neonShade),
+                            border: Border.all(
+                                color: Theme.of(context).colorScheme.primary),
                             borderRadius: kBorderRadius5,
                           ),
                           child: Center(
@@ -183,7 +184,10 @@ class UpcomingLeavesCard extends StatelessWidget {
                               style: Theme.of(context)
                                   .textTheme
                                   .displaySmall
-                                  ?.copyWith(color: neonShade),
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary),
                             ),
                           ),
                         ),
@@ -196,7 +200,8 @@ class UpcomingLeavesCard extends StatelessWidget {
                           width: 135.w,
                           height: 33.h,
                           decoration: BoxDecoration(
-                              color: neonShade, borderRadius: kBorderRadius5),
+                              color: Theme.of(context).colorScheme.primary,
+                              borderRadius: kBorderRadius5),
                           child: Center(
                             child: Text(
                               'Approve',

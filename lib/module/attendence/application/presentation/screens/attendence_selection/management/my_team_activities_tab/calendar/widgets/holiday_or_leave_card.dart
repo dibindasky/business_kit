@@ -21,76 +21,74 @@ class HolidayOrLeaveCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 320.w,
-      height: 110.h,
-      padding: const EdgeInsets.all(16.0),
-      decoration: BoxDecoration(
-        borderRadius: kBorderRadius10,
-        color: lightColr,
-        border: Border.all(
-          color: borderClr,
-        ),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: textHeadStyle1.copyWith(fontSize: 18),
+    return Card(
+      elevation: 2,
+      child: Container(
+        width: 320.w,
+        height: 100.h,
+        padding: const EdgeInsets.all(10.0),
+        decoration: BoxDecoration(
+          borderRadius: kBorderRadius10,
+          border: Border.all(
+            color: borderClr,
           ),
-          adjustHieght(7.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    names,
-                    style: textThinStyle1.copyWith(
-                      fontSize: 13,
-                    ),
-                  ),
-                  adjustHieght(2.h),
-                  Text(
-                    date,
-                    style: textThinStyle1.copyWith(
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                width: 100.w,
-                height: 40,
-                child: const Stack(
-                  alignment: Alignment.centerRight,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: Theme.of(context).textTheme.displayMedium,
+            ),
+            adjustHieght(12.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CircleAvatar(
-                      radius: 15,
-                      backgroundColor: kblack,
-                      backgroundImage: AssetImage(
-                        dummyPersonImage,
-                      ),
+                    Text(
+                      names,
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
-                    Positioned(
-                      right: 15,
-                      child: CircleAvatar(
-                        radius: 15,
-                        backgroundColor: kwhite,
-                        backgroundImage: AssetImage(
-                          userProfileDummy,
-                        ),
-                      ),
+                    adjustHieght(2.h),
+                    Text(
+                      date,
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-        ],
+                SizedBox(
+                  width: 100.w,
+                  height: 40,
+                  child: const Stack(
+                    alignment: Alignment.centerRight,
+                    children: [
+                      CircleAvatar(
+                        radius: 15,
+                        backgroundColor: kblack,
+                        backgroundImage: AssetImage(
+                          dummyPersonImage,
+                        ),
+                      ),
+                      Positioned(
+                        right: 15,
+                        child: CircleAvatar(
+                          radius: 15,
+                          backgroundColor: kwhite,
+                          backgroundImage: AssetImage(
+                            userProfileDummy,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

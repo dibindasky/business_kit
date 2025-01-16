@@ -43,7 +43,7 @@ showTrunOnLocationDialog({required BuildContext context}) {
         ),
         content: SizedBox(
           width: 300.w,
-          height: 240.h,
+          height: 230.h,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.max,
@@ -56,7 +56,7 @@ showTrunOnLocationDialog({required BuildContext context}) {
                       Image.asset(
                         clockInLocationDialogimg,
                         width: 180,
-                        height: 150,
+                        height: 140,
                         fit: BoxFit.cover,
                       ),
                       adjustHieght(10.h),
@@ -81,7 +81,6 @@ showTrunOnLocationDialog({required BuildContext context}) {
                         ),
                         width: 300.w,
                       ),
-                      const SizedBox(height: 20),
                     ],
                   ),
                 ],

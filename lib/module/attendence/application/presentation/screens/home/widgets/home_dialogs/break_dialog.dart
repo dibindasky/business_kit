@@ -52,7 +52,7 @@ class ShowBreakDialogSate extends State<ShowBreakDialog> {
       ),
       content: SizedBox(
         width: 320.w,
-        height: 330.h,
+        height: 250.h,
         child: Column(
           mainAxisSize: MainAxisSize.max,
           children: [
@@ -62,11 +62,11 @@ class ShowBreakDialogSate extends State<ShowBreakDialog> {
                   children: [
                     Image.asset(
                       takeBreakDialogimg,
-                      width: 210,
-                      height: 240,
+                      width: 250,
+                      height: 150,
                       fit: BoxFit.cover,
                     ),
-                    adjustHieght(13.h),
+                    adjustHieght(10.h),
                     Card(
                       elevation: 0,
                       child: Container(

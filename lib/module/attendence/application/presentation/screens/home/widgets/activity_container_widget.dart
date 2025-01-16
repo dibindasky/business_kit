@@ -47,11 +47,11 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
               Row(
                 children: [
                   CircleAvatar(
-                    radius: 20,
+                    radius: 18,
                     backgroundColor: const Color(0xFFFEC8C3),
                     child: Icon(
                       icon,
-                      size: 19,
+                      size: 18,
                       color: const Color(0xFFFC4C3C),
                     ),
                   ),
@@ -63,15 +63,18 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
                       Text(title,
                           style: Theme.of(context)
                               .textTheme
-                              .displaySmall
-                              ?.copyWith(fontSize: 14.sp)),
+                              .displayMedium
+                              ?.copyWith(
+                                fontSize: 13.sp,
+                              )),
                       adjustHieght(3.h),
                       Text(
                         subTitle,
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(color: kGreyNormal),
+                        style:
+                            Theme.of(context).textTheme.displaySmall?.copyWith(
+                                  color: kGreyNormal,
+                                  fontSize: 11.sp,
+                                ),
                       ),
                     ],
                   ),
