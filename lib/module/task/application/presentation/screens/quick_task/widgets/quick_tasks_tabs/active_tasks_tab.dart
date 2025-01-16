@@ -13,7 +13,6 @@ import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
-import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
@@ -343,31 +342,20 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                     },
                                     onDismissed: (direction) {
                                       // Remove the task from the list immediately to prevent it from staying in the widget tree
-                                      showConfirmationDialog(
-                                        context,
-                                        heading:
-                                            'Are you sure you want to complete this task ?',
-                                        title: 'Quick Task Complete',
-                                        actionButton: 'Complete',
-                                        onPressed: () {
-                                          final dismissedTaskIndex =
-                                              index; // Save the index before removing
-                                          final dismissedTask =
-                                              taskController.quickTasks[index];
+                                      final dismissedTaskIndex =
+                                          index; // Save the index before removing
+                                      final dismissedTask =
+                                          taskController.quickTasks[index];
 
-                                          taskController.quickTasks
-                                              .removeAt(dismissedTaskIndex);
-                                          taskController.completeQuickTask(
-                                              completeQuickTask:
-                                                  CompleteQuickTask(
-                                                isCompleted: true,
-                                                quickTaskId:
-                                                    dismissedTask.id ?? '',
-                                              ),
-                                              quickTask: dismissedTask,
-                                              index: index);
-                                        },
-                                      );
+                                      taskController.quickTasks
+                                          .removeAt(dismissedTaskIndex);
+                                      taskController.completeQuickTask(
+                                          completeQuickTask: CompleteQuickTask(
+                                            isCompleted: true,
+                                            quickTaskId: dismissedTask.id ?? '',
+                                          ),
+                                          quickTask: dismissedTask,
+                                          index: index);
                                     },
                                     key: Key(quickTask.id ?? ''),
                                     child: EventButton(
