@@ -71,18 +71,18 @@ class _ScreenPollCreationState extends State<ScreenPollCreation> {
             }
             CreatePoll createPoll = CreatePoll(
                 messageType: 'create_poll',
-                question: _questionController.text,
+                question: _questionController.text.trim(),
                 isAnonymousVotingAllowed: anonymousVoting,
                 isMultipleSelectionAllowed: multipleAnswers,
                 isReasonRequired: mentionReason,
                 activeUntil: activeUntil == 3 ? 'Always' : date.toString(),
                 answers: List.generate(_optionsControllers.length,
-                    (x) => _optionsControllers[x].text));
+                    (x) => _optionsControllers[x].text.trim()));
             controller.createPollVoting(createPoll: createPoll);
             GoRouter.of(context).pop();
           }
         },
-        icon: Text('Create',
+        icon: Text('Create Poll',
             style: Theme.of(context)
                 .textTheme
                 .displaySmall

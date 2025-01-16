@@ -236,9 +236,8 @@ class CreateTaskController extends GetxController {
   final TextEditingController nexActiondateDescriptionController =
       TextEditingController();
 
-
-      ///This variable list for loading the task request.
-      RxList<String?> loadingListReqSend=<String?>[].obs;
+  ///This variable list for loading the task request.
+  RxList<String?> loadingListReqSend = <String?>[].obs;
 
   @override
   void onInit() {
@@ -1348,8 +1347,9 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         log("${success.message}");
-        receivedRequests.removeWhere((data)=>data.taskId==acceptOrReject.taskId);
-           
+        receivedRequests
+            .removeWhere((data) => data.taskId == acceptOrReject.taskId);
+
         isAccept == true
             ? showCustomToast(
                 message: 'Task Accepted successfully',
@@ -1363,11 +1363,12 @@ class CreateTaskController extends GetxController {
               );
         // isLoading.value = false;
         loadingListReqSend.remove(acceptOrReject.taskId);
+        if (isAccept) {
+          Get.find<TaskHomeScreenController>().fetchRecentTasks();
+        }
       },
     );
   }
-  
-
 
   void addUserToRecentlySearched(
       {required UserSearchSuccessResponce user}) async {
@@ -1404,7 +1405,9 @@ class CreateTaskController extends GetxController {
 
 // Recently searched users - local db
   void recentlySearched({String? searchQuery}) async {
-    recentlyUserSearchLoading.value = true;
+    if (recentlySearcheduserslist.isEmpty) {
+      recentlyUserSearchLoading.value = true;
+    }
     update(['searchUser']);
     final result = await usersHistoryLocalService.getSearchHistory(
         searchQuery: searchQuery);
@@ -1426,12 +1429,12 @@ class CreateTaskController extends GetxController {
   // Searches for participants based on user input
   void searchParticipants() async {
     if (userSearchfilterType.value == 'all') {
-      searchLoading.value = true;
+      if (userslist.isEmpty) searchLoading.value = true;
     } else {
-      organizationSearchLoading.value = true;
+      if (organizationUserslist.isEmpty) organizationSearchLoading.value = true;
     }
     update(['searchUser']);
-    userslist.value = [];
+    // userslist.value = [];
     pageNumber = 1;
     final user = UserSearchModel(
         filterType: userSearchfilterType.value,
