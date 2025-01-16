@@ -1,6 +1,7 @@
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -148,18 +149,33 @@ class AttachmentChooserTaskCreation extends StatelessWidget {
                                 ),
                               ),
                               Positioned(
-                                right: 0,
-                                top: -9,
-                                child: IconButton(
-                                  icon: const Icon(
-                                    Icons.close,
-                                    color: Colors.red,
-                                    size: 18,
-                                  ),
-                                  onPressed: () {
-                                    controller.selectedFiles.remove(file);
+                                right: 15,
+                                top: 5, 
+                                child:GestureDetector(
+                                  onTap: () {
+                                    showConfirmationDialog(
+                                      context,
+                                      heading:
+                                          'Are you sure you want to remove',
+                                      title: 'Delete Confirmation',
+                                      actionButton: 'Delete',
+                                      onPressed: () {
+                                        controller.selectedFiles.remove(file);
+                                      },
+                                    );
+                                    
                                   },
+                                  child: const CircleAvatar(
+                                      backgroundColor: kblack,
+                                      radius: 10,
+                                      child: Icon(
+                                        Icons.close,
+                                        color: kwhite,
+                                        size: 12,
+                                      ),
+                                    ),
                                 ),
+                                 
                               ),
                             ],
                           ),

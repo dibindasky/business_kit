@@ -139,7 +139,7 @@ class ScreenAddTask extends StatelessWidget {
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
                           ),
-                          adjustHieght(3.h),
+                          adjustHieght(10.h) ,
                           Text('Task Type',
                               style: Theme.of(context)
                                   .textTheme
@@ -148,11 +148,11 @@ class ScreenAddTask extends StatelessWidget {
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
                                   )),
-                          adjustHieght(5.h),
+                          adjustHieght(10.h),
                           const TaskTypeRadioButtons(),
                           adjustHieght(15.h),
                           const PriorityRecurringDropDownItems(),
-                          adjustHieght(10.h),
+                          adjustHieght(15.h),
                           controller.createTaskTupe.value == TaskType.personal
                               ? kempty
                               : Text('Assign to',

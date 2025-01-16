@@ -79,6 +79,7 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               ),
               SizedBox(height: 9.h),
               TaskTextField(
+                
                 // onTapOutside: () => FocusScope.of(context).unfocus(),
                 hintText: 'Subtask Title',
                 controller: titleController,
@@ -94,6 +95,7 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               ),
               SizedBox(height: 10.h),
               TaskTextField(
+                maxLines: 3 , 
                 // onTapOutside: () => FocusScope.of(context).unfocus(),
                 textCapitalization: TextCapitalization.sentences,
                 hintText: 'Description',
@@ -108,7 +110,7 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
                 },
                 controller: descriptionController,
               ),
-              SizedBox(height: 10.h),
+              
               SizedBox(height: 20.h),
               SizedBox(
                 width: double.infinity,
