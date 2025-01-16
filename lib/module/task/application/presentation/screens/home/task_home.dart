@@ -190,6 +190,7 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: SpeedDial(
+        animationCurve: Curves.ease,
         icon: Iconsax.flash_15,
         activeIcon: Icons.close,
         iconTheme: IconThemeData(

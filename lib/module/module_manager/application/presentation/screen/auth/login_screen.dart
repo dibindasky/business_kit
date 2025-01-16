@@ -1,10 +1,12 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
+import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/auth/account_switching/account_switching_sheet.dart';
 import 'package:bizkit/module/module_manager/domain/model/auth/auth_postmodel/auth_postmodel.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:bizkit/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
@@ -53,6 +55,8 @@ class _ScreenLoginState extends State<ScreenLogin>
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<AuthenticationController>();
+    final internetConnectinController =
+        Get.find<InternetConnectionController>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.getAccountList();
     });
@@ -141,22 +145,32 @@ class _ScreenLoginState extends State<ScreenLogin>
                                     ? const LoadingAnimation()
                                     : GestureDetector(
                                         onTap: () {
-                                          if (loginOtpKey.currentState!
-                                              .validate()) {
-                                            final isEmail = isValidEmail(
-                                                emailPhoneController.text);
-                                            FocusScope.of(context).unfocus();
-                                            controller.loginUser(
-                                              context,
-                                              authPostModel: isEmail
-                                                  ? AuthPostmodel(
-                                                      email:
-                                                          emailPhoneController
-                                                              .text)
-                                                  : AuthPostmodel(
-                                                      phoneNumber:
-                                                          '+91${emailPhoneController.text}'),
-                                              emailLogin: isEmail,
+                                          if (internetConnectinController
+                                              .isConnectedToInternet.value) {
+                                            if (loginOtpKey.currentState!
+                                                .validate()) {
+                                              final isEmail = isValidEmail(
+                                                  emailPhoneController.text);
+                                              FocusScope.of(context).unfocus();
+
+                                              controller.loginUser(
+                                                context,
+                                                authPostModel: isEmail
+                                                    ? AuthPostmodel(
+                                                        email:
+                                                            emailPhoneController
+                                                                .text)
+                                                    : AuthPostmodel(
+                                                        phoneNumber:
+                                                            '+91${emailPhoneController.text}'),
+                                                emailLogin: isEmail,
+                                              );
+                                            }
+                                          } else {
+                                            showCustomToast(
+                                              message:
+                                                  'You must be online to sign in. Please check your internet connection.',
+                                              backgroundColor: kred,
                                             );
                                           }
                                         },
@@ -253,25 +267,36 @@ class _ScreenLoginState extends State<ScreenLogin>
                                                   .titleMedium,
                                             ))),
                                         onTap: () {
-                                          if (loginPasswordKey.currentState!
-                                              .validate()) {
-                                            final isPhone = isValidPhoneNumber(
-                                                emailPhonePasswordController
-                                                    .text);
-                                            String emailOrPhone =
-                                                emailPhonePasswordController
-                                                    .text;
-                                            if (isPhone) {
-                                              emailOrPhone = '+91$emailOrPhone';
+                                          if (internetConnectinController
+                                              .isConnectedToInternet.value) {
+                                            if (loginPasswordKey.currentState!
+                                                .validate()) {
+                                              final isPhone = isValidPhoneNumber(
+                                                  emailPhonePasswordController
+                                                      .text);
+                                              String emailOrPhone =
+                                                  emailPhonePasswordController
+                                                      .text;
+                                              if (isPhone) {
+                                                emailOrPhone =
+                                                    '+91$emailOrPhone';
+                                              }
+                                              FocusScope.of(context).unfocus();
+
+                                              controller.loginUsingPassword(
+                                                context,
+                                                authPostModel: AuthPostmodel(
+                                                  emailOrPhone: emailOrPhone,
+                                                  password:
+                                                      passwordController.text,
+                                                ),
+                                              );
                                             }
-                                            FocusScope.of(context).unfocus();
-                                            controller.loginUsingPassword(
-                                              context,
-                                              authPostModel: AuthPostmodel(
-                                                emailOrPhone: emailOrPhone,
-                                                password:
-                                                    passwordController.text,
-                                              ),
+                                          } else {
+                                            showCustomToast(
+                                              message:
+                                                  'You must be online to sign in. Please check your internet connection.',
+                                              backgroundColor: kred,
                                             );
                                           }
                                         },

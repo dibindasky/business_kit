@@ -1,10 +1,11 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
+import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/module_manager/domain/model/auth/auth_postmodel/auth_postmodel.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -32,6 +33,8 @@ class _ScreenSignUpState extends State<ScreenSignUp>
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<AuthenticationController>();
+    final internetConnectinController =
+        Get.find<InternetConnectionController>();
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -208,22 +211,32 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                             onTap: () {
                               tapOnPassword = false;
 
-                              if (personalSignup.currentState!.validate()) {
-                                controller.registerUser(context,
-                                    authPostModel: AuthPostmodel(
-                                        password: passwordController.text,
-                                        email: emailIdController.text,
-                                        name: nameController.text,
-                                        phoneNumber:
-                                            '+91${mobileController.text}'));
-                                //log('${AuthPostmodel(password: passwordController.text, email: emailIdController.text, name: nameController.text, phoneNumber: '+91${mobileController.text}')}');
-                                // context.read<SignUpBloc>().add(
-                                //       SignUpEvent.sendOtp(
-                                //         emailModel: EmailModel(
-                                //             email: emailIdController.text.trim()),
-                                //         isBusiness: false,
-                                //       ),
-                                //     );
+                              if (internetConnectinController
+                                  .isConnectedToInternet.value) {
+                                if (personalSignup.currentState!.validate()) {
+                                  controller.registerUser(context,
+                                      authPostModel: AuthPostmodel(
+                                          password: passwordController.text,
+                                          email: emailIdController.text,
+                                          name: nameController.text,
+                                          phoneNumber:
+                                              '+91${mobileController.text}'));
+
+                                  //log('${AuthPostmodel(password: passwordController.text, email: emailIdController.text, name: nameController.text, phoneNumber: '+91${mobileController.text}')}');
+                                  // context.read<SignUpBloc>().add(
+                                  //       SignUpEvent.sendOtp(
+                                  //         emailModel: EmailModel(
+                                  //             email: emailIdController.text.trim()),
+                                  //         isBusiness: false,
+                                  //       ),
+                                  //     );
+                                }
+                              } else {
+                                showCustomToast(
+                                  message:
+                                      'You must be online to sign up. Please check your internet connection.',
+                                  backgroundColor: kred,
+                                );
                               }
                             },
                             child: Container(
