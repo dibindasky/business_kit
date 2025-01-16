@@ -124,7 +124,7 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
                                   null) {
                             return const GenerateReportButton();
                           } else {
-                            return kempty;
+                            return adjustHieght(60.h);
                           }
                         }),
                         adjustHieght(60.h),

@@ -247,6 +247,9 @@ class ChatController extends GetxController {
             }
             insertMessageToList(mess);
           }
+          if (!m.readByAll) {
+            markMessageAsRead(messageId: m.messageId ?? '');
+          }
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
@@ -294,6 +297,9 @@ class ChatController extends GetxController {
             }
             insertMessageToList(mess);
           }
+          if (m.readByAll == false) {
+            markMessageAsRead(messageId: m.messageId ?? '');
+          }
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
@@ -332,6 +338,9 @@ class ChatController extends GetxController {
               doAnimate = false;
             }
             insertMessageToList(mess);
+          }
+          if (m.readByAll == false) {
+            markMessageAsRead(messageId: m.messageId ?? '');
           }
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
@@ -374,6 +383,9 @@ class ChatController extends GetxController {
             }
             insertMessageToList(mess);
           }
+          if (m.readByAll == false) {
+            markMessageAsRead(messageId: m.messageId ?? '');
+          }
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
@@ -413,6 +425,9 @@ class ChatController extends GetxController {
             }
             insertMessageToList(mess);
           }
+          if (m.readByAll == false) {
+            markMessageAsRead(messageId: m.messageId ?? '');
+          }
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
@@ -451,6 +466,9 @@ class ChatController extends GetxController {
               doAnimate = false;
             }
             insertMessageToList(mess);
+          }
+          if (m.readByAll == false) {
+            markMessageAsRead(messageId: m.messageId ?? '');
           }
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
@@ -506,6 +524,32 @@ class ChatController extends GetxController {
               (decodedMessage['reactions'] as List<dynamic>?)
                   ?.map((e) => Reactions.fromJson(e, uid))
                   .toList();
+          update([messages[index].localId ?? '']);
+          update(['chat']);
+          await taskChatLocalService.insertOrUpdateMessage(
+              message: messages[index]);
+        }
+        break;
+
+      case 'message_read_by_all':
+        final index = messages.indexWhere(
+            (m) => m.messageId == (decodedMessage['message_id'] as String?));
+        if (index != -1) {
+          doAnimate = false;
+          Message message = messages[index];
+          if(message.textMessage!=null){
+            message.textMessage?.readByAll = true;
+          }else if(message.currentLocation!=null){
+            message.currentLocation?.readByAll = true;
+          }else if(message.poll!=null){
+            message.poll?.readByAll = true;
+          }else if(message.file!=null){
+            message.file?.readByAll = true;
+          }else if(message.timeExpence!=null){
+            message.timeExpence?.readByAll = true;
+          }else if(message.voiceMessage!=null){
+            message.voiceMessage?.readByAll = true;
+          }
           update([messages[index].localId ?? '']);
           update(['chat']);
           await taskChatLocalService.insertOrUpdateMessage(
@@ -610,6 +654,12 @@ class ChatController extends GetxController {
       log('message sending error $e');
       rethrow;
     }
+  }
+
+  /// mark message as read
+  void markMessageAsRead({required String messageId}) {
+    addMessageToChannel(
+        data: {"message_type": "message_read", "message_id": messageId});
   }
 
   /// send text message

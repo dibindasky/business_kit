@@ -1,18 +1,18 @@
 class VoiceMessage {
-  final String? messageType;
-  final String? localId;
-  final String? message;
-  final String? userId;
-  final String? username;
-  final String? profilePicture;
-  final String? messageId;
-  final String? timestamp;
-  final String? voice;
-  final String? duration;
-  final String? currentUid;
-  final bool? readByAll;
-  final bool sender;
-  final bool isLoadMore;
+  String? messageType;
+  String? localId;
+  String? message;
+  String? userId;
+  String? username;
+  String? profilePicture;
+  String? messageId;
+  String? timestamp;
+  String? voice;
+  String? duration;
+  String? currentUid;
+  bool? readByAll;
+  bool sender;
+  bool isLoadMore;
 
   VoiceMessage(
       {this.messageType,

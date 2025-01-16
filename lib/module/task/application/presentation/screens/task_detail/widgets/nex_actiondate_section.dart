@@ -159,31 +159,33 @@ class NextActionDateSection extends StatelessWidget {
                                 .textTheme
                                 .displaySmall
                                 ?.copyWith(fontSize: 14)),
-                        IconButton(
-                          onPressed: () {
-                            if (internetConnectinController
-                                .isConnectedToInternet.value) {
-                              showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  return NADCreateAndUpdateDialog(
-                                    taskId: taskId ?? '',
-                                    taskController: taskController,
-                                  );
-                                },
-                              );
-                            } else {
-                              showCustomToast(
-                                message:
-                                    'You must be online to create a next action date. Please check your internet connection.',
-                                backgroundColor: kred,
-                              );
-                            }
-                          },
-                          icon: const Icon(Icons.add),
-                        )
+                        if (taskController.singleTask.value.isOwned == true)
+                          IconButton(
+                            onPressed: () {
+                              if (internetConnectinController
+                                  .isConnectedToInternet.value) {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return NADCreateAndUpdateDialog(
+                                      taskId: taskId ?? '',
+                                      taskController: taskController,
+                                    );
+                                  },
+                                );
+                              } else {
+                                showCustomToast(
+                                  message:
+                                      'You must be online to create a next action date. Please check your internet connection.',
+                                  backgroundColor: kred,
+                                );
+                              }
+                            },
+                            icon: const Icon(Icons.add),
+                          )
                       ],
                     ),
+                    adjustHieght(5.h),
                     Wrap(
                       spacing: 8.w,
                       runSpacing: 8.w,
@@ -321,7 +323,7 @@ class NextActionDateSection extends StatelessWidget {
                                         adjustWidth(10.w),
                                         Text(
                                             overflow: TextOverflow.ellipsis,
-                                            'Created by ${nextAction?.userName}',
+                                            'Created by ${nextAction?.userName ?? (taskController.singleTask.value.createdUserDetails?.name ?? 'task admin')}',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .displaySmall
@@ -360,6 +362,7 @@ class NextActionDateSection extends StatelessWidget {
                         );
                       }),
                     ),
+                    adjustHieght(3.h),
                   ],
                 );
               }
