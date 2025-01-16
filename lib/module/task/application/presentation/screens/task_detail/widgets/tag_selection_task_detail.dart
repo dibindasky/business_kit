@@ -83,7 +83,7 @@ class TagChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(8.w),
+      padding: EdgeInsets.only(left: 8.h,top: 5.h,bottom: 5.h),
       decoration: BoxDecoration(
         // border: Border.all(color: kneon),
         borderRadius: kBorderRadius5,
@@ -93,7 +93,7 @@ class TagChip extends StatelessWidget {
         Text(label,
             style: Theme.of(context)
                 .textTheme
-                .displaySmall
+                .titleSmall
                 ?.copyWith(color: kwhite)),
         adjustWidth(10.w),
         // GestureDetector(

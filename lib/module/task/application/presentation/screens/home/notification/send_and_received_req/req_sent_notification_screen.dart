@@ -49,73 +49,68 @@ class ReqSentNotificationScreen extends StatelessWidget {
           } else {}
         },
         child: Card(
+          
           elevation: 0,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
             decoration: BoxDecoration(
+              
               borderRadius: kBorderRadius15,
             ),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: kwidth * .7,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const CircleAvatar(
-                            backgroundColor: kred,
-                            radius: 6.0,
-                          ),
-                          adjustWidth(10),
-                          Expanded(
-                            child: Text(
-                              title ?? '',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displayMedium
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          Text(
-                            createdAtDateTime != null
-                                // ? DateTimeFormater.timeAgo(createdAtDateTime)
-                                ? DateTimeFormater.timeAgo(createdAtDateTime)
-                                : 'Unknown time',
-                            style: Theme.of(context).textTheme.displaySmall,
-                          ),
-                        ],
-                      ),
-                      adjustHieght(8),
-                      Text(
-                        description ?? '',
-                        maxLines: 2,
-                        softWrap: true,
-                        overflow: TextOverflow.ellipsis,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const CircleAvatar(
+                      backgroundColor: kred,
+                      radius: 6.0,
+                    ),
+                    adjustWidth(10),
+                    Expanded(
+                      child: Text(
+                        title ?? '',
                         style: Theme.of(context)
                             .textTheme
-                            .displaySmall
-                            ?.copyWith(fontSize: 10, color: kgrey),
-                      ),
-                      adjustHieght(4),
-                      Text(
-                        assignedUsers != null && assignedUsers!.isNotEmpty
-                            ? 'New project task assigned to ${assignedUsers!.map((user) => user.name).join(", ")}'
-                            : 'No users assigned',
-                        maxLines: 2,
+                            .displayMedium
+                            ?.copyWith(
+                              fontWeight: FontWeight.w500,
+                            ),
                         overflow: TextOverflow.ellipsis,
-                        style:
-                            Theme.of(context).textTheme.displaySmall?.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                ),
                       ),
-                    ],
-                  ),
+                    ),
+                    Text(
+                      createdAtDateTime != null
+                          // ? DateTimeFormater.timeAgo(createdAtDateTime)
+                          ? DateTimeFormater.timeAgoString(createdAtDateTime.toString(),uts: false)
+                          : 'Unknown time',
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
+                  ],
+                ),
+                adjustHieght(8),
+                Text(
+                  description ?? '',
+                  maxLines: 2,
+                  softWrap: true,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 10, color: kgrey),
+                ),
+                adjustHieght(4),
+                Text(
+                  assignedUsers != null && assignedUsers!.isNotEmpty
+                      ? 'New project task assigned to ${assignedUsers!.map((user) => user.name).join(", ")}'
+                      : 'No users assigned',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style:
+                      Theme.of(context).textTheme.displaySmall?.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
                 ),
               ],
             ),
