@@ -89,42 +89,64 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                             ),
                           ),
                           adjustWidth(7.w),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (taskController.isLoading.value)
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 5),
-                                  child: ShimmerLoaderTile(
-                                      height: 9.h, width: 50.w),
-                                )
-                              else
-                                Text(
-                                  'Created By',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                        overflow: TextOverflow.ellipsis,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (taskController.isLoading.value)
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.symmetric(vertical: 5),
+                                    child: ShimmerLoaderTile(
+                                        height: 9.h, width: 50.w),
+                                  )
+                                else
+                                  Text(
+                                    'Created By',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                  ),
+                                if (taskController.isLoading.value)
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.symmetric(vertical: 5),
+                                    child: ShimmerLoaderTile(
+                                        height: 9.h, width: 50.w),
+                                  )
+                                else
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        task.createdUserDetails?.name ??
+                                            'Unknown',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(fontSize: 11),
                                       ),
-                                ),
-                              if (taskController.isLoading.value)
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 5),
-                                  child: ShimmerLoaderTile(
-                                      height: 9.h, width: 50.w),
-                                )
-                              else
-                                Text(
-                                  task.createdUserDetails?.name ?? 'Unknown',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(fontSize: 11),
-                                ),
-                            ],
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          (DateTimeFormater.formatDateOnly(
+                                                  task.createdAt ?? '') +
+                                              DateTimeFormater.formatTimeOnly(
+                                                  task.createdAt ?? '')),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(fontSize: 10),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -329,7 +351,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               child: const CircleAvatar(
                                 backgroundColor: kneon,
                                 child: Icon(
-                                  Icons.access_time,
+                                  Iconsax.edit,
                                 ),
                               ),
                             ),
@@ -339,7 +361,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Created at',
+                                'Task Status',
                                 style: Theme.of(context).textTheme.displaySmall,
                               ),
                               if (taskController.isLoading.value)
@@ -354,21 +376,32 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      DateTimeFormater.formatDateOnly(
-                                          task.createdAt ?? 'No createdAt'),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(fontSize: 10),
-                                    ),
-                                    Text(
-                                      DateTimeFormater.formatTimeOnly(
-                                          task.createdAt ?? 'No createdAt'),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(fontSize: 10),
-                                    ),
+                                ((taskController.singleTask.value.status
+                                            .replaceAll(' ', ''))
+                                        .isEmpty)
+                                    ? '0%'
+                                    : '${taskController.singleTask.value.status}%',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayMedium
+                                    ?.copyWith(fontSize: 10),
+                              ),
+                                    // Text(
+                                    //   DateTimeFormater.formatDateOnly(
+                                    //       task.createdAt ?? 'No createdAt'),
+                                    //   style: Theme.of(context)
+                                    //       .textTheme
+                                    //       .displaySmall
+                                    //       ?.copyWith(fontSize: 10),
+                                    // ),
+                                    // Text(
+                                    //   DateTimeFormater.formatTimeOnly(
+                                    //       task.createdAt ?? 'No createdAt'),
+                                    //   style: Theme.of(context)
+                                    //       .textTheme
+                                    //       .displaySmall
+                                    //       ?.copyWith(fontSize: 10),
+                                    // ),
                                   ],
                                 ),
                             ],

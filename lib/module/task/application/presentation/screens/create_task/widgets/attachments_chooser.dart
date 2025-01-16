@@ -23,44 +23,52 @@ class AttachmentChooserTaskCreation extends StatelessWidget {
                 fontWeight: FontWeight.w400,
               ),
         ),
-        adjustHieght(10.h),
-        GestureDetector(
-          onTap: controller.pickFiles,
-          child: Card(
-            elevation: 0,
-            child: Container(
-              width: double.infinity,
-              height: 120.h,
-              decoration: BoxDecoration(
-                borderRadius: kBorderRadius15,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.file_upload_outlined, color: kneon),
-                  adjustWidth(20.w),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Browse File or Upload',
-                        style: Theme.of(context).textTheme.displaySmall,
+        if (controller.selectedFiles.isEmpty) adjustHieght(10.h),
+        Obx(
+          () {
+            if (controller.selectedFiles.isEmpty) {
+              return GestureDetector(
+                  onTap: controller.pickFiles,
+                  child: Card(
+                    elevation: 0,
+                    child: Container(
+                      width: double.infinity,
+                      height: 120.h,
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius15,
                       ),
-                      const SizedBox(height: 5),
-                      Text(
-                        'Allowed file types: JPG, PDF',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(color: kGreyNormal, fontSize: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.file_upload_outlined, color: kneon),
+                          adjustWidth(20.w),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Browse File or Upload',
+                                style: Theme.of(context).textTheme.displaySmall,
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                'Allowed file types: JPG, PDF',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(
+                                        color: kGreyNormal, fontSize: 10),
+                              ),
+                            ],
+                          )
+                        ],
                       ),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ),
+                    ),
+                  ));
+            } else {
+              return kempty;
+            }
+          },
         ),
         Obx(() {
           if (controller.selectedFiles.isNotEmpty) {
@@ -73,8 +81,40 @@ class AttachmentChooserTaskCreation extends StatelessWidget {
                 adjustHieght(10.h),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: controller.selectedFiles
+                  child: Row(children: [
+                    GestureDetector(
+                      onTap: controller.pickFiles,
+                      child: SizedBox(
+                        width: 109.w,
+                        height: 60.h,
+                        child: Card(
+                          elevation: 0,
+                          margin: EdgeInsets.only(right: 10.w),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Column(
+                              children: [
+                                Icon(
+                                  Iconsax.add,
+                                  color: kneon,
+                                  size: 30.w,
+                                ),
+                                Text(
+                                  'Add File',
+                                  maxLines: 1,
+                                  softWrap: true,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 9),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    ...controller.selectedFiles
                         .map(
                           (file) => Stack(
                             children: [
@@ -125,7 +165,7 @@ class AttachmentChooserTaskCreation extends StatelessWidget {
                           ),
                         )
                         .toList(),
-                  ),
+                  ]),
                 ),
               ],
             );
