@@ -8,6 +8,7 @@ import 'package:bizkit/module/module_manager/application/controller/profile_cont
 import 'package:bizkit/module/module_manager/data/sqflite/user_history_service.dart';
 import 'package:bizkit/module/task/application/controller/folder/folder_controller.dart';
 import 'package:bizkit/module/task/application/controller/home_controller/home_controller.dart';
+import 'package:bizkit/module/task/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/module/task/data/service/task/task_service.dart';
 import 'package:bizkit/module/task/data/sqfilte/task/task_local_service.dart';
 import 'package:bizkit/module/task/domain/model/folders/edit_task_responce/edit_task_responce.dart';
@@ -919,22 +920,29 @@ class CreateTaskController extends GetxController {
       },
       (success) async {
         if (success.data != null) {
+          final storeLocaly =
+              await LocalStoragePreferenceTask.isTaskCachingEnabled();
           // Store new tasks in local database
-          for (var task in success.data ?? <Task>[]) {
-            final index = deadlineTasks.indexWhere((e) => e.id == task.id);
-            if (index == -1) {
-              deadlineTasks.insert(0, task);
-            } else if ((task.spotlightOn ?? false) ||
-                ((task.matchedNextActionDates ?? [])
-                    .contains(deadlineDate.value))) {
-              deadlineTasks.removeAt(index);
-              deadlineTasks.insert(0, task);
-            } else {
-              deadlineTasks[index] = task;
+          if (storeLocaly) {
+            deadlineTasks.assignAll(success.data ?? []);
+          } else {
+            for (var task in success.data ?? <Task>[]) {
+              final index = deadlineTasks.indexWhere((e) => e.id == task.id);
+
+              if (index == -1) {
+                deadlineTasks.insert(0, task);
+              } else if ((task.spotlightOn ?? false) ||
+                  ((task.matchedNextActionDates ?? [])
+                      .contains(deadlineDate.value))) {
+                deadlineTasks.removeAt(index);
+                deadlineTasks.insert(0, task);
+              } else {
+                deadlineTasks[index] = task;
+              }
+              await taskLocalService.addTaskToLocalStorageIfNotPresentInStorage(
+                taskModel: task,
+              );
             }
-            await taskLocalService.addTaskToLocalStorageIfNotPresentInStorage(
-              taskModel: task,
-            );
           }
         }
       },

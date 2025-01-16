@@ -107,7 +107,7 @@ class ChatBubble extends StatelessWidget {
                               color: selected
                                   ? kblue
                                   : message.sender
-                                      ? neonShade.withGreen(190)
+                                      ? kneonShade2
                                       : kwhite,
                               padding: EdgeInsets.only(
                                   left: message.sender ? 10.w : 20.w,

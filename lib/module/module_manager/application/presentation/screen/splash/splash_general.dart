@@ -17,7 +17,7 @@ class ScreenGeneralSplash extends StatelessWidget {
         duration: const Duration(milliseconds: 800),
         delay: const Duration(milliseconds: 800),
         child: Center(
-          child: Image.asset('asset/images/Bizkit.png'),
+          child: Image.asset('asset/images/Bizkit.png', color: kneonShade2),
         ),
       ),
     );

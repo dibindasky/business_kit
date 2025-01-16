@@ -60,7 +60,7 @@ class CurrentLocationCard extends StatelessWidget {
                     color: selected
                         ? kblue
                         : sender
-                            ? neonShade.withGreen(190)
+                            ? kneonShade2
                             : kwhite,
                   ),
                   duration: const Duration(milliseconds: 300),
