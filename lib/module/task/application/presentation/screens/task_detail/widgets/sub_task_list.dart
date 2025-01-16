@@ -8,6 +8,7 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -214,18 +215,28 @@ class SubTaskTileDetailPage extends StatelessWidget {
         key: Key(subTaskId ?? ''),
         confirmDismiss: (direction) async {
           if (direction == DismissDirection.startToEnd) {
-            showCustomConfirmationDialogue(
-                context: context,
-                buttonText: 'Delete',
-                onTap: () {
-                  taskController.deleteSubTask(
+             showConfirmationDialog(
+                                      context,
+                                      heading:
+                                          'Are you sure you want to delete',
+                                      title: 'Delete Subtask',
+                                      actionButton: 'Delete',
+                                      onPressed: () {
+                                        taskController.deleteSubTask(
                       context: context,
                       deletesubtask: DeleteSubTaskModel(
                           subTaskId: subTaskId ?? '', taskId: taskId ?? ''),
                       taskId: taskId ?? '');
-                },
-                title: 'Delete Subtask',
-                description: 'Are you sure you want to delete this subtask ?');
+                                      },
+                                    ); 
+            // showCustomConfirmationDialogue(
+            //     context: context,
+            //     buttonText: 'Delete',
+            //     onTap: () {
+                 
+            //     },
+            //     title: 'Delete Subtask',
+            //     description: 'Are you sure you want to delete this subtask ?');
           }
           return null;
         },
@@ -327,22 +338,21 @@ class SubTaskTileDetailPage extends StatelessWidget {
                                 PopupMenuItem<String>(
                                   value: 'Delete subtask',
                                   onTap: () {
-                                    showCustomConfirmationDialogue(
-                                      description:
-                                          'Are you sure you want to delete this subtask ?',
-                                      buttonText: 'Delete',
-                                      context: context,
-                                      onTap: () {
-                                        taskController.deleteSubTask(
+                                     showConfirmationDialog(
+                                      context,
+                                      heading:
+                                          'Are you sure you want to delete',
+                                      title: 'Delete Subtask',
+                                      actionButton: 'Delete',
+                                      onPressed: () {
+                                         taskController.deleteSubTask(
                                             context: context,
                                             deletesubtask: DeleteSubTaskModel(
                                                 subTaskId: subTaskId ?? '',
                                                 taskId: taskId ?? ''),
                                             taskId: taskId ?? '');
                                       },
-                                      title: 'Delete Subtask',
-                                      buttonColor: neonShade,
-                                    );
+                                    ); 
                                   },
                                   child: const Text(
                                     'Delete subtask',
@@ -352,13 +362,14 @@ class SubTaskTileDetailPage extends StatelessWidget {
                                 PopupMenuItem<String>(
                                   value: 'Complete subtask',
                                   onTap: () {
-                                    showCustomConfirmationDialogue(
-                                      description:
+                                     showConfirmationDialog(
+                                      context,
+                                      heading:
                                           'Are you sure you want to complete this subtask ?',
-                                      buttonText: 'Complete',
-                                      context: context,
-                                      onTap: () {
-                                        taskController.completedSubTask(
+                                      title: 'Complete Subtask',
+                                      actionButton: 'Complete',
+                                      onPressed: () {
+                                         taskController.completedSubTask(
                                           completedSubTask: CompletedSubTask(
                                             isCompleted: true,
                                             subTaskId: subTaskId ?? '',
@@ -370,10 +381,8 @@ class SubTaskTileDetailPage extends StatelessWidget {
                                           context: context,
                                         );
                                       },
-                                      title: 'Complete Subtask',
-                                      buttonColor: neonShade,
-                                    );
-                                  },
+                                    ); 
+                                  }, 
                                   child: const Text(
                                     'Complete subtask',
                                     style: TextStyle(color: kblack),
