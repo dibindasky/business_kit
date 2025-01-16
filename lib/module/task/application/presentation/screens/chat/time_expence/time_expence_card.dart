@@ -62,7 +62,7 @@ class TimeAndExpenseCard extends StatelessWidget {
                       color: selected
                           ? kblue
                           : sender
-                              ? neonShade.withGreen(190)
+                              ? kneonShade2
                               : kwhite,
                     ),
                     child: Column(

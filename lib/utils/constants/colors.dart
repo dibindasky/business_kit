@@ -8,7 +8,7 @@ const Color koffWhite = Color.fromARGB(255, 245, 247, 250);
 const Color kblack = Colors.black;
 const Color kGreyDark = Color.fromARGB(255, 19, 19, 20);
 const Color kneon = Color.fromARGB(255, 60, 189, 189);
-const Color kneonDark =Color.fromARGB(255, 40, 121, 117);
+const Color kneonDark = Color.fromARGB(255, 40, 121, 117);
 const Color kblue = Colors.blue;
 const Color kgrey = Color.fromARGB(255, 117, 115, 115);
 const Color kred = Color.fromARGB(255, 255, 0, 0);
@@ -33,7 +33,7 @@ const Color klightGrey = Color(0xFFF5F5F5);
 const Color neonShade = Color.fromARGB(255, 40, 121, 117);
 const Color kneonShade = Color.fromARGB(255, 60, 189, 189);
 const Color klightred = Color(0xFFFFECEF);
-const Color kneonShade2 = Color.fromARGB(255, 60, 189, 189);
+const Color kneonShade2 = Color.fromARGB(255, 56, 207, 207);
 const Color knill = Colors.transparent;
 const Color backgroundColour = Color.fromRGBO(41, 41, 41, 1);
 const Color lightColr = Color.fromRGBO(53, 53, 53, .42);
@@ -97,10 +97,10 @@ LinearGradient neonShadeGradient = const LinearGradient(
 
 LinearGradient neonNewLinearGradient = const LinearGradient(
   colors: [
-    Color.fromARGB(255, 60, 189, 189),
+    kneonShade2,
     Color.fromARGB(255, 40, 121, 117),
     Color.fromARGB(255, 40, 121, 117),
-    Color.fromARGB(255, 60, 189, 189),
+    kneonShade2
   ],
   begin: Alignment.bottomLeft,
   end: Alignment.topRight,
@@ -117,10 +117,10 @@ LinearGradient neonShadeLinearGradient = const LinearGradient(
 
 LinearGradient neonShadeGradientTopToBottom = const LinearGradient(
   colors: [
-    Color.fromRGBO(1, 214, 186, 1),
-    Color.fromRGBO(2, 167, 145, 1),
-    Color.fromRGBO(8, 136, 119, 1),
-    Color.fromRGBO(6, 199, 172, 1),
+    kneonShade2,
+    Color.fromARGB(255, 40, 121, 117),
+    Color.fromARGB(255, 40, 121, 117),
+    kneonShade2
   ],
   begin: Alignment.topCenter,
   end: Alignment.bottomRight,

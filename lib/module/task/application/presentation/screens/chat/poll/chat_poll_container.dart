@@ -175,7 +175,7 @@ class _PollContainerChatState extends State<PollContainerChat> {
                     color: selected
                         ? kblue
                         : sender
-                            ? neonShade.withGreen(190)
+                            ? kneonShade2
                             : kwhite,
                   ),
                   child: Column(
