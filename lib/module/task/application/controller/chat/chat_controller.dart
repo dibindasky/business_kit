@@ -729,6 +729,7 @@ class ChatController extends GetxController {
 
   /// add vote for pole
   void addVoteforPol({required VotePoll votePoll}) {
+    print('poll vote -> ${votePoll.toJson()}');
     try {
       addMessageToChannel(data: votePoll.toJson());
       controller.clear();

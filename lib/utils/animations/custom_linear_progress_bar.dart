@@ -66,16 +66,19 @@ class _CustomLinearProgressBarState extends State<CustomLinearProgressBar>
   Widget build(BuildContext context) {
     return Container(
       height: widget.height,
+      width: double.infinity,
       decoration: BoxDecoration(
         color: widget.backgroundColor,
         borderRadius: BorderRadius.circular(5.0),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(5.0),
-        child: FractionallySizedBox(
-          widthFactor: _animation.value,
-          child: Container(
-            color: widget.progressColor,
+      child: Align(alignment: Alignment.centerLeft,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(5.0),
+          child: FractionallySizedBox(
+            widthFactor: _animation.value,
+            child: Container(
+              color: widget.progressColor,
+            ),
           ),
         ),
       ),

@@ -154,7 +154,7 @@ class _PollContainerChatState extends State<PollContainerChat> {
         }, child: Obx(
           () {
             final selected = controller.selectedMessages
-                    .indexWhere((t) => t.messageId == this.message.messageId) !=
+                    .indexWhere((t) => t.messageId == message.messageId) !=
                 -1;
             return MessageWithReactions(
               message: widget.message,
@@ -191,8 +191,8 @@ class _PollContainerChatState extends State<PollContainerChat> {
                             ),
                       Container(
                         width: double.infinity,
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.w),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 10.w, vertical: 5.w),
                         decoration: BoxDecoration(
                             color: !sender
                                 ? kGreyNormal.withOpacity(0.1)
@@ -223,7 +223,8 @@ class _PollContainerChatState extends State<PollContainerChat> {
                                     },
                                     child: Container(
                                       padding: EdgeInsets.zero,
-                                      margin: EdgeInsets.symmetric(vertical: 5.h),
+                                      margin:
+                                          EdgeInsets.symmetric(vertical: 5.h),
                                       child: Row(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
@@ -232,7 +233,8 @@ class _PollContainerChatState extends State<PollContainerChat> {
                                           Container(
                                             decoration: BoxDecoration(
                                               border: Border.all(
-                                                  color: sender ? kwhite : kblack,
+                                                  color:
+                                                      sender ? kwhite : kblack,
                                                   width: 2.0),
                                               borderRadius:
                                                   BorderRadius.circular(500.0),
@@ -270,29 +272,30 @@ class _PollContainerChatState extends State<PollContainerChat> {
                                               children: [
                                                 Text(
                                                   answer?.answerText ?? '',
-                                                  style: textThinStyle1.copyWith(
-                                                      color: sender
-                                                          ? kwhite
-                                                          : kblack),
+                                                  style:
+                                                      textThinStyle1.copyWith(
+                                                          color: sender
+                                                              ? kwhite
+                                                              : kblack),
                                                 ),
-                                                CustomLinearProgressBar(
-                                                  height: 5.h,
-                                                  progress: answer?.answerVotes ==
-                                                              null ||
-                                                          totalVotes == 0
-                                                      ? 0
-                                                      : ((answer!.answerVotes!) /
-                                                              totalVotes)
-                                                          .toDouble(),
-                                                  progressColor: sender
-                                                      ? kwhite
-                                                      : kneonShade,
-                                                  backgroundColor:
-                                                      kwhite.withOpacity(0.1),
-                                                )
+                                                  CustomLinearProgressBar(
+                                                    height: 5.h,
+                                                    progress: answer?.answerVotes ==
+                                                                null ||
+                                                            totalVotes == 0
+                                                        ? 0
+                                                        : ((answer!.answerVotes!) /
+                                                                totalVotes)
+                                                            .toDouble(),
+                                                    progressColor: sender
+                                                        ? kwhite
+                                                        : kneonShade,
+                                                    backgroundColor:
+                                                        kgrey.withOpacity(0.15),
+                                                  )
                                               ],
                                             ),
-                                          ),
+                                          ),adjustWidth(10.w)
                                         ],
                                       ),
                                     ),
@@ -309,8 +312,9 @@ class _PollContainerChatState extends State<PollContainerChat> {
                                                 .textTheme
                                                 .displaySmall
                                                 ?.copyWith(
-                                                    color:
-                                                        sender ? kwhite : kblack),
+                                                    color: sender
+                                                        ? kwhite
+                                                        : kblack),
                                           ),
                                         ),
                                       )
@@ -320,84 +324,79 @@ class _PollContainerChatState extends State<PollContainerChat> {
                           },
                         ),
                       ),
-                      expired ||
-                              ((completed || selectedOption.isNotEmpty) &&
-                                  !showTextField)
-                          ? Align(
-                              child: GestureDetector(
-                                onTap: () {
-                                  controller.pollDetail.value = message;
-                                  GoRouter.of(context).pushNamed(
-                                    Routes.taskChatPollDetail,
-                                  );
-                                },
-                                child: Text(
-                                  'SEE VOTES',
-                                  style: textThinStyle1.copyWith(
-                                    color: sender ? kwhite : kblack,
-                                    fontSize: 12.sp,
-                                  ),
-                                ),
+                      if (expired || ( !showTextField))
+                        Align(
+                          child: GestureDetector(
+                            onTap: () {
+                              controller.pollDetail.value = message;
+                              GoRouter.of(context).pushNamed(
+                                Routes.taskChatPollDetail,
+                              );
+                            },
+                            child: Text(
+                              'SEE VOTES',
+                              style: textThinStyle1.copyWith(
+                                color: sender ? kwhite : kblack,
+                                fontSize: 12.sp,
                               ),
-                            )
-                          : !showTextField && !completed
-                              ? kempty
-                              : Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 5.h, vertical: 5.h),
-                                  decoration: BoxDecoration(
-                                      color: kwhite,
-                                      borderRadius: kBorderRadius10),
-                                  child: TextField(
-                                    maxLines: 3,
-                                    maxLength: 250,
-                                    controller: reasonController,
-                                    style:
-                                        TextStyle(color: kblack, fontSize: 12.sp),
-                                    decoration: InputDecoration(
-                                      hintText: 'Let us know why ?',
-                                      hintStyle: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                      contentPadding:
-                                          const EdgeInsets.only(left: 10),
-                                      border: InputBorder.none,
-                                      suffix: GestureDetector(
-                                        onTap: () {
-                                          setState(() {
-                                            markAnswer(reasonController.text);
-                                            completed = true;
-                                            showTextField = false;
-                                          });
-                                          reasonController.clear();
-                                        },
-                                        child: Padding(
-                                          padding: EdgeInsets.all(5.w),
-                                          child: ClipRRect(
-                                            borderRadius: const BorderRadius.all(
-                                                Radius.circular(100)),
-                                            child: ColoredBox(
-                                              color: kblack,
-                                              child: Padding(
-                                                padding:
-                                                    const EdgeInsets.all(8.0),
-                                                child: Icon(Icons.send,
-                                                    color: kwhite, size: 18.w),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
+                            ),
+                          ),
+                        )
+                      else if (!showTextField && !completed)
+                        kempty
+                      else
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 5.h, vertical: 5.h),
+                          decoration: BoxDecoration(
+                              color: kwhite, borderRadius: kBorderRadius10),
+                          child: TextField(
+                            maxLines: 3,
+                            maxLength: 250,
+                            controller: reasonController,
+                            style: TextStyle(color: kblack, fontSize: 12.sp),
+                            decoration: InputDecoration(
+                              hintText: 'Let us know why ?',
+                              hintStyle:
+                                  Theme.of(context).textTheme.displaySmall,
+                              contentPadding: const EdgeInsets.only(left: 10),
+                              border: InputBorder.none,
+                              suffix: GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    markAnswer(reasonController.text);
+                                    completed = true;
+                                    showTextField = false;
+                                  });
+                                  reasonController.clear();
+                                },
+                                child: Padding(
+                                  padding: EdgeInsets.all(5.w),
+                                  child: ClipRRect(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(100)),
+                                    child: ColoredBox(
+                                      color: kblack,
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Icon(Icons.send,
+                                            color: kwhite, size: 18.w),
                                       ),
                                     ),
                                   ),
                                 ),
+                              ),
+                            ),
+                          ),
+                        ),
                       adjustHieght(2.h),
                       Row(
                         children: [
                           Text(
                             '$totalVotes votes • ${expired ? 'Expired' : 'Active'}',
                             style: textThinStyle1.copyWith(
-                                fontSize: 10.sp, color: sender ? kwhite : kblack),
+                                fontSize: 10.sp,
+                                color: sender ? kwhite : kblack),
                           ),
                           const Spacer(),
                           Text(
