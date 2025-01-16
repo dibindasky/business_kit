@@ -120,14 +120,11 @@ class NextActionChip extends StatelessWidget {
         borderRadius: kBorderRadius5,
         color: kblack,
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(label?.date ?? '',
-            style: Theme.of(context)
-                .textTheme
-                .displaySmall
-                ?.copyWith(color: kwhite)),
-        adjustWidth(5.w),
-      ]),
+      child: Text((label?.date ?? '').trim(),
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall
+              ?.copyWith(color: kwhite)),
     );
   }
 }

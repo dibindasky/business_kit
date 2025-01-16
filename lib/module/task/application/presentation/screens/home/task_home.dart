@@ -124,7 +124,7 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
                                   null) {
                             return const GenerateReportButton();
                           } else {
-                            return kempty;
+                            return adjustHieght(60.h);
                           }
                         }),
                         adjustHieght(60.h),
@@ -190,6 +190,7 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: SpeedDial(
+        animationCurve: Curves.ease,
         icon: Iconsax.flash_15,
         activeIcon: Icons.close,
         iconTheme: IconThemeData(
