@@ -218,7 +218,7 @@ class ChatController extends GetxController {
             deleted: (decodedMessage['deleted'] as bool?) ?? false,
             textMessage: m,
             sender: m.sender,
-            messageId: m.messageId,
+            messageId: decodedMessage['message_id'] as String?,
             messageType: 'text',
             taskId: chatTaskId,
             isLoadMore: false,
@@ -249,6 +249,12 @@ class ChatController extends GetxController {
           }
           markMessageAsRead(messageId: m.messageId ?? '');
         }
+        // if any message got seleted need to avoid a duplication
+        final selectedIndex =
+            selectedMessages.indexWhere((e) => e.localId == mess.localId);
+        if (selectedIndex != -1) {
+          selectedMessages[selectedIndex] = mess;
+        }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
 
@@ -266,7 +272,7 @@ class ChatController extends GetxController {
             deleted: (decodedMessage['deleted'] as bool?) ?? false,
             file: m,
             sender: m.sender,
-            messageId: m.messageId,
+            messageId: decodedMessage['message_id'] as String?,
             messageType: 'file',
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
@@ -296,6 +302,11 @@ class ChatController extends GetxController {
             insertMessageToList(mess);
           }
           markMessageAsRead(messageId: m.messageId ?? '');
+        } // if any message got seleted need to avoid a duplication
+        final selectedIndex =
+            selectedMessages.indexWhere((e) => e.localId == mess.localId);
+        if (selectedIndex != -1) {
+          selectedMessages[selectedIndex] = mess;
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
@@ -307,7 +318,7 @@ class ChatController extends GetxController {
             deleted: (decodedMessage['deleted'] as bool?) ?? false,
             poll: m,
             sender: m.sender,
-            messageId: m.messageId,
+            messageId: decodedMessage['message_id'] as String?,
             messageType: m.messageType,
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
@@ -336,6 +347,11 @@ class ChatController extends GetxController {
             insertMessageToList(mess);
           }
           markMessageAsRead(messageId: m.messageId ?? '');
+        } // if any message got seleted need to avoid a duplication
+        final selectedIndex =
+            selectedMessages.indexWhere((e) => e.localId == mess.localId);
+        if (selectedIndex != -1) {
+          selectedMessages[selectedIndex] = mess;
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
@@ -349,7 +365,7 @@ class ChatController extends GetxController {
             deleted: (decodedMessage['deleted'] as bool?) ?? false,
             timeExpence: m,
             sender: m.sender,
-            messageId: m.messageId,
+            messageId: decodedMessage['message_id'] as String?,
             messageType: m.messageType,
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
@@ -376,6 +392,11 @@ class ChatController extends GetxController {
               doAnimate = false;
             }
             insertMessageToList(mess);
+          } // if any message got seleted need to avoid a duplication
+          final selectedIndex =
+              selectedMessages.indexWhere((e) => e.localId == mess.localId);
+          if (selectedIndex != -1) {
+            selectedMessages[selectedIndex] = mess;
           }
           markMessageAsRead(messageId: m.messageId ?? '');
         }
@@ -389,7 +410,7 @@ class ChatController extends GetxController {
             deleted: (decodedMessage['deleted'] as bool?) ?? false,
             currentLocation: m,
             sender: m.sender,
-            messageId: m.messageId,
+            messageId: decodedMessage['message_id'] as String?,
             messageType: m.messageType,
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
@@ -418,6 +439,11 @@ class ChatController extends GetxController {
             insertMessageToList(mess);
           }
           markMessageAsRead(messageId: m.messageId ?? '');
+        } // if any message got seleted need to avoid a duplication
+        final selectedIndex =
+            selectedMessages.indexWhere((e) => e.localId == mess.localId);
+        if (selectedIndex != -1) {
+          selectedMessages[selectedIndex] = mess;
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
@@ -429,7 +455,7 @@ class ChatController extends GetxController {
             deleted: (decodedMessage['deleted'] as bool?) ?? false,
             voiceMessage: m,
             sender: m.sender,
-            messageId: m.messageId,
+            messageId: decodedMessage['message_id'] as String?,
             messageType: m.messageType,
             taskId: chatTaskId,
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
@@ -458,6 +484,11 @@ class ChatController extends GetxController {
             insertMessageToList(mess);
           }
           markMessageAsRead(messageId: m.messageId ?? '');
+        } // if any message got seleted need to avoid a duplication
+        final selectedIndex =
+            selectedMessages.indexWhere((e) => e.localId == mess.localId);
+        if (selectedIndex != -1) {
+          selectedMessages[selectedIndex] = mess;
         }
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
@@ -473,6 +504,9 @@ class ChatController extends GetxController {
             await taskChatLocalService.insertOrUpdateMessage(
                 message: messages[index]);
           }
+          // if any message got seleted need to avoid a duplication
+          selectedMessages
+              .removeWhere((e) => e.localId == messages[index].localId);
         }
         break;
 
@@ -487,6 +521,9 @@ class ChatController extends GetxController {
             await taskChatLocalService.insertOrUpdateMessage(
                 message: messages[index]);
           }
+          // if any message got seleted need to avoid a duplication
+          selectedMessages
+              .removeWhere((e) => e.localId == messages[index].localId);
         }
 
       case 'delete_message':
@@ -500,6 +537,9 @@ class ChatController extends GetxController {
             await taskChatLocalService.insertOrUpdateMessage(
                 message: messages[index]);
           }
+          // if any message got seleted need to avoid a duplication
+          selectedMessages
+              .removeWhere((e) => e.localId == messages[index].localId);
         }
         break;
 
@@ -587,6 +627,7 @@ class ChatController extends GetxController {
       }
     }
     messages.insert(left, m);
+    print('insert messsage -> ${m.messageId}');
     update(['chat']);
   }
 

@@ -18,9 +18,8 @@ class MessageReadMarker extends StatelessWidget {
       height: 15.sp,
       width: 15.sp,
       child: FittedBox(
-        child: pending && !read
-            ? Icon(Icons.pending_outlined, color: kblack.withOpacity(0.5))
-            : Stack(
+        child: !(pending && !read)
+            ? Stack(
                 children: [
                   Icon(Icons.check,
                       color: read ? kblue : kblack.withOpacity(0.5)),
@@ -29,7 +28,8 @@ class MessageReadMarker extends StatelessWidget {
                       child: Icon(Icons.check,
                           color: read ? kblue : kblack.withOpacity(0.5))),
                 ],
-              ),
+              ) 
+            : Icon(Icons.pending_outlined, color: kblack.withOpacity(0.5)),
       ),
     );
   }

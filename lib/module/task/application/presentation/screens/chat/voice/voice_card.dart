@@ -115,7 +115,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
       id: message.localId ?? "",
       builder: (controller) {
         final selected = controller.selectedMessages
-                .indexWhere((t) => t.messageId == widget.message.messageId) !=
+                .indexWhere((t) => t.localId == widget.message.localId) !=
             -1;
         return GestureDetector(
           onLongPress: () {
