@@ -84,7 +84,7 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
                 hintText: 'Subtask Title',
                 controller: titleController,
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return 'Subtask title is required';
                   }
                   if (value.length < 3) {
@@ -100,7 +100,7 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
                 textCapitalization: TextCapitalization.sentences,
                 hintText: 'Description',
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
+                  if (value == null ||value.trim().isEmpty) {
                     return 'Subtask Description is required';
                   }
                   // if (value.length < 5) {
