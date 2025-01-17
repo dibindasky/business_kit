@@ -7,6 +7,7 @@ import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
 class ScreenPollDetailTask extends StatelessWidget {
   const ScreenPollDetailTask({super.key});
@@ -36,22 +37,46 @@ class ScreenPollDetailTask extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Poll Question',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
-                          ?.copyWith(fontSize: 15, color: neonShade),
+                    Card(
+                      elevation: 0,
+                      child: Container(
+                        padding: EdgeInsets.all(16.w),
+                        width: kwidth,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(
+                                  Iconsax.message_question,
+                                  color: kneon,
+                                ),
+                                adjustWidth(10.w),
+                                Text(
+                                  'Poll Question',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium
+                                      ?.copyWith(
+                                        color: kneon,
+                                      ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 8.h),
+                            Obx(() {
+                              return Text(
+                                controller.pollDetail.value.pollQuestion ?? '',
+                                style: Theme.of(context).textTheme.displaySmall,
+                              );
+                            }),
+                          ],
+                        ),
+                      ),
                     ),
-                    Obx(() {
-                      return Text(
-                        controller.pollDetail.value.pollQuestion ?? '',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(fontSize: 13),
-                      );
-                    }),
                     adjustHieght(10.h),
                     Expanded(
                       child: Obx(() {
@@ -104,7 +129,7 @@ class _PollDetailAnswerTileState extends State<PollDetailAnswerTile> {
         CustomExpansionTileWidget(
           borderColor: kGreyNormal.withOpacity(0.3),
           isExpandable:
-              (pollAnswer?.supporters!.isEmpty ?? false) ? false : true,
+              (pollAnswer?.supporters?.isEmpty ?? false) ? false : true,
           expansionColor: kneon.withOpacity(0.1),
           child: Card(
             elevation: 0,
@@ -137,7 +162,7 @@ class _PollDetailAnswerTileState extends State<PollDetailAnswerTile> {
                           .displaySmall
                           ?.copyWith(fontSize: 11),
                     ),
-                    if ((pollAnswer?.supporters!.isNotEmpty ?? false))
+                    if ((pollAnswer?.supporters?.isNotEmpty ?? false))
                       const Icon(Icons.arrow_drop_down)
                   ],
                 ),
