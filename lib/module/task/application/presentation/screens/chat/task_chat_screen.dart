@@ -4,6 +4,7 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/widgets
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/chat_text_field.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/preview_container_chat.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -84,23 +85,50 @@ class MessageSelectedAppbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
-        child: AnimatedCrossFade(
-            crossFadeState: chatController.selectedMessages.isNotEmpty
-                ? CrossFadeState.showSecond
-                : CrossFadeState.showFirst,
-            firstChild: Row(
-              children: [
+    return Obx(() {
+      return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
+          child: AnimatedCrossFade(
+              crossFadeState: chatController.selectedMessages.isNotEmpty
+                  ? CrossFadeState.showSecond
+                  : CrossFadeState.showFirst,
+              firstChild: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                      // chatController.closeConnetion(context);
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                      child: Icon(
+                        Icons.arrow_back_ios_new,
+                        size: 18.sp,
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                    ),
+                  ),
+                  adjustWidth(10.w),
+                  Text(
+                    taskTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(fontSize: 15),
+                  ),
+                ],
+              ),
+              secondChild: Row(children: [
                 GestureDetector(
                   onTap: () {
-                    GoRouter.of(context).pop();
-                    // chatController.closeConnetion(context);
+                    chatController.clearSelectedMessages();
                   },
                   child: CircleAvatar(
                     backgroundColor: Theme.of(context).colorScheme.onPrimary,
                     child: Icon(
-                      Icons.arrow_back_ios_new,
+                      Icons.close,
                       size: 18.sp,
                       color: Theme.of(context).colorScheme.onTertiary,
                     ),
@@ -108,7 +136,7 @@ class MessageSelectedAppbar extends StatelessWidget {
                 ),
                 adjustWidth(10.w),
                 Text(
-                  taskTitle,
+                  "${chatController.selectedMessages.length} Selected",
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context)
@@ -116,39 +144,14 @@ class MessageSelectedAppbar extends StatelessWidget {
                       .displaySmall
                       ?.copyWith(fontSize: 15),
                 ),
-              ],
-            ),
-            secondChild: Row(children: [
-              GestureDetector(
-                onTap: () {
-                  chatController.clearSelectedMessages();
-                },
-                child: CircleAvatar(
-                  backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                  child: Icon(
-                    Icons.close,
-                    size: 18.sp,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
-              ),
-              adjustWidth(10.w),
-              Text(
-                "${chatController.selectedMessages.length} Selected",
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 15),
-              ),
-              const Spacer(),
-              GestureDetector(
-                  child: const Icon(Icons.delete),
-                  onTap: () {
-                    chatController.deleteMessage();
-                  })
-            ]),
-            duration: const Duration(milliseconds: 300))));
+                const Spacer(),
+                GestureDetector(
+                    child: const Icon(Icons.delete),
+                    onTap: () {
+                      chatController.deleteMessage();
+                    })
+              ]),
+              duration: const Duration(milliseconds: 300)));
+    });
   }
 }

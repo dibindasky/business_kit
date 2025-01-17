@@ -335,7 +335,7 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
                                                   children: [
-                                                    kHeight5,
+                                                    // kHeight5,
                                                     Row(
                                                       children: [
                                                         Expanded(
@@ -353,6 +353,7 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                                                       .displaySmall,
                                                                 ),
                                                               ),
+                                                              kHeight5,
                                                               Text(
                                                                 "₹ ${(taskController.taskExpenseAndTime[index].details?[detailIndex].expense ?? 0)}",
                                                                 style: Theme.of(
@@ -369,9 +370,11 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                                                   horizontal:
                                                                       5.w),
                                                           child: ColoredBox(
-                                                              color: kwhite,
+                                                              color: kGreyNormal
+                                                                  .withOpacity(
+                                                                      0.3),
                                                               child: SizedBox(
-                                                                height: 20.w,
+                                                                height: 30.w,
                                                                 width: 1.w,
                                                               )),
                                                         ),
@@ -391,6 +394,7 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                                                       .displaySmall,
                                                                 ),
                                                               ),
+                                                              kHeight5,
                                                               Text(
                                                                 DateTimeFormater.convertMinutesToHourMinuteFormat(taskController
                                                                         .taskExpenseAndTime[

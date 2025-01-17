@@ -343,16 +343,19 @@ class ArrowMarkIndexChange extends StatelessWidget {
   Widget build(BuildContext context) {
     return Align(
       alignment: alignment,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Card(
-          elevation: 0,
-          child: Container(
-              decoration: BoxDecoration(
-                  color: backgroundColor, borderRadius: kBorderRadius25),
-              padding: EdgeInsets.all(8.w),
-              child: Icon(left ? Icons.arrow_back : Icons.arrow_forward,
-                  color: kblack)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 5),
+        child: GestureDetector(
+          onTap: onTap,
+          child: Card(
+            elevation: 0,
+            color: kneon.withOpacity(0.1),
+            child: Container(
+                decoration: BoxDecoration(borderRadius: kBorderRadius25),
+                padding: EdgeInsets.all(8.w),
+                child: Icon(left ? Icons.arrow_back : Icons.arrow_forward,
+                    color: kblack)),
+          ),
         ),
       ),
     );
