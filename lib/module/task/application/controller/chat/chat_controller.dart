@@ -658,7 +658,6 @@ class ChatController extends GetxController {
       }
     }
     messages.insert(left, m);
-    print('insert messsage -> ${m.messageId}');
     update(['chat']);
   }
 
