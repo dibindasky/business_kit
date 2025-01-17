@@ -154,9 +154,9 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
 
   Future<void> apicall(TaskHomeScreenController homeController,
       MessageCountController messageCoutController) async {
+    await homeController.fetchRecentTasks();
     await homeController.progresBar();
     await messageCoutController.sendReqForUnread();
-    await homeController.fetchRecentTasks();
   }
 
   void onDragEnd(DraggableDetails details, Size screenSize) {
