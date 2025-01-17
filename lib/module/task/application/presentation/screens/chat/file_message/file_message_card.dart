@@ -5,6 +5,7 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/file_me
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/reaction/message_reaction.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/message_read_marker.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
+import 'package:bizkit/utils/clipper/chat_clipper.dart';
 import 'package:bizkit/utils/clipper/chat_pol_clipper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -80,7 +81,7 @@ class FileMessageCard extends StatelessWidget {
                         left: sender ? 50.w : 0.w,
                         right: !sender ? 50.w : 0.w),
                     child: ClipPath(
-                      clipper: PollChatClipper(isSender: sender),
+                      clipper: ChatBubbleClipper(isSender: sender),
                       child: AnimatedContainer(
                         color: sender ? kneonShade2 : kwhite,
                         duration: const Duration(milliseconds: 300),

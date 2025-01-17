@@ -239,7 +239,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -287,7 +287,7 @@ class ChatController extends GetxController {
             mess.file?.filePath = messages[index].file?.filePath;
             messages[index] = mess;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -327,7 +327,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -369,7 +369,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -409,7 +409,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -449,7 +449,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -469,7 +469,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index].deleted = true;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
             await taskChatLocalService.insertOrUpdateMessage(
                 message: messages[index]);
           }
@@ -483,7 +483,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index].deleted = true;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
             await taskChatLocalService.insertOrUpdateMessage(
                 message: messages[index]);
           }
@@ -496,7 +496,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index].deleted = true;
             doAnimate = false;
-            update(['chat']);
+            update([messages[index].localId ?? ""]);
             await taskChatLocalService.insertOrUpdateMessage(
                 message: messages[index]);
           }
@@ -513,7 +513,7 @@ class ChatController extends GetxController {
                   ?.map((e) => Reactions.fromJson(e, uid))
                   .toList();
           update([messages[index].localId ?? '']);
-          update(['chat']);
+          update([messages[index].localId ?? ""]);
           await taskChatLocalService.insertOrUpdateMessage(
               message: messages[index]);
         }
@@ -1001,6 +1001,7 @@ class ChatController extends GetxController {
     final index =
         selectedMessages.indexWhere((m) => m.messageId == message.messageId);
     if (index == -1) {
+      selectedMessages.removeWhere((e) => e.sender == false);
       selectedMessages.add(message);
     } else {
       selectedMessages.removeWhere((m) => m.messageId == message.messageId);
