@@ -27,6 +27,7 @@ import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
@@ -779,14 +780,15 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                                       kblack),
                                                             ),
                                                             onTap: () {
-                                                              showCustomConfirmationDialogue(
-                                                                description:
+                                                              showConfirmationDialog(
+                                                                context,
+                                                                heading:
                                                                     'Are you sure you want to delete this folder ?',
-                                                                buttonText:
+                                                                title:
+                                                                    'Delete Folder',
+                                                                actionButton:
                                                                     'Delete',
-                                                                context:
-                                                                    context,
-                                                                onTap: () {
+                                                                onPressed: () {
                                                                   controller
                                                                       .deleteInnerFolder(
                                                                     folderId:
@@ -801,29 +803,53 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                                               '',
                                                                     ),
                                                                   );
-
-                                                                  // controller.filterInnerFolderByDeadline(
-                                                                  //     filterInnerFolder:
-                                                                  //         FilterInnerFolderModel(
-                                                                  //             folderId:
-                                                                  //                 folderId ??
-                                                                  //                     '',
-                                                                  //             filterDate: controller
-                                                                  //                 .deadlineDate
-                                                                  //                 .value));
-                                                                  // controller
-                                                                  //     .fetchTasksInsideFolder(
-                                                                  //   taskInsideFolder:
-                                                                  //       GetTaskInsideAFolderParamsModel(
-                                                                  //     folderId: folderId,
-                                                                  //   ),
-                                                                  // );
                                                                 },
-                                                                title:
-                                                                    'Delete Folder',
-                                                                buttonColor:
-                                                                    neonShade,
                                                               );
+                                                              // showCustomConfirmationDialogue(
+                                                              //   description:
+                                                              //       'Are you sure you want to delete this folder ?',
+                                                              //   buttonText:
+                                                              //       'Delete',
+                                                              //   context:
+                                                              //       context,
+                                                              //   onTap: () {
+                                                              //     controller
+                                                              //         .deleteInnerFolder(
+                                                              //       folderId:
+                                                              //           folderId ??
+                                                              //               '',
+                                                              //       deleteInnerFolder:
+                                                              //           DeleteInnerFolderModel(
+                                                              //         folderId:
+                                                              //             folderId,
+                                                              //         innerFolderId:
+                                                              //             controller.filteredInnerFolders[index].innerFolderId ??
+                                                              //                 '',
+                                                              //       ),
+                                                              //     );
+
+                                                              //     // controller.filterInnerFolderByDeadline(
+                                                              //     //     filterInnerFolder:
+                                                              //     //         FilterInnerFolderModel(
+                                                              //     //             folderId:
+                                                              //     //                 folderId ??
+                                                              //     //                     '',
+                                                              //     //             filterDate: controller
+                                                              //     //                 .deadlineDate
+                                                              //     //                 .value));
+                                                              //     // controller
+                                                              //     //     .fetchTasksInsideFolder(
+                                                              //     //   taskInsideFolder:
+                                                              //     //       GetTaskInsideAFolderParamsModel(
+                                                              //     //     folderId: folderId,
+                                                              //     //   ),
+                                                              //     // );
+                                                              //   },
+                                                              //   title:
+                                                              //       'Delete Folder',
+                                                              //   buttonColor:
+                                                              //       neonShade,
+                                                              // );
                                                             },
                                                           ),
                                                           // const PopupMenuItem<String>(
