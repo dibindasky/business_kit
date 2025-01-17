@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
 import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
@@ -60,13 +61,9 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
           decoration: BoxDecoration(
             borderRadius: kBorderRadius360,
             border: Border.all(
-              color: (widget.sender
-                  ? neonShade.withGreen(190)
-                  : kgrey.withOpacity(0.3)),
+              color: (widget.sender ? kneon : kgrey.withOpacity(0.3)),
             ),
-            color: (widget.sender
-                ? neonShade.withGreen(190).withOpacity(0.3)
-                : kwhite),
+            color: (widget.sender ? kneon.withOpacity(0.4) : kwhite),
           ),
           padding: EdgeInsets.symmetric(horizontal: 5.h, vertical: 0.h),
           margin:
@@ -121,32 +118,37 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
                 Material(
                   elevation: 8,
                   borderRadius: BorderRadius.circular(25),
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: widget.reactions.map((emoji) {
-                        return InkWell(
-                          onTap: () {
-                            widget.onReactionSelected(emoji);
-                            // _removeOverlay();
-                            chatController.addReaction(
-                                emoji: emoji, message: widget.message);
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: Text(
-                              emoji,
-                              style: const TextStyle(fontSize: 24),
+                  child: FadeInRight(
+                    duration: const Duration(milliseconds: 400),
+                    animate: true,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: widget.reactions.map((emoji) {
+                          return InkWell(
+                            onTap: () {
+                              widget.onReactionSelected(emoji);
+                              // _removeOverlay();
+                              chatController.addReaction(
+                                  emoji: emoji, message: widget.message);
+                            },
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 4),
+                              child: Text(
+                                emoji,
+                                style: const TextStyle(fontSize: 24),
+                              ),
                             ),
-                          ),
-                        );
-                      }).toList(),
+                          );
+                        }).toList(),
+                      ),
                     ),
                   ),
                 ),

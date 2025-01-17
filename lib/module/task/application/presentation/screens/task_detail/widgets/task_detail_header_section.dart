@@ -1,5 +1,6 @@
 // import 'dart:developer';
 import 'dart:math' as math;
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
@@ -80,84 +81,88 @@ class TaskDetailHeaderSection extends StatelessWidget {
                             ),
                             Obx(
                               () {
-                                return AnimatedContainer(
-                                  height: taskController.isSyncing.value ||
-                                          (taskController
-                                                  .fetchSingleTaskError.value &&
-                                              !taskController.isLoading.value)
-                                      ? null
-                                      : 0,
-                                  duration: const Duration(milliseconds: 300),
-                                  child: taskController.isSyncing.value
-                                      ? Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            // Rotating Sync icon using TweenAnimationBuilder
-                                            TweenAnimationBuilder(
-                                              tween: Tween<double>(
-                                                  begin: 0, end: 2 * math.pi),
-                                              duration:
-                                                  const Duration(seconds: 1),
-                                              builder: (context, double angle,
-                                                  child) {
-                                                return Transform.rotate(
-                                                  angle: angle,
-                                                  child: const Icon(
-                                                    Icons.sync,
-                                                    color: kneonDark,
-                                                    size: 15,
+                                return Flash(
+                                  infinite: true,
+                                  animate: true,
+                                  child: AnimatedContainer(
+                                    height: taskController.isSyncing.value ||
+                                            (taskController.fetchSingleTaskError
+                                                    .value &&
+                                                !taskController.isLoading.value)
+                                        ? null
+                                        : 0,
+                                    duration: const Duration(milliseconds: 300),
+                                    child: taskController.isSyncing.value
+                                        ? Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              // Rotating Sync icon using TweenAnimationBuilder
+                                              TweenAnimationBuilder(
+                                                tween: Tween<double>(
+                                                    begin: 0, end: 2 * math.pi),
+                                                duration:
+                                                    const Duration(seconds: 1),
+                                                builder: (context, double angle,
+                                                    child) {
+                                                  return Transform.rotate(
+                                                    angle: angle,
+                                                    child: const Icon(
+                                                      Icons.sync,
+                                                      color: kneonDark,
+                                                      size: 15,
+                                                    ),
+                                                  );
+                                                },
+                                                onEnd: () {
+                                                  // Repeat the animation
+                                                  taskController.isSyncing.value
+                                                      ? Future.delayed(
+                                                          Duration.zero, () {
+                                                          (context as Element)
+                                                              .markNeedsBuild();
+                                                        })
+                                                      : null;
+                                                },
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Text(
+                                                'Syncing ...',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall
+                                                    ?.copyWith(
+                                                      color: kneonDark,
+                                                    ),
+                                              ),
+                                            ],
+                                          )
+                                        : taskController.fetchSingleTaskError
+                                                    .value &&
+                                                !taskController.isLoading.value
+                                            ? Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  const Icon(
+                                                    Icons.error_outline,
+                                                    color: kred,
+                                                    size: 12,
                                                   ),
-                                                );
-                                              },
-                                              onEnd: () {
-                                                // Repeat the animation
-                                                taskController.isSyncing.value
-                                                    ? Future.delayed(
-                                                        Duration.zero, () {
-                                                        (context as Element)
-                                                            .markNeedsBuild();
-                                                      })
-                                                    : null;
-                                              },
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Text(
-                                              'Syncing ...',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall
-                                                  ?.copyWith(
-                                                    color: kneonDark,
+                                                  const SizedBox(width: 8),
+                                                  Text(
+                                                    'Syncing failed',
+                                                    style:
+                                                        textThinStyle1.copyWith(
+                                                            color: kred,
+                                                            fontSize: 11.sp),
                                                   ),
-                                            ),
-                                          ],
-                                        )
-                                      : taskController
-                                                  .fetchSingleTaskError.value &&
-                                              !taskController.isLoading.value
-                                          ? Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                const Icon(
-                                                  Icons.error_outline,
-                                                  color: kred,
-                                                  size: 12,
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Text(
-                                                  'Syncing failed',
-                                                  style:
-                                                      textThinStyle1.copyWith(
-                                                          color: kred,
-                                                          fontSize: 11.sp),
-                                                ),
-                                              ],
-                                            )
-                                          : const SizedBox.shrink(),
+                                                ],
+                                              )
+                                            : const SizedBox.shrink(),
+                                  ),
                                 );
                               },
                             ),

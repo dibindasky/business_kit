@@ -695,6 +695,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                     backgroundColor: kwhite,
                                     child: Image.asset(
                                       taskExpenseIconImage,
+                                      color: kneon,
                                       width: 20.w,
                                     ),
                                   ),

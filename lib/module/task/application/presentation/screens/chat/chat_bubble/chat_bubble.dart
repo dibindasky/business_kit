@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/reaction/message_reaction.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/message_read_marker.dart';
@@ -65,59 +66,63 @@ class ChatBubble extends StatelessWidget {
               controller.selectOrUnselectMessage(message: this.message);
             }
           },
-          child: ColoredBox(
-            color: selected ? kneon : knill,
-            child: Align(
-              alignment:
-                  message.sender ? Alignment.centerRight : Alignment.centerLeft,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15.0.w),
-                child: MessageWithReactions(
-                  message: this.message,
-                  sender: message.sender,
-                  showReactionButton:
-                      selected && (controller.selectedMessages.length == 1),
-                  onReactionSelected: (value) {},
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                        top: 5.0.w,
-                        bottom: 0.w,
-                        left: message.sender ? 50.w : 0.w,
-                        right: !message.sender ? 50.w : 0.w),
-                    child: ClipPath(
-                      clipper: ChatBubbleClipper(
-                          isSender: message.sender, showArrow: showArrow),
-                      child: Container(
-                          color: message.sender ? kneonShade2 : kwhite,
-                          padding: EdgeInsets.only(
-                              left: message.sender ? 10.w : 20.w,
-                              right: !message.sender ? 10.w : 20.w,
-                              top: 5.w,
-                              bottom: 5.w),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              message.sender
-                                  ? kempty
-                                  : Text(
-                                      message.username ?? '',
-                                      style: textThinStyle1.copyWith(
-                                          fontSize: 8.sp, color: kblack),
-                                    ),
-                              showCol
-                                  ? Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: data,
-                                    )
-                                  : Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: data,
-                                    )
-                            ],
-                          )),
+          child: FadeIn(
+            animate: true,
+            child: ColoredBox(
+              color: selected ? kneon.withOpacity(0.4) : knill,
+              child: Align(
+                alignment: message.sender
+                    ? Alignment.centerRight
+                    : Alignment.centerLeft,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15.0.w),
+                  child: MessageWithReactions(
+                    message: this.message,
+                    sender: message.sender,
+                    showReactionButton:
+                        selected && (controller.selectedMessages.length == 1),
+                    onReactionSelected: (value) {},
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          top: 5.0.w,
+                          bottom: 0.w,
+                          left: message.sender ? 50.w : 0.w,
+                          right: !message.sender ? 50.w : 0.w),
+                      child: ClipPath(
+                        clipper: ChatBubbleClipper(
+                            isSender: message.sender, showArrow: showArrow),
+                        child: Container(
+                            color: message.sender ? kneonShade2 : kwhite,
+                            padding: EdgeInsets.only(
+                                left: message.sender ? 10.w : 20.w,
+                                right: !message.sender ? 10.w : 20.w,
+                                top: 5.w,
+                                bottom: 5.w),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                message.sender
+                                    ? kempty
+                                    : Text(
+                                        message.username ?? '',
+                                        style: textThinStyle1.copyWith(
+                                            fontSize: 8.sp, color: kblack),
+                                      ),
+                                showCol
+                                    ? Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: data,
+                                      )
+                                    : Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: data,
+                                      )
+                              ],
+                            )),
+                      ),
                     ),
                   ),
                 ),

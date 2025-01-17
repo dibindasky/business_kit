@@ -7,8 +7,8 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:social_media_recorder/audio_encoder_type.dart';
-import 'package:social_media_recorder/screen/social_media_recorder.dart';
+// import 'package:social_media_recorder/audio_encoder_type.dart';
+// import 'package:social_media_recorder/screen/social_media_recorder.dart';
 
 class ChatTextfieldContainer extends StatefulWidget {
   const ChatTextfieldContainer({
@@ -45,7 +45,7 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                   context: context,
                   builder: (context) => const AttachmentsChatDialog());
             },
-            icon: const Icon(Icons.add, color: neonShade),
+            icon: const Icon(Icons.add, color: kneon),
           ),
           Expanded(
             child: Padding(
@@ -102,33 +102,45 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                     },
                     icon: const Icon(
                       Icons.send,
-                      color: neonShade,
+                      color: kneon,
                     ),
                   )
                 : Row(
                     children: [
-                      IconButton(
-                        onPressed: () {
+                      GestureDetector(
+                        onTap: () {
                           controller.getImageBase64(camera: true);
                         },
-                        icon: const Icon(Icons.camera_alt_outlined,
-                            color: neonShade),
+                        child: const Padding(
+                          padding: EdgeInsets.only(left: 5),
+                          child: CircleAvatar(
+                            radius: 18,
+                            child: Icon(
+                              Icons.camera_alt_outlined,
+                              size: 19,
+                            ),
+                          ),
+                        ),
                       ),
                       Obx(() {
                         return GestureDetector(
                           onTap: controller.micTap,
                           onLongPress: controller.micTap,
                           onLongPressUp: controller.micTap,
-                          child: CircleAvatar(
-                            radius: 30,
-                            backgroundColor: controller.isRecording.value
-                                ? neonShade.withOpacity(0.5)
-                                : knill,
-                            child: Icon(
-                              controller.isRecording.value
-                                  ? Icons.mic_off
-                                  : Icons.mic,
-                              color: neonShade,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 5, left: 5),
+                            child: CircleAvatar(
+                              radius: controller.isRecording.value ? 30 : 18,
+                              backgroundColor: controller.isRecording.value
+                                  ? kneon.withOpacity(0.7)
+                                  : kneon,
+                              child: Icon(
+                                controller.isRecording.value
+                                    ? Icons.mic_off
+                                    : Icons.mic,
+                                size: controller.isRecording.value ? 25 : 18,
+                                color: kblack,
+                              ),
                             ),
                           ),
                         );

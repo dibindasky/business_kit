@@ -26,7 +26,7 @@ class VoicePreviewChat extends StatelessWidget {
               : null,
           padding: show ? const EdgeInsets.all(5) : null,
           decoration: BoxDecoration(
-            color: kgrey.withOpacity(0.1),
+            color: kGreyNormal.withOpacity(0.1),
             borderRadius: show ? kBorderRadius10 : kBorderRadius25,
           ),
           child: show
@@ -39,8 +39,8 @@ class VoicePreviewChat extends StatelessWidget {
                             onTap: () {
                               controller.deleteRecordedAudio();
                             },
-                            child: const Icon(Icons.delete_outline_sharp,
-                                color: kred))
+                            child:
+                                const Icon(Icons.delete_outlined, color: kred))
                         : kempty),
                     kWidth5,
                     Obx(() => Text(
@@ -54,7 +54,7 @@ class VoicePreviewChat extends StatelessWidget {
                     controller.isRecording.value
                         ? const Icon(
                             Icons.mic,
-                            color: neonShade,
+                            color: kneon,
                           )
                         : GestureDetector(onTap: () {
                             controller.playPauseRecordedAudio();
@@ -62,11 +62,11 @@ class VoicePreviewChat extends StatelessWidget {
                             return controller.isPlaying.value
                                 ? const Icon(
                                     Icons.pause,
-                                    color: neonShade,
+                                    color: kneon,
                                   )
                                 : const Icon(
                                     Icons.play_arrow,
-                                    color: neonShade,
+                                    color: kneon,
                                   );
                           })),
                     Expanded(child: Obx(() {
@@ -95,7 +95,7 @@ class VoicePreviewChat extends StatelessWidget {
                                         EdgeInsets.symmetric(horizontal: 2.h),
                                     width: 2.h,
                                     height: 30.h,
-                                    color: neonShade,
+                                    color: kneon,
                                   ),
                                 ),
                               ),
@@ -106,10 +106,10 @@ class VoicePreviewChat extends StatelessWidget {
                                 trackHeight: 2.h,
                                 thumbShape: RoundSliderThumbShape(
                                     enabledThumbRadius: 6.0.h),
-                                activeTrackColor: neonShade,
+                                activeTrackColor: kneon,
                                 inactiveTrackColor: kgrey,
-                                thumbColor: neonShade,
-                                overlayColor: neonShade.withOpacity(0.2),
+                                thumbColor: kneon,
+                                overlayColor: kneon.withOpacity(0.2),
                                 overlayShape: const RoundSliderOverlayShape(
                                     overlayRadius: 20.0),
                               ),
@@ -123,7 +123,7 @@ class VoicePreviewChat extends StatelessWidget {
                       return controller.isRecording.value
                           ? const Icon(
                               Icons.record_voice_over_outlined,
-                              color: neonShade,
+                              color: kneon,
                             )
                           : IconButton(
                               onPressed: () {
@@ -131,7 +131,7 @@ class VoicePreviewChat extends StatelessWidget {
                               },
                               icon: const Icon(
                                 Icons.send,
-                                color: neonShade,
+                                color: kneon,
                               ));
                     })
                   ],
