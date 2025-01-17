@@ -1995,18 +1995,15 @@ class CreateTaskController extends GetxController {
   void fetchTaskTotalTimeAndExpense(
       {required GetSingleTaskModel taskId,
       required BuildContext context}) async {
-    final scaffoldMessenger = ScaffoldMessenger.of(context);
     loadingFortTaskExpenseAndTime.value = true;
     final result = await taskService.getTaskTotalTimeAndExpense(taskId: taskId);
 
     result.fold(
       (failure) {
         loadingFortTaskExpenseAndTime.value = false;
-        scaffoldMessenger.showSnackBar(
-          const SnackBar(
-            content: Text(errorMessage),
-            backgroundColor: kred,
-          ),
+        showCustomToast(
+          message: errorMessage,
+          backgroundColor: kred,
         );
         log(failure.message.toString());
       },

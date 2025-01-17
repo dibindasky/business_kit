@@ -19,6 +19,7 @@ import 'package:bizkit/module/task/domain/model/chat/text/text_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_creation.dart';
 import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/vote_poll.dart';
+import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
 import 'package:bizkit/module/task/domain/repository/sqfilte/chat/task_chat_local_service_repo.dart';
 import 'package:bizkit/packages/location/location_service.dart';
 import 'package:bizkit/packages/path_provider/path_provider.dart';
@@ -112,6 +113,10 @@ class ChatController extends GetxController {
   /// file download messages ids
   RxList<String> downloadingMessagesFilesId = <String>[].obs;
 
+  RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
+
+  var joinedUser = AssignedToDetail().obs;
+  var leftUser = AssignedToDetail().obs;
   // Define the AppPermissionStatus enum
 
   /// connect to the channel with task id and handle the messages form the channel
@@ -585,9 +590,35 @@ class ChatController extends GetxController {
         }
         break;
 
+      case 'user_joined':
+        // var online = Get.find<CreateTaskController>()
+        //     .singleTask
+        //     .value
+        //     .assignedToDetails
+        //     ?.where((e) => e.userId == (decodedMessage['user_id'] as String?));
+        // if (online != null && !chatOnlineUsers.contains(online.userId)) {
+        //   chatOnlineUsers.add(online);
+        //   joinedUser.value = online;
+        // }
+
+        break;
+
+      case 'user_left':
+        var online = Get.find<CreateTaskController>()
+            .singleTask
+            .value
+            .assignedToDetails
+            ?.firstWhere(
+                (e) => e.userId == (decodedMessage['user_id'] as String?));
+        if (online != null && chatOnlineUsers.contains(online.userId)) {
+          chatOnlineUsers.remove(online);
+          leftUser.value = online;
+        }
+        break;
+
       default:
         // Handle unsupported message types if needed
-        log('message type not found ${decodedMessage['message_type']}');
+        log('message type not found ${decodedMessage['message_type'] as String?}');
         break;
     }
     return doAnimate;
