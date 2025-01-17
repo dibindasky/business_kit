@@ -11,6 +11,11 @@ class TaskGenerateReportController extends GetxController {
   final TextEditingController fromDate = TextEditingController();
   final TextEditingController toDate = TextEditingController();
 
+   RxBool reportPriorityError=false.obs;
+  RxBool reportTaskTypeError=false.obs;
+  RxBool reportCategoryError=false.obs;
+  RxBool reportDateError=false.obs;
+
   @override
   void onInit() {
     super.onInit();

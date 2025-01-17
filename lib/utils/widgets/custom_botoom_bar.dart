@@ -50,12 +50,29 @@ class CustomBottomBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(
               imageAssets.length,
-              (index) => GestureDetector(
-                onTap: () => onTap(index),
-                child: selectedIndex == index
-                    ? ElasticIn(
-                        animate: true,
-                        child: Container(
+              (index) => Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: GestureDetector(
+                  onTap: () => onTap(index),
+                  child: selectedIndex == index
+                      ? ElasticIn(
+                          animate: true,
+                          child: Container(
+                            color: Colors.transparent,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8.0),
+                              child: Image.asset(
+                                imageAssets[index],
+                                // width: imageSize.h,
+                                height: imageSizes?[index] ?? (height.h / 2),
+                                color: selectedIndex == index
+                                    ? selectedColor
+                                    : unselectedColor,
+                              ),
+                            ),
+                          ),
+                        )
+                      : Container(
                           color: Colors.transparent,
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -69,21 +86,7 @@ class CustomBottomBar extends StatelessWidget {
                             ),
                           ),
                         ),
-                      )
-                    : Container(
-                        color: Colors.transparent,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8.0),
-                          child: Image.asset(
-                            imageAssets[index],
-                            // width: imageSize.h,
-                            height: imageSizes?[index] ?? (height.h / 2),
-                            color: selectedIndex == index
-                                ? selectedColor
-                                : unselectedColor,
-                          ),
-                        ),
-                      ),
+                ),
               ),
             ),
           ),

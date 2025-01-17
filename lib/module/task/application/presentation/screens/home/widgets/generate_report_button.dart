@@ -1,5 +1,6 @@
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/generate_report/generate_report.dart';
+import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/generate_report/generate_repor.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
@@ -19,6 +20,7 @@ class GenerateReportButton extends StatelessWidget {
         Get.find<InternetConnectionController>();
     final taskGenerateReportController =
         Get.find<TaskGenerateReportController>();
+        final taskController=Get.find<CreateTaskController>();
     return Center(
       child: EventButton(
         hieght: 40.h,
@@ -28,6 +30,11 @@ class GenerateReportButton extends StatelessWidget {
         textColr: Theme.of(context).colorScheme.onTertiary,
         onTap: () {
           if (internetConnectinController.isConnectedToInternet.value) {
+           taskController.taskSearchController.text='';
+           taskGenerateReportController.reportCategoryError.value=false;
+           taskGenerateReportController.reportDateError.value=false;
+           taskGenerateReportController.reportPriorityError.value=false;
+           taskGenerateReportController.reportTaskTypeError.value=false;
             taskGenerateReportController.toDate.clear();
             taskGenerateReportController.fromDate.clear();
             taskGenerateReportController.selectedRange = null;

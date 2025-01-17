@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/task/application/controller/generate_report/generate_report.dart';
 import 'package:bizkit/module/task/application/controller/home_controller/home_controller.dart';
@@ -10,7 +9,6 @@ import 'package:bizkit/module/task/domain/model/dashboard/get_report_model/get_r
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -39,8 +37,12 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
     setState(() {
       if (selectedOptionCategory.contains(value)) {
         selectedOptionCategory.remove(value);
+        if (selectedOptionCategory.isEmpty) {
+          taskGenerateReportController.reportCategoryError.value = true;
+        }
       } else {
         selectedOptionCategory.add(value);
+        taskGenerateReportController.reportCategoryError.value = false;
       }
     });
   }
@@ -49,8 +51,12 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
     setState(() {
       if (selectedTaskType.contains(value)) {
         selectedTaskType.remove(value);
+        if (selectedTaskType.isEmpty) {
+          taskGenerateReportController.reportTaskTypeError.value = true;
+        }
       } else {
         selectedTaskType.add(value);
+        taskGenerateReportController.reportTaskTypeError.value = false;
       }
     });
   }
@@ -59,8 +65,12 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
     setState(() {
       if (selectedPriorityType.contains(value)) {
         selectedPriorityType.remove(value);
+        if (selectedPriorityType.isEmpty) {
+          taskGenerateReportController.reportPriorityError.value = true;
+        }
       } else {
         selectedPriorityType.add(value);
+        taskGenerateReportController.reportPriorityError.value = false;
       }
     });
   }
@@ -104,19 +114,27 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
           return type;
       }
     }).toList();
-    if (formattedPriorityType.isEmpty ||
-        formattedTaskTypes.isEmpty ||
-        formattedOptionCategory.isEmpty) {
+    if (formattedOptionCategory.isEmpty) {
+      taskGenerateReportController.reportCategoryError.value = true;
+    }
+    if (formattedTaskTypes.isEmpty) {
+      taskGenerateReportController.reportTaskTypeError.value = true;
+    }
+    if (formattedPriorityType.isEmpty) {
+      taskGenerateReportController.reportPriorityError.value = true;
+    }
+    if (taskGenerateReportController.toDate.value.text.isEmpty) {
+      taskGenerateReportController.reportDateError.value = true;
+    }
+    if (taskGenerateReportController.reportDateError.value ||
+        taskGenerateReportController.reportPriorityError.value ||
+        taskGenerateReportController.reportTaskTypeError.value ||
+        taskGenerateReportController.reportCategoryError.value) {
       log('message');
       showCustomToast(
-          message: 'Please select any of the Fields', backgroundColor: kred);
+          message: 'Please Complete the fields', backgroundColor: kred);
       // Get.snackbar('Failed', 'Please select any of the Fields');
-
       return;
-    } else if (taskGenerateReportController.toDate.text.isEmpty ||
-        taskGenerateReportController.fromDate.text.isEmpty) {
-      showCustomToast(
-          message: 'Please select date range', backgroundColor: kred);
     } else {
       log('getreport print');
       controller.getReport(
@@ -160,34 +178,8 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                       color: kGreyNormal,
                     ),
               ),
-              adjustHieght(16.h),
-              _buildCheckboxRow('Select the reports you want to generate', [
-                _buildCheckbox('Others to self', 'Others to self',
-                    selectedOptionCategory, _handleCategoryChange),
-                _buildCheckbox('Self to others', 'Self to others',
-                    selectedOptionCategory, _handleCategoryChange),
-                _buildCheckbox('Self to self', 'Self to self',
-                    selectedOptionCategory, _handleCategoryChange),
-              ]),
-              _buildCheckboxRow('Select the Task type', [
-                _buildCheckbox('Personal', 'Personal', selectedTaskType,
-                    _handleTaskTypeChange),
-                _buildCheckbox('Official', 'Official', selectedTaskType,
-                    _handleTaskTypeChange),
-                _buildCheckbox('Others', 'Others', selectedTaskType,
-                    _handleTaskTypeChange),
-              ]),
-              _buildCheckboxRow('Select the Priority type', [
-                _buildCheckbox('High', 'High', selectedPriorityType,
-                    _handlePriorityTypeChange),
-                _buildCheckbox('Medium', 'Medium', selectedPriorityType,
-                    _handlePriorityTypeChange),
-                _buildCheckbox('Low', 'Low', selectedPriorityType,
-                    _handlePriorityTypeChange),
-              ]),
-              adjustHieght(16.h),
-              adjustHieght(8.h),
-              TaskTextField(
+              adjustHieght(15.h), 
+               TaskTextField(
                 onTapOutside: () => FocusScope.of(context).unfocus(),
                 onChanged: (value) {
                   taskController.searchTasks();
@@ -201,11 +193,59 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                   icon: const Icon(Iconsax.search_status, color: kneonDark),
                 ),
               ),
+              
               adjustHieght(10.h),
-              DateContainer(
-                isFromDate: false,
-                title: 'Select date range',
-              ),
+              Obx(() => _buildCheckboxRow(
+                    'Select the reports you want to generate',
+                    [
+                      _buildCheckbox('Others to self', 'Others to self',
+                          selectedOptionCategory, _handleCategoryChange),
+                      _buildCheckbox('Self to others', 'Self to others',
+                          selectedOptionCategory, _handleCategoryChange),
+                      _buildCheckbox('Self to self', 'Self to self',
+                          selectedOptionCategory, _handleCategoryChange),
+                    ],
+                    taskGenerateReportController.reportCategoryError.value
+                        ? 'true'
+                        : null,
+                  )),
+              Obx(() => _buildCheckboxRow(
+                    'Select the Task type',
+                    [
+                      _buildCheckbox('Unofficial', 'Personal', selectedTaskType,
+                          _handleTaskTypeChange),
+                      _buildCheckbox('Official', 'Official', selectedTaskType,
+                          _handleTaskTypeChange),
+                      // _buildCheckbox('Others', 'Others', selectedTaskType,
+                      //     _handleTaskTypeChange),
+                    ],
+                    taskGenerateReportController.reportTaskTypeError.value
+                        ? 'true'
+                        : null,
+                  )),
+
+              Obx(() => _buildCheckboxRow(
+                    'Select the Priority type',
+                    [
+                      _buildCheckbox('High', 'High', selectedPriorityType,
+                          _handlePriorityTypeChange),
+                      _buildCheckbox('Medium', 'Medium', selectedPriorityType,
+                          _handlePriorityTypeChange),
+                      _buildCheckbox('Low', 'Low', selectedPriorityType,
+                          _handlePriorityTypeChange),
+                    ],
+                    taskGenerateReportController.reportPriorityError.value
+                        ? 'true'
+                        : null,
+                  )),
+              Obx(() => DateContainer(
+                    borderColor:
+                        taskGenerateReportController.reportDateError.value
+                            ? kDarkRed
+                            : null,
+                    isFromDate: false,
+                    title: 'Select date range',
+                  )),
               // GenerateReportDropDownButton(),
               adjustHieght(20.h),
               Center(
@@ -227,7 +267,8 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
     );
   }
 
-  Widget _buildCheckboxRow(String title, List<Widget> checkboxes) {
+  Widget _buildCheckboxRow(
+      String title, List<Widget> checkboxes, String? error) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -236,12 +277,20 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                 .textTheme
                 .displaySmall
                 ?.copyWith(fontSize: 12)),
+                 SizedBox(height: 5.h,),
         FittedBox(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: checkboxes,
           ),
         ),
+                                error != null
+            ? Text(
+                'Select any checkbox',
+                style:Theme.of(context).textTheme.titleSmall?.copyWith(color: kDarkRed,fontSize: 10)  
+              )
+            :const SizedBox(),
+           SizedBox(height: 10.h,)
       ],
     );
   }
@@ -251,16 +300,19 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Checkbox(
-          side: const BorderSide(color: kneonDark),
-          value: selectedOptions.contains(value),
-          onChanged: (newValue) {
-            if (newValue != null) {
-              onChanged(value);
-            }
-          },
-          checkColor: kneonDark,
-          activeColor: kwhite,
+        SizedBox(
+          height: 25,
+          child: Checkbox(
+            side: const BorderSide(color: kneonDark),
+            value: selectedOptions.contains(value),
+            onChanged: (newValue) {
+              if (newValue != null) {
+                onChanged(value);
+              }
+            },
+            checkColor: kneonDark,
+            activeColor: kwhite,
+          ),
         ),
         Text(label, style: Theme.of(context).textTheme.displaySmall),
       ],
