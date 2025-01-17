@@ -19,30 +19,33 @@ class NotoficationBuilder extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Column(
             children: [
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      GoRouter.of(context).pop(context);
-                    },
-                    child: CircleAvatar(
-                      backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 18.sp,
-                        color: Theme.of(context).colorScheme.onTertiary,
+              Padding(
+                padding: const EdgeInsets.only(top:15), 
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        GoRouter.of(context).pop(context);
+                      },
+                      child: CircleAvatar(
+                        backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                        child: Icon(
+                          Icons.arrow_back_ios_new,
+                          size: 18.sp,
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
                       ),
                     ),
-                  ),
-                  adjustWidth(20.w),
-                  Text(
-                    'Notifications',
-                    style: Theme.of(context).textTheme.displayMedium,
-                  )
-                ],
+                    adjustWidth(20.w),
+                    Text(
+                      'Notifications',
+                      style: Theme.of(context).textTheme.displayMedium,
+                    )
+                  ],
+                ),
               ),
               adjustHieght(10.h),
               notificationController.taskNotification.isEmpty

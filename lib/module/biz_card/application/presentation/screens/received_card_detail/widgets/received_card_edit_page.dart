@@ -112,7 +112,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                Row(
               children: [
                const PopupBackButton(),
-                Text('Update Received Card',style:  Theme.of(context).textTheme.titleLarge),
+                Text('Update Received Card',style:  Theme.of(context).textTheme.titleMedium),
               ],
             ),
               Expanded(

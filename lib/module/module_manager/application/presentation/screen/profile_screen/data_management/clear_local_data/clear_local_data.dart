@@ -1,5 +1,6 @@
 import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -15,35 +16,21 @@ class ClearAllLocalDataScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final profileController = Get.find<ProfileController>();
     return Scaffold(
-      appBar: AppBar(
-        leading: Padding(
-          padding: const EdgeInsets.all(7.0),
-          child: GestureDetector(
-            onTap: () {
-              GoRouter.of(context).pop(context);
-            },
-            child: CircleAvatar(
-              backgroundColor: Theme.of(context).colorScheme.onPrimary,
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                size: 18.sp,
-                color: Theme.of(context).colorScheme.onTertiary,
-              ),
-            ),
-          ),
-        ),
-        backgroundColor: knill,
-        title: Text(
-          'Clear Local Storage',
-          style: Theme.of(context).textTheme.displayMedium,
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(15),
-        child: SafeArea(
-            child: Column(
+      body: SafeArea(
+          child: Column(
+        children: [
+            Row(
           children: [
-            Card(
+          const Padding( 
+             padding:  EdgeInsets.only(left: 5),
+             child:  PopupBackButton(),
+           ),
+            Text('Clear Local Storage',style:  Theme.of(context).textTheme.displayMedium),
+          ],
+        ),
+          Padding(
+            padding: const EdgeInsets.only(left: 15,right: 15),
+            child: Card(
               elevation: 0,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 7),
@@ -77,8 +64,11 @@ class ClearAllLocalDataScreen extends StatelessWidget {
                 ),
               ),
             ),
-            adjustHieght(3.h),
-            Card(
+          ),
+          adjustHieght(3.h),
+          Padding(
+            padding: const EdgeInsets.only(left: 15,right: 15),
+            child: Card(
               elevation: 0,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 7),
@@ -112,9 +102,9 @@ class ClearAllLocalDataScreen extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        )),
-      ),
+          ),
+        ],
+      )),
     );
   }
 }
