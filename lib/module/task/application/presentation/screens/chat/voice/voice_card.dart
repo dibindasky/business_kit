@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/reaction/message_reaction.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/message_read_marker.dart';
@@ -125,112 +126,119 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
               controller.selectOrUnselectMessage(message: widget.message);
             }
           },
-          child: ColoredBox(
-            color: selected ? kneon : knill,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.0.w),
+          child: FadeIn(
+            animate: true,
+            child: ColoredBox(
+              color: selected ? kneon.withOpacity(0.4) : knill,
               child: Padding(
-                padding: EdgeInsets.only(
-                  top: 5.0.w,
-                  bottom: 2.w,
-                  left: sender ? 50.w : 10.w,
-                  right: !sender ? 50.w : 10.w,
-                ),
-                child: MessageWithReactions(
-                  message: widget.message,
-                  sender: message.sender,
-                  showReactionButton:
-                      selected && (controller.selectedMessages.length == 1),
-                  onReactionSelected: (value) {},
-                  child: AnimatedContainer(
-                    padding: EdgeInsets.only(
-                        left: 5.w, right: 5.w, top: 5.h, bottom: 0.h),
-                    decoration: BoxDecoration(
-                      borderRadius: kBorderRadius5,
-                      color: sender ? kneonShade2 : kwhite,
-                    ),
-                    duration: const Duration(milliseconds: 300),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        sender
-                            ? kempty
-                            : Text(
-                                message.username ?? '',
-                                style: textThinStyle1.copyWith(
-                                    fontSize: 8.sp,
-                                    color: kblack.withOpacity(0.7)),
+                padding: EdgeInsets.symmetric(horizontal: 15.0.w),
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    top: 5.0.w,
+                    bottom: 2.w,
+                    left: sender ? 50.w : 10.w,
+                    right: !sender ? 50.w : 10.w,
+                  ),
+                  child: MessageWithReactions(
+                    message: widget.message,
+                    sender: message.sender,
+                    showReactionButton:
+                        selected && (controller.selectedMessages.length == 1),
+                    onReactionSelected: (value) {},
+                    child: AnimatedContainer(
+                      padding: EdgeInsets.only(
+                          left: 5.w, right: 5.w, top: 5.h, bottom: 0.h),
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius5,
+                        color: sender ? kneonShade2 : kwhite,
+                      ),
+                      duration: const Duration(milliseconds: 300),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          sender
+                              ? kempty
+                              : Text(
+                                  message.username ?? '',
+                                  style: textThinStyle1.copyWith(
+                                      fontSize: 8.sp,
+                                      color: kblack.withOpacity(0.7)),
+                                ),
+                          Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  if (!selected) {
+                                    togglePlayPause();
+                                  }
+                                },
+                                child: Icon(
+                                  isPlaying ? Icons.pause : Icons.play_arrow,
+                                  color: sender ? kwhite : kblack,
+                                ),
                               ),
-                        Row(
-                          children: [
-                            GestureDetector(
-                              onTap: togglePlayPause,
-                              child: Icon(
-                                isPlaying ? Icons.pause : Icons.play_arrow,
-                                color: sender ? kwhite : kblack,
-                              ),
-                            ),
-                            Expanded(
-                              child: SliderTheme(
-                                data: SliderTheme.of(context).copyWith(
-                                  trackHeight: 2.h,
-                                  thumbShape: RoundSliderThumbShape(
-                                      enabledThumbRadius: 6.h),
-                                  activeTrackColor: sender ? kwhite : kblack,
-                                  inactiveTrackColor: Colors.grey,
-                                  thumbColor: kwhite,
-                                  overlayColor: kwhite,
-                                  overlayShape: const RoundSliderOverlayShape(
-                                    overlayRadius: 20.0,
+                              Expanded(
+                                child: SliderTheme(
+                                  data: SliderTheme.of(context).copyWith(
+                                    trackHeight: 2.h,
+                                    thumbShape: RoundSliderThumbShape(
+                                        enabledThumbRadius: 6.h),
+                                    activeTrackColor: sender ? kwhite : kblack,
+                                    inactiveTrackColor: Colors.grey,
+                                    thumbColor: kwhite,
+                                    overlayColor: kwhite,
+                                    overlayShape: const RoundSliderOverlayShape(
+                                      overlayRadius: 20.0,
+                                    ),
+                                  ),
+                                  child: Slider(
+                                    min: 0.0,
+                                    max: totalDuration,
+                                    value: sliderValue,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        sliderValue = value;
+                                      });
+                                      audioPlayerHandler.audioPlayer.seek(
+                                        Duration(milliseconds: value.toInt()),
+                                      );
+                                    },
                                   ),
                                 ),
-                                child: Slider(
-                                  min: 0.0,
-                                  max: totalDuration,
-                                  value: sliderValue,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      sliderValue = value;
-                                    });
-                                    audioPlayerHandler.audioPlayer.seek(
-                                      Duration(milliseconds: value.toInt()),
-                                    );
-                                  },
-                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        Align(
-                          alignment: Alignment.bottomRight,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                message.duration ?? "",
-                                style: textThinStyle1.copyWith(
-                                    color: sender ? kgrey : kgrey,
-                                    fontSize: 8.sp),
-                              ),
-                              kWidth10,
-                              Text(
-                                DateTimeFormater.formatTimeAMPM(
-                                    message.timestamp),
-                                style: textThinStyle1.copyWith(
-                                    color: sender ? kgrey : kgrey,
-                                    fontSize: 8.sp),
-                              ),
-                              sender ? kWidth10 : kempty,
-                              sender
-                                  ? MessageReadMarker(
-                                      read: message.readByAll ?? false,
-                                      pending:
-                                          message.messageId?.isEmpty ?? true)
-                                  : kempty
                             ],
                           ),
-                        ),
-                      ],
+                          Align(
+                            alignment: Alignment.bottomRight,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  message.duration ?? "",
+                                  style: textThinStyle1.copyWith(
+                                      color: sender ? kgrey : kgrey,
+                                      fontSize: 8.sp),
+                                ),
+                                kWidth10,
+                                Text(
+                                  DateTimeFormater.formatTimeAMPM(
+                                      message.timestamp),
+                                  style: textThinStyle1.copyWith(
+                                      color: sender ? kgrey : kgrey,
+                                      fontSize: 8.sp),
+                                ),
+                                sender ? kWidth10 : kempty,
+                                sender
+                                    ? MessageReadMarker(
+                                        read: message.readByAll ?? false,
+                                        pending:
+                                            message.messageId?.isEmpty ?? true)
+                                    : kempty
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

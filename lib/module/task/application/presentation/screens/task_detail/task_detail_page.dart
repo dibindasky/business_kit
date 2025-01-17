@@ -29,7 +29,7 @@ class ScreenTaskDetailPage extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: RefreshIndicator(
             onRefresh: () async {
               taskController.fetchSingleTask(

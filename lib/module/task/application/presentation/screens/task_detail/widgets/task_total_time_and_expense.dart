@@ -148,6 +148,7 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                         backgroundColor: kwhite,
                                         child: Image.asset(
                                           width: 20.w,
+                                          color: kneon,
                                           taskExpenseIconImage,
                                         )),
                                   ),
@@ -195,9 +196,9 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                   ],
                 ),
               ),
-              const Divider(
+              Divider(
                 thickness: 1,
-                color: kGreyNormal,
+                color: kGreyNormal.withOpacity(0.3),
               ),
               Obx(
                 () {
@@ -238,7 +239,8 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                   leading: CircleAvatar(
                                     child: NetworkImageWithLoader(
                                       radius: 50,
-                                      errorWidget: const Icon(Icons.person),
+                                      errorWidget:
+                                          Image.asset(userProfileDummy),
                                       taskController.taskExpenseAndTime[index]
                                               .profilePicture ??
                                           '',
