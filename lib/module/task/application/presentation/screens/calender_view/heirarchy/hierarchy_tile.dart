@@ -594,7 +594,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                               .filteredInnerFolders[index];
                                           return Padding(
                                             padding: const EdgeInsets.symmetric(
-                                                vertical: 4),
+                                                vertical: 2.0),
                                             child: Obx(() {
                                               return GestureDetector(
                                                 onLongPress: () {
@@ -657,7 +657,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                     tileColor: controller
                                                             .selectedIndices
                                                             .contains(index)
-                                                        ? klightgrey
+                                                        ? kneon.withOpacity(0.1)
                                                         : knill,
                                                     leading: controller
                                                             .selectedIndices
@@ -677,12 +677,11 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                                 child:
                                                                     CircleAvatar(
                                                                   backgroundColor:
-                                                                      neonShade,
+                                                                      kneon,
                                                                   radius: 15,
                                                                   child: Icon(
                                                                     Icons.check,
-                                                                    color:
-                                                                        kblack,
+                                                                    // color: kwhite,
                                                                   ),
                                                                 ),
                                                               ),

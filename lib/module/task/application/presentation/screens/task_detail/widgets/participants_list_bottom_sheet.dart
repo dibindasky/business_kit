@@ -44,6 +44,7 @@ class ParticipantsListBottomSheet extends StatelessWidget {
               itemBuilder: (context, index) {
                 return Card(
                   elevation: 0,
+                  // color: kneon.withOpacity(0.1),
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 10),
                     decoration: const BoxDecoration(
