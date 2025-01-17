@@ -7,6 +7,7 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/time_ex
 import 'package:bizkit/module/task/application/presentation/screens/chat/voice/voice_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/deleted_message_container.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +29,7 @@ class ChatListView extends StatelessWidget {
         builder: (controller) {
           final length = chatController.messages.length +
               (chatController.loadMoreLoading.value ? 1 : 0);
-          return ListView.builder(
+          return ListView.separated(
             reverse: true,
             shrinkWrap: true,
             controller: chatController.chatScrollController,
@@ -98,6 +99,7 @@ class ChatListView extends StatelessWidget {
                 style: Theme.of(context).textTheme.displaySmall,
               );
             },
+            separatorBuilder: (context, index) => adjustHieght(1),
           );
         });
   }
