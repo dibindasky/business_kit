@@ -8,6 +8,7 @@ import 'package:bizkit/module/task/domain/model/chat/poll/poll.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll_answer.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/vote_poll.dart';
 import 'package:bizkit/utils/animations/custom_linear_progress_bar.dart';
+import 'package:bizkit/utils/clipper/chat_clipper.dart';
 import 'package:bizkit/utils/clipper/chat_pol_clipper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -117,11 +118,14 @@ class _PollContainerChatState extends State<PollContainerChat> {
           }
         }
         if (message.multipleAnswer ?? false) {
+          showTextField = false;
           markAnswer();
-        } else if (message.resonRequired ?? false) {
+        } else if ((message.resonRequired ?? false) &&
+            (selectedOption.contains(answer?.answerId ?? ''))) {
           lastTapId = answer?.answerId ?? '';
           showTextField = true;
         } else {
+          showTextField = false;
           markAnswer();
         }
       });
@@ -172,7 +176,7 @@ class _PollContainerChatState extends State<PollContainerChat> {
                         selected && (controller.selectedMessages.length == 1),
                     onReactionSelected: (value) {},
                     child: ClipPath(
-                      clipper: PollChatClipper(isSender: sender),
+                      clipper: ChatBubbleClipper(isSender: sender),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
                         padding: EdgeInsets.only(

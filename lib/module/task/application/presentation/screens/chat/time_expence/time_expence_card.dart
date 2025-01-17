@@ -3,6 +3,7 @@ import 'package:bizkit/module/task/application/controller/chat/chat_controller.d
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/reaction/message_reaction.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/message_read_marker.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
+import 'package:bizkit/utils/clipper/chat_clipper.dart';
 import 'package:bizkit/utils/clipper/chat_pol_clipper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -54,7 +55,7 @@ class TimeAndExpenseCard extends StatelessWidget {
                         selected && (controller.selectedMessages.length == 1),
                     onReactionSelected: (value) {},
                     child: ClipPath(
-                      clipper: PollChatClipper(isSender: sender),
+                      clipper: ChatBubbleClipper(isSender: sender),
                       child: Container(
                         padding: EdgeInsets.only(
                             bottom: 5.w,
