@@ -81,19 +81,19 @@ class TaskDetailHeaderSection extends StatelessWidget {
                             ),
                             Obx(
                               () {
-                                return Flash(
-                                  infinite: true,
-                                  animate: true,
-                                  child: AnimatedContainer(
-                                    height: taskController.isSyncing.value ||
-                                            (taskController.fetchSingleTaskError
-                                                    .value &&
-                                                !taskController.isLoading.value)
-                                        ? null
-                                        : 0,
-                                    duration: const Duration(milliseconds: 300),
-                                    child: taskController.isSyncing.value
-                                        ? Row(
+                                return AnimatedContainer(
+                                  height: taskController.isSyncing.value ||
+                                          (taskController
+                                                  .fetchSingleTaskError.value &&
+                                              !taskController.isLoading.value)
+                                      ? null
+                                      : 0,
+                                  duration: const Duration(milliseconds: 300),
+                                  child: taskController.isSyncing.value
+                                      ? Flash(
+                                          animate: true,
+                                          infinite: true,
+                                          child: Row(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
                                             mainAxisSize: MainAxisSize.min,
@@ -137,11 +137,14 @@ class TaskDetailHeaderSection extends StatelessWidget {
                                                     ),
                                               ),
                                             ],
-                                          )
-                                        : taskController.fetchSingleTaskError
-                                                    .value &&
-                                                !taskController.isLoading.value
-                                            ? Row(
+                                          ),
+                                        )
+                                      : taskController
+                                                  .fetchSingleTaskError.value &&
+                                              !taskController.isLoading.value
+                                          ? Flash(
+                                              animate: true,
+                                              child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.center,
                                                 mainAxisSize: MainAxisSize.min,
@@ -160,9 +163,9 @@ class TaskDetailHeaderSection extends StatelessWidget {
                                                             fontSize: 11.sp),
                                                   ),
                                                 ],
-                                              )
-                                            : const SizedBox.shrink(),
-                                  ),
+                                              ),
+                                            )
+                                          : const SizedBox.shrink(),
                                 );
                               },
                             ),

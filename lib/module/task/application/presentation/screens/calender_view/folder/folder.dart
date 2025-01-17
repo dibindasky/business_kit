@@ -38,145 +38,149 @@ class TaskFolderSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => ListTile(
-        tileColor:
-            controller.selectedIndices.contains(index) ? klightgrey : knill,
-        leading: controller.selectedIndices.contains(index)
-            ? Stack(
-                children: [
-                  SizedBox(
-                    width: 50.w,
-                    height: 50.h,
-                    child: Image.asset(taskFolderImage),
-                  ),
-                  const Positioned(
-                    top: 13,
-                    left: 0,
-                    right: 0,
-                    child: CircleAvatar(
-                      backgroundColor: neonShade,
-                      radius: 15,
-                      child: Icon(
-                        Icons.check,
-                        color: kblack,
+      () => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 3.0),
+        child: ListTile(
+          tileColor: controller.selectedIndices.contains(index)
+              ? kneon.withOpacity(0.1)
+              : knill,
+          leading: controller.selectedIndices.contains(index)
+              ? Stack(
+                  children: [
+                    SizedBox(
+                      width: 50.w,
+                      height: 50.h,
+                      child: Image.asset(taskFolderImage),
+                    ),
+                    const Positioned(
+                      top: 13,
+                      left: 0,
+                      right: 0,
+                      child: CircleAvatar(
+                        backgroundColor: kneon,
+                        radius: 15,
+                        child: Icon(
+                          Icons.check,
+                          // color: kwhite,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              )
-            : SizedBox(
-                width: 50.w,
-                height: 50.h,
-                child: Image.asset(taskFolderImage),
+                  ],
+                )
+              : SizedBox(
+                  width: 50.w,
+                  height: 50.h,
+                  child: Image.asset(taskFolderImage),
+                ),
+          title: Row(
+            children: [
+              SizedBox(
+                width: 100,
+                child: Text(
+                  name,
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 13),
+                ),
               ),
-        title: Row(
-          children: [
-            SizedBox(
-              width: 100,
-              child: Text(
-                name,
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 13),
-              ),
-            ),
-            adjustWidth(50),
-            // Text(
-            //   '12/4',
-            //   style: TextStyle(
-            //     fontSize: 13.sp,
-            //     color: klightgrey,
-            //   ),
-            // ),
-          ],
-        ),
-        trailing: PopupMenuButton<String>(
-          position: PopupMenuPosition.under,
-          enabled: internetConnectinController.isConnectedToInternet.value,
-          onSelected: (value) {
-            if (value == 'Add Task to Folder') {
-              taskcontroller.searchTasks();
-              showTaskSelectionBottomSheet(context, folderId, '', false);
-            } else if (value == 'Edit folder name') {
-              showCreateFolderDialog(context,
-                  folderName: name, folderId: folderId);
-            }
-          },
-          color: kwhite,
-          icon: const Icon(
-            Icons.more_vert,
+              adjustWidth(50),
+              // Text(
+              //   '12/4',
+              //   style: TextStyle(
+              //     fontSize: 13.sp,
+              //     color: klightgrey,
+              //   ),
+              // ),
+            ],
           ),
-          // elevation: 0,
-          itemBuilder: (context) {
-            return [
-              // const PopupMenuItem<String>(
-              //   value: 'Collapse Folder',
-              //   child: Text(
-              //     'Collapse Folder',
-              //     style: TextStyle(color: kblack),
-              //   ),
-              // ),
-              const PopupMenuItem<String>(
-                value: 'Add Task to Folder',
-                child: Text(
-                  'Add task to folder',
-                  style: TextStyle(color: kblack),
+          trailing: PopupMenuButton<String>(
+            position: PopupMenuPosition.under,
+            enabled: internetConnectinController.isConnectedToInternet.value,
+            onSelected: (value) {
+              if (value == 'Add Task to Folder') {
+                taskcontroller.searchTasks();
+                showTaskSelectionBottomSheet(context, folderId, '', false);
+              } else if (value == 'Edit folder name') {
+                showCreateFolderDialog(context,
+                    folderName: name, folderId: folderId);
+              }
+            },
+            color: kwhite,
+            icon: const Icon(
+              Icons.more_vert,
+            ),
+            // elevation: 0,
+            itemBuilder: (context) {
+              return [
+                // const PopupMenuItem<String>(
+                //   value: 'Collapse Folder',
+                //   child: Text(
+                //     'Collapse Folder',
+                //     style: TextStyle(color: kblack),
+                //   ),
+                // ),
+                const PopupMenuItem<String>(
+                  value: 'Add Task to Folder',
+                  child: Text(
+                    'Add task to folder',
+                    style: TextStyle(color: kblack),
+                  ),
                 ),
-              ),
-              const PopupMenuItem<String>(
-                value: 'Edit folder name', 
-                child: Text(
-                  'Edit folder name',
-                  style: TextStyle(color: kblack),
+                const PopupMenuItem<String>(
+                  value: 'Edit folder name',
+                  child: Text(
+                    'Edit folder name',
+                    style: TextStyle(color: kblack),
+                  ),
                 ),
-              ),
-              PopupMenuItem<String>(
-                value: 'Delete Folder',
-                child: const Text(
-                  'Delete folder',
-                  style: TextStyle(color: kblack),
+                PopupMenuItem<String>(
+                  value: 'Delete Folder',
+                  child: const Text(
+                    'Delete folder',
+                    style: TextStyle(color: kblack),
+                  ),
+                  onTap: () {
+                    showConfirmationDialog(
+                      context,
+                      heading: 'Are you sure you want to delete this folder ?',
+                      title: 'Delete Folder',
+                      actionButton: 'Delete',
+                      onPressed: () {
+                        folderController.deleteFolder(
+                          deleteFolder: DeleteFolderModel(
+                            folderId: folderId,
+                          ),
+                        );
+                      },
+                    );
+                    // showCustomConfirmationDialogue(
+                    //   description:
+                    //       'Are you sure you want to delete this folder ?',
+                    //   buttonText: 'Delete',
+                    //   buttonColor: kneon,
+                    //   context: context,
+                    //   onTap: () {
+                    //     folderController.deleteFolder(
+                    //       deleteFolder: DeleteFolderModel(
+                    //         folderId: folderId,
+                    //       ),
+                    //     );
+                    //   },
+                    //   title: 'Delete Folder',
+                    // );
+                  },
                 ),
-                onTap: () {
-                  showConfirmationDialog(
-                    context,
-                    heading: 'Are you sure you want to delete this folder ?',
-                    title: 'Delete Folder',
-                    actionButton: 'Delete',
-                    onPressed: () {
-                      folderController.deleteFolder(
-                        deleteFolder: DeleteFolderModel(
-                          folderId: folderId,
-                        ),
-                      );
-                    },
-                  );
-                  // showCustomConfirmationDialogue(
-                  //   description:
-                  //       'Are you sure you want to delete this folder ?',
-                  //   buttonText: 'Delete',
-                  //   buttonColor: kneon,
-                  //   context: context,
-                  //   onTap: () {
-                  //     folderController.deleteFolder(
-                  //       deleteFolder: DeleteFolderModel(
-                  //         folderId: folderId,
-                  //       ),
-                  //     );
-                  //   },
-                  //   title: 'Delete Folder',
-                  // );
-                },
-              ),
-              // const PopupMenuItem<String>(
-              //   value: 'Merge Folders',
-              //   child: Text(
-              //     'Merge Folders',
-              //     style: TextStyle(color: kblack),
-              //   ),
-              // ),
-            ];
-          },
+                // const PopupMenuItem<String>(
+                //   value: 'Merge Folders',
+                //   child: Text(
+                //     'Merge Folders',
+                //     style: TextStyle(color: kblack),
+                //   ),
+                // ),
+              ];
+            },
+          ),
         ),
       ),
     );

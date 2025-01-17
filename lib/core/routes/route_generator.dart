@@ -949,8 +949,11 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.taskChatPollCration,
       path: Routes.taskChatPollCration,
-      builder: (context, state) {
-        return const ScreenPollCreation();
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const ScreenPollCreation(),
+        );
       },
     ),
 
@@ -958,8 +961,11 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.taskChatPollDetail,
       path: Routes.taskChatPollDetail,
-      builder: (context, state) {
-        return const ScreenPollDetailTask();
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const ScreenPollDetailTask(),
+        );
       },
     ),
   ];

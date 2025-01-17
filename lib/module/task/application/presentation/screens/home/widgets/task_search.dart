@@ -62,14 +62,15 @@ class TaskSearchScreen extends StatelessWidget {
                 child: TaskTextField(
                   showBorder: true,
                   controller: taskController.taskSearchController,
-                  fillColor: textFieldFillColr,
+                  fillColor: knill,
                   onChanged: (value) {
                     taskController.searchTasks();
                   },
                   onTapOutside: () => FocusScope.of(context).unfocus(),
                   hintText: 'Find your task',
-                  suffixIcon:
-                      const Icon(Iconsax.search_status, color: neonShade),
+                  suffixIcon: const Icon(
+                    Iconsax.search_status,
+                  ),
                 ),
               ),
             ),

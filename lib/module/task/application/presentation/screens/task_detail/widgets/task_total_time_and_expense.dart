@@ -85,10 +85,13 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                 adjustWidth(8.w),
                                 Expanded(
                                   child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       FittedBox(
                                         child: Text(
-                                          'Time For the Task',
+                                          'Time',
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall,
@@ -156,6 +159,9 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                 // adjustWidth(8.w),
                                 Expanded(
                                   child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     children: [
                                       FittedBox(
                                         fit: BoxFit.scaleDown,
@@ -313,14 +319,12 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                         children: [
                                           Card(
                                             elevation: 0,
-                                            color: kGreyNormal.withOpacity(0.1),
+                                            color: kneon.withOpacity(0.1),
                                             child: Container(
                                               width: double.infinity,
-                                              padding: EdgeInsets.only(
-                                                  left: 5.w,
-                                                  top: 5.w,
-                                                  bottom: 2.w,
-                                                  right: 5.w),
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 5.w,
+                                                  vertical: 5.h),
                                               decoration: BoxDecoration(
                                                 borderRadius: kBorderRadius5,
                                               ),
