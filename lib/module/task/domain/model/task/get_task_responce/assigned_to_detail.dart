@@ -15,7 +15,7 @@ class AssignedToDetail {
   @JsonKey(name: 'profile_picture')
   String? profilePicture;
 
-  AssignedToDetail({this.userId, this.name, this.isAccepted});
+  AssignedToDetail({this.userId, this.name, this.isAccepted, this.profilePicture});
 
   factory AssignedToDetail.fromJson(Map<String, dynamic> json) {
     return _$AssignedToDetailFromJson(json);
