@@ -30,7 +30,7 @@ class AppThemes {
           titleLarge: TextStyle(
               fontWeight: FontWeight.bold, fontSize: 17, color: kblack),
           titleMedium: TextStyle(
-              fontSize: 15, color: kblack, fontWeight: FontWeight.bold),
+              fontSize: 15, color: kblack, fontWeight: FontWeight.w500),
           titleSmall: TextStyle(fontSize: 13, color: kblack)),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: kblack,
