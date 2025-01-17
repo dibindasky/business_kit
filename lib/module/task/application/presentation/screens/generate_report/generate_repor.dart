@@ -178,9 +178,11 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                       color: kGreyNormal,
                     ),
               ),
-              adjustHieght(15.h), 
-               TaskTextField(
+              adjustHieght(15.h),
+              TaskTextField(
+                onSubmitted: (value) => FocusScope.of(context).unfocus(),
                 onTapOutside: () => FocusScope.of(context).unfocus(),
+                textImputAction: TextInputAction.done,
                 onChanged: (value) {
                   taskController.searchTasks();
                 },
@@ -193,7 +195,7 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                   icon: const Icon(Iconsax.search_status, color: kneonDark),
                 ),
               ),
-              
+
               adjustHieght(10.h),
               Obx(() => _buildCheckboxRow(
                     'Select the reports you want to generate',
@@ -277,20 +279,25 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                 .textTheme
                 .displaySmall
                 ?.copyWith(fontSize: 12)),
-                 SizedBox(height: 5.h,),
+        SizedBox(
+          height: 5.h,
+        ),
         FittedBox(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: checkboxes,
           ),
         ),
-                                error != null
-            ? Text(
-                'Select any checkbox',
-                style:Theme.of(context).textTheme.titleSmall?.copyWith(color: kDarkRed,fontSize: 10)  
-              )
-            :const SizedBox(),
-           SizedBox(height: 10.h,)
+        error != null
+            ? Text('Select any checkbox',
+                style: Theme.of(context)
+                    .textTheme
+                    .titleSmall
+                    ?.copyWith(color: kDarkRed, fontSize: 10))
+            : const SizedBox(),
+        SizedBox(
+          height: 10.h,
+        )
       ],
     );
   }

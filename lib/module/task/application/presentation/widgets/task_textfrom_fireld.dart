@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TaskTextField extends StatelessWidget {
   const TaskTextField({
+
     Key? key,
     this.fillColor,
     this.hintText,
@@ -21,8 +22,11 @@ class TaskTextField extends StatelessWidget {
     this.validator,
     this.enabled = true,
     this.onTap,
+    this.onSubmitted,
+    this.textImputAction
   }) : super(key: key);
 
+  final Function(String? value)? onSubmitted;
   final Color? fillColor;
   final Color? textColor;
   final String? hintText;
@@ -39,10 +43,13 @@ class TaskTextField extends StatelessWidget {
   final void Function()? onTap;
   final String? Function(String?)? validator;
   final bool? enabled;
+  final TextInputAction?textImputAction;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onFieldSubmitted:onSubmitted ,
+      textInputAction: textImputAction,  
       showCursor: true,
       enabled: enabled,
       autovalidateMode: AutovalidateMode.onUserInteraction,

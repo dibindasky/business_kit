@@ -1,6 +1,7 @@
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_and_connection_tab.dart/widgets/connection_accept_dialog.dart';
 import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,35 +14,21 @@ class EnableLocalDbScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final profileController = Get.find<ProfileController>();
     return Scaffold(
-      appBar: AppBar(
-        leading: Padding(
-          padding: const EdgeInsets.all(7.0),
-          child: GestureDetector(
-            onTap: () {
-              GoRouter.of(context).pop(context);
-            },
-            child: CircleAvatar(
-              backgroundColor: Theme.of(context).colorScheme.onPrimary,
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                size: 18.sp,
-                color: Theme.of(context).colorScheme.onTertiary,
-              ),
-            ),
+      body: SafeArea(
+          child: Column(
+        children: [
+          Row(
+            children: [
+            const Padding(
+               padding:  EdgeInsets.only(left: 5),
+               child:  PopupBackButton(),
+             ),
+              Text('Enable Local Save Option',style:  Theme.of(context).textTheme.displayMedium),
+            ],
           ),
-        ),
-        backgroundColor: knill,
-        title: Text(
-          'Enable Local Save Option',
-          style: Theme.of(context).textTheme.displayMedium,
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(15),
-        child: SafeArea(
-            child: Column(
-          children: [
-            Obx(() => Card(
+          Obx(() => Padding(
+            padding: const EdgeInsets.only(left: 15,right: 15),
+            child: Card(
                   elevation: 0,
                   child: Padding(
                     padding:
@@ -53,9 +40,12 @@ class EnableLocalDbScreen extends StatelessWidget {
                       profileController.saveBizCardStoragePreference();
                     }),
                   ),
-                )),
-            adjustHieght(3.h),
-            Obx(() => Card(
+                ),
+          )),
+          adjustHieght(3.h),
+          Obx(() => Padding(
+            padding: const EdgeInsets.only(left: 15,right: 15),
+            child: Card(
                   elevation: 0,
                   child: Padding(
                     padding:
@@ -66,10 +56,10 @@ class EnableLocalDbScreen extends StatelessWidget {
                       profileController.saveTaskStoragePreference();
                     }),
                   ),
-                )),
-          ],
-        )),
-      ),
+                ),
+          )),
+        ],
+      )),
     );
   }
 }

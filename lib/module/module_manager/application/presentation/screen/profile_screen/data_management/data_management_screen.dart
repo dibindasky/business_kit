@@ -4,6 +4,7 @@ import 'package:bizkit/module/biz_card/application/controller/received_card/rece
 import 'package:bizkit/module/module_manager/application/controller/module_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -30,35 +31,22 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
             ? Get.find<ReceivedCardController>()
             : null;
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(15),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      GoRouter.of(context).pop(context);
-                    },
-                    child: CircleAvatar(
-                      backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 18.sp,
-                        color: Theme.of(context).colorScheme.onTertiary,
-                      ),
-                    ),
-                  ),
-                  adjustWidth(20.w),
-                  Text(
-                    'Data Management',
-                    style: Theme.of(context).textTheme.displayMedium,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Column(
+      body: SafeArea(
+        child: Column(
+          children: [
+             Row(
+          children: [
+          const Padding(
+             padding:  EdgeInsets.only(left: 5),
+             child:  PopupBackButton(),
+           ),
+            Text('Data Management',
+                  style: Theme.of(context).textTheme.displayMedium,),
+          ],
+        ),
+            Padding(
+              padding: const EdgeInsets.only(left: 15,right: 15),
+              child: Column(
                 children: [
                   if (moduleController.currentModule.value == Module.card)
                     Card(
@@ -176,7 +164,7 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
                   //       profileController.isBizCardStorageEnabled.value = value;
                   //       profileController.saveBizCardStoragePreference();
                   //     })),
-
+                    
                   Card(
                     elevation: 0,
                     child: GestureDetector(
@@ -291,9 +279,9 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
                     ),
                   ),
                 ],
-              )
-            ],
-          ),
+              ),
+            )
+          ],
         ),
       ),
     );
