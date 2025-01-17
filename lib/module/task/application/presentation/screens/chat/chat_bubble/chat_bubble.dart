@@ -86,7 +86,9 @@ class ChatBubble extends StatelessWidget {
                         right: !message.sender ? 50.w : 0.w),
                     child: ClipPath(
                       clipper: ChatBubbleClipper(
-                          isSender: message.sender, showArrow: showArrow),
+                        isSender: message.sender,
+                        //  showArrow: showArrow
+                      ),
                       child: Container(
                           color: message.sender ? kneonShade2 : kwhite,
                           padding: EdgeInsets.only(
