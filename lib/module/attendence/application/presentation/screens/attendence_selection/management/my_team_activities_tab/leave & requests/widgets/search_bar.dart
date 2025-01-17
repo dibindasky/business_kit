@@ -17,8 +17,6 @@ class AttendenceMsLeaveRequestsSearchBar extends StatelessWidget {
         onTapOutside: (event) => FocusScope.of(context).unfocus(),
         style: Theme.of(context).textTheme.displaySmall,
         decoration: InputDecoration(
-            disabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
             border: InputBorder.none,
             hintText: 'Search Employee',
             hintStyle: Theme.of(context).textTheme.displaySmall,

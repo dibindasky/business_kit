@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
 class AttendenceMsPeltAndPellAppbar extends StatelessWidget {
   final String title;
@@ -19,69 +20,95 @@ class AttendenceMsPeltAndPellAppbar extends StatelessWidget {
       children: [
         Row(
           children: [
-            IconButton(
-              onPressed: () {
+            GestureDetector(
+              onTap: () {
                 GoRouter.of(context).pop(context);
               },
-              icon: const Icon(Icons.arrow_back_ios),
+              child: CircleAvatar(
+                backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                child: Icon(
+                  Icons.arrow_back_ios_new,
+                  size: 18.sp,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
             ),
+            adjustWidth(20.w),
             Text(
               title,
-              style: const TextStyle(fontSize: 16),
-            ),
+              style: Theme.of(context).textTheme.displayMedium,
+            )
           ],
         ),
         fromChangePeltAndPell == true
             ? kempty
             : Row(
                 children: [
-                  const CircleAvatar(
-                    radius: 25,
-                    backgroundColor: klightDarkGrey,
-                    child: Icon(
-                      Icons.search,
-                      color: neonShade,
+                  GestureDetector(
+                    onTap: () {},
+                    child: Container(
+                      width: 40.w,
+                      height: 40.h,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: klightgrey),
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                      child: const Icon(
+                        Icons.search,
+                        size: 22,
+                      ),
                     ),
                   ),
                   adjustWidth(10.w),
-                  CircleAvatar(
-                      radius: 25,
-                      backgroundColor: klightDarkGrey,
+                  GestureDetector(
+                    onTap: () {},
+                    child: Container(
+                      width: 40.w,
+                      height: 40.h,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: klightgrey),
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
                       child: PopupMenuButton(
-                        color: klightDarkGrey,
-                        iconColor: kwhite,
                         itemBuilder: (context) {
                           return [
                             PopupMenuItem(
                               child: TextButton(
                                 onPressed: () async {},
-                                child: const Text(
+                                child: Text(
                                   "Change PELT",
-                                  style: TextStyle(color: kwhite),
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
                                 ),
                               ),
                             ),
                             PopupMenuItem(
                               child: TextButton(
                                 onPressed: () async {},
-                                child: const Text(
+                                child: Text(
                                   "Select Employee",
-                                  style: TextStyle(color: kwhite),
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
                                 ),
                               ),
                             ),
                             PopupMenuItem(
                               child: TextButton(
                                 onPressed: () async {},
-                                child: const Text(
+                                child: Text(
                                   "Archived",
-                                  style: TextStyle(color: kwhite),
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
                                 ),
                               ),
                             ),
                           ];
                         },
-                      )),
+                      ),
+                    ),
+                  ),
                 ],
               )
       ],

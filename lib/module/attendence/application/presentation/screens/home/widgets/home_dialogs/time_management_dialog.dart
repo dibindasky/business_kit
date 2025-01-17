@@ -74,7 +74,6 @@ showTimeMangementDialog({required BuildContext context}) {
                           ),
                           width: 300.w,
                         ),
-                        const SizedBox(height: 20),
                       ],
                     ),
                     Positioned(
