@@ -12,6 +12,8 @@ class AssignedToDetail {
   String? name;
   @JsonKey(name: 'is_accepted')
   String? isAccepted;
+  @JsonKey(name: 'profile_picture')
+  String? profilePicture;
 
   AssignedToDetail({this.userId, this.name, this.isAccepted});
 
@@ -25,6 +27,7 @@ class AssignedToDetail {
   bool equals(AssignedToDetail other) {
     return userId == other.userId &&
         name == other.name &&
+        profilePicture == other.profilePicture &&
         isAccepted == other.isAccepted;
   }
 

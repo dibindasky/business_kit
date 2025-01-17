@@ -18,19 +18,21 @@ class MessageReadMarker extends StatelessWidget {
       height: 15.sp,
       width: 15.sp,
       child: FittedBox(
-        child: !(pending && !read)
-            ? Stack(
-                children: [
-                  Icon(Icons.check,
-                      color: read ? kblue : kblack.withOpacity(0.5)),
-                  Positioned(
-                      left: 5,
-                      child: Icon(Icons.check,
-                          color: read ? kblue : kblack.withOpacity(0.5))),
-                ],
-              ) 
-            : Icon(Icons.pending_outlined, color: kblack.withOpacity(0.5)),
+        child: read
+            ? checkMark(kblue)
+            : !pending
+                ? checkMark(kblack.withOpacity(0.5))
+                : Icon(Icons.pending_outlined, color: kblack.withOpacity(0.5)),
       ),
+    );
+  }
+
+  Stack checkMark(Color color) {
+    return Stack(
+      children: [
+        Icon(Icons.check, color: color),
+        Positioned(left: 5, child: Icon(Icons.check, color: color)),
+      ],
     );
   }
 }
