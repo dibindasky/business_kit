@@ -43,11 +43,11 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         Message message = Message(
           messageId: messageId,
           messageType: type,
+          taskId: taskId,
           sender: (data[i][Message.colSender] as int?) == 1 ? true : false,
           deleted: (data[i][Message.colDeleted] as int?) == 1 ? true : false,
           timestamp: data[i][Message.colTimestamp] as String?,
           localId: localId,
-          reactions: await _getReactions(messageId: messageId, taskId: taskId),
           textMessage: (type == 'text')
               ? await _getTextMessage(messageId: messageId, localId: localId)
               : null,
@@ -68,6 +68,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
               ? await _getVoiceMessage(messageId: messageId, localId: localId)
               : null,
           isLoadMore: true,
+          reactions: await _getReactions(messageId: messageId, taskId: taskId),
         );
         messages.add(message);
       }
@@ -127,11 +128,6 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         message.localId ?? '',
         message.deleted ? 1 : 0,
       ]);
-      await _insertReactionsList(
-          reactions: message.reactions ?? [],
-          taskId: message.taskId ?? '',
-          localId: message.localId ?? '',
-          messageId: message.messageId ?? '');
 
       switch (message.messageType) {
         case 'text':
@@ -150,6 +146,13 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         default:
           log('nothing to be inserted');
       }
+
+      await _insertReactionsList(
+          reactions: message.reactions ?? [],
+          taskId: message.taskId ?? '',
+          localId: message.localId ?? '',
+          messageId: message.messageId ?? '');
+
       return localDbId;
     } catch (e) {
       log('insertMessage exception => ${e.toString()}');

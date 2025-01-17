@@ -69,7 +69,7 @@ class ScreenTaskDetailPage extends StatelessWidget {
                   children: [
                     SingleChildScrollView(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           TaskDetailHeaderSection(fromHeirarchy: fromHeirarchy),
                           adjustHieght(15.h),

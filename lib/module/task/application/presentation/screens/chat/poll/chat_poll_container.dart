@@ -146,7 +146,7 @@ class _PollContainerChatState extends State<PollContainerChat> {
       id: message.localId ?? "",
       builder: (controller) {
         final selected = controller.selectedMessages
-                .indexWhere((t) => t.messageId == message.messageId) !=
+                .indexWhere((t) => t.localId == message.localId) !=
             -1;
         return GestureDetector(
           onLongPress: () {

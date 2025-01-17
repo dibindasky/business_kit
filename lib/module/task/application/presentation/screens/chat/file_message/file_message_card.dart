@@ -31,7 +31,7 @@ class FileMessageCard extends StatelessWidget {
       id: message.localId ?? "",
       builder: (controller) {
         final selected = controller.selectedMessages
-                .indexWhere((t) => t.messageId == this.message.messageId) !=
+                .indexWhere((t) => t.localId == this.message.localId) !=
             -1;
         return GestureDetector(
           onLongPress: () {
