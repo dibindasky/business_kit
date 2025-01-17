@@ -87,9 +87,10 @@ TextStyle textThinerStyle1 = TextStyle(
 
 LinearGradient neonShadeGradient = const LinearGradient(
   colors: [
-    Color.fromRGBO(6, 199, 172, 1),
-    Color.fromRGBO(17, 129, 114, 1),
-    Color.fromRGBO(6, 199, 172, .34),
+      kneonShade2,
+    Color.fromARGB(255, 40, 121, 117),
+    Color.fromARGB(255, 40, 121, 117),
+    kneonShade2
   ],
   begin: Alignment.centerLeft,
   end: Alignment.centerRight,

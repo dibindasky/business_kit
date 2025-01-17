@@ -38,12 +38,31 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                'Update Time/Money',
-                style:
-                    textThinStyle1.copyWith(color: neonShade, fontSize: 15.sp),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Update Time/Money',
+                    style:
+                       Theme.of(context).textTheme.titleMedium, 
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                    },
+                    child: const CircleAvatar(
+                                        backgroundColor: kblack,
+                                        radius: 13,
+                                        child: Icon(
+                                          Icons.close,
+                                          color: kwhite,
+                                          size: 12,
+                                        ),
+                                      ),
+                  ),
+                  
+                ],
               ),
-              kHeight20,
+              kHeight10,
               Text(
                 'Time Taken',
                 style: Theme.of(context).textTheme.displaySmall,
