@@ -591,29 +591,44 @@ class ChatController extends GetxController {
         break;
 
       case 'user_joined':
-        // var online = Get.find<CreateTaskController>()
-        //     .singleTask
-        //     .value
-        //     .assignedToDetails
-        //     ?.where((e) => e.userId == (decodedMessage['user_id'] as String?));
-        // if (online != null && !chatOnlineUsers.contains(online.userId)) {
-        //   chatOnlineUsers.add(online);
-        //   joinedUser.value = online;
-        // }
+        List<AssignedToDetail> temp = [];
+
+        for (String id
+            in (decodedMessage['online_users'] as List<String>?) ?? []) {
+          var online = Get.find<CreateTaskController>()
+              .singleTask
+              .value
+              .assignedToDetails
+              ?.firstWhere((e) => e.userId == id);
+          if ((decodedMessage['user_id'] as String?) == id && online != null) {
+            joinedUser.value = online;
+          }
+          if (online != null && !chatOnlineUsers.contains(online.userId)) {
+            temp.add(online);
+          }
+        }
+        chatOnlineUsers.assignAll(temp);
 
         break;
 
       case 'user_left':
-        var online = Get.find<CreateTaskController>()
-            .singleTask
-            .value
-            .assignedToDetails
-            ?.firstWhere(
-                (e) => e.userId == (decodedMessage['user_id'] as String?));
-        if (online != null && chatOnlineUsers.contains(online.userId)) {
-          chatOnlineUsers.remove(online);
-          leftUser.value = online;
+        List<AssignedToDetail> temp = [];
+
+        for (String id
+            in (decodedMessage['online_users'] as List<String>?) ?? []) {
+          var online = Get.find<CreateTaskController>()
+              .singleTask
+              .value
+              .assignedToDetails
+              ?.firstWhere((e) => e.userId == id);
+          if ((decodedMessage['user_id'] as String?) == id && online != null) {
+            leftUser.value = online;
+          }
+          if (online != null && !chatOnlineUsers.contains(online.userId)) {
+            temp.add(online);
+          }
         }
+        chatOnlineUsers.assignAll(temp);
         break;
 
       default:

@@ -118,6 +118,11 @@ class MessageSelectedAppbar extends StatelessWidget {
                         .displaySmall
                         ?.copyWith(fontSize: 15),
                   ),
+                  GetBuilder<ChatController>(builder: (
+                    controller,
+                  ) {
+                    return Text('');
+                  })
                 ],
               ),
               secondChild: Row(children: [
