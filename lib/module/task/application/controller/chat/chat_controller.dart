@@ -73,6 +73,9 @@ class ChatController extends GetxController {
   /// socket connection loading
   RxBool connectionLoading = false.obs;
 
+  RxBool messageLoadedLoading = false.obs;
+  RxBool errorMessageLoadedLoading = false.obs;
+
   /// connected to socket or not
   RxBool connected = false.obs;
 
@@ -118,12 +121,20 @@ class ChatController extends GetxController {
   /// file download messages ids
   RxList<String> downloadingMessagesFilesId = <String>[].obs;
 
+  Debouncer debouncer = Debouncer(milliseconds: 300);
+  Debouncer joinedAndLeftebouncer = Debouncer(
+    milliseconds: 3000,
+  );
+
+  RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
+
+  Rx<AssignedToDetail>? joinedUser = AssignedToDetail().obs;
+  Rx<AssignedToDetail>? leftUser = AssignedToDetail().obs;
   Debouncer debouncer = Debouncer(milliseconds: 1500);
 
   RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
 
-  var joinedUser = AssignedToDetail().obs;
-  var leftUser = AssignedToDetail().obs;
+  
   Rx<AssignedToDetail>? userTyping = AssignedToDetail().obs;
   // Define the AppPermissionStatus enum
 
@@ -133,7 +144,9 @@ class ChatController extends GetxController {
     final accessToken = token.accessToken ?? '';
     _uid = token.uid ?? '';
     _error = '';
-    // connectionLoading.value = true;
+    connectionLoading.value = true;
+    messageLoadedLoading.value = true;
+    errorMessageLoadedLoading.value = false;
     loadMoreLoading.value = false;
     chatTaskId = taskId ?? '';
     chatScrollController.addListener(() {
@@ -201,6 +214,7 @@ class ChatController extends GetxController {
             _error = 'Connection error: $error';
             connectionLoading.value = false;
             connected.value = false;
+            errorMessageLoadedLoading.value = true;
           },
           onDones: () {
             if (webSocketService.channel?.closeCode != null) {
@@ -212,6 +226,7 @@ class ChatController extends GetxController {
       _error = 'Failed to connect: $e';
       connectionLoading.value = false;
       connected.value = false;
+      errorMessageLoadedLoading.value = true;
       webSocketService.disconnect();
     }
   }
@@ -607,6 +622,7 @@ class ChatController extends GetxController {
         break;
 
       case 'user_joined':
+        messageLoadedLoading.value = false;
         List<AssignedToDetail> temp = [];
 
         List<String> onlineUsers =
@@ -624,19 +640,27 @@ class ChatController extends GetxController {
               [];
           var online = onlineUsersId.isEmpty ? null : onlineUsersId.first;
           if ((decodedMessage['user_id'] as String?) == id && online != null) {
-            joinedUser.value = online;
+            joinedUser?.value =
+                online.copyWith(name: id == _uid ? 'You' : online.name);
+            joinedAndLeftebouncer.run(
+              () {
+                joinedUser?.value = AssignedToDetail();
+                update(['user_joined']);
+              },
+            );
           }
           if (online != null) {
             temp.add(online);
           }
         }
-        chatOnlineUsers.assignAll(temp);
+        chatOnlineUsers.value = temp;
         update(['user_joined']);
 
         break;
 
       case 'user_left':
         List<AssignedToDetail> temp = [];
+        final taskConroller = Get.find<CreateTaskController>();
 
         List<String> onlineUsers =
             (decodedMessage['online_users'] as List<dynamic>?)
@@ -644,19 +668,29 @@ class ChatController extends GetxController {
                     .toList() ??
                 [];
         for (String id in onlineUsers) {
-          var online = Get.find<CreateTaskController>()
-              .singleTask
-              .value
-              .assignedToDetails
-              ?.firstWhere((e) => e.userId == id);
-          if ((decodedMessage['user_id'] as String?) == id && online != null) {
-            leftUser.value = online;
-          }
+          var onlineUsersId = taskConroller.singleTask.value.assignedToDetails
+                  ?.where((e) => e.userId == id)
+                  .toList() ??
+              [];
+          var online = onlineUsersId.isEmpty ? null : onlineUsersId.first;
+
           if (online != null) {
             temp.add(online);
           }
         }
-        chatOnlineUsers.assignAll(temp);
+        leftUser?.value =
+            taskConroller.singleTask.value.assignedToDetails?.firstWhere(
+                  (element) =>
+                      element.userId == (decodedMessage['user_id'] as String?),
+                ) ??
+                AssignedToDetail();
+        joinedAndLeftebouncer.run(
+          () {
+            leftUser?.value = AssignedToDetail();
+            update(['user_joined']);
+          },
+        );
+        chatOnlineUsers.value = temp;
         update(['user_joined']);
         break;
 

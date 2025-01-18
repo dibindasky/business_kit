@@ -15,7 +15,8 @@ class AssignedToDetail {
   @JsonKey(name: 'profile_picture')
   String? profilePicture;
 
-  AssignedToDetail({this.userId, this.name, this.isAccepted, this.profilePicture});
+  AssignedToDetail(
+      {this.userId, this.name, this.isAccepted, this.profilePicture});
 
   factory AssignedToDetail.fromJson(Map<String, dynamic> json) {
     return _$AssignedToDetailFromJson(json);
@@ -29,6 +30,20 @@ class AssignedToDetail {
         name == other.name &&
         profilePicture == other.profilePicture &&
         isAccepted == other.isAccepted;
+  }
+
+  AssignedToDetail copyWith({
+    String? userId,
+    String? name,
+    String? isAccepted,
+    String? profilePicture,
+  }) {
+    return AssignedToDetail(
+      userId: userId ?? this.userId,
+      name: name ?? this.name,
+      isAccepted: isAccepted ?? this.isAccepted,
+      profilePicture: profilePicture ?? this.profilePicture,
+    );
   }
 
   static const colTaskAssignedToDetailLocalId =
