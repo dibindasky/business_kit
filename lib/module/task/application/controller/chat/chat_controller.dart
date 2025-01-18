@@ -29,6 +29,7 @@ import 'package:bizkit/packages/sound/sound_manager.dart';
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/service/web_socket_service/web_socket_service.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/debouncer/debouncer.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/url_launcher/url_launcher_functions.dart';
@@ -117,10 +118,13 @@ class ChatController extends GetxController {
   /// file download messages ids
   RxList<String> downloadingMessagesFilesId = <String>[].obs;
 
+  Debouncer debouncer = Debouncer(milliseconds: 300);
+
   RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
 
   var joinedUser = AssignedToDetail().obs;
   var leftUser = AssignedToDetail().obs;
+  AssignedToDetail? userTyping;
   // Define the AppPermissionStatus enum
 
   /// connect to the channel with task id and handle the messages form the channel
@@ -654,6 +658,8 @@ class ChatController extends GetxController {
         update(['user_joined']);
         break;
 
+      case 'user_typing':
+        break;
       default:
         // Handle unsupported message types if needed
         log('message type not found ${decodedMessage['message_type'] as String?}');
@@ -757,6 +763,12 @@ class ChatController extends GetxController {
   void markMessageAsRead({required String messageId}) {
     addMessageToChannel(
         data: {"message_type": "message_read", "message_id": messageId});
+  }
+
+  /// message typing..
+  void messageTyping({required String messageId}) {
+    addMessageToChannel(
+        data: {"message_type": "message_typing", "is_typing": true});
   }
 
   /// send text message
