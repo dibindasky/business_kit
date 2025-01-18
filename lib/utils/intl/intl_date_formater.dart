@@ -26,6 +26,15 @@ class DateTimeFormater {
     }
   }
 
+  // static int getMinToCurrentTime(String value){
+  //   try{
+  //     final dateTime = DateTime.tryParse(value);
+  //     final diff = DateTime.now().difference()
+  //   }catch(e){
+
+  //   }
+  // }
+
   static String formatDateOnly(String dateTime) {
     final date = DateTime.parse(
         dateTime); // Convert the DateTime to the user's local time zone

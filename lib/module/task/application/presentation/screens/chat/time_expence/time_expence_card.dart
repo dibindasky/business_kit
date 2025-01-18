@@ -209,6 +209,7 @@ class TimeAndExpenseCard extends StatelessWidget {
                                   sender ? kWidth10 : kempty,
                                   sender
                                       ? MessageReadMarker(
+                                          message: this.message,
                                           read: message.readByAll ?? false,
                                           pending: message.messageId?.isEmpty ??
                                               true,

@@ -176,7 +176,9 @@ class ChatController extends GetxController {
                 uid: _uid,
                 doAnimate: doAnimate);
             update(['chat']);
-            // animate the scroll controller if necessary
+
+            /// animate the scroll controller if necessary
+            /// [doAnimate] can be used for detect new message
             if (decodedMessage['is_load_more'] != true && doAnimate) {
               Timer(
                 const Duration(milliseconds: 200),
@@ -858,7 +860,8 @@ class ChatController extends GetxController {
       update(['chat']);
       addMessageToChannel(data: {
         "message_type": "load_more",
-        "last_message_id": messages.last.messageId
+        "last_message_id":
+            lastServerMesssage?.messageId ?? messages.last.messageId
       });
     }
   }

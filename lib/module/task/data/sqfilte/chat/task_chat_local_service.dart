@@ -287,6 +287,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
           ${TextMessage.colTimestamp} = ? ,
           ${TextMessage.colMessage} = ? ,
           ${TextMessage.colReadByAll} = ? ,
+          ${TextMessage.colMessageId} = ? ,
           ${TextMessage.colReadBy} = ?
         WHERE 
           (${TextMessage.colMessageId} = ? AND ${TextMessage.colMessageId} != '')
@@ -301,6 +302,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         textMessage.timestamp ?? '',
         textMessage.message ?? '',
         textMessage.readByAll ? 1 : 0,
+        textMessage.messageId ?? '',
         textMessage.readBy?.toString() ?? '',
         textMessage.messageId ?? '',
         textMessage.localId ?? '',
@@ -414,6 +416,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${VoiceMessage.colDuration} = ?,
         ${VoiceMessage.colReadByAll} = ?,
         ${VoiceMessage.colCurrentUid} = ?,
+        ${VoiceMessage.colMessageId} = ?,
         ${VoiceMessage.colSender} = ?
       WHERE
         (${VoiceMessage.colMessageId} = ? AND ${VoiceMessage.colMessageId} != '')
@@ -431,6 +434,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         voiceMessage.duration ?? '',
         (voiceMessage.readByAll ?? false) ? 1 : 0,
         voiceMessage.currentUid ?? '',
+        voiceMessage.messageId ?? '',
         voiceMessage.sender ? 1 : 0,
         voiceMessage.messageId ?? '',
         voiceMessage.localId ?? ''
@@ -546,6 +550,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${FileMessage.colFilePath} = ?,
         ${FileMessage.colReadByAll} = ?,
         ${FileMessage.colSender} = ?,
+        ${FileMessage.colMessageId} = ?,
         ${FileMessage.colCurrentUid} = ?
       WHERE
         (${FileMessage.colMessageId} = ? AND ${FileMessage.colMessageId} != '')
@@ -564,6 +569,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         fileMessage.filePath ?? '',
         (fileMessage.readByAll ?? false) ? 1 : 0,
         fileMessage.sender ? 1 : 0,
+        fileMessage.messageId ?? '',
         fileMessage.currentUid ?? '',
         fileMessage.messageId ?? '',
         fileMessage.localId ?? '',
@@ -697,7 +703,8 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${TimeExpense.colExpense} = ?,
         ${TimeExpense.colDescription} = ?,
         ${TimeExpense.colStartDate} = ?,
-        ${TimeExpense.colEndDate} = ?
+        ${TimeExpense.colEndDate} = ?,
+        ${TimeExpense.colMessageId} = ?
       WHERE
         (${TimeExpense.colMessageId} = ? AND ${TimeExpense.colMessageId} != '')
         OR
@@ -721,6 +728,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         timeExpense.timeExpenseData?.description ?? '',
         timeExpense.timeExpenseData?.startDate ?? '',
         timeExpense.timeExpenseData?.endDate ?? '',
+        timeExpense.messageId ?? '',
         timeExpense.messageId ?? '',
         timeExpense.localId ?? '',
       ]);
@@ -844,6 +852,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${CurrentLocationMessage.colSender} = ?,
         ${CurrentLocationMessage.colIsLoadMore} = ?,
         ${CurrentLocationMessage.colCurrentUid} = ?,
+        ${CurrentLocationMessage.colMessageId} = ?,
         ${CurrentLocationMessage.colPlace} = ?
       WHERE
         (${CurrentLocationMessage.colMessageId} = ? AND ${CurrentLocationMessage.colMessageId} != '')
@@ -864,6 +873,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         currentLocationMessage.sender ? 1 : 0,
         currentLocationMessage.isLoadMore ? 1 : 0,
         currentLocationMessage.currentUid ?? '',
+        currentLocationMessage.messageId ?? '',
         currentLocationMessage.place ?? '',
         currentLocationMessage.messageId ?? '',
         currentLocationMessage.localId ?? '',
@@ -989,6 +999,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${Poll.colMultipleAnswer} = ?,
         ${Poll.colAnonymousVote} = ?,
         ${Poll.colResonRequired} = ?,
+        ${Poll.colMessageId} = ?,
         ${Poll.colReadByAll} = ?
       WHERE
         (${Poll.colMessageId} = ? AND ${Poll.colMessageId} != '')
@@ -1009,6 +1020,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         (poll.multipleAnswer ?? false) ? 1 : 0,
         (poll.anonymousVote ?? false) ? 1 : 0,
         (poll.resonRequired ?? false) ? 1 : 0,
+        poll.messageId ?? '',
         poll.readByAll ? 1 : 0,
         poll.messageId ?? '',
         poll.localId ?? '',

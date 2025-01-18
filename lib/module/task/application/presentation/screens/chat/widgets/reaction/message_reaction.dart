@@ -38,16 +38,24 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
 
   Widget _buildReactionDisplay(bool sender) {
     currentReactions = widget.message.reactions ?? [];
+    List<String> icons = [];
     if (currentReactions.isEmpty) {
       return const SizedBox.shrink();
     }
+    bool showCount = false;
     final int reactionLength = currentReactions.length;
+    for (var i in currentReactions) {
+      if (!icons.contains(i.emoji)) {
+        icons.add(i.emoji ?? '');
+      } else {
+        showCount = true;
+      }
+    }
     return Align(
       alignment: widget.sender ? Alignment.centerRight : Alignment.centerLeft,
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () {
-          print('show message reactions');
           showModalBottomSheet(
             context: context,
             enableDrag: true,
@@ -69,26 +77,27 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
           margin:
               EdgeInsets.only(left: sender ? 0 : 10, right: sender ? 10 : 0),
           child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 0,
             children: List.generate(
-              reactionLength == 1
-                  ? 1
-                  : ((reactionLength < 4) ? reactionLength : 4) + 1,
+              icons.length == 1
+                  ? (1 + ((reactionLength > 1) ? 1 : 0))
+                  : ((icons.length < 4) ? icons.length : 4) + 1,
               (index) {
-                if (index >= reactionLength) {
+                if (index >= icons.length) {
                   return Text(
                     reactionLength.toString(),
                     style: Theme.of(context).textTheme.displaySmall,
                   );
                 }
-                final reaction = currentReactions[index];
+                final reaction = icons[index];
                 return Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    reaction.emoji ?? '',
-                    style: TextStyle(fontSize: 15.sp),
+                    reaction,
+                    style: TextStyle(fontSize: 12.sp),
                   ),
                 );
               },
@@ -197,37 +206,43 @@ class _ChatTaskReactionListState extends State<ChatTaskReactionList> {
           duration: const Duration(milliseconds: 300),
           transitionBuilder: (child, animation) =>
               ScaleTransition(scale: animation, child: child),
-          child: ListTile(
-            onTap: () {
-              final controller = Get.find<ChatController>();
-              if (reaction.myReaciton) {
-                setState(() {
-                  currentReactions.removeAt(index);
-                });
-                controller.removeReaction(message: widget.message);
-              }
-            },
-            leading: SizedBox(
-              height: 30.h,
-              width: 30.h,
-              child: NetworkImageWithLoader(
-                reaction.profilePicture ?? '',
-                radius: 100,
-                errorWidget: const Icon(Icons.person),
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
+            decoration: BoxDecoration(
+                color: kgrey.withOpacity(0.08), borderRadius: kBorderRadius10),
+            child: ListTile(
+              onTap: () {
+                final controller = Get.find<ChatController>();
+                if (reaction.myReaciton) {
+                  setState(() {
+                    currentReactions.removeAt(index);
+                  });
+                  controller.removeReaction(message: widget.message);
+                }
+              },
+              leading: SizedBox(
+                height: 30.h,
+                width: 30.h,
+                child: NetworkImageWithLoader(
+                  reaction.profilePicture ?? '',
+                  radius: 100,
+                  errorWidget: const Icon(Icons.person),
+                ),
               ),
+              title: Text(reaction.name ?? '',
+                  style: Theme.of(context).textTheme.titleSmall),
+              subtitle: reaction.myReaciton
+                  ? Text(
+                      'Tap to remove',
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleSmall
+                          ?.copyWith(color: kgrey),
+                    )
+                  : null,
+              trailing:
+                  Text(reaction.emoji ?? '', style: TextStyle(fontSize: 14.sp)),
             ),
-            title: Text(reaction.name ?? '',
-                style: Theme.of(context).textTheme.titleSmall),
-            subtitle: reaction.myReaciton
-                ? Text(
-                    'Tap to remove',
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleSmall
-                        ?.copyWith(color: kgrey),
-                  )
-                : null,
-            trailing: Text(reaction.emoji ?? ''),
           ),
         );
       },
