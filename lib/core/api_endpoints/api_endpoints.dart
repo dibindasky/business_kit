@@ -9,7 +9,7 @@ class ApiEndPoints {
   // static const String baseUrl = 'http://3.111.38.64';
 
   // [ beta launch AWS base url ]
-  // static const String baseUrl = 'https:?//bizkit.club';
+  // static const String baseUrl = 'https://bizkit.club';
 
   // Refesh token
   static const String refreshUrl = '/token/';
