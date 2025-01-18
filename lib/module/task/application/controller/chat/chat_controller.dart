@@ -56,6 +56,10 @@ class ChatController extends GetxController {
   /// selected messages
   RxList<Message> selectedMessages = <Message>[].obs;
 
+  /// last message received from server 
+  /// can be used for paginarion 
+  Message? lastServerMesssage;
+
   /// currently active chat task id
   String chatTaskId = '';
 
@@ -234,6 +238,7 @@ class ChatController extends GetxController {
         if (fromSend) {
           insertMessageToList(mess);
         } else {
+          lastServerMesssage = mess;
           final index = messages.indexWhere((element) =>
               ((element.textMessage?.localId?.isNotEmpty ?? false) &&
                   (m.localId?.isNotEmpty ?? false) &&
@@ -287,6 +292,7 @@ class ChatController extends GetxController {
         if (fromSend) {
           insertMessageToList(mess);
         } else {
+          lastServerMesssage = mess;
           final index = messages.indexWhere((element) =>
               ((element.file?.localId?.isNotEmpty ?? false) &&
                   (m.localId?.isNotEmpty ?? false) &&
@@ -333,6 +339,7 @@ class ChatController extends GetxController {
         if (fromSend) {
           insertMessageToList(mess);
         } else {
+          lastServerMesssage = mess;
           final index = messages.indexWhere((element) =>
               ((element.poll?.localId?.isNotEmpty ?? false) &&
                   (m.localId?.isNotEmpty ?? false) &&
@@ -380,6 +387,7 @@ class ChatController extends GetxController {
         if (fromSend) {
           insertMessageToList(mess);
         } else {
+          lastServerMesssage = mess;
           final index = messages.indexWhere((element) =>
               ((element.timeExpence?.localId?.isNotEmpty ?? false) &&
                   (m.localId?.isNotEmpty ?? false) &&
@@ -425,6 +433,7 @@ class ChatController extends GetxController {
         if (fromSend) {
           insertMessageToList(mess);
         } else {
+          lastServerMesssage = mess;
           final index = messages.indexWhere((element) =>
               ((element.currentLocation?.localId?.isNotEmpty ?? false) &&
                   (m.localId?.isNotEmpty ?? false) &&
@@ -470,6 +479,7 @@ class ChatController extends GetxController {
         if (fromSend) {
           insertMessageToList(mess);
         } else {
+          lastServerMesssage = mess;
           final index = messages.indexWhere((element) =>
               ((element.voiceMessage?.localId?.isNotEmpty ?? false) &&
                   (m.localId?.isNotEmpty ?? false) &&
