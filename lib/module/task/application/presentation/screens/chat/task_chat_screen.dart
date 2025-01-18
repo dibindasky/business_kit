@@ -1,10 +1,10 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/voice_preview_container.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/chat_list.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/chat_text_field.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/preview_container_chat.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -118,11 +118,20 @@ class MessageSelectedAppbar extends StatelessWidget {
                         .displaySmall
                         ?.copyWith(fontSize: 15),
                   ),
-                  GetBuilder<ChatController>(builder: (
-                    controller,
-                  ) {
-                    return Text('');
-                  })
+                  GetBuilder<ChatController>(
+                    id: 'user_joined',
+                    builder: (
+                      controller,
+                    ) {
+                      return FadeInDown(
+                        animate: true,
+                        child: Text(
+                          controller.joinedUser.value.name ?? '',
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                      );
+                    },
+                  )
                 ],
               ),
               secondChild: Row(children: [

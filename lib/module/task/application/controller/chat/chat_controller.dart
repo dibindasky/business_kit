@@ -56,8 +56,8 @@ class ChatController extends GetxController {
   /// selected messages
   RxList<Message> selectedMessages = <Message>[].obs;
 
-  /// last message received from server 
-  /// can be used for paginarion 
+  /// last message received from server
+  /// can be used for paginarion
   Message? lastServerMesssage;
 
   /// currently active chat task id
@@ -603,29 +603,41 @@ class ChatController extends GetxController {
       case 'user_joined':
         List<AssignedToDetail> temp = [];
 
-        for (String id
-            in (decodedMessage['online_users'] as List<String>?) ?? []) {
-          var online = Get.find<CreateTaskController>()
-              .singleTask
-              .value
-              .assignedToDetails
-              ?.firstWhere((e) => e.userId == id);
+        List<String> onlineUsers =
+            (decodedMessage['online_users'] as List<dynamic>?)
+                    ?.map((e) => e.toString())
+                    .toList() ??
+                [];
+        for (String id in onlineUsers) {
+          var onlineUsersId = Get.find<CreateTaskController>()
+                  .singleTask
+                  .value
+                  .assignedToDetails
+                  ?.where((e) => e.userId == id)
+                  .toList() ??
+              [];
+          var online = onlineUsersId.isEmpty ? null : onlineUsersId.first;
           if ((decodedMessage['user_id'] as String?) == id && online != null) {
             joinedUser.value = online;
           }
-          if (online != null && !chatOnlineUsers.contains(online.userId)) {
+          if (online != null) {
             temp.add(online);
           }
         }
         chatOnlineUsers.assignAll(temp);
+        update(['user_joined']);
 
         break;
 
       case 'user_left':
         List<AssignedToDetail> temp = [];
 
-        for (String id
-            in (decodedMessage['online_users'] as List<String>?) ?? []) {
+        List<String> onlineUsers =
+            (decodedMessage['online_users'] as List<dynamic>?)
+                    ?.map((e) => e.toString())
+                    .toList() ??
+                [];
+        for (String id in onlineUsers) {
           var online = Get.find<CreateTaskController>()
               .singleTask
               .value
@@ -634,11 +646,12 @@ class ChatController extends GetxController {
           if ((decodedMessage['user_id'] as String?) == id && online != null) {
             leftUser.value = online;
           }
-          if (online != null && !chatOnlineUsers.contains(online.userId)) {
+          if (online != null) {
             temp.add(online);
           }
         }
         chatOnlineUsers.assignAll(temp);
+        update(['user_joined']);
         break;
 
       default:

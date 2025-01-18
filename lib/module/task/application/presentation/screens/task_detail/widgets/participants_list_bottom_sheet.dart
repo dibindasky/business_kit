@@ -52,15 +52,23 @@ class ParticipantsListBottomSheet extends StatelessWidget {
                     ),
                     child: ListTile(
                       leading: CircleAvatar(
-                          backgroundColor: kblack,
-                          child: Text(
-                            taskController.singleTask.value
-                                    .assignedToDetails![index].name
-                                    ?.substring(0, 2)
-                                    .toUpperCase() ??
-                                '',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          )),
+                        backgroundColor: kblack,
+                        // child: Text(
+                        //   taskController.singleTask.value
+                        //           .assignedToDetails![index].name
+                        //           ?.substring(0, 2)
+                        //           .toUpperCase() ??
+                        //       '',
+                        //   style: Theme.of(context).textTheme.bodyMedium,
+                        // ),
+                        child: NetworkImageWithLoader(
+                          taskController.singleTask.value
+                                  .assignedToDetails?[index].profilePicture ??
+                              "",
+                          radius: 50,
+                          errorWidget: Image.asset(userProfileDummy),
+                        ),
+                      ),
                       title: Text(
                         taskController.singleTask.value
                                 .assignedToDetails?[index].name ??
