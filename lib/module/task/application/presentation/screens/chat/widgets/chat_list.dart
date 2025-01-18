@@ -9,6 +9,8 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/widgets
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -109,9 +111,48 @@ class ChatListView extends StatelessWidget {
                   separatorBuilder: (context, index) => adjustHieght(1),
                 ),
                 // text typing..
-                Container(
-                  height: 50,
-                )
+                Obx(() => Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: AnimatedContainer(
+                    duration: Duration(milliseconds: 300),
+                    height: chatController.userTyping?.value.userId != null ?30:0,
+                    child: SizedBox(
+                          child:chatController.userTyping?.value.userId != null 
+                              ? Row(
+                                  children: [
+                                    SizedBox(
+                                      height: 30,
+                                      width: 30,
+                                      child: NetworkImageWithLoader(
+                                        chatController
+                                                .userTyping?.value.profilePicture ??
+                                            '',
+                                        errorWidget: CircleAvatar(
+                                          radius: 16,
+                                            backgroundColor: kblack,
+                                            child: Text(
+                                              chatController.userTyping?.value.name
+                                                          ?.isNotEmpty ==
+                                                      true
+                                                  ? chatController
+                                                      .userTyping!.value.name!
+                                                      .substring(0, 2)
+                                                  : '',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleSmall
+                                                  ?.copyWith(color: kwhite),
+                                            )),
+                                      ),
+                                    ),
+                                    kWidth10, 
+                                    SizedBox(width: 30,height: 30, child: LoadingAnimation())
+                                  ],
+                                )
+                              : null,
+                        ),
+                  ),
+                ))
               ],
             ),
           );

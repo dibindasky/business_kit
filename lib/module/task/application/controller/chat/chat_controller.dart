@@ -118,13 +118,13 @@ class ChatController extends GetxController {
   /// file download messages ids
   RxList<String> downloadingMessagesFilesId = <String>[].obs;
 
-  Debouncer debouncer = Debouncer(milliseconds: 300);
+  Debouncer debouncer = Debouncer(milliseconds: 1500);
 
   RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
 
   var joinedUser = AssignedToDetail().obs;
   var leftUser = AssignedToDetail().obs;
-  AssignedToDetail? userTyping;
+  Rx<AssignedToDetail>? userTyping = AssignedToDetail().obs;
   // Define the AppPermissionStatus enum
 
   /// connect to the channel with task id and handle the messages form the channel
@@ -659,6 +659,20 @@ class ChatController extends GetxController {
         break;
 
       case 'user_typing':
+        String otherUserId = (decodedMessage['user_id'] as String?) ?? '';
+        if (otherUserId != _uid) {
+          var otheruserData = Get.find<CreateTaskController>()
+              .singleTask
+              .value
+              .assignedToDetails
+              ?.firstWhere((ids) => ids.userId == otherUserId);
+          if (otheruserData != null) {
+            userTyping?.value = otheruserData;
+            debouncer.run(() {
+              userTyping?.value = AssignedToDetail();
+            });
+          }
+        }
         break;
       default:
         // Handle unsupported message types if needed
@@ -766,7 +780,7 @@ class ChatController extends GetxController {
   }
 
   /// message typing..
-  void messageTyping({required String messageId}) {
+  void messageTyping() {
     addMessageToChannel(
         data: {"message_type": "message_typing", "is_typing": true});
   }
