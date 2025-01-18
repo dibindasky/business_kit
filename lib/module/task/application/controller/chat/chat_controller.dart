@@ -130,11 +130,7 @@ class ChatController extends GetxController {
 
   Rx<AssignedToDetail>? joinedUser = AssignedToDetail().obs;
   Rx<AssignedToDetail>? leftUser = AssignedToDetail().obs;
-  Debouncer debouncer = Debouncer(milliseconds: 1500);
 
-  RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
-
-  
   Rx<AssignedToDetail>? userTyping = AssignedToDetail().obs;
   // Define the AppPermissionStatus enum
 
