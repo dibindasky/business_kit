@@ -165,6 +165,7 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
   }
 
   void onChanged(String value) {
+      Get.find<ChatController>().messageTyping();
     if (value == '') {
       setState(() {
         maxLines = 1;
