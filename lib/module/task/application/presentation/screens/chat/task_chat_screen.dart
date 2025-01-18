@@ -60,7 +60,7 @@ class ScreenTaskChat extends StatelessWidget {
                             },
                           ),
                         ),
-                        adjustHieght(5.h),
+                        // adjustHieght(5.h),
                         const VoicePreviewChat(),
                         active ? const ChatTextfieldContainer() : kempty,
                       ],
