@@ -436,6 +436,7 @@ class _PollContainerChatState extends State<PollContainerChat> {
                                 sender ? kWidth10 : kempty,
                                 sender
                                     ? MessageReadMarker(
+                                      message: widget.message,
                                         read: message.readByAll,
                                         pending:
                                             message.messageId?.isEmpty ?? true)

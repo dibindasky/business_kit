@@ -130,7 +130,12 @@ class ChatController extends GetxController {
 
   Rx<AssignedToDetail>? joinedUser = AssignedToDetail().obs;
   Rx<AssignedToDetail>? leftUser = AssignedToDetail().obs;
-  AssignedToDetail? userTyping;
+  Debouncer debouncer = Debouncer(milliseconds: 1500);
+
+  RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
+
+  
+  Rx<AssignedToDetail>? userTyping = AssignedToDetail().obs;
   // Define the AppPermissionStatus enum
 
   /// connect to the channel with task id and handle the messages form the channel
@@ -184,7 +189,9 @@ class ChatController extends GetxController {
                 uid: _uid,
                 doAnimate: doAnimate);
             update(['chat']);
-            // animate the scroll controller if necessary
+
+            /// animate the scroll controller if necessary
+            /// [doAnimate] can be used for detect new message
             if (decodedMessage['is_load_more'] != true && doAnimate) {
               Timer(
                 const Duration(milliseconds: 200),
@@ -688,6 +695,20 @@ class ChatController extends GetxController {
         break;
 
       case 'user_typing':
+        String otherUserId = (decodedMessage['user_id'] as String?) ?? '';
+        if (otherUserId != _uid) {
+          var otheruserData = Get.find<CreateTaskController>()
+              .singleTask
+              .value
+              .assignedToDetails
+              ?.firstWhere((ids) => ids.userId == otherUserId);
+          if (otheruserData != null) {
+            userTyping?.value = otheruserData;
+            debouncer.run(() {
+              userTyping?.value = AssignedToDetail();
+            });
+          }
+        }
         break;
       default:
         // Handle unsupported message types if needed
@@ -795,7 +816,7 @@ class ChatController extends GetxController {
   }
 
   /// message typing..
-  void messageTyping({required String messageId}) {
+  void messageTyping() {
     addMessageToChannel(
         data: {"message_type": "message_typing", "is_typing": true});
   }
@@ -887,7 +908,8 @@ class ChatController extends GetxController {
       update(['chat']);
       addMessageToChannel(data: {
         "message_type": "load_more",
-        "last_message_id": messages.last.messageId
+        "last_message_id":
+            lastServerMesssage?.messageId ?? messages.last.messageId
       });
     }
   }

@@ -230,6 +230,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
                                 sender ? kWidth10 : kempty,
                                 sender
                                     ? MessageReadMarker(
+                                        message: widget.message,
                                         read: message.readByAll ?? false,
                                         pending:
                                             message.messageId?.isEmpty ?? true)

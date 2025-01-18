@@ -74,7 +74,7 @@ class ScreenTaskChat extends StatelessWidget {
                             },
                           ),
                         ),
-                        adjustHieght(5.h),
+                        // adjustHieght(5.h),
                         const VoicePreviewChat(),
                         active ? const ChatTextfieldContainer() : kempty,
                       ],
@@ -193,12 +193,15 @@ class MessageSelectedAppbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
+      final show = (chatController.selectedMessages.length == 1 &&
+              chatController.selectedMessages.first.sender == false)
+          ? false
+          : chatController.selectedMessages.isNotEmpty;
       return Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 6.h),
           child: AnimatedCrossFade(
-              crossFadeState: chatController.selectedMessages.isNotEmpty
-                  ? CrossFadeState.showSecond
-                  : CrossFadeState.showFirst,
+              crossFadeState:
+                  show ? CrossFadeState.showSecond : CrossFadeState.showFirst,
               firstChild: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
