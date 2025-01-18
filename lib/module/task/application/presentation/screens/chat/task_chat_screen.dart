@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/voice_preview_container.dart';
@@ -6,10 +8,13 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/widgets
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/preview_container_chat.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_infinite_marquee/flutter_infinite_marquee.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:text_scroll/text_scroll.dart';
 
 class ScreenTaskChat extends StatelessWidget {
   const ScreenTaskChat({
@@ -39,24 +44,33 @@ class ScreenTaskChat extends StatelessWidget {
             body: SafeArea(
               child: chatController.connectionLoading.value
                   ? const Center(
-                      child: CircularProgressIndicator(),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 3,
+                      ),
                     )
                   : Column(
                       children: [
                         MessageSelectedAppbar(
                             chatController: chatController,
                             taskTitle: taskTitle),
+
                         const Divider(
                           thickness: 1,
                           color: kGrayLight,
                         ),
+
                         // adjustHieght(5.h),
                         Expanded(
                           child: Obx(
                             () {
                               return chatController.loadedImages.isNotEmpty
                                   ? const PreviewContainer()
-                                  : ChatListView(active: active);
+                                  : Stack(
+                                      children: [
+                                        ChatListView(active: active),
+                                        const UserJoinedOrLeft(),
+                                      ],
+                                    );
                             },
                           ),
                         ),
@@ -69,6 +83,99 @@ class ScreenTaskChat extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class UserJoinedOrLeft extends StatelessWidget {
+  const UserJoinedOrLeft({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<ChatController>(
+      id: 'user_joined',
+      builder: (controller) {
+        if (controller.joinedUser?.value.name?.isNotEmpty ?? false) {
+          return Align(
+            alignment: Alignment.topCenter,
+            child: FadeInDownBig(
+              animate: true,
+              from: 50,
+              child: Container(
+                padding: const EdgeInsets.all(5),
+                decoration: BoxDecoration(
+                  color: kneon.withOpacity(0.3),
+                  borderRadius: kBorderRadius10,
+                  // boxShadow: [
+                  //   BoxShadow(
+                  //     color: Colors.black.withOpacity(0.2), // Shadow color
+                  //     blurRadius: 10, // Spread radius
+                  //     offset: const Offset(0, 5), // Offset in x and y direction
+                  //   ),
+                  // ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Iconsax.user_cirlce_add,
+                      size: 14.sp,
+                      color: Theme.of(context).colorScheme.onSecondary,
+                    ),
+                    SizedBox(width: 10.w),
+                    Flexible(
+                      child: Text(
+                        '${controller.joinedUser?.value.name ?? ''} joined the chat',
+                        style: Theme.of(context).textTheme.displaySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        } else if (controller.leftUser?.value.name?.isNotEmpty ?? false) {
+          return Align(
+            alignment: Alignment.topCenter,
+            child: FadeInDownBig(
+              from: 50,
+              animate: true,
+              child: Container(
+                padding: const EdgeInsets.all(5),
+                decoration: BoxDecoration(
+                  color: kneon.withOpacity(0.3),
+                  borderRadius: kBorderRadius10,
+                  // boxShadow: [
+                  //   BoxShadow(
+                  //     color: Colors.black.withOpacity(0.2), // Shadow color
+                  //     blurRadius: 10, // Spread radius
+                  //     offset: const Offset(0, 5), // Offset in x and y direction
+                  //   ),
+                  // ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Iconsax.user_minus,
+                      size: 14.sp,
+                      color: Theme.of(context).colorScheme.onSecondary,
+                    ),
+                    SizedBox(width: 10.w),
+                    Flexible(
+                      child: Text(
+                        '${controller.leftUser?.value.name ?? ''} left the chat',
+                        style: Theme.of(context).textTheme.displaySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+        return const SizedBox.shrink();
+      },
     );
   }
 }
@@ -87,12 +194,13 @@ class MessageSelectedAppbar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       return Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
+          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 6.h),
           child: AnimatedCrossFade(
               crossFadeState: chatController.selectedMessages.isNotEmpty
                   ? CrossFadeState.showSecond
                   : CrossFadeState.showFirst,
               firstChild: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   GestureDetector(
                     onTap: () {
@@ -109,29 +217,70 @@ class MessageSelectedAppbar extends StatelessWidget {
                     ),
                   ),
                   adjustWidth(10.w),
-                  Text(
-                    taskTitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(fontSize: 15),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        taskTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 15),
+                      ),
+                      Obx(() => chatController.messageLoadedLoading.value
+                          ? Flash(
+                              animate: true,
+                              infinite: true,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  // Rotating Sync icon using TweenAnimationBuilder
+                                  TweenAnimationBuilder(
+                                    tween: Tween<double>(
+                                        begin: 0, end: 2 * math.pi),
+                                    duration: const Duration(seconds: 1),
+                                    builder: (context, double angle, child) {
+                                      return Transform.rotate(
+                                        angle: angle,
+                                        child: const Icon(
+                                          Icons.sync,
+                                          size: 15,
+                                        ),
+                                      );
+                                    },
+                                    onEnd: () {},
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text('Syncing ...',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall),
+                                ],
+                              ),
+                            )
+                          : SizedBox(
+                              height: 20,
+                              // width: 50.w,
+                              child: FadeIn(
+                                animate: true,
+                                child: Text(
+                                  overflow: TextOverflow.ellipsis,
+                                  chatController.chatOnlineUsers
+                                      .map((user) => user.name ?? '')
+                                      .join(
+                                        ' | ',
+                                      ),
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ),
+                              ),
+                            ))
+                    ],
                   ),
-                  GetBuilder<ChatController>(
-                    id: 'user_joined',
-                    builder: (
-                      controller,
-                    ) {
-                      return FadeInDown(
-                        animate: true,
-                        child: Text(
-                          controller.joinedUser.value.name ?? '',
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ),
-                      );
-                    },
-                  )
                 ],
               ),
               secondChild: Row(children: [

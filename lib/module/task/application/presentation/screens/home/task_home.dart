@@ -109,7 +109,7 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
                     child: Column(
                       children: [
                         TaskHomeAppBar(authController: authController),
-                        adjustHieght(25.h),
+                        adjustHieght(15.h),
                         TaskStatusSection(tabController: tabController),
                         adjustHieght(1.h),
                         const RecentTasksSection(),

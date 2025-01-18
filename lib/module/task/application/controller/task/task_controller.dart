@@ -1541,7 +1541,10 @@ class CreateTaskController extends GetxController {
     isLoading.value = true;
     isSyncing.value = false;
     fetchSingleTaskError.value = false;
-    singleTask.value = GetTaskResponce();
+    if (singleTask.value.id != singleTaskModel.taskId) {
+      singleTask.value = GetTaskResponce();
+    }
+
     fetchSingleTaskError.value = false;
 
     // Fetch the task details from local storage before making a network call

@@ -9,7 +9,6 @@ import 'package:bizkit/module/task/domain/model/chat/poll/poll_answer.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/vote_poll.dart';
 import 'package:bizkit/utils/animations/custom_linear_progress_bar.dart';
 import 'package:bizkit/utils/clipper/chat_clipper.dart';
-import 'package:bizkit/utils/clipper/chat_pol_clipper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
@@ -229,7 +228,9 @@ class _PollContainerChatState extends State<PollContainerChat> {
                                         child: GestureDetector(
                                           behavior: HitTestBehavior.translucent,
                                           onTap: () {
-                                            markUnMarkAnswer(answer);
+                                            if (!selected) {
+                                              markUnMarkAnswer(answer);
+                                            }
                                           },
                                           child: Container(
                                             padding: EdgeInsets.zero,
@@ -347,10 +348,12 @@ class _PollContainerChatState extends State<PollContainerChat> {
                               Align(
                                 child: GestureDetector(
                                   onTap: () {
-                                    controller.pollDetail.value = message;
-                                    GoRouter.of(context).pushNamed(
-                                      Routes.taskChatPollDetail,
-                                    );
+                                    if (!selected) {
+                                      controller.pollDetail.value = message;
+                                      GoRouter.of(context).pushNamed(
+                                        Routes.taskChatPollDetail,
+                                      );
+                                    }
                                   },
                                   child: Text(
                                     'SEE VOTES',
