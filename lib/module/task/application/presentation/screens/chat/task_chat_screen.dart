@@ -8,13 +8,11 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/widgets
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/preview_container_chat.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_infinite_marquee/flutter_infinite_marquee.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:text_scroll/text_scroll.dart';
 
 class ScreenTaskChat extends StatelessWidget {
   const ScreenTaskChat({
