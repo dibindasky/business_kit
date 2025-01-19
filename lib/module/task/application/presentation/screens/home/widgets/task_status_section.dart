@@ -65,6 +65,9 @@ class TaskStatusSection extends StatelessWidget {
               onTap: () {
                 if (internetConnectinController.isConnectedToInternet.value) {
                   GoRouter.of(context).pushNamed(Routes.addTask);
+                  taskController.titleTaskController.clear();
+                  taskController.deadlineDateForTaskCreation.value = '';
+                  taskController.descriptionTaskController.clear();
                   // taskController.tags.clear();
                   // taskController.subTasks.clear();
                   // taskController.clearSelectedFiles();

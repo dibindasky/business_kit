@@ -80,41 +80,49 @@ class CurrentLocationCard extends StatelessWidget {
                                           color:
                                               sender ? Colors.white : kblack),
                                     ),
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: 3.h, horizontal: 3.h),
-                                decoration: BoxDecoration(
-                                    borderRadius: kBorderRadius5,
-                                    color: sender
-                                        ? kwhite.withOpacity(0.2)
-                                        : kgrey.withOpacity(0.1)),
-                                child: Text(
-                                  message.place ?? '',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                          color: sender ? kwhite : kblack),
-                                ),
-                              ),
-                              GestureDetector(
-                                  onTap: () {
-                                    if (!selected) {
-                                      controller.launchMapCurrentLocation(
-                                          context,
-                                          message.location ?? [0.0, 0.0]);
-                                    }
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Center(
-                                      child: CircleAvatar(
-                                        radius: 25.h,
-                                        backgroundImage:
-                                            const AssetImage(mapMarker),
+                              Row(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      if (!selected) {
+                                        controller.launchMapCurrentLocation(
+                                            context,
+                                            message.location ?? [0.0, 0.0]);
+                                      }
+                                    },
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(8.0),
+                                      child: Center(
+                                        child: CircleAvatar(
+                                          // radius: 25.h,
+                                          backgroundImage:
+                                              AssetImage(mapMarker),
+                                        ),
                                       ),
                                     ),
-                                  )),
+                                  ),
+                                  Expanded(
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: 3.h, horizontal: 3.h),
+                                      decoration: BoxDecoration(
+                                          borderRadius: kBorderRadius5,
+                                          color: sender
+                                              ? kwhite.withOpacity(0.2)
+                                              : kgrey.withOpacity(0.1)),
+                                      child: Text(
+                                        message.place ?? '',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(
+                                                color:
+                                                    sender ? kwhite : kblack),
+                                      ),
+                                    ),
+                                  ),adjustWidth(5)
+                                ],
+                              ),
                               GestureDetector(
                                 onTap: () {
                                   if (!selected) {
@@ -123,7 +131,7 @@ class CurrentLocationCard extends StatelessWidget {
                                   }
                                 },
                                 child: Container(
-                                  width: double.infinity,
+                                  // width: double.infinity,
                                   margin: EdgeInsets.symmetric(
                                       vertical: 3.h, horizontal: 3.h),
                                   padding: EdgeInsets.symmetric(
@@ -135,7 +143,7 @@ class CurrentLocationCard extends StatelessWidget {
                                           : kgrey.withOpacity(0.1)),
                                   child: Center(
                                       child: Text(
-                                    'View Location',
+                                    'View Map',
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall

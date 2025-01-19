@@ -49,6 +49,7 @@ class TotalTasksScreen extends StatelessWidget {
         context: context,
         position: position,
         items: [
+          // All task
           PopupMenuItem(
             child: CustomPopupMenuItem(
               text: 'All Tasks',
@@ -70,6 +71,7 @@ class TotalTasksScreen extends StatelessWidget {
               },
             ),
           ),
+          // self to self
           PopupMenuItem(
             child: CustomPopupMenuItem(
               text: 'Self to Self',
@@ -91,6 +93,7 @@ class TotalTasksScreen extends StatelessWidget {
               },
             ),
           ),
+          // self to others
           PopupMenuItem(
             child: CustomPopupMenuItem(
               text: 'Self to others',
@@ -112,6 +115,7 @@ class TotalTasksScreen extends StatelessWidget {
               },
             ),
           ),
+          // others to self
           PopupMenuItem(
             child: CustomPopupMenuItem(
               text: 'Others to self',
@@ -134,6 +138,7 @@ class TotalTasksScreen extends StatelessWidget {
             ),
           ),
           if (fromHeirarachy == false)
+            // completed task
             PopupMenuItem(
               child: CustomPopupMenuItem(
                 text: 'Completed Tasks',
@@ -145,6 +150,7 @@ class TotalTasksScreen extends StatelessWidget {
               ),
             ),
           if (fromHeirarachy == false)
+            // killed task
             PopupMenuItem(
               child: CustomPopupMenuItem(
                 text: 'Killed Tasks',
@@ -208,16 +214,12 @@ class TotalTasksScreen extends StatelessWidget {
                   )
                 ],
               ),
-              Obx(
-                () => Visibility(
-                  visible:
-                      taskController.pinnedTasksFilterByTypeLoading.value ||
-                              taskController.allPinnedTasks.isEmpty ||
-                              fromHeirarachy == true
-                          ? false
-                          : true,
-                  child: PinnedTasksSection(taskController: taskController),
-                ),
+              Visibility(
+                visible:
+                    // taskController.pinnedTasksFilterByTypeLoading.value ||
+                    //         taskController.allPinnedTasks.isEmpty ||
+                    fromHeirarachy == true ? false : true,
+                child: PinnedTasksSection(taskController: taskController),
               ),
               Expanded(
                 child: Obx(
@@ -294,7 +296,8 @@ class TotalTasksScreen extends StatelessWidget {
                                 homeController.taskCategory.value !=
                                     'Killed Tasks') {
                               taskController.filterByType();
-                              taskController.filterPinnedTasksByType();
+                              taskController.filterPinnedTasksByType(
+                                  refresh: true);
                             }
                           }
                         },
@@ -308,7 +311,7 @@ class TotalTasksScreen extends StatelessWidget {
                           } else if (homeController.taskCategory.value ==
                               'Completed Tasks') {
                             taskController.fetchAllCompletedTasks();
-                          } else if (homeController.taskCategory.value !=
+                          } else if (homeController.taskCategory.value ==
                               'Killed Tasks') {
                             taskController.fetchAllKilledTasks();
                           } else {
@@ -316,8 +319,10 @@ class TotalTasksScreen extends StatelessWidget {
                                     'Completed Tasks' ||
                                 homeController.taskCategory.value !=
                                     'Killed Tasks') {
+                                      print('filete type refresh call -----------------------------------------');
                               taskController.filterByType();
-                              taskController.filterPinnedTasksByType();
+                              taskController.filterPinnedTasksByType(
+                                  refresh: true);
                             }
                           }
                         },

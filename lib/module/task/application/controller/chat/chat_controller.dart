@@ -789,12 +789,12 @@ class ChatController extends GetxController {
       Map<String, dynamic>? message}) async {
     try {
       if (message != null) {
-        print('message in add to channel => ${message}');
+        log('message in add to channel => ${message}');
         await _addMessageToListByCheckingType(
           decodedMessage: message,
           uid: _uid,
           doAnimate: false,
-          fromSend: false,
+          fromSend: true,
         );
         data['local_id'] = message['local_id'];
       }
@@ -1019,7 +1019,8 @@ class ChatController extends GetxController {
       update(['chat']);
     }
     downloadingMessagesFilesId.remove(messageId);
-    await taskChatLocalService.insertOrUpdateMessage(message: message);
+    await taskChatLocalService.updateFileMessageDownloadPath(
+        fileMessage: message.file!);
   }
 
   /// clear image form selected list

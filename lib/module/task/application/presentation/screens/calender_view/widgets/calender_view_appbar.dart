@@ -5,6 +5,7 @@ import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/caleder_view/calender_view.dart';
 import 'package:bizkit/module/task/application/controller/folder/folder_controller.dart';
+import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/calender_view/folder/create_new_folder.dart';
 import 'package:bizkit/module/task/domain/model/folders/inner_folder/merge_inner_folder_model/merge_inner_folder_model.dart';
 import 'package:bizkit/module/task/domain/model/folders/merge_folder_model/merge_folder_model.dart';
@@ -28,6 +29,7 @@ class TaskCalenderViewAppBar extends StatelessWidget {
     final controller = Get.find<TaskCalenderViewController>();
     final internetConnectinController =
         Get.find<InternetConnectionController>();
+    final taskController = Get.find<CreateTaskController>();
     return Container(
       padding: EdgeInsets.only(left: 10.h),
       width: double.infinity,
@@ -57,6 +59,9 @@ class TaskCalenderViewAppBar extends StatelessWidget {
               } else {
                 if (internetConnectinController.isConnectedToInternet.value) {
                   GoRouter.of(context).pushNamed(Routes.addTask);
+                  taskController.titleTaskController.clear();
+                  taskController.deadlineDateForTaskCreation.value = '';
+                  taskController.descriptionTaskController.clear();
                 } else {
                   showCustomToast(
                       message:
