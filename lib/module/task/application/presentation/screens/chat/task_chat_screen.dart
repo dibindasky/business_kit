@@ -218,69 +218,72 @@ class MessageSelectedAppbar extends StatelessWidget {
                     ),
                   ),
                   adjustWidth(10.w),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        taskTitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(fontSize: 15),
-                      ),
-                      Obx(() => chatController.messageLoadedLoading.value
-                          ? Flash(
-                              animate: true,
-                              infinite: true,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  // Rotating Sync icon using TweenAnimationBuilder
-                                  TweenAnimationBuilder(
-                                    tween: Tween<double>(
-                                        begin: 0, end: 2 * math.pi),
-                                    duration: const Duration(seconds: 1),
-                                    builder: (context, double angle, child) {
-                                      return Transform.rotate(
-                                        angle: angle,
-                                        child: const Icon(
-                                          Icons.sync,
-                                          size: 15,
-                                        ),
-                                      );
-                                    },
-                                    onEnd: () {},
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text('Syncing ...',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall),
-                                ],
-                              ),
-                            )
-                          : SizedBox(
-                              height: 20,
-                              // width: 50.w,
-                              child: FadeIn(
+                  Flexible(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          taskTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 15),
+                        ),
+                        Obx(() => chatController.messageLoadedLoading.value
+                            ? Flash(
                                 animate: true,
-                                child: Text(
-                                  overflow: TextOverflow.ellipsis,
-                                  chatController.chatOnlineUsers
-                                      .map((user) => user.name ?? '')
-                                      .join(
-                                        ' | ',
-                                      ),
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
+                                infinite: true,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    // Rotating Sync icon using TweenAnimationBuilder
+                                    TweenAnimationBuilder(
+                                      tween: Tween<double>(
+                                          begin: 0, end: 2 * math.pi),
+                                      duration: const Duration(seconds: 1),
+                                      builder: (context, double angle, child) {
+                                        return Transform.rotate(
+                                          angle: angle,
+                                          child: const Icon(
+                                            Icons.sync,
+                                            size: 15,
+                                          ),
+                                        );
+                                      },
+                                      onEnd: () {},
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text('Connecting ...',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall),
+                                  ],
                                 ),
-                              ),
-                            ))
-                    ],
+                              )
+                            : SizedBox(
+                                height: 20,
+                                // width: 50.w,
+                                child: FadeIn(
+                                  animate: true,
+                                  child: Text(
+                                    overflow: TextOverflow.ellipsis,
+                                    chatController.chatOnlineUsers
+                                        .map((user) => user.name ?? '')
+                                        .join(
+                                          ' | ',
+                                        ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                ),
+                              ))
+                      ],
+                    ),
                   ),
                 ],
               ),

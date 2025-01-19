@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/create_task/pop_up/add_participant_pop_up.dart';
@@ -30,10 +29,6 @@ class ScreenAddTask extends StatelessWidget {
 
   final bool edit;
 
-  final TextEditingController titleController = TextEditingController();
-  final TextEditingController descriptionController = TextEditingController();
-  final TextEditingController taskHeadController = TextEditingController();
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final internetConnectinController = Get.find<InternetConnectionController>();
 
   @override
@@ -58,7 +53,7 @@ class ScreenAddTask extends StatelessWidget {
                     padding:
                         EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
                     child: Form(
-                      key: _formKey,
+                      key: controller.createTaskFormKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -70,10 +65,10 @@ class ScreenAddTask extends StatelessWidget {
                                   controller.tags.clear();
                                   controller.subTasks.clear();
                                   controller.clearSelectedFiles();
-                                  titleController.clear();
+                                  controller.titleTaskController.clear();
                                   controller.deadlineDateForTaskCreation.value =
                                       '';
-                                  descriptionController.clear();
+                                  controller.descriptionTaskController.clear();
                                   controller.userslistNew.clear();
                                 },
                                 child: CircleAvatar(
@@ -110,13 +105,13 @@ class ScreenAddTask extends StatelessWidget {
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
                             hintText: 'Title',
-                            controller: titleController,
+                            controller: controller.titleTaskController,
                             validator: (value) {
                               if (value!.isEmpty) {
                                 return 'Title is required';
                               }
-                              if (value.length < 4) {
-                                return 'Title have minimum 4 charecters';
+                              if (value.length < 3) {
+                                return 'Title have minimum 3 charecters';
                               }
                               return null;
                             },
@@ -135,7 +130,7 @@ class ScreenAddTask extends StatelessWidget {
                             maxLines: 5,
                             hintText: 'Description',
                             textCapitalization: TextCapitalization.sentences,
-                            controller: descriptionController,
+                            controller: controller.descriptionTaskController,
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
                           ),
@@ -263,15 +258,15 @@ class ScreenAddTask extends StatelessWidget {
   }
 
   void createNewTask(CreateTaskController controller, BuildContext context) {
-    if (_formKey.currentState!.validate()) {
+    if (controller.createTaskFormKey.currentState!.validate()) {
       var attachments =
           controller.convertFilesToAttachments(controller.selectedFiles);
 
       controller.createNewTask(
         context: context,
         task: TaskModel(
-          title: titleController.text,
-          description: descriptionController.text,
+          title: controller.titleTaskController.text,
+          description: controller.descriptionTaskController.text,
           deadLine: controller.deadlineDateForTaskCreation.value.isNotEmpty
               ? controller.deadlineDateForTaskCreation.value
               : '',

@@ -68,7 +68,8 @@ class VoiceMessage {
       'read_by_all': readByAll,
       'current_uid': currentUid,
       'is_load_more': isLoadMore,
-      'local_id': localId
+      'local_id': localId,
+      'sender': sender
     };
   }
 

@@ -547,7 +547,6 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${FileMessage.colTimestamp} = ?,
         ${FileMessage.colFile} = ?,
         ${FileMessage.colFileType} = ?,
-        ${FileMessage.colFilePath} = ?,
         ${FileMessage.colReadByAll} = ?,
         ${FileMessage.colSender} = ?,
         ${FileMessage.colMessageId} = ?,
@@ -566,11 +565,44 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         fileMessage.timestamp ?? '',
         fileMessage.file ?? '',
         fileMessage.fileType ?? '',
-        fileMessage.filePath ?? '',
+        // fileMessage.filePath ?? '',
         (fileMessage.readByAll ?? false) ? 1 : 0,
         fileMessage.sender ? 1 : 0,
         fileMessage.messageId ?? '',
         fileMessage.currentUid ?? '',
+        fileMessage.messageId ?? '',
+        fileMessage.localId ?? '',
+      ]);
+    } catch (e) {
+      log('updateFileMessage exception => ${e.toString()}');
+      return null;
+    }
+  }
+
+  /// update [FileMessage] download patah
+  @override
+  Future<int?> updateFileMessageDownloadPath(
+      {required FileMessage fileMessage}) async {
+    try {
+      const String query = '''
+      UPDATE ${TaskSql.taskMessagefile} 
+      SET
+        ${FileMessage.colMessageType} = ?,
+        ${FileMessage.colMessage} = ?,
+        ${FileMessage.colFile} = ?,
+        ${FileMessage.colFileType} = ?,
+        ${FileMessage.colFilePath} = ?
+      WHERE
+        (${FileMessage.colMessageId} = ? AND ${FileMessage.colMessageId} != '')
+        OR
+        (${FileMessage.colLocalId} = ? AND ${FileMessage.colLocalId} != '')    
+    ''';
+      return await localService.rawUpdate(query, [
+        fileMessage.messageType ?? '',
+        fileMessage.message ?? '',
+        fileMessage.file ?? '',
+        fileMessage.fileType ?? '',
+        fileMessage.filePath ?? '',
         fileMessage.messageId ?? '',
         fileMessage.localId ?? '',
       ]);

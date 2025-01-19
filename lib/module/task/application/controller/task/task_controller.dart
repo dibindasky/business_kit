@@ -90,6 +90,11 @@ class CreateTaskController extends GetxController {
   final ScrollController quickTasksScrollController =
       ScrollController(); // Scroll controller for quick tasks
 
+  final TextEditingController titleTaskController = TextEditingController();
+  final TextEditingController descriptionTaskController = TextEditingController();
+  final TextEditingController taskHeadController = TextEditingController();
+  final GlobalKey<FormState> createTaskFormKey = GlobalKey<FormState>();
+
 // Stores selected task type for task creation
   Rx<TaskType> createTaskTupe = TaskType.official.obs;
 
@@ -362,7 +367,6 @@ class CreateTaskController extends GetxController {
 
   /// Task Local instance for Sql interactions
   // final TaskLocalRepo taskLocalService = TaskLocalService();
-
   final TaskLocalService taskLocalService = TaskLocalService();
   final UsersHistoryLocalService usersHistoryLocalService =
       UsersHistoryLocalService();
@@ -820,12 +824,17 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         log('${success.message}');
-        Get.find<TaskHomeScreenController>().fetchRecentTasks();
+        final taskHomeController = Get.find<TaskHomeScreenController>();
         showCustomToast(
           message: 'Task completed successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
+        taskLocalService.deleteRecentTaskFromLocalStorage();
+        taskHomeController.selfieTasks
+            .removeWhere((e) => e.taskId == completedTaskModel.taskId);
+        taskHomeController.toOthersTasks
+            .removeWhere((e) => e.taskId == completedTaskModel.taskId);
         GoRouter.of(context).pop();
         isLoading.value = false;
       },
@@ -1230,6 +1239,7 @@ class CreateTaskController extends GetxController {
     filterByTypeLoading.value = true;
     typeTasksPageNumber = 1;
     typeTasks.value = [];
+    print('filter by type => ${taskType.value}');
     final result = await taskService.filterByType(
       filterByType: FilterByTypeModel(
         page: typeTasksPageNumber,
@@ -1280,7 +1290,7 @@ class CreateTaskController extends GetxController {
   }
 
   // Filters pinned tasks by type using the provided model
-  void filterPinnedTasksByType({bool pinn = false}) async {
+  void filterPinnedTasksByType({bool pinn = false,bool refresh = false}) async {
     pinnedTasksFilterByTypeLoading.value = true;
     pinnedTasksPageNumber = 1;
     allPinnedTasks.value = [];
@@ -1800,12 +1810,17 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         log("${success.message}");
-
+        final taskHomeController = Get.find<TaskHomeScreenController>();
         showCustomToast(
           message: 'Killed task successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
+        taskLocalService.deleteRecentTaskFromLocalStorage();
+        taskHomeController.selfieTasks
+            .removeWhere((e) => e.taskId == killAtaskModel.taskId);
+        taskHomeController.toOthersTasks
+            .removeWhere((e) => e.taskId == killAtaskModel.taskId);
         GoRouter.of(context).pop();
         isLoading.value = false;
       },
@@ -1837,6 +1852,7 @@ class CreateTaskController extends GetxController {
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
+        Get.find<TaskHomeScreenController>().fetchRecentTasks();
         GoRouter.of(context).pop();
         isLoading.value = false;
       },
