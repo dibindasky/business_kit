@@ -228,7 +228,7 @@ class ScreenAddTask extends StatelessWidget {
                                     textColr: kwhite,
                                     color: neonNewLinearGradient,
                                     width: 300.w,
-                                    text: edit ? 'Edit Task' : 'Create Task',
+                                    text: edit ? 'Save Changes' : 'Create Task',
                                     onTap: () {
                                       if (internetConnectinController
                                           .isConnectedToInternet.value) {

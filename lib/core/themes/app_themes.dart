@@ -1,6 +1,7 @@
 import 'package:bizkit/core/themes/bottom_sheet_themes.dart';
 import 'package:bizkit/core/themes/text_field_theme.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bottom_bar_matu/components/colors.dart';
 import 'package:flutter/material.dart';
 
 class AppThemes {
@@ -32,6 +33,7 @@ class AppThemes {
           titleMedium: TextStyle(
               fontSize: 15, color: kblack, fontWeight: FontWeight.w500),
           titleSmall: TextStyle(fontSize: 13, color: kblack)),
+          switchTheme: SwitchThemeData(thumbColor: WidgetStateProperty.all(kblack )),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: kblack,
         refreshBackgroundColor: kblack,

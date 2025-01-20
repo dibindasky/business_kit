@@ -265,7 +265,6 @@ class _PollDetailAnswerTileState extends State<PollDetailAnswerTile> {
                       children: [
                         Card(
                           elevation: 0,
-                          // color: kneon.withOpacity(0.1),
                           child: Container(
                             height: 100.h,
                             margin: EdgeInsets.symmetric(horizontal: 20.w),
@@ -274,42 +273,45 @@ class _PollDetailAnswerTileState extends State<PollDetailAnswerTile> {
                             width: double.infinity,
                             decoration:
                                 BoxDecoration(borderRadius: kBorderRadius10),
-                            child: Column(children: [
-                              Expanded(
-                                child: SingleChildScrollView(
-                                  child: Text(
-                                    pollAnswer?.supporters?[selectedIndex]
-                                            .reason ??
-                                        '',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall
-                                        ?.copyWith(fontSize: 13),
-                                  ),
-                                ),
-                              )
-                            ]),
                           ),
                         ),
+                        // Center the text
+                        Align(
+                          alignment:
+                              Alignment.center, // Ensures text is centered
+                          child: Text(
+                            pollAnswer?.supporters?[selectedIndex].reason ?? '',
+                            textAlign: TextAlign
+                                .center, // Makes the text align centrally
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(fontSize: 13),
+                          ),
+                        ),
+                        // Left Arrow
                         ArrowMarkIndexChange(
-                            alignment: Alignment.centerLeft,
-                            left: true,
-                            onTap: () {
-                              if (selectedIndex > 0) {
-                                selectedIndex--;
-                                setState(() {});
-                              }
-                            }),
+                          alignment: Alignment.centerLeft,
+                          left: true,
+                          onTap: () {
+                            if (selectedIndex > 0) {
+                              selectedIndex--;
+                              setState(() {});
+                            }
+                          },
+                        ),
+                        // Right Arrow
                         ArrowMarkIndexChange(
-                            alignment: Alignment.centerRight,
-                            left: false,
-                            onTap: () {
-                              if (selectedIndex <
-                                  (pollAnswer?.supporters?.length ?? 0) - 1) {
-                                selectedIndex++;
-                                setState(() {});
-                              }
-                            })
+                          alignment: Alignment.centerRight,
+                          left: false,
+                          onTap: () {
+                            if (selectedIndex <
+                                (pollAnswer?.supporters?.length ?? 0) - 1) {
+                              selectedIndex++;
+                              setState(() {});
+                            }
+                          },
+                        ),
                       ],
                     ),
                   ),
