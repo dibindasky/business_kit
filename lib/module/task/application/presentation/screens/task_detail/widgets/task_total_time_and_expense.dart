@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 class TaskTotalTimeAndExpenseView extends StatelessWidget {
   const TaskTotalTimeAndExpenseView({
@@ -184,7 +185,14 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                             )
                                           : FittedBox(
                                               child: Text(
-                                                '₹${taskController.singleTask.value.totalExpense ?? 0}',
+                                                NumberFormat.currency(
+                                                        locale: "en_IN",
+                                                        symbol: "₹")
+                                                    .format(taskController
+                                                            .singleTask
+                                                            .value
+                                                            .totalExpense ??
+                                                        0),
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .displaySmall,
@@ -283,7 +291,12 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                       ),
                                       adjustWidth(6.w),
                                       Text(
-                                        '₹ ${taskController.taskExpenseAndTime[index].totalExpense ?? 0}',
+                                        NumberFormat.currency(
+                                                locale: "en_IN", symbol: "₹")
+                                            .format(taskController
+                                                    .taskExpenseAndTime[index]
+                                                    .totalExpense ??
+                                                0),
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall
@@ -355,7 +368,16 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                                               ),
                                                               kHeight5,
                                                               Text(
-                                                                "₹ ${(taskController.taskExpenseAndTime[index].details?[detailIndex].expense ?? 0)}",
+                                                                NumberFormat.currency(
+                                                                        locale:
+                                                                            "en_IN",
+                                                                        symbol:
+                                                                            "₹")
+                                                                    .format(taskController
+                                                                            .taskExpenseAndTime[index]
+                                                                            .details?[detailIndex]
+                                                                            .expense ??
+                                                                        0),
                                                                 style: Theme.of(
                                                                         context)
                                                                     .textTheme
