@@ -391,8 +391,14 @@ class CreateTaskController extends GetxController {
   RxBool stausExpansionTileTap = false.obs;
   RxString statusValue = ''.obs;
 
+  bool channelConnected = false;
+
   void connectChannel({required String taskId}) async {
     try {
+      if (channelConnected && taskId == singleTask.value.id) return;
+      if (channelConnected) {
+        disConnectChannel();
+      }
       final token = await SecureStorage.getToken();
       final accessToken = token.accessToken ?? '';
       webSocketService = WebSocketService(
@@ -400,13 +406,16 @@ class CreateTaskController extends GetxController {
       webSocketService.connect(
         headers: {'Authorization': 'Bearer $accessToken'},
         listener: (data) {
+          channelConnected = true;
           final decodedData =
               jsonDecode(data as String) as Map<String, dynamic>;
           switch (decodedData['message_type']) {
             case 'task_update':
+              bool? isOwned = singleTask.value.isOwned;
               singleTask.value = GetTaskResponce.fromJson(
-                  (decodedData['task'] as Map<String, dynamic>?) ?? {},
-                  uid: token.uid);
+                      (decodedData['task'] as Map<String, dynamic>?) ?? {},
+                      uid: token.uid)
+                  .copyWith(isOwned: isOwned);
               taskLocalService
                   .addTaskFullDetailsToLocalStorageIfNotPresentInStorage(
                       taskModel: singleTask.value);
@@ -416,14 +425,15 @@ class CreateTaskController extends GetxController {
         },
         onErrors: (error) {},
         onDones: () {
+          channelConnected = false;
           if (webSocketService.channel?.closeCode != null) {
             log('Connection closed with code: ${webSocketService.channel?.closeCode}');
           }
         },
       );
-      // log('TASK NOTIFICATION CONNECTED', name: 'TASK NOTIFICATION');
     } catch (e) {
       log('Failed to connect: $e');
+      channelConnected = false;
     }
   }
 
@@ -432,6 +442,7 @@ class CreateTaskController extends GetxController {
     try {
       webSocketService.disconnect();
       // channel.sink.close(status.goingAway);
+      channelConnected = false;
     } catch (e) {
       log('Channel close error =>$e');
     }
@@ -526,9 +537,10 @@ class CreateTaskController extends GetxController {
     } else {
       selectedAttachmentsDatas.clear();
       selectedAttachment.value = false;
-      fetchSingleTask(
-          singleTaskModel:
-              GetSingleTaskModel(taskId: singleTask.value.id ?? ''));
+      updateTaskDetailRealTime();
+      // fetchSingleTask(
+      //     singleTaskModel:
+      //         GetSingleTaskModel(taskId: singleTask.value.id ?? ''));
       showSnackbar(context,
           message: 'This task not owned by you', backgroundColor: Colors.red);
     }
@@ -864,7 +876,7 @@ class CreateTaskController extends GetxController {
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
         Navigator.of(context).pop();
-        fetchSingleTask(singleTaskModel: GetSingleTaskModel(taskId: taskId));
+        // fetchSingleTask(singleTaskModel: GetSingleTaskModel(taskId: taskId));
       },
     );
   }
@@ -902,6 +914,7 @@ class CreateTaskController extends GetxController {
         taskHomeController.toOthersTasks
             .removeWhere((e) => e.taskId == completedTaskModel.taskId);
         GoRouter.of(context).pop();
+        updateTaskDetailRealTime();
         isLoading.value = false;
       },
     );
@@ -1795,7 +1808,7 @@ class CreateTaskController extends GetxController {
               .toList(),
         );
         // fetchSingleTask(singleTaskModel: GetSingleTaskModel(taskId: taskId));
-
+        updateTaskDetailRealTime();
         showCustomToast(
           message: 'Subtask deleted successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
@@ -1840,6 +1853,7 @@ class CreateTaskController extends GetxController {
             return sub;
           }).toList(),
         );
+        updateTaskDetailRealTime();
         showCustomToast(
           message: 'Subtask edited successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
@@ -1964,6 +1978,7 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         log("${success.message}");
+        updateTaskDetailRealTime();
         isLoading.value = false;
       },
     );
@@ -1984,6 +1999,7 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         log("${success.message}");
+        updateTaskDetailRealTime();
         isLoading.value = false;
       },
     );
@@ -2067,7 +2083,7 @@ class CreateTaskController extends GetxController {
         //         GetSingleTaskModel(taskId: completedSubTask.taskId));
 
         subTaskLoading.value = false;
-
+        updateTaskDetailRealTime();
         showCustomToast(
           message: 'Subtask completed successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
@@ -2562,6 +2578,7 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         Navigator.of(context).pop(context);
+        updateTaskDetailRealTime();
         showCustomToast(
           message: 'Next action date updated successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,

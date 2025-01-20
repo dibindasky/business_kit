@@ -338,7 +338,8 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Participants',
+                                  Text(
+                                      'Participants (${task.assignedToDetails?.length})',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall
@@ -537,19 +538,19 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        ((taskController.singleTask.value.status
-                                                    .replaceAll(' ', ''))
-                                                .isEmpty)
-                                            ? '0%'
-                                            : '${taskController.singleTask.value.status}%',
-                                       style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      overflow: TextOverflow.ellipsis,
-                                    )
-                                      ),
+                                          ((taskController
+                                                      .singleTask.value.status
+                                                      .replaceAll(' ', ''))
+                                                  .isEmpty)
+                                              ? '0%'
+                                              : '${taskController.singleTask.value.status}%',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                overflow: TextOverflow.ellipsis,
+                                              )),
                                       // Text(
                                       //   DateTimeFormater.formatDateOnly(
                                       //       task.createdAt ?? 'No createdAt'),
@@ -730,7 +731,9 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                     else
                                       FittedBox(
                                         child: Text(
-                                         NumberFormat.currency(locale: "en_IN", symbol: "₹").format(task.totalExpense ?? 0),
+                                          NumberFormat.currency(
+                                                  locale: "en_IN", symbol: "₹")
+                                              .format(task.totalExpense ?? 0),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall

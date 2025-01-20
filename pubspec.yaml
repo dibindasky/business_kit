@@ -130,6 +130,7 @@ flutter:
   # - all new items
     - asset/module/module_manager/
     - asset/module/bizcard/
+    - asset/module/task/
     
     
 
