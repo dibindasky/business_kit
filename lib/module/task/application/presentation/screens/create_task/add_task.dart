@@ -190,7 +190,7 @@ class ScreenAddTask extends StatelessWidget {
                               runSpacing: 10.h,
                               children: participants
                                   .map((participant) => Chip(
-                                        deleteIconColor: kred,
+                                        deleteIconColor: kblack,
                                         side: const BorderSide(color: kneon),
                                         label: Text(
                                           participant.name ?? '',

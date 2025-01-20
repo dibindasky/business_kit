@@ -5,7 +5,6 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/file_me
 import 'package:bizkit/module/task/application/presentation/screens/chat/poll/chat_poll_container.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/time_expence/time_expence_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/voice/voice_card.dart';
-import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/deleted_message_container.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -14,6 +13,7 @@ import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 class ChatListView extends StatelessWidget {
   const ChatListView({
@@ -30,29 +30,33 @@ class ChatListView extends StatelessWidget {
         id: 'chat',
         builder: (controller) {
           if (controller.noMessage.value) {
-            return Align(
+            return SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    height: 300,
+                  SizedBox(
+                    height: khieght * 0.6,
                     width: double.infinity,
-                    // child: Column(
-                    //   children: [
-                    //     Image.asset('asset/module/task/chat_welcome_image.jpg'),
-                    //     Text('')
-                    //   ]
-                    // ),
-                    decoration: const BoxDecoration(
-                      // color: kred,
-                      image: DecorationImage(
-                        image: AssetImage(
-                            'asset/module/task/chat_welcome_image.jpg'),
-                      ),
+                    child: Lottie.asset('asset/module/task/chat_empty.json',
+                        repeat: false, fit: BoxFit.contain, height: 10.h),
+                  ),
+                  adjustHieght(20.h),
+                  Text(
+                    'Welcome to the Conversation!',
+                    style: Theme.of(context).textTheme.displayMedium,
+                  ),
+                  adjustHieght(8.h),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Text(
+                      'Start your discussion, share files, or collaborate with your team.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(color: kGreyNormal),
                     ),
                   ),
-                  Text('Welcome',
-                      style: Theme.of(context).textTheme.displaySmall)
                 ],
               ),
             );
@@ -178,7 +182,7 @@ class ChatListView extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 8),
                       child: AnimatedContainer(
-                        duration: Duration(milliseconds: 300),
+                        duration: const Duration(milliseconds: 300),
                         height: chatController.userTyping?.value.userId != null
                             ? 30
                             : 0,
@@ -212,7 +216,7 @@ class ChatListView extends StatelessWidget {
                                       ),
                                     ),
                                     kWidth10,
-                                    SizedBox(
+                                    const SizedBox(
                                         width: 30,
                                         height: 30,
                                         child: LoadingAnimation())
