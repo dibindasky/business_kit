@@ -73,6 +73,8 @@ class ChatController extends GetxController {
   /// socket connection loading
   RxBool connectionLoading = false.obs;
 
+  RxBool noMessage = false.obs;
+
   RxBool messageLoadedLoading = false.obs;
   RxBool errorMessageLoadedLoading = false.obs;
 
@@ -144,6 +146,7 @@ class ChatController extends GetxController {
     messageLoadedLoading.value = true;
     errorMessageLoadedLoading.value = false;
     loadMoreLoading.value = false;
+    noMessage.value = false;
     chatTaskId = taskId ?? '';
     chatScrollController.addListener(() {
       checkLoading();
@@ -238,6 +241,7 @@ class ChatController extends GetxController {
       bool fromSend = false}) async {
     switch (decodedMessage['message_type']) {
       case 'text':
+        noMessage.value = false;
         final m = TextMessage.fromJson(decodedMessage, uid: uid);
         final mess = Message(
             localId: decodedMessage['local_id'] as String?,
@@ -286,6 +290,7 @@ class ChatController extends GetxController {
         break;
 
       case 'file':
+        noMessage.value = false;
         final m = FileMessage.fromJson(decodedMessage, uid: uid);
         // if (!fromSend) {
         //   String? filePath = await pathProvider.downloadSaveToFileAndReturnPath(
@@ -340,6 +345,7 @@ class ChatController extends GetxController {
         break;
 
       case 'poll':
+        noMessage.value = false;
         final m = Poll.fromJson(decodedMessage, uid: uid);
         final mess = Message(
             localId: decodedMessage['local_id'] as String?,
@@ -386,6 +392,7 @@ class ChatController extends GetxController {
         break;
 
       case 'time_expense':
+        noMessage.value = false;
         Get.find<CreateTaskController>().fetchSingleTask(
             singleTaskModel: GetSingleTaskModel(taskId: chatTaskId));
         final m = TimeExpense.fromJson(decodedMessage, uid: uid);
@@ -434,6 +441,7 @@ class ChatController extends GetxController {
         break;
 
       case 'location':
+        noMessage.value = false;
         final m = CurrentLocationMessage.fromJson(decodedMessage, uid: uid);
         final mess = Message(
             localId: decodedMessage['local_id'] as String?,
@@ -480,6 +488,7 @@ class ChatController extends GetxController {
         break;
 
       case 'voice':
+        noMessage.value = false;
         final m = VoiceMessage.fromJson(decodedMessage, uid: uid);
         final mess = Message(
             localId: decodedMessage['local_id'] as String?,
@@ -706,6 +715,11 @@ class ChatController extends GetxController {
           }
         }
         break;
+
+      case 'no_messages':
+        noMessage.value = true;
+        break;
+
       default:
         // Handle unsupported message types if needed
         log('message type not found ${decodedMessage['message_type'] as String?}');
@@ -790,6 +804,7 @@ class ChatController extends GetxController {
     try {
       if (message != null) {
         log('message in add to channel => ${message}');
+        noMessage.value = false;
         await _addMessageToListByCheckingType(
           decodedMessage: message,
           uid: _uid,
