@@ -33,7 +33,24 @@ class AppThemes {
           titleMedium: TextStyle(
               fontSize: 15, color: kblack, fontWeight: FontWeight.w500),
           titleSmall: TextStyle(fontSize: 13, color: kblack)),
-          switchTheme: SwitchThemeData(thumbColor: WidgetStateProperty.all(kblack )),
+      switchTheme: SwitchThemeData(
+        thumbColor: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return kneon; // Thumb color when switch is ON
+          }
+          return Colors.grey; // Thumb color when switch is OFF
+        }),
+        trackColor: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return kneon
+                .withOpacity(0.5); // Track color when switch is ON
+          }
+          return Colors.grey.withOpacity(0.5); // Track color when switch is OFF
+        }),
+        trackOutlineWidth: MaterialStateProperty.all(1),
+        materialTapTargetSize:
+            MaterialTapTargetSize.shrinkWrap, // Reduces tap target size
+      ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: kblack,
         refreshBackgroundColor: kblack,

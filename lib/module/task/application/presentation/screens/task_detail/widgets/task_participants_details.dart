@@ -340,7 +340,8 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Participants',
+                                  Text(
+                                      'Participants (${task.assignedToDetails?.length})',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall
@@ -552,6 +553,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                       ),
+
                                       // Text(
                                       //   DateTimeFormater.formatDateOnly(
                                       //       task.createdAt ?? 'No createdAt'),
@@ -670,8 +672,9 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                     child: GestureDetector(
                       onTap: () {
                         if ((task.totalExpense != 0 &&
-                                task.totalExpense != null) &&
-                            (task.totalTime != 0 && task.totalTime != null)) {
+                                task.totalExpense != null)
+                                //  &&(task.totalTime != 0 && task.totalTime != null)
+                            ) {
                           GoRouter.of(context).pushNamed(
                             Routes.taskTotalTimeAndExpense,
                             extra: task.id ?? '',

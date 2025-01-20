@@ -167,6 +167,7 @@ class ScreenAddTask extends StatelessWidget {
                                   text: 'Assign to',
                                   suffixIcon: Icons.arrow_right,
                                   onTap: () {
+                                    controller.userslist.clear();
                                     controller.searchController.clear();
                                     showModalBottomSheet(
                                       constraints: BoxConstraints(

@@ -16,7 +16,7 @@ class TaskTypeRadioButtons extends StatelessWidget {
     final controller = Get.find<CreateTaskController>();
     return Obx(() {
       return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           CustomRadioButton(
               selected: controller.createTaskTupe.value == TaskType.official,
@@ -24,7 +24,7 @@ class TaskTypeRadioButtons extends StatelessWidget {
               onChanged: () {
                 controller.changeTaskType(TaskType.official);
               }),
-          kWidth10,
+          kWidth50,
           CustomRadioButton(
               selected: controller.createTaskTupe.value == TaskType.personal,
               text: 'Unofficial',
