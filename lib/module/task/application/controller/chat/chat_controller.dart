@@ -393,8 +393,7 @@ class ChatController extends GetxController {
 
       case 'time_expense':
         noMessage.value = false;
-        Get.find<CreateTaskController>().fetchSingleTask(
-            singleTaskModel: GetSingleTaskModel(taskId: chatTaskId));
+        Get.find<CreateTaskController>().updateTaskDetailRealTime();
         final m = TimeExpense.fromJson(decodedMessage, uid: uid);
         final mess = Message(
             localId: decodedMessage['local_id'] as String?,

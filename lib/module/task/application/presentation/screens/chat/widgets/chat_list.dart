@@ -29,6 +29,31 @@ class ChatListView extends StatelessWidget {
     return GetBuilder<ChatController>(
         id: 'chat',
         builder: (controller) {
+          if (controller.noMessage.value) {
+            return Align(
+              child: Column(
+                children: [
+                  Container(
+                    height: 300,
+                    width: double.infinity,
+                    // child: Column(
+                    //   children: [
+                    //     Image.asset('asset/module/task/chat_welcome_image.jpg'),
+                    //     Text('')
+                    //   ]
+                    // ),
+                    decoration: const BoxDecoration(
+                      // color: kred,
+                      image: DecorationImage(
+                        image: AssetImage('asset/module/task/chat_welcome_image.jpg'),
+                      ),
+                    ),
+                  ),
+                  Text('Welcome',style: Theme.of(context).textTheme.displaySmall)
+                ],
+              ),
+            );
+          }
           final length = chatController.messages.length +
               (chatController.loadMoreLoading.value ? 1 : 0);
           return SingleChildScrollView(
@@ -112,27 +137,30 @@ class ChatListView extends StatelessWidget {
                 ),
                 // text typing..
                 Obx(() => Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: AnimatedContainer(
-                    duration: Duration(milliseconds: 300),
-                    height: chatController.userTyping?.value.userId != null ?30:0,
-                    child: SizedBox(
-                          child:chatController.userTyping?.value.userId != null 
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      child: AnimatedContainer(
+                        duration: Duration(milliseconds: 300),
+                        height: chatController.userTyping?.value.userId != null
+                            ? 30
+                            : 0,
+                        child: SizedBox(
+                          child: chatController.userTyping?.value.userId != null
                               ? Row(
                                   children: [
                                     SizedBox(
                                       height: 30,
                                       width: 30,
                                       child: NetworkImageWithLoader(
-                                        chatController
-                                                .userTyping?.value.profilePicture ??
+                                        chatController.userTyping?.value
+                                                .profilePicture ??
                                             '',
                                         errorWidget: CircleAvatar(
-                                          radius: 16,
+                                            radius: 16,
                                             backgroundColor: kblack,
                                             child: Text(
-                                              chatController.userTyping?.value.name
-                                                          ?.isNotEmpty ==
+                                              chatController.userTyping?.value
+                                                          .name?.isNotEmpty ==
                                                       true
                                                   ? chatController
                                                       .userTyping!.value.name!
@@ -145,14 +173,17 @@ class ChatListView extends StatelessWidget {
                                             )),
                                       ),
                                     ),
-                                    kWidth10, 
-                                    SizedBox(width: 30,height: 30, child: LoadingAnimation())
+                                    kWidth10,
+                                    SizedBox(
+                                        width: 30,
+                                        height: 30,
+                                        child: LoadingAnimation())
                                   ],
                                 )
                               : null,
                         ),
-                  ),
-                ))
+                      ),
+                    ))
               ],
             ),
           );
