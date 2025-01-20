@@ -42,6 +42,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
               GestureDetector(
                 onTap: () {
                   GoRouter.of(context).pop(context);
+                  taskController.disConnectChannel();
                 },
                 child: CircleAvatar(
                   backgroundColor: Theme.of(context).colorScheme.onPrimary,

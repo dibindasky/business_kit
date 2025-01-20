@@ -86,23 +86,13 @@ TextStyle textThinerStyle1 = TextStyle(
 );
 
 LinearGradient neonShadeGradient = const LinearGradient(
-  colors: [
-      kneonShade2,
-    Color.fromARGB(255, 40, 121, 117),
-    Color.fromARGB(255, 40, 121, 117),
-    kneonShade2
-  ],
+  colors: [kneonShade2, kneonDark, kneonDark, kneonShade2],
   begin: Alignment.centerLeft,
   end: Alignment.centerRight,
 );
 
 LinearGradient neonNewLinearGradient = const LinearGradient(
-  colors: [
-    kneonShade2,
-    Color.fromARGB(255, 40, 121, 117),
-    Color.fromARGB(255, 40, 121, 117),
-    kneonShade2
-  ],
+  colors: [kneonShade2, kneonDark, kneonDark, kneonShade2],
   begin: Alignment.bottomLeft,
   end: Alignment.topRight,
 );
@@ -183,12 +173,12 @@ Color taskSpotLightColorChanger(String? date1, String? date2) {
     if ((part * 2) <= second) {
       return leaveBorderClr;
     } else if (part <= second) {
-      return neonShade;
+      return kneon;
     } else {
       return kblue;
     }
   } catch (e) {
-    log('Error calculating difference in hours: $e', name: 'TaskContainer');
+    // log('Error calculating difference in hours: $e', name: 'TaskContainer');
     return kneon;
   }
 }
