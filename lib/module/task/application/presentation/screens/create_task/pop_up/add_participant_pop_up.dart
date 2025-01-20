@@ -31,6 +31,8 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
   final taskController = Get.find<CreateTaskController>();
   final accessController = Get.find<AccessController>();
   final internetConnectinController = Get.find<InternetConnectionController>();
+  bool showClose = false;
+
   @override
   void initState() {
     tabController = TabController(
@@ -80,30 +82,21 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
           TaskTextField(
             onTapOutside: () => FocusScope.of(context).unfocus(),
             onChanged: (value) {
-              if (tabController.index == 0) {
-                taskController.recentlySearched(searchQuery: value);
-              } else if (tabController.index == 1) {
-                taskController.userSearchfilterType.value = 'all';
-                taskController.searchUsers(
-                  tabController.index,
-                );
-              } else {
-                taskController.userSearchfilterType.value = 'organization';
-                taskController.searchUsers(
-                  tabController.index,
-                );
-              }
+              searchMethod(value);
             },
             controller: taskController.searchController,
             hintText: 'Find your Participant',
             showBorder: true,
             fillColor: knill,
-            suffixIcon: IconButton(
-              onPressed: () {
-                FocusScope.of(context).unfocus();
-              },
-              icon: const Icon(Icons.search),
-            ),
+            suffixIcon: taskController.searchController.text.isEmpty
+                ? null
+                : IconButton(
+                    onPressed: () {
+                      taskController.searchController.clear();
+                      searchMethod('');
+                    },
+                    icon: const Icon(Icons.close),
+                  ),
           ),
           adjustHieght(10.h),
           TabBar(
@@ -569,5 +562,24 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
         ],
       ),
     );
+  }
+
+  void searchMethod(String value) {
+    if (tabController.index == 0) {
+      taskController.recentlySearched(searchQuery: value);
+    } else if (tabController.index == 1) {
+      taskController.userSearchfilterType.value = 'all';
+      taskController.searchUsers(
+        tabController.index,
+      );
+    } else {
+      taskController.userSearchfilterType.value = 'organization';
+      taskController.searchUsers(
+        tabController.index,
+      );
+    }
+    setState(() {
+      showClose = taskController.searchController.text.isNotEmpty;
+    });
   }
 }

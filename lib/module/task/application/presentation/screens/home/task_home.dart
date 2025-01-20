@@ -114,19 +114,7 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
                         adjustHieght(1.h),
                         const RecentTasksSection(),
                         adjustHieght(30.h),
-                        Obx(() {
-                          if (homeController.progresBarCounts.value.selfToSelf?.all != null ||
-                              homeController.progresBarCounts.value.othersToSelf
-                                      ?.all !=
-                                  null ||
-                              homeController.progresBarCounts.value.selfToOthers
-                                      ?.all !=
-                                  null) {
-                            return const GenerateReportButton();
-                          } else {
-                            return adjustHieght(60.h);
-                          }
-                        }),
+                        const GenerateReportButton(),
                         adjustHieght(60.h),
                       ],
                     ),

@@ -59,14 +59,22 @@ class TaskDetailTagsSection extends StatelessWidget {
                 );
               } else {
                 return Wrap(
-                  spacing: 8.w,
-                  runSpacing: 8.w,
-                  children: controller.singleTask.value.tags != null
-                      ? controller.singleTask.value.tags!.map((tag) {
-                          return TagChip(label: tag);
-                        }).toList()
-                      : [],
-                );
+                    spacing: 8.w,
+                    runSpacing: 8.w,
+                    children: List.generate(
+                      controller.singleTask.value.tags?.length ?? 0,
+                      (index) => FadeInUp(
+                          from: index * 30,
+                          child: TagChip(
+                              label: controller.singleTask.value.tags![index])),
+                    )
+
+                    // controller.singleTask.value.tags != null
+                    //     ? controller.singleTask.value.tags!.map((tag) {
+                    //         return FadeInUp(from: index*50,child: TagChip(label: tag));
+                    //       }).toList()
+                    //     : [],
+                    );
               }
             }),
           ],

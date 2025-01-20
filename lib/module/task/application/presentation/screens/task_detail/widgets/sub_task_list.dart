@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/create_task/pop_up/sub_task_creation.dart';
@@ -132,22 +133,25 @@ class TaskDetailSubtasksSection extends StatelessWidget {
                     itemBuilder: (context, index) {
                       final subTask =
                           controller.singleTask.value.subTask?[index];
-                      return GestureDetector(
-                        onTap: () {},
-                        child: SubTaskTileDetailPage(
-                            isKilled:
-                                controller.singleTask.value.isKilled ?? false,
-                            taskId: controller.singleTask.value.id,
-                            subTaskTitle: subTask?.title ?? '',
-                            subTaskDes: subTask?.description ?? '',
-                            subTaskId: subTask?.id ?? '',
-                            isCompleted:
-                                controller.singleTask.value.isCompleted ??
-                                    false,
-                            isSubTaskCompleted: subTask?.isCompleted,
-                            duration: subTask?.duration ?? '',
-                            isOwned:
-                                controller.singleTask.value.isOwned ?? false),
+                      return FadeInLeft(
+                        from: index * 30,
+                        child: GestureDetector(
+                          onTap: () {},
+                          child: SubTaskTileDetailPage(
+                              isKilled:
+                                  controller.singleTask.value.isKilled ?? false,
+                              taskId: controller.singleTask.value.id,
+                              subTaskTitle: subTask?.title ?? '',
+                              subTaskDes: subTask?.description ?? '',
+                              subTaskId: subTask?.id ?? '',
+                              isCompleted:
+                                  controller.singleTask.value.isCompleted ??
+                                      false,
+                              isSubTaskCompleted: subTask?.isCompleted,
+                              duration: subTask?.duration ?? '',
+                              isOwned:
+                                  controller.singleTask.value.isOwned ?? false),
+                        ),
                       );
                     },
                   ),

@@ -283,6 +283,9 @@ class CreateTaskController extends GetxController {
   RxBool fetchSingleTaskError =
       false.obs; // Boolean for tracking errors when fetching a single task
 
+  /// user has no access to the task
+  RxBool accessDeninedError = false.obs;
+
   final RxBool isSyncing = false.obs;
 // Loading states for various UI components
   RxBool isLoading = false.obs; // General loading state
@@ -416,6 +419,7 @@ class CreateTaskController extends GetxController {
                       (decodedData['task'] as Map<String, dynamic>?) ?? {},
                       uid: token.uid)
                   .copyWith(isOwned: isOwned);
+              checkUserAccess();
               taskLocalService
                   .addTaskFullDetailsToLocalStorageIfNotPresentInStorage(
                       taskModel: singleTask.value);
@@ -458,6 +462,23 @@ class CreateTaskController extends GetxController {
     }
   }
 
+  Future<bool> checkUserAccess() async {
+    final uid = await SecureStorage.getUserId();
+    if (uid == singleTask.value.createdUserDetails?.id) {
+      accessDeninedError.value = false;
+      print(
+          'access deniened error -> $uid == ${singleTask.value.createdUserDetails?.id}');
+      return true;
+    }
+    final access =
+        singleTask.value.assignedToDetails?.any((e) => e.userId == uid) ??
+            false;
+    print('access deniened error -> ${!access}');
+    accessDeninedError.value = !access;
+    return access;
+  }
+
+  /// update task detail real time using socket
   void updateTaskDetailRealTime() {
     addMessageToChannel(data: {"message_type": "task_updated"});
   }
@@ -740,15 +761,15 @@ class CreateTaskController extends GetxController {
     result.fold(
       (error) {
         taskCreationLoading.value = false;
-        GoRouter.of(context).pop(context);
+        // GoRouter.of(context).pop(context);
         clearSelectedFiles();
-        subTasks.clear();
-        tags.clear();
-        fetchSendRequests();
-        attachments.clear();
-        attachments.clear;
-        userslistNew.clear();
-        deadlineDateForTaskCreation.value = '';
+        // subTasks.clear();
+        // tags.clear();
+        // fetchSendRequests();
+        // attachments.clear();
+        // attachments.clear;
+        // userslistNew.clear();
+        // deadlineDateForTaskCreation.value = '';
         showCustomToast(
           message: errorMessage,
           backgroundColor: kred,
@@ -869,13 +890,14 @@ class CreateTaskController extends GetxController {
       (success) {
         taskEditLoading.value = false;
         log('${success.message}');
+        // if(singleTask.value.taskType == '')
         updateTaskDetailRealTime();
         showCustomToast(
           message: 'Task edited successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
-        Navigator.of(context).pop();
+        GoRouter.of(context).pop();
         // fetchSingleTask(singleTaskModel: GetSingleTaskModel(taskId: taskId));
       },
     );
@@ -1631,6 +1653,7 @@ class CreateTaskController extends GetxController {
     isLoading.value = true;
     isSyncing.value = false;
     fetchSingleTaskError.value = false;
+    accessDeninedError.value = false;
     if (singleTask.value.id != singleTaskModel.taskId) {
       singleTask.value = GetTaskResponce();
     }
@@ -1654,7 +1677,7 @@ class CreateTaskController extends GetxController {
         // If the fetched task matches the current task, update the singleTask observable
         if (singleTaskModel.taskId == success.id) {
           singleTask.value = success;
-
+          await checkUserAccess();
           fetchSingleTaskError.value = false;
           isSyncing.value = false; // End syncing indication
         }
@@ -1685,6 +1708,7 @@ class CreateTaskController extends GetxController {
         singleTask.value = success;
         if (success.id != null) {
           isLoading.value = false;
+          checkUserAccess();
         }
       },
     );

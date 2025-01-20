@@ -2,10 +2,12 @@ import 'dart:math' as math;
 
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
+import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/voice_preview_container.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/chat_list.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/chat_text_field.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/preview_container_chat.dart';
+import 'package:bizkit/module/task/application/presentation/widgets/no_access_task_error.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -46,37 +48,50 @@ class ScreenTaskChat extends StatelessWidget {
                         strokeWidth: 3,
                       ),
                     )
-                  : Column(
-                      children: [
-                        MessageSelectedAppbar(
-                            chatController: chatController,
-                            taskTitle: taskTitle),
+                  : Get.find<CreateTaskController>().accessDeninedError.value
+                      ? Column(
+                          children: [
+                            MessageSelectedAppbar(
+                                chatController: chatController,
+                                taskTitle: taskTitle),
+                            const Divider(
+                              thickness: 1,
+                              color: kGrayLight,
+                            ),
+                            const NoAccessErrorTaskWidget(),
+                          ],
+                        )
+                      : Column(
+                          children: [
+                            MessageSelectedAppbar(
+                                chatController: chatController,
+                                taskTitle: taskTitle),
 
-                        const Divider(
-                          thickness: 1,
-                          color: kGrayLight,
-                        ),
+                            const Divider(
+                              thickness: 1,
+                              color: kGrayLight,
+                            ),
 
-                        // adjustHieght(5.h),
-                        Expanded(
-                          child: Obx(
-                            () {
-                              return chatController.loadedImages.isNotEmpty
-                                  ? const PreviewContainer()
-                                  : Stack(
-                                      children: [
-                                        ChatListView(active: active),
-                                        const UserJoinedOrLeft(),
-                                      ],
-                                    );
-                            },
-                          ),
+                            // adjustHieght(5.h),
+                            Expanded(
+                              child: Obx(
+                                () {
+                                  return chatController.loadedImages.isNotEmpty
+                                      ? const PreviewContainer()
+                                      : Stack(
+                                          children: [
+                                            ChatListView(active: active),
+                                            const UserJoinedOrLeft(),
+                                          ],
+                                        );
+                                },
+                              ),
+                            ),
+                            // adjustHieght(5.h),
+                            const VoicePreviewChat(),
+                            active ? const ChatTextfieldContainer() : kempty,
+                          ],
                         ),
-                        // adjustHieght(5.h),
-                        const VoicePreviewChat(),
-                        active ? const ChatTextfieldContainer() : kempty,
-                      ],
-                    ),
             ),
           );
         },
@@ -199,7 +214,11 @@ class MessageSelectedAppbar extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 6.h),
           child: AnimatedCrossFade(
               crossFadeState:
-                  show ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                   !show && Get.find<CreateTaskController>().accessDeninedError.value
+                      ? CrossFadeState.showFirst
+                      : show
+                          ? CrossFadeState.showSecond
+                          : CrossFadeState.showFirst,
               firstChild: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -269,17 +288,17 @@ class MessageSelectedAppbar extends StatelessWidget {
                                 // width: 50.w,
                                 child: FadeIn(
                                   animate: true,
-                                  child: Text(
-                                    overflow: TextOverflow.ellipsis,
-                                    chatController.chatOnlineUsers
-                                        .map((user) => user.name ?? '')
-                                        .join(
-                                          ' | ',
-                                        ),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
+                                  child: Obx(() => Text(
+                                        overflow: TextOverflow.ellipsis,
+                                        chatController.chatOnlineUsers
+                                            .map((user) => user.name ?? '')
+                                            .join(
+                                              ' | ',
+                                            ),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      )),
                                 ),
                               ))
                       ],

@@ -90,10 +90,15 @@ class ChatListView extends StatelessWidget {
                     }
 
                     Message message = chatController.messages[index];
+                    // deleted message
+                    if (message.deleted) {
+                      return kempty;
+                      // return DeletedChatMessageContainer(message: message);
+                    }
                     return Column(
                       children: [
                         Visibility(
-                            visible: !message.isIndicator,
+                            visible: message.isIndicator,
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -129,11 +134,7 @@ class ChatListView extends StatelessWidget {
                                 showArrow = false;
                               }
                             }
-                            // deleted message
-                            if (message.deleted) {
-                              return kempty;
-                              // return DeletedChatMessageContainer(message: message);
-                            }
+                        
                             // text message
                             if (message.textMessage != null) {
                               return ChatBubble(

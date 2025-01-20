@@ -1,5 +1,6 @@
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/generate_report/generate_report.dart';
+import 'package:bizkit/module/task/application/controller/home_controller/home_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/generate_report/generate_repor.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -20,45 +21,54 @@ class GenerateReportButton extends StatelessWidget {
         Get.find<InternetConnectionController>();
     final taskGenerateReportController =
         Get.find<TaskGenerateReportController>();
-        final taskController=Get.find<CreateTaskController>();
-    return Center(
-      child: EventButton(
-        hieght: 40.h,
-        width: 320.w,
-        borderRadius: 10,
-        text: 'Generate Report',
-        textColr: Theme.of(context).colorScheme.onTertiary,
-        onTap: () {
-          if (internetConnectinController.isConnectedToInternet.value) {
-           taskController.taskSearchController.text='';
-           taskGenerateReportController.reportCategoryError.value=false;
-           taskGenerateReportController.reportDateError.value=false;
-           taskGenerateReportController.reportPriorityError.value=false;
-           taskGenerateReportController.reportTaskTypeError.value=false;
-            taskGenerateReportController.toDate.clear();
-            taskGenerateReportController.fromDate.clear();
-            taskGenerateReportController.selectedRange = null;
-            showModalBottomSheet(
-              context: context,
-              enableDrag: true,
-              isDismissible: true,
-              showDragHandle: true,
-              isScrollControlled: true,
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              builder: (BuildContext context) {
-                return const ScreenTaskReportGenerator();
-              },
-            );
-          } else {
-            showCustomToast(
-              message:
-                  'You must be online to generate report. Please check your internet connection.',
-              backgroundColor: kred,
-            );
-          }
-        },
-        color: neonNewLinearGradient,
-      ),
-    );
+    final taskController = Get.find<CreateTaskController>();
+    final homeController = Get.find<TaskHomeScreenController>();
+    return Obx(() {
+      if ((homeController.progresBarCounts.value.selfToSelf?.all ?? 0) != 0 ||
+          (homeController.progresBarCounts.value.othersToSelf?.all ?? 0) != 0 ||
+          (homeController.progresBarCounts.value.selfToOthers?.all ?? 0) != 0) {
+        return Center(
+          child: EventButton(
+            hieght: 40.h,
+            width: 320.w,
+            borderRadius: 10,
+            text: 'Generate Report',
+            textColr: Theme.of(context).colorScheme.onTertiary,
+            onTap: () {
+              if (internetConnectinController.isConnectedToInternet.value) {
+                taskController.taskSearchController.text = '';
+                taskGenerateReportController.reportCategoryError.value = false;
+                taskGenerateReportController.reportDateError.value = false;
+                taskGenerateReportController.reportPriorityError.value = false;
+                taskGenerateReportController.reportTaskTypeError.value = false;
+                taskGenerateReportController.toDate.clear();
+                taskGenerateReportController.fromDate.clear();
+                taskGenerateReportController.selectedRange = null;
+                showModalBottomSheet(
+                  context: context,
+                  enableDrag: true,
+                  isDismissible: true,
+                  showDragHandle: true,
+                  isScrollControlled: true,
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  builder: (BuildContext context) {
+                    return const ScreenTaskReportGenerator();
+                  },
+                );
+              } else {
+                showCustomToast(
+                  message:
+                      'You must be online to generate report. Please check your internet connection.',
+                  backgroundColor: kred,
+                );
+              }
+            },
+            color: neonNewLinearGradient,
+          ),
+        );
+      } else {
+        return adjustHieght(60.h);
+      }
+    });
   }
 }
