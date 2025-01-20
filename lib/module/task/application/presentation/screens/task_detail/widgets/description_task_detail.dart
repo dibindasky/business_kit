@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
@@ -40,13 +41,16 @@ class TaskDetailDescriptionSection extends StatelessWidget {
                         width: 200.w,
                       ),
                     )
-                  : Text(
-                      taskController.singleTask.value.description ??
-                          'Description',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
-                          ?.copyWith(color: kGreyNormal, fontSize: 11),
+                  : FadeIn(
+                      animate: true,
+                      child: Text(
+                        taskController.singleTask.value.description ??
+                            'Description',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(color: kGreyNormal, fontSize: 11),
+                      ),
                     ),
             ),
           ],

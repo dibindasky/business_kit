@@ -2,7 +2,6 @@ import 'package:bizkit/module/task/application/controller/task/task_controller.d
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/attachments_task_detail.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/description_task_detail.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/nex_actiondate_section.dart';
-import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/status_task_details.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/sub_task_list.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/tag_selection_task_detail.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/task_detail_header_section.dart';

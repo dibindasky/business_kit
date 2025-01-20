@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
@@ -78,7 +79,8 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                       task.createdUserDetails?.profilePicture ??
                                           '',
                                       radius: 50,
-                                      errorWidget: const Icon(Iconsax.user),
+                                      errorWidget:
+                                          Image.asset(userProfileDummy),
                                     )
                                   : Text(
                                       task.createdUserDetails?.name
@@ -542,13 +544,13 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                                 .isEmpty)
                                             ? '0%'
                                             : '${taskController.singleTask.value.status}%',
-                                       style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      overflow: TextOverflow.ellipsis,
-                                    )
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(
+                                              fontSize: 13,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
                                       ),
                                       // Text(
                                       //   DateTimeFormater.formatDateOnly(
@@ -729,7 +731,9 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                     else
                                       FittedBox(
                                         child: Text(
-                                         NumberFormat.currency(locale: "en_IN", symbol: "₹").format(task.totalExpense ?? 0),
+                                          NumberFormat.currency(
+                                                  locale: "en_IN", symbol: "₹")
+                                              .format(task.totalExpense ?? 0),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall

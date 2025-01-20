@@ -11,8 +11,8 @@ import 'package:iconsax/iconsax.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class DateContainer extends StatelessWidget {
-  DateContainer({super.key, this.title, this.isFromDate,this.borderColor});
-  final Color?borderColor;
+  DateContainer({super.key, this.title, this.isFromDate, this.borderColor});
+  final Color? borderColor;
   final String? title;
   final bool? isFromDate;
 
@@ -53,7 +53,7 @@ class DateContainer extends StatelessWidget {
                             confirmText: 'Ok',
                             onSubmit: (p0) {
                               GoRouter.of(context).pop(context);
-                              controllerr.selectedRange = null;                             
+                              controllerr.selectedRange = null;
                             },
                             showActionButtons: true,
                             toggleDaySelection: true,
@@ -74,7 +74,7 @@ class DateContainer extends StatelessWidget {
                                     DateTimeFormater.dateTimeFormat(startDate));
                                 controllerr.changeToDate(
                                     DateTimeFormater.dateTimeFormat(endDate));
-                                controllerr.reportDateError.value=false;
+                                controllerr.reportDateError.value = false;
                                 controllerr.selectedRange = range;
                               }
                             },
@@ -90,12 +90,16 @@ class DateContainer extends StatelessWidget {
                 child: Card(
                   elevation: 0,
                   child: Container(
-                    width: kwidth * .80,
+                    width: kwidth * .88,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 16),
                     decoration: BoxDecoration(
+                        color: knill,
                         borderRadius: kBorderRadius10,
-                        border: Border.all(color: borderColor!=null?borderColor! : kGreyNormal)),
+                        border: Border.all(
+                            color: borderColor != null
+                                ? borderColor!
+                                : kGreyNormal)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [

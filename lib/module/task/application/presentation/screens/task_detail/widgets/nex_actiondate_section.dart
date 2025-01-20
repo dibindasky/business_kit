@@ -193,61 +193,56 @@ class NextActionDateSection extends StatelessWidget {
                           List.generate(nextActionDate?.length ?? 0, (index) {
                         final nextAction = nextActionDate?[index];
                         return GestureDetector(
-                          onTap: () {
-                            // showDialog(
-                            //   context: context,
-                            //   builder: (BuildContext context) {
-                            //     return NADCreateAndUpdateDialog(
-                            //       taskId: taskId ?? '',
-                            //       taskController: taskController,
-                            //       isEdit: true,
-                            //       index: index,
-                            //       nextActionDate: NextActionDate(
-                            //           description: nextAction?.description,
-                            //           date: nextAction?.date,
-                            //           byWhom: nextAction?.userId),
-                            //     );
-                            //   },
-                            // );
-                            showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return AlertDialog(
-                                  backgroundColor:
-                                      Theme.of(context).scaffoldBackgroundColor,
-                                  title: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        'Next Action Date',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(fontSize: 14),
-                                      ),
-                                      GestureDetector(
-                                        onTap: () {
-                                          GoRouter.of(context).pop();
-                                        },
-                                        child: const CircleAvatar(
-                                          radius: 18,
-                                          backgroundColor: kblack,
-                                          child: Icon(
-                                            Icons.close,
-                                            color: kwhite,
-                                            size: 17,
-                                          ),
+                            onTap: () {
+                              // showDialog(
+                              //   context: context,
+                              //   builder: (BuildContext context) {
+                              //     return NADCreateAndUpdateDialog(
+                              //       taskId: taskId ?? '',
+                              //       taskController: taskController,
+                              //       isEdit: true,
+                              //       index: index,
+                              //       nextActionDate: NextActionDate(
+                              //           description: nextAction?.description,
+                              //           date: nextAction?.date,
+                              //           byWhom: nextAction?.userId),
+                              //     );
+                              //   },
+                              // );
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    backgroundColor: Theme.of(context)
+                                        .scaffoldBackgroundColor,
+                                    title: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          'Next Action Date',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(fontSize: 14),
                                         ),
-                                      )
-                                    ],
-                                  ),
-                                  content: Container(
-                                    // decoration: BoxDecoration(
-                                    //   color: kGreyNormal.withOpacity(0.1),
-                                    //   borderRadius: kBorderRadius15,
-                                    // ),
-                                    child: Column(
+                                        GestureDetector(
+                                          onTap: () {
+                                            GoRouter.of(context).pop();
+                                          },
+                                          child: const CircleAvatar(
+                                            radius: 18,
+                                            backgroundColor: kblack,
+                                            child: Icon(
+                                              Icons.close,
+                                              color: kwhite,
+                                              size: 17,
+                                            ),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                    content: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -300,66 +295,35 @@ class NextActionDateSection extends StatelessWidget {
                                         ),
                                       ],
                                     ),
-                                  ),
 
-                                  actions: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        CircleAvatar(
-                                          radius: 15,
-                                          child: NetworkImageWithLoader(
-                                              errorWidget: const CircleAvatar(
-                                                backgroundColor: kblack,
-                                                child: Icon(
-                                                  Icons.person,
-                                                  size: 18,
-                                                  color: kwhite,
-                                                ),
-                                              ),
-                                              radius: 15,
-                                              nextAction?.userProfile ?? ''),
-                                        ),
-                                        adjustWidth(10.w),
-                                        Text(
-                                            overflow: TextOverflow.ellipsis,
-                                            'Created by ${nextAction?.userName ?? (taskController.singleTask.value.createdUserDetails?.name ?? 'task admin')}',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(fontSize: 10)),
-                                      ],
-                                    ),
-                                  ],
-                                  // actions: [
-                                  //   Center(
-                                  //     child: EventButton(
-                                  //         width: double.infinity,
-                                  //         color: neonNewLinearGradient,
-                                  //         text: 'Update Next Action Date',
-                                  //         onTap: () {
-                                  //           Navigator.of(context).pop(context);
-                                  //           showDialog(
-                                  //             context: context,
-                                  //             builder: (BuildContext context) {
-                                  //               return NADCreateAndUpdateDialog(
-                                  //                 nextActionDate: tag,
-                                  //                 isEdit: true,
-                                  //                 taskId: taskId ?? '',
-                                  //                 taskController:
-                                  //                     taskController,
-                                  //               );
-                                  //             },
-                                  //           );
-                                  //         }),
-                                  //   ),
-                                  // ],
-                                );
-                              },
-                            );
-                          },
-                          child: NextActionChip(label: nextAction),
-                        );
+                                    // actions: [
+                                    //   Center(
+                                    //     child: EventButton(
+                                    //         width: double.infinity,
+                                    //         color: neonNewLinearGradient,
+                                    //         text: 'Update Next Action Date',
+                                    //         onTap: () {
+                                    //           Navigator.of(context).pop(context);
+                                    //           showDialog(
+                                    //             context: context,
+                                    //             builder: (BuildContext context) {
+                                    //               return NADCreateAndUpdateDialog(
+                                    //                 nextActionDate: tag,
+                                    //                 isEdit: true,
+                                    //                 taskId: taskId ?? '',
+                                    //                 taskController:
+                                    //                     taskController,
+                                    //               );
+                                    //             },
+                                    //           );
+                                    //         }),
+                                    //   ),
+                                    // ],
+                                  );
+                                },
+                              );
+                            },
+                            child: NextActionChip(label: nextAction));
                       }),
                     ),
                     adjustHieght(3.h),
