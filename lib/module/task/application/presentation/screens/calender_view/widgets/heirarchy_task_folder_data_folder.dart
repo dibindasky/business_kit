@@ -85,7 +85,8 @@ class HeirarchyTaskFolderDataRow extends StatelessWidget {
                   }
                 },
                 child: ListView.builder(
-                  padding: EdgeInsets.symmetric(horizontal: 14.0.h),
+                  padding:
+                      EdgeInsets.only(left: 14.0, right: 14.0, bottom: 10.h),
                   itemCount: hierarchyController.employees.length,
                   itemBuilder: (context, index) {
                     return Obx(() => HierarchyListtile(
