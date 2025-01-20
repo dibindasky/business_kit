@@ -402,11 +402,14 @@ class CreateTaskController extends GetxController {
         listener: (data) {
           final decodedData =
               jsonDecode(data as String) as Map<String, dynamic>;
-          print('task detail socket connected => $decodedData');
           switch (decodedData['message_type']) {
             case 'task_update':
               singleTask.value = GetTaskResponce.fromJson(
-                  (decodedData['task'] as Map<String, dynamic>?) ?? {});
+                  (decodedData['task'] as Map<String, dynamic>?) ?? {},
+                  uid: token.uid);
+              taskLocalService
+                  .addTaskFullDetailsToLocalStorageIfNotPresentInStorage(
+                      taskModel: singleTask.value);
               break;
             default:
           }

@@ -11,6 +11,7 @@ import 'package:bizkit/module/task/domain/model/task/get_task_responce/get_task_
 import 'package:bizkit/module/task/domain/model/task/self_to_others_type_responce/self_to_others_type_responce.dart';
 import 'package:bizkit/module/task/domain/repository/service/hierarchy_repo.dart';
 import 'package:bizkit/service/api_service/api_service.dart';
+import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
@@ -72,7 +73,8 @@ class HierarchyService implements HierarchyRepo {
         data: taskId.toJson(),
       );
       log("=> Response getTaskDetails : ");
-      return Right(GetTaskResponce.fromJson(response.data));
+      return Right(GetTaskResponce.fromJson(response.data,
+          uid: await SecureStorage.getUserId()));
     } on DioException catch (e) {
       log('DioException getTaskDetails $e');
       return Left(Failure(message: e.message ?? errorMessage));
