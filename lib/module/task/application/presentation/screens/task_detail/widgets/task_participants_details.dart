@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
@@ -78,7 +79,8 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                       task.createdUserDetails?.profilePicture ??
                                           '',
                                       radius: 50,
-                                      errorWidget: const Icon(Iconsax.user),
+                                      errorWidget:
+                                          Image.asset(userProfileDummy),
                                     )
                                   : Text(
                                       task.createdUserDetails?.name
@@ -538,19 +540,20 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                          ((taskController
-                                                      .singleTask.value.status
-                                                      .replaceAll(' ', ''))
-                                                  .isEmpty)
-                                              ? '0%'
-                                              : '${taskController.singleTask.value.status}%',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.bold,
-                                                overflow: TextOverflow.ellipsis,
-                                              )),
+                                        ((taskController.singleTask.value.status
+                                                    .replaceAll(' ', ''))
+                                                .isEmpty)
+                                            ? '0%'
+                                            : '${taskController.singleTask.value.status}%',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(
+                                              fontSize: 13,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                      ),
+
                                       // Text(
                                       //   DateTimeFormater.formatDateOnly(
                                       //       task.createdAt ?? 'No createdAt'),

@@ -189,10 +189,10 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                 controller: taskController.taskSearchController,
                 hintText: 'Search with title , des , type etc..',
                 showBorder: true,
-                fillColor: textFieldFillColr,
+                fillColor: knill,
                 suffixIcon: IconButton(
                   onPressed: () {},
-                  icon: const Icon(Iconsax.search_status, color: kneonDark),
+                  icon: const Icon(Icons.search),
                 ),
               ),
 
@@ -244,7 +244,7 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                     borderColor:
                         taskGenerateReportController.reportDateError.value
                             ? kDarkRed
-                            : null,
+                            : knill,
                     isFromDate: false,
                     title: 'Select date range',
                   )),

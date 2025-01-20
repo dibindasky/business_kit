@@ -157,7 +157,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
                                                   ),
                                                   const SizedBox(width: 8),
                                                   Text(
-                                                    'Syncing failed',
+                                                    'Connecting failed',
                                                     style:
                                                         textThinStyle1.copyWith(
                                                             color: kred,

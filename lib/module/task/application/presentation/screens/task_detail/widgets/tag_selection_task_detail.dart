@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/domain/model/task/next_action_date_responce/next_action_date_responce.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -83,7 +84,7 @@ class TagChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(left: 8.h,top: 5.h,bottom: 5.h),
+      padding: EdgeInsets.only(left: 8.h, top: 5.h, bottom: 5.h),
       decoration: BoxDecoration(
         // border: Border.all(color: kneon),
         borderRadius: kBorderRadius5,
@@ -116,7 +117,6 @@ class NextActionChip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
-        // border: Border.all(color: kneon),
         borderRadius: kBorderRadius5,
         color: kblack,
       ),
