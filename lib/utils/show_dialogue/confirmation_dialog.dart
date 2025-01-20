@@ -48,7 +48,7 @@ showCustomConfirmationDialogue(
                 children: [
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: kblack,
+                      backgroundColor: kneon,
                     ),
                     onPressed: () {
                       GoRouter.of(context).pop();

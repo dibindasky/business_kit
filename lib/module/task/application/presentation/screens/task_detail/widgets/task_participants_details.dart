@@ -340,14 +340,17 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                      'Participants (${task.assignedToDetails?.length})',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(
-                                            overflow: TextOverflow.ellipsis,
-                                          )),
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                        'Participants (${task.assignedToDetails?.length ?? 0})',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(
+                                              overflow: TextOverflow.ellipsis,
+                                            )),
+                                  ),
                                   if (taskController.isLoading.value)
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -628,23 +631,20 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               Expanded(
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     FittedBox(
                                       child: Text(
-                                        'Time For the Task',
+                                        'Total Time',
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall,
                                       ),
                                     ),
+                                    adjustHieght(5.h),
                                     if (taskController.isLoading.value)
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 5),
-                                        child: ShimmerLoaderTile(
-                                            height: 9.h,
-                                            width: double.infinity),
-                                      )
+                                      ShimmerLoaderTile(
+                                          height: 9.h, width: double.infinity)
                                     else
                                       FittedBox(
                                         child: Text(
@@ -673,7 +673,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                       onTap: () {
                         if ((task.totalExpense != 0 &&
                                 task.totalExpense != null)
-                                //  &&(task.totalTime != 0 && task.totalTime != null)
+                            //  &&(task.totalTime != 0 && task.totalTime != null)
                             ) {
                           GoRouter.of(context).pushNamed(
                             Routes.taskTotalTimeAndExpense,
@@ -713,24 +713,21 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               Expanded(
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: Text(
-                                        'Expense For the Task',
+                                        'Total Expense',
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall,
                                       ),
                                     ),
+                                    adjustHieght(5.h),
                                     if (taskController.isLoading.value)
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 5),
-                                        child: ShimmerLoaderTile(
-                                            height: 9.h,
-                                            width: double.infinity),
-                                      )
+                                      ShimmerLoaderTile(
+                                          height: 9.h, width: double.infinity)
                                     else
                                       FittedBox(
                                         child: Text(

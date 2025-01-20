@@ -34,20 +34,25 @@ class AppThemes {
               fontSize: 15, color: kblack, fontWeight: FontWeight.w500),
           titleSmall: TextStyle(fontSize: 13, color: kblack)),
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return kneon; // Thumb color when switch is ON
           }
-          return Colors.grey; // Thumb color when switch is OFF
+          return kGreyNormal; // Thumb color when switch is OFF
         }),
-        trackColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
-            return kneon
-                .withOpacity(0.5); // Track color when switch is ON
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return kneon; // Thumb color when switch is ON
           }
-          return Colors.grey.withOpacity(0.5); // Track color when switch is OFF
+          return kGreyNormal; // Thumb color when switch is OFF
         }),
-        trackOutlineWidth: MaterialStateProperty.all(1),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return kneon.withOpacity(0.5); // Track color when switch is ON
+          }
+          return kwhite; // Track color when switch is OFF
+        }),
+        trackOutlineWidth: WidgetStateProperty.all(1),
         materialTapTargetSize:
             MaterialTapTargetSize.shrinkWrap, // Reduces tap target size
       ),
