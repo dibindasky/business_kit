@@ -542,19 +542,24 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        ((taskController.singleTask.value.status
-                                                    .replaceAll(' ', ''))
-                                                .isEmpty)
-                                            ? '0%'
-                                            : '${taskController.singleTask.value.status}%',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displayMedium
-                                            ?.copyWith(
-                                              fontSize: 13,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
+                                      Pulse(
+                                        // infinite: true,
+                                        animate: true,
+                                        child: Text(
+                                          ((taskController
+                                                      .singleTask.value.status
+                                                      .replaceAll(' ', ''))
+                                                  .isEmpty)
+                                              ? '0%'
+                                              : '${taskController.singleTask.value.status}%',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displayMedium
+                                              ?.copyWith(
+                                                fontSize: 13,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                        ),
                                       ),
 
                                       // Text(
@@ -584,7 +589,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                   ),
                 ],
               ),
-              adjustHieght(20.h),
+              adjustHieght(15.h),
               // Time and expense section
               Row(
                 children: [
