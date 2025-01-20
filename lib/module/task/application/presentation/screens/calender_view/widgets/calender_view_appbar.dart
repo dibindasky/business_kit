@@ -62,6 +62,9 @@ class TaskCalenderViewAppBar extends StatelessWidget {
                   taskController.titleTaskController.clear();
                   taskController.deadlineDateForTaskCreation.value = '';
                   taskController.descriptionTaskController.clear();
+                  taskController.userslistNew.clear();
+                  taskController.tags.clear();
+                  taskController.tagsForEdit.clear();
                 } else {
                   showCustomToast(
                       message:

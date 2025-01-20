@@ -7,6 +7,8 @@ import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_m
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
 
 class Message {
+  bool isIndicator;
+  String? content;
   TextMessage? textMessage;
   Poll? poll;
   TimeExpense? timeExpence;
@@ -24,6 +26,8 @@ class Message {
   String? localId;
 
   Message({
+    this.isIndicator = false,
+    this.content,
     this.poll,
     this.textMessage,
     this.timeExpence,
