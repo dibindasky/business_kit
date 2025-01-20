@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:bizkit/core/api_endpoints/socket_endpoints.dart';
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
 import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/module/module_manager/data/sqflite/user_history_service.dart';
@@ -57,6 +58,7 @@ import 'package:bizkit/core/model/userSearch/user_search_model/user_search_model
 import 'package:bizkit/core/model/userSearch/user_search_success_responce/user_search_success_responce.dart';
 import 'package:bizkit/module/task/domain/repository/service/task_repo.dart';
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
+import 'package:bizkit/service/web_socket_service/web_socket_service.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/debouncer/debouncer.dart';
@@ -91,7 +93,8 @@ class CreateTaskController extends GetxController {
       ScrollController(); // Scroll controller for quick tasks
 
   final TextEditingController titleTaskController = TextEditingController();
-  final TextEditingController descriptionTaskController = TextEditingController();
+  final TextEditingController descriptionTaskController =
+      TextEditingController();
   final TextEditingController taskHeadController = TextEditingController();
   final GlobalKey<FormState> createTaskFormKey = GlobalKey<FormState>();
 
@@ -362,7 +365,7 @@ class CreateTaskController extends GetxController {
   RxList<String> taskTotalTimeExpenseKeys =
       <String>[].obs; // List of combined keys for total time and expense data
 
-  // Task service instance for API interactions
+  /// Task service instance for API interactions
   final TaskRepo taskService = TaskService();
 
   /// Task Local instance for Sql interactions
@@ -370,6 +373,8 @@ class CreateTaskController extends GetxController {
   final TaskLocalService taskLocalService = TaskLocalService();
   final UsersHistoryLocalService usersHistoryLocalService =
       UsersHistoryLocalService();
+
+  late WebSocketService webSocketService;
 
   Rx<DateTime> selectedDate = DateTime.now().obs;
 
@@ -386,6 +391,63 @@ class CreateTaskController extends GetxController {
   RxBool stausExpansionTileTap = false.obs;
   RxString statusValue = ''.obs;
 
+  void connectChannel({required String taskId}) async {
+    try {
+      final token = await SecureStorage.getToken();
+      final accessToken = token.accessToken ?? '';
+      webSocketService = WebSocketService(
+          SocketEndpoints.taskDetail.replaceFirst('{task_id}', taskId));
+      webSocketService.connect(
+        headers: {'Authorization': 'Bearer $accessToken'},
+        listener: (data) {
+          final decodedData =
+              jsonDecode(data as String) as Map<String, dynamic>;
+          print('task detail socket connected => $decodedData');
+          switch (decodedData['message_type']) {
+            case 'task_update':
+              singleTask.value = GetTaskResponce.fromJson(
+                  (decodedData['task'] as Map<String, dynamic>?) ?? {});
+              break;
+            default:
+          }
+        },
+        onErrors: (error) {},
+        onDones: () {
+          if (webSocketService.channel?.closeCode != null) {
+            log('Connection closed with code: ${webSocketService.channel?.closeCode}');
+          }
+        },
+      );
+      // log('TASK NOTIFICATION CONNECTED', name: 'TASK NOTIFICATION');
+    } catch (e) {
+      log('Failed to connect: $e');
+    }
+  }
+
+  /// disconnect channel
+  void disConnectChannel() {
+    try {
+      webSocketService.disconnect();
+      // channel.sink.close(status.goingAway);
+    } catch (e) {
+      log('Channel close error =>$e');
+    }
+  }
+
+  /// add message to channnel
+  void addMessageToChannel({required Map<String, dynamic> data}) async {
+    try {
+      webSocketService.sendMessage(jsonEncode(data));
+    } catch (e) {
+      log('update sending error $e');
+      rethrow;
+    }
+  }
+
+  void updateTaskDetailRealTime() {
+    addMessageToChannel(data: {"message_type": "task_updated"});
+  }
+
   void statusValueChanged({required double value}) {
     statusValue.value = value.floor().toString();
   }
@@ -401,6 +463,7 @@ class CreateTaskController extends GetxController {
     result.fold((failure) {
       log('failure status change');
     }, (success) {
+      updateTaskDetailRealTime();
       log(singleTask.value.status);
     });
   }
@@ -791,7 +854,7 @@ class CreateTaskController extends GetxController {
       (success) {
         taskEditLoading.value = false;
         log('${success.message}');
-
+        updateTaskDetailRealTime();
         showCustomToast(
           message: 'Task edited successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
@@ -1290,7 +1353,8 @@ class CreateTaskController extends GetxController {
   }
 
   // Filters pinned tasks by type using the provided model
-  void filterPinnedTasksByType({bool pinn = false,bool refresh = false}) async {
+  void filterPinnedTasksByType(
+      {bool pinn = false, bool refresh = false}) async {
     pinnedTasksFilterByTypeLoading.value = true;
     pinnedTasksPageNumber = 1;
     allPinnedTasks.value = [];
@@ -1554,6 +1618,7 @@ class CreateTaskController extends GetxController {
     if (singleTask.value.id != singleTaskModel.taskId) {
       singleTask.value = GetTaskResponce();
     }
+    connectChannel(taskId: singleTaskModel.taskId ?? '');
 
     fetchSingleTaskError.value = false;
 
@@ -1561,7 +1626,6 @@ class CreateTaskController extends GetxController {
     await fetchSingleTaskFromLocalStorage(singleTaskModel);
 
     isSyncing.value = true; // Start syncing indication
-
     final result = await taskService.getTask(singleTaskModel: singleTaskModel);
     await result.fold(
       (failure) {
@@ -1689,7 +1753,7 @@ class CreateTaskController extends GetxController {
           ...subTask ?? [],
           subtask.SubTask.fromJson(success.data['sub_task'])
         ]);
-
+        updateTaskDetailRealTime();
         showCustomToast(
           message: 'Subtask added successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
@@ -2452,6 +2516,7 @@ class CreateTaskController extends GetxController {
         nextActionDate.value = '';
         nextActionDateAddedError.value = false;
         nexActiondateDescriptionController.clear();
+        updateTaskDetailRealTime();
         Navigator.of(context).pop(context);
         showCustomToast(
           message: 'Next action date created successfully',

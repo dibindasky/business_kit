@@ -96,7 +96,7 @@ class ScreenTaskCalenderView extends StatelessWidget {
                                       }
                                     },
                                     child: Card(
-                                      elevation: 1,
+                                      elevation: isSelected ? 3 : 1,
                                       margin: const EdgeInsets.all(1),
                                       child: AnimatedContainer(
                                         duration:

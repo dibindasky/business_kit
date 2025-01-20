@@ -31,7 +31,7 @@ class _AttendenceMSLeaveAndRequestsScreenState
           child: Column(
             children: [
               const AttendenceMsLeavesAppbar(title: 'Leaves Requests'),
-              adjustHieght(20.h),
+              adjustHieght(15.h),
               const AttendenceMsLeaveRequestsSearchBar(),
               adjustHieght(10.h),
               AttedenceMsLeavesAndRequestsTabsSection(

@@ -80,7 +80,7 @@ class _AttendenceMsPeltAndPellScreenState
                   itemCount: 10,
                   itemBuilder: (context, index) {
                     return Card(
-                      elevation: 0,
+                      elevation: 1,
                       child: Container(
                         width: 320.w,
                         height: 130.h,

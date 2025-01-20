@@ -42,7 +42,7 @@ class EventButton extends StatelessWidget {
           borderRadius: BorderRadius.all(
             Radius.circular(borderRadius ?? 25),
           ),
-          color: Theme.of(context).colorScheme.surface,
+          color: Theme.of(context).colorScheme.primary,
           gradient: showGradiant ? (color ?? neonShadeGradient) : null,
         ),
         child: Center(

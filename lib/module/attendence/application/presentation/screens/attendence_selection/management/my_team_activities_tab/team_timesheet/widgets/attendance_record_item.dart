@@ -38,6 +38,7 @@ class AttendanceRecordItem extends StatelessWidget {
                   date,
                   style: Theme.of(context).textTheme.displaySmall,
                 ),
+                adjustHieght(2.h),
                 Text(location, style: Theme.of(context).textTheme.displaySmall),
               ],
             ),

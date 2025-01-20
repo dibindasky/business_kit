@@ -13,7 +13,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 17.0, right: 17.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 5),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,7 +35,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                       elevation: 0,
                       child: Container(
                         width: 320.w,
-                        height: 50.h,
+                        height: 40.h,
                         decoration: BoxDecoration(
                           borderRadius: kBorderRadius5,
                         ),
@@ -48,7 +48,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                adjustHieght(20.h),
+                adjustHieght(10.h),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -59,7 +59,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                           .displayMedium
                           ?.copyWith(fontSize: 13),
                     ),
-                    adjustHieght(10.h),
+                    adjustHieght(5.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [

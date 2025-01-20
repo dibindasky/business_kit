@@ -26,14 +26,14 @@ class ScreenModuleSelector extends StatelessWidget {
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.task),
-    // _ListItemData(
-    //     color: blackShadeGradient,
-    //     height: 100.h,
-    //     imageUrl: flutterIcon,
-    //     title: 'Attendance',
-    //     subtitle:
-    //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-    //     module: Module.attendance),
+    _ListItemData(
+        color: blackShadeGradient,
+        height: 100.h,
+        imageUrl: flutterIcon,
+        title: 'Attendance',
+        subtitle:
+            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+        module: Module.attendance),
   ];
 
   @override
