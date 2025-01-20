@@ -65,7 +65,7 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
                               .textTheme
                               .displayMedium
                               ?.copyWith(
-                                fontSize: 13.sp,
+                                fontSize: 12.sp,
                               )),
                       adjustHieght(3.h),
                       Text(

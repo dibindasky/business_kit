@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/widgets/grid_container.dart';
 import 'package:flutter/material.dart';
 
@@ -24,10 +25,13 @@ class AttendenceSelectionGridView extends StatelessWidget {
         childAspectRatio: 1,
       ),
       itemBuilder: (context, index) {
-        return AttendenceGridContainer(
-          imageUrl: images[index],
-          title: titles[index],
-          onTap: onTaps[index],
+        return FadeIn(
+          animate: true,
+          child: AttendenceGridContainer(
+            imageUrl: images[index],
+            title: titles[index],
+            onTap: onTaps[index],
+          ),
         );
       },
     );

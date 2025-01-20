@@ -87,8 +87,9 @@ class HierarchyListtile extends StatelessWidget {
                     ? NetworkImageWithLoader(
                         employee.profilePicture ?? '',
                         radius: 50,
+                        errorWidget: Image.asset(userProfileDummy),
                       )
-                    : const Icon(Icons.person, color: kneon),
+                    : Image.asset(userProfileDummy),
               ),
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -393,7 +394,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                               controller.deadlineDate.value));
                                 },
                                 child: Card(
-                                  elevation: 1,
+                                  elevation: isSelected ? 3 : 1,
                                   margin: const EdgeInsets.all(1),
                                   child: AnimatedContainer(
                                     duration: const Duration(milliseconds: 300),

@@ -18,7 +18,8 @@ class _AttendenceMsChangePeltAndPellViewState
     extends State<AttendenceMsChangePeltAndPellView> {
   String? departmentType;
   String? selectEmployee;
-
+  TimeOfDay timeOfDay = TimeOfDay.now();
+  String time = '';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -154,12 +155,19 @@ class _AttendenceMsChangePeltAndPellViewState
                 ),
                 adjustHieght(15.h),
                 GestureDetector(
-                  onTap: () {
-                    showDatePicker(
+                  onTap: () async {
+                    final selectedTime = await showTimePicker(
+                      barrierDismissible: true,
                       context: context,
-                      firstDate: DateTime.now(),
-                      lastDate: DateTime(2025),
+                      initialTime: time == '' ? TimeOfDay.now() : timeOfDay,
                     );
+                    if (selectedTime != null) {
+                      setState(() {
+                        time =
+                            '${'${selectedTime.hour}'.length == 1 ? '0${selectedTime.hour}' : selectedTime.hour}:${'${selectedTime.minute}'.length == 1 ? '0${selectedTime.minute}' : selectedTime.minute}';
+                        timeOfDay = selectedTime;
+                      });
+                    }
                   },
                   child: Card(
                     elevation: 0,
@@ -175,10 +183,10 @@ class _AttendenceMsChangePeltAndPellViewState
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'PELT change from',
+                              time == '' ? 'PELT change from' : time,
                               style: Theme.of(context).textTheme.displaySmall,
                             ),
-                            const Icon(Icons.calendar_month_sharp),
+                            const Icon(Icons.timer),
                           ],
                         ),
                       ),
@@ -221,7 +229,8 @@ class _AttendenceMsChangePeltAndPellViewState
                 adjustHieght(30.h),
                 EventButton(
                   textColr: kwhite,
-                  color: neonNewLinearGradient,
+                  showGradiant: false,
+                  // color: neonNewLinearGradient,
                   text: 'Change PELT',
                   onTap: () {
                     Get.back(id: 22);

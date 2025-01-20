@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/widgets/late_login_card.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/activity_container_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -21,6 +22,13 @@ class EmployeeAttendanceTodayCard extends StatefulWidget {
 class _EmployeeAttendanceTodayCardState
     extends State<EmployeeAttendanceTodayCard> {
   String? _selectedModeOfWork = 'Today';
+  DateTime _selectedDate = DateTime.now();
+
+  void _handleDateSelection(DateTime date) {
+    setState(() {
+      _selectedDate = date;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,180 +36,170 @@ class _EmployeeAttendanceTodayCardState
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        GoRouter.of(context).pop(context);
-                      },
-                      child: CircleAvatar(
-                        backgroundColor:
-                            Theme.of(context).colorScheme.onPrimary,
-                        child: Icon(
-                          Icons.arrow_back_ios_new,
-                          size: 18.sp,
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).pop(context);
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                      child: Icon(
+                        Icons.arrow_back_ios_new,
+                        size: 18.sp,
+                        color: Theme.of(context).colorScheme.onTertiary,
                       ),
                     ),
-                    adjustWidth(20.w),
-                    Text(
-                      widget.arguments?['employeeName'],
-                      style: Theme.of(context).textTheme.displayMedium,
-                    )
-                  ],
-                ),
-                adjustHieght(10.h),
-                Row(
-                  children: [
-                    Card(
-                      elevation: 0,
-                      child: Container(
-                        width: 140.w,
-                        height: 30.h,
-                        decoration: BoxDecoration(
-                          borderRadius: kBorderRadius5,
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            child: DropdownButton<String>(
-                              isExpanded: true,
-                              borderRadius: kBorderRadius5,
-                              hint: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 6),
+                  ),
+                  adjustWidth(20.w),
+                  Text(
+                    widget.arguments?['employeeName'],
+                    style: Theme.of(context).textTheme.displayMedium,
+                  )
+                ],
+              ),
+              adjustHieght(12.h),
+              Row(
+                children: [
+                  Card(
+                    elevation: 0,
+                    child: Container(
+                      width: 140.w,
+                      height: 30.h,
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius5,
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: DropdownButton<String>(
+                            isExpanded: true,
+                            borderRadius: kBorderRadius5,
+                            hint: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 6),
+                              child: Text(
+                                _selectedModeOfWork ?? 'Today',
+                                style: Theme.of(context).textTheme.displaySmall,
+                              ),
+                            ),
+                            items: <String>[
+                              'Today',
+                              'Last week',
+                              'Last month',
+                              'Two month',
+                            ].map<DropdownMenuItem<String>>((String value) {
+                              return DropdownMenuItem<String>(
+                                value: value,
                                 child: Text(
-                                  _selectedModeOfWork ?? 'Today',
+                                  value,
                                   style:
                                       Theme.of(context).textTheme.displaySmall,
                                 ),
-                              ),
-                              items: <String>[
-                                'Today',
-                                'Last week',
-                                'Last month',
-                                'Two month',
-                              ].map<DropdownMenuItem<String>>((String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(
-                                    value,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                );
-                              }).toList(),
-                              onChanged: (String? value) {
-                                setState(() {
-                                  _selectedModeOfWork = value;
-                                });
-                              },
+                              );
+                            }).toList(),
+                            onChanged: (String? value) {
+                              setState(() {
+                                _selectedModeOfWork = value;
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              // adjustHieght(6.h),
+              EasyInfiniteDateTimeLine(
+                timeLineProps: const EasyTimeLineProps(
+                  vPadding: 20,
+                  hPadding: 0,
+                ),
+                firstDate: DateTime.now(),
+                lastDate: DateTime.now().add(const Duration(days: 31)),
+                focusDate: _selectedDate,
+                showTimelineHeader: false,
+                itemBuilder: (context, date, isSelected, onTap) {
+                  return GestureDetector(
+                    onTap: () {
+                      onTap();
+                      _handleDateSelection(date);
+                    },
+                    child: Card(
+                      elevation: isSelected ? 3 : 1,
+                      margin: const EdgeInsets.all(1),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        decoration: BoxDecoration(
+                          borderRadius: kBorderRadius5,
+                          color: isSelected
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.onTertiary,
+                        ),
+                        padding: const EdgeInsets.all(5),
+                        margin: EdgeInsets.symmetric(
+                            vertical: isSelected ? 0 : 5.h,
+                            horizontal: isSelected ? 0 : 3.w),
+                        height: 70.h,
+                        width: isSelected ? 90.w : 70.w,
+                        child: Center(
+                          child: FittedBox(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      DateTimeFormater.getWeekDay(date.weekday),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            color: isSelected ? kwhite : kblack,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                                adjustHieght(3.h),
+                                Row(
+                                  children: [
+                                    Text(
+                                      date.day.toString(),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayMedium
+                                          ?.copyWith(
+                                            fontSize: 17.sp,
+                                            color: isSelected ? kwhite : kblack,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ],
-                ),
-                // adjustHieght(6.h),
-                EasyInfiniteDateTimeLine(
-                  timeLineProps: const EasyTimeLineProps(
-                    vPadding: 20,
-                    hPadding: 0,
-                  ),
-                  firstDate: DateTime.now(),
-                  lastDate: DateTime.now().add(const Duration(days: 31)),
-                  focusDate: DateTime.now(),
-                  showTimelineHeader: false,
-                  itemBuilder: (context, date, isSelected, onTap) {
-                    return GestureDetector(
-                      onTap: () {
-                        onTap();
-                      },
-                      child: Card(
-                        elevation: 1,
-                        margin: const EdgeInsets.all(1),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 300),
-                          decoration: BoxDecoration(
-                            borderRadius: kBorderRadius5,
-                            color: isSelected
-                                ? Theme.of(context).colorScheme.primary
-                                : Theme.of(context).colorScheme.onTertiary,
-                          ),
-                          padding: const EdgeInsets.all(5),
-                          margin: EdgeInsets.symmetric(
-                              vertical: isSelected ? 0 : 5.h,
-                              horizontal: isSelected ? 0 : 3.w),
-                          height: 70.h,
-                          width: isSelected ? 90.w : 70.w,
-                          child: Center(
-                            child: FittedBox(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        DateTimeFormater.getMonth(date.month),
-                                        style: textThinStyle1.copyWith(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w500,
-                                          color: isSelected ? kwhite : kblack,
-                                        ),
-                                      ),
-                                      adjustWidth(5.w),
-                                      Text(
-                                        date.day.toString(),
-                                        style: textHeadStyle1.copyWith(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w600,
-                                          color: isSelected ? kwhite : kblack,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  adjustHieght(3.h),
-                                  Row(
-                                    children: [
-                                      Text(
-                                        DateTimeFormater.getWeekDay(
-                                            date.weekday),
-                                        style: textHeadStyle1.copyWith(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                          color: isSelected ? kwhite : kblack,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                  activeColor: kneon,
-                  selectionMode: const SelectionMode.autoCenter(),
-                  onDateChange: (selectedDate) {},
-                ),
-                SizedBox(
+                  );
+                },
+                activeColor: kneon,
+                selectionMode: const SelectionMode.autoCenter(),
+                onDateChange: _handleDateSelection,
+              ),
+              Expanded(
+                child: SizedBox(
                   child: SingleChildScrollView(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 5.0, vertical: 0),
-                      child: Column(
-                        children: [
-                          AttendenceActivityContainerWidget(
+                    child: Column(
+                      children: [
+                        FadeInUp(
+                          animate: true,
+                          child: AttendenceActivityContainerWidget(
                             color: lightColr,
                             icon: Icons.logout,
                             title: 'Clock-Out',
@@ -211,7 +209,10 @@ class _EmployeeAttendanceTodayCardState
                             width: 350,
                             height: 72,
                           ),
-                          AttendenceActivityContainerWidget(
+                        ),
+                        FadeInUp(
+                          animate: true,
+                          child: AttendenceActivityContainerWidget(
                             color: lightColr,
                             icon: Icons.food_bank,
                             title: 'Lunch',
@@ -221,7 +222,10 @@ class _EmployeeAttendanceTodayCardState
                             width: 350,
                             height: 72,
                           ),
-                          AttendenceActivityContainerWidget(
+                        ),
+                        FadeInUp(
+                          animate: true,
+                          child: AttendenceActivityContainerWidget(
                             color: lightColr,
                             icon: Icons.coffee,
                             title: 'Break',
@@ -231,7 +235,10 @@ class _EmployeeAttendanceTodayCardState
                             width: 350,
                             height: 72,
                           ),
-                          AttendenceActivityContainerWidget(
+                        ),
+                        FadeInUp(
+                          animate: true,
+                          child: AttendenceActivityContainerWidget(
                             color: lightColr,
                             icon: Icons.logout,
                             title: 'Clock-In',
@@ -241,25 +248,40 @@ class _EmployeeAttendanceTodayCardState
                             width: 350,
                             height: 72,
                           ),
-                          adjustHieght(5.h),
-                          const LateLoginCard(
+                        ),
+                        adjustHieght(5.h),
+                        FadeInRight(
+                          animate: true,
+                          child: const LateLoginCard(
                             duration: 20,
                             reason: 'Traffic',
                             approvedBy: 'Joshua',
                           ),
-                          adjustHieght(5.h),
-                          const LateLoginCard(
+                        ),
+                        adjustHieght(1.h),
+                        FadeInRight(
+                          animate: true,
+                          child: const LateLoginCard(
                             duration: 20,
                             reason: 'Traffic',
                             approvedBy: 'Joshua',
                           ),
-                        ],
-                      ),
+                        ),
+                        adjustHieght(1.h),
+                        FadeInRight(
+                          animate: true,
+                          child: const LateLoginCard(
+                            duration: 20,
+                            reason: 'Traffic',
+                            approvedBy: 'Joshua',
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
