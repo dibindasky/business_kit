@@ -46,11 +46,13 @@ class ChatListView extends StatelessWidget {
                     decoration: const BoxDecoration(
                       // color: kred,
                       image: DecorationImage(
-                        image: AssetImage('asset/module/task/chat_welcome_image.jpg'),
+                        image: AssetImage(
+                            'asset/module/task/chat_welcome_image.jpg'),
                       ),
                     ),
                   ),
-                  Text('Welcome',style: Theme.of(context).textTheme.displaySmall)
+                  Text('Welcome',
+                      style: Theme.of(context).textTheme.displaySmall)
                 ],
               ),
             );
@@ -84,54 +86,89 @@ class ChatListView extends StatelessWidget {
                     }
 
                     Message message = chatController.messages[index];
-                    bool showArrow = true;
-                    if (index != 0 &&
-                        index != chatController.messages.length - 1) {
-                      if (message.sender ==
-                          chatController.messages[index + 1].sender) {
-                        showArrow = false;
-                      }
-                    }
-                    // deleted message
-                    if (message.deleted) {
-                      return kempty;
-                      // return DeletedChatMessageContainer(message: message);
-                    }
-                    // text message
-                    if (message.textMessage != null) {
-                      return ChatBubble(
-                        showArrow: showArrow,
-                        message: message,
-                      );
-                    }
-                    // poll message
-                    if (message.poll != null) {
-                      return PollContainerChat(
-                        message: message,
-                        active: active,
-                      );
-                    }
-                    // time or expence
-                    if (message.timeExpence != null) {
-                      return TimeAndExpenseCard(
-                        message: message,
-                      );
-                    }
-                    // file type
-                    if (message.file != null) {
-                      return FileMessageCard(message: message);
-                    }
-                    // current location
-                    if (message.currentLocation != null) {
-                      return CurrentLocationCard(message: message);
-                    }
-                    // voice message
-                    if (message.voiceMessage != null) {
-                      return VoiceMessageCard(message: message);
-                    }
-                    return Text(
-                      'Unknown type',
-                      style: Theme.of(context).textTheme.displaySmall,
+                    return Column(
+                      children: [
+                        Visibility(
+                            visible: !message.isIndicator,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: Container(height: 0.2, color: kgrey),
+                                ),
+                                Container(
+                                  decoration: BoxDecoration(
+                                      color: klightGrey,
+                                      border: Border.all(width: 0.3),
+                                      borderRadius: kBorderRadius10),
+                                  margin: const EdgeInsets.only(top: 5),
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 2, horizontal: 5),
+                                  child: Text(
+                                    'Today',
+                                    style: textThinStyle1.copyWith(
+                                        fontSize: 8.sp, color: kblack),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Container(height: 0.2, color: kgrey),
+                                ),
+                              ],
+                            )),
+                        Builder(
+                          builder: (context) {
+                            bool showArrow = true;
+                            if (index != 0 &&
+                                index != chatController.messages.length - 1) {
+                              if (message.sender ==
+                                  chatController.messages[index + 1].sender) {
+                                showArrow = false;
+                              }
+                            }
+                            // deleted message
+                            if (message.deleted) {
+                              return kempty;
+                              // return DeletedChatMessageContainer(message: message);
+                            }
+                            // text message
+                            if (message.textMessage != null) {
+                              return ChatBubble(
+                                showArrow: showArrow,
+                                message: message,
+                              );
+                            }
+                            // poll message
+                            if (message.poll != null) {
+                              return PollContainerChat(
+                                message: message,
+                                active: active,
+                              );
+                            }
+                            // time or expence
+                            if (message.timeExpence != null) {
+                              return TimeAndExpenseCard(
+                                message: message,
+                              );
+                            }
+                            // file type
+                            if (message.file != null) {
+                              return FileMessageCard(message: message);
+                            }
+                            // current location
+                            if (message.currentLocation != null) {
+                              return CurrentLocationCard(message: message);
+                            }
+                            // voice message
+                            if (message.voiceMessage != null) {
+                              return VoiceMessageCard(message: message);
+                            }
+                            return Text(
+                              'Unknown type',
+                              style: Theme.of(context).textTheme.displaySmall,
+                            );
+                          },
+                        ),
+                      ],
                     );
                   },
                   separatorBuilder: (context, index) => adjustHieght(1),

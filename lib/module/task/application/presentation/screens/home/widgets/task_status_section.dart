@@ -68,6 +68,10 @@ class TaskStatusSection extends StatelessWidget {
                   taskController.titleTaskController.clear();
                   taskController.deadlineDateForTaskCreation.value = '';
                   taskController.descriptionTaskController.clear();
+                  taskController.userslistNew.clear();
+                  taskController.tags.clear();
+                  taskController.tagsForEdit.clear();
+
                   // taskController.tags.clear();
                   // taskController.subTasks.clear();
                   // taskController.clearSelectedFiles();

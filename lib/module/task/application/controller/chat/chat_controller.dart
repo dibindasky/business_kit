@@ -270,7 +270,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update([messages[index].localId ?? ""]);
+            update([messages[index].localId ?? "", 'chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -326,7 +326,7 @@ class ChatController extends GetxController {
             mess.file?.filePath = messages[index].file?.filePath;
             messages[index] = mess;
             doAnimate = false;
-            update([messages[index].localId ?? ""]);
+            update([messages[index].localId ?? "", 'chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -373,7 +373,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update([messages[index].localId ?? ""]);
+            update([messages[index].localId ?? "", 'chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -421,7 +421,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update([messages[index].localId ?? ""]);
+            update([messages[index].localId ?? "", 'chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -468,7 +468,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update([messages[index].localId ?? ""]);
+            update([messages[index].localId ?? "", 'chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -515,7 +515,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index] = mess;
             doAnimate = false;
-            update([messages[index].localId ?? ""]);
+            update([messages[index].localId ?? "", 'chat']);
           } else {
             if (m.isLoadMore) {
               loadMoreLoading.value = false;
@@ -750,18 +750,53 @@ class ChatController extends GetxController {
   void insertMessageToList(Message m) {
     int left = 0;
     int right = messages.length - 1;
+    final newMessageTime = DateTime.tryParse(m.timestamp ?? '');
     // using binary search to find the position of message in chat
     while (left <= right) {
       int mid = left + (right - left) ~/ 2;
       if (DateTime.tryParse(messages[mid].timestamp ?? '')!
-          .isAfter(DateTime.tryParse(m.timestamp ?? '')!)) {
+          .isAfter(newMessageTime!)) {
         left = mid + 1;
       } else {
         right = mid - 1;
       }
     }
+    // // Check if a date indicator is needed
+    // if (left == 0 ||
+    //     !_isSameDay(newMessageTime!,
+    //         DateTime.tryParse(messages[left - 1].timestamp ?? '')!)) {
+    //   // Insert a date indicator before the new message
+    //   messages.insert(
+    //       left,
+    //       Message(
+    //           timestamp: DateTime(newMessageTime!.year, newMessageTime.month,
+    //                   newMessageTime.day)
+    //               .toString(),
+    //           content: _formatDateIndicator(newMessageTime),
+    //           isIndicator: true));
+    //   left++; // Adjust the index for the new message
+    // }
     messages.insert(left, m);
     update(['chat']);
+  }
+
+  // Helper to check if two dates are on the same day
+  bool _isSameDay(DateTime date1, DateTime date2) {
+    return date1.year == date2.year &&
+        date1.month == date2.month &&
+        date1.day == date2.day;
+  }
+
+// Helper to format the date indicator
+  String _formatDateIndicator(DateTime date) {
+    final now = DateTime.now();
+    if (_isSameDay(date, now)) {
+      return "Today";
+    } else if (_isSameDay(date, now.subtract(const Duration(days: 1)))) {
+      return "Yesterday";
+    } else {
+      return "${date.day}-${date.month}-${date.year}"; // Or use intl for more formatting
+    }
   }
 
   /// get messages form local db according to the current massage list limit
