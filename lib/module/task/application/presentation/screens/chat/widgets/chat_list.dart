@@ -32,6 +32,7 @@ class ChatListView extends StatelessWidget {
           if (controller.noMessage.value) {
             return Align(
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
                     height: 300,
