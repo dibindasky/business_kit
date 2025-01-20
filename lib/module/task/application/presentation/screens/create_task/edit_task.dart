@@ -49,19 +49,20 @@ class ScreenEditTask extends StatelessWidget {
     return PopScope(
       onPopInvoked: (didPop) {
         createTaskController.participantsForEditTask.clear();
-         createTaskController.tagsForEdit.clear();
+        createTaskController.tagsForEdit.clear();
       },
       child: Scaffold(
         body: SafeArea(
           child: Obx(
             () {
               final isLoading = createTaskController.taskEditLoading.value;
-      
+
               return Stack(
                 children: [
                   SingleChildScrollView(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20.w,vertical: 10),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 20.w, vertical: 10),
                       child: Form(
                         key: _formKey,
                         child: Column(
@@ -133,6 +134,15 @@ class ScreenEditTask extends StatelessWidget {
                               maxLines: 5,
                               hintText: 'Description',
                               controller: descriptionController,
+                              validator: (value) {
+                                if (value!.isEmpty) {
+                                  return 'Description is required';
+                                }
+                                if (value.length < 3) {
+                                  return 'Description have minimum 3 charecters';
+                                }
+                                return null;
+                              },
                             ),
                             adjustHieght(15.h),
                             Text('Assign to',
@@ -151,8 +161,8 @@ class ScreenEditTask extends StatelessWidget {
                                   createTaskController.searchParticipants();
                                   createTaskController.searchController.clear();
                                   showModalBottomSheet(
-                                    constraints:
-                                        BoxConstraints(maxHeight: khieght * 0.8),
+                                    constraints: BoxConstraints(
+                                        maxHeight: khieght * 0.8),
                                     enableDrag: true,
                                     isDismissible: true,
                                     isScrollControlled: true,
@@ -167,7 +177,8 @@ class ScreenEditTask extends StatelessWidget {
                                 spacing: 10.w,
                                 runSpacing: 10.h,
                                 children: [
-                                  ...createTaskController.participantsForEditTask
+                                  ...createTaskController
+                                      .participantsForEditTask
                                       .map((participant) => Chip(
                                             deleteIconColor: kblack,
                                             side: const BorderSide(

@@ -51,16 +51,21 @@ class DeadlineChooserCreateTask extends StatelessWidget {
                   : controller.singleTask.value.deadLine == ''
                       ? []
                       : controller.singleTask.value.deadLine?.split('-') ?? [];
+              DateTime? initial;
+              if (date.isNotEmpty) {
+                initial = DateTime(
+                  int.parse(date.first),
+                  int.parse(date[1]),
+                  int.parse(date.last),
+                );
+                if (initial.isBefore(DateTime.now())) {
+                  initial = null;
+                }
+              }
               return DatePickingBottomSheet(
                 year: 0,
                 last: 500,
-                initialDate: date.isNotEmpty
-                    ? DateTime(
-                        int.parse(date.first),
-                        int.parse(date[1]),
-                        int.parse(date.last),
-                      )
-                    : null,
+                initialDate: initial,
                 onPressed: onPressed,
                 datePicker: dateController,
               );

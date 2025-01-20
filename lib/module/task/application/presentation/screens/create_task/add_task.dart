@@ -131,6 +131,15 @@ class ScreenAddTask extends StatelessWidget {
                             hintText: 'Description',
                             textCapitalization: TextCapitalization.sentences,
                             controller: controller.descriptionTaskController,
+                             validator: (value) {
+                              if (value!.isEmpty) {
+                                return 'Description is required';
+                              }
+                              if (value.length < 3) {
+                                return 'Description have minimum 3 charecters';
+                              }
+                              return null;
+                            },
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
                           ),

@@ -214,26 +214,13 @@ class TaskStatusChangeDialog extends StatelessWidget {
                         GoRouter.of(context).pop();
                         GoRouter.of(context).pushNamed(Routes.editTask,
                             pathParameters: {"taskId": '$taskId'});
-                        final isAlreadyAdded = controller
-                            .participantsForEditTask
-                            .any((participant) =>
-                                participant.userId ==
-                                controller.singleTask.value.assignedToDetails
-                                    ?.first.userId);
-                        if (!isAlreadyAdded) {
-                          controller.participantsForEditTask.assignAll(
-                              controller.singleTask.value.assignedToDetails ??
-                                  []);
-                        }
 
-                        final isTagAlreadyAdded = controller.tagsForEdit.any(
-                          (tag) => tag == controller.singleTask.value.tags,
-                        );
+                        controller.participantsForEditTask.assignAll(
+                            controller.singleTask.value.assignedToDetails ??
+                                []);
 
-                        if (!isTagAlreadyAdded) {
-                          controller.tagsForEdit.assignAll(
-                              controller.singleTask.value.tags ?? []);
-                        }
+                        controller.tagsForEdit
+                            .assignAll(controller.singleTask.value.tags ?? []);
                       },
                       color: const LinearGradient(
                         colors: [

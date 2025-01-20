@@ -34,6 +34,7 @@ class _AddParticipentForTaskEditBottomSheetState
   final accessController = Get.find<AccessController>();
   final internetConnectinController = Get.find<InternetConnectionController>();
   late TabController tabController;
+  bool showClose = false;
   @override
   void initState() {
     tabController = TabController(
@@ -80,27 +81,18 @@ class _AddParticipentForTaskEditBottomSheetState
           kHeight10,
           TaskTextField(
             onChanged: (value) {
-              if (tabController.index == 0) {
-                taskController.recentlySearched(searchQuery: value);
-              } else if (tabController.index == 1) {
-                taskController.userSearchfilterType.value = 'all';
-                taskController.searchUsers(
-                  tabController.index,
-                );
-              } else {
-                taskController.userSearchfilterType.value = 'organization';
-                taskController.searchUsers(
-                  tabController.index,
-                );
-              }
+              searchMethod(taskController, value);
             },
             controller: taskController.searchController,
             hintText: 'Find your Participant',
             showBorder: true,
             fillColor: knill,
             suffixIcon: IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.search),
+              onPressed: () {
+                taskController.searchController.clear();
+                searchMethod(taskController, '');
+              },
+              icon: const Icon(Icons.close),
             ),
           ),
           adjustHieght(10.h),
@@ -548,6 +540,25 @@ class _AddParticipentForTaskEditBottomSheetState
       ),
     );
   }
+
+  void searchMethod(CreateTaskController taskController, String value) {
+    if (tabController.index == 0) {
+      taskController.recentlySearched(searchQuery: value);
+    } else if (tabController.index == 1) {
+      taskController.userSearchfilterType.value = 'all';
+      taskController.searchUsers(
+        tabController.index,
+      );
+    } else {
+      taskController.userSearchfilterType.value = 'organization';
+      taskController.searchUsers(
+        tabController.index,
+      );
+    }
+    setState(() {
+      showClose = taskController.searchController.text.isNotEmpty;
+    });
+  }
 }
 
 class AddParticipentForQuickTaskEditBottomSheet extends StatefulWidget {
@@ -568,6 +579,7 @@ class _AddParticipentForQuickTaskEditBottomSheetState
   final accessController = Get.find<AccessController>();
   final internetConnectinController = Get.find<InternetConnectionController>();
   late TabController tabController;
+  bool showClose = false;
 
   @override
   void initState() {
@@ -615,28 +627,21 @@ class _AddParticipentForQuickTaskEditBottomSheetState
           kHeight10,
           TaskTextField(
             onChanged: (value) {
-              if (tabController.index == 0) {
-                taskController.recentlySearched(searchQuery: value);
-              } else if (tabController.index == 1) {
-                taskController.userSearchfilterType.value = 'all';
-                taskController.searchUsers(
-                  tabController.index,
-                );
-              } else {
-                taskController.userSearchfilterType.value = 'organization';
-                taskController.searchUsers(
-                  tabController.index,
-                );
-              }
+              searchMethod(taskController, value);
             },
             controller: taskController.searchController,
             hintText: 'Find your Participant',
             showBorder: true,
             fillColor: knill,
-            suffixIcon: IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.search),
-            ),
+            suffixIcon: !showClose
+                ? null
+                : IconButton(
+                    onPressed: () {
+                      taskController.searchController.clear();
+                      searchMethod(taskController, '');
+                    },
+                    icon: const Icon(Icons.close),
+                  ),
           ),
           adjustHieght(10.h),
           TabBar(
@@ -1082,5 +1087,24 @@ class _AddParticipentForQuickTaskEditBottomSheetState
         ],
       ),
     );
+  }
+
+  void searchMethod(CreateTaskController taskController, String value) {
+    if (tabController.index == 0) {
+      taskController.recentlySearched(searchQuery: value);
+    } else if (tabController.index == 1) {
+      taskController.userSearchfilterType.value = 'all';
+      taskController.searchUsers(
+        tabController.index,
+      );
+    } else {
+      taskController.userSearchfilterType.value = 'organization';
+      taskController.searchUsers(
+        tabController.index,
+      );
+    }
+    setState(() {
+      showClose = taskController.searchController.text.isNotEmpty;
+    });
   }
 }

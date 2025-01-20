@@ -192,138 +192,147 @@ class NextActionDateSection extends StatelessWidget {
                       children:
                           List.generate(nextActionDate?.length ?? 0, (index) {
                         final nextAction = nextActionDate?[index];
-                        return GestureDetector(
-                            onTap: () {
-                              // showDialog(
-                              //   context: context,
-                              //   builder: (BuildContext context) {
-                              //     return NADCreateAndUpdateDialog(
-                              //       taskId: taskId ?? '',
-                              //       taskController: taskController,
-                              //       isEdit: true,
-                              //       index: index,
-                              //       nextActionDate: NextActionDate(
-                              //           description: nextAction?.description,
-                              //           date: nextAction?.date,
-                              //           byWhom: nextAction?.userId),
-                              //     );
-                              //   },
-                              // );
-                              showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  return AlertDialog(
-                                    backgroundColor: Theme.of(context)
-                                        .scaffoldBackgroundColor,
-                                    title: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          'Next Action Date',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(fontSize: 14),
-                                        ),
-                                        GestureDetector(
-                                          onTap: () {
-                                            GoRouter.of(context).pop();
-                                          },
-                                          child: const CircleAvatar(
-                                            radius: 18,
-                                            backgroundColor: kblack,
-                                            child: Icon(
-                                              Icons.close,
-                                              color: kwhite,
-                                              size: 17,
+                        return FadeInUp(
+                          from: index * 30,
+                          child: GestureDetector(
+                              onTap: () {
+                                // showDialog(
+                                //   context: context,
+                                //   builder: (BuildContext context) {
+                                //     return NADCreateAndUpdateDialog(
+                                //       taskId: taskId ?? '',
+                                //       taskController: taskController,
+                                //       isEdit: true,
+                                //       index: index,
+                                //       nextActionDate: NextActionDate(
+                                //           description: nextAction?.description,
+                                //           date: nextAction?.date,
+                                //           byWhom: nextAction?.userId),
+                                //     );
+                                //   },
+                                // );
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      backgroundColor: Theme.of(context)
+                                          .scaffoldBackgroundColor,
+                                      title: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            'Next Action Date',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(fontSize: 14),
+                                          ),
+                                          GestureDetector(
+                                            onTap: () {
+                                              GoRouter.of(context).pop();
+                                            },
+                                            child: const CircleAvatar(
+                                              radius: 18,
+                                              backgroundColor: kblack,
+                                              child: Icon(
+                                                Icons.close,
+                                                color: kwhite,
+                                                size: 17,
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                      content: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.all(18.0),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Flash(
+                                                      animate: true,
+                                                      child: Text(
+                                                          'Action Date :',
+                                                          style:
+                                                              Theme.of(context)
+                                                                  .textTheme
+                                                                  .displayMedium
+                                                                  ?.copyWith(
+                                                                    fontSize:
+                                                                        13,
+                                                                  )),
+                                                    ),
+                                                    Flash(
+                                                      animate: true,
+                                                      child: Text(
+                                                          ' ${nextAction?.date}',
+                                                          style:
+                                                              Theme.of(context)
+                                                                  .textTheme
+                                                                  .displayMedium
+                                                                  ?.copyWith(
+                                                                    fontSize:
+                                                                        13,
+                                                                  )),
+                                                    ),
+                                                  ],
+                                                ),
+                                                adjustHieght(10.h),
+                                                Text(
+                                                    textAlign: TextAlign.start,
+                                                    '${nextAction?.description}',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displaySmall
+                                                        ?.copyWith(
+                                                            color:
+                                                                kGreyNormal)),
+                                              ],
                                             ),
                                           ),
-                                        )
-                                      ],
-                                    ),
-                                    content: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.all(18.0),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Flash(
-                                                    animate: true,
-                                                    child: Text('Action Date :',
-                                                        style: Theme.of(context)
-                                                            .textTheme
-                                                            .displayMedium
-                                                            ?.copyWith(
-                                                              fontSize: 13,
-                                                            )),
-                                                  ),
-                                                  Flash(
-                                                    animate: true,
-                                                    child: Text(
-                                                        ' ${nextAction?.date}',
-                                                        style: Theme.of(context)
-                                                            .textTheme
-                                                            .displayMedium
-                                                            ?.copyWith(
-                                                              fontSize: 13,
-                                                            )),
-                                                  ),
-                                                ],
-                                              ),
-                                              adjustHieght(10.h),
-                                              Text(
-                                                  textAlign: TextAlign.start,
-                                                  '${nextAction?.description}',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displaySmall
-                                                      ?.copyWith(
-                                                          color: kGreyNormal)),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                        ],
+                                      ),
 
-                                    // actions: [
-                                    //   Center(
-                                    //     child: EventButton(
-                                    //         width: double.infinity,
-                                    //         color: neonNewLinearGradient,
-                                    //         text: 'Update Next Action Date',
-                                    //         onTap: () {
-                                    //           Navigator.of(context).pop(context);
-                                    //           showDialog(
-                                    //             context: context,
-                                    //             builder: (BuildContext context) {
-                                    //               return NADCreateAndUpdateDialog(
-                                    //                 nextActionDate: tag,
-                                    //                 isEdit: true,
-                                    //                 taskId: taskId ?? '',
-                                    //                 taskController:
-                                    //                     taskController,
-                                    //               );
-                                    //             },
-                                    //           );
-                                    //         }),
-                                    //   ),
-                                    // ],
-                                  );
-                                },
-                              );
-                            },
-                            child: NextActionChip(label: nextAction));
+                                      // actions: [
+                                      //   Center(
+                                      //     child: EventButton(
+                                      //         width: double.infinity,
+                                      //         color: neonNewLinearGradient,
+                                      //         text: 'Update Next Action Date',
+                                      //         onTap: () {
+                                      //           Navigator.of(context).pop(context);
+                                      //           showDialog(
+                                      //             context: context,
+                                      //             builder: (BuildContext context) {
+                                      //               return NADCreateAndUpdateDialog(
+                                      //                 nextActionDate: tag,
+                                      //                 isEdit: true,
+                                      //                 taskId: taskId ?? '',
+                                      //                 taskController:
+                                      //                     taskController,
+                                      //               );
+                                      //             },
+                                      //           );
+                                      //         }),
+                                      //   ),
+                                      // ],
+                                    );
+                                  },
+                                );
+                              },
+                              child: NextActionChip(label: nextAction)),
+                        );
                       }),
                     ),
                     adjustHieght(3.h),

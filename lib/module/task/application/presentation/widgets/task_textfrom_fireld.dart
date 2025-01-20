@@ -14,6 +14,7 @@ class TaskTextField extends StatelessWidget {
     this.showBorder = false,
     this.textColor = klightgrey,
     this.labelText,
+    this.prefixIcon,
     this.controller,
     this.textCapitalization,
     this.onChanged,
@@ -35,6 +36,7 @@ class TaskTextField extends StatelessWidget {
   final IconData? icon;
   final TextCapitalization? textCapitalization;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final int? maxLines;
   final int? maxLength;
   final bool showBorder;
@@ -85,6 +87,7 @@ class TaskTextField extends StatelessWidget {
               showBorder ? const BorderSide(color: neonShade) : BorderSide.none,
         ),
         suffixIcon: suffixIcon,
+        prefixIcon: prefixIcon,
       ),
     );
   }

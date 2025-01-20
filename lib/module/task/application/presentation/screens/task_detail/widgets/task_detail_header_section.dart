@@ -177,107 +177,125 @@ class TaskDetailHeaderSection extends StatelessWidget {
             ],
           ),
         ),
-        Row(
-          children: [
-            Obx(
-              () {
-                if ((taskController.singleTask.value.isCompleted != true &&
-                        taskController.singleTask.value.isKilled != true) &&
-                    taskController.singleTask.value.isOwned == true) {
-                  return CircleAvatar(
-                    backgroundColor: kneon,
-                    child: IconButton(
-                      icon: const Icon(
-                        Iconsax.edit,
-                        size: 19,
-                      ),
-                      onPressed: () {
-                        if (internetConnectinController
-                            .isConnectedToInternet.value) {
-                          showDialog(
-                            context: context,
-                            barrierDismissible: true,
-                            builder: (context) => TaskStatusChangeDialog(
-                              taskId: taskController.singleTask.value.id,
-                            ),
-                          );
-                        } else {
-                          showCustomToast(
-                            message:
-                                'You cannot edit the task while offline. Please check your internet connection.',
-                            backgroundColor: kred,
-                          );
-                        }
-                      },
-                    ),
-                  );
-                } else {
-                  return kempty;
-                }
-              },
-            ),
-            adjustWidth(10.w),
-            Obx(
-              () => taskController.isLoading.value ||
-                      taskController.singleTask.value.id == null ||
-                      (fromHeirarchy &&
-                          taskController.singleTask.value.isOwned == false)
-                  ? kempty
-                  : Stack(
-                      children: [
-                        CircleAvatar(
+        Obx(
+          () {
+            if (!taskController.accessDeninedError.value) {
+              return Row(
+                children: [
+                  Obx(
+                    () {
+                      if ((taskController.singleTask.value.isCompleted !=
+                                  true &&
+                              taskController.singleTask.value.isKilled !=
+                                  true) &&
+                          taskController.singleTask.value.isOwned == true) {
+                        return CircleAvatar(
                           backgroundColor: kneon,
                           child: IconButton(
                             icon: const Icon(
-                              Iconsax.message,
-                              size: 20,
+                              Iconsax.edit,
+                              size: 19,
                             ),
                             onPressed: () {
-                              Get.find<ChatController>().connectChannel(context,
-                                  taskId: taskController.singleTask.value.id);
-
-                              /// pass active task or not as param [(taskController.singleTask.value.isCompleted !=true &&taskController.singleTask.value.isKilled !=true)]
-                              GoRouter.of(context).push(
-                                Routes.taskChatScreen,
-                                extra: {
-                                  'active': taskController
-                                              .singleTask.value.isCompleted !=
-                                          true &&
-                                      taskController
-                                              .singleTask.value.isKilled !=
-                                          true,
-                                  'taskTitle':
-                                      taskController.singleTask.value.title ??
-                                          ''
-                                },
-                              );
-
-                              messageCountController.resetCount(
-                                  id: taskController.singleTask.value.id ?? '');
+                              if (internetConnectinController
+                                  .isConnectedToInternet.value) {
+                                showDialog(
+                                  context: context,
+                                  barrierDismissible: true,
+                                  builder: (context) => TaskStatusChangeDialog(
+                                    taskId: taskController.singleTask.value.id,
+                                  ),
+                                );
+                              } else {
+                                showCustomToast(
+                                  message:
+                                      'You cannot edit the task while offline. Please check your internet connection.',
+                                  backgroundColor: kred,
+                                );
+                              }
                             },
                           ),
-                        ),
-                        Obx(() {
-                          final count = messageCountController.unreadCounts[
-                              taskController.singleTask.value.id ?? ''];
-                          if (count == null || count.value == 0) return kempty;
-                          return Positioned(
-                            right: 0,
-                            top: 0,
-                            child: AnimatedGrowShrinkContainer(
-                              animate: true,
-                              child: CircleAvatar(
-                                radius: 5.w,
-                                backgroundColor:
-                                    Theme.of(context).colorScheme.onSecondary,
+                        );
+                      } else {
+                        return kempty;
+                      }
+                    },
+                  ),
+                  adjustWidth(10.w),
+                  Obx(
+                    () => taskController.isLoading.value ||
+                            taskController.singleTask.value.id == null ||
+                            (fromHeirarchy &&
+                                taskController.singleTask.value.isOwned ==
+                                    false)
+                        ? kempty
+                        : Stack(
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: kneon,
+                                child: IconButton(
+                                  icon: const Icon(
+                                    Iconsax.message,
+                                    size: 20,
+                                  ),
+                                  onPressed: () {
+                                    Get.find<ChatController>().connectChannel(
+                                        context,
+                                        taskId:
+                                            taskController.singleTask.value.id);
+
+                                    /// pass active task or not as param [(taskController.singleTask.value.isCompleted !=true &&taskController.singleTask.value.isKilled !=true)]
+                                    GoRouter.of(context).push(
+                                      Routes.taskChatScreen,
+                                      extra: {
+                                        'active': taskController.singleTask
+                                                    .value.isCompleted !=
+                                                true &&
+                                            taskController.singleTask.value
+                                                    .isKilled !=
+                                                true,
+                                        'taskTitle': taskController
+                                                .singleTask.value.title ??
+                                            ''
+                                      },
+                                    );
+
+                                    messageCountController.resetCount(
+                                        id: taskController
+                                                .singleTask.value.id ??
+                                            '');
+                                  },
+                                ),
                               ),
-                            ),
-                          );
-                        })
-                      ],
-                    ),
-            ),
-          ],
+                              Obx(() {
+                                final count = messageCountController
+                                        .unreadCounts[
+                                    taskController.singleTask.value.id ?? ''];
+                                if (count == null || count.value == 0)
+                                  return kempty;
+                                return Positioned(
+                                  right: 0,
+                                  top: 0,
+                                  child: AnimatedGrowShrinkContainer(
+                                    animate: true,
+                                    child: CircleAvatar(
+                                      radius: 5.w,
+                                      backgroundColor: Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
+                                    ),
+                                  ),
+                                );
+                              })
+                            ],
+                          ),
+                  ),
+                ],
+              );
+            } else {
+              return kempty;
+            }
+          },
         ),
       ],
     );

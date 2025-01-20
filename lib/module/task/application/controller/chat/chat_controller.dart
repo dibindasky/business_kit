@@ -682,12 +682,14 @@ class ChatController extends GetxController {
             temp.add(online);
           }
         }
+        final user = taskConroller.singleTask.value.assignedToDetails
+            ?.where(
+              (element) =>
+                  element.userId == (decodedMessage['user_id'] as String?),
+            )
+            .toList();
         leftUser?.value =
-            taskConroller.singleTask.value.assignedToDetails?.firstWhere(
-                  (element) =>
-                      element.userId == (decodedMessage['user_id'] as String?),
-                ) ??
-                AssignedToDetail();
+            (user?.isEmpty ?? true) ? AssignedToDetail() : user!.first;
         joinedAndLeftebouncer.run(
           () {
             leftUser?.value = AssignedToDetail();
@@ -837,7 +839,6 @@ class ChatController extends GetxController {
       Map<String, dynamic>? message}) async {
     try {
       if (message != null) {
-        log('message in add to channel => ${message}');
         noMessage.value = false;
         await _addMessageToListByCheckingType(
           decodedMessage: message,
