@@ -544,13 +544,13 @@ Widget buildSwitch(
             children: [
               Text(label, style: Theme.of(context).textTheme.displaySmall),
               Switch(
-                inactiveTrackColor: kblack,
-                inactiveThumbColor: value == null ? kblack : kwhite,
-                trackOutlineColor: WidgetStateProperty.all(
-                  value == null ? kgrey : (value ? kneon : kblack),
-                ),
-                activeTrackColor: color == kneon ? kwhite : kneon,
-                activeColor: color == kneon ? kneon : kwhite,
+                // inactiveTrackColor: kblack,
+                // inactiveThumbColor: value == null ? kblack : kwhite,
+                // trackOutlineColor: WidgetStateProperty.all(
+                //   value == null ? kgrey : (value ? kneon : kblack),
+                // ),
+                // activeTrackColor: color == kneon ? kwhite : kneon,
+                // activeColor: color == kneon ? kneon : kwhite,
                 value: value ?? false,
                 onChanged: (data) {
                   if (value != null) {

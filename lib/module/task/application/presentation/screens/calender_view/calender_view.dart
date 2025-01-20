@@ -221,7 +221,7 @@ class ScreenTaskCalenderView extends StatelessWidget {
                                                   .taskTabChangeIndex.value ==
                                               2
                                           ? 'Processing'
-                                          : 'Syncing ....',
+                                          : 'Connecting ...',
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleSmall

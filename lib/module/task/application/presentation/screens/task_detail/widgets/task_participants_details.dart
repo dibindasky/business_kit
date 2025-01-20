@@ -542,10 +542,13 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                                 .isEmpty)
                                             ? '0%'
                                             : '${taskController.singleTask.value.status}%',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displayMedium
-                                            ?.copyWith(fontSize: 10),
+                                       style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      overflow: TextOverflow.ellipsis,
+                                    )
                                       ),
                                       // Text(
                                       //   DateTimeFormater.formatDateOnly(
@@ -726,7 +729,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                     else
                                       FittedBox(
                                         child: Text(
-                                          '₹ ${task.totalExpense ?? '0'}',
+                                         NumberFormat.currency(locale: "en_IN", symbol: "₹").format(task.totalExpense ?? 0),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall

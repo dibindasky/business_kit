@@ -56,7 +56,7 @@ class ScreenEditTask extends StatelessWidget {
               children: [
                 SingleChildScrollView(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    padding: EdgeInsets.symmetric(horizontal: 20.w,vertical: 10),
                     child: Form(
                       key: _formKey,
                       child: Column(
@@ -163,7 +163,7 @@ class ScreenEditTask extends StatelessWidget {
                               children: [
                                 ...createTaskController.participantsForEditTask
                                     .map((participant) => Chip(
-                                          deleteIconColor: kred,
+                                          deleteIconColor: kblack,
                                           side: const BorderSide(
                                               color: neonShade),
                                           label: Text(
@@ -180,7 +180,7 @@ class ScreenEditTask extends StatelessWidget {
                               ],
                             );
                           }),
-                          adjustHieght(10.h),
+                          // adjustHieght(10.h),
                           DeadlineChooserCreateTask(
                             deadlineFromEdit: true,
                             showTitle: true,
@@ -202,7 +202,7 @@ class ScreenEditTask extends StatelessWidget {
                                     textColr: kwhite,
                                     color: neonNewLinearGradient,
                                     width: 300.w,
-                                    text: 'Edit Task',
+                                    text: 'Save Changes',
                                     onTap: () {
                                       if (_formKey.currentState!.validate()) {
                                         createTaskController.editTask(

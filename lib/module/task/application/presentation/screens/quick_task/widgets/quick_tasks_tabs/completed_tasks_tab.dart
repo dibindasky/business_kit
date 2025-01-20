@@ -111,7 +111,7 @@ class CompletedQuickTasksTab extends StatelessWidget {
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
-                                        'Syncing ...',
+                                        'Connecting ...',
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall
