@@ -157,12 +157,12 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                         )),
                                   ),
                                 ),
-                                // adjustWidth(8.w),
+                                adjustWidth(8.w),
                                 Expanded(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                        CrossAxisAlignment.start,
                                     children: [
                                       FittedBox(
                                         fit: BoxFit.scaleDown,

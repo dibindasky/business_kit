@@ -50,7 +50,9 @@ showConfirmationDialog(
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                        backgroundColor: knill, overlayColor: knill
+                        side: const BorderSide(color: kGreyNormal),
+                        backgroundColor: knill,
+                        overlayColor: knill
 
                         // padding: const EdgeInsets.symmetric(horizontal: 40),
                         ),
