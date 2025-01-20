@@ -95,7 +95,7 @@ class GetTaskResponce {
     // this.taskType,
   });
 
-  factory GetTaskResponce.fromJson(Map<String, dynamic> json) {
+  factory GetTaskResponce.fromJson(Map<String, dynamic> json, {String? uid}) {
     GetTaskResponce task = GetTaskResponce(
       id: json['_id'] as String?,
       createdBy: json['created_by'] as String?,
@@ -115,7 +115,7 @@ class GetTaskResponce {
           .toList(),
       createdAt: json['created_at'] as String?,
       status: (json['status'] as String?) ?? '0',
-      isOwned: json['is_owned'] as bool?,
+      isOwned: (json['created_by'] as String?) == uid,
       assignedToDetails: (json['assigned_to_details'] as List<dynamic>?)
           ?.map((e) => AssignedToDetail.fromJson(e as Map<String, dynamic>))
           .toList(),
