@@ -673,6 +673,21 @@ class CreateTaskController extends GetxController {
     }
   }
 
+  // Converts PriorityLevel enum to string
+  PriorityLevel priorityLevelStringToEnum(String priorityLevel) {
+    switch (priorityLevel) {
+      case 'medium':
+        return PriorityLevel.medium;
+      case 'low':
+        return PriorityLevel.low;
+      case 'high':
+        return PriorityLevel.high;
+
+      default:
+        return PriorityLevel.medium;
+    }
+  }
+
   // Converts FilterTypes enum to string
   String filterTypeToString(FilterTypes filterTypes) {
     switch (filterTypes) {
@@ -724,7 +739,7 @@ class CreateTaskController extends GetxController {
   // Method to handle file selection
   void pickFiles() async {
     final result = await FilePicker.platform
-        .pickFiles(allowedExtensions: ['jpg', 'pdf'], type: FileType.custom);
+        .pickFiles(allowedExtensions: ['jpg', 'pdf'], type: FileType.custom,allowCompression: true);
     if (result != null) {
       selectedFiles.addAll(result.files);
     }
@@ -755,6 +770,7 @@ class CreateTaskController extends GetxController {
           (e) => TaskAssignedTo(user: e.userId, isAccepted: 'pending'),
         )
         .toList();
+    task.priorityLevel = priorityLevelEnumToString(createPriorityLevel.value);
 
     final result = await taskService.createTask(task: task);
 
@@ -791,7 +807,7 @@ class CreateTaskController extends GetxController {
         userslistNew.clear();
         Get.find<TaskHomeScreenController>().fetchRecentTasks();
         Get.find<TaskHomeScreenController>().progresBar();
-
+        createPriorityLevel.value = PriorityLevel.medium;
         showCustomToast(
           message: 'Task created successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
