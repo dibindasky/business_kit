@@ -107,6 +107,7 @@ class ChatController extends GetxController {
 
   /// record Duration
   RxInt recordDuration = 0.obs;
+  RxInt recordDurationinMilliSeconds = 0.obs;
 
   /// recorder current positon
   RxInt playBackPosition = 0.obs;
@@ -1209,31 +1210,41 @@ class ChatController extends GetxController {
       selectedMessages.add(message);
       update(['chat']);
       return;
-    }
-    if (selectedMessages.length == 1 &&
-        (selectedMessages.first.sender == false) &&
-        selectedMessages.first.messageId == message.messageId) {
-      clearSelectedMessages();
-      return;
-    }
-    if (!(message.sender ?? true)) {
-      return;
-    }
-    final index =
-        selectedMessages.indexWhere((m) => m.messageId == message.messageId);
-    if (index == -1) {
-      selectedMessages.removeWhere((e) => e.sender == false);
-      selectedMessages.add(message);
     } else {
-      selectedMessages.removeWhere((m) => m.messageId == message.messageId);
+      selectedMessages.clear();
+      update(['chat']);
+      return;
     }
-    // if (selectedMessages.length >= 2) {
-    //   int nonSenderIndex =
-    //       selectedMessages.indexWhere((e) => e.sender != false);
-    //   if (nonSenderIndex != -1) {
-    //     selectedMessages.removeAt(nonSenderIndex);
-    //   }
+    // if (selectedMessages.isEmpty) {
+    //   selectedMessages.add(message);
+    //   update(['chat']);
+    //   return;
     // }
+    // if (selectedMessages.length == 1 &&
+    //     (selectedMessages.first.sender == false) &&
+    //     selectedMessages.first.messageId == message.messageId) {
+    //   clearSelectedMessages();
+    //   return;
+    // }
+    // if (!(message.sender ?? true)) {
+    //   return;
+    // }
+    // final index =
+    //     selectedMessages.indexWhere((m) => m.messageId == message.messageId);
+    // if (index == -1) {
+    //   selectedMessages.removeWhere((e) => e.sender == false);
+    //   selectedMessages.add(message);
+    // } else {
+    //   selectedMessages.removeWhere((m) => m.messageId == message.messageId);
+    // }
+
+    // // if (selectedMessages.length >= 2) {
+    // //   int nonSenderIndex =
+    // //       selectedMessages.indexWhere((e) => e.sender != false);
+    // //   if (nonSenderIndex != -1) {
+    // //     selectedMessages.removeAt(nonSenderIndex);
+    // //   }
+    // // }
     update(['chat']);
   }
 
@@ -1333,6 +1344,11 @@ class ChatController extends GetxController {
     LaunchUrl.launchMapLatLong(location: location, context: context);
   }
 
+  playAudioIdCahnge(String id) {
+    playingAuioId.value = id;
+    update(['chat']);
+  }
+
   /// on mic tap record and stop
   void micTap() {
     if (isRecording.value) {
@@ -1345,8 +1361,12 @@ class ChatController extends GetxController {
   /// add counter for timer voice chat
   void startRecordTimer() {
     recordDuration.value = 0;
-    recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      recordDuration.value++;
+    recordDurationinMilliSeconds.value = 0;
+    recordTimer = Timer.periodic(const Duration(milliseconds: 1), (_) {
+      recordDurationinMilliSeconds.value++;
+      if ((recordDurationinMilliSeconds.value % 1000) == 0) {
+        recordDuration.value++;
+      }
     });
   }
 
@@ -1358,6 +1378,7 @@ class ChatController extends GetxController {
   /// start recording audio
   void startRecording() async {
     recordDuration.value = 0;
+    recordDurationinMilliSeconds.value = 0;
     recordedAudio.value = '';
     isRecording.value = true;
     await soundManager.startRecording();
@@ -1372,7 +1393,9 @@ class ChatController extends GetxController {
     isRecording.value = false;
     getRecordDuration();
     audioPlayerHandler = AudioPlayerHandler()
-      ..totalDuration = Duration(seconds: recordDuration.value);
+      ..totalDuration =
+          Duration(milliseconds: recordDurationinMilliSeconds.value);
+    // ..totalDuration = Duration(seconds: recordDuration.value);
   }
 
   /// play pause controller
@@ -1393,7 +1416,8 @@ class ChatController extends GetxController {
   }
 
   void getRecordDuration() {
-    recordDuration.value = soundManager.getRecordDuration();
+    recordDuration.value = soundManager.getRecordDuration() ~/ 1000;
+    recordDurationinMilliSeconds.value = soundManager.getRecordDuration();
   }
 
   // void getPlaybackPosition() {
@@ -1456,7 +1480,10 @@ class ChatController extends GetxController {
     if (isPlaying.value) stopPlayingRecordedAudio();
     String localId = getUniqueId();
     String duration =
-        DateTimeFormater.getDurtionFromSeconds(recordDuration.value);
+        // DateTimeFormater.getDurtionFromSeconds(recordDuration.value);
+        DateTimeFormater.getDurationFromMilliseconds(
+            recordDurationinMilliSeconds.value);
+
     // create a model for showing it to the ui before sending it to server
     var voiceMessage = VoiceMessage(
       currentUid: _uid,

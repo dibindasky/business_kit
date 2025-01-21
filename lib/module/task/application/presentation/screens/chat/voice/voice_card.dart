@@ -25,7 +25,7 @@ class VoiceMessageCard extends StatefulWidget {
 }
 
 class _VoiceMessageCardState extends State<VoiceMessageCard> {
-  AudioPlayerHandler audioPlayerHandler = AudioPlayerHandler();
+  late final AudioPlayerHandler audioPlayerHandler;
   bool isPlaying = false;
   double sliderValue = 0.0;
   double totalDuration = 1.0;
@@ -33,13 +33,9 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
 
   @override
   void initState() {
-    message = widget.message.voiceMessage!;
-    totalDuration = Duration(
-            seconds: DateTimeFormater.convertMMSSToTotalSeconds(
-                message.duration ?? '00:01'))
-        .inMilliseconds
-        .toDouble();
     super.initState();
+    audioPlayerHandler = AudioPlayerHandler();
+    initializeMessageState();
   }
 
   @override
@@ -48,62 +44,64 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
     super.dispose();
   }
 
-  void togglePlayPause() {
+  void initializeMessageState() {
+    message = widget.message.voiceMessage!;
     totalDuration = Duration(
-            seconds: DateTimeFormater.convertMMSSToTotalSeconds(
+            milliseconds: DateTimeFormater.convertMMSSMSToTotalMilliseconds(
                 message.duration ?? '00:01'))
         .inMilliseconds
         .toDouble();
-    if (isPlaying) {
+  }
+
+  @override
+  void didUpdateWidget(covariant VoiceMessageCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.message != widget.message) {
       setState(() {
+        initializeMessageState();
         isPlaying = false;
-      });
-      audioPlayerHandler.pauseAudio();
-    } else if (sliderValue == totalDuration) {
-      setState(() {
         sliderValue = 0.0;
-        isPlaying = true;
+        audioPlayerHandler.stopAudio();
       });
-      playAudio();
-    } else if (sliderValue != 0.0) {
-      setState(() {
-        isPlaying = true;
-      });
-      audioPlayerHandler.resumeAudio();
-    } else {
-      playAudio();
     }
   }
 
-  playAudio() {
-    setState(() {
-      isPlaying = true;
-    });
+  void togglePlayPause() {
+    final controller = Get.find<ChatController>();
+    if (isPlaying) {
+      setState(() {
+        controller.playAudioIdCahnge('');
+        isPlaying = false;
+      });
+      audioPlayerHandler.pauseAudio();
+    } else {
+      setState(() {
+        isPlaying = true;
+        controller.playAudioIdCahnge(widget.message.localId ?? '');
+      });
+      if (sliderValue == 0.0) {
+        playAudio();
+      } else {
+        audioPlayerHandler.resumeAudio();
+      }
+    }
+  }
+
+  void playAudio() {
     audioPlayerHandler.playAudioFromBase64(
       message.voice ?? '',
       onCurrentPositionChanged: (currentPosition) {
-        totalDuration = Duration(
-                seconds: DateTimeFormater.convertMMSSToTotalSeconds(
-                    message.duration ?? '00:01'))
-            .inMilliseconds
-            .toDouble();
+        final pos = currentPosition.inMilliseconds.toDouble();
         setState(() {
-          // isPlaying = true;
-          sliderValue = currentPosition.inMilliseconds.toDouble();
-          if (sliderValue > totalDuration) totalDuration = sliderValue;
+          sliderValue = pos <= totalDuration ? pos : totalDuration;
         });
       },
       whenFinished: () {
         setState(() {
           isPlaying = false;
-          totalDuration = Duration(
-                  seconds: DateTimeFormater.convertMMSSToTotalSeconds(
-                      message.duration ?? '00:01'))
-              .inMilliseconds
-              .toDouble();
           sliderValue = 0.0;
-          audioPlayerHandler.stopAudio();
         });
+        audioPlayerHandler.stopAudio();
       },
     );
   }
@@ -117,6 +115,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
         final selected = controller.selectedMessages
                 .indexWhere((t) => t.localId == widget.message.localId) !=
             -1;
+
         return GestureDetector(
           onLongPress: () {
             controller.selectOrUnselectMessage(message: widget.message);
@@ -146,8 +145,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
                         selected && (controller.selectedMessages.length == 1),
                     onReactionSelected: (value) {},
                     child: AnimatedContainer(
-                      padding: EdgeInsets.only(
-                          left: 5.w, right: 5.w, top: 5.h, bottom: 0.h),
+                      padding: EdgeInsets.all(5.w),
                       decoration: BoxDecoration(
                         borderRadius: kBorderRadius5,
                         color: sender ? kneonShade2 : kwhite,
@@ -186,10 +184,6 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
                                     activeTrackColor: sender ? kwhite : kblack,
                                     inactiveTrackColor: Colors.grey,
                                     thumbColor: kwhite,
-                                    overlayColor: kwhite,
-                                    overlayShape: const RoundSliderOverlayShape(
-                                      overlayRadius: 20.0,
-                                    ),
                                   ),
                                   child: Slider(
                                     min: 0.0,
@@ -214,7 +208,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  message.duration ?? "",
+                                  (message.duration?.substring(0, 5)) ?? "",
                                   style: textThinStyle1.copyWith(
                                       color: sender ? kgrey : kgrey,
                                       fontSize: 8.sp),

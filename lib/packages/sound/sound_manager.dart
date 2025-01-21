@@ -98,7 +98,7 @@ class SoundManager {
 
   // Update the record duration every second
   void _updateRecordDuration() {
-    Timer.periodic(const Duration(seconds: 1), (timer) async {
+    Timer.periodic(const Duration(milliseconds: 1), (timer) async {
       if (_recorder != null && _recorder!.isRecording) {
         _recordDuration++;
       } else {
