@@ -738,8 +738,10 @@ class CreateTaskController extends GetxController {
 
   // Method to handle file selection
   void pickFiles() async {
-    final result = await FilePicker.platform
-        .pickFiles(allowedExtensions: ['jpg', 'pdf'], type: FileType.custom,allowCompression: true);
+    final result = await FilePicker.platform.pickFiles(
+        allowedExtensions: ['jpg', 'pdf'],
+        type: FileType.custom,
+        allowCompression: true);
     if (result != null) {
       selectedFiles.addAll(result.files);
     }
@@ -1049,7 +1051,7 @@ class CreateTaskController extends GetxController {
           final storeLocaly =
               await LocalStoragePreferenceTask.isTaskCachingEnabled();
           // Store new tasks in local database
-          if (storeLocaly) {
+          if (!storeLocaly) {
             deadlineTasks.assignAll(success.data ?? []);
           } else {
             for (var task in success.data ?? <Task>[]) {
@@ -1126,17 +1128,23 @@ class CreateTaskController extends GetxController {
       (success) async {
         if (success.data?.isNotEmpty ?? false) {
           deadlineTasksPageNumber++;
-          for (var task in success.data ?? <Task>[]) {
-            final index = deadlineTasks.indexWhere((e) => e.id == task.id);
-            if (index == -1) {
-              deadlineTasks.add(task);
-            } else {
-              deadlineTasks[index] = task;
+          final storeLocaly =
+              await LocalStoragePreferenceTask.isTaskCachingEnabled();
+          if (!storeLocaly) {
+            deadlineTasks.addAll(success.data ?? []);
+          } else {
+            for (var task in success.data ?? <Task>[]) {
+              final index = deadlineTasks.indexWhere((e) => e.id == task.id);
+              if (index == -1) {
+                deadlineTasks.add(task);
+              } else {
+                deadlineTasks[index] = task;
+              }
+              // Store new tasks in local database
+              await taskLocalService.addTaskToLocalStorageIfNotPresentInStorage(
+                taskModel: task,
+              );
             }
-            // Store new tasks in local database
-            await taskLocalService.addTaskToLocalStorageIfNotPresentInStorage(
-              taskModel: task,
-            );
           }
         }
       },

@@ -90,45 +90,46 @@ class KilledTasksListView extends StatelessWidget {
                                   adjustWidth(15),
                                 ],
                               ),
-
-                              PopupMenuButton<String>(
-                                icon: const Icon(
-                                  Icons.more_vert_outlined,
-                                ),
-                                position: PopupMenuPosition.under,
-                                onSelected: (value) {},
-                                itemBuilder: (BuildContext context) {
-                                  List<PopupMenuItem<String>> items = [
-                                    PopupMenuItem<String>(
-                                      value: 'Restore the task',
-                                      child: const Text(
-                                        'Restore the task',
-                                        style: TextStyle(color: kblack),
-                                      ),
-                                      onTap: () {
-                                        showConfirmationDialog(context,
-                                            onPressed: () {
-                                          taskController.restoreKilledTask(
-                                            context: context,
-                                            restoreTask: KillATaskModel(
-                                                isKilled: false,
-                                                taskId: typeTask.taskId ?? ''),
-                                          );
-                                          homeController.progresBar();
-                                          taskController
-                                              .getTasksCountWithoutDate();
+                              if (typeTask.isOwned ?? false)
+                                PopupMenuButton<String>(
+                                  icon: const Icon(
+                                    Icons.more_vert_outlined,
+                                  ),
+                                  position: PopupMenuPosition.under,
+                                  onSelected: (value) {},
+                                  itemBuilder: (BuildContext context) {
+                                    List<PopupMenuItem<String>> items = [
+                                      PopupMenuItem<String>(
+                                        value: 'Restore the task',
+                                        child: const Text(
+                                          'Restore the task',
+                                          style: TextStyle(color: kblack),
+                                        ),
+                                        onTap: () {
+                                          showConfirmationDialog(context,
+                                              onPressed: () {
+                                            taskController.restoreKilledTask(
+                                              context: context,
+                                              restoreTask: KillATaskModel(
+                                                  isKilled: false,
+                                                  taskId:
+                                                      typeTask.taskId ?? ''),
+                                            );
+                                            homeController.progresBar();
+                                            taskController
+                                                .getTasksCountWithoutDate();
+                                          },
+                                              actionButton: 'Restore',
+                                              title: 'Restore the Task',
+                                              heading:
+                                                  'Are you sure you want to restore this task?');
                                         },
-                                            actionButton: 'Restore',
-                                            title: 'Restore the Task',
-                                            heading:
-                                                'Are you sure you want to restore this task?');
-                                      },
-                                    )
-                                  ];
+                                      )
+                                    ];
 
-                                  return items;
-                                },
-                              ),
+                                    return items;
+                                  },
+                                ),
 
                               // adjustWidth(30.w),s
                             ],

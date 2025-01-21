@@ -237,9 +237,10 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                     );
                   } else {
                     return Expanded(
-                      child: ListView.builder(
+                      child: ListView.separated(
                         shrinkWrap: true,
                         itemCount: taskController.taskExpenseAndTime.length + 1,
+                        separatorBuilder: (context, index) => kHeight5,
                         itemBuilder: (context, index) {
                           if (index ==
                               taskController.taskExpenseAndTime.length) {
@@ -249,64 +250,85 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                             isBorder: true,
                             child: Card(
                               elevation: 1,
-                              child: ListTile(
-                                  leading: CircleAvatar(
-                                    child: NetworkImageWithLoader(
-                                      radius: 50,
-                                      errorWidget:
-                                          Image.asset(userProfileDummy),
-                                      taskController.taskExpenseAndTime[index]
-                                              .profilePicture ??
-                                          '',
+                              child: Column(
+                                children: [
+                                  ListTile(
+                                    leading: CircleAvatar(
+                                      child: NetworkImageWithLoader(
+                                        radius: 50,
+                                        errorWidget:
+                                            Image.asset(userProfileDummy),
+                                        taskController.taskExpenseAndTime[index]
+                                                .profilePicture ??
+                                            '',
+                                      ),
                                     ),
-                                  ),
-                                  title: Text(
-                                    taskController
-                                            .taskExpenseAndTime[index].name ??
-                                        'name',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall
-                                        ?.copyWith(fontSize: 13),
-                                  ),
-                                  trailing: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        DateTimeFormater
-                                            .convertMinutesToHourMinuteFormat(
-                                                taskController
+                                    title: Text(
+                                      taskController
+                                              .taskExpenseAndTime[index].name ??
+                                          'name',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(fontSize: 13),
+                                    ),
+                                    subtitle: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            DateTimeFormater
+                                                .convertMinutesToHourMinuteFormat(
+                                                    taskController
+                                                            .taskExpenseAndTime[
+                                                                index]
+                                                            .totalTime ??
+                                                        0),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .primary),
+                                          ),
+                                        ),
+                                        adjustWidth(6.w),
+                                        Expanded(
+                                          child: Text(
+                                            NumberFormat.currency(
+                                                    locale: "en_IN",
+                                                    symbol: "₹")
+                                                .format(taskController
                                                         .taskExpenseAndTime[
                                                             index]
-                                                        .totalTime ??
+                                                        .totalExpense ??
                                                     0),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .primary),
-                                      ),
-                                      adjustWidth(6.w),
-                                      Text(
-                                        NumberFormat.currency(
-                                                locale: "en_IN", symbol: "₹")
-                                            .format(taskController
-                                                    .taskExpenseAndTime[index]
-                                                    .totalExpense ??
-                                                0),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .primary),
-                                      ),
-                                    ],
-                                  )),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .primary),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    // trailing: const Column(
+                                    //   mainAxisAlignment: MainAxisAlignment.end,
+                                    //   crossAxisAlignment:
+                                    //       CrossAxisAlignment.start,
+                                    //   mainAxisSize: MainAxisSize.min,
+                                    //   children: [],
+                                    // ),
+                                  ),
+                                  // Padding(
+                                  //   padding: const EdgeInsets.symmetric(
+                                  //       horizontal: 20, vertical: 5),
+                                  //   child:,
+                                  // )
+                                ],
+                              ),
                             ),
                             children: List.generate(
                               taskController.taskExpenseAndTime[index].details
