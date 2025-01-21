@@ -216,9 +216,12 @@ class TotalTasksScreen extends StatelessWidget {
               ),
               Visibility(
                 visible:
-                    // taskController.pinnedTasksFilterByTypeLoading.value ||
-                    //         taskController.allPinnedTasks.isEmpty ||
-                    fromHeirarachy == true ? false : true,
+                    (homeController.taskCategory.value == 'Completed Tasks' ||
+                            homeController.taskCategory.value == 'Killed Tasks')
+                        ? false
+                        : fromHeirarachy == true
+                            ? false
+                            : true,
                 child: PinnedTasksSection(taskController: taskController),
               ),
               Expanded(
@@ -319,7 +322,8 @@ class TotalTasksScreen extends StatelessWidget {
                                     'Completed Tasks' ||
                                 homeController.taskCategory.value !=
                                     'Killed Tasks') {
-                                      print('filete type refresh call -----------------------------------------');
+                              print(
+                                  'filete type refresh call -----------------------------------------');
                               taskController.filterByType();
                               taskController.filterPinnedTasksByType(
                                   refresh: true);

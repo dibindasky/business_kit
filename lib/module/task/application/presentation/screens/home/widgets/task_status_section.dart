@@ -173,6 +173,12 @@ class TaskStatusSection extends StatelessWidget {
                                 .progresBarCounts.value.selfToSelf?.all ??
                             0
                         : 0,
+                    killedTaskCount:
+                        homeController.taskStatusTabIndex.value == 2
+                            ? homeController.progresBarCounts.value.selfToSelf
+                                    ?.killed ??
+                                0
+                            : 0,
                     completedTasksCount:
                         homeController.taskStatusTabIndex.value == 0
                             ? homeController.progresBarCounts.value.selfToSelf
@@ -203,6 +209,12 @@ class TaskStatusSection extends StatelessWidget {
                                 .progresBarCounts.value.selfToOthers?.all ??
                             0
                         : 0,
+                    killedTaskCount:
+                        homeController.taskStatusTabIndex.value == 2
+                            ? homeController.progresBarCounts.value.selfToOthers
+                                    ?.killed ??
+                                0
+                            : 0,
                     completedTasksCount:
                         homeController.taskStatusTabIndex.value == 1
                             ? homeController.progresBarCounts.value.selfToOthers
@@ -233,6 +245,12 @@ class TaskStatusSection extends StatelessWidget {
                                 .progresBarCounts.value.othersToSelf?.all ??
                             0
                         : 0,
+                    killedTaskCount:
+                        homeController.taskStatusTabIndex.value == 2
+                            ? homeController.progresBarCounts.value.othersToSelf
+                                    ?.killed ??
+                                0
+                            : 0,
                     completedTasksCount:
                         homeController.taskStatusTabIndex.value == 2
                             ? homeController.progresBarCounts.value.othersToSelf

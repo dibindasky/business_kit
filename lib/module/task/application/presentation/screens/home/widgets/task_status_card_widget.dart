@@ -18,12 +18,14 @@ class TaskStatusCardWidget extends StatelessWidget {
       required this.homeController,
       this.allTasksCount,
       this.completedTasksCount,
+      this.killedTaskCount,
       this.onTap});
 
   final TaskHomeScreenController homeController;
 
   final int? allTasksCount;
   final int? completedTasksCount;
+  final int? killedTaskCount;
   final VoidCallback? onTap;
 
   @override
@@ -84,7 +86,7 @@ class TaskStatusCardWidget extends StatelessWidget {
                         FadeInRight(
                           animate: true,
                           child: Text(
-                            '${completedTasksCount ?? 0} / ${allTasksCount ?? 0} Task Completed ',
+                            '${completedTasksCount ?? 0} out of ${((allTasksCount ?? 0) - (killedTaskCount ?? 0))} Task Completed ',
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall

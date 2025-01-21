@@ -27,7 +27,6 @@ class TaskHomeAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final taskController = Get.find<CreateTaskController>();
     final notificationController = Get.find<MessageCountController>();
-    final homeController = Get.find<TaskHomeScreenController>();
     final internetConnectinController =
         Get.find<InternetConnectionController>();
     return Row(
@@ -43,7 +42,7 @@ class TaskHomeAppBar extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        "Hello ${authController.userName.value}",
+                        "Hello, ${authController.userName.value}",
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
