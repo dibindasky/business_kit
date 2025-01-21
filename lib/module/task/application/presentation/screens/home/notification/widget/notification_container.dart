@@ -45,7 +45,7 @@ class NotificationCard extends StatelessWidget {
             GoRouter.of(context).pushNamed(Routes.taskTabNotification);
           }
           else if (type== 'new_quick_task_assigned'){
-            GoRouter.of(context).pushNamed(Routes.quickTaskReceivedRequests);
+            GoRouter.of(context).pushNamed(Routes.quickTaskReceivedRequests); 
           }
            else {
             GoRouter.of(context).pushNamed(
