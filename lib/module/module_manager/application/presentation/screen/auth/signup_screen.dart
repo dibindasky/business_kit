@@ -103,8 +103,8 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                     },
                     controller: emailIdController,
                     inputType: TextInputType.emailAddress,
-                    onChanaged: (value) =>
-                        formatWebsiteUrl(value, emailIdController),
+                    // onChanaged: (value) =>
+                    //     formatWebsiteUrl(value, emailIdController),
                   ),
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 500),
