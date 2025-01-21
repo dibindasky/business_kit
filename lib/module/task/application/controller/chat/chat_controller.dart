@@ -120,6 +120,8 @@ class ChatController extends GetxController {
   // current user id
   String _uid = '';
 
+  RxString playingAuioId = ''.obs;
+
   /// file download messages ids
   RxList<String> downloadingMessagesFilesId = <String>[].obs;
 
