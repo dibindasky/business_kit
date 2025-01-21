@@ -388,6 +388,22 @@ class DateTimeFormater {
     return '$formattedMinutes:$formattedSeconds';
   }
 
+// Return time from milliseconds (MM:SS:MS)
+static String getDurationFromMilliseconds(int milliseconds) {
+  // Calculate minutes, seconds, and milliseconds
+  int minutes = milliseconds ~/ 60000; // 1 minute = 60,000 milliseconds
+  int seconds = (milliseconds % 60000) ~/ 1000; // Remaining milliseconds to seconds
+  int millisec = (milliseconds % 1000); // Remaining milliseconds
+
+  // Format minutes, seconds, and milliseconds to always have two digits
+  String formattedMinutes = minutes.toString().padLeft(2, '0');
+  String formattedSeconds = seconds.toString().padLeft(2, '0');
+  String formattedMilliseconds = millisec.toString().padLeft(3, '0'); // Ensure 3 digits for milliseconds
+
+  // Return the formatted duration
+  return '$formattedMinutes:$formattedSeconds:$formattedMilliseconds';
+}
+
   // retrun total seconds from (MM:SS)
   static int convertMMSSToTotalSeconds(String time) {
     try {
@@ -405,6 +421,25 @@ class DateTimeFormater {
       return 1;
     }
   }
+  // Return total milliseconds from (MM:SS:MS)
+static int convertMMSSMSToTotalMilliseconds(String time) {
+  try {
+    // Split the string into minutes, seconds, and milliseconds
+    List<String> parts = time.split(':');
+    if (parts.length < 2) return 1000; // Default to 1 second (1000 ms)
+
+    // Parse minutes, seconds, and milliseconds
+    int minutes = int.parse(parts[0]);
+    int seconds = int.parse(parts[1]);
+    int milliseconds = parts.length > 2 ? int.parse(parts[2]) : 0;
+
+    // Calculate total milliseconds
+    return (minutes * 60 * 1000) + (seconds * 1000) + milliseconds;
+  } catch (e) {
+    return 1000; // Default to 1 second (1000 ms) on error
+  }
+}
+
 
   //  2020-10-12
   static String formatYearMonthDate(String date) {
