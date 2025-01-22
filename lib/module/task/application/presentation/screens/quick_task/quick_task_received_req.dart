@@ -4,6 +4,7 @@ import 'package:bizkit/module/task/domain/model/quick_task/quick_task_accept_or_
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
@@ -75,233 +76,253 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                       onRefresh: () async {
                         taskController.fetchQuickTaskRequests();
                       },
-                      child: ListView.separated(
-                        separatorBuilder: (context, index) => const SizedBox(
-                          height: 3,
-                        ),
-                        itemCount: taskController.receivedQuickTasksReqs.length,
-                        shrinkWrap: true,
-                        itemBuilder: (context, index) {
-                          return Card(
-                              elevation: 0,
-                              child: Container(
-                                padding: EdgeInsets.all(13.0.w),
-                                decoration: BoxDecoration(
-                                  // color: klightDarkGrey,
-
-                                  borderRadius: BorderRadius.circular(10.0.h),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            taskController
-                                                    .receivedQuickTasksReqs[
-                                                        index]
-                                                    .title ??
-                                                '',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displayMedium
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                          ),
-                                          adjustHieght(4.h),
-                                          Text(
-                                            taskController
-                                                    .receivedQuickTasksReqs[
-                                                        index]
-                                                    .description ??
-                                                '',
-                                            maxLines: 3,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(
-                                                    fontSize: 11,
-                                                    color: kGreyNormal),
-                                          ),
-                                          adjustHieght(8.h),
-                                          Row(
+                      child: Obx (
+                         () {
+                          return ListView.separated(
+                            separatorBuilder: (context, index) => const SizedBox(
+                              height: 3,
+                            ),
+                            itemCount: taskController.receivedQuickTasksReqs.length,
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              return Card(
+                                  elevation: 0,
+                                  child: Container(
+                                    padding: EdgeInsets.all(13.0.w),
+                                    decoration: BoxDecoration(
+                                      // color: klightDarkGrey,
+                          
+                                      borderRadius: BorderRadius.circular(10.0.h),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
-                                              if (taskController
-                                                      .receivedQuickTasksReqs[
-                                                          index]
-                                                      .createdBy
-                                                      ?.profilePicture !=
-                                                  null)
-                                                CircleAvatar(
-                                                  backgroundColor:
-                                                      Theme.of(context)
-                                                          .colorScheme
-                                                          .primary,
-                                                  radius: 13.0.w,
-                                                  child: Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            1.0),
-                                                    child: CircleAvatar(
-                                                      backgroundColor: kblack,
-                                                      child:
-                                                          NetworkImageWithLoader(
-                                                        taskController
-                                                                .receivedQuickTasksReqs[
-                                                                    index]
-                                                                .createdBy
-                                                                ?.profilePicture ??
-                                                            '',
-                                                        radius: 50,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                )
-                                              else
-                                                CircleAvatar(
-                                                  backgroundColor:
-                                                      Theme.of(context)
-                                                          .colorScheme
-                                                          .primary,
-                                                  radius: 13.0.w,
-                                                  child: Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            1.0),
-                                                    child: CircleAvatar(
-                                                      backgroundColor: kblack,
-                                                      child: Text(
-                                                        taskController
-                                                                .receivedQuickTasksReqs[
-                                                                    index]
-                                                                .createdBy
-                                                                ?.name
-                                                                ?.substring(
-                                                                    0, 2)
-                                                                .toUpperCase() ??
-                                                            '',
-                                                        style: textThinerStyle1
-                                                            .copyWith(
-                                                                color: kwhite),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              adjustWidth(8.w),
                                               Text(
-                                                  taskController
+                                                taskController
+                                                        .receivedQuickTasksReqs[
+                                                            index]
+                                                        .title ??
+                                                    '',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displayMedium
+                                                    ?.copyWith(
+                                                      fontWeight: FontWeight.w500,
+                                                    ),
+                                              ),
+                                              adjustHieght(4.h),
+                                              Text(
+                                                taskController
+                                                        .receivedQuickTasksReqs[
+                                                            index]
+                                                        .description ??
+                                                    '',
+                                                maxLines: 3,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall
+                                                    ?.copyWith(
+                                                        fontSize: 11,
+                                                        color: kGreyNormal),
+                                              ),
+                                              adjustHieght(8.h),
+                                              Row(
+                                                children: [
+                                                  if (taskController
                                                           .receivedQuickTasksReqs[
                                                               index]
                                                           .createdBy
-                                                          ?.name ??
-                                                      '',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displaySmall),
-                                              adjustWidth(16.w),
+                                                          ?.profilePicture !=
+                                                      null)
+                                                    CircleAvatar(
+                                                      backgroundColor:
+                                                          Theme.of(context)
+                                                              .colorScheme
+                                                              .primary,
+                                                      radius: 13.0.w,
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                                1.0),
+                                                        child: CircleAvatar(
+                                                          backgroundColor: kblack,
+                                                          child:
+                                                              NetworkImageWithLoader(
+                                                            taskController
+                                                                    .receivedQuickTasksReqs[
+                                                                        index]
+                                                                    .createdBy
+                                                                    ?.profilePicture ??
+                                                                '',
+                                                            radius: 50,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    )
+                                                  else
+                                                    CircleAvatar(
+                                                      backgroundColor:
+                                                          Theme.of(context)
+                                                              .colorScheme
+                                                              .primary,
+                                                      radius: 13.0.w,
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                                1.0),
+                                                        child: CircleAvatar(
+                                                          backgroundColor: kblack,
+                                                          child: Text(
+                                                            taskController
+                                                                    .receivedQuickTasksReqs[
+                                                                        index]
+                                                                    .createdBy
+                                                                    ?.name
+                                                                    ?.substring(
+                                                                        0, 2)
+                                                                    .toUpperCase() ??
+                                                                '',
+                                                            style: textThinerStyle1
+                                                                .copyWith(
+                                                                    color: kwhite),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  adjustWidth(8.w),
+                                                  Text(
+                                                      taskController
+                                                              .receivedQuickTasksReqs[
+                                                                  index]
+                                                              .createdBy
+                                                              ?.name ??
+                                                          '',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall),
+                                                  adjustWidth(16.w),
+                                                ],
+                                              ),
                                             ],
                                           ),
-                                        ],
-                                      ),
+                                        ), 
+                                       Obx((){
+                                         if (taskController.loadingListQuickTask
+                                            .contains(taskController
+                                                .receivedQuickTasksReqs[index].id)) {
+                                           return const SizedBox(width: 60,height: 10 , child:  LoadingAnimation());
+                                         } else {
+                                           return Row(
+                                            children: [
+                                              CircleAvatar(
+                                                radius: 17.w,
+                                                backgroundColor: Theme.of(context)
+                                                    .colorScheme
+                                                    .primary,
+                                                child: IconButton(
+                                                  icon: Icon(
+                                                    Icons.check,
+                                                    color: kblack,
+                                                    size: 19.w,
+                                                    weight: 800,
+                                                  ),
+                                                  color: neonShade,
+                                                  onPressed: () {
+                                                    if (internetConnectinController
+                                                        .isConnectedToInternet
+                                                        .value) {
+                                                      showConfirmationDialog(
+                                                        title:
+                                                            'Accept Task Confirmation',
+                                                        context,
+                                                        heading:
+                                                            'Do you want to accept this task?',
+                                                        actionButton: 'Accept',
+                                                        onPressed: () {
+                                                          taskController.acceptQuickTaskRequest(
+                                                              acceptOrRejct: QuickTaskAcceptOrReject(
+                                                                  quickTaskId:
+                                                                      taskController
+                                                                              .receivedQuickTasksReqs[
+                                                                                  index]
+                                                                              .id ??
+                                                                          '',
+                                                                  status:
+                                                                      'accepted'),
+                                                              context: context);
+                                                        },
+                                                      );
+                                                    } else {
+                                                      showCustomToast(
+                                                        message:
+                                                            'You must be online to accept this task. Please check your internet connection.',
+                                                        backgroundColor: kred,
+                                                      );
+                                                    }
+                                                  },
+                                                ),
+                                              ),
+                                              adjustWidth(10.w),
+                                              CircleAvatar(
+                                                radius: 17.w,
+                                                backgroundColor: kred,
+                                                child: IconButton(
+                                                  icon: Icon(
+                                                    Icons.cancel,
+                                                    size: 19.w,
+                                                    weight: 800,
+                                                  ),
+                                                  color: const Color.fromARGB(
+                                                      255, 255, 169, 169),
+                                                  onPressed: () {
+                                                    if (internetConnectinController
+                                                        .isConnectedToInternet
+                                                        .value) {
+                                                      showConfirmationDialog(
+                                                        title:
+                                                            'Decline Task Confirmation',
+                                                        context,
+                                                        heading:
+                                                            'Are you sure you want to decline this task?',
+                                                        actionButton: 'Reject',
+                                                        onPressed: () {
+                                                          taskController.rejectQuickTaskRequest(
+                                                              acceptOrRejct: QuickTaskAcceptOrReject(
+                                                                  quickTaskId:
+                                                                      taskController
+                                                                              .receivedQuickTasksReqs[
+                                                                                  index]
+                                                                              .id ??
+                                                                          '',
+                                                                  status:
+                                                                      'rejected'),
+                                                              context: context);
+                                                        },
+                                                      );
+                                                    } else {
+                                                      showCustomToast(
+                                                        message:
+                                                            'You must be online to rejected this task. Please check your internet connection.',
+                                                        backgroundColor: kred,
+                                                      );
+                                                    }
+                                                  },
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                         }
+                                       }),
+                                      ],
                                     ),
-                                    CircleAvatar(
-                                      radius: 17.w,
-                                      backgroundColor:
-                                          Theme.of(context).colorScheme.primary,
-                                      child: IconButton(
-                                        icon: Icon(
-                                          Icons.check,
-                                          color: kblack,
-                                          size: 19.w,
-                                          weight: 800,
-                                        ),
-                                        color: neonShade,
-                                        onPressed: () {
-                                          if (internetConnectinController
-                                              .isConnectedToInternet.value) {
-                                            showConfirmationDialog(
-                                              title: 'Accept Task Confirmation',
-                                              context,
-                                              heading:
-                                                  'Do you want to accept this task?',
-                                              actionButton: 'Accept',
-                                              onPressed: () {
-                                                taskController.acceptQuickTaskRequest(
-                                                    acceptOrRejct:
-                                                        QuickTaskAcceptOrReject(
-                                                            quickTaskId:
-                                                                taskController
-                                                                        .receivedQuickTasksReqs[
-                                                                            index]
-                                                                        .id ??
-                                                                    '',
-                                                            status: 'accepted'),
-                                                    context: context);
-                                              },
-                                            );
-                                          } else {
-                                            showCustomToast(
-                                              message:
-                                                  'You must be online to accept this task. Please check your internet connection.',
-                                              backgroundColor: kred,
-                                            );
-                                          }
-                                        },
-                                      ),
-                                    ),
-                                    adjustWidth(10.w),
-                                    CircleAvatar(
-                                      radius: 17.w,
-                                      backgroundColor: kred,
-                                      child: IconButton(
-                                        icon: Icon(
-                                          Icons.cancel,
-                                          size: 19.w,
-                                          weight: 800,
-                                        ),
-                                        color: const Color.fromARGB(
-                                            255, 255, 169, 169),
-                                        onPressed: () {
-                                          if (internetConnectinController
-                                              .isConnectedToInternet.value) {
-                                            showConfirmationDialog(
-                                              title:
-                                                  'Decline Task Confirmation',
-                                              context,
-                                              heading:
-                                                  'Are you sure you want to decline this task?',
-                                              actionButton: 'Reject',
-                                              onPressed: () {
-                                                taskController.rejectQuickTaskRequest(
-                                                    acceptOrRejct:
-                                                        QuickTaskAcceptOrReject(
-                                                            quickTaskId:
-                                                                taskController
-                                                                        .receivedQuickTasksReqs[
-                                                                            index]
-                                                                        .id ??
-                                                                    '',
-                                                            status: 'rejected'),
-                                                    context: context);
-                                              },
-                                            );
-                                          } else {
-                                            showCustomToast(
-                                              message:
-                                                  'You must be online to rejected this task. Please check your internet connection.',
-                                              backgroundColor: kred,
-                                            );
-                                          }
-                                        },
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ));
-                        },
+                                  ));
+                            },
+                          );
+                        }
                       ),
                     );
                   }
