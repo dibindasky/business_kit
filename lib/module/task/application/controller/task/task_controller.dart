@@ -393,6 +393,7 @@ class CreateTaskController extends GetxController {
 
   RxBool stausExpansionTileTap = false.obs;
   RxString statusValue = ''.obs;
+  RxBool showStatusAnimation = true.obs;
 
   bool channelConnected = false;
 
@@ -415,10 +416,17 @@ class CreateTaskController extends GetxController {
           switch (decodedData['message_type']) {
             case 'task_update':
               bool? isOwned = singleTask.value.isOwned;
-              singleTask.value = GetTaskResponce.fromJson(
+
+              GetTaskResponce task = GetTaskResponce.fromJson(
                       (decodedData['task'] as Map<String, dynamic>?) ?? {},
                       uid: token.uid)
                   .copyWith(isOwned: isOwned);
+              if (task.status != singleTask.value.status) {
+                showStatusAnimation.value = false;
+                debouncer.run(() {
+                  showStatusAnimation.value = true;
+                });
+              }
               checkUserAccess();
               taskLocalService
                   .addTaskFullDetailsToLocalStorageIfNotPresentInStorage(
@@ -466,14 +474,11 @@ class CreateTaskController extends GetxController {
     final uid = await SecureStorage.getUserId();
     if (uid == singleTask.value.createdUserDetails?.id) {
       accessDeninedError.value = false;
-      print(
-          'access deniened error -> $uid == ${singleTask.value.createdUserDetails?.id}');
       return true;
     }
     final access =
         singleTask.value.assignedToDetails?.any((e) => e.userId == uid) ??
             false;
-    print('access deniened error -> ${!access}');
     accessDeninedError.value = !access;
     return access;
   }
@@ -493,7 +498,11 @@ class CreateTaskController extends GetxController {
     singleTask.value = singleTask.value.copyWith(status: statusValue.value);
     log(" status value after taping update status ${statusValue.value}");
     final result = await taskService.editTask(
-      taskModel: EditTaskModel(status: statusValue.value, taskId: taskId),
+      taskModel: EditTaskModel(
+          status: statusValue.value,
+          taskId: taskId,
+          updatedMessage:
+              '''The status of the task '${singleTask.value.title ?? ''}' has been updated to ${statusValue.value}%.'''),
     );
     result.fold((failure) {
       log('failure status change');
@@ -2551,6 +2560,8 @@ class CreateTaskController extends GetxController {
     ));
 
     createNadModel.nextActionDate = list;
+    createNadModel.updatedMessage =
+        '''New Action Date has been added to '${singleTask.value.title ?? ''}'.''';
 
     final result = await taskService.createNewNextActionDate(
         createNewNextActionDateModel: createNadModel);

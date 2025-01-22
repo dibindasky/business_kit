@@ -9,6 +9,7 @@ import 'package:bizkit/module/task/domain/model/chat/message.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -98,7 +99,12 @@ class ChatListView extends StatelessWidget {
                     return Column(
                       children: [
                         Visibility(
-                            visible: message.isIndicator,
+                            visible: chatController
+                                    .dateRangeSetter[
+                                        DateTimeFormater.getDateByDayMonthYear(
+                                            message.timestamp ?? '')]
+                                    ?.id ==
+                                message.localId,
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -114,7 +120,8 @@ class ChatListView extends StatelessWidget {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 2, horizontal: 5),
                                   child: Text(
-                                    'Today',
+                                    DateTimeFormater.formatDateForChat(
+                                        message.timestamp),
                                     style: textThinStyle1.copyWith(
                                         fontSize: 8.sp, color: kblack),
                                   ),
@@ -134,7 +141,7 @@ class ChatListView extends StatelessWidget {
                                 showArrow = false;
                               }
                             }
-                        
+
                             // text message
                             if (message.textMessage != null) {
                               return ChatBubble(

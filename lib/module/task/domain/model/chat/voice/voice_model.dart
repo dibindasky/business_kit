@@ -46,7 +46,7 @@ class VoiceMessage {
       readByAll: fromLocalDb
           ? (json['read_by_all'] as int?) == 1
           : json['read_by_all'],
-      duration: json['duration'] as String,
+      duration: json['duration'] as String?,
       isLoadMore: (json['is_load_more'] as bool?) ?? false,
       currentUid: uid,
       sender: (json['user_id'] as String?) == uid,
