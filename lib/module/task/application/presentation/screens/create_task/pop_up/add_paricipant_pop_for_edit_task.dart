@@ -34,7 +34,6 @@ class _AddParticipentForTaskEditBottomSheetState
   final accessController = Get.find<AccessController>();
   final internetConnectinController = Get.find<InternetConnectionController>();
   late TabController tabController;
-  bool showClose = false;
   @override
   void initState() {
     tabController = TabController(
@@ -47,7 +46,6 @@ class _AddParticipentForTaskEditBottomSheetState
   @override
   Widget build(BuildContext context) {
     final taskController = Get.find<CreateTaskController>();
-
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 15.w),
       child: Column(
@@ -81,18 +79,27 @@ class _AddParticipentForTaskEditBottomSheetState
           kHeight10,
           TaskTextField(
             onChanged: (value) {
-              searchMethod(taskController, value);
+              if (tabController.index == 0) {
+                taskController.recentlySearched(searchQuery: value);
+              } else if (tabController.index == 1) {
+                taskController.userSearchfilterType.value = 'all';
+                taskController.searchUsers(
+                  tabController.index,
+                );
+              } else {
+                taskController.userSearchfilterType.value = 'organization';
+                taskController.searchUsers(
+                  tabController.index,
+                );
+              }
             },
             controller: taskController.searchController,
             hintText: 'Find your Participant',
             showBorder: true,
             fillColor: knill,
             suffixIcon: IconButton(
-              onPressed: () {
-                taskController.searchController.clear();
-                searchMethod(taskController, '');
-              },
-              icon: const Icon(Icons.close),
+              onPressed: () {},
+              icon: const Icon(Icons.search),
             ),
           ),
           adjustHieght(10.h),
@@ -228,19 +235,21 @@ class _AddParticipentForTaskEditBottomSheetState
                               log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                             },
                             child: Container(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 15.w, vertical: 5.w),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                    colors: [kneon, kneon]),
-                                borderRadius: kBorderRadius5,
-                                border: Border.all(color: kneon),
-                              ),
-                              child: Text(
-                                isAlreadyAdded ? 'Remove' : 'Add',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                            ),
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 15.w, vertical: 5.w),
+                                    decoration: BoxDecoration(
+                                      color:isAlreadyAdded ?null:kneon,
+                                      borderRadius: kBorderRadius5,
+                                      border: Border.all(color: kneonDark),
+                                    ),
+                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
+                                     Text(
+                                       'Add',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall?.copyWith(color: kwhite),
+                                    ),
+                                  ),
                           ),
                         ),
                       );
@@ -364,21 +373,22 @@ class _AddParticipentForTaskEditBottomSheetState
                                     )}');
                                 log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                               },
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 15.w, vertical: 5.w),
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                      colors: [kneon, kneon]),
-                                  borderRadius: kBorderRadius5,
-                                  border: Border.all(color: kneon),
-                                ),
-                                child: Text(
-                                  isAlreadyAdded ? 'Remove' : 'Add',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                              ),
+                              child:Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 15.w, vertical: 5.w),
+                                    decoration: BoxDecoration(
+                                      color:isAlreadyAdded ?null:kneon,
+                                      borderRadius: kBorderRadius5,
+                                      border: Border.all(color: kneonDark),
+                                    ),
+                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
+                                     Text(
+                                       'Add',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall?.copyWith(color: kwhite),
+                                    ),
+                                  ),
                             ),
                           ),
                         );
@@ -511,21 +521,21 @@ class _AddParticipentForTaskEditBottomSheetState
                                   log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                                 },
                                 child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 15.w, vertical: 5.w),
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                        colors: [kneon, kneon]),
-                                    borderRadius: kBorderRadius5,
-                                    border: Border.all(color: kneon),
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 15.w, vertical: 5.w),
+                                    decoration: BoxDecoration(
+                                      color:isAlreadyAdded ?null:kneon,
+                                      borderRadius: kBorderRadius5,
+                                      border: Border.all(color: kneonDark),
+                                    ),
+                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
+                                     Text(
+                                       'Add',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall?.copyWith(color: kwhite),
+                                    ),
                                   ),
-                                  child: Text(
-                                    isAlreadyAdded ? 'Remove' : 'Add',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                ),
                               ),
                             ),
                           );
@@ -539,25 +549,6 @@ class _AddParticipentForTaskEditBottomSheetState
         ],
       ),
     );
-  }
-
-  void searchMethod(CreateTaskController taskController, String value) {
-    if (tabController.index == 0) {
-      taskController.recentlySearched(searchQuery: value);
-    } else if (tabController.index == 1) {
-      taskController.userSearchfilterType.value = 'all';
-      taskController.searchUsers(
-        tabController.index,
-      );
-    } else {
-      taskController.userSearchfilterType.value = 'organization';
-      taskController.searchUsers(
-        tabController.index,
-      );
-    }
-    setState(() {
-      showClose = taskController.searchController.text.isNotEmpty;
-    });
   }
 }
 
@@ -579,7 +570,6 @@ class _AddParticipentForQuickTaskEditBottomSheetState
   final accessController = Get.find<AccessController>();
   final internetConnectinController = Get.find<InternetConnectionController>();
   late TabController tabController;
-  bool showClose = false;
 
   @override
   void initState() {
@@ -627,21 +617,28 @@ class _AddParticipentForQuickTaskEditBottomSheetState
           kHeight10,
           TaskTextField(
             onChanged: (value) {
-              searchMethod(taskController, value);
+              if (tabController.index == 0) {
+                taskController.recentlySearched(searchQuery: value);
+              } else if (tabController.index == 1) {
+                taskController.userSearchfilterType.value = 'all';
+                taskController.searchUsers(
+                  tabController.index,
+                );
+              } else {
+                taskController.userSearchfilterType.value = 'organization';
+                taskController.searchUsers(
+                  tabController.index,
+                );
+              }
             },
             controller: taskController.searchController,
             hintText: 'Find your Participant',
             showBorder: true,
             fillColor: knill,
-            suffixIcon: !showClose
-                ? null
-                : IconButton(
-                    onPressed: () {
-                      taskController.searchController.clear();
-                      searchMethod(taskController, '');
-                    },
-                    icon: const Icon(Icons.close),
-                  ),
+            suffixIcon: IconButton(
+              onPressed: () {},
+              icon: const Icon(Icons.search),
+            ),
           ),
           adjustHieght(10.h),
           TabBar(
@@ -776,19 +773,21 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                               log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                             },
                             child: Container(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 15.w, vertical: 5.w),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                    colors: [kneon, kneon]),
-                                borderRadius: kBorderRadius5,
-                                border: Border.all(color: kneon),
-                              ),
-                              child: Text(
-                                isAlreadyAdded ? 'Remove' : 'Add',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                            ),
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 15.w, vertical: 5.w),
+                                    decoration: BoxDecoration(
+                                      color:isAlreadyAdded ?null:kneon,
+                                      borderRadius: kBorderRadius5,
+                                      border: Border.all(color: kneonDark),
+                                    ),
+                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
+                                     Text(
+                                       'Add',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall?.copyWith(color: kwhite),
+                                    ),
+                                  ),
                           ),
                         ),
                       );
@@ -913,20 +912,21 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                                 log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                               },
                               child: Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 15.w, vertical: 5.w),
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                      colors: [kneon, kneon]),
-                                  borderRadius: kBorderRadius5,
-                                  border: Border.all(color: kneon),
-                                ),
-                                child: Text(
-                                  isAlreadyAdded ? 'Remove' : 'Add',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                              ),
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 15.w, vertical: 5.w),
+                                    decoration: BoxDecoration(
+                                      color:isAlreadyAdded ?null:kneon,
+                                      borderRadius: kBorderRadius5,
+                                      border: Border.all(color: kneonDark),
+                                    ),
+                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
+                                     Text(
+                                       'Add',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall?.copyWith(color: kwhite),
+                                    ),
+                                  ),
                             ),
                           ),
                         );
@@ -1059,21 +1059,21 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                                   log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                                 },
                                 child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 15.w, vertical: 5.w),
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                        colors: [kneon, kneon]),
-                                    borderRadius: kBorderRadius5,
-                                    border: Border.all(color: kneon),
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 15.w, vertical: 5.w),
+                                    decoration: BoxDecoration(
+                                      color:isAlreadyAdded ?null:kneon,
+                                      borderRadius: kBorderRadius5,
+                                      border: Border.all(color: kneonDark),
+                                    ),
+                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
+                                     Text(
+                                       'Add',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall?.copyWith(color: kwhite),
+                                    ),
                                   ),
-                                  child: Text(
-                                    isAlreadyAdded ? 'Remove' : 'Add',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                ),
                               ),
                             ),
                           );
@@ -1087,24 +1087,5 @@ class _AddParticipentForQuickTaskEditBottomSheetState
         ],
       ),
     );
-  }
-
-  void searchMethod(CreateTaskController taskController, String value) {
-    if (tabController.index == 0) {
-      taskController.recentlySearched(searchQuery: value);
-    } else if (tabController.index == 1) {
-      taskController.userSearchfilterType.value = 'all';
-      taskController.searchUsers(
-        tabController.index,
-      );
-    } else {
-      taskController.userSearchfilterType.value = 'organization';
-      taskController.searchUsers(
-        tabController.index,
-      );
-    }
-    setState(() {
-      showClose = taskController.searchController.text.isNotEmpty;
-    });
   }
 }

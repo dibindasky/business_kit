@@ -247,6 +247,7 @@ class CreateTaskController extends GetxController {
 
   ///This variable list for loading the task request.
   RxList<String?> loadingListReqSend = <String?>[].obs;
+  RxList<String?>loadingListQuickTask= <String?>[].obs;
 
   @override
   void onInit() {
@@ -2236,13 +2237,14 @@ class CreateTaskController extends GetxController {
     required QuickTaskAcceptOrReject acceptOrRejct,
     required BuildContext context,
   }) async {
-    loadingForQuickTaskReceivedReq.value = true;
+    // loadingForQuickTaskReceivedReq.value = true;
+    loadingListQuickTask.add(acceptOrRejct.quickTaskId);
     final result =
         await taskService.acceptQuickTask(acceptOrRejct: acceptOrRejct);
 
     result.fold(
       (failure) {
-        loadingForQuickTaskReceivedReq.value = false;
+        // loadingForQuickTaskReceivedReq.value = false;
         showCustomToast(
           message: errorMessage,
           backgroundColor: kred,
@@ -2250,17 +2252,19 @@ class CreateTaskController extends GetxController {
         log(failure.message.toString());
       },
       (success) {
-        loadingForQuickTaskReceivedReq.value = false;
-
+        // loadingForQuickTaskReceivedReq.value = false;
+      receivedQuickTasksReqs.removeWhere((data)=>data.id==acceptOrRejct.quickTaskId);
         showCustomToast(
           message: 'Quick Task Accepted Successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
 
-        fetchQuickTaskRequests();
+
+        // fetchQuickTaskRequests();
       },
     );
+    loadingListQuickTask.remove(acceptOrRejct.quickTaskId);
   }
 
   // Quick task reject request
@@ -2268,13 +2272,14 @@ class CreateTaskController extends GetxController {
     required QuickTaskAcceptOrReject acceptOrRejct,
     required BuildContext context,
   }) async {
-    loadingForQuickTaskReceivedReq.value = true;
+    // loadingForQuickTaskReceivedReq.value = true;
+    loadingListQuickTask.add(acceptOrRejct.quickTaskId);
     final result =
         await taskService.rejectQuickTask(acceptOrRejct: acceptOrRejct);
 
     result.fold(
       (failure) {
-        loadingForQuickTaskReceivedReq.value = false;
+        // loadingForQuickTaskReceivedReq.value = false;
         showCustomToast(
           message: errorMessage,
           backgroundColor: kred,
@@ -2282,16 +2287,17 @@ class CreateTaskController extends GetxController {
         log(failure.message.toString());
       },
       (success) {
-        loadingForQuickTaskReceivedReq.value = false;
-
+        // loadingForQuickTaskReceivedReq.value = false;
+       receivedQuickTasksReqs.removeWhere((data)=>data.id==acceptOrRejct.quickTaskId);
         showCustomToast(
           message: 'Quick Task Rejected Successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
-        fetchQuickTaskRequests();
+        // fetchQuickTaskRequests();
       },
     );
+    loadingListQuickTask.remove(acceptOrRejct.quickTaskId); 
   }
 
   // Update a quick task
