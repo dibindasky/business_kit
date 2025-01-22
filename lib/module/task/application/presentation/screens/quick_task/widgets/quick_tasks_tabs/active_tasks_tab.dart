@@ -248,9 +248,9 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                                                       : quickTask
                                                                           .assignedTo!
                                                                           .length,
-                                                                  (index) =>
+                                                                  (stackIndex) =>
                                                                       Positioned(
-                                                                    left: index *
+                                                                    left: stackIndex *
                                                                         20.0, // Adjust overlap as needed
                                                                     child:
                                                                         CircleAvatar(
@@ -260,21 +260,21 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                                                           knill,
                                                                       child:
                                                                           CircleAvatar(
-                                                                        backgroundColor: index ==
+                                                                        backgroundColor: stackIndex ==
                                                                                 4
                                                                             ? kblack.withOpacity(0.2)
                                                                             : null,
                                                                         radius:
                                                                             18.r,
-                                                                        child: index ==
+                                                                        child: stackIndex ==
                                                                                 4
                                                                             ? const Icon(Icons.add,
                                                                                 color: kwhite)
-                                                                            : quickTask.assignedTo?[index].profilePicture != null
+                                                                            : quickTask.assignedTo?[stackIndex].profilePicture != null
                                                                                 ? NetworkImageWithLoader(
                                                                                     errorWidget: Image.asset(userProfileDummy),
                                                                                     radius: 50,
-                                                                                    quickTask.assignedTo?[index].profilePicture ?? '',
+                                                                                    quickTask.assignedTo?[stackIndex].profilePicture ?? '',
                                                                                   )
                                                                                 : CircleAvatar(radius: 20, child: Image.asset(userProfileDummy)),
                                                                       ),

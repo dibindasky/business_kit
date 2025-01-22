@@ -538,11 +538,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                         height: 9.h, width: 50.w),
                                   )
                                 else
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Pulse(
+                                  Obx(() => Pulse(
                                         // infinite: true,
                                         animate: true,
                                         child: Text(
@@ -560,26 +556,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                                 overflow: TextOverflow.ellipsis,
                                               ),
                                         ),
-                                      ),
-
-                                      // Text(
-                                      //   DateTimeFormater.formatDateOnly(
-                                      //       task.createdAt ?? 'No createdAt'),
-                                      //   style: Theme.of(context)
-                                      //       .textTheme
-                                      //       .displaySmall
-                                      //       ?.copyWith(fontSize: 10),
-                                      // ),
-                                      // Text(
-                                      //   DateTimeFormater.formatTimeOnly(
-                                      //       task.createdAt ?? 'No createdAt'),
-                                      //   style: Theme.of(context)
-                                      //       .textTheme
-                                      //       .displaySmall
-                                      //       ?.copyWith(fontSize: 10),
-                                      // ),
-                                    ],
-                                  ),
+                                      )),
                               ],
                             ),
                           ],

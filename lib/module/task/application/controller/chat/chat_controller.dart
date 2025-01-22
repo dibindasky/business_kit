@@ -7,6 +7,7 @@ import 'package:bizkit/core/dipendency/di/dipendency_injection.dart';
 import 'package:bizkit/core/model/image/image_model.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/domain/model/chat/current_location/current_location_message.dart';
+import 'package:bizkit/module/task/domain/model/chat/date_range_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/file/file_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll_answer.dart';
 import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
@@ -139,6 +140,8 @@ class ChatController extends GetxController {
   Rx<AssignedToDetail>? userTyping = AssignedToDetail().obs;
   // Define the AppPermissionStatus enum
 
+  Map<String, DateTopMessage> dateRangeSetter = {};
+
   /// connect to the channel with task id and handle the messages form the channel
   void connectChannel(BuildContext context, {required String? taskId}) async {
     final token = await SecureStorage.getToken();
@@ -156,6 +159,7 @@ class ChatController extends GetxController {
     });
     soundManager = SoundManager();
     selectedMessages.value = [];
+    dateRangeSetter = {};
     isPlaying.value = false;
     isPaused.value = false;
     recordedAudio.value = '';
@@ -570,6 +574,7 @@ class ChatController extends GetxController {
         }
 
       case 'delete_message':
+        Get.find<CreateTaskController>().updateTaskDetailRealTime();
         for (var id in (decodedMessage['message_ids'] as List?) ?? <String>[]) {
           final index =
               messages.indexWhere((m) => m.messageId == (id as String?));
@@ -756,6 +761,20 @@ class ChatController extends GetxController {
     int left = 0;
     int right = messages.length - 1;
     final newMessageTime = DateTime.tryParse(m.timestamp ?? '');
+    if (newMessageTime != null) {
+      final date = DateTimeFormater.getDateByDayMonthYear(m.timestamp ?? '');
+      // '${newMessageTime.day}-${newMessageTime.month}-${newMessageTime.year}';
+      DateTopMessage dateTopper =
+          DateTopMessage(id: m.localId ?? '', time: newMessageTime);
+      if (dateRangeSetter.containsKey(date) &&
+          (dateRangeSetter[date]?.time.isBefore(dateTopper.time) ?? false)) {
+        if (dateRangeSetter[date]?.time.isAfter(dateTopper.time) ?? false) {
+          dateRangeSetter[date] = dateTopper;
+        }
+      } else {
+        dateRangeSetter[date] = dateTopper;
+      }
+    }
     // using binary search to find the position of message in chat
     while (left <= right) {
       int mid = left + (right - left) ~/ 2;
@@ -1136,15 +1155,23 @@ class ChatController extends GetxController {
   }
 
   /// delete message
-  void deleteMessage() {
+  void deleteMessage() async {
     deleteFileFromChat();
     deleteTimeExpense();
     deleteOtherMessages();
+    for (var mess in selectedMessages) {
+      mess.deleted = true;
+      await _addMessageToListByCheckingType(
+          decodedMessage: mess.toJson(),
+          uid: await SecureStorage.getUserId() ?? '',
+          doAnimate: false,
+          fromSend: true);
+    }
     clearSelectedMessages();
   }
 
   /// delete other messages
-  void deleteOtherMessages() {
+  void deleteOtherMessages() async {
     final deleteMessage = selectedMessages
         .where(
             (e) => (e.messageType != 'time_expense' && e.messageType != 'file'))
@@ -1182,7 +1209,7 @@ class ChatController extends GetxController {
   }
 
   /// delete file from chat
-  void deleteFileFromChat() {
+  void deleteFileFromChat() async {
     final fileToDelete =
         selectedMessages.where((e) => e.messageType == 'file').toList();
     if (fileToDelete.isEmpty) {
@@ -1195,14 +1222,6 @@ class ChatController extends GetxController {
       "files": List.generate(
           fileToDelete.length, (index) => fileToDelete[index].file)
     });
-    // for (var mess in selectedMessages) {
-    //   final index = messages.indexWhere((m) => m.messageId == mess.messageId);
-    //   if (index != -1) {
-    //     messages[index].deleted = true;
-    //     update(['chat']);
-    //     taskChatLocalService.insertOrUpdateMessage(message: messages[index]);
-    //   }
-    // }
   }
 
   void selectOrUnselectMessage({required Message message}) {

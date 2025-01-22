@@ -44,7 +44,7 @@ class FileMessage {
       profilePicture: json['profile_picture'] as String?,
       messageId: json['message_id'] as String?,
       timestamp: json['timestamp'] as String?,
-      file: json['file'] as String?,
+      file: (json['file'] is String) ? (json['file'] as String?) : null,
       fileType: json['file_type'] as String?,
       filePath: json['file_path'] as String?,
       readByAll: fromLocalDb
