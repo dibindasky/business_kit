@@ -136,16 +136,18 @@ class TaskHomeAppBar extends StatelessWidget {
                   border: Border.all(color: klightgrey),
                   color: Theme.of(context).colorScheme.onTertiary,
                 ),
-                child: Obx(() => Center(
-                      child: Badge(
-                        isLabelVisible:
-                            taskController.receivedRequests.isNotEmpty,
-                        child: const Icon(
-                          Iconsax.personalcard,
-                          size: 21,
-                        ),
+                child: Obx(
+                  () => Center(
+                    child: Badge(
+                      isLabelVisible:
+                          taskController.receivedRequests.isNotEmpty,
+                      child: const Icon(
+                        Iconsax.personalcard,
+                        size: 21,
                       ),
-                    )),
+                    ),
+                  ),
+                ),
               ),
             ),
             adjustWidth(9.w),
@@ -154,34 +156,26 @@ class TaskHomeAppBar extends StatelessWidget {
                 GoRouter.of(context).pushNamed(Routes.taskNotification);
                 notificationController.viewed.value = false;
               },
-              child: Obx(() => Stack(
-                    children: [
-                      Container(
-                        width: 45.w,
-                        height: 45.h,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: klightgrey),
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: Badge(
-                            isLabelVisible: notificationController.viewed.value,
-                            child: const Center(
-                              child: Icon(
-                                Iconsax.notification,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                        ),
+              child: Container(
+                width: 45.w,
+                height: 45.h,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: klightgrey),
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+                child: Obx(
+                  () => Center(
+                    child: Badge(
+                      isLabelVisible: notificationController.viewed.value,
+                      child: const Icon(
+                        Iconsax.notification,
+                        size: 21,
                       ),
-                      // notificationController.viewed.value
-                      //     ? Badge()
-                      //     : const SizedBox()
-                    ],
-                  )),
+                    ),
+                  ),
+                ),
+              ),
             ),
             adjustWidth(3.w),
           ],

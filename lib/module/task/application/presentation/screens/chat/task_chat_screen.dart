@@ -78,12 +78,13 @@ class ScreenTaskChat extends StatelessWidget {
                                 () {
                                   return chatController.loadedImages.isNotEmpty
                                       ? const PreviewContainer()
-                                      : Stack(
-                                          children: [
-                                            ChatListView(active: active),
-                                            const UserJoinedOrLeft(),
-                                          ],
-                                        );
+                                      : ChatListView(active: active);
+                                  // Stack(
+                                  //     children: [
+                                  //       ChatListView(active: active),
+                                  //       const UserJoinedOrLeft(),
+                                  //     ],
+                                  //   );
                                 },
                               ),
                             ),
@@ -213,12 +214,12 @@ class MessageSelectedAppbar extends StatelessWidget {
       return Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 6.h),
           child: AnimatedCrossFade(
-              crossFadeState:
-                   !show && Get.find<CreateTaskController>().accessDeninedError.value
-                      ? CrossFadeState.showFirst
-                      : show
-                          ? CrossFadeState.showSecond
-                          : CrossFadeState.showFirst,
+              crossFadeState: !show &&
+                      Get.find<CreateTaskController>().accessDeninedError.value
+                  ? CrossFadeState.showFirst
+                  : show
+                      ? CrossFadeState.showSecond
+                      : CrossFadeState.showFirst,
               firstChild: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
