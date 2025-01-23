@@ -36,6 +36,8 @@ class _BizCardSocialMediaCreateUpdateScreenState
 
   String selectedCategory = 'Social Media';
   List<String> socialMedias = socialMedia;
+
+  GlobalKey<FormState> formKey = GlobalKey();
   @override
   Widget build(BuildContext context) {
     final personalController = Get.find<PersonalDetailsController>();
@@ -77,235 +79,252 @@ class _BizCardSocialMediaCreateUpdateScreenState
                 child: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  children: [
-                    kHeight40,
-                    AutocompleteTextField(
-                      label: 'Select your account',
-                      controller: accountController,
-                      textCapitalization: TextCapitalization.words,
-                      showDropdownOnTap: true,
-                      autocompleteItems: socialMedias,
-                      onChanged: (value) {
-                        setState(() {
-                          selectedCategory = value;
-                        });
-                      },
-                      onDropDownSelection: (value) {
-                        setState(() {
-                          selectedCategory = value;
-                          accountController.text = value;
-                        });
-                      },
-                    ),
-                    kHeight5,
-                    CustomTextFormField(
-                      inputFormatters: selectedCategory == 'Whatsapp' ||
-                              selectedCategory == 'Telegram'
-                          ? [FilteringTextInputFormatter.digitsOnly]
-                          : [],
-                      maxlegth: selectedCategory == 'Whatsapp' ||
-                              selectedCategory == 'Telegram'
-                          ? 10
-                          : null,
-                      controller: linkController,
-                      labelText: selectedCategory == 'Whatsapp'
-                          ? 'Enter Whatsap Number'
-                          : selectedCategory == 'Telegram'
-                              ? 'Enter Telegram Number'
-                              : 'Paste Account Link here',
-                      inputType: selectedCategory == 'Whatsapp' ||
-                              selectedCategory == 'Telegram'
-                          ? TextInputType.number
-                          : TextInputType.url,
-                    ),
-                    kHeight15,
-                    Obx(
-                      () {
-                        if (!widget.fromBusiness &&
-                            personalController.isLoading.value) {
-                          return const LoadingAnimation();
-                        } else if (widget.fromBusiness &&
-                            businessController.socialMediaLoading.value) {
-                          return const LoadingAnimation();
-                        }
-                        return EventButton(
-                          text: 'Add',
-                          showGradiant: false,
-                          textStyle: Theme.of(context).textTheme.bodySmall,
-                          onTap: () {
-                            FocusScope.of(context).unfocus();
-                            if (selectedCategory == 'Social Media') {
-                              showSnackbar(context,
-                                  message: 'Select social media first',
-                                  textColor: kwhite,
-                                  backgroundColor: kred);
-                              return;
-                            }
-                            if (linkController.text == '') {
-                              if (selectedCategory == 'Whatsapp' ||
-                                  selectedCategory == 'Telegram') {
-                                showSnackbar(context,
-                                    message: 'Add your social media Number',
-                                    textColor: kwhite,
-                                    backgroundColor: kred);
-                                return;
-                              } else {
-                                showSnackbar(context,
-                                    message: 'Add your social media link',
-                                    textColor: kwhite,
-                                    backgroundColor: kred);
-                                return;
-                              }
-                            }
-                            final link = selectedCategory == 'Whatsapp'
-                                ? 'https://wa.me/${linkController.text}'
-                                : selectedCategory == 'Telegram'
-                                    ? 'https://t.me/+${linkController.text}'
-                                    : linkController.text;
-                            PersonalSocialMediaRequestModel
-                                personalSocialMediaModel =
-                                PersonalSocialMediaRequestModel(
-                                    label: selectedCategory,
-                                    link: link,
-                                    bizcardId: cardController
-                                        .bizcardDetail.value.bizcardId,
-                                    personalDetailsId: !widget.fromBusiness
-                                        ? cardController.bizcardDetail.value
-                                            .personalDetails?.id
-                                        : cardController.bizcardDetail.value
-                                            .businessDetails?.id);
-                            !widget.fromBusiness
-                                ? personalController.personalSocialMediaAdding(
-                                    context: context,
-                                    personalSocialMediaModel:
-                                        personalSocialMediaModel)
-                                : businessController.socialMediaAdding(
-                                    context: context,
-                                    lebel: selectedCategory,
-                                    link: link);
-                            linkController.text = '';
-                            selectedCategory = 'Social Media';
-                            setState(() {});
-                          },
-                        );
-                      },
-                    ),
-                    kHeight30,
-                    Wrap(
-                      children: List.generate(
-                        !widget.fromBusiness
-                            ? (cardController
-                                    .bizcardDetail
-                                    .value
-                                    .personalDetails
-                                    ?.personalSocialMedia
-                                    ?.length ??
-                                0)
-                            : (cardController
-                                    .bizcardDetail
-                                    .value
-                                    .businessDetails
-                                    ?.businessSocialMedia
-                                    ?.length ??
-                                0),
-                        (index) {
-                          final data = (!widget.fromBusiness)
-                              ? (cardController.bizcardDetail.value
-                                  .personalDetails?.personalSocialMedia?[index])
-                              : cardController.bizcardDetail.value
-                                  .businessDetails?.businessSocialMedia?[index];
-                          return Stack(
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  showDailoges(context,
-                                      heading: 'Social Media',
-                                      tittle: data?.label ?? '',
-                                      desc: data?.link ?? '');
-                                },
-                                child: Container(
-                                  margin: const EdgeInsets.all(8),
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15, vertical: 8),
-                                  decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary),
-                                      borderRadius: kBorderRadius10),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      CircleAvatar(
-                                          radius: 10,
-                                          child: Icon(Icons.link, size: 10.h)),
-                                      kWidth10,
-                                      Text(
-                                          widget.fromBusiness
-                                              ? (cardController
-                                                      .bizcardDetail
-                                                      .value
-                                                      .businessDetails
-                                                      ?.businessSocialMedia?[
-                                                          index]
-                                                      .label ??
-                                                  '')
-                                              : cardController
-                                                      .bizcardDetail
-                                                      .value
-                                                      .personalDetails
-                                                      ?.personalSocialMedia?[
-                                                          index]
-                                                      .label ??
-                                                  '',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              Positioned(
-                                right: 0,
-                                top: 0,
-                                child: InkWell(
-                                  onTap: () {
-                                    FocusScope.of(context).unfocus();
-                                    showCustomConfirmationDialogue(
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    children: [
+                      kHeight40,
+                      AutocompleteTextField(
+                        label: 'Select your account',
+                        controller: accountController,
+                        textCapitalization: TextCapitalization.words,
+                        showDropdownOnTap: true,
+                        autocompleteItems: socialMedias,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedCategory = value;
+                          });
+                        },
+                        onDropDownSelection: (value) {
+                          setState(() {
+                            selectedCategory = value;
+                            accountController.text = value;
+                          });
+                        },
+                      ),
+                      kHeight5,
+                      CustomTextFormField(
+                        validate: selectedCategory == 'Whatsapp' ||
+                                selectedCategory == 'Telegram'
+                            ? Validate.phone
+                            : Validate.website,
+                        // inputFormatters: selectedCategory == 'Whatsapp' ||
+                        //         selectedCategory == 'Telegram'
+                        //     ? [FilteringTextInputFormatter.digitsOnly]
+                        //     : [],
+                        maxlegth: selectedCategory == 'Whatsapp' ||
+                                selectedCategory == 'Telegram'
+                            ? 10
+                            : null,
+                        controller: linkController,
+                        labelText: selectedCategory == 'Whatsapp'
+                            ? 'Enter Whatsap Number'
+                            : selectedCategory == 'Telegram'
+                                ? 'Enter Telegram Number'
+                                : 'Paste Account Link here',
+                        inputType: selectedCategory == 'Whatsapp' ||
+                                selectedCategory == 'Telegram'
+                            ? TextInputType.number
+                            : TextInputType.url,
+                      ),
+                      kHeight15,
+                      Obx(
+                        () {
+                          if (!widget.fromBusiness &&
+                              personalController.isLoading.value) {
+                            return const LoadingAnimation();
+                          } else if (widget.fromBusiness &&
+                              businessController.socialMediaLoading.value) {
+                            return const LoadingAnimation();
+                          }
+                          return EventButton(
+                            text: 'Add',
+                            showGradiant: false,
+                            textStyle: Theme.of(context).textTheme.bodySmall,
+                            onTap: () {
+                              if (formKey.currentState!.validate()) {
+                                FocusScope.of(context).unfocus();
+                                if (selectedCategory == 'Social Media') {
+                                  showSnackbar(context,
+                                      message: 'Select social media first',
+                                      textColor: kwhite,
+                                      backgroundColor: kred);
+                                  return;
+                                }
+                                if (linkController.text == '') {
+                                  if (selectedCategory == 'Whatsapp' ||
+                                      selectedCategory == 'Telegram') {
+                                    showSnackbar(context,
+                                        message: 'Add your social media Number',
+                                        textColor: kwhite,
+                                        backgroundColor: kred);
+                                    return;
+                                  } else {
+                                    showSnackbar(context,
+                                        message: 'Add your social media link',
+                                        textColor: kwhite,
+                                        backgroundColor: kred);
+                                    return;
+                                  }
+                                }
+                                final link = selectedCategory == 'Whatsapp'
+                                    ? 'https://wa.me/${linkController.text}'
+                                    : selectedCategory == 'Telegram'
+                                        ? 'https://t.me/+${linkController.text}'
+                                        : linkController.text;
+                                PersonalSocialMediaRequestModel
+                                    personalSocialMediaModel =
+                                    PersonalSocialMediaRequestModel(
+                                        label: selectedCategory,
+                                        link: link,
+                                        bizcardId: cardController
+                                            .bizcardDetail.value.bizcardId,
+                                        personalDetailsId: !widget.fromBusiness
+                                            ? cardController.bizcardDetail.value
+                                                .personalDetails?.id
+                                            : cardController.bizcardDetail.value
+                                                .businessDetails?.id);
+                                !widget.fromBusiness
+                                    ? personalController
+                                        .personalSocialMediaAdding(
+                                            context: context,
+                                            personalSocialMediaModel:
+                                                personalSocialMediaModel)
+                                    : businessController.socialMediaAdding(
                                         context: context,
-                                        title:
-                                            'Are You Sure Do You Want To Delete?',
-                                        buttonText: 'Delete',
-                                        onTap: () {
-                                          !widget.fromBusiness
-                                              ? personalController
-                                                  .personalSocialMediaDelete(
-                                                      context: context, index)
-                                              : businessController
-                                                  .socialMediaDelete(
-                                                      index: index,
-                                                      context: context);
-                                        });
-                                  },
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(10),
-                                    child: const ColoredBox(
-                                      color: neonShade,
-                                      child: Padding(
-                                        padding: EdgeInsets.all(5),
-                                        child: Icon(Icons.close, size: 12),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              )
-                            ],
+                                        lebel: selectedCategory,
+                                        link: link);
+                                linkController.text = '';
+                                selectedCategory = 'Social Media';
+                                setState(() {});
+                              }
+                            },
                           );
                         },
                       ),
-                    )
-                  ],
+                      kHeight30,
+                      Wrap(
+                        children: List.generate(
+                          !widget.fromBusiness
+                              ? (cardController
+                                      .bizcardDetail
+                                      .value
+                                      .personalDetails
+                                      ?.personalSocialMedia
+                                      ?.length ??
+                                  0)
+                              : (cardController
+                                      .bizcardDetail
+                                      .value
+                                      .businessDetails
+                                      ?.businessSocialMedia
+                                      ?.length ??
+                                  0),
+                          (index) {
+                            final data = (!widget.fromBusiness)
+                                ? (cardController
+                                    .bizcardDetail
+                                    .value
+                                    .personalDetails
+                                    ?.personalSocialMedia?[index])
+                                : cardController
+                                    .bizcardDetail
+                                    .value
+                                    .businessDetails
+                                    ?.businessSocialMedia?[index];
+                            return Stack(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    showDailoges(context,
+                                        heading: 'Social Media',
+                                        tittle: data?.label ?? '',
+                                        desc: data?.link ?? '');
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.all(8),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 15, vertical: 8),
+                                    decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary),
+                                        borderRadius: kBorderRadius10),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        CircleAvatar(
+                                            radius: 10,
+                                            child:
+                                                Icon(Icons.link, size: 10.h)),
+                                        kWidth10,
+                                        Text(
+                                            widget.fromBusiness
+                                                ? (cardController
+                                                        .bizcardDetail
+                                                        .value
+                                                        .businessDetails
+                                                        ?.businessSocialMedia?[
+                                                            index]
+                                                        .label ??
+                                                    '')
+                                                : cardController
+                                                        .bizcardDetail
+                                                        .value
+                                                        .personalDetails
+                                                        ?.personalSocialMedia?[
+                                                            index]
+                                                        .label ??
+                                                    '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  right: 0,
+                                  top: 0,
+                                  child: InkWell(
+                                    onTap: () {
+                                      FocusScope.of(context).unfocus();
+                                      showCustomConfirmationDialogue(
+                                          context: context,
+                                          title:
+                                              'Are You Sure Do You Want To Delete?',
+                                          buttonText: 'Delete',
+                                          onTap: () {
+                                            !widget.fromBusiness
+                                                ? personalController
+                                                    .personalSocialMediaDelete(
+                                                        context: context, index)
+                                                : businessController
+                                                    .socialMediaDelete(
+                                                        index: index,
+                                                        context: context);
+                                          });
+                                    },
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(10),
+                                      child: const ColoredBox(
+                                        color: neonShade,
+                                        child: Padding(
+                                          padding: EdgeInsets.all(5),
+                                          child: Icon(Icons.close, size: 12),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              ],
+                            );
+                          },
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ))

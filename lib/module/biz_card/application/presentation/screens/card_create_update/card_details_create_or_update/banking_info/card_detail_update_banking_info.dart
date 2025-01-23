@@ -60,6 +60,7 @@ class CardUpdateBankingDetails extends StatelessWidget {
                   kHeight10,
               // gst number
               CustomTextFormField(
+                textCapitalization: TextCapitalization.characters,
                   labelText: 'GST Number',
                   validate: Validate.gst,
                   maxlegth: 15,
