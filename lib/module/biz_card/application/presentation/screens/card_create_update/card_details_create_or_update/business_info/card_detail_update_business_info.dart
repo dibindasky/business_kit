@@ -113,7 +113,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                                   }
                                 },
                                 child: const Icon(Icons.add)),
-                            maxLength: 12,
+                            maxLength: 10,
                             validate: Validate.mobOrLandline,
                             inputType: TextInputType.phone,
                             label: 'Company Number',
@@ -126,6 +126,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               // website link business
               AutocompleteTextField(
                 inputType: TextInputType.url,
+                validate: Validate.website, 
                 label: 'Company Website link',
                 doAutoFill: false,
                 controller: businessController.companyWebsiteLink,
@@ -332,13 +333,15 @@ showBranchDialoge(context, String? id, int? index) {
                               businessController.businessBranchOfficesAddress),
                     ),
                     kHeight10,
-                    CustomTextFormField(
+                    CustomTextFormField(     
                         labelText: 'Contact Person',
                         textCapitalization: TextCapitalization.words,
                         controller:
                             businessController.businessBranchOfficesPersonName),
                     kHeight10,
                     CustomTextFormField(
+                      validate: Validate.phone,
+                      maxlegth: 10,
                       inputType: TextInputType.phone,
                       labelText: 'Contact Number',
                       controller:

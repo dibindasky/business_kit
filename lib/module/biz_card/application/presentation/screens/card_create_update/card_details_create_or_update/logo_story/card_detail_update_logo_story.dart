@@ -93,10 +93,14 @@ class _CardUpdateLogoStoryDetailsState
                     tittle: 'Choose image',
                   );
                 },
-                child: Container(
+                child:Obx(()=> Container(
                   decoration: BoxDecoration(
                       border: Border.all(
-                        color: Theme.of(context).colorScheme.secondary,
+                        color: businessController.logoImage.value !=
+                                              null && 
+                                          businessController
+                                                  .logoImage.value.image !=
+                                              null?knill: Theme.of(context).colorScheme.secondary,
                       ),
                       borderRadius: kBorderRadius15),
                   child: Obx(
@@ -140,17 +144,20 @@ class _CardUpdateLogoStoryDetailsState
                                                           .value.image ??
                                                       '',
                                                   fit: BoxFit.cover)
-                                              : Image.memory(
-                                                  base64.decode(
-                                                      businessController
-                                                              .logoImage
-                                                              .value
-                                                              .image ??
-                                                          ''),
-                                                  fit: BoxFit.cover,
-                                                  height: 200,
-                                                  width: double.infinity,
-                                                ),
+                                              : ClipRRect(
+                                                borderRadius: kBorderRadius15 ,
+                                                child: Image.memory(
+                                                    base64.decode(
+                                                        businessController
+                                                                .logoImage
+                                                                .value
+                                                                .image ??
+                                                            ''),
+                                                    fit: BoxFit.cover,
+                                                    height: 200,
+                                                    width: double.infinity,
+                                                  ),
+                                              ),
                                         )
                                       : Column(
                                           mainAxisAlignment:
@@ -228,7 +235,7 @@ class _CardUpdateLogoStoryDetailsState
                             ],
                           ),
                   ),
-                ),
+                )),
               ),
             ),
             adjustHieght(khieght * .01),
