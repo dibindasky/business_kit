@@ -12,4 +12,6 @@ abstract class TaskChatLocalServiceRepo {
   /// update [FileMessage] downloaded url path
   Future<int?> updateFileMessageDownloadPath(
       {required FileMessage fileMessage});
+  /// update deleted field in local db as true
+  Future<int?> deleteMessage({required String messageId});
 }

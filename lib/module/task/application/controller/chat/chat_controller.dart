@@ -132,9 +132,22 @@ class ChatController extends GetxController {
     milliseconds: 3000,
   );
 
+  /// debouncer responsible for calling deleted message updation
+  Debouncer deleteCallDebouncer = Debouncer(milliseconds: 200);
+
+  /// from date for calling deleted messages
+  String deletedFromDate = '';
+
+  /// to date for calling deleted messages
+  String deletedToDate = '';
+
+  /// online users list in chat
   RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
 
+  /// last joined user in chat
   Rx<AssignedToDetail>? joinedUser = AssignedToDetail().obs;
+
+  /// last left user from chat
   Rx<AssignedToDetail>? leftUser = AssignedToDetail().obs;
 
   Rx<AssignedToDetail>? userTyping = AssignedToDetail().obs;
@@ -178,7 +191,6 @@ class ChatController extends GetxController {
                 jsonDecode(message as String) as Map<String, dynamic>;
 
             bool doAnimate = true;
-            print(" decoded message ==> $decodedMessage");
             // WebSocket connection established successfully
             if (decodedMessage['type'] == 'connection_success') {
               connectionLoading.value = false;
@@ -246,8 +258,11 @@ class ChatController extends GetxController {
       required String uid,
       required bool doAnimate,
       bool fromSend = false}) async {
+    /// is the arrived json is a message or operation
+    bool isMessage = false;
     switch (decodedMessage['message_type']) {
       case 'text':
+        isMessage = true;
         noMessage.value = false;
         final m = TextMessage.fromJson(decodedMessage, uid: uid);
         final mess = Message(
@@ -297,6 +312,7 @@ class ChatController extends GetxController {
         break;
 
       case 'file':
+        isMessage = true;
         noMessage.value = false;
         final m = FileMessage.fromJson(decodedMessage, uid: uid);
         // if (!fromSend) {
@@ -352,6 +368,7 @@ class ChatController extends GetxController {
         break;
 
       case 'poll':
+        isMessage = true;
         noMessage.value = false;
         final m = Poll.fromJson(decodedMessage, uid: uid);
         final mess = Message(
@@ -399,6 +416,7 @@ class ChatController extends GetxController {
         break;
 
       case 'time_expense':
+        isMessage = true;
         noMessage.value = false;
         Get.find<CreateTaskController>().updateTaskDetailRealTime();
         final m = TimeExpense.fromJson(decodedMessage, uid: uid);
@@ -447,6 +465,7 @@ class ChatController extends GetxController {
         break;
 
       case 'location':
+        isMessage = true;
         noMessage.value = false;
         final m = CurrentLocationMessage.fromJson(decodedMessage, uid: uid);
         final mess = Message(
@@ -494,6 +513,7 @@ class ChatController extends GetxController {
         break;
 
       case 'voice':
+        isMessage = true;
         noMessage.value = false;
         final m = VoiceMessage.fromJson(decodedMessage, uid: uid);
         final mess = Message(
@@ -541,6 +561,9 @@ class ChatController extends GetxController {
         break;
 
       case 'delete_file':
+        if (!((decodedMessage['message_exist'] as bool?) ?? true)) {
+          noMessage.value = true;
+        }
         for (var id in (decodedMessage['message_ids'] as List?) ?? <String>[]) {
           final index =
               messages.indexWhere((m) => m.messageId == (id as String?));
@@ -558,6 +581,9 @@ class ChatController extends GetxController {
         break;
 
       case 'delete_time_expense':
+        if (!((decodedMessage['message_exist'] as bool?) ?? true)) {
+          noMessage.value = true;
+        }
         for (var id in (decodedMessage['message_ids'] as List?) ?? <String>[]) {
           final index =
               messages.indexWhere((m) => m.messageId == (id as String?));
@@ -575,6 +601,9 @@ class ChatController extends GetxController {
 
       case 'delete_message':
         Get.find<CreateTaskController>().updateTaskDetailRealTime();
+        if (!((decodedMessage['message_exist'] as bool?) ?? true)) {
+          noMessage.value = true;
+        }
         for (var id in (decodedMessage['message_ids'] as List?) ?? <String>[]) {
           final index =
               messages.indexWhere((m) => m.messageId == (id as String?));
@@ -729,10 +758,42 @@ class ChatController extends GetxController {
         noMessage.value = true;
         break;
 
+      case 'deleted_messages':
+        List<String> deletedIds =
+            (decodedMessage['message_ids'] as List<dynamic>?)
+                    ?.map((e) => e as String)
+                    .toList() ??
+                [];
+        for (String id in deletedIds) {
+          final index = messages.indexWhere((m) => m.messageId == id);
+          if (index != -1) {
+            messages[index].deleted = true;
+            doAnimate = false;
+            update([messages[index].localId ?? ""]);
+          }
+          await taskChatLocalService.deleteMessage(messageId: id);
+        }
+        break;
+
       default:
         // Handle unsupported message types if needed
         log('message type not found ${decodedMessage['message_type'] as String?}');
         break;
+    }
+    if (isMessage) {
+      if (deletedFromDate.isEmpty) {
+        deletedFromDate = DateTimeFormater.getDateByDayMonthYear(
+            (decodedMessage['timestamp'] as String?) ?? '');
+      }
+      if (deletedFromDate.isNotEmpty) {
+        deletedToDate = DateTimeFormater.getDateByDayMonthYear(
+            (decodedMessage['timestamp'] as String?) ?? '');
+      }
+      deleteCallDebouncer.run(
+        () {
+          getDeletedMessages();
+        },
+      );
     }
     return doAnimate;
   }
@@ -753,6 +814,29 @@ class ChatController extends GetxController {
       // GoRouter.of(context).pop();
     } catch (e) {
       log('Channel close error =>$e');
+    }
+  }
+
+  /// responsible for adding message to the channel
+  void addMessageToChannel(
+      {required Map<String, dynamic> data,
+      Map<String, dynamic>? message}) async {
+    try {
+      print('send message ==> $data');
+      if (message != null) {
+        noMessage.value = false;
+        await _addMessageToListByCheckingType(
+          decodedMessage: message,
+          uid: _uid,
+          doAnimate: false,
+          fromSend: true,
+        );
+        data['local_id'] = message['local_id'];
+      }
+      webSocketService.sendMessage(jsonEncode(data));
+    } catch (e) {
+      log('message sending error $e');
+      rethrow;
     }
   }
 
@@ -804,23 +888,16 @@ class ChatController extends GetxController {
     update(['chat']);
   }
 
-  // Helper to check if two dates are on the same day
-  bool _isSameDay(DateTime date1, DateTime date2) {
-    return date1.year == date2.year &&
-        date1.month == date2.month &&
-        date1.day == date2.day;
-  }
-
-// Helper to format the date indicator
-  String _formatDateIndicator(DateTime date) {
-    final now = DateTime.now();
-    if (_isSameDay(date, now)) {
-      return "Today";
-    } else if (_isSameDay(date, now.subtract(const Duration(days: 1)))) {
-      return "Yesterday";
-    } else {
-      return "${date.day}-${date.month}-${date.year}"; // Or use intl for more formatting
-    }
+  /// get deleted messages id
+  void getDeletedMessages() {
+    if (messages.isEmpty) return;
+    addMessageToChannel(data: {
+      "message_type": "get_deleted_messages",
+      "from_date": deletedFromDate,
+      "to_date": deletedToDate
+    });
+    deletedFromDate = deletedToDate;
+    deletedToDate = '';
   }
 
   /// get messages form local db according to the current massage list limit
@@ -854,28 +931,6 @@ class ChatController extends GetxController {
   String _getTimeString() => DateTime.now()
       .add(const Duration(hours: -5, minutes: -30))
       .toIso8601String();
-
-  /// responsible for adding message to the channel
-  void addMessageToChannel(
-      {required Map<String, dynamic> data,
-      Map<String, dynamic>? message}) async {
-    try {
-      if (message != null) {
-        noMessage.value = false;
-        await _addMessageToListByCheckingType(
-          decodedMessage: message,
-          uid: _uid,
-          doAnimate: false,
-          fromSend: true,
-        );
-        data['local_id'] = message['local_id'];
-      }
-      webSocketService.sendMessage(jsonEncode(data));
-    } catch (e) {
-      log('message sending error $e');
-      rethrow;
-    }
-  }
 
   /// mark message as read
   void markMessageAsRead({required String messageId}) {
@@ -1220,7 +1275,7 @@ class ChatController extends GetxController {
       "message_ids": List.generate(
           fileToDelete.length, (index) => fileToDelete[index].messageId),
       "files": List.generate(
-          fileToDelete.length, (index) => fileToDelete[index].file)
+          fileToDelete.length, (index) => fileToDelete[index].file!.file)
     });
   }
 

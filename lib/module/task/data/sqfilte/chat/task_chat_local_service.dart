@@ -212,6 +212,25 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
     }
   }
 
+  /// delete [Message]
+  @override
+  Future<int?> deleteMessage({required String messageId}) async {
+    try {
+      const String query = '''
+      UPDATE ${TaskSql.taskMessages} 
+      SET
+        ${Message.colDeleted} = ?
+      WHERE
+          ${Message.colMessageId} = ? AND ${Message.colMessageId} != ''
+    ''';
+      final affected = await localService.rawUpdate(query, [1, messageId]);
+      return affected;
+    } catch (e) {
+      log('updateMessage exception => ${e.toString()}');
+      return null;
+    }
+  }
+
   /// [TextMessage] insert if not pressent or else update
   Future<int?> insertOrUpdateTextMessage(
       {required TextMessage textMessage}) async {
