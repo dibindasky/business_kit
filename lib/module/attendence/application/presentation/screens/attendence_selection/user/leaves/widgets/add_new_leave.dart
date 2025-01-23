@@ -1,7 +1,7 @@
-import 'package:bizkit/core/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
 import '../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../utils/constants/constant.dart';
@@ -26,153 +26,159 @@ class _AttendenceAddNewLeaveScreenState
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 14.0, right: 14.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           child: SingleChildScrollView(
             child: Column(
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () {
-                            Get.toNamed(Routes.attendenceLeaves, id: 22);
-                          },
-                          icon: const Icon(Icons.arrow_back_ios),
+                    GestureDetector(
+                      onTap: () {
+                        GoRouter.of(context).pop(context);
+                      },
+                      child: CircleAvatar(
+                        backgroundColor:
+                            Theme.of(context).colorScheme.onPrimary,
+                        child: Icon(
+                          Icons.arrow_back_ios_new,
+                          size: 18.sp,
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
-                        const Text(
-                          'Apply for',
-                          style: TextStyle(fontSize: 16),
-                        ),
-                      ],
+                      ),
                     ),
+                    adjustWidth(20.w),
+                    Text(
+                      'Leave Apply',
+                      style: Theme.of(context).textTheme.displayMedium,
+                    )
                   ],
                 ),
                 adjustHieght(15.h),
-                Container(
-                  width: 320.w,
-                  height: 55.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      isExpanded: true,
-                      icon: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 15),
-                        child: Icon(Icons.keyboard_arrow_down_rounded),
-                      ),
-                      hint: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 17),
-                        child: Text(
-                          leaveType ?? 'Leave Type',
-                          style: const TextStyle(
-                            color: kwhite,
-                            fontSize: 14,
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 45.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        icon: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 15),
+                          child: Icon(
+                            Icons.keyboard_arrow_down_rounded,
+                            color: Theme.of(context).colorScheme.onSecondary,
                           ),
                         ),
+                        hint: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 17),
+                          child: Text(leaveType ?? 'Leave Type',
+                              style: Theme.of(context).textTheme.displaySmall),
+                        ),
+                        items: <String>[
+                          'Sick Leave',
+                          'Casual Leave',
+                          'Paternity Leave',
+                          'Late request',
+                          'Work form home',
+                          'Client visit',
+                          'Late login',
+                          'Early logout',
+                          'Over time',
+                        ].map<DropdownMenuItem<String>>((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(
+                              value,
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (String? value) {
+                          setState(() {
+                            leaveType = value;
+                          });
+                        },
                       ),
-                      items: <String>[
-                        'Sick Leave',
-                        'Casual Leave',
-                        'Paternity Leave',
-                        'Late request',
-                        'Work form home',
-                        'Client visit',
-                        'Late login',
-                        'Early logout',
-                        'Over time',
-                      ].map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(
-                            value,
-                            style: const TextStyle(color: kwhite, fontSize: 14),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (String? value) {
-                        setState(() {
-                          leaveType = value;
-                        });
-                      },
                     ),
                   ),
                 ),
-                adjustHieght(15.h),
-                Container(
-                  width: 320.w,
-                  height: 100.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 17),
+                adjustHieght(10.h),
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 100.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
                     child: TextField(
                       expands: true,
                       maxLines: null,
                       minLines: null,
+                      style: Theme.of(context).textTheme.displaySmall,
+                      onTapOutside: (event) => FocusScope.of(context).unfocus(),
                       decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Reason',
-                        hintStyle: TextStyle(
-                          fontSize: 14,
-                        ),
-                      ),
+                          fillColor: knill,
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          hintText: 'Reason',
+                          hintStyle: Theme.of(context).textTheme.displaySmall),
                     ),
                   ),
                 ),
-                adjustHieght(15.h),
-                Container(
-                  width: 320.w,
-                  height: 55.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.only(left: 17),
-                        child: Text(
-                          'Attachments if any',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                      Container(
-                        decoration: const BoxDecoration(
-                          color: kwhite,
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(5),
-                            bottomRight: Radius.circular(5),
-                          ),
-                        ),
-                        width: 105.w,
-                        height: 55.h,
-                        child: const Center(
+                adjustHieght(10.h),
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 45.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 17),
                           child: Text(
-                            'Browse',
-                            style: TextStyle(
-                                color: kblack, fontWeight: FontWeight.bold),
+                            'Attachments if any',
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         ),
-                      ),
-                    ],
+                        Container(
+                          decoration: const BoxDecoration(
+                            color: kblack,
+                            borderRadius: BorderRadius.only(
+                              topRight: Radius.circular(10),
+                              bottomRight: Radius.circular(10),
+                            ),
+                          ),
+                          width: 105.w,
+                          height: 55.h,
+                          child: Center(
+                            child: Text(
+                              'Browse',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                adjustHieght(15.h),
+                adjustHieght(10.h),
                 GestureDetector(
                   onTap: () {
                     showModalBottomSheet(
                       context: context,
+                      constraints: BoxConstraints(maxHeight: khieght * 0.9),
                       isScrollControlled: true,
+                      backgroundColor:
+                          Theme.of(context).scaffoldBackgroundColor,
                       builder: (BuildContext context) {
                         return CalendarBottomSheet(
                           datePicker: selectDateTextEditingController,
@@ -181,21 +187,26 @@ class _AttendenceAddNewLeaveScreenState
                       },
                     );
                   },
-                  child: Container(
-                    width: 320.w,
-                    height: 55.h,
-                    decoration: BoxDecoration(
-                      color: lightColr,
-                      borderRadius: kBorderRadius5,
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 17),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Date'),
-                          Icon(Icons.calendar_month_sharp),
-                        ],
+                  child: Card(
+                    elevation: 0,
+                    child: Container(
+                      width: 320.w,
+                      height: 45.h,
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius5,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 17),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Date',
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
+                            const Icon(Iconsax.calendar_25),
+                          ],
+                        ),
                       ),
                     ),
                   ),

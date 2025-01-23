@@ -1,7 +1,9 @@
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/presentation/widgets/attendence_appbar.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../../../utils/constants/constant.dart';
 import 'widgets/attendence_grid_view.dart';
@@ -22,7 +24,27 @@ class AttendenceSelection extends StatelessWidget {
               AttendenceSelectionGridView(
                 images: imageUrls,
                 titles: titles,
-                onTaps: onTaps,
+                onTaps: [
+                  () {
+                    GoRouter.of(context).pushNamed(Routes.attendenceTimeSheet);
+                  },
+                  () {
+                    GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
+                  },
+                  () {
+                    GoRouter.of(context).pushNamed(Routes.attendenceRules);
+                  },
+                  () {
+                    GoRouter.of(context).pushNamed(Routes.attendenceReport);
+                  },
+                  () {
+                    GoRouter.of(context).pushNamed(Routes.attendenceCalender);
+                  },
+                  () {
+                    GoRouter.of(context)
+                        .pushNamed(Routes.attendencePeltAndPell);
+                  },
+                ],
               ),
             ],
           ),

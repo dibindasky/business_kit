@@ -28,22 +28,22 @@ class GridViewSection extends StatelessWidget {
 
     List<void Function()> myActivitiesOnTaps = [
       () {
-        // GoRouter.of(context).pushNamed(Routes.attendenceTimeSheet);
+        GoRouter.of(context).pushNamed(Routes.attendenceTimeSheet);
       },
       () {
-        // GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
+        GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
       },
       () {
-        // GoRouter.of(context).pushNamed(Routes.attendenceRules);
+        GoRouter.of(context).pushNamed(Routes.attendenceRules);
       },
       () {
-        // GoRouter.of(context).pushNamed(Routes.attendenceReport);
+        GoRouter.of(context).pushNamed(Routes.attendenceReport);
       },
       () {
-        // GoRouter.of(context).pushNamed(Routes.attendenceCalender);
+        GoRouter.of(context).pushNamed(Routes.attendenceCalender);
       },
       () {
-        // GoRouter.of(context).pushNamed(Routes.attendencePeltAndPell);
+        GoRouter.of(context).pushNamed(Routes.attendencePeltAndPell);
       },
     ];
     return Expanded(

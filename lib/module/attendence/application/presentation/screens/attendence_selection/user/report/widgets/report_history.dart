@@ -12,7 +12,7 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 14.0, right: 14.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -135,8 +135,7 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                         children: [
                           CircleAvatar(
                             radius: 19,
-                            backgroundImage:
-                                AssetImage(userProfileDummy),
+                            backgroundImage: AssetImage(userProfileDummy),
                           ),
                           Positioned(
                             bottom: 2,
@@ -307,8 +306,7 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                         children: [
                           CircleAvatar(
                             radius: 19,
-                            backgroundImage:
-                                AssetImage(userProfileDummy),
+                            backgroundImage: AssetImage(userProfileDummy),
                           ),
                           Positioned(
                             bottom: 2,

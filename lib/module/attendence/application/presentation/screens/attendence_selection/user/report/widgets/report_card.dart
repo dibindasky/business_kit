@@ -24,8 +24,8 @@ class ReportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 144,
-      height: 116,
+      width: 200.w,
+      height: 106,
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(8.0),
@@ -36,27 +36,28 @@ class ReportCard extends StatelessWidget {
         children: [
           if (icon != null)
             Padding(
-              padding: const EdgeInsets.only(left: 14.0, bottom: 10),
+              padding: const EdgeInsets.only(left: 10.0, bottom: 0),
               child: Icon(
                 icon,
                 color: iconColor,
               ),
             ),
-          adjustWidth(10.h),
           Center(
             child: Text(
+              textAlign: TextAlign.center,
               title1,
-              style: TextStyle(color: textColor),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: textColor),
             ),
           ),
           Center(
-            child: Text(
-              title2 ?? '',
-              style: TextStyle(
-                color: textColor,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            child: Text(title2 ?? '',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: textColor)),
           ),
         ],
       ),

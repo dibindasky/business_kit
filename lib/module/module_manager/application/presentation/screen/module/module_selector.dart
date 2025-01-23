@@ -10,14 +10,14 @@ class ScreenModuleSelector extends StatelessWidget {
   ScreenModuleSelector({super.key});
 
   final List<_ListItemData> listItems = [
-    // _ListItemData(
-    //     color: neonShadeGradientTopToBottom,
-    //     height: 100.h,
-    //     imageUrl: image,
-    //     title: 'Biz Card',
-    //     subtitle:
-    //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-    //     module: Module.card),
+    _ListItemData(
+        color: neonShadeGradientTopToBottom,
+        height: 100.h,
+        imageUrl: image,
+        title: 'Biz Card',
+        subtitle:
+            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+        module: Module.card),
     _ListItemData(
         color: whiteShadeGradient,
         height: 100.h,
@@ -26,14 +26,14 @@ class ScreenModuleSelector extends StatelessWidget {
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.task),
-  //   _ListItemData(
-  //       color: blackShadeGradient,
-  //       height: 100.h,
-  //       imageUrl: flutterIcon,
-  //       title: 'Attendance',
-  //       subtitle:
-  //           'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-  //       module: Module.attendance),
+    _ListItemData(
+        color: blackShadeGradient,
+        height: 100.h,
+        imageUrl: flutterIcon,
+        title: 'Attendance',
+        subtitle:
+            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+        module: Module.attendance),
   ];
 
   @override

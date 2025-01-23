@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../../../../core/routes/routes.dart';
 import '../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../utils/constants/constant.dart';
 
@@ -17,15 +16,12 @@ class AttendencePPRequestToChangeScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 14.0, right: 14.0, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
           child: SingleChildScrollView(
             child: Column(
               children: [
-                AttendencePeltAndPellAppbar(
+                const AttendencePeltAndPellAppbar(
                   title: 'PELT & PELL Request',
-                  onPressed: () {
-                    Get.toNamed(Routes.attendencePeltAndPell, id: 22);
-                  },
                 ),
                 adjustHieght(15.h),
                 Container(

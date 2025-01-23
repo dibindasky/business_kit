@@ -167,9 +167,10 @@ class UpcomingLeavesCard extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    GestureDetector(
-                      onTap: () {},
-                      child: Expanded(
+                    adjustWidth(15.w),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {},
                         child: Container(
                           width: 135.w,
                           height: 33.h,
@@ -193,9 +194,10 @@ class UpcomingLeavesCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Expanded(
+                    adjustWidth(15.w),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {},
                         child: Container(
                           width: 135.w,
                           height: 33.h,
@@ -210,7 +212,8 @@ class UpcomingLeavesCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                    )
+                    ),
+                    adjustWidth(15.w),
                   ],
                 ),
               )

@@ -8,30 +8,23 @@ class AttendenceReportSearchbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        width: 310.w,
-        height: 42.h,
-        decoration: BoxDecoration(
-          borderRadius: kBorderRadius10,
-          color: kwhite,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            adjustWidth(10.w),
-            const Icon(
+    return Container(
+      width: 320.w,
+      // height: 50.h,
+      decoration: BoxDecoration(
+        borderRadius: kBorderRadius15,
+      ),
+      child: TextField(
+        onTapOutside: (event) => FocusScope.of(context).unfocus(),
+        style: Theme.of(context).textTheme.displaySmall,
+        decoration: InputDecoration(
+            border: InputBorder.none,
+            hintText: 'Search your reports',
+            fillColor: knill,
+            hintStyle: Theme.of(context).textTheme.displaySmall,
+            suffixIcon: const Icon(
               Icons.search,
-              color: kblack,
-              size: 30,
-            ),
-            adjustWidth(10.h),
-            const Text(
-              'Search your reports',
-              style: TextStyle(color: kgrey),
-            )
-          ],
-        ),
+            )),
       ),
     );
   }
