@@ -51,6 +51,8 @@ class _BizcardProductCreateUpdateScreenState
     super.initState();
   }
 
+  GlobalKey<FormState> formKey = GlobalKey();
+
   @override
   void dispose() {
     businessController.productImages.value = [];
@@ -72,248 +74,263 @@ class _BizcardProductCreateUpdateScreenState
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  kHeight10,
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          GoRouter.of(context).pop();
-                        },
-                        child: CircleAvatar(
-                          backgroundColor:
-                              Theme.of(context).colorScheme.onPrimary,
-                          child: Icon(
-                            Icons.arrow_back_ios_new,
-                            size: 15.sp,
-                            color: Theme.of(context).scaffoldBackgroundColor,
+              child: Form(
+                key: formKey,
+                child: Column(
+                  children: [
+                    kHeight10,
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            GoRouter.of(context).pop();
+                          },
+                          child: CircleAvatar(
+                            backgroundColor:
+                                Theme.of(context).colorScheme.onPrimary,
+                            child: Icon(
+                              Icons.arrow_back_ios_new,
+                              size: 15.sp,
+                              color: Theme.of(context).scaffoldBackgroundColor,
+                            ),
                           ),
                         ),
-                      ),
-                      kWidth10,
-                      Text(
-                          widget.product?.id == null
-                              ? 'Add product'
-                              : 'Update product',
-                          style: Theme.of(context).textTheme.displayMedium)
-                    ],
-                  ),
-                  kHeight10,
-                  Stack(
-                    children: [
-                      Container(
-                          decoration: BoxDecoration(
-                              border: Border.all(color: kGreyNormal),
-                              borderRadius: BorderRadius.circular(20)),
-                          height: 200.dm,
-                          width: double.infinity,
-                          child: businessController.productImages.isEmpty
-                              ? Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    IconButton(
-                                        splashRadius: 1,
-                                        splashColor: knill,
-                                        onPressed: () {
-                                          chooseImageProduct(
-                                              context, businessController);
-                                        },
-                                        icon: const Icon(
-                                          Icons.add_a_photo_outlined,
-                                          color: neonShade,
-                                        )),
-                                    Text(
-                                      'Add Product Images',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleSmall,
-                                    )
-                                  ],
-                                )
-                              : Stack(children: [
-                                  SizedBox(
-                                    height: 200.dm,
-                                    width: double.infinity,
-                                    child: ListView.separated(
-                                      shrinkWrap: true,
-                                      itemCount: businessController
-                                          .productImages.length,
-                                      scrollDirection: Axis.horizontal,
-                                      itemBuilder: (context, index) {
-                                        final data = businessController
-                                            .productImages.reversed
-                                            .toList()[index];
-                                        return InkWell(
-                                          onTap: () {
-                                            GoRouter.of(context).pushNamed(
-                                                Routes.slidablePhotoGallery,
-                                                extra: {
-                                                  'images': [data.image!],
-                                                  'initial': index,
-                                                  'memory': data.networkImage
-                                                      ? false
-                                                      : true,
-                                                });
+                        kWidth10,
+                        Text(
+                            widget.product?.id == null
+                                ? 'Add product'
+                                : 'Update product',
+                            style: Theme.of(context).textTheme.displayMedium)
+                      ],
+                    ),
+                    kHeight10,
+                    Stack(
+                      children: [
+                        Obx(() => Container(
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                    color:
+                                        businessController.productImages.isEmpty
+                                            ? kGreyNormal
+                                            : knill),
+                                borderRadius: BorderRadius.circular(20)),
+                            height: 200.dm,
+                            width: double.infinity,
+                            child: businessController.productImages.isEmpty
+                                ? Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      IconButton(
+                                          splashRadius: 1,
+                                          splashColor: knill,
+                                          onPressed: () {
+                                            chooseImageProduct(
+                                                context, businessController);
                                           },
-                                          child: Stack(
-                                            children: [
-                                              SizedBox(
-                                                width: 250.dm,
-                                                height: 200.dm,
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                  child: data.networkImage
-                                                      ? NetworkImageWithLoader(
-                                                          data.image ?? '')
-                                                      : Image.memory(
-                                                          base64.decode(
-                                                            data.image ?? '',
+                                          icon: const Icon(
+                                            Icons.add_a_photo_outlined,
+                                            color: neonShade,
+                                          )),
+                                      Text(
+                                        'Add Product Images',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleSmall,
+                                      )
+                                    ],
+                                  )
+                                : Stack(children: [
+                                    SizedBox(
+                                      height: 200.dm,
+                                      width: double.infinity,
+                                      child: ListView.separated(
+                                        shrinkWrap: true,
+                                        itemCount: businessController
+                                            .productImages.length,
+                                        scrollDirection: Axis.horizontal,
+                                        itemBuilder: (context, index) {
+                                          final data = businessController
+                                              .productImages.reversed
+                                              .toList()[index];
+                                          return InkWell(
+                                            onTap: () {
+                                              GoRouter.of(context).pushNamed(
+                                                  Routes.slidablePhotoGallery,
+                                                  extra: {
+                                                    'images': [data.image!],
+                                                    'initial': index,
+                                                    'memory': data.networkImage
+                                                        ? false
+                                                        : true,
+                                                  });
+                                            },
+                                            child: Stack(
+                                              children: [
+                                                SizedBox(
+                                                  width: 250.dm,
+                                                  height: 200.dm,
+                                                  child: ClipRRect(
+                                                    borderRadius:
+                                                        kBorderRadius15,
+                                                    child: data.networkImage
+                                                        ? NetworkImageWithLoader(
+                                                            data.image ?? '')
+                                                        : Image.memory(
+                                                            base64.decode(
+                                                              data.image ?? '',
+                                                            ),
+                                                            fit: BoxFit.cover,
                                                           ),
-                                                          fit: BoxFit.cover,
-                                                        ),
+                                                  ),
                                                 ),
-                                              ),
-                                              Positioned(
-                                                top: 10,
-                                                right: 20,
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                  child: ColoredBox(
-                                                    color: neonShade,
-                                                    child: IconButton(
-                                                      onPressed: () {
-                                                        showCustomConfirmationDialogue(
-                                                          context: context,
-                                                          buttonText: 'Delete',
-                                                          title:
-                                                              'You want to delete product image ?',
-                                                          onTap: () {
-                                                            if (widget.product !=
-                                                                    null &&
-                                                                businessController
-                                                                        .productImages
-                                                                        .length ==
-                                                                    1) {
-                                                              showSnackbar(
-                                                                  context,
-                                                                  message:
-                                                                      'Atleast one product image should be there',
-                                                                  backgroundColor:
-                                                                      kred);
-                                                              return;
-                                                            }
-                                                            businessController
-                                                                .productImages
-                                                                .removeWhere((e) =>
-                                                                    e.image ==
-                                                                        data
-                                                                            .image &&
-                                                                    e.networkImage ==
-                                                                        data.networkImage);
-                                                            setState(() {});
-                                                          },
-                                                        );
-                                                      },
-                                                      icon: const Icon(
-                                                          size: 30,
-                                                          color: kwhite,
-                                                          Icons.delete),
+                                                Positioned(
+                                                  top: 10,
+                                                  right: 20,
+                                                  child: ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
+                                                    child: ColoredBox(
+                                                      color: neonShade,
+                                                      child: IconButton(
+                                                        onPressed: () {
+                                                          showCustomConfirmationDialogue(
+                                                            context: context,
+                                                            buttonText:
+                                                                'Delete',
+                                                            title:
+                                                                'Delete Confirmation',
+                                                                description: 'You want to delete this product image ?',
+                                                            onTap: () {
+                                                              if (widget.product !=
+                                                                      null &&
+                                                                  businessController
+                                                                          .productImages
+                                                                          .length ==
+                                                                      1) {
+                                                                showSnackbar(
+                                                                    context,
+                                                                    message:
+                                                                        'Atleast one product image should be there',
+                                                                    backgroundColor:
+                                                                        kred);
+                                                                return;
+                                                              }
+                                                              businessController
+                                                                  .productImages
+                                                                  .removeWhere((e) =>
+                                                                      e.image ==
+                                                                          data
+                                                                              .image &&
+                                                                      e.networkImage ==
+                                                                          data.networkImage);
+                                                              setState(() {});
+                                                            },
+                                                          );
+                                                        },
+                                                        icon: const Icon(
+                                                            size: 30,
+                                                            color: kwhite,
+                                                            Icons.delete),
+                                                      ),
                                                     ),
                                                   ),
                                                 ),
-                                              ),
-                                            ],
-                                          ),
-                                        );
-                                      },
-                                      separatorBuilder: (context, index) {
-                                        return kWidth10;
-                                      },
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                        separatorBuilder: (context, index) {
+                                          return kWidth10;
+                                        },
+                                      ),
                                     ),
-                                  ),
-                                ])),
-                      Positioned(
-                        bottom: 10,
-                        right: 10,
-                        child: GestureDetector(
-                          onTap: () =>
-                              chooseImageProduct(context, businessController),
-                          child: const CircleAvatar(
-                            backgroundColor: neonShade,
-                            child: Icon(Icons.add),
+                                  ]))),
+                        Positioned(
+                          bottom: 10,
+                          right: 10,
+                          child: GestureDetector(
+                            onTap: () =>
+                                chooseImageProduct(context, businessController),
+                            child: const CircleAvatar(
+                              backgroundColor: neonShade,
+                              child: Icon(Icons.add),
+                            ),
                           ),
-                        ),
-                      )
-                    ],
-                  ),
-                  adjustHieght(khieght * .02),
-                  CustomTextFormField(
-                    labelText: 'Name',
-                    controller: businessController.businessProductName,
-                    inputType: TextInputType.name,
-                    textCapitalization: TextCapitalization.sentences,
-                    maxlegth: 50,
-                  ),
-                  kHeight10,
-                  CustomTextFormField(
-                    labelText: 'Product Prolio link',
-                    controller: businessController.businessProductLink,
-                    inputType: TextInputType.url,
-                    maxlegth: 50,
-                  ),
-                  kHeight10,
-                  CustomTextFormField(
-                    labelText: 'Description',
-                    maxLines: 5,
-                    controller: businessController.businessProductDescription,
-                    inputType: TextInputType.name,
-                    textCapitalization: TextCapitalization.sentences,
-                    maxlegth: 500,
-                  ),
-                  adjustHieght(khieght * .02),
-                  Container(
-                    padding: const EdgeInsets.only(left: 10),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: kgrey),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Enable Enquiry',
-                            style: Theme.of(context).textTheme.displaySmall),
-                        Obx(
-                          () => Switch(
-                            value: businessController.productEnquiry.value,
-                            onChanged: (value) {
-                              businessController.enquiryValueChange();
-                            },
-                          ),
-                        ),
+                        )
                       ],
                     ),
-                  ),
-                  adjustHieght(khieght * .03),
-                  Obx(
-                    () => businessController.productsLoading.value
-                        ? const LoadingAnimation()
-                        : EventButton(
-                            showGradiant: false,
-                            text: widget.product?.id == null
-                                ? 'Add product'
-                                : 'Update',
-                            onTap: () {
-                              if (businessController.productImages.isEmpty ||
-                                  businessController
-                                      .businessProductName.text.isEmpty ||
-                                  businessController.businessProductDescription
-                                      .text.isEmpty) {
-                                showSnackbar(context,
-                                    message:
-                                        businessController.productImages.isEmpty
+                    adjustHieght(khieght * .02),
+                    CustomTextFormField(
+                      labelText: 'Name',
+                      controller: businessController.businessProductName,
+                      inputType: TextInputType.name,
+                      textCapitalization: TextCapitalization.sentences,
+                      maxlegth: 50,
+                    ),
+                    kHeight10,
+                    CustomTextFormField(
+                      labelText: 'Product Prolio link',
+                      controller: businessController.businessProductLink,
+                      inputType: TextInputType.url,
+                      maxlegth: 50,
+                      validate: Validate.website,
+                    ),
+                    kHeight10,
+                    CustomTextFormField(
+                      labelText: 'Description',
+                      maxLines: 5,
+                      controller: businessController.businessProductDescription,
+                      inputType: TextInputType.name,
+                      textCapitalization: TextCapitalization.sentences,
+                      maxlegth: 500,
+                    ),
+                    adjustHieght(khieght * .02),
+                    Container(
+                      height: 50,
+                      padding: const EdgeInsets.only(left: 10),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: kgrey),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('Enable Enquiry',
+                              style: Theme.of(context).textTheme.displaySmall),
+                          Obx(
+                            () => Switch(
+                              value: businessController.productEnquiry.value,
+                              onChanged: (value) {
+                                businessController.enquiryValueChange();
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    adjustHieght(khieght * .03),
+                    Obx(
+                      () => businessController.productsLoading.value
+                          ? const LoadingAnimation()
+                          : EventButton(
+                              showGradiant: false,
+                              text: widget.product?.id == null
+                                  ? 'Add product'
+                                  : 'Update',
+                              onTap: () {
+                                if (formKey.currentState!.validate()) {
+                                  if (businessController
+                                          .productImages.isEmpty ||
+                                      businessController
+                                          .businessProductName.text.isEmpty ||
+                                      businessController
+                                          .businessProductDescription
+                                          .text
+                                          .isEmpty) {
+                                    showSnackbar(context,
+                                        message: businessController
+                                                .productImages.isEmpty
                                             ? 'Add atleast one Product Image'
                                             : businessController
                                                     .businessProductName
@@ -321,22 +338,24 @@ class _BizcardProductCreateUpdateScreenState
                                                     .isEmpty
                                                 ? 'Add Product Title'
                                                 : 'Add Product Description',
-                                    textColor: kwhite,
-                                    backgroundColor: kred);
-                                return;
-                              }
-                              if (widget.product?.id == null) {
-                                businessController.productAdding(context);
-                              } else {
-                                businessController.productUpdating(
-                                    context: context,
-                                    productIndex: widget.selctedIndex ?? 0);
-                              }
-                            },
-                          ),
-                  ),
-                  adjustHieght(khieght * .04),
-                ],
+                                        textColor: kwhite,
+                                        backgroundColor: kred);
+                                    return;
+                                  }
+                                  if (widget.product?.id == null) {
+                                    businessController.productAdding(context);
+                                  } else {
+                                    businessController.productUpdating(
+                                        context: context,
+                                        productIndex: widget.selctedIndex ?? 0);
+                                  }
+                                }
+                              },
+                            ),
+                    ),
+                    adjustHieght(khieght * .04),
+                  ],
+                ),
               ),
             ),
           ),

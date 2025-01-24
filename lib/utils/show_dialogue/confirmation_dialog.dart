@@ -10,71 +10,81 @@ showCustomConfirmationDialogue(
     Color? buttonColor,
     String? description,
     required String buttonText,
-    required VoidCallback onTap}) {
-  showDialog(
+    required VoidCallback onTap}) async {
+  return showDialog(
     context: context,
     builder: (context) => Dialog(
-      // backgroundColor: kblack,
-
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
         decoration: BoxDecoration(
           borderRadius: kBorderRadius10,
         ),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              title,
+              title ?? '',
               style: Theme.of(context)
                   .textTheme
                   .displayMedium
-                  ?.copyWith(fontWeight: FontWeight.w600, fontSize: 14),
+                  ?.copyWith(fontSize: 13.sp),
             ),
             // SizedBox(
-            //   height: 150,
+            //   height: 140,
             //   child: Image.asset('asset/images/yes_or_no.png'),
             // ),
-            adjustHieght(15.h),
-            Text(
-              description ?? '',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.displaySmall,
-            ),
-            adjustHieght(5.h),
-            FittedBox(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: kneon,
-                    ),
+            adjustHieght(10.h),
+            Text(description ?? '',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontSize: 11.sp,
+                    )),
+            adjustHieght(6.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // const SizedBox(width: 30),
+                adjustWidth(15),
+                Expanded(
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                        side: const BorderSide(color: kGreyNormal),
+                        backgroundColor: knill,
+                        overlayColor: knill
+
+                        // padding: const EdgeInsets.symmetric(horizontal: 40),
+                        ),
                     onPressed: () {
                       GoRouter.of(context).pop();
                     },
                     child: Text(
                       'Cancel',
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ),
-                  adjustWidth(10),
-                  ElevatedButton(
+                ),
+                adjustWidth(10),
+                Expanded(
+                  child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: kblack,
-                    ),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        overlayColor: knill
+                        // padding: const EdgeInsets.symmetric(horizontal: 40),
+                        ),
                     onPressed: () {
-                      GoRouter.of(context).pop();
-                      onTap();
+                      onTap?.call(); // Invoke onPressed function
+                      GoRouter.of(context).pop(false);
                     },
                     child: Text(
-                      buttonText,
-                      style: Theme.of(context).textTheme.bodySmall,
+                      buttonText ?? '',
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
-                  )
-                ],
-              ),
-            )
+                  ),
+                ),
+                adjustWidth(15),
+                // const SizedBox(width: 20),
+              ],
+            ),
           ],
         ),
       ),
