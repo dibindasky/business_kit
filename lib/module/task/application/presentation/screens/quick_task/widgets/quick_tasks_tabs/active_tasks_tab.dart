@@ -394,22 +394,22 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                           // taskController.participantsForEditTask.value =
                                           //     quickTask.assignedTo;
 
-                                          final isAlreadyAdded = taskController
+                                          // final isAlreadyAdded = taskController
+                                          //     .participantsForEditQuickTask
+                                          //     .any(
+                                          //   (participant) =>
+                                          //       participant.userId ==
+                                          //       taskController.quickTasks[index]
+                                          //           .assignedTo?[index].userId,
+                                          // );
+                                          // if (!isAlreadyAdded) {
+                                          taskController
                                               .participantsForEditQuickTask
-                                              .any(
-                                            (participant) =>
-                                                participant.userId ==
-                                                taskController.quickTasks[index]
-                                                    .assignedTo?[index].userId,
-                                          );
-                                          if (!isAlreadyAdded) {
-                                            taskController
-                                                .participantsForEditQuickTask
-                                                .assignAll(taskController
-                                                        .quickTasks[index]
-                                                        .assignedTo ??
-                                                    []);
-                                          }
+                                              .assignAll(taskController
+                                                      .quickTasks[index]
+                                                      .assignedTo ??
+                                                  []);
+                                          // }
                                           GoRouter.of(context).pushNamed(
                                             Routes.quickTaskCreateUpdate,
                                             extra: {

@@ -132,14 +132,16 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                             child: CircleAvatar(
                               radius: controller.isRecording.value ? 30 : 18,
                               backgroundColor: controller.isRecording.value
-                                  ? kneon.withOpacity(0.7)
+                                  ? kred.withOpacity(0.2)
                                   : kneon,
                               child: Icon(
                                 controller.isRecording.value
-                                    ? Icons.mic_off
+                                    ? Icons.stop_circle_outlined
                                     : Icons.mic,
                                 size: controller.isRecording.value ? 25 : 18,
-                                color: kblack,
+                                color: controller.isRecording.value
+                                    ? kred
+                                    : kblack,
                               ),
                             ),
                           ),
@@ -165,7 +167,7 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
   }
 
   void onChanged(String value) {
-      Get.find<ChatController>().messageTyping();
+    Get.find<ChatController>().messageTyping();
     if (value == '') {
       setState(() {
         maxLines = 1;

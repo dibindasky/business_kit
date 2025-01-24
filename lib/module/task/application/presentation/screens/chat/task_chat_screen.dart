@@ -79,7 +79,7 @@ class ScreenTaskChat extends StatelessWidget {
                                   return chatController.loadedImages.isNotEmpty
                                       ? const PreviewContainer()
                                       : ChatListView(active: active);
-                                  // Stack(
+                                  // :Stack(
                                   //     children: [
                                   //       ChatListView(active: active),
                                   //       const UserJoinedOrLeft(),
