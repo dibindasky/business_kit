@@ -103,6 +103,11 @@ class _PollContainerChatState extends State<PollContainerChat> {
   void markUnMarkAnswer(PollAnswer? answer) {
     if (!expired) {
       setState(() {
+        if(selectedOption.contains(answer?.answerId??'')){
+          selectedOption.remove(answer?.answerId??'');
+          markAnswer();
+          return;
+        }
         if (message.multipleAnswer ?? false) {
           if (selectedOption.contains(answer?.answerId ?? '')) {
             selectedOption.remove(answer?.answerId ?? '');

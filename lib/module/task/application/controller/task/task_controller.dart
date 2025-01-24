@@ -57,6 +57,7 @@ import 'package:bizkit/module/task/domain/model/task/tasks_count_model/tasks_cou
 import 'package:bizkit/core/model/userSearch/user_search_model/user_search_model.dart';
 import 'package:bizkit/core/model/userSearch/user_search_success_responce/user_search_success_responce.dart';
 import 'package:bizkit/module/task/domain/repository/service/task_repo.dart';
+import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/service/web_socket_service/web_socket_service.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -247,7 +248,7 @@ class CreateTaskController extends GetxController {
 
   ///This variable list for loading the task request.
   RxList<String?> loadingListReqSend = <String?>[].obs;
-  RxList<String?>loadingListQuickTask= <String?>[].obs;
+  RxList<String?> loadingListQuickTask = <String?>[].obs;
 
   @override
   void onInit() {
@@ -748,12 +749,9 @@ class CreateTaskController extends GetxController {
 
   // Method to handle file selection
   void pickFiles() async {
-    final result = await FilePicker.platform.pickFiles(
-        allowedExtensions: ['jpg', 'pdf'],
-        type: FileType.custom,
-        allowCompression: true);
+    final result = await FilePickerHelper.pickFilesUnder1MB();
     if (result != null) {
-      selectedFiles.addAll(result.files);
+      selectedFiles.addAll(result);
     }
   }
 
@@ -2262,13 +2260,13 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         // loadingForQuickTaskReceivedReq.value = false;
-      receivedQuickTasksReqs.removeWhere((data)=>data.id==acceptOrRejct.quickTaskId);
+        receivedQuickTasksReqs
+            .removeWhere((data) => data.id == acceptOrRejct.quickTaskId);
         showCustomToast(
           message: 'Quick Task Accepted Successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
           textColor: Get.isDarkMode ? kblack : kwhite,
         );
-
 
         // fetchQuickTaskRequests();
       },
@@ -2297,7 +2295,8 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         // loadingForQuickTaskReceivedReq.value = false;
-       receivedQuickTasksReqs.removeWhere((data)=>data.id==acceptOrRejct.quickTaskId);
+        receivedQuickTasksReqs
+            .removeWhere((data) => data.id == acceptOrRejct.quickTaskId);
         showCustomToast(
           message: 'Quick Task Rejected Successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
@@ -2306,7 +2305,7 @@ class CreateTaskController extends GetxController {
         // fetchQuickTaskRequests();
       },
     );
-    loadingListQuickTask.remove(acceptOrRejct.quickTaskId); 
+    loadingListQuickTask.remove(acceptOrRejct.quickTaskId);
   }
 
   // Update a quick task
