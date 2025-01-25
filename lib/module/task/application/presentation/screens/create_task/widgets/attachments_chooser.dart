@@ -45,20 +45,21 @@ class AttachmentChooserTaskCreation extends StatelessWidget {
                           adjustWidth(20.w),
                           Column(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Text(
                                 'Browse File or Upload',
                                 style: Theme.of(context).textTheme.displaySmall,
                               ),
-                              const SizedBox(height: 5),
+                              const SizedBox(height: 5), 
                               Text(
-                                'Allowed file types: JPG, PDF',
+                                'Allowed file types: JPG, PDF\nonly Files under 1 Mb can be uploaded',
                                 style: Theme.of(context)
                                     .textTheme
                                     .displaySmall
                                     ?.copyWith(
                                         color: kGreyNormal, fontSize: 10),
+                                textAlign: TextAlign.center,
                               ),
                             ],
                           )
@@ -150,32 +151,30 @@ class AttachmentChooserTaskCreation extends StatelessWidget {
                               ),
                               Positioned(
                                 right: 15,
-                                top: 5, 
-                                child:GestureDetector(
+                                top: 5,
+                                child: GestureDetector(
                                   onTap: () {
                                     showConfirmationDialog(
                                       context,
                                       heading:
                                           'Are you sure you want to remove',
-                                      title: 'Delete Confirmation',
-                                      actionButton: 'Delete',
+                                      title: 'Remove Confirmation',
+                                      actionButton: 'Remove',
                                       onPressed: () {
                                         controller.selectedFiles.remove(file);
                                       },
                                     );
-                                    
                                   },
                                   child: const CircleAvatar(
-                                      backgroundColor: kblack,
-                                      radius: 10,
-                                      child: Icon(
-                                        Icons.close,
-                                        color: kwhite,
-                                        size: 12,
-                                      ),
+                                    backgroundColor: kblack,
+                                    radius: 10,
+                                    child: Icon(
+                                      Icons.close,
+                                      color: kwhite,
+                                      size: 12,
                                     ),
+                                  ),
                                 ),
-                                 
                               ),
                             ],
                           ),

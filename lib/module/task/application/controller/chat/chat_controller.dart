@@ -260,6 +260,7 @@ class ChatController extends GetxController {
       bool fromSend = false}) async {
     /// is the arrived json is a message or operation
     bool isMessage = false;
+    print('decoaded-> $decodedMessage');
     switch (decodedMessage['message_type']) {
       case 'text':
         isMessage = true;
@@ -769,7 +770,7 @@ class ChatController extends GetxController {
           if (index != -1) {
             messages[index].deleted = true;
             doAnimate = false;
-            update([messages[index].localId ?? ""]);
+            update([messages[index].localId ?? "", 'chat']);
           }
           await taskChatLocalService.deleteMessage(messageId: id);
         }

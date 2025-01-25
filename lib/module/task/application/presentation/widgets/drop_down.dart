@@ -32,7 +32,7 @@ class CustomDropDown extends StatelessWidget {
           items: items.map((String element) {
             return DropdownMenuItem<String>(
               value: element,
-              child: Text(element,
+              child: Text(element[0].toUpperCase() + element.substring(1),
                   style: Theme.of(context).textTheme.displaySmall),
             );
           }).toList(),

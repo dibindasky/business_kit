@@ -165,7 +165,8 @@ class AudioPlayerHandler {
     Fluttertoast.showToast(
       msg: message,
       toastLength: Toast.LENGTH_LONG,
-      gravity: ToastGravity.SNACKBAR,
+      gravity: ToastGravity.TOP_RIGHT,
+      
       timeInSecForIosWeb: 3,
       fontSize: 13,
       backgroundColor: kblack,
