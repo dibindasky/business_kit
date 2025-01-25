@@ -20,8 +20,8 @@ class AttendenceSelectionGridView extends StatelessWidget {
       itemCount: images.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
-        mainAxisSpacing: 5,
-        crossAxisSpacing: 3,
+        mainAxisSpacing: 2,
+        crossAxisSpacing: 2,
         childAspectRatio: 1,
       ),
       itemBuilder: (context, index) {

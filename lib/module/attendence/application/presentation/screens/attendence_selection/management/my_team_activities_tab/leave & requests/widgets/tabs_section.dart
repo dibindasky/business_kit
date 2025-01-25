@@ -1,5 +1,5 @@
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../../../../utils/constants/colors.dart';
 
@@ -10,36 +10,41 @@ class AttedenceMsLeavesAndRequestsTabsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      child: SizedBox(
-        width: double.infinity,
-        height: 40.h,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5),
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: kneon,
+          ),
+          borderRadius: const BorderRadius.all(
+            Radius.circular(23),
+          ),
+        ),
         child: TabBar(
+          indicatorPadding: const EdgeInsets.all(3),
+          dividerColor: Colors.transparent,
           indicatorSize: TabBarIndicatorSize.tab,
           controller: tabController,
-          dividerColor: knill,
-          // indicatorColor: neonShade,
-          labelColor: kwhite,
-          unselectedLabelColor: kgrey,
-          labelStyle: Theme.of(context)
-              .textTheme
-              .displaySmall
-              ?.copyWith(fontSize: 13.sp),
-          unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
           indicator: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            gradient: neonNewLinearGradient,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(8),
-            ),
+            color: kneon,
+            borderRadius: kBorderRadius20,
           ),
-          tabs: const [
-            Text(
-              'Upcoming',
+          labelStyle: Theme.of(context).textTheme.displaySmall,
+          unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
+          labelColor: kwhite,
+          tabs: [
+            Tab(
+              child: Text(
+                'Upcoming',
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
             ),
-            Text(
-              'Past requests',
+            Tab(
+              child: Text(
+                'Past requests',
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
             ),
           ],
         ),

@@ -85,7 +85,7 @@ class _BizcardCreateOrUpdateScreenState
                       style: Theme.of(context).textTheme.displaySmall)),
               if (accessController.userRole.value == 'user')
                 Tab(
-                    child: Text('Business info',
+                    child: Text('Business Info',
                         style: Theme.of(context).textTheme.displaySmall)),
               if (accessController.userRole.value == 'user')
                 Tab(
@@ -97,7 +97,7 @@ class _BizcardCreateOrUpdateScreenState
                         style: Theme.of(context).textTheme.displaySmall)),
               if (accessController.userRole.value == 'user')
                 Tab(
-                    child: Text('Commercial info',
+                    child: Text('Commercial Info',
                         style: Theme.of(context).textTheme.displaySmall)),
             ],
           ),

@@ -14,7 +14,7 @@ class RuleCard extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.all(8.0),
-          child: FadeInRight(
+          child: FadeIn(
             animate: true,
             child: Text(
               'Rule No.$ruleNumber',
@@ -24,7 +24,7 @@ class RuleCard extends StatelessWidget {
             ),
           ),
         ),
-        FadeInRight(
+        FadeIn(
           animate: true,
           child: Card(
             elevation: 0,

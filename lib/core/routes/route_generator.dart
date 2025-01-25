@@ -16,6 +16,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/pelt_and_pell_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/widgets/pelt_and_pell_request_to_change.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/report_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/create_new_report.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_history.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/rules/rules_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/time_sheet_screen.dart';
@@ -1153,6 +1154,17 @@ class GoRouterConfig {
         return FadeTransitionPage(
           key: state.pageKey,
           child: const AttendenceReportScreen(),
+        );
+      },
+    ),
+
+    GoRoute(
+      name: Routes.attendenceCreateNewReport,
+      path: Routes.attendenceCreateNewReport,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceCreateNewReportScreen(),
         );
       },
     ),

@@ -13,7 +13,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

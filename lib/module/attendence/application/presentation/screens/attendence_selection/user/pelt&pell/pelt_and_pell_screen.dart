@@ -15,7 +15,7 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
             child: Column(
               children: [
                 const AttendencePeltAndPellAppbar(

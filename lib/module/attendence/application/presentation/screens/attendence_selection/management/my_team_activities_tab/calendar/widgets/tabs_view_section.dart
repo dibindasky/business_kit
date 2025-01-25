@@ -1,6 +1,5 @@
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/calendar/widgets/holiday_or_leave_card.dart';
 import 'package:bizkit/utils/constants/colors.dart';
-import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -19,27 +18,22 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
             child: Column(
               children: [
                 Card(
-                  elevation: 0,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: kBorderRadius20,
-                    ),
-                    child: CalendarDatePicker(
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime.now()
-                          .subtract(const Duration(days: 100 * 365)),
-                      lastDate: 500 != 0
-                          ? DateTime.now().add(
-                              const Duration(days: 365 * 500),
-                            )
-                          : 100 == 0
-                              ? DateTime.now().add(
-                                  const Duration(days: 365 * 100),
-                                )
-                              : DateTime.now(),
-                      // currentDate: DateTime.now(),
-                      onDateChanged: (date) {},
-                    ),
+                  elevation: 1,
+                  child: CalendarDatePicker(
+                    initialDate: DateTime.now(),
+                    firstDate: DateTime.now()
+                        .subtract(const Duration(days: 100 * 365)),
+                    lastDate: 500 != 0
+                        ? DateTime.now().add(
+                            const Duration(days: 365 * 500),
+                          )
+                        : 100 == 0
+                            ? DateTime.now().add(
+                                const Duration(days: 365 * 100),
+                              )
+                            : DateTime.now(),
+                    currentDate: DateTime.now(),
+                    onDateChanged: (date) {},
                   ),
                 ),
                 adjustHieght(10.h),

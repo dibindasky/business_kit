@@ -36,7 +36,7 @@ class _AttendenceLeavesScreeenState extends State<AttendenceLeavesScreeen>
                 adjustHieght(15.h),
                 const AttendenceLeavesGridView(
                     subtitles: leavesGridSubTitles, titles: leavesGridTitles),
-                adjustHieght(20.h),
+                adjustHieght(10.h),
                 LeavesTabBar(tabController: tabController),
                 LeavesTabView(tabController: tabController),
               ],

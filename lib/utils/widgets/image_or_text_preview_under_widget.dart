@@ -193,14 +193,14 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
   Widget removeIconButton(
     BuildContext context,
   ) {
-    return ClipRRect(
-      borderRadius: const BorderRadius.all(Radius.circular(50)),
+    return const ClipRRect(
+      borderRadius:  BorderRadius.all(Radius.circular(50)),
       child: ColoredBox(
-          color: Theme.of(context).colorScheme.surface,
+          color: kblack,
           child: Padding(
-            padding: const EdgeInsets.all(2.0),
+            padding: EdgeInsets.all(2.0),
             child: Icon(Icons.close,
-                size: 17, color: Theme.of(context).colorScheme.onPrimary),
+                size: 15, color: kwhite),
           )),
     );
   }

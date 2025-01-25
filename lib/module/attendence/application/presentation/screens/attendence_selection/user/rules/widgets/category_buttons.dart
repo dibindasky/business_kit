@@ -60,7 +60,7 @@ class CategoryButtons extends StatelessWidget {
       String text, Gradient gradient, BuildContext context) {
     return GestureDetector(
       onTap: () {},
-      child: FadeInRight(
+      child: FadeIn(
         animate: true,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),

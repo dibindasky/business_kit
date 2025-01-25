@@ -12,7 +12,7 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -38,48 +38,40 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                       children: [
                         Container(
                           width: 240.w,
-                          height: 90.h,
-                          decoration: const BoxDecoration(
-                            color: klightGrey,
-                            borderRadius: BorderRadius.only(
+                          height: 70.h,
+                          decoration: BoxDecoration(
+                            color: kneon.withOpacity(0.1),
+                            borderRadius: const BorderRadius.only(
                                 topRight: Radius.circular(24),
                                 topLeft: Radius.circular(24),
                                 bottomRight: Radius.circular(24),
                                 bottomLeft: Radius.circular(4)),
                           ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
                                 vertical: 15, horizontal: 16),
                             child: Text(
                               'Hi Kitsbase, Let me know you need help and you can ask us any questions.',
-                              style: TextStyle(
-                                color: kblack,
-                                fontSize: 13,
-                                height: 1.6,
-                              ),
+                              style: Theme.of(context).textTheme.displaySmall,
                             ),
                           ),
                         ),
-                        const Padding(
-                          padding: EdgeInsets.only(top: 10),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
                           child: Text(
                             '08:20 AM',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w300,
-                              color: kgrey,
-                            ),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         )
                       ],
                     ),
                   ],
                 ),
-                adjustHieght(35.h),
+                adjustHieght(25.h),
                 Align(
                   alignment: Alignment.centerRight,
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Container(
                         width: 200.w,
@@ -92,37 +84,31 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                               bottomRight: Radius.circular(4),
                               bottomLeft: Radius.circular(24)),
                         ),
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
                               vertical: 15, horizontal: 16),
                           child: Center(
                             child: Text(
                               'How to create a FinX Stock account?',
-                              style: TextStyle(
-                                color: kred,
-                                fontSize: 13,
-                                height: 1.7,
-                                fontWeight: FontWeight.w200,
-                              ),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: kred),
                             ),
                           ),
                         ),
                       ),
-                      const Padding(
-                        padding: EdgeInsets.only(top: 10),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 5),
                         child: Text(
                           '08:25 AM',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w300,
-                            color: kgrey,
-                          ),
+                          style: Theme.of(context).textTheme.displaySmall,
                         ),
                       )
                     ],
                   ),
                 ),
-                adjustHieght(35.h),
+                adjustHieght(25.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -153,44 +139,36 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                       children: [
                         Container(
                           width: 240.w,
-                          height: 140.h,
-                          decoration: const BoxDecoration(
-                            color: klightGrey,
-                            borderRadius: BorderRadius.only(
+                          height: 100.h,
+                          decoration: BoxDecoration(
+                            color: kneon.withOpacity(0.1),
+                            borderRadius: const BorderRadius.only(
                                 topRight: Radius.circular(24),
                                 topLeft: Radius.circular(24),
                                 bottomRight: Radius.circular(24),
                                 bottomLeft: Radius.circular(4)),
                           ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
                                 vertical: 20, horizontal: 16),
                             child: Text(
                               'Open the FinX Stock app to get started and follow the steps. FinX Stock doesn’t charge a fee to create or maintain your FinX Stock account.',
-                              style: TextStyle(
-                                color: kblack,
-                                fontSize: 13,
-                                height: 1.7,
-                              ),
+                              style: Theme.of(context).textTheme.displaySmall,
                             ),
                           ),
                         ),
-                        const Padding(
-                          padding: EdgeInsets.only(top: 10),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
                           child: Text(
                             '08:29 AM',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w300,
-                              color: kgrey,
-                            ),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         )
                       ],
                     ),
                   ],
                 ),
-                adjustHieght(35.h),
+                adjustHieght(25.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -209,48 +187,40 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                       children: [
                         Container(
                           width: 240.w,
-                          height: 90.h,
-                          decoration: const BoxDecoration(
-                            color: klightGrey,
-                            borderRadius: BorderRadius.only(
+                          height: 70.h,
+                          decoration: BoxDecoration(
+                            color: kneon.withOpacity(0.1),
+                            borderRadius: const BorderRadius.only(
                                 topRight: Radius.circular(24),
                                 topLeft: Radius.circular(24),
                                 bottomRight: Radius.circular(24),
                                 bottomLeft: Radius.circular(4)),
                           ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
                                 vertical: 15, horizontal: 16),
                             child: Text(
                               'Hi Kitsbase, Let me know you need help and you can ask us any questions.',
-                              style: TextStyle(
-                                color: kblack,
-                                fontSize: 13,
-                                height: 1.6,
-                              ),
+                              style: Theme.of(context).textTheme.displaySmall,
                             ),
                           ),
                         ),
-                        const Padding(
-                          padding: EdgeInsets.only(top: 10),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
                           child: Text(
                             '08:20 AM',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w300,
-                              color: kgrey,
-                            ),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         )
                       ],
                     ),
                   ],
                 ),
-                adjustHieght(35.h),
+                adjustHieght(25.h),
                 Align(
                   alignment: Alignment.centerRight,
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Container(
                         width: 200.w,
@@ -263,37 +233,29 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                               bottomRight: Radius.circular(4),
                               bottomLeft: Radius.circular(24)),
                         ),
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
                               vertical: 15, horizontal: 16),
                           child: Center(
                             child: Text(
                               'How to create a FinX Stock account?',
-                              style: TextStyle(
-                                color: kred,
-                                fontSize: 13,
-                                height: 1.7,
-                                fontWeight: FontWeight.w200,
-                              ),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: kred),
                             ),
                           ),
                         ),
                       ),
-                      const Padding(
-                        padding: EdgeInsets.only(top: 10),
-                        child: Text(
-                          '08:25 AM',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w300,
-                            color: kgrey,
-                          ),
-                        ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 5),
+                        child: Text('08:25 AM',
+                            style: Theme.of(context).textTheme.displaySmall),
                       )
                     ],
                   ),
                 ),
-                adjustHieght(35.h),
+                adjustHieght(25.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -324,55 +286,47 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                       children: [
                         Container(
                           width: 240.w,
-                          height: 140.h,
-                          decoration: const BoxDecoration(
-                            color: klightGrey,
-                            borderRadius: BorderRadius.only(
+                          height: 100.h,
+                          decoration: BoxDecoration(
+                            color: kneon.withOpacity(0.1),
+                            borderRadius: const BorderRadius.only(
                                 topRight: Radius.circular(24),
                                 topLeft: Radius.circular(24),
                                 bottomRight: Radius.circular(24),
                                 bottomLeft: Radius.circular(4)),
                           ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
                                 vertical: 20, horizontal: 16),
                             child: Text(
                               'Open the FinX Stock app to get started and follow the steps. FinX Stock doesn’t charge a fee to create or maintain your FinX Stock account.',
-                              style: TextStyle(
-                                color: kblack,
-                                fontSize: 13,
-                                height: 1.7,
-                              ),
+                              style: Theme.of(context).textTheme.displaySmall,
                             ),
                           ),
                         ),
-                        const Padding(
-                          padding: EdgeInsets.only(top: 10),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
                           child: Text(
                             '08:29 AM',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w300,
-                              color: kgrey,
-                            ),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         )
                       ],
                     ),
                   ],
                 ),
-                adjustHieght(35.h),
+                adjustHieght(25.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
                       width: 120.w,
                       height: 2.h,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         border: Border(
                           top: BorderSide(
                             // width: 2,
-                            color: kgrey,
+                            color: kgrey.withOpacity(0.3),
                           ),
                         ),
                       ),
@@ -380,23 +334,25 @@ class AttendenceReportHistoryScreen extends StatelessWidget {
                     Container(
                       width: 10,
                       height: 10,
-                      decoration: BoxDecoration(
-                        gradient: neonShadeLinearGradient,
+                      decoration: const BoxDecoration(
+                        color: kneon,
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const Text(
+                    Text(
                       'Resolved',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: neonShade),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(color: kneon),
                     ),
                     Container(
                       width: 120.w,
                       height: 2.h,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         border: Border(
                           top: BorderSide(
-                            color: kgrey,
+                            color: kgrey.withOpacity(0.3),
                           ),
                         ),
                       ),

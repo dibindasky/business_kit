@@ -13,7 +13,8 @@ class AttendenceLeaveStatusContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FadeIn(
+    return FadeInDown(
+      from: 30,
       animate: true,
       child: Card(
         child: Container(

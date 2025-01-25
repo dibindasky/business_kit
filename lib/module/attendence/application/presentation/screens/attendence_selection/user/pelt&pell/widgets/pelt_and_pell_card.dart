@@ -81,10 +81,7 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                       children: [
                         Text(
                           'LOCATION',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(color: kneon),
+                          style: Theme.of(context).textTheme.displaySmall,
                         ),
                         Text(
                           'Bangalore',
@@ -97,13 +94,8 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                     ),
                     Column(
                       children: [
-                        Text(
-                          'LOGIN TIME',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(color: kneon),
-                        ),
+                        Text('LOGIN TIME',
+                            style: Theme.of(context).textTheme.displaySmall),
                         Text(
                           '9:00 to 6:00',
                           style: Theme.of(context)
@@ -122,8 +114,9 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                   EventButton(
                     borderRadius: 5,
                     color: neonNewLinearGradient,
-                    textColr: kblack,
+                    textColr: kneon,
                     outlineBorder: true,
+                    outlineBorderClr: kneon,
                     text: 'Change PELT / PELL',
                     onTap: () {},
                   ),

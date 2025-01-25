@@ -1,22 +1,32 @@
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/widgets/pelt_and_pell_appbar.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
 import '../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../utils/constants/constant.dart';
 
-class AttendencePPRequestToChangeScreen extends StatelessWidget {
+class AttendencePPRequestToChangeScreen extends StatefulWidget {
   AttendencePPRequestToChangeScreen({super.key});
+
+  @override
+  State<AttendencePPRequestToChangeScreen> createState() =>
+      _AttendencePPRequestToChangeScreenState();
+}
+
+class _AttendencePPRequestToChangeScreenState
+    extends State<AttendencePPRequestToChangeScreen> {
   final TextEditingController selectDateTextEditingController =
       TextEditingController();
-
+  String? peltChangeRequest;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
+          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -24,31 +34,79 @@ class AttendencePPRequestToChangeScreen extends StatelessWidget {
                   title: 'PELT & PELL Request',
                 ),
                 adjustHieght(15.h),
-                Container(
-                  width: 320.w,
-                  height: 100.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 17),
-                    child: TextField(
-                      expands: true,
-                      maxLines: null,
-                      minLines: null,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'Reason of PELT request',
-                        hintStyle: TextStyle(
-                          color: kwhite,
-                          fontSize: 14,
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 45.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        icon: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 15),
+                          child: Icon(
+                            Icons.keyboard_arrow_down_rounded,
+                            color: Theme.of(context).colorScheme.onSecondary,
+                          ),
                         ),
+                        hint: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 17),
+                          child: Text(
+                              peltChangeRequest ?? 'PELT change request',
+                              style: Theme.of(context).textTheme.displaySmall),
+                        ),
+                        items: <String>[
+                          'Option 1',
+                          'Option 2',
+                          'Option 3',
+                          'Option 4',
+                        ].map<DropdownMenuItem<String>>((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(
+                              value,
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (String? value) {
+                          setState(() {
+                            peltChangeRequest = value;
+                          });
+                        },
                       ),
                     ),
                   ),
                 ),
-                adjustHieght(15.h),
+                adjustHieght(5.h),
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 100.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: TextField(
+                      expands: true,
+                      maxLines: null,
+                      minLines: null,
+                      style: Theme.of(context).textTheme.displaySmall,
+                      onTapOutside: (event) => FocusScope.of(context).unfocus(),
+                      decoration: InputDecoration(
+                          fillColor: knill,
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          hintText: 'Reason',
+                          hintStyle: Theme.of(context).textTheme.displaySmall),
+                    ),
+                  ),
+                ),
+                adjustHieght(5.h),
                 GestureDetector(
                   onTap: () {
                     showDatePicker(
@@ -67,158 +125,153 @@ class AttendencePPRequestToChangeScreen extends StatelessWidget {
                     //   },
                     // );
                   },
-                  child: Container(
-                    width: 320.w,
-                    height: 55.h,
-                    decoration: BoxDecoration(
-                      color: lightColr,
-                      borderRadius: kBorderRadius5,
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 17),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Request Date Till'),
-                          Icon(Icons.calendar_month_sharp),
-                        ],
+                  child: Card(
+                    elevation: 0,
+                    child: Container(
+                      width: 320.w,
+                      height: 50.h,
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius5,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 17),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('Request Date Till',
+                                style:
+                                    Theme.of(context).textTheme.displaySmall),
+                            const Icon(Iconsax.calendar_25),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-                adjustHieght(15.h),
+                adjustHieght(5.h),
                 GestureDetector(
                   onTap: () {
                     showTimePicker(
                         context: context, initialTime: TimeOfDay.now());
                   },
-                  child: Container(
-                    width: 320.w,
-                    height: 55.h,
-                    decoration: BoxDecoration(
-                      color: lightColr,
-                      borderRadius: kBorderRadius5,
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 17),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('PELT'),
-                          Icon(Icons.watch_later_rounded),
-                        ],
+                  child: Card(
+                    elevation: 0,
+                    child: Container(
+                      width: 320.w,
+                      height: 50.h,
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius5,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 17),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'PELT',
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
+                            const Icon(Icons.watch_later_rounded),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-                adjustHieght(15.h),
+                adjustHieght(5.h),
                 GestureDetector(
                   onTap: () {},
-                  child: Container(
-                    width: 320.w,
-                    height: 55.h,
-                    decoration: BoxDecoration(
-                      color: lightColr,
-                      borderRadius: kBorderRadius5,
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 17),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('PELL'),
-                          Icon(Icons.location_on),
-                        ],
+                  child: Card(
+                    elevation: 0,
+                    child: Container(
+                      width: 320.w,
+                      height: 50.h,
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius5,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 17),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('PELL',
+                                style:
+                                    Theme.of(context).textTheme.displaySmall),
+                            const Icon(Icons.location_on),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-                adjustHieght(15.h),
-                Container(
-                  width: 320.w,
-                  height: 50.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.only(left: 17),
-                        child: Text(
-                          'Attachments if any',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                      Container(
-                        decoration: const BoxDecoration(
-                          color: kwhite,
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(5),
-                            bottomRight: Radius.circular(5),
-                          ),
-                        ),
-                        width: 105.w,
-                        height: 50.h,
-                        child: const Center(
+                adjustHieght(5.h),
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 50.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 17),
                           child: Text(
-                            'Browse',
-                            style: TextStyle(
-                              color: kblack,
+                            'Attachments if any',
+                            style: Theme.of(context).textTheme.displaySmall,
+                          ),
+                        ),
+                        Container(
+                          decoration: const BoxDecoration(
+                            color: kblack,
+                            borderRadius: BorderRadius.only(
+                              topRight: Radius.circular(10),
+                              bottomRight: Radius.circular(10),
+                            ),
+                          ),
+                          width: 105.w,
+                          height: 50.h,
+                          child: Center(
+                            child: Text(
+                              'Browse',
+                              style: Theme.of(context).textTheme.bodySmall,
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 adjustHieght(55.h),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          Get.back(id: 22);
-                        },
-                        child: Container(
-                          width: 146.w,
-                          height: 42.h,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: neonShade),
-                            borderRadius: kBorderRadius5,
-                          ),
-                          child: const Center(
-                            child: Text(
-                              'Cancel',
-                              style: TextStyle(color: neonShade),
-                            ),
-                          ),
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () {},
-                        child: Container(
-                          width: 146.w,
-                          height: 42.h,
-                          decoration: BoxDecoration(
-                              color: neonShade, borderRadius: kBorderRadius5),
-                          child: const Center(
-                            child: Text(
-                              'Request',
-                              style: TextStyle(color: kblack),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    EventButton(
+                      borderRadius: 5,
+                      color: neonNewLinearGradient,
+                      textColr: kneon,
+                      outlineBorder: true,
+                      text: 'Cancel',
+                      outlineBorderClr: kneon,
+                      onTap: () {
+                        GoRouter.of(context).pop(context);
+                      },
+                    ),
+                    EventButton(
+                      borderRadius: 5,
+                      color: neonNewLinearGradient,
+                      textColr: kwhite,
+                      showGradiant: false,
+                      outlineBorder: false,
+                      text: 'Request',
+                      onTap: () {
+                        GoRouter.of(context).pop(context);
+                      },
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

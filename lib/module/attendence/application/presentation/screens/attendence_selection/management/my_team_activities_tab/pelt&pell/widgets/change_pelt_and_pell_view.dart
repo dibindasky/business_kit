@@ -26,7 +26,7 @@ class _AttendenceMsChangePeltAndPellViewState
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
             child: Column(
               children: [
                 const AttendenceMsPeltAndPellAppbar(
@@ -145,6 +145,7 @@ class _AttendenceMsChangePeltAndPellViewState
                       minLines: null,
                       decoration: InputDecoration(
                           fillColor: knill,
+                          enabledBorder: InputBorder.none,
                           border: InputBorder.none,
                           disabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,

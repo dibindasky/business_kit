@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 
@@ -17,28 +18,34 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
           ListView.builder(
             itemCount: 10,
             itemBuilder: (context, index) {
-              return const UpcomingLeavesCard(
-                imageUrl: userProfileDummy,
-                appliedDays: '09',
-                date: 'June 15th 2024 - June 25th 2024',
-                employeeName: 'Jane Cooper',
-                lastLeave: 'Jan 1st 2024',
-                leaveBalance: '15',
-                reason: 'Travelling to hometown after a long time',
+              return FadeInLeft(
+                animate: true,
+                child: const UpcomingLeavesCard(
+                  imageUrl: userProfileDummy,
+                  appliedDays: '09',
+                  date: 'June 15th 2024 - June 25th 2024',
+                  employeeName: 'Jane Cooper',
+                  lastLeave: 'Jan 1st 2024',
+                  leaveBalance: '15',
+                  reason: 'Travelling to hometown after a long time',
+                ),
               );
             },
           ),
           ListView.builder(
             itemCount: 10,
             itemBuilder: (context, inx) {
-              return const UpcomingLeavesCard(
-                imageUrl: userProfileDummy,
-                appliedDays: '03',
-                date: 'June 15th 2024 - June 25th 2024',
-                employeeName: 'Jane Cooper',
-                lastLeave: 'Jan 1st 2024',
-                leaveBalance: '15',
-                reason: 'Travelling to hometown after a long time',
+              return FadeInRight(
+                animate: true,
+                child: const UpcomingLeavesCard(
+                  imageUrl: userProfileDummy,
+                  appliedDays: '03',
+                  date: 'June 15th 2024 - June 25th 2024',
+                  employeeName: 'Jane Cooper',
+                  lastLeave: 'Jan 1st 2024',
+                  leaveBalance: '15',
+                  reason: 'Travelling to hometown after a long time',
+                ),
               );
             },
           ),
