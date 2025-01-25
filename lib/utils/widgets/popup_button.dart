@@ -3,14 +3,16 @@ import 'package:go_router/go_router.dart';
 
 class PopupBackButton extends StatelessWidget {
   final VoidCallback? onTap;
-  const PopupBackButton({super.key,this.onTap,});
+  final String? title;
+  const PopupBackButton({super.key,this.onTap, this.title});
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(15),
-      child: Row(
-        children: [
-          InkWell(
+    return Row(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left:  20,top: 15,bottom: 15,right: 15),
+          child: InkWell(
+            onTap: onTap ?? () => GoRouter.of(context).pop(),
             child: CircleAvatar(
               backgroundColor: Theme.of(context).colorScheme.onSecondary,
               child: Padding(
@@ -19,10 +21,10 @@ class PopupBackButton extends StatelessWidget {
                     color: Theme.of(context).colorScheme.onTertiary),
               ),
             ),
-            onTap: onTap ?? () => GoRouter.of(context).pop(),
-          )
-        ],
-      ),
+          ),
+        ),
+        Text(title??'',style: Theme.of(context).textTheme.displayMedium,)
+      ],
     );
   }
 }

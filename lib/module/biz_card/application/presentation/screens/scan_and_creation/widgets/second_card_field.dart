@@ -59,17 +59,13 @@ class CardSecondScannedDatas extends StatelessWidget {
         body: SafeArea(
           child: Column(
             children: [
-              Row(
-              children: [
-                PopupBackButton(
-                onTap: (){
-                  receivedCardController.clearAllTextEditingControllers();
-                  GoRouter.of(context).pop();
-                },
-               ),
-                Text('Make Received Card',style:  Theme.of(context).textTheme.titleLarge),
-              ],
-            ),
+              PopupBackButton(
+                title:'Make Received Card' ,
+              onTap: (){
+                receivedCardController.clearAllTextEditingControllers();
+                GoRouter.of(context).pop();
+              },
+                             ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -266,12 +262,7 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
         body: SafeArea(
           child: Column(           
             children: [
-              Row(
-              children: [
-               const PopupBackButton(),
-                Text('Make Received Card',style:  Theme.of(context).textTheme.titleLarge),
-              ],
-            ),
+              const PopupBackButton(title: 'Make Received Card',),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(

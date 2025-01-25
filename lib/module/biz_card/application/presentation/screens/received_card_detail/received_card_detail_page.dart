@@ -75,7 +75,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
+                padding: EdgeInsets.only(left: 20.h),
                 child: Row(
                   children: [
                     GestureDetector(
@@ -92,7 +92,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                         ),
                       ),
                     ),
-                    adjustWidth(20.w),
+                    adjustWidth(10.w),
                     Text(
                       'Received Card',
                       style: Theme.of(context).textTheme.displayMedium,
@@ -136,6 +136,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                             ),
                             PopupMenuItem(
                               onTap: () => showConfirmationDialog(
+                                actionButton: 'Delete',
                                 title: 'Delete Confirmation',
                                 heading:
                                     'Are you sure you want to delete your receiver card',

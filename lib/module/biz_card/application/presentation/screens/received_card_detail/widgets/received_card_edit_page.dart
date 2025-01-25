@@ -109,12 +109,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
         body: SafeArea(
           child: Column(
             children: [
-               Row(
-              children: [
-               const PopupBackButton(),
-                Text('Update Received Card',style:  Theme.of(context).textTheme.titleMedium),
-              ],
-            ),
+              const PopupBackButton(title: 'Update Received Card',),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -123,7 +118,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         adjustHieght(10),
-                        visitingCardController.visitingCardDetails.value.cardImage ==
+                        visitingCardController
+                                    .visitingCardDetails.value.cardImage ==
                                 null
                             ? kempty
                             : Text(
@@ -131,7 +127,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
                         adjustHieght(20),
-                        visitingCardController.visitingCardDetails.value.cardImage ==
+                        visitingCardController
+                                    .visitingCardDetails.value.cardImage ==
                                 null
                             ? kempty
                             : Stack(
@@ -156,7 +153,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                             .value
                                                             .cardImage ??
                                                         ''),
-                                                onError: (exception, stackTrace) =>
+                                                onError: (exception,
+                                                        stackTrace) =>
                                                     const Icon(Icons
                                                         .image_not_supported_outlined),
                                                 fit: BoxFit.cover,
@@ -165,18 +163,19 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                 image: MemoryImage(base64Decode(
                                                     visitingCardController
                                                         .editCardImage.value)),
-                                                onError: (exception, stackTrace) =>
+                                                onError: (exception,
+                                                        stackTrace) =>
                                                     const Icon(Icons
                                                         .image_not_supported_outlined),
                                                 fit: BoxFit.cover,
                                               ),
                                       ),
-                // Image.memory(
-                //               image,
-                //               errorBuilder: (context, error, stackTrace) =>
-                //                   const Icon(Icons.image_not_supported_outlined),
-                //               fit: BoxFit.cover,
-                //             )
+                                      // Image.memory(
+                                      //               image,
+                                      //               errorBuilder: (context, error, stackTrace) =>
+                                      //                   const Icon(Icons.image_not_supported_outlined),
+                                      //               fit: BoxFit.cover,
+                                      //             )
                                       // child: visitingCardController
                                       //             .visitingCardDetails.value.cardImage ==
                                       //         ''
@@ -186,14 +185,17 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                       //         '')),
                                     ),
                                   ),
-                                  visitingCardController.editCardImage.value == '' ||
-                                          visitingCardController.editCardImage.value ==
+                                  visitingCardController.editCardImage.value ==
+                                              '' ||
+                                          visitingCardController
+                                                  .editCardImage.value ==
                                               null
                                       ? Positioned(
                                           right: 10,
                                           bottom: 10,
                                           child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(15),
+                                            borderRadius:
+                                                BorderRadius.circular(15),
                                             child: ColoredBox(
                                               color: neonShade,
                                               child: IconButton(
@@ -201,28 +203,35 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                   cameraAndGalleryPickImage(
                                                     context: context,
                                                     onPressCam: () async {
-                                                      final img = await ImagePickerClass
-                                                          .getImage(camera: true);
+                                                      final img =
+                                                          await ImagePickerClass
+                                                              .getImage(
+                                                                  camera: true);
                                                       if (img != null) {
                                                         // imageList.insert(0, Selfie(selfie: img.base64));
                                                         // newImageList.add(Selfie(selfie: img.base64));
                                                         visitingCardController
-                                                            .editCardImage
-                                                            .value = img.base64 ?? '';
-                
+                                                                .editCardImage
+                                                                .value =
+                                                            img.base64 ?? '';
+
                                                         setState(() {});
                                                       }
                                                     },
                                                     onPressGallery: () async {
-                                                      final img = await ImagePickerClass
-                                                          .getImage(camera: false);
+                                                      final img =
+                                                          await ImagePickerClass
+                                                              .getImage(
+                                                                  camera:
+                                                                      false);
                                                       if (img != null) {
                                                         // imageList.insert(0, Selfie(selfie: img.base64));
                                                         // newImageList.add(Selfie(selfie: img.base64));
                                                         visitingCardController
-                                                            .editCardImage
-                                                            .value = img.base64 ?? '';
-                
+                                                                .editCardImage
+                                                                .value =
+                                                            img.base64 ?? '';
+
                                                         setState(() {});
                                                       }
                                                     },
@@ -241,14 +250,24 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                           right: 10,
                                           bottom: 10,
                                           child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(15),
+                                            borderRadius:
+                                                BorderRadius.circular(15),
                                             child: ColoredBox(
                                               color: neonShade,
                                               child: IconButton(
                                                 onPressed: () {
-                                                  visitingCardController
-                                                      .editCardImage.value = '';
-                                                  setState(() {});
+                                                  showCustomConfirmationDialogue(
+                                                    context: context,
+                                                    buttonText: 'Delete',
+                                                    description: 'Are you sure you want to delete this image',
+                                                    title:'Delete Confirmation',
+                                                    onTap: () {
+                                                      visitingCardController
+                                                          .editCardImage
+                                                          .value = '';
+                                                      setState(() {});
+                                                    },
+                                                  );
                                                 },
                                                 icon: const Icon(
                                                   size: 30,
@@ -303,27 +322,33 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                   // );
                                                 },
                                                 child: visitingCardController
-                                                        .selfiesListForEdit[index]
+                                                        .selfiesListForEdit[
+                                                            index]
                                                         .networkImage
                                                     ? AspectRatio(
                                                         aspectRatio: 1.3 / 1,
                                                         child: ClipRRect(
                                                           borderRadius:
-                                                              BorderRadius.circular(20),
+                                                              BorderRadius
+                                                                  .circular(20),
                                                           child: SizedBox(
                                                             width: 300.dm,
                                                             height: 170.dm,
-                                                            child: Image.network(
+                                                            child:
+                                                                Image.network(
                                                               visitingCardController
                                                                       .selfiesListForEdit[
                                                                           index]
                                                                       .image ??
                                                                   '',
                                                               fit: BoxFit.cover,
-                                                              errorBuilder: (context,
-                                                                  error, stackTrace) {
+                                                              errorBuilder:
+                                                                  (context,
+                                                                      error,
+                                                                      stackTrace) {
                                                                 return const Icon(
-                                                                    Icons.error);
+                                                                    Icons
+                                                                        .error);
                                                               },
                                                             ),
                                                           ),
@@ -333,23 +358,28 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                           aspectRatio: 1.3 / 1,
                                                           child: ClipRRect(
                                                             borderRadius:
-                                                                BorderRadius.circular(
-                                                                    20),
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        20),
                                                             child: SizedBox(
                                                               width: 300.dm,
                                                               height: 170.dm,
-                                                              child: Image.memory(
-                                                                base64Decode(
-                                                                    visitingCardController
-                                                                            .selfiesListForEdit[
-                                                                                index]
-                                                                            .image ??
-                                                                        ''),
-                                                                fit: BoxFit.cover,
-                                                                errorBuilder: (context,
-                                                                    error, stackTrace) {
+                                                              child:
+                                                                  Image.memory(
+                                                                base64Decode(visitingCardController
+                                                                        .selfiesListForEdit[
+                                                                            index]
+                                                                        .image ??
+                                                                    ''),
+                                                                fit: BoxFit
+                                                                    .cover,
+                                                                errorBuilder:
+                                                                    (context,
+                                                                        error,
+                                                                        stackTrace) {
                                                                   return const Icon(
-                                                                      Icons.error);
+                                                                      Icons
+                                                                          .error);
                                                                 },
                                                               ),
                                                             ),
@@ -369,23 +399,10 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                         showCustomConfirmationDialogue(
                                                           context: context,
                                                           buttonText: 'Delete',
+                                                           description: 'Are you sure you want to delete this image',
                                                           title:
-                                                              'You want to delete selfie image',
+                                                              'Delete Confirmation',
                                                           onTap: () {
-                                                            // if (imageList[index].id != null) {
-                                                            //   // context
-                                                            //   //     .read<CardSecondBloc>()
-                                                            //   //     .add(CardSecondEvent
-                                                            //   //         .removeSelfieIndexImages(
-                                                            //   //             id: imageList[index]
-                                                            //   //                 .id!));
-                                                            // }
-                                                            // newImageList.removeWhere(
-                                                            //     (element) =>
-                                                            //         element ==
-                                                            //         imageList[index]);
-                                                            // imageList.removeAt(index);
-                                                            // setState(() {});
                                                             visitingCardController
                                                                 .selfiesListForEdit
                                                                 .removeWhere(
@@ -420,30 +437,30 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                           cameraAndGalleryPickImage(
                                             context: context,
                                             onPressCam: () async {
-                                              final img =
-                                                  await ImagePickerClass.getImage(
-                                                      camera: true);
+                                              final img = await ImagePickerClass
+                                                  .getImage(camera: true);
                                               if (img != null) {
                                                 // imageList.insert(0, Selfie(selfie: img.base64));
                                                 // newImageList.add(Selfie(selfie: img.base64));
                                                 visitingCardController
                                                     .selfiesListForEdit
                                                     .add(ImageCard(
-                                                        image: img.base64 ?? ''));
+                                                        image:
+                                                            img.base64 ?? ''));
                                                 setState(() {});
                                               }
                                             },
                                             onPressGallery: () async {
-                                              final img =
-                                                  await ImagePickerClass.getImage(
-                                                      camera: false);
+                                              final img = await ImagePickerClass
+                                                  .getImage(camera: false);
                                               if (img != null) {
                                                 // imageList.insert(0, Selfie(selfie: img.base64));
                                                 // newImageList.add(Selfie(selfie: img.base64));
                                                 visitingCardController
                                                     .selfiesListForEdit
                                                     .add(ImageCard(
-                                                        image: img.base64 ?? ''));
+                                                        image:
+                                                            img.base64 ?? ''));
                                                 setState(() {});
                                               }
                                             },
@@ -451,7 +468,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                         },
                                         child: const CircleAvatar(
                                           radius: 30,
-                                          child: Icon(Icons.add_a_photo_outlined),
+                                          child:
+                                              Icon(Icons.add_a_photo_outlined),
                                         ),
                                       ),
                                     )
@@ -468,7 +486,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 textCapitalization: TextCapitalization.words,
                                 validate: Validate.notNull,
                                 labelText: 'Name',
-                                controller: visitingCardController.nameController,
+                                controller:
+                                    visitingCardController.nameController,
                                 // controller:
                                 //     context.read<CardSecondBloc>().updateNameController,
                                 inputType: TextInputType.name,
@@ -480,15 +499,16 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 // controller: context
                                 //     .read<CardSecondBloc>()
                                 //     .updateCompanyController,
-                                controller:
-                                    visitingCardController.companyNameController,
+                                controller: visitingCardController
+                                    .companyNameController,
                                 inputType: TextInputType.name,
                               ),
                               CustomTextFormField(
                                 textCapitalization: TextCapitalization.none,
                                 validate: Validate.ifValidEmail,
                                 labelText: 'Email',
-                                controller: visitingCardController.emailController,
+                                controller:
+                                    visitingCardController.emailController,
                                 // controller: context
                                 //     .read<CardSecondBloc>()
                                 //     .updateEmailController,
@@ -498,7 +518,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 maxlegth: 10,
                                 validate: Validate.ifValidnumber,
                                 labelText: 'Phone number',
-                                controller: visitingCardController.phoneController,
+                                controller:
+                                    visitingCardController.phoneController,
                                 // controller: context
                                 //     .read<CardSecondBloc>()
                                 //     .updatephoneController,
@@ -507,7 +528,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                               CustomTextFormField(
                                 validate: Validate.ifValidWebsite,
                                 labelText: 'Website',
-                                controller: visitingCardController.websiteController,
+                                controller:
+                                    visitingCardController.websiteController,
                                 // controller: context
                                 //     .read<CardSecondBloc>()
                                 //     .updatewebSiteController,
@@ -517,8 +539,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 textCapitalization: TextCapitalization.words,
                                 // validate: Validate.notNull,
                                 labelText: 'Designation',
-                                controller:
-                                    visitingCardController.designationController,
+                                controller: visitingCardController
+                                    .designationController,
                                 // controller: context
                                 //     .read<CardSecondBloc>()
                                 //     .updatedesignationController,
@@ -529,7 +551,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 textCapitalization: TextCapitalization.words,
                                 // validate: Validate.notNull,
                                 labelText: 'Location',
-                                controller: visitingCardController.locationController,
+                                controller:
+                                    visitingCardController.locationController,
                                 // controller: context
                                 //     .read<CardSecondBloc>()
                                 //     .updatelocatioNController,
@@ -538,7 +561,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                               CustomTextFormField(
                                 textCapitalization: TextCapitalization.words,
                                 labelText: 'Occasion',
-                                controller: visitingCardController.occasionController,
+                                controller:
+                                    visitingCardController.occasionController,
                                 // controller: context
                                 //     .read<CardSecondBloc>()
                                 //     .updateoccationController,
@@ -557,7 +581,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 textCapitalization: TextCapitalization.words,
                                 //validate: Validate.notNull,
                                 labelText: 'Notes',
-                                controller: visitingCardController.notesController,
+                                controller:
+                                    visitingCardController.notesController,
                                 // controller: context
                                 //     .read<CardSecondBloc>()
                                 //     .updatenotesController,
