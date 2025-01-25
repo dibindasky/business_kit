@@ -20,17 +20,7 @@ class ScreenPollDetailTask extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                const PopupBackButton(),
-                Text(
-                  'Poll Details',
-                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                        fontSize: 15,
-                      ),
-                ),
-              ],
-            ),
+            const PopupBackButton(title: 'Poll Details',),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),

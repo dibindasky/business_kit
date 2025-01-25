@@ -17,15 +17,7 @@ class EnableLocalDbScreen extends StatelessWidget {
       body: SafeArea(
           child: Column(
         children: [
-          Row(
-            children: [
-            const Padding(
-               padding:  EdgeInsets.only(left: 5),
-               child:  PopupBackButton(),
-             ),
-              Text('Enable Local Save Option',style:  Theme.of(context).textTheme.displayMedium),
-            ],
-          ),
+          const PopupBackButton(title: 'Enable Local Save Option',),
           Obx(() => Padding(
             padding: const EdgeInsets.only(left: 15,right: 15),
             child: Card(

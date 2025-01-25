@@ -34,16 +34,7 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
       body: SafeArea(
         child: Column(
           children: [
-             Row(
-          children: [
-          const Padding(
-             padding:  EdgeInsets.only(left: 5),
-             child:  PopupBackButton(),
-           ),
-            Text('Data Management',
-                  style: Theme.of(context).textTheme.displayMedium,),
-          ],
-        ),
+             const PopupBackButton(title: 'Data Management',),
             Padding(
               padding: const EdgeInsets.only(left: 15,right: 15),
               child: Column(
