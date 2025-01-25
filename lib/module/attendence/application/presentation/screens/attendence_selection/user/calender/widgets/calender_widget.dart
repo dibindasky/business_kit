@@ -1,11 +1,11 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/widgets/employe_leave_view.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalendarWidget extends StatefulWidget {
@@ -60,63 +60,73 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             DateTimeFormater.getMonthFull(_focusedDay.month),
-            style: textStyle1.copyWith(
-              fontSize: 16.sp,
-            ),
+            style: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(fontSize: 14.sp),
           ),
           adjustHieght(5.h),
-          Container(
-            height: 250.h,
-            decoration: BoxDecoration(
-              color: lightColr,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(13.0),
-              child: TableCalendar<Event>(
-                rowHeight: 40,
-                headerVisible: false,
-                firstDay: DateTime.utc(2024, 1, 1),
-                lastDay: DateTime.utc(2090, 12, 31),
-                focusedDay: _focusedDay,
-                selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-                calendarFormat: _calendarFormat,
-                eventLoader: _getEventsForDay,
-                startingDayOfWeek: StartingDayOfWeek.monday,
-                calendarStyle: const CalendarStyle(
-                  outsideDaysVisible: false,
-                  weekendTextStyle: TextStyle(color: Colors.white),
-                  holidayTextStyle: TextStyle(color: Colors.white),
-                ),
-                onDaySelected: _onDaySelected,
-                onFormatChanged: (format) {
-                  if (_calendarFormat != format) {
-                    setState(() {
-                      _calendarFormat = format;
-                    });
-                  }
-                },
-                onPageChanged: (focusedDay) {
-                  _focusedDay = focusedDay;
-                },
-                calendarBuilders: CalendarBuilders(
-                  defaultBuilder: (context, day, focusedDay) {
-                    return _buildCalendarCell(day, _getEventsForDay(day));
+          Card(
+            elevation: 0,
+            child: SizedBox(
+              child: FadeIn(
+                animate: true,
+                child: TableCalendar<Event>(
+                  rowHeight: 45,
+                  availableGestures: AvailableGestures.horizontalSwipe,
+                  daysOfWeekHeight: 30.h,
+                  daysOfWeekStyle: const DaysOfWeekStyle(
+                      weekendStyle: TextStyle(
+                          fontSize: 13,
+                          color: kblack,
+                          fontWeight: FontWeight.normal),
+                      weekdayStyle: TextStyle(
+                          fontSize: 13,
+                          color: kblack,
+                          fontWeight: FontWeight.normal)),
+                  headerVisible: false,
+                  firstDay: DateTime.utc(2024, 1, 1),
+                  lastDay: DateTime.utc(2090, 12, 31),
+                  focusedDay: _focusedDay,
+                  selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+                  calendarFormat: _calendarFormat,
+                  eventLoader: _getEventsForDay,
+                  startingDayOfWeek: StartingDayOfWeek.monday,
+                  calendarStyle: const CalendarStyle(
+                      cellMargin: EdgeInsets.all(20),
+                      holidayTextStyle: TextStyle(color: kred),
+                      outsideDaysVisible: false,
+                      isTodayHighlighted: true),
+                  onDaySelected: _onDaySelected,
+                  onFormatChanged: (format) {
+                    if (_calendarFormat != format) {
+                      setState(() {
+                        _calendarFormat = format;
+                      });
+                    }
                   },
-                  selectedBuilder: (context, day, focusedDay) {
-                    return _buildCalendarCell(day, _getEventsForDay(day),
-                        isSelected: true);
+                  onPageChanged: (focusedDay) {
+                    _focusedDay = focusedDay;
                   },
-                  todayBuilder: (context, day, focusedDay) {
-                    return _buildCalendarCell(day, _getEventsForDay(day),
-                        isToday: true);
-                  },
+                  calendarBuilders: CalendarBuilders(
+                    defaultBuilder: (context, day, focusedDay) {
+                      return _buildCalendarCell(day, _getEventsForDay(day));
+                    },
+                    selectedBuilder: (context, day, focusedDay) {
+                      return _buildCalendarCell(day, _getEventsForDay(day),
+                          isSelected: true);
+                    },
+                    todayBuilder: (context, day, focusedDay) {
+                      return _buildCalendarCell(day, _getEventsForDay(day),
+                          isToday: true);
+                    },
+                  ),
                 ),
               ),
             ),
@@ -131,12 +141,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     return Container(
       margin: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        gradient: isSelected
-            ? neonShadeLinearGradient
-            : (isToday ? neonShadeLinearGradient : null),
-        // color: isSelected
-        //     ? neonShade
-        //     : (isToday ? neonShade.withOpacity(0.3) : null),
+        color: isSelected ? kneon : (isToday ? kneon : null),
         shape: BoxShape.circle,
       ),
       child: Stack(
@@ -144,18 +149,21 @@ class _CalendarWidgetState extends State<CalendarWidget> {
           Center(
             child: Text(
               '${day.day}',
-              style: TextStyle(
-                color: isSelected || isToday ? kwhite : Colors.grey[300],
-              ),
+              style: Theme.of(context)
+                  .textTheme
+                  .displaySmall
+                  ?.copyWith(fontSize: 13.sp),
             ),
           ),
           if (events.isNotEmpty)
             Positioned(
-              bottom: 1,
+              bottom: 5,
               right: 1,
               child: GestureDetector(
                 onTap: () {
-                  Get.toNamed(Routes.attendenceEmployeeLeaveView, id: 22);
+                  GoRouter.of(context).pushNamed(
+                    Routes.attendenceEmployeeLeaveView,
+                  );
                 },
                 child: CircleAvatar(
                   radius: 15,

@@ -11,6 +11,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_last_month_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_today_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/calender_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/widgets/employe_leave_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/leaves_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/add_new_leave.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/pelt_and_pell_screen.dart';
@@ -1189,6 +1190,17 @@ class GoRouterConfig {
         return FadeTransitionPage(
           key: state.pageKey,
           child: const AttendenceCalenderScreen(),
+        );
+      },
+    ),
+
+    GoRoute(
+      name: Routes.attendenceEmployeeLeaveView,
+      path: Routes.attendenceEmployeeLeaveView,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const EmployeeLeaveView(),
         );
       },
     ),

@@ -51,7 +51,7 @@ class _AttendenceCreateNewReportScreenState
                     Text(
                       'New Report',
                       style: Theme.of(context).textTheme.displayMedium,
-                    )
+                    ),
                   ],
                 ),
                 adjustHieght(25.h),
