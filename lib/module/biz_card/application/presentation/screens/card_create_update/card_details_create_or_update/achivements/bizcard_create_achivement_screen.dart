@@ -114,7 +114,8 @@ class _BizCardAchivementCreationAndUpdationState
                           // images adding or deleting section
                           Container(
                             decoration: BoxDecoration(
-                                border: Border.all(color: kGreyNormal),
+                                border: Border.all(color:personalController
+                                            .personalAchivementImage.isEmpty?kGreyNormal:knill ),
                                 borderRadius: BorderRadius.circular(20)),
                             height: 200.dm,
                             width: double.infinity,
@@ -434,11 +435,7 @@ class _CardAchivementImageMakerState extends State<CardAchivementImageMaker> {
                 : widget.image![widget.index].image!)
         : Uint8List(0);
 
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: kgrey),
-        borderRadius: kBorderRadius10,
-      ),
+    return SizedBox(
       width: 270.dm,
       height: 170.dm,
       child: Stack(
@@ -459,7 +456,7 @@ class _CardAchivementImageMakerState extends State<CardAchivementImageMaker> {
                       widget.image![widget.index].image ?? "",
                       radius: 10,
                     )
-                  : Image.memory(image, fit: BoxFit.cover),
+                  : ClipRRect(borderRadius: kBorderRadius10, child: Image.memory(image, fit: BoxFit.cover)),
             ),
           ),
           Positioned(

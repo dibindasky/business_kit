@@ -186,142 +186,112 @@ class ProductBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     final bussinessController = Get.find<BusinesDetailsController>();
     final cardController = Get.find<CardController>();
-    return SizedBox(
-      height: kwidth * 0.2,
-      child: Obx(
-        () {
-          // if (cardController.isLoading.value ||
-          //     bussinessController.isLoading.value) {
-          //   return SizedBox(
-          //     height: 100.h,
-          //     child: ShimmerLoader(
-          //       seprator: kWidth10,
-          //       scrollDirection: Axis.horizontal,
-          //       itemCount: 4,
-          //       height: 100.h,
-          //       width: 100.h,
-          //     ),
-          //   );
-          // } else
-          if (cardController.bizcardDetail.value.businessDetails?.product ==
-                  null ||
-              cardController
-                  .bizcardDetail.value.businessDetails!.product!.isEmpty) {
-            return SizedBox(
-                height: 50.h,
-                child: const Center(
-                  child: Text('No Products'),
-                ));
-          }
-          return ListView.builder(
-            itemCount: (cardController
-                        .bizcardDetail.value.businessDetails?.product?.length ??
-                    0) +
-                1,
-            shrinkWrap: true,
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            itemBuilder: (context, index) {
-              if (index ==
-                  (cardController.bizcardDetail.value.businessDetails?.product
-                          ?.length ??
-                      0)) {
-                return GestureDetector(
+    return Obx(
+      () {
+        if (cardController.bizcardDetail.value.businessDetails?.product ==
+                null ||
+            cardController
+                .bizcardDetail.value.businessDetails!.product!.isEmpty) {
+          return SizedBox(
+            height: 50.h,
+            child: const Center(
+              child: Text('No Products'),
+            )
+          );
+        }
+        return GridView.builder(
+          itemCount: (cardController
+                      .bizcardDetail.value.businessDetails?.product?.length ??
+                  0) +
+              1,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 1, // to make it square
+          ),
+          itemBuilder: (context, index) {
+            if (index ==
+                (cardController.bizcardDetail.value.businessDetails?.product
+                        ?.length ??
+                    0)) {
+              return GestureDetector(
+                onTap: () {
+                  bussinessController.productDataClear();
+                  GoRouter.of(context)
+                      .pushNamed(Routes.cardProductsCreateOrUpdate);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: kGreyNormal),
+                    borderRadius: kBorderRadius10,
+                  ),
+                  child: const Icon(
+                    Icons.add,
+                  ),
+                ),
+              );
+            }
+            final product = cardController
+                .bizcardDetail.value.businessDetails?.product?[index];
+            return Stack(
+              children: [
+                GestureDetector(
                   onTap: () {
-                    // Handle the "Add" button tap action
                     bussinessController.productDataClear();
-                    GoRouter.of(context)
-                        .pushNamed(Routes.cardProductsCreateOrUpdate);
+                    GoRouter.of(context).pushNamed(
+                        Routes.cardProductsCreateOrUpdate,
+                        extra: {'index': index, 'product': product});
                   },
                   child: Container(
-                    height: kwidth * 0.2,
-                    margin: const EdgeInsets.only(right: 10, left: 10, top: 10),
-                    width: kwidth * 0.2,
                     decoration: BoxDecoration(
-                      border: Border.all(color: kGreyNormal),
+                      // border: Border.all(color: neonShade),
                       borderRadius: kBorderRadius10,
                     ),
-                    child: const Icon(
-                      Icons.add,
+                    child: NetworkImageWithLoader(
+                      product?.images?.first ?? '',
+                      radius: 10,
                     ),
                   ),
-                );
-              }
-              final product = cardController
-                  .bizcardDetail.value.businessDetails?.product?[index];
-              return Stack(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      bussinessController.productDataClear();
-                      GoRouter.of(context).pushNamed(
-                          Routes.cardProductsCreateOrUpdate,
-                          extra: {'index': index, 'product': product});
-                    },
-                    child: Container(
-                      height: kwidth * 0.2,
-                      margin:
-                          const EdgeInsets.only(right: 10, left: 10, top: 10),
-                      width: kwidth * 0.2,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: neonShade),
-                        borderRadius: kBorderRadius10,
-                        // image: DecorationImage(
-                        //   image: MemoryImage(
-                        //     base64Decode(product != null &&
-                        //             product.images != null &&
-                        //             product.images!.isNotEmpty
-                        //         ? product.images![0].image ?? ''
-                        //         : imageTestingBase64.substring(22)),
-                        //   ),
-                        //   onError: (exception, stackTrace) {
-                        //     const Icon(Icons.image_not_supported_outlined);
-                        //   },
-                        //   filterQuality: FilterQuality.high,
-                        //   fit: BoxFit.cover,
-                        // )
-                      ),
-                      child: NetworkImageWithLoader(
-                          product?.images?.first ?? '',
-                          radius: 10),
-                    ),
-                  ),
-                  if (!bussinessController.isLoading.value &&
-                      !bussinessController.deleteProductIds
-                          .contains(product?.id ?? ''))
-                    Positioned(
-                      top: 0,
-                      right: 0,
-                      child: GestureDetector(
-                        onTap: () {
-                          showCustomConfirmationDialogue(
-                            context: context,
-                            title: 'Are you sure want to delete ?',
-                            buttonText: 'Delete',
-                            onTap: () {
-                              bussinessController.productDelete(
-                                  context: context, productIndex: index);
-                            },
-                          );
-                        },
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: const ColoredBox(
-                            color: neonShade,
-                            child: Padding(
-                              padding: EdgeInsets.all(5),
-                              child: Icon(Icons.close, size: 12),
-                            ),
+                ),
+                if (!bussinessController.isLoading.value &&
+                    !bussinessController.deleteProductIds
+                        .contains(product?.id ?? ''))
+                  Positioned(
+                    top: 5,
+                    right: 5,
+                    child: GestureDetector(
+                      onTap: () {
+                        showCustomConfirmationDialogue(
+                          context: context,
+                          title: 'Delete Confirmation' ,
+                          description:'Are you sure you want to delete this product?' ,
+                          buttonText: 'Delete',
+                          onTap: () {
+                            bussinessController.productDelete(
+                                context: context, productIndex: index);
+                          },
+                        );
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: const ColoredBox(
+                          color: kblack,
+                          child: Padding(
+                            padding: EdgeInsets.all(5),
+                            child: Icon(Icons.close, size: 12,color: kwhite),
                           ),
                         ),
                       ),
                     ),
-                ],
-              );
-            },
-          );
-        },
-      ),
+                  ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }
