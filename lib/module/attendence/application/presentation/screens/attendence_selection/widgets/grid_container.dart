@@ -22,7 +22,6 @@ class AttendenceGridContainer extends StatelessWidget {
         elevation: 1,
         child: Container(
           decoration: BoxDecoration(
-            // border: Border.all(color: Theme.of(context).colorScheme.primary),
             borderRadius: kBorderRadius10,
           ),
           child: Column(
@@ -31,7 +30,7 @@ class AttendenceGridContainer extends StatelessWidget {
               Image.asset(
                 imageUrl,
                 width: 47.w,
-                height: 30.h,
+                height: 29.h,
               ),
               adjustHieght(5.h),
               Text(

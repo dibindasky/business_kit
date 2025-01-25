@@ -92,7 +92,7 @@ class AttendenceReportScreen extends StatelessWidget {
                     separatorBuilder: (context, index) => kHeight5,
                     itemCount: 10,
                     itemBuilder: (context, index) {
-                      return FadeInRight(
+                      return FadeIn(
                         animate: true,
                         child: Card(
                           elevation: 0,

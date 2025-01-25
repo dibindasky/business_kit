@@ -13,6 +13,7 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: TabBarView(
+        physics: const NeverScrollableScrollPhysics(),
         controller: tabController,
         children: [
           ListView.builder(

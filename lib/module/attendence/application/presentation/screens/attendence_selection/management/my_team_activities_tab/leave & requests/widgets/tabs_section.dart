@@ -11,7 +11,7 @@ class AttedenceMsLeavesAndRequestsTabsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 0.0, vertical: 5),
       child: Container(
         decoration: BoxDecoration(
           border: Border.all(
@@ -27,23 +27,21 @@ class AttedenceMsLeavesAndRequestsTabsSection extends StatelessWidget {
           indicatorSize: TabBarIndicatorSize.tab,
           controller: tabController,
           indicator: BoxDecoration(
-            color: kneon,
+            gradient: neonNewLinearGradient,
             borderRadius: kBorderRadius20,
           ),
-          labelStyle: Theme.of(context).textTheme.displaySmall,
+          labelStyle: Theme.of(context).textTheme.bodySmall,
           unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
           labelColor: kwhite,
-          tabs: [
+          tabs: const [
             Tab(
               child: Text(
                 'Upcoming',
-                style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
             Tab(
               child: Text(
                 'Past requests',
-                style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
           ],

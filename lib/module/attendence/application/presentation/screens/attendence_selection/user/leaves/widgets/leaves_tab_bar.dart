@@ -30,7 +30,8 @@ class LeavesTabBar extends StatelessWidget {
           indicatorSize: TabBarIndicatorSize.tab,
           controller: tabController,
           indicator: BoxDecoration(
-            color: kneon,
+            // color: kneon,
+            gradient: neonNewLinearGradient,
             borderRadius: kBorderRadius20,
           ),
           labelStyle:

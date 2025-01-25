@@ -48,7 +48,7 @@ class GridViewSection extends StatelessWidget {
     ];
     return Expanded(
       child: TabBarView(
-        // physics: const NeverScrollableScrollPhysics(),
+        physics: const NeverScrollableScrollPhysics(),
         controller: tabController,
         children: [
           AttendenceSelectionGridView(

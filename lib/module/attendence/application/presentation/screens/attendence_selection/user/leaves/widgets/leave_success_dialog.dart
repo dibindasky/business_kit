@@ -56,7 +56,7 @@ showLeaveSuccessDialog({required BuildContext context}) {
                       text: 'Done',
                       textColr: kwhite,
                       onTap: () {
-                        GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
+                        GoRouter.of(context).pop();
                         GoRouter.of(context).pop();
                       },
                       width: 300.w,

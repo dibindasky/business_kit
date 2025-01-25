@@ -27,10 +27,10 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                       'Leave Type',
                       style: Theme.of(context)
                           .textTheme
-                          .displayMedium
-                          ?.copyWith(fontSize: 13),
+                          .displaySmall
+                          ?.copyWith(fontSize: 14.sp),
                     ),
-                    adjustHieght(10.h),
+                    adjustHieght(5.h),
                     Card(
                       elevation: 0,
                       child: Container(
@@ -48,7 +48,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                adjustHieght(10.h),
+                adjustHieght(5.h),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -56,8 +56,8 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                       'Date',
                       style: Theme.of(context)
                           .textTheme
-                          .displayMedium
-                          ?.copyWith(fontSize: 13),
+                          .displaySmall
+                          ?.copyWith(fontSize: 14.sp),
                     ),
                     adjustHieght(5.h),
                     Row(
@@ -66,7 +66,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                         Card(
                           elevation: 0,
                           child: Container(
-                            width: 140.w,
+                            width: 150.w,
                             height: 50.h,
                             decoration: BoxDecoration(
                               borderRadius: kBorderRadius5,
@@ -98,32 +98,34 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                         adjustWidth(10.w),
                         Card(
                           elevation: 0,
-                          child: Container(
-                            width: 140.w,
-                            height: 50.h,
-                            decoration: BoxDecoration(
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 12),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    'To :',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                  adjustHieght(4.h),
-                                  Text(
-                                    '17-06-24',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                ],
+                          child: Expanded(
+                            child: Container(
+                              width: 150.w,
+                              height: 50.h,
+                              decoration: BoxDecoration(
+                                borderRadius: kBorderRadius5,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      'To :',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    ),
+                                    adjustHieght(4.h),
+                                    Text(
+                                      '17-06-24',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -138,10 +140,10 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                           'Reason',
                           style: Theme.of(context)
                               .textTheme
-                              .displayMedium
-                              ?.copyWith(fontSize: 13),
+                              .displaySmall
+                              ?.copyWith(fontSize: 14.sp),
                         ),
-                        adjustHieght(10.h),
+                        adjustHieght(5.h),
                         Card(
                           elevation: 0,
                           child: Container(
@@ -171,17 +173,17 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                       'Attachments :',
                       style: Theme.of(context)
                           .textTheme
-                          .displayMedium
-                          ?.copyWith(fontSize: 13),
+                          .displaySmall
+                          ?.copyWith(fontSize: 14.sp),
                     ),
-                    adjustHieght(10.h),
+                    adjustHieght(5.h),
                     Row(
                       children: [
                         Card(
                           elevation: 0,
                           child: Container(
                             width: 75.w,
-                            height: 79.h,
+                            height: 70.h,
                             decoration: BoxDecoration(
                               borderRadius: kBorderRadius5,
                             ),
@@ -201,7 +203,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                                   style: Theme.of(context)
                                       .textTheme
                                       .displaySmall
-                                      ?.copyWith(fontSize: 10),
+                                      ?.copyWith(fontSize: 8.sp),
                                 )
                               ],
                             ),
@@ -212,7 +214,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                           elevation: 0,
                           child: Container(
                             width: 75.w,
-                            height: 79.h,
+                            height: 70.h,
                             decoration: BoxDecoration(
                               borderRadius: kBorderRadius5,
                             ),
@@ -233,7 +235,7 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                                   style: Theme.of(context)
                                       .textTheme
                                       .displaySmall
-                                      ?.copyWith(fontSize: 10),
+                                      ?.copyWith(fontSize: 8.sp),
                                 )
                               ],
                             ),
@@ -248,14 +250,14 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                   'Leave History',
                   style: Theme.of(context)
                       .textTheme
-                      .displayMedium
-                      ?.copyWith(fontSize: 13),
+                      .displaySmall
+                      ?.copyWith(fontSize: 14.sp),
                 ),
                 adjustHieght(15.h),
                 SizedBox(
                   height: khieght * .5,
                   child: ListView.separated(
-                    separatorBuilder: (context, index) => kHeight10,
+                    separatorBuilder: (context, index) => kHeight5,
                     itemCount: 12,
                     shrinkWrap: true,
                     itemBuilder: (context, index) => Card(

@@ -163,7 +163,7 @@ class CalendarBottomSheet extends StatelessWidget {
                       text: 'Apply Leave',
                       textColr: kwhite,
                       onTap: () {
-                        Navigator.of(context).pop();
+                        GoRouter.of(context).pop();
                         showLeaveSuccessDialog(context: context);
                       },
                       width: 320.w,

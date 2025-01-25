@@ -11,52 +11,46 @@ class AttendenceMsCalendarTabsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 5.0),
-      child: Container(
-        height: 40.h,
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: kneon,
-          ),
-          borderRadius: const BorderRadius.all(
-            Radius.circular(23),
-          ),
+    return Container(
+      height: 45.h,
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: kneon,
         ),
-        child: TabBar(
-          indicatorPadding: const EdgeInsets.all(3),
-          dividerColor: Colors.transparent,
-          indicatorSize: TabBarIndicatorSize.tab,
-          controller: tabController,
-          indicator: BoxDecoration(
-            color: kneon,
-            borderRadius: kBorderRadius20,
-          ),
-          labelStyle: Theme.of(context).textTheme.displaySmall,
-          labelColor: kwhite,
-          automaticIndicatorColorAdjustment: true,
-          unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
-          tabs: [
-            Tab(
-              child: Text(
-                'All',
-                style: Theme.of(context).textTheme.displaySmall,
-              ),
-            ),
-            Tab(
-              child: Text(
-                'Holidays',
-                style: Theme.of(context).textTheme.displaySmall,
-              ),
-            ),
-            Tab(
-              child: Text(
-                'Leaves',
-                style: Theme.of(context).textTheme.displaySmall,
-              ),
-            ),
-          ],
+        borderRadius: const BorderRadius.all(
+          Radius.circular(23),
         ),
+      ),
+      child: TabBar(
+        indicatorPadding: const EdgeInsets.all(3),
+        dividerColor: Colors.transparent,
+        indicatorSize: TabBarIndicatorSize.tab,
+        controller: tabController,
+        indicator: BoxDecoration(
+          gradient: neonNewLinearGradient,
+          borderRadius: kBorderRadius20,
+        ),
+        labelStyle: Theme.of(context).textTheme.bodySmall,
+        labelColor: kwhite,
+        automaticIndicatorColorAdjustment: true,
+        unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
+        tabs: const [
+          Tab(
+            child: Text(
+              'All',
+            ),
+          ),
+          Tab(
+            child: Text(
+              'Holidays',
+            ),
+          ),
+          Tab(
+            child: Text(
+              'Leaves',
+            ),
+          ),
+        ],
       ),
     );
   }
