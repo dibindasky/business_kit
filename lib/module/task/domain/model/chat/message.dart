@@ -5,6 +5,7 @@ import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/text/text_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
+import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
 
 class Message {
   bool isIndicator;
@@ -24,6 +25,8 @@ class Message {
   String? timestamp;
   String? taskId;
   String? localId;
+  List<AssignedToDetail>? mentions;
+  String? repliedTo;
 
   Message({
     this.isIndicator = false,
@@ -43,6 +46,8 @@ class Message {
     this.timestamp,
     this.taskId,
     this.localId,
+    this.mentions,
+    this.repliedTo,
   });
 
   // Convert a Message instance to a Map
@@ -63,6 +68,7 @@ class Message {
       'task_id': taskId,
       'local_id': localId,
       'reactions': reactions?.map((e) => e.toJson()).toList(),
+      'mentions': mentions?.map((e) => e.toJson()).toList(),
     };
   }
 
@@ -99,6 +105,9 @@ class Message {
       taskId: json['task_id'] as String?,
       isLoadMore: json['is_load_more'] as bool? ?? false,
       deleted: json['deleted'] as bool? ?? false,
+      mentions: (json['mentions'] as List<dynamic>?)
+          ?.map((e) => AssignedToDetail.fromJson((e as Map<String, dynamic>)))
+          .toList(),
     );
   }
 
@@ -138,7 +147,7 @@ class Message {
     return null;
   }
 
-  String getUniqueMessageId()=>(messageId??'')+(localId??'');
+  String getUniqueMessageId() => (messageId ?? '') + (localId ?? '');
 
   // Method to check if the message is a load more type
   bool get isLoadMoreMessage {

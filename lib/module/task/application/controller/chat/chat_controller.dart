@@ -144,6 +144,9 @@ class ChatController extends GetxController {
   /// online users list in chat
   RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
 
+  /// users to mention in message
+  RxList<String> mentionedUserIds = <String>[].obs;
+
   /// last joined user in chat
   Rx<AssignedToDetail>? joinedUser = AssignedToDetail().obs;
 
@@ -1467,7 +1470,7 @@ class ChatController extends GetxController {
     recordedAudio.value = soundManager.getBase64Audio() ?? '';
     isRecording.value = false;
     getRecordDuration();
-    audioPlayerHandler = AudioPlayerHandler()
+    audioPlayerHandler = AudioPlayerHandler(base64Audio: recordedAudio.value)
       ..totalDuration =
           Duration(milliseconds: recordDurationinMilliSeconds.value);
     // ..totalDuration = Duration(seconds: recordDuration.value);
