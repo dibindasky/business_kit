@@ -83,7 +83,7 @@ class _BizCardLevelSharingScreenState extends State<BizCardLevelSharingScreen>
             if (widget.isCommonLevelSharing)
               Obx(
                 () => buildSwitch(
-                    "Apply to all",
+                    "Apply to all card",
                     levelSharingController.commonLevelSharedFields.value
                             .applicableToIndividual ??
                         false, (value) {
