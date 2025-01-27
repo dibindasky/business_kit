@@ -11,7 +11,8 @@ import 'dart:convert';
 import 'package:permission_handler/permission_handler.dart';
 
 class AudioPlayerHandler {
-  final AudioPlayer audioPlayer = AudioPlayer();
+  AudioPlayer? audioPlayer = AudioPlayer();
+  static String currentlyPlayingId = '';
   StreamSubscription<Duration>? _positionSubscription;
   StreamSubscription<Duration?>? _durationSubscription;
   Duration? totalDuration;
@@ -27,93 +28,64 @@ class AudioPlayerHandler {
   }
 
   // Play audio from base64
-  // Future<bool> playAudioFromBase64(String base64Audio,
-  //     {required Function(Duration currentPosition) onCurrentPositionChanged,
-  //     required VoidCallback whenFinished}) async {
-  //   if (await Permission.storage.request().isGranted) {
-  //     try {
-  //       // Decode the base64 string into Uint8List (binary data)
-  //       Uint8List audioBytes = base64.decode(base64Audio);
+  Future<bool> playAudioFromBase64(
+    String base64Audio, {
+    required Function(Duration currentPosition) onCurrentPositionChanged,
+    required VoidCallback whenFinished,
+    VoidCallback? onResumed,
+    required String audioId,
+  }) async {
+    // Dispose existing player if playing a different audio
+    if (audioPlayer != null && currentlyPlayingId != audioId) {
+      await audioPlayer?.dispose();
+      audioPlayer = null;
+    }
 
-  //       // Set audio source with appropriate MIME type
-  //       await audioPlayer.setAudioSource(
-  //         AudioSource.uri(
-  //           Uri.dataFromBytes(audioBytes, mimeType: 'audio/aac'),
-  //         ),
-  //       );
+    // Create new player if not exists
+    audioPlayer ??= AudioPlayer();
 
-  //       // Listen to the total duration of the audio
-  //       _durationSubscription = audioPlayer.durationStream.listen((duration) {
-  //         totalDuration = duration;
-  //         print("Total Duration: $totalDuration");
-  //       });
-
-  //       // Listen to the current position of the audio while playing
-  //       _positionSubscription = audioPlayer.positionStream.listen((position) {
-  //         currentPosition = position;
-  //         onCurrentPositionChanged(currentPosition!);
-
-  //         // When audio finishes, invoke the callback
-  //         if (currentPosition == totalDuration) {
-  //           whenFinished();
-  //           currentPosition = Duration.zero;
-  //         }
-  //       });
-
-  //       // Start playing the audio
-  //       await audioPlayer.play();
-  //       return true;
-  //     } catch (e) {
-  //       print("Error playing audio: $e");
-  //       return false;
-  //     }
-  //   } else {
-  //     await requestPermissions();
-  //     return await playAudioFromBase64(base64Audio,
-  //         onCurrentPositionChanged: onCurrentPositionChanged,
-  //         whenFinished: whenFinished);
-  //   }
-  // }
-
-  // Play audio from base64
-  Future<bool> playAudioFromBase64(String base64Audio,
-      {required Function(Duration currentPosition) onCurrentPositionChanged,
-      required VoidCallback whenFinished}) async {
     try {
-      // Decode the base64 string into Uint8List (binary data)
       Uint8List audioBytes = base64.decode(base64Audio);
 
-      // Set audio source with appropriate MIME type
-      await audioPlayer.setAudioSource(
+      await audioPlayer?.setAudioSource(
         AudioSource.uri(
-          Uri.dataFromBytes(audioBytes,
-              mimeType: 'audio/aac'), // Change MIME type if necessary
+          Uri.dataFromBytes(audioBytes, mimeType: 'audio/aac'),
         ),
       );
 
-      // Listen to the total duration of the audio
-      _durationSubscription = audioPlayer.durationStream.listen((duration) {
-        totalDuration = duration;
-        log("Total Duration: $totalDuration");
-      });
+      currentlyPlayingId = audioId;
 
-      // Listen to the current position of the audio while playing
-      _positionSubscription = audioPlayer.positionStream.listen((position) {
-        currentPosition = position;
-        onCurrentPositionChanged(currentPosition!);
+      // Setup position and duration listeners
+      audioPlayer?.positionStream.listen((position) {
+        onCurrentPositionChanged(position);
 
-        // When audio finishes, invoke the callback
-        if (currentPosition == totalDuration) {
+        // Stop if another audio starts playing
+        if (currentlyPlayingId != audioId) {
+          audioPlayer?.stop();
+          if (onResumed == null) {
+            whenFinished();
+          } else {
+            onResumed();
+          }
+        }
+        // when audio play fineshed
+        if (audioPlayer?.position == audioPlayer?.duration) {
           whenFinished();
+          currentlyPlayingId = '';
           currentPosition = Duration.zero;
         }
+
+        // if (currentPosition == audioPlayer?.duration) {
+        //   whenFinished();
+        //   currentlyPlayingId = '';
+        //   currentPosition = Duration.zero;
+        // }
       });
 
-      // Start playing the audio
-      await audioPlayer.play();
+      await audioPlayer?.play();
       return true;
     } catch (e) {
-      log("Error playing audio: $e");
+      log("Audio play error: $e");
       return false;
     }
   }
@@ -121,7 +93,8 @@ class AudioPlayerHandler {
   // Pause the audio
   void pauseAudio() {
     try {
-      audioPlayer.pause();
+      currentlyPlayingId = '';
+      audioPlayer?.pause();
     } catch (e) {
       log('Error while pausing audio: $e');
     }
@@ -130,16 +103,18 @@ class AudioPlayerHandler {
   // Stop the audio
   void stopAudio() {
     try {
-      audioPlayer.stop();
+      audioPlayer?.stop();
+      currentlyPlayingId = '';
     } catch (e) {
       log('Error while stopping audio: $e');
     }
   }
 
   // Resume the audio
-  void resumeAudio() {
+  void resumeAudio({required String id}) {
     try {
-      audioPlayer.play();
+      currentlyPlayingId = id;
+      audioPlayer?.play();
     } catch (e) {
       log('Error while resuming audio: $e');
     }
@@ -166,7 +141,6 @@ class AudioPlayerHandler {
       msg: message,
       toastLength: Toast.LENGTH_LONG,
       gravity: ToastGravity.TOP_RIGHT,
-      
       timeInSecForIosWeb: 3,
       fontSize: 13,
       backgroundColor: kblack,
@@ -176,8 +150,9 @@ class AudioPlayerHandler {
 
   // Dispose resources when no longer needed
   void dispose() {
+    currentlyPlayingId = '';
     _positionSubscription?.cancel();
     _durationSubscription?.cancel();
-    audioPlayer.dispose();
+    audioPlayer?.dispose();
   }
 }
