@@ -1512,6 +1512,7 @@ class ChatController extends GetxController {
     // final play = await soundManager.playRecording(whenFinished: _whenFinished);
     final play = await audioPlayerHandler.playAudioFromBase64(
         recordedAudio.value,
+        audioId: 'recorded_audio_no_id',
         onCurrentPositionChanged: (currentPosition) {},
         whenFinished: whenFinished);
     if (!play) {
@@ -1544,7 +1545,7 @@ class ChatController extends GetxController {
   /// resume recorded audio
   void resumeRecordedAudio() async {
     // await soundManager.resumePlayback();
-    audioPlayerHandler.resumeAudio();
+    audioPlayerHandler.resumeAudio(id: 'recorded_audio_no_id');
     isPlaying.value = true;
     isPaused.value = false;
   }

@@ -116,7 +116,8 @@ class ChatListView extends StatelessWidget {
                                       color: klightGrey,
                                       border: Border.all(width: 0.3),
                                       borderRadius: kBorderRadius10),
-                                  margin: const EdgeInsets.only(top: 5),
+                                  margin: const EdgeInsets.only(
+                                      top: 0, left: 5, right: 5),
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 2, horizontal: 5),
                                   child: Text(

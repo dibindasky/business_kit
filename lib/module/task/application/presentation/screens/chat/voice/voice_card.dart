@@ -69,11 +69,11 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
   void togglePlayPause() {
     final controller = Get.find<ChatController>();
     if (isPlaying) {
+      audioPlayerHandler.pauseAudio();
       setState(() {
         controller.playAudioIdCahnge('');
         isPlaying = false;
       });
-      audioPlayerHandler.pauseAudio();
     } else {
       setState(() {
         isPlaying = true;
@@ -82,7 +82,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
       if (sliderValue == 0.0) {
         playAudio();
       } else {
-        audioPlayerHandler.resumeAudio();
+        audioPlayerHandler.resumeAudio(id: message.localId ?? '');
       }
     }
   }
@@ -90,6 +90,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
   void playAudio() {
     audioPlayerHandler.playAudioFromBase64(
       message.voice ?? '',
+      audioId: message.localId ?? '',
       onCurrentPositionChanged: (currentPosition) {
         final pos = currentPosition.inMilliseconds.toDouble();
         setState(() {
@@ -103,6 +104,11 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
         });
         audioPlayerHandler.stopAudio();
       },
+      onResumed: (){
+        setState(() {
+          isPlaying = false;
+        });
+      }
     );
   }
 
@@ -193,7 +199,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
                                       setState(() {
                                         sliderValue = value;
                                       });
-                                      audioPlayerHandler.audioPlayer.seek(
+                                      audioPlayerHandler.audioPlayer?.seek(
                                         Duration(milliseconds: value.toInt()),
                                       );
                                     },
