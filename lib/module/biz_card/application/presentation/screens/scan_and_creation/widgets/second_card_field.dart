@@ -60,12 +60,12 @@ class CardSecondScannedDatas extends StatelessWidget {
           child: Column(
             children: [
               PopupBackButton(
-                title:'Make Received Card' ,
-              onTap: (){
-                receivedCardController.clearAllTextEditingControllers();
-                GoRouter.of(context).pop();
-              },
-                             ),
+                title: 'Make Received Card',
+                onTap: () {
+                  receivedCardController.clearAllTextEditingControllers();
+                  GoRouter.of(context).pop();
+                },
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -79,8 +79,8 @@ class CardSecondScannedDatas extends StatelessWidget {
                                   return adjustWidth(10);
                                 },
                                 scrollDirection: Axis.horizontal,
-                                itemCount:
-                                    cardTextExtractionController.pickedImageUrl.length,
+                                itemCount: cardTextExtractionController
+                                    .pickedImageUrl.length,
                                 itemBuilder: (context, index) {
                                   return InkWell(
                                     onTap: () {
@@ -99,9 +99,12 @@ class CardSecondScannedDatas extends StatelessWidget {
                                       height: 250,
                                       width: kwidth,
                                       child: Image.memory(
-                                        base64Decode(cardTextExtractionController
-                                                .pickedImageUrl.first.base64 ??
-                                            ''),
+                                        base64Decode(
+                                            cardTextExtractionController
+                                                    .pickedImageUrl
+                                                    .first
+                                                    .base64 ??
+                                                ''),
                                         fit: BoxFit.cover,
                                       ),
                                     ),
@@ -110,8 +113,8 @@ class CardSecondScannedDatas extends StatelessWidget {
                               ),
                             ),
                       Padding(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15, vertical: 8),
                         child: Form(
                           key: autoFillDataKey,
                           child: Column(
@@ -122,7 +125,8 @@ class CardSecondScannedDatas extends StatelessWidget {
                                 autocompleteItems: const [],
                                 validate: Validate.notNull,
                                 label: 'Name',
-                                controller: receivedCardController.nameController,
+                                controller:
+                                    receivedCardController.nameController,
                                 // controller:
                                 //  context.read<CardSecondBloc>().nameController,
                                 inputType: TextInputType.name,
@@ -132,8 +136,8 @@ class CardSecondScannedDatas extends StatelessWidget {
                                 autocompleteItems: const [],
                                 // validate: Validate.notNull,
                                 label: 'Company',
-                                controller:
-                                    receivedCardController.companyNameController,
+                                controller: receivedCardController
+                                    .companyNameController,
                                 // controller:
                                 //  context.read<CardSecondBloc>().copanyController,
                                 inputType: TextInputType.emailAddress,
@@ -141,9 +145,10 @@ class CardSecondScannedDatas extends StatelessWidget {
                               AutocompleteTextField(
                                 //textCapitalization: TextCapitalization.words,
                                 autocompleteItems: const [],
-                                // validate: Validate.email,
+                                validate: Validate.ifValidEmail,
                                 label: 'Email',
-                                controller: receivedCardController.emailController,
+                                controller:
+                                    receivedCardController.emailController,
                                 // controller:
                                 // context.read<CardSecondBloc>().emailController,
                                 inputType: TextInputType.emailAddress,
@@ -152,18 +157,20 @@ class CardSecondScannedDatas extends StatelessWidget {
                                 textCapitalization: TextCapitalization.words,
                                 maxLength: 10,
                                 autocompleteItems: const [],
-                                // validate: Validate.phone,
+                                validate: Validate.ifValidnumber,
                                 label: 'Phone Number',
-                                controller: receivedCardController.phoneController,
+                                controller:
+                                    receivedCardController.phoneController,
                                 // controller:
                                 // context.read<CardSecondBloc>().phoneController,
                                 inputType: TextInputType.number,
                               ),
                               AutocompleteTextField(
                                 autocompleteItems: const [],
-                                // validate: Validate.website,
+                                validate: Validate.ifValidWebsite,
                                 label: 'Website',
-                                controller: receivedCardController.websiteController,
+                                controller:
+                                    receivedCardController.websiteController,
                                 // controller:
                                 // context.read<CardSecondBloc>().webSiteController,
                                 inputType: TextInputType.url,
@@ -176,18 +183,20 @@ class CardSecondScannedDatas extends StatelessWidget {
                                 // controller: context
                                 // .read<CardSecondBloc>()
                                 // .designationController,
-                                controller:
-                                    receivedCardController.designationController,
+                                controller: receivedCardController
+                                    .designationController,
                                 inputType: TextInputType.name,
                               ),
                               adjustHieght(khieght * .02),
                               CardLastSkipContinueButtons(
                                 onTap: () {
-                                  if (autoFillDataKey.currentState!.validate()) {
+                                  if (autoFillDataKey.currentState!
+                                      .validate()) {
                                     FocusScope.of(context).unfocus();
                                     receivedCardController.getLocation();
                                     Navigator.of(context).push(
-                                      cardFadePageRoute(const SelfieTextFields()),
+                                      cardFadePageRoute(
+                                          const SelfieTextFields()),
                                     );
                                   }
                                 },
@@ -260,9 +269,11 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
         //   backgroundColor: knill,
         // ),
         body: SafeArea(
-          child: Column(           
+          child: Column(
             children: [
-              const PopupBackButton(title: 'Make Received Card',),
+              const PopupBackButton(
+                title: 'Make Received Card',
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -283,76 +294,94 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                             height: 170.dm,
                             child: Stack(
                               children: [
-                                SizedBox(
-                                  height: 170.dm,
-                                  child: ListView.builder(
-                                    scrollDirection: Axis.horizontal,
-                                    itemCount: textExtractionController
-                                        .pickedSelfiesImageUrl.length,
-                                    itemBuilder: (context, index) {
-                                      return Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 15, vertical: 15),
-                                        child: AspectRatio(
-                                          aspectRatio: 1.8 / 1,
-                                          child: SizedBox(
-                                            height: 170.dm,
-                                            child: Stack(
-                                              children: [
-                                                ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                  child: Image.memory(
-                                                    base64Decode(
-                                                      textExtractionController
-                                                          .pickedSelfiesImageUrl[index],
-                                                    ),
-                                                    height: 170.dm,
-                                                    width: 290.dm,
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                ),
-                                                Padding(
-                                                  padding: const EdgeInsets.all(8.0),
-                                                  child: Align(
-                                                    alignment: Alignment.topRight,
-                                                    child: ClipRRect(
+                                Obx(() => Container(
+                                      decoration: BoxDecoration(
+                                          border: Border.all(
+                                              color: textExtractionController
+                                                      .pickedSelfiesImageUrl
+                                                      .isEmpty
+                                                  ? kgrey
+                                                  : knill),
+                                          borderRadius:
+                                              BorderRadius.circular(20)),
+                                      height: 170.dm,
+                                      child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount: textExtractionController
+                                            .pickedSelfiesImageUrl.length,
+                                        itemBuilder: (context, index) {
+                                          return Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 15, vertical: 15),
+                                            child: AspectRatio(
+                                              aspectRatio: 1.8 / 1,
+                                              child: SizedBox(
+                                                height: 170.dm,
+                                                child: Stack(
+                                                  children: [
+                                                    ClipRRect(
                                                       borderRadius:
-                                                          BorderRadius.circular(15),
-                                                      child: ColoredBox(
-                                                        color: neonShade,
-                                                        child: IconButton(
-                                                          onPressed: () {
-                                                            showCustomConfirmationDialogue(
-                                                              context: context,
-                                                              buttonText: 'Delete',
-                                                              title:
-                                                                  'You want to remove your selfie',
-                                                              onTap: () {
-                                                                textExtractionController
-                                                                    .pickedSelfiesImageUrl
-                                                                    .removeAt(index);
+                                                          BorderRadius.circular(
+                                                              10),
+                                                      child: Image.memory(
+                                                        base64Decode(
+                                                          textExtractionController
+                                                                  .pickedSelfiesImageUrl[
+                                                              index],
+                                                        ),
+                                                        height: 170.dm,
+                                                        width: 290.dm,
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                    ),
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              8.0),
+                                                      child: Align(
+                                                        alignment:
+                                                            Alignment.topRight,
+                                                        child: ClipRRect(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(15),
+                                                          child: ColoredBox(
+                                                            color: neonShade,
+                                                            child: IconButton(
+                                                              onPressed: () {
+                                                                showCustomConfirmationDialogue(
+                                                                  context:
+                                                                      context,
+                                                                  buttonText:
+                                                                      'Delete',
+                                                                  title:
+                                                                      'You want to remove your selfie',
+                                                                  onTap: () {
+                                                                    textExtractionController
+                                                                        .pickedSelfiesImageUrl
+                                                                        .removeAt(
+                                                                            index);
+                                                                  },
+                                                                );
                                                               },
-                                                            );
-                                                          },
-                                                          icon: const Icon(
-                                                            size: 30,
-                                                            color: kwhite,
-                                                            Icons.delete,
+                                                              icon: const Icon(
+                                                                size: 30,
+                                                                color: kwhite,
+                                                                Icons.delete,
+                                                              ),
+                                                            ),
                                                           ),
                                                         ),
                                                       ),
                                                     ),
-                                                  ),
+                                                  ],
                                                 ),
-                                              ],
+                                              ),
                                             ),
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
+                                          );
+                                        },
+                                      ),
+                                    )),
                                 Padding(
                                   padding: const EdgeInsets.only(
                                     right: 20,
@@ -365,18 +394,19 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                           cameraAndGalleryPickImage(
                                               context: context,
                                               onPressCam: () {
-                                                textExtractionController.pickSelfie(
-                                                    camera: true);
+                                                textExtractionController
+                                                    .pickSelfie(camera: true);
                                               },
                                               onPressGallery: () {
-                                                textExtractionController.pickSelfie(
-                                                    camera: false);
+                                                textExtractionController
+                                                    .pickSelfie(camera: false);
                                               },
                                               tittle: "Choose image From");
                                         },
                                         child: const CircleAvatar(
                                           radius: 30,
-                                          child: Icon(Icons.add_a_photo_outlined),
+                                          child:
+                                              Icon(Icons.add_a_photo_outlined),
                                         ),
                                       )),
                                 )
@@ -386,8 +416,8 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                         },
                       ),
                       Padding(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15, vertical: 8),
                         child: Form(
                           key: meetingDataKey,
                           child: Column(
@@ -397,16 +427,19 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                 textCapitalization: TextCapitalization.words,
                                 // validate: Validate.notNull,
                                 labelText: 'Occasion',
-                                controller: receivedCardController.occasionController,
+                                controller:
+                                    receivedCardController.occasionController,
                                 inputType: TextInputType.name,
                               ),
                               CustomTextFormField(
                                 maxLines: 2,
                                 suffixIcon: null,
-                                textCapitalization: TextCapitalization.sentences,
+                                textCapitalization:
+                                    TextCapitalization.sentences,
                                 // validate: Validate.notNull,
                                 labelText: 'Location',
-                                controller: receivedCardController.locationController,
+                                controller:
+                                    receivedCardController.locationController,
                                 inputType: TextInputType.name,
                               ),
                               // CustomTextFormField(
@@ -417,11 +450,13 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                               //   inputType: TextInputType.name,
                               // ),
                               CustomTextFormField(
-                                textCapitalization: TextCapitalization.sentences,
+                                textCapitalization:
+                                    TextCapitalization.sentences,
                                 // validate: Validate.notNull,
                                 maxLines: 3,
                                 labelText: 'Notes',
-                                controller: receivedCardController.notesController,
+                                controller:
+                                    receivedCardController.notesController,
                                 inputType: TextInputType.name,
                               ),
                               adjustHieght(khieght * .02),
@@ -432,11 +467,15 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                         continueText: 'Create Received Card',
                                         onTap: () {
                                           FocusScope.of(context).unfocus();
-                                          if (meetingDataKey.currentState!.validate() &&
+                                          if (meetingDataKey.currentState!
+                                                  .validate() &&
                                               receivedCardController
-                                                  .locationController.text.isNotEmpty) {
-                                            receivedCardController.createReceivedCard(
-                                                context: context);
+                                                  .locationController
+                                                  .text
+                                                  .isNotEmpty) {
+                                            receivedCardController
+                                                .createReceivedCard(
+                                                    context: context);
                                           }
                                         }),
                               ),
