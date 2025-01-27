@@ -11,6 +11,17 @@ import 'dart:convert';
 import 'package:permission_handler/permission_handler.dart';
 
 class AudioPlayerHandler {
+  AudioPlayerHandler({String? base64Audio}) {
+    if (base64Audio != null && base64Audio.isNotEmpty) {
+      Uint8List audioBytes = base64.decode(base64Audio);
+      audioPlayer?.setAudioSource(
+        AudioSource.uri(
+          Uri.dataFromBytes(audioBytes, mimeType: 'audio/aac'),
+        ),
+      );
+    }
+  }
+
   AudioPlayer? audioPlayer = AudioPlayer();
   static String currentlyPlayingId = '';
   StreamSubscription<Duration>? _positionSubscription;
@@ -45,13 +56,14 @@ class AudioPlayerHandler {
     audioPlayer ??= AudioPlayer();
 
     try {
-      Uint8List audioBytes = base64.decode(base64Audio);
-
-      await audioPlayer?.setAudioSource(
-        AudioSource.uri(
-          Uri.dataFromBytes(audioBytes, mimeType: 'audio/aac'),
-        ),
-      );
+      if (audioPlayer?.audioSource == null) {
+        Uint8List audioBytes = base64.decode(base64Audio);
+        await audioPlayer?.setAudioSource(
+          AudioSource.uri(
+            Uri.dataFromBytes(audioBytes, mimeType: 'audio/aac'),
+          ),
+        );
+      }
 
       currentlyPlayingId = audioId;
 
@@ -74,12 +86,6 @@ class AudioPlayerHandler {
           currentlyPlayingId = '';
           currentPosition = Duration.zero;
         }
-
-        // if (currentPosition == audioPlayer?.duration) {
-        //   whenFinished();
-        //   currentlyPlayingId = '';
-        //   currentPosition = Duration.zero;
-        // }
       });
 
       await audioPlayer?.play();

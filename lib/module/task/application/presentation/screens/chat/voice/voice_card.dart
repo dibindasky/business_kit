@@ -34,7 +34,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
   @override
   void initState() {
     super.initState();
-    audioPlayerHandler = AudioPlayerHandler();
+    audioPlayerHandler = AudioPlayerHandler(base64Audio: message.voice ?? '');
     initializeMessageState();
   }
 
@@ -88,28 +88,24 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
   }
 
   void playAudio() {
-    audioPlayerHandler.playAudioFromBase64(
-      message.voice ?? '',
-      audioId: message.localId ?? '',
-      onCurrentPositionChanged: (currentPosition) {
-        final pos = currentPosition.inMilliseconds.toDouble();
-        setState(() {
-          sliderValue = pos <= totalDuration ? pos : totalDuration;
-        });
-      },
-      whenFinished: () {
-        setState(() {
-          isPlaying = false;
-          sliderValue = 0.0;
-        });
-        audioPlayerHandler.stopAudio();
-      },
-      onResumed: (){
-        setState(() {
-          isPlaying = false;
-        });
-      }
-    );
+    audioPlayerHandler.playAudioFromBase64(message.voice ?? '',
+        audioId: message.localId ?? '',
+        onCurrentPositionChanged: (currentPosition) {
+      final pos = currentPosition.inMilliseconds.toDouble();
+      setState(() {
+        sliderValue = pos <= totalDuration ? pos : totalDuration;
+      });
+    }, whenFinished: () {
+      setState(() {
+        isPlaying = false;
+        sliderValue = 0.0;
+      });
+      audioPlayerHandler.stopAudio();
+    }, onResumed: () {
+      setState(() {
+        isPlaying = false;
+      });
+    });
   }
 
   @override

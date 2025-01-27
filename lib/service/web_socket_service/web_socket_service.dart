@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
+import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/status.dart' as status;
 
@@ -66,11 +67,15 @@ class WebSocketService {
     _attemptReconnect();
   }
 
-  void _attemptReconnect() {
-    Timer(Duration(seconds: _retryDelay), () {
+  void _attemptReconnect() async {
+    Timer(Duration(seconds: _retryDelay), () async {
       log('Attempting to reconnect...');
 
       try {
+        final token = await SecureStorage.getToken();
+        if (headers != null && headers!.containsKey('Authorization')) {
+          headers!['Authorization'] = 'Bearer ${token.accessToken ?? ""}';
+        }
         connect(
             listener: listener,
             headers: headers,
