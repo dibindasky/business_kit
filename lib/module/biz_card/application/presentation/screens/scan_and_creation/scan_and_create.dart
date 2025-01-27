@@ -60,11 +60,12 @@ class _BizCardScanAndCreateScreenState extends State<BizCardScanAndCreateScreen>
     final textExtractionController = Get.find<CardTextExtractionController>();
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         title: indexofButton == 0
-            ? const Text('QR Scanner')
+            ?  Text('QR Scanner',style: Theme.of(context).textTheme.displayMedium )
             : indexofButton == 1
-                ? const Text('Create Receiver Card')
-                : const Text('NFC'),
+                ?  Text('Create Receiver Card',style: Theme.of(context).textTheme.displayMedium)
+                :  Text('NFC',style: Theme.of(context).textTheme.displayMedium),
       ),
       body: Container(
         width: kwidth,
