@@ -31,9 +31,11 @@ class CustomTextFormField extends StatefulWidget {
   final double textSize;
   final double? padding;
   final List<TextInputFormatter>? inputFormatters;
+  final AutovalidateMode?autoValidateMode;
   const CustomTextFormField(
       {Key? key,
       this.padding,
+      this.autoValidateMode,
       this.inputFormatters,
       this.enabled = true,
       this.prefix,
@@ -92,6 +94,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       child: TextFormField(
         inputFormatters: widget.inputFormatters,
         autofocus: false,
+        autovalidateMode: widget.autoValidateMode,
         onTapOutside: (event) {
           if (widget.onTapOutside != null) {
             widget.onTapOutside!();

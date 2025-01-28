@@ -45,7 +45,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               // Business category mail id
               AutocompleteTextField(
                 doAutoFill: false,
-                validate: Validate.notNull,
+                // validate: Validate.notNull,
                 label: 'Business Category',
                 inputType: TextInputType.emailAddress,
                 controller: businessController.businessCategory,
@@ -55,13 +55,13 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               // Business name
               CustomTextFormField(
                   labelText: 'Business Name',
-                  validate: Validate.notNull,
+                  // validate: Validate.notNull, 
                   textCapitalization: TextCapitalization.words,
                   controller: businessController.businessName),
                   kHeight5,
               // company name
               AutocompleteTextField(
-                validate: Validate.notNull,
+                // validate: Validate.notNull,
                 showDropdown: true,
                 autocompleteItems: const [],
                 onChanged: (value) {},
@@ -79,6 +79,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 maxLength: 10,
                 controller: businessController.companyDesignation,
                 autocompleteItems: const [],
+                autoValidateMode: AutovalidateMode.onUserInteraction,
               ),
                kHeight5,
               // compnay mail
@@ -86,6 +87,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 inputType: TextInputType.emailAddress,
                 label: 'Company Mail',
                 validate: Validate.email,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
                 doAutoFill: false,
                 controller: businessController.companyEmail,
                 autocompleteItems: const [],
@@ -115,6 +117,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                                 child: const Icon(Icons.add)),
                             maxLength: 10,
                             validate: Validate.mobOrLandline,
+                            autoValidateMode: AutovalidateMode.onUserInteraction,
                             inputType: TextInputType.phone,
                             label: 'Company Number',
                             doAutoFill: false,
@@ -126,7 +129,8 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               // website link business
               AutocompleteTextField(
                 inputType: TextInputType.url,
-                validate: Validate.website, 
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                validate: Validate.ifValidWebsite, 
                 label: 'Company Website link',
                 doAutoFill: false,
                 controller: businessController.companyWebsiteLink,
