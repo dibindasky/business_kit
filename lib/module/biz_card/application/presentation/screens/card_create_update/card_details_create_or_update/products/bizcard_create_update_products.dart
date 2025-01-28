@@ -98,8 +98,8 @@ class _BizcardProductCreateUpdateScreenState
                         kWidth10,
                         Text(
                             widget.product?.id == null
-                                ? 'Add product'
-                                : 'Update product',
+                                ? 'Add Product'
+                                : 'Update Product',
                             style: Theme.of(context).textTheme.displayMedium)
                       ],
                     ),
@@ -270,11 +270,12 @@ class _BizcardProductCreateUpdateScreenState
                     ),
                     kHeight10,
                     CustomTextFormField(
+                      autoValidateMode: AutovalidateMode.onUserInteraction,
                       labelText: 'Product Prolio link',
                       controller: businessController.businessProductLink,
                       inputType: TextInputType.url,
                       maxlegth: 50,
-                      validate: Validate.website,
+                      validate: Validate.ifValidWebsite,
                     ),
                     kHeight10,
                     CustomTextFormField(
@@ -316,7 +317,7 @@ class _BizcardProductCreateUpdateScreenState
                           : EventButton(
                               showGradiant: false,
                               text: widget.product?.id == null
-                                  ? 'Add product'
+                                  ? 'Add Product'
                                   : 'Update',
                               onTap: () {
                                 if (formKey.currentState!.validate()) {

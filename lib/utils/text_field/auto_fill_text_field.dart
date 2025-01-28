@@ -28,8 +28,10 @@ class AutocompleteTextField extends StatefulWidget {
   final List<String>? autocompleteItems;
   final Validate validate;
   final TextCapitalization textCapitalization;
+  final AutovalidateMode?autoValidateMode;
 
   const AutocompleteTextField({
+    this.autoValidateMode,
     this.border,
     Key? key,
     this.doAutoFill = true,
@@ -124,7 +126,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
               }
             },
             child: TextFormField(
-
+                autovalidateMode: widget.autoValidateMode,
                 // buildCounter: (context, {int currentLength,bool isFocused,int? maxLength}) =>SizedBox.shrink() ,
                 textCapitalization: widget.textCapitalization,
                 focusNode: widget.focusNode ?? myFocusNode,

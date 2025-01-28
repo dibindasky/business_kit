@@ -39,5 +39,38 @@ class BusinessDetialInitial {
     return _$BusinessDetialInitialFromJson(json);
   }
 
-  Map<String, dynamic> toJson() => _$BusinessDetialInitialToJson(this);
+  Map<String, dynamic> toJson() {
+    // return _$BusinessDetialInitialToJson(this);
+    final Map<String, dynamic> json = {};
+
+    if (businessName!=null) {
+      json['business_name'] = businessName;
+    }
+    if (companyName!=null) {
+      json['company_name'] = companyName;
+    }
+    if (businessEmail!=null) {
+      json['business_email'] = businessEmail;
+    }
+    if (bussinessPhone!=null) {
+      json['business_phone'] = bussinessPhone;
+    }
+    if (websiteLink!=null) {
+      json['business_website'] = websiteLink;
+    }
+    if (businessDetailsId != null) {
+      json['business_details_id'] = businessDetailsId;
+    }
+    if (companyStory!=null) { 
+      json['company_story'] = companyStory;
+    }
+    if (businessCategory!=null) {
+      json['business_category'] = businessCategory;
+    }
+    if (designation!=null) {
+      json['designation'] = designation;
+    }
+
+    return json;
+  }
 }
