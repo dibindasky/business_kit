@@ -67,6 +67,7 @@ void showConnectionAcceptDialog(
                         ),
                       ),
                       adjustHieght(khieght * .01),
+                      // email
                       buildSwitch(
                         "Email",
                         levelSharingController
@@ -81,6 +82,7 @@ void showConnectionAcceptDialog(
                                       .copyWith(email: value));
                         },
                       ),
+                      // phone number
                       buildSwitch(
                         "Phone number",
                         levelSharingController
@@ -95,6 +97,7 @@ void showConnectionAcceptDialog(
                                       .copyWith(phone: value));
                         },
                       ),
+                      // personal achievements
                       buildSwitch(
                         "Personal achievements",
                         levelSharingController.individualPersonalSharedFields
@@ -109,6 +112,7 @@ void showConnectionAcceptDialog(
                                       .copyWith(personalAchievements: value));
                         },
                       ),
+                      // personal social medial
                       buildSwitch(
                         "Personal socialmedia",
                         levelSharingController.individualPersonalSharedFields
@@ -123,6 +127,7 @@ void showConnectionAcceptDialog(
                                       .copyWith(personalSocialMedia: value));
                         },
                       ),
+                      // date of birth
                       buildSwitch(
                         "Date of birth ",
                         levelSharingController
@@ -138,6 +143,7 @@ void showConnectionAcceptDialog(
                           );
                         },
                       ),
+                      // blood group
                       buildSwitch(
                         "Blood group",
                         levelSharingController.individualPersonalSharedFields
@@ -175,6 +181,8 @@ void showConnectionAcceptDialog(
                                     ),
                                   ),
                                   adjustHieght(khieght * .01),
+                                  
+                                  // business category
                                   buildSwitch(
                                     "Business category",
                                     levelSharingController
@@ -196,6 +204,8 @@ void showConnectionAcceptDialog(
                                                               value));
                                     },
                                   ),
+                                  
+                                  // product
                                   buildSwitch(
                                     "Product",
                                     levelSharingController
@@ -216,6 +226,8 @@ void showConnectionAcceptDialog(
                                                           product: value));
                                     },
                                   ),
+                                  
+                                  // business achievements
                                   buildSwitch(
                                     "Business achievements",
                                     levelSharingController
@@ -237,6 +249,8 @@ void showConnectionAcceptDialog(
                                                               value));
                                     },
                                   ),
+                                  
+                                  // business social medias
                                   buildSwitch(
                                     "Business social medias",
                                     levelSharingController
@@ -258,6 +272,8 @@ void showConnectionAcceptDialog(
                                                               value));
                                     },
                                   ),
+                                  
+                                  // branch offices
                                   buildSwitch(
                                     "Branch offices",
                                     levelSharingController
@@ -279,26 +295,29 @@ void showConnectionAcceptDialog(
                                                               value));
                                     },
                                   ),
-                                  buildSwitch(
-                                    "Brochure",
-                                    levelSharingController
-                                            .individualBusinessSharedFields
-                                            .value
-                                            .brochure ??
-                                        false,
-                                    (value) {
-                                      levelSharingController
-                                          .changeBusinessSharedFields(
-                                              isCommonBusinessSharedField:
-                                                  false,
-                                              individualBusinessSharedFields:
-                                                  levelSharingController
-                                                      .individualBusinessSharedFields
-                                                      .value
-                                                      .copyWith(
-                                                          brochure: value));
-                                    },
-                                  ),
+                                  // brochure
+                                  // buildSwitch(
+                                  //   "Brochure",
+                                  //   levelSharingController
+                                  //           .individualBusinessSharedFields
+                                  //           .value
+                                  //           .brochure ??
+                                  //       false,
+                                  //   (value) {
+                                  //     levelSharingController
+                                  //         .changeBusinessSharedFields(
+                                  //             isCommonBusinessSharedField:
+                                  //                 false,
+                                  //             individualBusinessSharedFields:
+                                  //                 levelSharingController
+                                  //                     .individualBusinessSharedFields
+                                  //                     .value
+                                  //                     .copyWith(
+                                  //                         brochure: value));
+                                  //   },
+                                  // ),
+                                  
+                                  // bank details
                                   buildSwitch(
                                     "Bank details",
                                     levelSharingController
@@ -319,6 +338,8 @@ void showConnectionAcceptDialog(
                                                           bankDetails: value));
                                     },
                                   ),
+                                  
+                                  // business logo
                                   buildSwitch(
                                     "Business logo",
                                     levelSharingController
@@ -339,6 +360,8 @@ void showConnectionAcceptDialog(
                                                           businessLogo: value));
                                     },
                                   ),
+                                  
+                                  // logo story
                                   buildSwitch(
                                     "Logo story",
                                     levelSharingController
@@ -362,7 +385,7 @@ void showConnectionAcceptDialog(
                                 ],
                               ),
                             )
-                          : SizedBox(),
+                          : const SizedBox(),
                       adjustHieght(khieght * .09),
                     ],
                   ),

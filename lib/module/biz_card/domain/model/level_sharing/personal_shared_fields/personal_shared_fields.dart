@@ -16,17 +16,26 @@ class PersonalSharedFields {
   bool? bloodGroup;
 
   PersonalSharedFields({
-    this.name,
-    this.email,
-    this.phone,
-    this.personalAchievements,
-    this.personalSocialMedia,
-    this.dob,
-    this.bloodGroup,
+    this.name = false,
+    this.email = false,
+    this.phone = false,
+    this.personalAchievements = false,
+    this.personalSocialMedia = false,
+    this.dob = false,
+    this.bloodGroup = false,
   });
 
   factory PersonalSharedFields.fromJson(Map<String, dynamic> json) {
-    return _$PersonalSharedFieldsFromJson(json);
+    // return _$PersonalSharedFieldsFromJson(json);
+    return PersonalSharedFields(
+      name: (json['name'] as bool?) ?? false,
+      email: (json['email'] as bool?) ?? false,
+      phone: (json['phone'] as bool?) ?? false,
+      personalAchievements: (json['personal_achievements'] as bool?) ?? false,
+      personalSocialMedia: (json['personal_social_media'] as bool?) ?? false,
+      dob: (json['dob'] as bool?) ?? false,
+      bloodGroup: (json['blood_group'] as bool?) ?? false,
+    );
   }
 
   Map<String, dynamic> toJson() => _$PersonalSharedFieldsToJson(this);
