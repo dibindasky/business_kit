@@ -294,94 +294,119 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                             height: 170.dm,
                             child: Stack(
                               children: [
-                                Obx(() => Container(
-                                      decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color: textExtractionController
-                                                      .pickedSelfiesImageUrl
-                                                      .isEmpty
-                                                  ? kgrey
-                                                  : knill),
-                                          borderRadius:
-                                              BorderRadius.circular(20)),
-                                      height: 170.dm,
-                                      child: ListView.builder(
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: textExtractionController
-                                            .pickedSelfiesImageUrl.length,
-                                        itemBuilder: (context, index) {
-                                          return Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 15, vertical: 15),
-                                            child: AspectRatio(
-                                              aspectRatio: 1.8 / 1,
-                                              child: SizedBox(
-                                                height: 170.dm,
-                                                child: Stack(
-                                                  children: [
-                                                    ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10),
-                                                      child: Image.memory(
-                                                        base64Decode(
-                                                          textExtractionController
-                                                                  .pickedSelfiesImageUrl[
-                                                              index],
-                                                        ),
-                                                        height: 170.dm,
-                                                        width: 290.dm,
-                                                        fit: BoxFit.cover,
-                                                      ),
-                                                    ),
-                                                    Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              8.0),
-                                                      child: Align(
-                                                        alignment:
-                                                            Alignment.topRight,
-                                                        child: ClipRRect(
+                                Padding(
+                                  padding: textExtractionController
+                                          .pickedSelfiesImageUrl.isEmpty
+                                      ? const EdgeInsets.only(
+                                          left: 15, right: 15, bottom: 10)
+                                      : const EdgeInsets.only(),
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: textExtractionController
+                                                    .pickedSelfiesImageUrl
+                                                    .isEmpty
+                                                ? kgrey
+                                                : knill),
+                                        borderRadius:
+                                            BorderRadius.circular(20)),
+                                    height: 170.dm,
+                                    child: textExtractionController
+                                            .pickedSelfiesImageUrl.isEmpty
+                                        ? Center(
+                                            child: Text(
+                                            'Add Selfie Image',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleSmall,
+                                          ))
+                                        : ListView.builder(
+                                            scrollDirection: Axis.horizontal,
+                                            itemCount: textExtractionController
+                                                .pickedSelfiesImageUrl.length,
+                                            itemBuilder: (context, index) {
+                                              return Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 15,
+                                                        vertical: 15),
+                                                child: AspectRatio(
+                                                  aspectRatio: 1.8 / 1,
+                                                  child: SizedBox(
+                                                    height: 170.dm,
+                                                    child: Stack(
+                                                      children: [
+                                                        ClipRRect(
                                                           borderRadius:
                                                               BorderRadius
-                                                                  .circular(15),
-                                                          child: ColoredBox(
-                                                            color: neonShade,
-                                                            child: IconButton(
-                                                              onPressed: () {
-                                                                showCustomConfirmationDialogue(
-                                                                  context:
-                                                                      context,
-                                                                  buttonText:
-                                                                      'Delete',
-                                                                  title:
-                                                                      'You want to remove your selfie',
-                                                                  onTap: () {
-                                                                    textExtractionController
-                                                                        .pickedSelfiesImageUrl
-                                                                        .removeAt(
-                                                                            index);
+                                                                  .circular(10),
+                                                          child: Image.memory(
+                                                            base64Decode(
+                                                              textExtractionController
+                                                                      .pickedSelfiesImageUrl[
+                                                                  index],
+                                                            ),
+                                                            height: 170.dm,
+                                                            width: 290.dm,
+                                                            fit: BoxFit.cover,
+                                                          ),
+                                                        ),
+                                                        Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .all(8.0),
+                                                          child: Align(
+                                                            alignment: Alignment
+                                                                .topRight,
+                                                            child: ClipRRect(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          15),
+                                                              child: ColoredBox(
+                                                                color:
+                                                                    neonShade,
+                                                                child:
+                                                                    IconButton(
+                                                                  onPressed:
+                                                                      () {
+                                                                    showCustomConfirmationDialogue(
+                                                                      context:
+                                                                          context,
+                                                                      buttonText:
+                                                                          'Delete',
+                                                                      title:
+                                                                          'You want to remove your selfie',
+                                                                      onTap:
+                                                                          () {
+                                                                        textExtractionController
+                                                                            .pickedSelfiesImageUrl
+                                                                            .removeAt(index);
+                                                                      },
+                                                                    );
                                                                   },
-                                                                );
-                                                              },
-                                                              icon: const Icon(
-                                                                size: 30,
-                                                                color: kwhite,
-                                                                Icons.delete,
+                                                                  icon:
+                                                                      const Icon(
+                                                                    size: 30,
+                                                                    color:
+                                                                        kwhite,
+                                                                    Icons
+                                                                        .delete,
+                                                                  ),
+                                                                ),
                                                               ),
                                                             ),
                                                           ),
                                                         ),
-                                                      ),
+                                                      ],
                                                     ),
-                                                  ],
+                                                  ),
                                                 ),
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    )),
+                                              );
+                                            },
+                                          ),
+                                  ),
+                                ),
                                 Padding(
                                   padding: const EdgeInsets.only(
                                     right: 20,
@@ -422,7 +447,7 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                           key: meetingDataKey,
                           child: Column(
                             children: [
-                              adjustHieght(khieght * 0.008),
+                              adjustHieght(khieght * 0.000),
                               CustomTextFormField(
                                 textCapitalization: TextCapitalization.words,
                                 // validate: Validate.notNull,
@@ -431,6 +456,7 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                     receivedCardController.occasionController,
                                 inputType: TextInputType.name,
                               ),
+                              adjustHieght(khieght * 0.0010),
                               CustomTextFormField(
                                 maxLines: 2,
                                 suffixIcon: null,
