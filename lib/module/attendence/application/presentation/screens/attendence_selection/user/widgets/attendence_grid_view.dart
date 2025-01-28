@@ -15,25 +15,29 @@ class AttendenceSelectionGridView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      itemCount: images.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        mainAxisSpacing: 5,
-        crossAxisSpacing: 3,
-        childAspectRatio: 1,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      child: GridView.builder(
+        shrinkWrap: true,
+        itemCount: images.length,
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+          mainAxisSpacing: 3,
+          crossAxisSpacing: 2,
+          childAspectRatio: 1.1,
+        ),
+        itemBuilder: (context, index) {
+          return FadeInDown(
+            from: 20,
+            animate: true,
+            child: AttendenceGridContainer(
+              imageUrl: images[index],
+              title: titles[index],
+              onTap: onTaps[index],
+            ),
+          );
+        },
       ),
-      itemBuilder: (context, index) {
-        return FadeIn(
-          animate: true,
-          child: AttendenceGridContainer(
-            imageUrl: images[index],
-            title: titles[index],
-            onTap: onTaps[index],
-          ),
-        );
-      },
     );
   }
 }

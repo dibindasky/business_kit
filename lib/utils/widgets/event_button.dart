@@ -12,7 +12,9 @@ class EventButton extends StatelessWidget {
     this.textStyle,
     this.color,
     this.borderRadius,
+    this.outlineBorderClr,
     this.showGradiant = true,
+    this.outlineBorder = false,
     this.padding,
     this.margin,
   });
@@ -22,10 +24,12 @@ class EventButton extends StatelessWidget {
   final double? width;
   final double? hieght;
   final Color? textColr;
+  final Color? outlineBorderClr;
   final Gradient? color;
   final double? borderRadius;
   final TextStyle? textStyle;
   final bool showGradiant;
+  final bool outlineBorder;
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? margin;
 
@@ -39,10 +43,13 @@ class EventButton extends StatelessWidget {
         width: width ?? 150,
         height: hieght ?? 45,
         decoration: BoxDecoration(
+          border: outlineBorder
+              ? Border.all(color: outlineBorderClr ?? kblack)
+              : null,
           borderRadius: BorderRadius.all(
             Radius.circular(borderRadius ?? 25),
           ),
-          color: Theme.of(context).colorScheme.primary,
+          color: outlineBorder ? knill : Theme.of(context).colorScheme.primary,
           gradient: showGradiant ? (color ?? neonShadeGradient) : null,
         ),
         child: Center(

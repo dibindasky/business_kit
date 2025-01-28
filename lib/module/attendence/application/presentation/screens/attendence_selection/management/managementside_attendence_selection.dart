@@ -26,13 +26,13 @@ class _AttendenceSelectionManagementSideState
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
           child: Column(
             children: [
               const AttendenceAppBar(),
-              adjustHieght(25.h),
+              adjustHieght(20.h),
               TabsSection(tabController: tabController),
-              adjustHieght(25.h),
+              adjustHieght(15.h),
               GridViewSection(tabController: tabController)
             ],
           ),

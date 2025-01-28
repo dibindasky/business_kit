@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
 import '../../../../../../../../../../utils/constants/colors.dart';
 
@@ -40,19 +41,20 @@ class AttendenceMsCalendarAppbar extends StatelessWidget {
           onTap: () {
             GoRouter.of(context).pushNamed(Routes.attendenceMsAddNewHoliday);
           },
-          child: CircleAvatar(
-            radius: 25,
-            backgroundColor: kGreyNormal.withOpacity(0.3),
-            child: const CircleAvatar(
-              backgroundColor: kGreyDark,
-              radius: 17,
-              child: Icon(
-                Icons.add,
-                color: neonShade,
-              ),
+          child: Container(
+            width: 45.w,
+            height: 45.h,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: klightgrey),
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
+            child: const Icon(
+              Iconsax.add,
+              size: 22,
             ),
           ),
-        ),
+        )
       ],
     );
   }

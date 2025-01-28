@@ -17,7 +17,7 @@ class AttendenceHomeScreen extends StatelessWidget {
         child: RefreshIndicator(
           onRefresh: () async {},
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
             child: ListView(
               children: [
                 const AttendenceAppBar(),

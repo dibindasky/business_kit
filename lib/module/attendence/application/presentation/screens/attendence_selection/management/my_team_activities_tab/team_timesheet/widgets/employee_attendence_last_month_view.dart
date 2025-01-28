@@ -4,6 +4,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_statsbar_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -94,11 +95,19 @@ class _EmployeeAttendanceLastMonthCardState
                               ].map<DropdownMenuItem<String>>((String value) {
                                 return DropdownMenuItem<String>(
                                   value: value,
-                                  child: Text(
-                                    value,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
+                                  child: EventButton(
+                                    text: value,
+                                    borderRadius: 5,
+                                    textColr: kwhite,
+                                    hieght: 35.h,
+                                    onTap: () {},
+                                    width: double.infinity,
+                                    color: const LinearGradient(
+                                      colors: [
+                                        kblack,
+                                        kblack,
+                                      ],
+                                    ),
                                   ),
                                 );
                               }).toList(),

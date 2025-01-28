@@ -5,8 +5,8 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../../../../../../utils/widgets/appbar.dart';
 import '../../../../../../../../../utils/widgets/event_button.dart';
 
 class AttendenceCreateNewReportScreen extends StatefulWidget {
@@ -28,179 +28,195 @@ class _AttendenceCreateNewReportScreenState
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.only(left: 14.0, right: 14.0, top: 24),
+            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
             child: Column(
               children: [
-                const CardAppbarCommen(
-                  tittle: 'New Report',
-                ),
-                // const AttendenceReportAppbar(
-                //   title: 'New Report',
-                // ),
-                adjustHieght(30.h),
-                Container(
-                  width: 320.w,
-                  height: 55.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      isExpanded: true,
-                      icon: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 15),
-                        child: Icon(Icons.keyboard_arrow_down_rounded),
-                      ),
-                      hint: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 17),
-                        child: Text(
-                          reportType ?? 'Report About',
-                          style: const TextStyle(
-                            color: kwhite,
-                            fontSize: 14,
-                          ),
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        GoRouter.of(context).pop(context);
+                      },
+                      child: CircleAvatar(
+                        backgroundColor:
+                            Theme.of(context).colorScheme.onPrimary,
+                        child: Icon(
+                          Icons.arrow_back_ios_new,
+                          size: 18.sp,
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
                       ),
-                      items: <String>[
-                        'ClockIn Not Working',
-                        'Network problem',
-                        'Server downtime',
-                        'Leave Request Issue',
-                        'System outage',
-                      ].map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
+                    ),
+                    adjustWidth(20.w),
+                    Text(
+                      'New Report',
+                      style: Theme.of(context).textTheme.displayMedium,
+                    ),
+                  ],
+                ),
+                adjustHieght(25.h),
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 45.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        icon: const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 15),
+                          child: Icon(Icons.keyboard_arrow_down_rounded),
+                        ),
+                        hint: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 17),
                           child: Text(
-                            value,
-                            style: const TextStyle(color: kwhite, fontSize: 14),
+                            reportType ?? 'Report About',
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
-                        );
-                      }).toList(),
-                      onChanged: (String? value) {
-                        setState(() {
-                          reportType = value;
-                        });
-                      },
+                        ),
+                        items: <String>[
+                          'ClockIn Not Working',
+                          'Network problem',
+                          'Server downtime',
+                          'Leave Request Issue',
+                          'System outage',
+                        ].map<DropdownMenuItem<String>>((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(
+                              value,
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (String? value) {
+                          setState(() {
+                            reportType = value;
+                          });
+                        },
+                      ),
                     ),
                   ),
                 ),
                 adjustHieght(15.h),
-                Container(
-                  width: 320.w,
-                  height: 55.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      isExpanded: true,
-                      icon: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 15),
-                        child: Icon(Icons.keyboard_arrow_down_rounded),
-                      ),
-                      hint: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 17),
-                        child: Text(
-                          departmentType ?? 'Department',
-                          style: const TextStyle(
-                            color: kwhite,
-                            fontSize: 14,
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 45.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        icon: const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 15),
+                          child: Icon(Icons.keyboard_arrow_down_rounded),
+                        ),
+                        hint: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 17),
+                          child: Text(
+                            departmentType ?? 'Department',
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         ),
+                        items: <String>[
+                          'Hr',
+                          'Development',
+                          'Test',
+                          'Other',
+                        ].map<DropdownMenuItem<String>>((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(
+                              value,
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (String? value) {
+                          setState(() {
+                            departmentType = value;
+                          });
+                        },
                       ),
-                      items: <String>[
-                        'Hr',
-                        'Development',
-                        'Test',
-                        'Other',
-                      ].map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(
-                            value,
-                            style: const TextStyle(color: kwhite, fontSize: 14),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (String? value) {
-                        setState(() {
-                          departmentType = value;
-                        });
-                      },
                     ),
                   ),
                 ),
                 adjustHieght(15.h),
-                Container(
-                  width: 320.w,
-                  height: 170.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 17),
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 170.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
                     child: TextField(
+                      onTapOutside: (event) => FocusScope.of(context).unfocus(),
                       expands: true,
                       maxLines: null,
                       minLines: null,
+                      style: Theme.of(context).textTheme.displaySmall,
                       decoration: InputDecoration(
                         border: InputBorder.none,
+                        fillColor: knill,
                         hintText: 'Write here',
-                        hintStyle: TextStyle(
-                          fontSize: 14,
-                        ),
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        hintStyle: Theme.of(context).textTheme.displaySmall,
                       ),
                     ),
                   ),
                 ),
                 adjustHieght(15.h),
-                Container(
-                  width: 320.w,
-                  height: 50.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.only(left: 17),
-                        child: Text(
-                          'Upload file',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                      Container(
-                        decoration: const BoxDecoration(
-                          color: kwhite,
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(5),
-                            bottomRight: Radius.circular(5),
-                          ),
-                        ),
-                        width: 105.w,
-                        height: 50.h,
-                        child: const Center(
+                Card(
+                  elevation: 0,
+                  child: Container(
+                    width: 320.w,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 17),
                           child: Text(
-                            'Browse',
-                            style: TextStyle(
-                                color: kblack, fontWeight: FontWeight.bold),
+                            'Upload file',
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         ),
-                      ),
-                    ],
+                        Container(
+                          decoration: const BoxDecoration(
+                            color: kblack,
+                            borderRadius: BorderRadius.only(
+                              topRight: Radius.circular(5),
+                              bottomRight: Radius.circular(5),
+                            ),
+                          ),
+                          width: 105.w,
+                          height: 50.h,
+                          child: Center(
+                            child: Text(
+                              'Browse',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 adjustHieght(50.h),
                 EventButton(
-                  color: neonShadeLinearGradient,
+                  width: kwidth * 0.6,
+                  color: neonNewLinearGradient,
                   text: 'Submit',
                   textColr: kwhite,
                   onTap: () {

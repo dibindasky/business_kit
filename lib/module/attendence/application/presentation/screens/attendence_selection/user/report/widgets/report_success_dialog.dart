@@ -1,7 +1,6 @@
-import 'package:bizkit/core/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../utils/constants/constant.dart';
@@ -12,13 +11,13 @@ showReportSuccessDialog({required BuildContext context}) {
     context: context,
     builder: (context) {
       return AlertDialog(
-        backgroundColor: kblack,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
         content: SizedBox(
           width: 300.w,
-          height: 250.h,
+          height: 245.h,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             mainAxisSize: MainAxisSize.max,
@@ -30,39 +29,29 @@ showReportSuccessDialog({required BuildContext context}) {
                     children: [
                       Image.asset(
                         clockInSuccessDialogimg,
-                        width: 90,
-                        height: 90,
+                        width: 110,
+                        height: 100,
                         fit: BoxFit.cover,
                       ),
                       adjustHieght(13.h),
-                      const Text(
+                      Text(
                         'Reported Successfully',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
+                        style: Theme.of(context).textTheme.displayMedium,
                       ),
                       adjustHieght(14.h),
-                      const Text(
+                      Text(
                         "Your report  is in process with the HR Department. Please be patient as it may take some time. Thank you for your understanding.",
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w300,
-                          fontSize: 12,
-                        ),
+                        style: Theme.of(context).textTheme.displaySmall,
                       ),
                       adjustHieght(10.h),
                       EventButton(
-                        color: const LinearGradient(
-                          colors: [
-                            Color.fromRGBO(6, 199, 172, 1),
-                            Color.fromRGBO(6, 199, 172, 1),
-                          ],
-                        ),
+                        color: neonNewLinearGradient,
+                        textColr: kwhite,
                         text: 'Done',
                         onTap: () {
-                          Get.offNamed(Routes.attendenceReport, id: 2);
-                          Navigator.of(context).pop();
+                          GoRouter.of(context).pop(context);
+                          GoRouter.of(context).pop(context);
                         },
                         width: 300.w,
                       ),

@@ -1,5 +1,6 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'leave_item_widget.dart';
 
 class UpcomingLeavesWidget extends StatelessWidget {
@@ -35,11 +36,12 @@ class UpcomingLeavesWidget extends StatelessWidget {
       children: [
         Text(
           'Upcoming Leaves',
-          style: textThinStyle1.copyWith(
-            fontSize: 20,
-          ),
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall
+              ?.copyWith(fontSize: 15.sp),
         ),
-        const SizedBox(height: 10),
+        adjustHieght(10.h),
         ...leaves.map((leave) => LeaveItemWidget(leave: leave)).toList(),
       ],
     );

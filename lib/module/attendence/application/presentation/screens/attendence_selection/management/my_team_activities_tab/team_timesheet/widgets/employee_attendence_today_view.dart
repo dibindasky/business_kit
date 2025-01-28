@@ -4,6 +4,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/home/w
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -94,10 +95,19 @@ class _EmployeeAttendanceTodayCardState
                             ].map<DropdownMenuItem<String>>((String value) {
                               return DropdownMenuItem<String>(
                                 value: value,
-                                child: Text(
-                                  value,
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
+                                child: EventButton(
+                                  text: value,
+                                  borderRadius: 5,
+                                  textColr: kwhite,
+                                  hieght: 35.h,
+                                  onTap: () {},
+                                  width: double.infinity,
+                                  color: const LinearGradient(
+                                    colors: [
+                                      kblack,
+                                      kblack,
+                                    ],
+                                  ),
                                 ),
                               );
                             }).toList(),

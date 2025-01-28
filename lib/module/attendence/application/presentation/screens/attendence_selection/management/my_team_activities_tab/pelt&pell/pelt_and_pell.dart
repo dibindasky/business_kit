@@ -24,7 +24,7 @@ class _AttendenceMsPeltAndPellScreenState
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
           child: Column(
             children: [
               const AttendenceMsPeltAndPellAppbar(title: 'PELT&PELL'),

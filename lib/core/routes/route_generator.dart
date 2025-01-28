@@ -11,9 +11,14 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_last_month_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_attendence_today_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/calender_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/widgets/employe_leave_view.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/leaves_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/add_new_leave.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/pelt_and_pell_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/widgets/pelt_and_pell_request_to_change.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/report_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/create_new_report.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_history.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/rules/rules_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/time_sheet_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/home_screen.dart';
@@ -1106,6 +1111,18 @@ class GoRouterConfig {
       },
     ),
 
+    // Attendence Add Leave Screen User side
+    GoRoute(
+      name: Routes.attendenceAddNewLeave,
+      path: Routes.attendenceAddNewLeave,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceAddNewLeaveScreen(),
+        );
+      },
+    ),
+
     // Attendence Leaves Screen User side
     GoRoute(
       name: Routes.attendenceLeaves,
@@ -1142,6 +1159,29 @@ class GoRouterConfig {
       },
     ),
 
+    GoRoute(
+      name: Routes.attendenceCreateNewReport,
+      path: Routes.attendenceCreateNewReport,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceCreateNewReportScreen(),
+        );
+      },
+    ),
+
+    // Attendence Report History Screen User side
+    GoRoute(
+      name: Routes.attendenceReportHistory,
+      path: Routes.attendenceReportHistory,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const AttendenceReportHistoryScreen(),
+        );
+      },
+    ),
+
     // Attendence Calender Screen User side
     GoRoute(
       name: Routes.attendenceCalender,
@@ -1154,6 +1194,17 @@ class GoRouterConfig {
       },
     ),
 
+    GoRoute(
+      name: Routes.attendenceEmployeeLeaveView,
+      path: Routes.attendenceEmployeeLeaveView,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const EmployeeLeaveView(),
+        );
+      },
+    ),
+
     // Attendence PELT & PELL Screen User side
     GoRoute(
       name: Routes.attendencePeltAndPell,
@@ -1162,6 +1213,18 @@ class GoRouterConfig {
         return FadeTransitionPage(
           key: state.pageKey,
           child: const AttendencePeltAndPellScreen(),
+        );
+      },
+    ),
+
+    // Attendence PELT & PELL Screen User side
+    GoRoute(
+      name: Routes.attendencePeltAndPellRequestChange,
+      path: Routes.attendencePeltAndPellRequestChange,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: AttendencePPRequestToChangeScreen(),
         );
       },
     ),

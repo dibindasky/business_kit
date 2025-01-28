@@ -1,10 +1,14 @@
 import 'dart:developer';
 
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/widgets/late_login_card.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../utils/constants/constant.dart';
@@ -19,196 +23,272 @@ class AttendenceTimeSheetScreen extends StatefulWidget {
 }
 
 class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
-  String? _selectedModeOfWork;
+  String? _selectedModeOfWork = 'Today';
+  DateTime _selectedDate = DateTime.now();
+
+  void _handleDateSelection(DateTime date) {
+    setState(() {
+      _selectedDate = date;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Timesheet',
-          style: TextStyle(fontSize: 17),
-        ),
-        automaticallyImplyLeading: false,
-        leading: GestureDetector(
-          onTap: () {
-            Get.back(id: 22);
-          },
-          child: const Icon(Icons.arrow_back_ios),
-        ),
-      ),
       body: SafeArea(
-        child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding:
-                    const EdgeInsets.only(left: 18.0, right: 14.0, top: 24),
-                child: Container(
-                  width: 140.w,
-                  height: 30.h,
-                  decoration: BoxDecoration(
-                    color: lightColr,
-                    border: Border.all(color: neonShade),
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: DropdownButton<String>(
-                        dropdownColor: klightDarkGrey,
-                        isExpanded: true,
-                        borderRadius: kBorderRadius5,
-                        hint: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                          child: Text(
-                            _selectedModeOfWork ?? 'Today',
-                            style: const TextStyle(
-                              color: kwhite,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                        items: <String>[
-                          'Today',
-                          'Last week',
-                          'Last month',
-                          'Two month',
-                        ].map<DropdownMenuItem<String>>((String value) {
-                          return DropdownMenuItem<String>(
-                            value: value,
-                            child: Text(
-                              value,
-                              style:
-                                  const TextStyle(color: kwhite, fontSize: 14),
-                            ),
-                          );
-                        }).toList(),
-                        onChanged: (String? value) {
-                          setState(() {
-                            _selectedModeOfWork = value;
-                          });
-                        },
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).pop(context);
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                      child: Icon(
+                        Icons.arrow_back_ios_new,
+                        size: 18.sp,
+                        color: Theme.of(context).colorScheme.onTertiary,
                       ),
                     ),
                   ),
-                ),
+                  adjustWidth(20.w),
+                  Text(
+                    'Timesheet',
+                    style: Theme.of(context).textTheme.displayMedium,
+                  )
+                ],
               ),
-              adjustHieght(10.h),
-              EasyDateTimeLine(
-                dayProps: EasyDayProps(
-                  dayStructure: DayStructure.dayStrDayNum,
-                  todayStyle: DayStyle(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: kred),
-                      borderRadius: kBorderRadius15,
+              Row(
+                children: [
+                  Card(
+                    elevation: 0,
+                    child: Container(
+                      width: 140.w,
+                      height: 30.h,
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius5,
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: DropdownButton<String>(
+                            isExpanded: true,
+                            borderRadius: kBorderRadius5,
+                            hint: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 6),
+                              child: Text(
+                                _selectedModeOfWork ?? 'Today',
+                                style: Theme.of(context).textTheme.displaySmall,
+                              ),
+                            ),
+                            items: <String>[
+                              'Today',
+                              'Last week',
+                              'Last month',
+                              'Two month',
+                            ].map<DropdownMenuItem<String>>((String value) {
+                              return DropdownMenuItem<String>(
+                                value: value,
+                                child: EventButton(
+                                  text: value,
+                                  borderRadius: 5,
+                                  textColr: kwhite,
+                                  hieght: 35.h,
+                                  onTap: () {},
+                                  width: double.infinity,
+                                  color: const LinearGradient(
+                                    colors: [
+                                      kblack,
+                                      kblack,
+                                    ],
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                            onChanged: (String? value) {
+                              setState(() {
+                                _selectedModeOfWork = value;
+                              });
+                            },
+                          ),
+                        ),
+                      ),
                     ),
-                    dayNumStyle: TextStyle(color: kwhite, fontSize: 14.sp),
-                    dayStrStyle: TextStyle(color: kwhite, fontSize: 14.sp),
                   ),
-                  todayHighlightColor: kwhite,
-                  activeDayStyle: DayStyle(
-                    dayStrStyle: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w300,
-                        color: kblack),
-                    dayNumStyle: TextStyle(
-                        color: kblack,
-                        fontSize: 19.sp,
-                        fontWeight: FontWeight.bold),
-                    decoration: BoxDecoration(
-                      color: neonShade,
-                      borderRadius: kBorderRadius15,
-                      border: Border.all(color: neonShade),
-                    ),
-                  ),
-                  inactiveDayStyle: DayStyle(
-                    decoration: BoxDecoration(
-                      color: lightColr,
-                      borderRadius: kBorderRadius15,
-                    ),
-                    dayNumStyle: TextStyle(
-                      color: kwhite,
-                      fontSize: 19.sp,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    dayStrStyle: TextStyle(
-                      color: kwhite,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w300,
-                    ),
-                  ),
-                ),
+                ],
+              ),
+              // adjustHieght(6.h),
+              EasyInfiniteDateTimeLine(
                 timeLineProps: const EasyTimeLineProps(
                   vPadding: 20,
-                  // hPadding: 10,
+                  hPadding: 0,
                 ),
-                headerProps: const EasyHeaderProps(
-                  showSelectedDate: false,
-                  showHeader: false,
-                ),
-                activeColor: neonShade,
-                initialDate: DateTime.now(),
-                onDateChange: (selectedDate) {
-                  log(selectedDate.toString());
+                firstDate: DateTime.now(),
+                lastDate: DateTime.now().add(const Duration(days: 31)),
+                focusDate: _selectedDate,
+                showTimelineHeader: false,
+                itemBuilder: (context, date, isSelected, onTap) {
+                  return GestureDetector(
+                    onTap: () {
+                      onTap();
+                      _handleDateSelection(date);
+                    },
+                    child: Card(
+                      elevation: isSelected ? 3 : 1,
+                      margin: const EdgeInsets.all(1),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        decoration: BoxDecoration(
+                          borderRadius: kBorderRadius5,
+                          color: isSelected
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.onTertiary,
+                        ),
+                        padding: const EdgeInsets.all(5),
+                        margin: EdgeInsets.symmetric(
+                            vertical: isSelected ? 0 : 5.h,
+                            horizontal: isSelected ? 0 : 3.w),
+                        height: 70.h,
+                        width: isSelected ? 90.w : 70.w,
+                        child: Center(
+                          child: FittedBox(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      DateTimeFormater.getWeekDay(date.weekday),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            color: isSelected ? kwhite : kblack,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                                adjustHieght(3.h),
+                                Row(
+                                  children: [
+                                    Text(
+                                      date.day.toString(),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayMedium
+                                          ?.copyWith(
+                                            fontSize: 17.sp,
+                                            color: isSelected ? kwhite : kblack,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
                 },
+                activeColor: kneon,
+                selectionMode: const SelectionMode.autoCenter(),
+                onDateChange: _handleDateSelection,
               ),
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
-                child: Column(
-                  children: [
-                    AttendenceActivityContainerWidget(
-                      color: lightColr,
-                      icon: Icons.logout,
-                      title: 'Clock-Out',
-                      subTitle: '31 September 2023',
-                      trailingStatus: 'On-time',
-                      trailingTime: '16:30',
-                      width: 350,
-                      height: 72,
+              Expanded(
+                child: SizedBox(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        FadeInUp(
+                          animate: true,
+                          child: AttendenceActivityContainerWidget(
+                            color: lightColr,
+                            icon: Icons.logout,
+                            title: 'Clock-Out',
+                            subTitle: '31 September 2023',
+                            trailingStatus: 'On-time',
+                            trailingTime: '16:30',
+                            width: 350,
+                            height: 72,
+                          ),
+                        ),
+                        FadeInUp(
+                          animate: true,
+                          child: AttendenceActivityContainerWidget(
+                            color: lightColr,
+                            icon: Icons.food_bank,
+                            title: 'Lunch',
+                            subTitle: '31 September 2023',
+                            trailingStatus: 'On-time',
+                            trailingTime: '2:30',
+                            width: 350,
+                            height: 72,
+                          ),
+                        ),
+                        FadeInUp(
+                          animate: true,
+                          child: AttendenceActivityContainerWidget(
+                            color: lightColr,
+                            icon: Icons.coffee,
+                            title: 'Break',
+                            subTitle: '1 September 2023',
+                            trailingStatus: 'On-time',
+                            trailingTime: '5:30',
+                            width: 350,
+                            height: 72,
+                          ),
+                        ),
+                        FadeInUp(
+                          animate: true,
+                          child: AttendenceActivityContainerWidget(
+                            color: lightColr,
+                            icon: Icons.logout,
+                            title: 'Clock-In',
+                            subTitle: '02 September 2023',
+                            trailingStatus: 'Late',
+                            trailingTime: '16:30',
+                            width: 350,
+                            height: 72,
+                          ),
+                        ),
+                        adjustHieght(5.h),
+                        FadeInRight(
+                          animate: true,
+                          child: const LateLoginCard(
+                            duration: 20,
+                            reason: 'Traffic',
+                            approvedBy: 'Joshua',
+                          ),
+                        ),
+                        adjustHieght(1.h),
+                        FadeInRight(
+                          animate: true,
+                          child: const LateLoginCard(
+                            duration: 20,
+                            reason: 'Traffic',
+                            approvedBy: 'Joshua',
+                          ),
+                        ),
+                        adjustHieght(1.h),
+                        FadeInRight(
+                          animate: true,
+                          child: const LateLoginCard(
+                            duration: 20,
+                            reason: 'Traffic',
+                            approvedBy: 'Joshua',
+                          ),
+                        ),
+                      ],
                     ),
-                    adjustHieght(10.h),
-                    AttendenceActivityContainerWidget(
-                      color: lightColr,
-                      icon: Icons.food_bank,
-                      title: 'Lunch',
-                      subTitle: '31 September 2023',
-                      trailingStatus: 'On-time',
-                      trailingTime: '2:30',
-                      width: 350,
-                      height: 72,
-                    ),
-                    adjustHieght(10.h),
-                    AttendenceActivityContainerWidget(
-                      color: lightColr,
-                      icon: Icons.coffee,
-                      title: 'Break',
-                      subTitle: '1 September 2023',
-                      trailingStatus: 'On-time',
-                      trailingTime: '5:30',
-                      width: 350,
-                      height: 72,
-                    ),
-                    adjustHieght(10.h),
-                    AttendenceActivityContainerWidget(
-                      color: lightColr,
-                      icon: Icons.logout,
-                      title: 'Clock-In',
-                      subTitle: '02 September 2023',
-                      trailingStatus: 'Late',
-                      trailingTime: '16:30',
-                      width: 350,
-                      height: 72,
-                    ),
-                    adjustHieght(10.h),
-                    const LateLoginCard(
-                      duration: 20,
-                      reason: 'Traffic',
-                      approvedBy: 'Joshua',
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ],

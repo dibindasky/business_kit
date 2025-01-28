@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -12,31 +13,38 @@ class AttendenceLeaveStatusContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-          gradient: neonShadeLinearGradient,
-          borderRadius: kBorderRadius10,
-          border: Border.all(color: kgrey)),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
+    return FadeInDown(
+      from: 30,
+      animate: true,
+      child: Card(
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: neonNewLinearGradient,
+            borderRadius: kBorderRadius10,
           ),
-          adjustHieght(5.h),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 32),
-              child: Text(
-                subtitle,
-                style:
-                    const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
-              ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(fontSize: 14.sp),
+                ),
+                adjustHieght(5.h),
+                Text(subtitle,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(fontSize: 14.sp)),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

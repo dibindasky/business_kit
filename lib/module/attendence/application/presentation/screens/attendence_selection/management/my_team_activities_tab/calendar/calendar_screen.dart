@@ -23,15 +23,15 @@ class _AttendenceMsCalendarScreenState extends State<AttendenceMsCalendarScreen>
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
           child: Column(
             children: [
               const AttendenceMsCalendarAppbar(),
-              adjustHieght(20.h),
+              adjustHieght(10.h),
               AttendenceMsCalendarTabsSection(
                 tabController: tabController,
               ),
-              adjustHieght(25.h),
+              adjustHieght(15.h),
               AttendenceMsCalendarTabsViewSection(
                 tabController: tabController,
               ),

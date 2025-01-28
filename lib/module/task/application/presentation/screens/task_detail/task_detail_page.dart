@@ -74,7 +74,8 @@ class ScreenTaskDetailPage extends StatelessWidget {
                           TaskDetailHeaderSection(fromHeirarchy: fromHeirarchy),
                           adjustHieght(15.h),
                           Obx(
-                            () => taskController.accessDeninedError.value && !taskController.isLoading.value
+                            () => taskController.accessDeninedError.value &&
+                                    !taskController.isLoading.value
                                 ? const NoAccessErrorTaskWidget()
                                 : Column(
                                     children: [
@@ -107,4 +108,3 @@ class ScreenTaskDetailPage extends StatelessWidget {
     );
   }
 }
-

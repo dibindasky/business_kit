@@ -14,8 +14,8 @@ class AttendenceLeavesGridView extends StatelessWidget {
       itemCount: 4,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
+        mainAxisSpacing: 5,
+        crossAxisSpacing: 1,
         childAspectRatio: 1.9,
       ),
       itemBuilder: (context, index) {

@@ -1,7 +1,9 @@
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
-import '../../../../../../../../../core/routes/routes.dart';
 import '../../../../../../../../../utils/constants/colors.dart';
 
 class AttendenceLeavesAppbar extends StatelessWidget {
@@ -14,38 +16,45 @@ class AttendenceLeavesAppbar extends StatelessWidget {
       children: [
         Row(
           children: [
-            IconButton(
-              onPressed: () {
-                Get.toNamed(Routes.attendenceSelectionManagementSide, id: 22);
+            GestureDetector(
+              onTap: () {
+                GoRouter.of(context)
+                    .pushNamed(Routes.attendenceSelectionManagementSide);
               },
-              icon: const Icon(Icons.arrow_back_ios),
-            ),
-            const Text(
-              'Leaves',
-              style: TextStyle(fontSize: 16),
-            ),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(right: 10),
-          child: GestureDetector(
-            onTap: () {
-              Get.offNamed(Routes.attendenceAddNewLeave, id: 22);
-            },
-            child: const CircleAvatar(
-              radius: 25,
-              backgroundColor: Colors.grey,
               child: CircleAvatar(
-                backgroundColor: klightDarkGrey,
-                radius: 17,
+                backgroundColor: Theme.of(context).colorScheme.onPrimary,
                 child: Icon(
-                  Icons.add,
-                  color: neonShade,
+                  Icons.arrow_back_ios_new,
+                  size: 18.sp,
+                  color: Theme.of(context).colorScheme.onTertiary,
                 ),
               ),
             ),
-          ),
+            adjustWidth(20.w),
+            Text(
+              'Leaves',
+              style: Theme.of(context).textTheme.displayMedium,
+            )
+          ],
         ),
+        GestureDetector(
+          onTap: () {
+            GoRouter.of(context).pushNamed(Routes.attendenceAddNewLeave);
+          },
+          child: Container(
+            width: 45.w,
+            height: 45.h,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: klightgrey),
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
+            child: const Icon(
+              Iconsax.add,
+              size: 22,
+            ),
+          ),
+        )
       ],
     );
   }

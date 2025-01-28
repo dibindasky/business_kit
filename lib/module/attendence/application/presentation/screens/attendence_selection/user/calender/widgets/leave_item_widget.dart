@@ -2,6 +2,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:intl/intl.dart';
 
@@ -12,41 +13,43 @@ class LeaveItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: lightColr,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  leave.title,
-                  style: textThinStyle1.copyWith(
-                    color: kwhite,
-                    fontSize: 14,
+    return Card(
+      elevation: 0,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    leave.title,
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(fontSize: 14.sp),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  leave.names.join(', '),
-                  style: textThinStyle1.copyWith(color: kgrey),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  _formatDate(leave),
-                  style: textThinStyle1.copyWith(color: kgrey),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    leave.names.join(', '),
+                    style: Theme.of(context).textTheme.displaySmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _formatDate(leave),
+                    style: Theme.of(context).textTheme.displaySmall,
+                  ),
+                ],
+              ),
             ),
-          ),
-          _buildAvatars(),
-        ],
+            _buildAvatars(),
+          ],
+        ),
       ),
     );
   }
@@ -69,11 +72,11 @@ class LeaveItemWidget extends StatelessWidget {
         children: leave.names
             .take(2)
             .map((name) => Positioned(
-                  left: leave.names.indexOf(name) * 24.0,
+                  left: leave.names.indexOf(name) * 15.0,
                   child: const CircleAvatar(
                     radius: 16,
                     backgroundColor: neonShade,
-                    backgroundImage: AssetImage(userProfileDummy),
+                    backgroundImage: AssetImage(personDemoImg),
                   ),
                 ))
             .toList(),

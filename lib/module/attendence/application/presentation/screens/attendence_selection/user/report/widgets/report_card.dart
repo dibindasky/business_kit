@@ -1,7 +1,8 @@
+import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../../../../../../utils/constants/colors.dart';
 
 class ReportCard extends StatelessWidget {
   final Color color;
@@ -23,42 +24,59 @@ class ReportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 144,
-      height: 116,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(8.0),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (icon != null)
-            Padding(
-              padding: const EdgeInsets.only(left: 14.0, bottom: 10),
-              child: Icon(
-                icon,
-                color: iconColor,
-              ),
+    return FadeInRight(
+      animate: true,
+      child: Container(
+        width: 200.w,
+        height: 90,
+        decoration: BoxDecoration(
+          color: icon != null ? color : knill,
+          border: icon == null ? Border.all() : null,
+          borderRadius: BorderRadius.circular(8.0),
+        ),
+        child: Column(
+          mainAxisAlignment:
+              icon != null ? MainAxisAlignment.end : MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                if (icon != null)
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Icon(
+                        icon,
+                        color: iconColor,
+                      ),
+                    ),
+                  ),
+                Center(
+                  child: Text(
+                    textAlign: TextAlign.center,
+                    title1,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: textColor),
+                  ),
+                ),
+                Center(
+                  child: Text(
+                    title2 ?? '',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: textColor, fontSize: 14.sp),
+                  ),
+                ),
+                kHeight20
+              ],
             ),
-          adjustWidth(10.h),
-          Center(
-            child: Text(
-              title1,
-              style: TextStyle(color: textColor),
-            ),
-          ),
-          Center(
-            child: Text(
-              title2 ?? '',
-              style: TextStyle(
-                color: textColor,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

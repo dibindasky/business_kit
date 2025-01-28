@@ -1,3 +1,4 @@
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,6 +19,7 @@ class AttendenceMsLeaveRequestsSearchBar extends StatelessWidget {
         style: Theme.of(context).textTheme.displaySmall,
         decoration: InputDecoration(
             border: InputBorder.none,
+            fillColor: knill,
             hintText: 'Search Employee',
             hintStyle: Theme.of(context).textTheme.displaySmall,
             suffixIcon: const Icon(
