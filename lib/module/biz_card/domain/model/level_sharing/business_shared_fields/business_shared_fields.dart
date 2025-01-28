@@ -23,20 +23,32 @@ class BusinessSharedFields {
   bool? logoStory;
 
   BusinessSharedFields({
-    this.businessCategory,
-    this.designation,
-    this.product,
-    this.businessAchievements,
-    this.businessSocialMedia,
-    this.branchOffices,
-    this.brochure,
-    this.businessLogo,
-    this.bankDetails,
-    this.logoStory,
+    this.businessCategory = false,
+    this.designation = true,
+    this.product = false,
+    this.businessAchievements = false,
+    this.businessSocialMedia = false,
+    this.branchOffices = false,
+    this.brochure = false,
+    this.businessLogo = false,
+    this.bankDetails = false,
+    this.logoStory = false,
   });
 
   factory BusinessSharedFields.fromJson(Map<String, dynamic> json) {
-    return _$BusinessSharedFieldsFromJson(json);
+    // return _$BusinessSharedFieldsFromJson(json);
+    return BusinessSharedFields(
+      businessCategory: (json['business_category'] as bool?) ?? false,
+      designation: (json['designation'] as bool?) ?? false,
+      product: (json['product'] as bool?) ?? false,
+      businessAchievements: (json['business_achievements'] as bool?) ?? false,
+      businessSocialMedia: (json['business_social_media'] as bool?) ?? false,
+      branchOffices: (json['branch_offices'] as bool?) ?? false,
+      brochure: (json['brochure'] as bool?) ?? false,
+      businessLogo: (json['business_logo'] as bool?) ?? false,
+      bankDetails: (json['bank_details'] as bool?) ?? false,
+      logoStory: (json['logo_story'] as bool?) ?? false,
+    );
   }
 
   Map<String, dynamic> toJson() => _$BusinessSharedFieldsToJson(this);

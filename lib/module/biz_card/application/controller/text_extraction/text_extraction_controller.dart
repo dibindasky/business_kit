@@ -57,12 +57,12 @@ class CardTextExtractionController extends GetxController {
           continueLoading.value = false;
           extractedDetails.value = success.extractedDetails!;
           extractedEmails.assignAll((extractedDetails.value.emails ?? []));
-          extractedPhoneNumbers.assignAll((extractedDetails.value.phoneNumbers
-                  ?.map((e) => e.removeAllWhitespace
-                      .replaceAll('+91', '')
-                      .substring(0, 10))
-                  .toList() ??
-              []));
+          extractedPhoneNumbers
+              .assignAll((extractedDetails.value.phoneNumbers?.map((e) {
+                    String ph = e.removeAllWhitespace.replaceAll('+91', '');
+                    return ph.substring(0, ph.length >= 10 ? 10 : ph.length);
+                  }).toList() ??
+                  []));
           extractedLocations.assignAll((extractedDetails.value.location ?? []));
           extractedNames
               .assignAll((success.extractedDetails?.unIdentifiedText ?? []));
@@ -104,10 +104,10 @@ class CardTextExtractionController extends GetxController {
               (extractedDetails.value.websites?.isNotEmpty ?? false)
                   ? extractedDetails.value.websites!.first
                   : '';
-                  continueLoading.value=false;
+          continueLoading.value = false;
           isLoading.value = false;
           if (fromVisitingCard) {
-            continueLoading.value=false;
+            continueLoading.value = false;
             isLoading.value = false;
             GoRouter.of(context).pushNamed(Routes.scanedDataFeilds);
           } else {
@@ -158,7 +158,7 @@ class CardTextExtractionController extends GetxController {
   void deleteImage() {
     if (pickedImageUrl.isNotEmpty) {
       pickedImageUrl.removeLast();
-      pickedImageUrl.isEmpty?continueLoading.value=false:null;
+      pickedImageUrl.isEmpty ? continueLoading.value = false : null;
     }
   }
 

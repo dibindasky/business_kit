@@ -101,7 +101,7 @@ class LevelSharingController extends GetxController {
     individualPersonalDetails.value = value;
   }
 
-  // get all Common shared fields
+  /// get all Common shared fields
   void fetchAllCommonSharedFields() async {
     log('fetch all common shared field');
     commonLevelSharingLoading.value = true;
@@ -127,7 +127,7 @@ class LevelSharingController extends GetxController {
     );
   }
 
-  // Method to  update the Common shared fields
+  /// Method to  update the Common shared fields
   void updateCommonSharedFields(
       {required UpdateCommonSharedFieldsModel updateCommonSharedFields,
       required BuildContext context}) async {
@@ -155,7 +155,7 @@ class LevelSharingController extends GetxController {
           SnackBar(
             content: Text(
               'Common shared fields updated successfully',
-              style: Theme.of(context).textTheme.displaySmall,
+              style: Theme.of(context).textTheme.displaySmall?.copyWith(color:kwhite),
             ),
             backgroundColor: neonShade,
           ),
@@ -168,7 +168,7 @@ class LevelSharingController extends GetxController {
     );
   }
 
-  // get all Individual shared fields
+  /// get all Individual shared fields
   void fetchIndividualSharedFields(
       {required IndividualSharedFieldsQueryParamsModel queryParameter}) async {
     individualLevelSharingLoading.value = true;
@@ -195,7 +195,7 @@ class LevelSharingController extends GetxController {
     );
   }
 
-  // Method for update the Individual shared fields
+  /// Method for update the Individual shared fields
   void updateIndividualSharedFields(
       {required IndividualSharedFieldsResponce updateIndividualSharedFields,
       required BuildContext context}) async {
@@ -225,7 +225,7 @@ class LevelSharingController extends GetxController {
           SnackBar(
             content: Text(
               'Individual shared fields updated successfully',
-              style: Theme.of(context).textTheme.displaySmall,
+              style: Theme.of(context).textTheme.displaySmall?.copyWith(color:kwhite),
             ),
             backgroundColor: neonShade,
           ),

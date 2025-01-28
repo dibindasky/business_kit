@@ -8,13 +8,13 @@ class SocketEndpoints {
 
   // [ Local base url for chat  ]
   static const taskChat =
-      'wss://9jdcxxr1-8001.inc1.devtunnels.ms/ws/task/{task_id}/';
+      'wss://9jdcxxr1-8000.inc1.devtunnels.ms/ws/task/{task_id}/';
   static const messageCount =
-      'wss://9jdcxxr1-8001.inc1.devtunnels.ms/ws/messages/tasks/';
+      'wss://9jdcxxr1-8000.inc1.devtunnels.ms/ws/messages/tasks/';
   static const taskDetail =
-      'wss://9jdcxxr1-8001.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
+      'wss://9jdcxxr1-8000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
   static const bizcardNotification =
-      'wss://9jdcxxr1-8001.inc1.devtunnels.ms/ws/messages/bizcards/';
+      'wss://9jdcxxr1-8000.inc1.devtunnels.ms/ws/messages/bizcards/';
 
   // ----------------------------------------------------------------------------
   // [ AWS base url for chat  ]

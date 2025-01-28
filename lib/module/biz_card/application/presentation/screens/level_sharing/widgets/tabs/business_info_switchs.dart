@@ -23,6 +23,7 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
         child: Obx(
       () => Column(
         children: [
+          // common switch
           widget.isCommonLevelSharing
               ? kempty
               : buildSwitch(
@@ -57,6 +58,7 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
                   Border.all(color: Theme.of(context).colorScheme.onPrimary),
                 ),
           adjustHieght(20.h),
+          // business category
           widget.isCommonLevelSharing
               ? buildSwitch(
                   "Business category",
@@ -109,6 +111,8 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
           //                   .copyWith(designation: value));
           //         }
           //       }),
+
+          // product
           widget.isCommonLevelSharing
               ? buildSwitch(
                   "Product",
@@ -134,6 +138,7 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
                             .copyWith(product: value));
                   }
                 }),
+          // Business achievements
           widget.isCommonLevelSharing
               ? buildSwitch(
                   "Business achievements",
@@ -160,6 +165,7 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
                             .copyWith(businessAchievements: value));
                   }
                 }),
+          // Business social medias
           widget.isCommonLevelSharing
               ? buildSwitch(
                   "Business social medias",
@@ -186,6 +192,7 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
                             .copyWith(businessSocialMedia: value));
                   }
                 }),
+          // branch offices
           widget.isCommonLevelSharing
               ? buildSwitch(
                   "Branch offices",
@@ -218,37 +225,40 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
                     }
                   },
                 ),
-          widget.isCommonLevelSharing
-              ? buildSwitch(
-                  "Brochure",
-                  levelSharingController.businessSharedFields.value.brochure ??
-                      false,
-                  (value) {
-                    levelSharingController.changeBusinessSharedFields(
-                        isCommonBusinessSharedField:
-                            widget.isCommonLevelSharing,
-                        commonBusinessSharedFields: levelSharingController
-                            .businessSharedFields.value
-                            .copyWith(brochure: value));
-                  },
-                )
-              : buildSwitch(
-                  "Brochure",
-                  levelSharingController
-                          .individualBusinessSharedFields.value.brochure ??
-                      false,
-                  (value) {
-                    if (levelSharingController
-                        .individualBusinessDetails.value) {
-                      levelSharingController.changeBusinessSharedFields(
-                          isCommonBusinessSharedField:
-                              widget.isCommonLevelSharing,
-                          individualBusinessSharedFields: levelSharingController
-                              .individualBusinessSharedFields.value
-                              .copyWith(brochure: value));
-                    }
-                  },
-                ),
+          // brochure
+          // widget.isCommonLevelSharing
+          //     ? buildSwitch(
+          //         "Brochure",
+          //         levelSharingController.businessSharedFields.value.brochure ??
+          //             false,
+          //         (value) {
+          //           levelSharingController.changeBusinessSharedFields(
+          //               isCommonBusinessSharedField:
+          //                   widget.isCommonLevelSharing,
+          //               commonBusinessSharedFields: levelSharingController
+          //                   .businessSharedFields.value
+          //                   .copyWith(brochure: value));
+          //         },
+          //       )
+          //     : buildSwitch(
+          //         "Brochure",
+          //         levelSharingController
+          //                 .individualBusinessSharedFields.value.brochure ??
+          //             false,
+          //         (value) {
+          //           if (levelSharingController
+          //               .individualBusinessDetails.value) {
+          //             levelSharingController.changeBusinessSharedFields(
+          //                 isCommonBusinessSharedField:
+          //                     widget.isCommonLevelSharing,
+          //                 individualBusinessSharedFields: levelSharingController
+          //                     .individualBusinessSharedFields.value
+          //                     .copyWith(brochure: value));
+          //           }
+          //         },
+          //       ),
+
+          // bank details
           widget.isCommonLevelSharing
               ? buildSwitch(
                   "Bank details",
@@ -268,13 +278,14 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
                       false, (value) {
                   if (levelSharingController.individualBusinessDetails.value) {
                     levelSharingController.changeBusinessSharedFields(
-                        isCommonBusinessSharedField:
-                            widget.isCommonLevelSharing,
-                        individualBusinessSharedFields: levelSharingController
-                            .individualBusinessSharedFields.value
-                            .copyWith(bankDetails: value));
+                      isCommonBusinessSharedField: widget.isCommonLevelSharing,
+                      individualBusinessSharedFields: levelSharingController
+                          .individualBusinessSharedFields.value
+                          .copyWith(bankDetails: value),
+                    );
                   }
                 }),
+          // business logo
           widget.isCommonLevelSharing
               ? buildSwitch(
                   "Business logo",
@@ -307,6 +318,7 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
                     }
                   },
                 ),
+          // logo story
           widget.isCommonLevelSharing
               ? buildSwitch(
                   "Logo story",
