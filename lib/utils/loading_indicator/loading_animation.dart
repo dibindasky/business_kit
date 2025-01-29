@@ -20,3 +20,41 @@ class LoadingAnimation extends StatelessWidget {
     );
   }
 }
+
+class LoadingAudioAnimation extends StatelessWidget {
+  const LoadingAudioAnimation({super.key, this.width = 0.2, this.colors});
+
+  final double? width;
+  final List<Color>? colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: SizedBox(
+        width: kwidth * width!,
+        child: LoadingIndicator(
+            indicatorType: Indicator.lineScalePulseOut,
+            colors: colors ?? [Theme.of(context).colorScheme.primary]),
+      ),
+    );
+  }
+}
+
+class LoadingTypingAnimation extends StatelessWidget {
+  const LoadingTypingAnimation({super.key, this.width = 0.2, this.colors});
+
+  final double? width;
+  final List<Color>? colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: SizedBox(
+        width: kwidth * width!,
+        child: LoadingIndicator(
+            indicatorType: Indicator.ballPulseSync,
+            colors: colors ?? [Theme.of(context).colorScheme.primary]),
+      ),
+    );
+  }
+}

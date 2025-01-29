@@ -192,11 +192,17 @@ class ChatListView extends StatelessWidget {
                           horizontal: 16, vertical: 8),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
-                        height: chatController.userTyping?.value.userId != null
+                        height: chatController.userTyping?.value.userId !=
+                                    null ||
+                                chatController.userRecording?.value.userId !=
+                                    null
                             ? 30
                             : 0,
                         child: SizedBox(
-                          child: chatController.userTyping?.value.userId != null
+                          child: chatController.userTyping?.value.userId !=
+                                      null ||
+                                  chatController.userRecording?.value.userId !=
+                                      null
                               ? Row(
                                   children: [
                                     SizedBox(
@@ -204,8 +210,14 @@ class ChatListView extends StatelessWidget {
                                       width: 30,
                                       child: NetworkImageWithLoader(
                                         chatController.userTyping?.value
-                                                .profilePicture ??
-                                            '',
+                                                    .profilePicture !=
+                                                null
+                                            ? (chatController.userTyping?.value
+                                                    .profilePicture ??
+                                                '')
+                                            : (chatController.userRecording
+                                                    ?.value.profilePicture ??
+                                                ''),
                                         errorWidget: CircleAvatar(
                                             radius: 16,
                                             backgroundColor: kblack,
@@ -225,10 +237,14 @@ class ChatListView extends StatelessWidget {
                                       ),
                                     ),
                                     kWidth10,
-                                    const SizedBox(
+                                    SizedBox(
                                         width: 30,
                                         height: 30,
-                                        child: LoadingAnimation())
+                                        child: chatController
+                                                    .userTyping?.value.userId !=
+                                                null
+                                            ? const LoadingTypingAnimation()
+                                            : const LoadingAudioAnimation())
                                   ],
                                 )
                               : null,

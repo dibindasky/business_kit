@@ -127,7 +127,7 @@ class ChatController extends GetxController {
   /// file download messages ids
   RxList<String> downloadingMessagesFilesId = <String>[].obs;
 
-  Debouncer debouncer = Debouncer(milliseconds: 300);
+  Debouncer debouncer = Debouncer(milliseconds: 500);
   Debouncer joinedAndLeftebouncer = Debouncer(
     milliseconds: 3000,
   );
@@ -154,6 +154,7 @@ class ChatController extends GetxController {
   Rx<AssignedToDetail>? leftUser = AssignedToDetail().obs;
 
   Rx<AssignedToDetail>? userTyping = AssignedToDetail().obs;
+  Rx<AssignedToDetail>? userRecording = AssignedToDetail().obs;
   // Define the AppPermissionStatus enum
 
   Map<String, DateTopMessage> dateRangeSetter = {};
@@ -750,9 +751,28 @@ class ChatController extends GetxController {
               .assignedToDetails
               ?.firstWhere((ids) => ids.userId == otherUserId);
           if (otheruserData != null) {
+            userRecording?.value = AssignedToDetail();
             userTyping?.value = otheruserData;
             debouncer.run(() {
               userTyping?.value = AssignedToDetail();
+            });
+          }
+        }
+        break;
+
+      case 'user_recording':
+        String otherUserId = (decodedMessage['user_id'] as String?) ?? '';
+        if (otherUserId != _uid) {
+          var otheruserData = Get.find<CreateTaskController>()
+              .singleTask
+              .value
+              .assignedToDetails
+              ?.firstWhere((ids) => ids.userId == otherUserId);
+          if (otheruserData != null) {
+            userTyping?.value = AssignedToDetail();
+            userRecording?.value = otheruserData;
+            debouncer.run(() {
+              userRecording?.value = AssignedToDetail();
             });
           }
         }
@@ -946,6 +966,12 @@ class ChatController extends GetxController {
   void messageTyping() {
     addMessageToChannel(
         data: {"message_type": "message_typing", "is_typing": true});
+  }
+
+  /// message recording
+  void messageRecording() {
+    addMessageToChannel(
+        data: {"message_type": "message_recording", "is_recording": true});
   }
 
   /// send text message
@@ -1440,8 +1466,12 @@ class ChatController extends GetxController {
   void startRecordTimer() {
     recordDuration.value = 0;
     recordDurationinMilliSeconds.value = 0;
+    messageRecording();
     recordTimer = Timer.periodic(const Duration(milliseconds: 1), (_) {
       recordDurationinMilliSeconds.value++;
+      if (recordDurationinMilliSeconds % 300 == 0) {
+        messageRecording();
+      }
       if ((recordDurationinMilliSeconds.value % 1000) == 0) {
         recordDuration.value++;
       }

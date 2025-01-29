@@ -31,7 +31,7 @@ class CustomTextFormField extends StatefulWidget {
   final double textSize;
   final double? padding;
   final List<TextInputFormatter>? inputFormatters;
-  final AutovalidateMode?autoValidateMode;
+  final AutovalidateMode? autoValidateMode;
   const CustomTextFormField(
       {Key? key,
       this.padding,
@@ -113,7 +113,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         controller: widget.controller,
         keyboardType: widget.inputType,
         decoration: InputDecoration(
-          alignLabelWithHint: true, 
+          alignLabelWithHint: true,
           counter: const SizedBox.shrink(),
           suffixIcon: widget.obscureText
               ? IconButton(
@@ -133,7 +133,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           // fillColor: textFieldFillColr,
           filled: true,
           hintText: widget.hintText,
-          labelText: widget.hintText != null ? null : widget.labelText,
+          labelText: widget.labelText,
           // labelStyle: custumText(
           //   colr: widget.clr ?? klightgrey,
           // ),
