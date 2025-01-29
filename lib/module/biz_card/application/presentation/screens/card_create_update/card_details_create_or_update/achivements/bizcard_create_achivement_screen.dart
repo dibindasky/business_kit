@@ -250,7 +250,7 @@ class _BizCardAchivementCreationAndUpdationState
                               isScrollControlled: true,
                               builder: (BuildContext context) {
                                 return DatePickingBottomSheet(
-                                  year: 0,
+                                  year: 200,
                                   last: 500,
                                   initialDate: DateTime.tryParse(
                                       personalController.achievementDate.text),
@@ -269,12 +269,12 @@ class _BizCardAchivementCreationAndUpdationState
                             child: Container(
                               padding:
                                   const EdgeInsets.only(left: 10, right: 12),
-                              height: 60,
+                              height: 50,
                               width: double.infinity,
                               decoration: BoxDecoration(
                                 // color: Theme.of(context).,
                                 border: Border.all(color: kgrey),
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(15),
                               ),
                               child: Row(
                                 children: [
@@ -328,15 +328,16 @@ class _BizCardAchivementCreationAndUpdationState
                           CustomTextFormField(
                             controller:
                                 personalController.achievementDescription,
-                            maxlegth: 300,
+                            maxlegth: 500,
                             onChanaged: (value) {
                               personalController.achievementDescriptionChange =
                                   value;
-                            },
+                            },                           
                             textCapitalization: TextCapitalization.sentences,
                             labelText: 'Description',
-                            maxLines: 8,
-                            inputType: TextInputType.name,
+                            maxLines: 6,
+                            hintText: 'Enter description (Max: 500 characters)',
+                            inputType: TextInputType.name, 
                             validate: Validate.notNull,
                           ),
                           adjustHieght(khieght * .02),

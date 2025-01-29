@@ -133,7 +133,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           // fillColor: textFieldFillColr,
           filled: true,
           hintText: widget.hintText,
-          labelText: widget.hintText != null ? null : widget.labelText,
+          labelText:  widget.labelText,
           // labelStyle: custumText(
           //   colr: widget.clr ?? klightgrey,
           // ),

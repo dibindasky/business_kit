@@ -312,22 +312,23 @@ showBranchDialoge(context, String? id, int? index) {
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                        '${id != null ? 'Update' : 'Enter'} Branch Office Details',
-                        style: Theme.of(context).textTheme.displayMedium),
-                    kHeight10,
-                    CustomTextFormField(
-                        labelText: 'Branch name',
-                        textCapitalization: TextCapitalization.words,
-                        controller:
-                            businessController.businessBranchOfficeName),
-                    kHeight10,
-                    Form(
-                      key: businessController.branchFormKey,
-                      child: CustomTextFormField(
+                child: Form(
+                  key: businessController.branchFormKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                          '${id != null ? 'Update' : 'Enter'} Branch Office Details',
+                          style: Theme.of(context).textTheme.displayMedium),
+                      kHeight10,
+                      CustomTextFormField(
+                          labelText: 'Branch name',
+                           validate: Validate.notNull, 
+                          textCapitalization: TextCapitalization.words,
+                          controller:
+                              businessController.businessBranchOfficeName),
+                      kHeight10,
+                      CustomTextFormField(
                           validate: Validate.notNull,
                           labelText: 'Branch Address',
                           maxLines: 4,
@@ -335,42 +336,42 @@ showBranchDialoge(context, String? id, int? index) {
                           textCapitalization: TextCapitalization.words,
                           controller:
                               businessController.businessBranchOfficesAddress),
-                    ),
-                    kHeight10,
-                    CustomTextFormField(     
-                        labelText: 'Contact Person',
-                        textCapitalization: TextCapitalization.words,
+                      kHeight10,
+                      CustomTextFormField(     
+                          labelText: 'Contact Person',
+                          textCapitalization: TextCapitalization.words,
+                          controller:
+                              businessController.businessBranchOfficesPersonName),
+                      kHeight10,
+                      CustomTextFormField(
+                        validate: Validate.ifValidnumber,
+                        maxlegth: 10,
+                        inputType: TextInputType.phone,
+                        labelText: 'Contact Number',
                         controller:
-                            businessController.businessBranchOfficesPersonName),
-                    kHeight10,
-                    CustomTextFormField(
-                      validate: Validate.phone,
-                      maxlegth: 10,
-                      inputType: TextInputType.phone,
-                      labelText: 'Contact Number',
-                      controller:
-                          businessController.businessBranchOfficesPersonNumber,
-                    ),
-                    kHeight10,
-                    Obx(
-                      () => businessController.branchLoading.value
-                          ? const LoadingAnimation()
-                          : EventButton(
-                              text: id != null ? 'Update' : 'Add',
-                              onTap: () {
-                                if (businessController
-                                    .branchFormKey.currentState!
-                                    .validate()) {
-                                  id == null
-                                      ? businessController.branchAdding(
-                                          context: context)
-                                      : businessController.branchUpdate(
-                                          context: context, index: index ?? 0);
-                                }
-                              },
-                            ),
-                    )
-                  ],
+                            businessController.businessBranchOfficesPersonNumber,
+                      ),
+                      kHeight10,
+                      Obx(
+                        () => businessController.branchLoading.value
+                            ? const LoadingAnimation()
+                            : EventButton(
+                                text: id != null ? 'Update' : 'Add',
+                                onTap: () {
+                                  if (businessController
+                                      .branchFormKey.currentState!
+                                      .validate()) {
+                                    id == null
+                                        ? businessController.branchAdding(
+                                            context: context)
+                                        : businessController.branchUpdate(
+                                            context: context, index: index ?? 0);
+                                  }
+                                },
+                              ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),

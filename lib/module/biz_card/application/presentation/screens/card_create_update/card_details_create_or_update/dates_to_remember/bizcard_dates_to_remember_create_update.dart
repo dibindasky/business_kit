@@ -125,8 +125,8 @@ class _BizcardDatesToRememberCreateUpdateScreenState
                   CustomTextFormField(
                     textCapitalization: TextCapitalization.sentences,
                     maxlegth: 250,
-                    maxLines: 7,
-                    labelText: 'Write your message here',
+                    maxLines: 6,
+                    labelText: 'Enter Message (Max: 500 characters)',
                     controller:
                         personalController.personalDatesToReminderMessage,
                   ),

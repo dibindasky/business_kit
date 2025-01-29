@@ -116,7 +116,7 @@ class ValidationTextField {
         break;
 
       case Validate.ifsc:
-        if (value != '' && !isValidIFSC(value!)) {
+        if ( !isValidIFSC(value!)) {
           return 'Enter valid IFSC code';
         }
         break;

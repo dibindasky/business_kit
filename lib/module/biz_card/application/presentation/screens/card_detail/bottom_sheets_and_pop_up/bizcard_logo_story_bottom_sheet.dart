@@ -69,7 +69,7 @@ class _BizcardLogoStoryViewBottomSheetState
                 ),
                 Tab(
                   child: Text(
-                    'Compnay Story',
+                    'Company Story',
                     style: Theme.of(context).textTheme.displaySmall,
                   ),
                 ),

@@ -60,7 +60,7 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                   ),
                 ),
                 kWidth10,
-                Text('Make a Bizkit Card',
+                Text('Make A Bizkit Card',
                     style: Theme.of(context).textTheme.displayMedium)
               ],
             ),

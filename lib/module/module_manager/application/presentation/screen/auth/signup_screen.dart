@@ -4,6 +4,7 @@ import 'package:bizkit/module/module_manager/application/controller/internet_con
 import 'package:bizkit/module/module_manager/domain/model/auth/auth_postmodel/auth_postmodel.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
@@ -70,6 +71,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                     onTapOutside: () {
                       FocusScope.of(context).unfocus();
                     },
+                    inputFormatters: [AlphabeticInputFormatter()],
                     controller: nameController,
                     validate: Validate.notNull,
                     textCapitalization: TextCapitalization.words,
@@ -133,7 +135,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                     },
                     obscureText: showPassword != 1,
                     validate: Validate.password,
-                    labelText: 'password',
+                    labelText: 'Password', 
                     onTapOutside: () {
                       FocusScope.of(context).unfocus();
                     },
@@ -154,7 +156,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                   CustomTextFormField(
                     obscureText: showPassword != 2,
                     validate: Validate.rePassword,
-                    labelText: 'confirm password',
+                    labelText: 'Confirm Password',
                     onTap: () {
                       setState(() {
                         tapOnPassword = true;
@@ -180,11 +182,14 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                   ),
                   adjustHieght(khieght * .01),
                   InkWell(
-                    onTap: () => GoRouter.of(context).pop(),
+                    onTap: () {
+                      FocusScope.of(context).unfocus();
+                      GoRouter.of(context).pop();
+                    },
                     child: Center(
                       child: Text.rich(
                         TextSpan(
-                          text: 'Already have an account? ',
+                          text: 'Already have an account? ', 
                           style: Theme.of(context)
                               .textTheme
                               .titleMedium
