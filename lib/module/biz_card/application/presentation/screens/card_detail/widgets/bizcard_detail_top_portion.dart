@@ -80,115 +80,115 @@ class BizcardDetailTopPotion extends StatelessWidget {
                           Text('Card',
                               style: Theme.of(context).textTheme.bodyMedium),
                           const Spacer(),
-                          cardController.defaultBizcardId.value ==
-                                  cardController.bizcardId.value
-                              ? const SizedBox()
-                              : accessController.userRole.value == 'user'
-                                  ? Obx(
-                                      () => cardController.isLoading.value
-                                          ? kempty
-                                          : PopupMenuButton<String>(
-                                              icon: CircleAvatar(
-                                                backgroundColor: Theme.of(
-                                                        context)
-                                                    .scaffoldBackgroundColor,
-                                                child: Icon(
-                                                  Icons.more_vert,
-                                                  size: 18.sp,
-                                                ),
+                          Obx(
+                            () => cardController.defaultBizcardId.value ==
+                                    cardController.bizcardDetail.value.bizcardId
+                                ? const SizedBox()
+                                : accessController.userRole.value == 'user'
+                                    ? cardController.isLoading.value
+                                        ? kempty
+                                        : PopupMenuButton<String>(
+                                            icon: CircleAvatar(
+                                              backgroundColor: Theme.of(context)
+                                                  .scaffoldBackgroundColor,
+                                              child: Icon(
+                                                Icons.more_vert,
+                                                size: 18.sp,
                                               ),
-                                              onSelected: (value) {},
-                                              itemBuilder: (context) {
-                                                List<PopupMenuEntry<String>>
-                                                    items = [];
-                                                items.add(
-                                                  PopupMenuItem(
+                                            ),
+                                            onSelected: (value) {},
+                                            itemBuilder: (context) {
+                                              List<PopupMenuEntry<String>>
+                                                  items = [];
+                                              items.add(
+                                                PopupMenuItem(
+                                                  onTap: () {
+                                                    showConfirmationDialog(
+                                                      title:
+                                                          'Set Default Confirmation',
+                                                      actionButton: 'Default',
+                                                      heading:
+                                                          'Are you sure you want to set as default card',
+                                                      context,
+                                                      onPressed: () {
+                                                        cardController.setDefaultCard(
+                                                            context: context,
+                                                            cardId: cardController
+                                                                    .bizcardDetail
+                                                                    .value
+                                                                    .bizcardId ??
+                                                                '');
+                                                      },
+                                                    );
+                                                  },
+                                                  value: 'Default',
+                                                  child: const Text(
+                                                      'Set as default'),
+                                                ),
+                                              );
+                                              items.addAll([
+                                                PopupMenuItem(
                                                     onTap: () {
                                                       showConfirmationDialog(
                                                         title:
-                                                            'Set Default Confirmation',
-                                                        actionButton: 'Default',
+                                                            'Archive Confirmation',
+                                                        actionButton: 'Archive',
                                                         heading:
-                                                            'Are you sure you want to set as default card',
+                                                            'Are you sure you want to archive your card?',
                                                         context,
                                                         onPressed: () {
-                                                          cardController.setDefaultCard(
-                                                              context: context,
-                                                              cardId: cardController
-                                                                      .bizcardDetail
-                                                                      .value
-                                                                      .bizcardId ??
-                                                                  '');
+                                                          cardController
+                                                              .archiveACard(
+                                                                  context:
+                                                                      context,
+                                                                  cardArchive:
+                                                                      CardArchiveModel(
+                                                                    bizcardId: cardController
+                                                                            .bizcardDetail
+                                                                            .value
+                                                                            .bizcardId ??
+                                                                        '',
+                                                                    isArchived:
+                                                                        true,
+                                                                  ));
                                                         },
                                                       );
                                                     },
-                                                    value: 'Default',
-                                                    child: const Text(
-                                                        'Set as default'),
-                                                  ),
-                                                );
-                                                items.addAll([
-                                                  PopupMenuItem(
-                                                      onTap: () {
+                                                    value: 'Archive',
+                                                    child:
+                                                        const Text('Archive')),
+                                                PopupMenuItem(
+                                                    onTap: () =>
                                                         showConfirmationDialog(
                                                           title:
-                                                              'Archive Confirmation',
-                                                          actionButton:
-                                                              'Archive',
+                                                              'Delete Confirmation',
                                                           heading:
-                                                              'Are you sure you want to archive your card?',
+                                                              'Are you sure you want to delete your card?',
                                                           context,
                                                           onPressed: () {
                                                             cardController
-                                                                .archiveACard(
+                                                                .deleteACard(
                                                                     context:
                                                                         context,
-                                                                    cardArchive:
-                                                                        CardArchiveModel(
+                                                                    cardDelete:
+                                                                        CardDeleteModel(
                                                                       bizcardId:
                                                                           cardController.bizcardDetail.value.bizcardId ??
                                                                               '',
-                                                                      isArchived:
+                                                                      isDisabled:
                                                                           true,
                                                                     ));
                                                           },
-                                                        );
-                                                      },
-                                                      value: 'Archive',
-                                                      child: const Text(
-                                                          'Archive')),
-                                                  PopupMenuItem(
-                                                      onTap: () =>
-                                                          showConfirmationDialog(
-                                                            title:
-                                                                'Delete Confirmation',
-                                                            heading:
-                                                                'Are you sure you want to delete your card?',
-                                                            context,
-                                                            onPressed: () {
-                                                              cardController
-                                                                  .deleteACard(
-                                                                      context:
-                                                                          context,
-                                                                      cardDelete:
-                                                                          CardDeleteModel(
-                                                                        bizcardId:
-                                                                            cardController.bizcardDetail.value.bizcardId ??
-                                                                                '',
-                                                                        isDisabled:
-                                                                            true,
-                                                                      ));
-                                                            },
-                                                          ),
-                                                      value: 'Delete Card',
-                                                      child: const Text(
-                                                          'Delete Card')),
-                                                ]);
-                                                return items;
-                                              },
-                                            ),
-                                    )
-                                  : const SizedBox(),
+                                                        ),
+                                                    value: 'Delete Card',
+                                                    child: const Text(
+                                                        'Delete Card')),
+                                              ]);
+                                              return items;
+                                            },
+                                          )
+                                    : const SizedBox(),
+                          ),
                           kWidth10,
                         ],
                       )

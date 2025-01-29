@@ -76,163 +76,127 @@ class _ConnectionRequestsTabState extends State<ConnectionRequestsTab> {
                     mainAxisSpacing: 10),
                 itemCount: connectionController.filterdConnectionRequest.length,
                 itemBuilder: (context, index) {
-                  return InkWell(
-                    onTap: () {},
-                    child: Card(
-                      elevation: 0,
-                      child: Column(children: [
-                        // image profile
-                        adjustHieght(10.h),
-                        CircleAvatar(
-                          radius: kwidth * 0.08,
-                          child: (connectionController
-                                      .filterdConnectionRequest[index]
-                                      .fromUserProfilePicture
-                                      ?.isNotEmpty ??
-                                  false)
-                              ? NetworkImageWithLoader(
-                                  connectionController
-                                          .filterdConnectionRequest[index]
-                                          .fromUserProfilePicture ??
-                                      userProfileDummy,
-                                  radius: 50,
-                                )
-                              : Image.asset(userProfileDummy),
-                        ),
-                        // CircleAvatar(
-                        //   radius: kwidth * 0.08,
-                        //   // backgroundImage: MemoryImage(
-                        //   //   base64.decode(
-                        //   //       imageTestingBase64.startsWith('data')
-                        //   //           ? imageTestingBase64.substring(22)
-                        //   //           : imageTestingBase64),
-                        //   // ),
-                        //   backgroundImage:
-                        //       const AssetImage(userProfileDummy),
-                        //   backgroundColor: smallBigGrey,
-                        // ),
-                        adjustHieght(10),
-                        Text(
-                          connectionController.filterdConnectionRequest[index]
-                                  .fromUserName ??
-                              'Name',
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ),
-                        Text(
-                          connectionController.filterdConnectionRequest[index]
-                                  .fromUserDesignation ??
-                              'Designation',
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(fontSize: 10),
-                        ),
-                        adjustHieght(10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            // cancel request
-                            InkWell(
+                  return Card(
+                    elevation: 0,
+                    child: Column(children: [
+                      // image profile
+                      adjustHieght(10.h),
+                      CircleAvatar(
+                        radius: kwidth * 0.08,
+                        child: (connectionController
+                                    .filterdConnectionRequest[index]
+                                    .fromUserProfilePicture
+                                    ?.isNotEmpty ??
+                                false)
+                            ? NetworkImageWithLoader(
+                                connectionController
+                                        .filterdConnectionRequest[index]
+                                        .fromUserProfilePicture ??
+                                    userProfileDummy,
+                                radius: 50,
+                              )
+                            : Image.asset(userProfileDummy),
+                      ),
+                      // CircleAvatar(
+                      //   radius: kwidth * 0.08,
+                      //   // backgroundImage: MemoryImage(
+                      //   //   base64.decode(
+                      //   //       imageTestingBase64.startsWith('data')
+                      //   //           ? imageTestingBase64.substring(22)
+                      //   //           : imageTestingBase64),
+                      //   // ),
+                      //   backgroundImage:
+                      //       const AssetImage(userProfileDummy),
+                      //   backgroundColor: smallBigGrey,
+                      // ),
+                      adjustHieght(10),
+                      Text(
+                        connectionController
+                                .filterdConnectionRequest[index].fromUserName ??
+                            'Name',
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.displaySmall,
+                      ),
+                      Text(
+                        connectionController.filterdConnectionRequest[index]
+                                .fromUserDesignation ??
+                            'Designation',
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 10),
+                      ),
+                      adjustHieght(10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          // cancel request
+                          InkWell(
+                            onTap: () {
+                              if (internetConnectinController
+                                  .isConnectedToInternet.value) {
+                                showConfirmationDialog(
+                                  title: "Connection Request",
+                                  context,
+                                  heading:
+                                      'Are you sure do you want to reject this connection request',
+                                  actionButton: 'Reject',
+                                  onPressed: () {
+                                    connectionController
+                                        .connectionRequestAcceptOrReject(
+                                            context: context,
+                                            acceptOrReject:
+                                                AcceptOrRejectConnectionRequest(
+                                                    connectionId:
+                                                        connectionController
+                                                                .filterdConnectionRequest[
+                                                                    index]
+                                                                .id ??
+                                                            '',
+                                                    status: 'rejected'));
+                                  },
+                                );
+                              } else {
+                                showCustomToast(
+                                    message:
+                                        'You must be online to rejected this connection request. Please check your internet connection.',
+                                    backgroundColor: kred);
+                              }
+                            },
+                            child: const Padding(
+                              padding: EdgeInsets.all(1),
+                              child: CircleAvatar(
+                                  backgroundColor: kblack,
+                                  child: Icon(
+                                    Icons.close,
+                                    color: kwhite,
+                                  )),
+                            ),
+                          ),
+                          // accept request
+                          InkWell(
                               onTap: () {
                                 if (internetConnectinController
                                     .isConnectedToInternet.value) {
-                                  showConfirmationDialog(
-                                    title: "Connection Request",
-                                    context,
-                                    heading:
-                                        'Are you sure do you want to reject this connection request',
-                                    actionButton: 'Reject',
-                                    onPressed: () {
-                                      connectionController
-                                          .connectionRequestAcceptOrReject(
-                                              context: context,
-                                              acceptOrReject:
-                                                  AcceptOrRejectConnectionRequest(
-                                                      connectionId:
-                                                          connectionController
-                                                                  .filterdConnectionRequest[
-                                                                      index]
-                                                                  .id ??
-                                                              '',
-                                                      status: 'rejected'));
-                                      Navigator.pop(context);
-                                      Navigator.pop(context);
-                                    },
-                                  );
+                                  showConnectionAcceptDialog(
+                                      context,
+                                      accessController,
+                                      levelSharingController,
+                                      connectionController,
+                                      index);
                                 } else {
                                   showCustomToast(
                                       message:
-                                          'You must be online to rejected this connection request. Please check your internet connection.',
+                                          'You must be online to accept this connection request. Please check your internet connection.',
                                       backgroundColor: kred);
                                 }
-
-                                // showDialog(
-                                //   context: context,
-                                //   builder: (context) => AlertDialog(
-                                //       title: Text(
-                                //         'Reject Connection Request',
-                                //         style: Theme.of(context)
-                                //             .textTheme
-                                //             .displayMedium,
-                                //       ),
-                                //       actions: [
-                                //         OutlinedButton(
-                                //             onPressed: () {
-                                //               Navigator.pop(context);
-                                //             },
-                                //             child: Text(
-                                //               'Cancel',
-                                //               style: Theme.of(context)
-                                //                   .textTheme
-                                //                   .displaySmall,
-                                //             )),
-                                //         OutlinedButton(
-                                //             onPressed: () {},
-                                //             child: Text(
-                                //               'Reject',
-                                //               style: Theme.of(context)
-                                //                   .textTheme
-                                //                   .displaySmall,
-                                //             ))
-                                //       ]),
-                                // );
                               },
-                              child: const Padding(
-                                padding: EdgeInsets.all(1),
-                                child: CircleAvatar(
-                                    backgroundColor: kblack,
-                                    child: Icon(
-                                      Icons.close,
-                                      color: kwhite,
-                                    )),
-                              ),
-                            ),
-                            // accept request
-                            InkWell(
-                                onTap: () {
-                                  if (internetConnectinController
-                                      .isConnectedToInternet.value) {
-                                    showConnectionAcceptDialog(
-                                        context,
-                                        accessController,
-                                        levelSharingController,
-                                        connectionController,
-                                        index);
-                                  } else {
-                                    showCustomToast(
-                                        message:
-                                            'You must be online to accept this connection request. Please check your internet connection.',
-                                        backgroundColor: kred);
-                                  }
-                                },
-                                child: const CircleAvatar(
-                                    child: Icon(Icons.check, color: kwhite))),
-                          ],
-                        )
-                      ]),
-                    ),
+                              child: const CircleAvatar(
+                                  child: Icon(Icons.check, color: kwhite))),
+                        ],
+                      )
+                    ]),
                   );
                 },
               );

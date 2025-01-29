@@ -10,6 +10,7 @@ class PagviewAnimateBuilder extends StatefulWidget {
       required this.pageController,
       required this.pageValue,
       required this.child,
+      this.milliSecondDuration = 700,
       required this.pageCount,
       required this.onpageCallBack,
       this.offAnimation = false})
@@ -20,6 +21,7 @@ class PagviewAnimateBuilder extends StatefulWidget {
   final int pageCount;
   final OnPageCallBack onpageCallBack;
   final bool offAnimation;
+  final int milliSecondDuration;
 
   @override
   PagviewAnimateBuilderState createState() => PagviewAnimateBuilderState();
@@ -34,7 +36,7 @@ class PagviewAnimateBuilderState extends State<PagviewAnimateBuilder> {
     super.initState();
     // Auto-scroll every 3 seconds
     if (!widget.offAnimation) {
-      _timer = Timer.periodic(const Duration(seconds: 5), (timer) {
+      _timer = Timer.periodic(const Duration(seconds: 7), (timer) {
         if (widget.offAnimation) return;
         if (widget.pageCount == 1) return;
         if (widget.pageController.page == widget.pageCount - 1 ||
@@ -43,12 +45,12 @@ class PagviewAnimateBuilderState extends State<PagviewAnimateBuilder> {
         }
         if (next) {
           widget.pageController.nextPage(
-            duration: const Duration(milliseconds: 500),
+            duration: Duration(milliseconds: widget.milliSecondDuration),
             curve: Curves.easeInOut,
           );
         } else {
           widget.pageController.previousPage(
-            duration: const Duration(milliseconds: 500),
+            duration: Duration(milliseconds: widget.milliSecondDuration),
             curve: Curves.easeInOut,
           );
         }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
+import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/attachments_chat_dialog.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -66,7 +67,9 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                     });
                   },
                   controller: controller.controller,
-                  onChanged: onChanged,
+                  onChanged: (value) {
+                    onChanged(value, context);
+                  },
                   textInputAction: TextInputAction.newline,
                   maxLines: maxLines == 1 ? null : maxLines,
                   style: textStyle1.copyWith(color: kblack),
@@ -166,8 +169,34 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
     );
   }
 
-  void onChanged(String value) {
+  void onChanged(String value, BuildContext context) async {
+    final taskController = Get.find<CreateTaskController>();
     Get.find<ChatController>().messageTyping();
+    if (value.isNotEmpty && value[value.length] == '@') {
+      final RenderBox button = context.findRenderObject() as RenderBox;
+      // Get the size and position of the button
+      final Size buttonSize = button.size;
+      final Offset buttonPosition = button.localToGlobal(Offset.zero);
+
+      // Show the menu at the calculated position
+      final selectedValue = await showMenu(
+          context: context,
+          position: RelativeRect.fromLTRB(
+            buttonPosition.dx, // Left
+            buttonPosition.dy - 10, // Top (above the button)
+            buttonPosition.dx + buttonSize.width, // Right
+            buttonPosition.dy, // Bottom (align with the top of the button)
+          ),
+          items: List.generate(
+              taskController.singleTask.value.assignedToDetails?.length ?? 0,
+              (index) {
+            final item =
+                taskController.singleTask.value.assignedToDetails![index];
+            return PopupMenuItem(
+              child: Text(item.name ?? ''),
+            );
+          }));
+    }
     if (value == '') {
       setState(() {
         maxLines = 1;

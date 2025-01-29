@@ -205,14 +205,14 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
                                             ?.copyWith(fontSize: 12),
                                       ),
                                       adjustHieght(7.h),
-                                      Text(
-                                        'click to get more information',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(color: kGreyNormal),
-                                      ),
-                                      adjustHieght(10),
+                                      // Text(
+                                      //   'click to get more information',
+                                      //   style: Theme.of(context)
+                                      //       .textTheme
+                                      //       .displaySmall
+                                      //       ?.copyWith(color: kGreyNormal),
+                                      // ),
+                                      // adjustHieght(10),
                                     ],
                                   ),
                                 ),
