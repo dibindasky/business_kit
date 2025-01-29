@@ -263,7 +263,7 @@ class _CardUpdateLogoStoryDetailsState
                 labelText: 'Logo Story',
                 textCapitalization: TextCapitalization.sentences,
                 hintText:
-                    "Your logo has been made with so much of thoughts and is designed to inspire. I'm sure that there is a story/ deep meaning behind your logo. This is one of the few places where you can impress the receiver of your card about the foundation of your logo",
+                    "Your logo has been made with so much of thoughts and is designed to inspire. I'm sure that there is a story/ deep meaning behind your logo. This is one of the few places where you can impress the receiver of your card about the foundation of your logo.\n\nEnter Logo Story (Max: 500 characters)",
               ),
             ),
             adjustHieght(khieght * .04),

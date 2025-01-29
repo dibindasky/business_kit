@@ -85,12 +85,15 @@ class BusinessCard extends StatelessWidget {
                             width: 30,
                           ),
                           adjustHieght(3.h),
-                          Text(
-                            'Manage',
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(fontSize: 11),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              'Manage',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 11),
+                            ),
                           )
                         ],
                       ),

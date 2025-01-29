@@ -45,13 +45,13 @@ class RemindersTabs extends StatelessWidget {
             ),
             Tab(
               child: Text(
-                'All reminders',
+                'Upcoming',
                 style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
-            Tab(
+             Tab(
               child: Text(
-                'Upcoming',
+                'All reminders',
                 style: Theme.of(context).textTheme.displaySmall,
               ),
             ),

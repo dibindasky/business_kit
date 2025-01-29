@@ -310,7 +310,7 @@ class BusinesDetailsController extends GetxController {
         socialMediaLoading.value = false;
         cardController.cardDetail(
             cardId: cardController.bizcardDetail.value.bizcardId ?? '');
-        GoRouter.of(context).pop();
+        // GoRouter.of(context).pop();
         showCustomToast(message: 'Social Media Added Successfully');
       },
     );
@@ -336,7 +336,7 @@ class BusinesDetailsController extends GetxController {
         socialMediaLoading.value = false;
         cardCntroller.cardDetail(
             cardId: cardCntroller.bizcardDetail.value.bizcardId ?? '');
-        GoRouter.of(context).pop();
+        // GoRouter.of(context).pop();
         showCustomToast(message: 'Social Media Updated Successfully');
       },
     );
@@ -362,7 +362,7 @@ class BusinesDetailsController extends GetxController {
         cardController.cardDetail(
             cardId: cardController.bizcardDetail.value.bizcardId ?? '');
         if (fromInner) {
-          GoRouter.of(context).pop();
+          // GoRouter.of(context).pop();
         }
         showCustomToast(message: 'Social Media Deleted Successfully');
       },

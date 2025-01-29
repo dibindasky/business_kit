@@ -26,7 +26,7 @@ class AttendenceAppBar extends StatelessWidget {
           child: Row(
             children: [
               Text(
-                "Hello ${authController.userName.value}",
+                "Hello, ${authController.userName.value}",
                 style: Theme.of(context)
                     .textTheme
                     .displaySmall

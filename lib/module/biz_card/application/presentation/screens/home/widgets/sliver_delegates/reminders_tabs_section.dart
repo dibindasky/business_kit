@@ -130,8 +130,8 @@ class RemindersTabsSectionSliverHeaderDelegate
                     controller: tabController,
                     children: const [
                       HistoryRemindersTab(),
-                      AllRemindersTab(),
                       UpcomingRemindersTab(),
+                      AllRemindersTab(), 
                     ],
                   ),
                   Align(
