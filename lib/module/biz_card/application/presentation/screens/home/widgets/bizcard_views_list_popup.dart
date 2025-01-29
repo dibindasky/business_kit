@@ -83,7 +83,8 @@ class BizCardViewsListPopUp extends StatelessWidget {
                             ?.copyWith(fontSize: 13),
                       ),
                       trailing: Text(
-                        DateTimeFormater.getDDMMHHMMformat(data.viewdTime),
+
+                        DateTimeFormater.timeAgoString(data.viewdTime,uts: false),
                         style: Theme.of(context)
                             .textTheme
                             .titleSmall

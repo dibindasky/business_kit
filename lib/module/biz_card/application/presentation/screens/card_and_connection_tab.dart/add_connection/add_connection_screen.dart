@@ -163,8 +163,8 @@ class AddConnectionScreen extends StatelessWidget {
                                                           .bizkitUsers.length %
                                                       2 ==
                                                   0)
-                                              ? 1
-                                              : 2
+                                              ? 2
+                                              : 3
                                           : 0),
                             ),
                           ),
