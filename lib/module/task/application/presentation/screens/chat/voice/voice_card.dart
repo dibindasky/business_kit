@@ -29,7 +29,7 @@ class _VoiceMessageCardState extends State<VoiceMessageCard> {
   bool isPlaying = false;
   double sliderValue = 0.0;
   double totalDuration = 1.0;
-  late VoiceMessage message;
+  VoiceMessage message = VoiceMessage();
 
   @override
   void initState() {

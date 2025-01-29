@@ -4,6 +4,7 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/validators/validation_textfield.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class AutocompleteTextField extends StatefulWidget {
   final String label;
@@ -28,7 +29,8 @@ class AutocompleteTextField extends StatefulWidget {
   final List<String>? autocompleteItems;
   final Validate validate;
   final TextCapitalization textCapitalization;
-  final AutovalidateMode?autoValidateMode;
+  final AutovalidateMode? autoValidateMode;
+  final List<TextInputFormatter>? inputFormatters;
 
   const AutocompleteTextField({
     this.autoValidateMode,
@@ -55,6 +57,7 @@ class AutocompleteTextField extends StatefulWidget {
     this.focusNode,
     this.autocompleteItems,
     this.hintText,
+    this.inputFormatters,
   }) : super(key: key);
 
   @override
@@ -100,17 +103,20 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.only(top: 5, bottom: 5),
       child: Column(
         children: [
-          InkWell(
-            onTap: () {
+          GestureDetector(
+            onTapDown: (details) {
               if ((widget.autocompleteItems != null &&
                       widget.autocompleteItems!.isNotEmpty) ||
                   widget.showDropdown) {
                 if (!widget.enabled && isDropdownVisible) {
                   setState(() {
                     isDropdownVisible = !isDropdownVisible;
+                    // if (isDropdownVisible) {
+                    //   showPopUpMenue(context, details);
+                    // }
                   });
                 } else {
                   setState(() {
@@ -118,6 +124,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
                     if (!widget.enabled) {
                       filteredAutocompleteItems = widget.autocompleteItems!;
                     }
+                    // showPopUpMenue(context, details);
                   });
                 }
               }
@@ -126,6 +133,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
               }
             },
             child: TextFormField(
+                inputFormatters: widget.inputFormatters,
                 autovalidateMode: widget.autoValidateMode,
                 // buildCounter: (context, {int currentLength,bool isFocused,int? maxLength}) =>SizedBox.shrink() ,
                 textCapitalization: widget.textCapitalization,
@@ -193,7 +201,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
                                 icon: const CircleAvatar(
                                   radius: 10,
                                   child: Icon(
-                                    Icons.clear_rounded,
+                                    Icons.keyboard_arrow_up_outlined,
                                     size: 15,
                                   ),
                                 ),
@@ -214,7 +222,15 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
           if (isDropdownVisible && filteredAutocompleteItems.isNotEmpty)
             AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              padding: const EdgeInsets.only(
+                  left: 10, right: 10, bottom: 10, top: 5),
+              margin: const EdgeInsets.only(bottom: 5),
+              decoration: BoxDecoration(
+                  borderRadius: kBorderRadius10,
+                  border: const Border(
+                      bottom: BorderSide(color: kblack, width: 0.1),
+                      left: BorderSide(color: kblack, width: 0.1),
+                      right: BorderSide(color: kblack, width: 0.1))),
               child: ListView.separated(
                 separatorBuilder: (context, index) => const Divider(
                   color: kGreyNormal,
@@ -225,27 +241,25 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: filteredAutocompleteItems.length,
                 itemBuilder: (context, index) {
-                  return SizedBox(
-                    height: 35,
-                    child: Center(
-                      child: ListTile(
-                        title: Text(filteredAutocompleteItems[index],
-                            style: Theme.of(context).textTheme.displaySmall),
-                        onTap: () {
-                          setState(() {
-                            widget.controller?.text =
-                                filteredAutocompleteItems[index];
-                            filteredAutocompleteItems = [];
-                            if (widget.enabled) {
-                              myFocusNode.requestFocus();
-                            }
-                          });
-                          if (widget.onDropDownSelection != null) {
-                            widget
-                                .onDropDownSelection!(widget.controller!.text);
-                          }
-                        },
-                      ),
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        widget.controller?.text =
+                            filteredAutocompleteItems[index];
+                        filteredAutocompleteItems = [];
+                        if (widget.enabled) {
+                          myFocusNode.requestFocus();
+                        }
+                      });
+                      if (widget.onDropDownSelection != null) {
+                        widget.onDropDownSelection!(widget.controller!.text);
+                      }
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5, vertical: 3),
+                      child: Text(filteredAutocompleteItems[index],
+                          style: Theme.of(context).textTheme.displaySmall),
                     ),
                   );
                 },
@@ -255,4 +269,26 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
       ),
     );
   }
+
+  // showPopUpMenue(context, TapDownDetails details) async {
+  //   // Get the position of the tapped widget
+  //   final RenderBox renderBox = context.findRenderObject() as RenderBox;
+  //   final Offset offset = renderBox.localToGlobal(details.globalPosition);
+
+  //   // Show the menu at the position of the tap
+  //   final result = await showMenu<String>(
+  //       context: context,
+  //       position: RelativeRect.fromLTRB(
+  //         offset.dx, // Left
+  //         offset.dy, // Top
+  //         MediaQuery.of(context).size.width - offset.dx, // Right
+  //         MediaQuery.of(context).size.height - offset.dy,
+  //       ), // Bottom
+  //       items: List.generate(filteredAutocompleteItems.length, (index) {
+  //         return PopupMenuItem<String>(
+  //           value: filteredAutocompleteItems[index],
+  //           child: Text(filteredAutocompleteItems[index]),
+  //         );
+  //       }));
+  // }
 }
