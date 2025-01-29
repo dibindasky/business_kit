@@ -4,6 +4,7 @@ import 'package:bizkit/module/biz_card/application/controller/text_extraction/te
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/widgets/skip_or_continue_button.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:bizkit/utils/text_field/auto_fill_text_field.dart';
@@ -165,6 +166,7 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                             AutocompleteTextField(
                               validate: Validate.notNull,
                               label: 'Name *',
+                              inputFormatters: [AlphabeticInputFormatter()],
                               controller: cardController.nameController,
                               inputType: TextInputType.text,
                               textCapitalization: TextCapitalization.words,
