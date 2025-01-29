@@ -102,6 +102,23 @@ class AllRemindersTab extends StatelessWidget {
                         padding: const EdgeInsets.all(20.0),
                         child: Column(
                           children: [
+                            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  DateTimeFormater.formatTimeAMPMDate(
+                                      allReminder.reminderDate ?? ''),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 10),
+                                ),
+                                Text(allReminder.ownerName??'',style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(fontSize: 10),)
+                              ],
+                            ),
+                            kHeight10,
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -118,7 +135,7 @@ class AllRemindersTab extends StatelessWidget {
                                   ],
                                 ),
                                 CircleAvatar(
-                                  radius: 20,
+                                  radius: 15 ,
                                   child: allReminder.profilePicture != null
                                       ? NetworkImageWithLoader(
                                           allReminder.profilePicture ??
@@ -130,24 +147,18 @@ class AllRemindersTab extends StatelessWidget {
                               ],
                             ),
                             adjustHieght(10.h),
-                            Text(
-                              allReminder.description ?? '',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 10, color: kGreyNormal),
+                            Row(
+                              children: [
+
+                                Text(
+                                  allReminder.description ?? '',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 10, color: kGreyNormal),
+                                ),
+                              ],
                             ),
-                            Align(
-                              alignment: Alignment.bottomRight,
-                              child: Text(
-                                DateTimeFormater.formatTimeAMPMDate(
-                                    allReminder.reminderDate ?? ''),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 10),
-                              ),
-                            )
                           ],
                         ),
                       ),

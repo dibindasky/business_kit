@@ -34,7 +34,7 @@ class HomeAppBarWidget extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            "Hello ${authController.userName.value}",
+                            "Hello, ${authController.userName.value}",
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall

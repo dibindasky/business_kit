@@ -169,7 +169,9 @@ class PersonalDetailsController extends GetxController {
       dob: dOBController.text,
       email: personalEmailController.text,
       images: personalImages.isEmpty
-          ? (cardController.bizcardDetail.value.personalDetails?.images ?? [])
+          ? cardController.personalInfoNetworkImage.value.isNotEmpty
+              ? [cardController.personalInfoNetworkImage.value]
+              : []
           : personalImages,
       name: personalNameController.text,
       phone: personalPhoneNumbers,
@@ -367,7 +369,7 @@ class PersonalDetailsController extends GetxController {
 
         cardController.cardDetail(
             cardId: cardController.bizcardDetail.value.bizcardId ?? '');
-        GoRouter.of(context).pop();
+        // GoRouter.of(context).pop();
         showCustomToast(message: 'Social Media Added Successfully');
       },
     );
@@ -386,7 +388,7 @@ class PersonalDetailsController extends GetxController {
         final cardController = Get.find<CardController>();
         cardController.cardDetail(
             cardId: cardController.bizcardDetail.value.bizcardId ?? '');
-        GoRouter.of(context).pop();
+        // GoRouter.of(context).pop();
         showCustomToast(message: 'Social Media Updated Successfully');
       },
     );
@@ -410,7 +412,7 @@ class PersonalDetailsController extends GetxController {
       (r) {
         cardController.cardDetail(
             cardId: cardController.bizcardDetail.value.bizcardId ?? '');
-        if (fromIner) GoRouter.of(context).pop();
+        // if (fromIner) GoRouter.of(context).pop();
         showCustomToast(message: 'Social Media Deleted Successfully');
       },
     );

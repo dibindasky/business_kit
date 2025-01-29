@@ -186,6 +186,8 @@ class CardController extends GetxController {
     );
   }
 
+  RxString personalInfoNetworkImage = ''.obs;
+
   void cardDetail(
       {required String cardId,
       bool refresh = false,
@@ -219,7 +221,10 @@ class CardController extends GetxController {
           await bizcardsLocalService.addBizcardFullDetailToLocalIfNotExists(
               bizcardModel: r);
         }
-
+        personalInfoNetworkImage.value =
+            (bizcardDetail.value.personalDetails?.images?.isEmpty ?? false)
+                ? ''
+                : bizcardDetail.value.personalDetails!.images!.first;
         if (toEdit) {
           Get.find<PersonalDetailsController>().getPersonalDetails(r);
           Get.find<BusinesDetailsController>().getBusinessDetails(r);
@@ -243,6 +248,10 @@ class CardController extends GetxController {
         if (success != null) {
           bizcardDetail.value = success;
           isLoading.value = false;
+          personalInfoNetworkImage.value =
+              (bizcardDetail.value.personalDetails?.images?.isEmpty ?? false)
+                  ? ''
+                  : bizcardDetail.value.personalDetails!.images!.first;
         }
       },
     );

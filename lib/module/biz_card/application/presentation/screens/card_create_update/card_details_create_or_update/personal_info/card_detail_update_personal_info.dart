@@ -7,10 +7,12 @@ import 'package:bizkit/module/biz_card/application/presentation/screens/card_cre
 import 'package:bizkit/module/biz_card/domain/model/cards/achievement/personal_achievent_deletion_model/personal_achievent_deletion_model.dart';
 import 'package:bizkit/utils/bottom_sheets/date_bottom_sheet.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:bizkit/utils/text_field/auto_fill_text_field.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
@@ -105,13 +107,8 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                             GestureDetector(
                               onTap: () {
                                 (personalController.personalImages.isNotEmpty ||
-                                        cardController
-                                                .bizcardDetail
-                                                .value
-                                                .personalDetails!
-                                                .images
-                                                ?.isNotEmpty ==
-                                            true)
+                                        cardController.personalInfoNetworkImage.value.isNotEmpty
+                                            )
                                     ? GoRouter.of(context).pushNamed(
                                         Routes.slidablePhotoGallery,
                                         extra: {
@@ -120,17 +117,9 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                                 ? personalController
                                                     .personalImages
                                                 : cardController
-                                                            .bizcardDetail
-                                                            .value
-                                                            .personalDetails
-                                                            ?.images
-                                                            ?.isNotEmpty ??
-                                                        false
-                                                    ? cardController
-                                                        .bizcardDetail
-                                                        .value
-                                                        .personalDetails
-                                                        ?.images
+                                                            .personalInfoNetworkImage.value.isNotEmpty
+                                                    ? [cardController
+                                                            .personalInfoNetworkImage.value]
                                                     : null,
                                             'initial': 0,
                                             'memory': personalController
@@ -140,53 +129,56 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                           })
                                     : null;
                               },
-                              child: Container(
-                                height: 100.h,
-                                width: 100.h,
-                                decoration: BoxDecoration(
-                                    image: personalController
-                                            .personalImages.isEmpty
+                              child: Obx(() => Container(
+                                    height: 100.h,
+                                    width: 100.h,
+                                    decoration: BoxDecoration(
+                                        image: personalController
+                                                .personalImages.isEmpty
+                                            ? null
+                                            : DecorationImage(
+                                                fit: BoxFit.cover,
+                                                image: MemoryImage(base64Decode(
+                                                    personalController
+                                                        .personalImages
+                                                        .first))),
+                                        borderRadius:
+                                            BorderRadius.circular(100.h),
+                                        border: Border.all(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary)),
+                                    child: personalController
+                                            .personalImages.isNotEmpty
                                         ? null
-                                        : DecorationImage(
-                                            fit: BoxFit.cover,
-                                            image: MemoryImage(base64Decode(
-                                                personalController
-                                                    .personalImages.first))),
-                                    borderRadius: BorderRadius.circular(100.h),
-                                    border: Border.all(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .primary)),
-                                child:
-                                    personalController.personalImages.isNotEmpty
-                                        ? null
-                                        : (cardController
-                                                    .bizcardDetail
-                                                    .value
-                                                    .personalDetails
-                                                    ?.images
-                                                    ?.isNotEmpty ??
-                                                false)
+                                        : (cardController.personalInfoNetworkImage.value.isNotEmpty)
                                             ? NetworkImageWithLoader(
-                                                cardController
-                                                    .bizcardDetail
-                                                    .value
-                                                    .personalDetails!
-                                                    .images!
-                                                    .first,
-                                                radius: 100,
+                                                cardController.personalInfoNetworkImage.value,
+                                                radius: 100,  
                                               )
                                             : Image.asset(iconPersonOutline,
                                                 color: Theme.of(context)
                                                     .colorScheme
                                                     .secondary),
-                              ),
+                                  )),
                             ),
                             Positioned(
                               bottom: 10.h,
                               right: 5.h,
                               child: GestureDetector(
                                 onTap: () {
+                                  if (cardController.personalInfoNetworkImage.value.isNotEmpty) {
+                                    showConfirmationDialog(
+                                      context,
+                                      actionButton: 'Delete',
+                                      onPressed: () {
+                                        cardController.personalInfoNetworkImage.value = '';
+                                      },
+                                    );
+
+                                    return;
+                                  }
+
                                   if (personalController
                                       .personalImages.isNotEmpty) {
                                     personalController.removePersonalImages(0);
@@ -210,7 +202,8 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                       color:
                                           Theme.of(context).colorScheme.primary,
                                       child: personalController
-                                              .personalImages.isNotEmpty
+                                                  .personalImages.isNotEmpty ||
+                                              cardController.personalInfoNetworkImage.value.isNotEmpty
                                           ? const Icon(Icons.close)
                                           : Icon(Icons.add, size: 20.sp)),
                                 ),
@@ -225,6 +218,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       // personal name field
                       AutocompleteTextField(
                         validate: Validate.notNull,
+                        inputFormatters: [AlphabeticInputFormatter()],
                         label: 'Name',
                         controller: personalController.personalNameController,
                         inputType: TextInputType.text,
@@ -335,10 +329,12 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                 kHeight10,
                 // my story
                 CustomTextFormField(
+                  maxlegth: 1000,
                   validate: Validate.none,
                   labelText: 'My Story',
                   maxLines: 5,
                   controller: personalController.myStoryController,
+                  hintText: 'Enter description (Max: 1000 characters)',
                 ),
                 kHeight5,
                 CardDetailEditingButtonContainer(

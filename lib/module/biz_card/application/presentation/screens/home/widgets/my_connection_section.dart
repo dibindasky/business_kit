@@ -79,6 +79,7 @@ class MyConnectionSection extends StatelessWidget {
                                 connectionsController.searchBizkitUsers();
                                 GoRouter.of(context)
                                     .pushNamed(Routes.addConnection);
+                                    connectionsController.searchBizkitUsersController.text='';
                               },
                               child: Column(
                                 children: [
