@@ -80,14 +80,13 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                                 : Image.asset(userProfileDummy),
                           ),
                           kWidth20,
-                          Text(
-                            reminder.meetingLabel ?? 'Lebel',
-                            overflow: TextOverflow.clip,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(fontSize: 14),
-                          ),
+                          Expanded(
+                            child: Text(
+                              reminder.meetingLabel ?? '',
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          )
                         ],
                       ),
                       adjustHieght(20.h),

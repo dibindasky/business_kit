@@ -124,26 +124,12 @@ class RemindersTabsSectionSliverHeaderDelegate
             SizedBox(height: 10.h),
             RemindersTabs(tabController: tabController),
             Expanded(
-              child: Stack(
-                children: [
-                  TabBarView(
-                    controller: tabController,
-                    children: const [
-                      HistoryRemindersTab(),
-                      UpcomingRemindersTab(),
-                      AllRemindersTab(), 
-                    ],
-                  ),
-                  Align(
-                    alignment: Alignment.bottomRight,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        ScrollToTopButton(scrollController: scrollController),
-                        kHeight50
-                      ],
-                    ),
-                  ),
+              child: TabBarView(
+                controller: tabController,
+                children: const [
+                  HistoryRemindersTab(),
+                  UpcomingRemindersTab(),
+                  AllRemindersTab(),
                 ],
               ),
             ),
