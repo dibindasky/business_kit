@@ -13,7 +13,6 @@ import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -93,149 +92,161 @@ class _CardUpdateLogoStoryDetailsState
                     tittle: 'Choose image',
                   );
                 },
-                child:Obx(()=> Container(
-                  decoration: BoxDecoration(
-                      border: Border.all(
-                        color: businessController.logoImage.value !=
-                                              null && 
-                                          businessController
-                                                  .logoImage.value.image !=
-                                              null?knill: Theme.of(context).colorScheme.secondary,
-                      ),
-                      borderRadius: kBorderRadius15),
-                  child: Obx(
-                    () => businessController.logoLoading.value
-                        ? const Center(
-                            child: CircularProgressIndicator(),
-                          )
-                        : Stack(
-                            children: [
-                              AspectRatio(
-                                aspectRatio: 16 / 9,
-                                child: SizedBox(
-                                  width: double.infinity,
-                                  child: businessController.logoImage.value !=
-                                              null &&
-                                          businessController
-                                                  .logoImage.value.image !=
-                                              null
-                                      ? InkWell(
-                                          onTap: () {
-                                            GoRouter.of(context).pushNamed(
-                                                Routes.slidablePhotoGallery,
-                                                extra: {
-                                                  'images': [
+                child: Obx(() => Container(
+                      decoration: BoxDecoration(
+                          border: Border.all(
+                            color: businessController.logoImage.value != null &&
+                                    businessController.logoImage.value.image !=
+                                        null
+                                ? knill
+                                : Theme.of(context).colorScheme.secondary,
+                          ),
+                          borderRadius: kBorderRadius15),
+                      child: Obx(
+                        () => businessController.logoLoading.value
+                            ? const Center(
+                                child: CircularProgressIndicator(),
+                              )
+                            : Stack(
+                                children: [
+                                  AspectRatio(
+                                    aspectRatio: 16 / 9,
+                                    child: SizedBox(
+                                      width: double.infinity,
+                                      child: businessController
+                                                      .logoImage.value !=
+                                                  null &&
+                                              businessController
+                                                      .logoImage.value.image !=
+                                                  null
+                                          ? InkWell(
+                                              onTap: () {
+                                                GoRouter.of(context).pushNamed(
+                                                    Routes.slidablePhotoGallery,
+                                                    extra: {
+                                                      'images': [
+                                                        businessController
+                                                            .logoImage
+                                                            .value
+                                                            .image!
+                                                      ],
+                                                      'initial': 0,
+                                                      'memory':
+                                                          businessController
+                                                                  .logoImage
+                                                                  .value
+                                                                  .networkImage
+                                                              ? false
+                                                              : true,
+                                                    });
+                                              },
+                                              child: businessController
+                                                      .logoImage
+                                                      .value
+                                                      .networkImage
+                                                  ? NetworkImageWithLoader(
+                                                      businessController
+                                                              .logoImage
+                                                              .value
+                                                              .image ??
+                                                          '',
+                                                      fit: BoxFit.cover)
+                                                  : ClipRRect(
+                                                      borderRadius:
+                                                          kBorderRadius15,
+                                                      child: Image.memory(
+                                                        base64.decode(
+                                                            businessController
+                                                                    .logoImage
+                                                                    .value
+                                                                    .image ??
+                                                                ''),
+                                                        fit: BoxFit.cover,
+                                                        height: 200,
+                                                        width: double.infinity,
+                                                      ),
+                                                    ),
+                                            )
+                                          : Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                SizedBox(
+                                                  width: 32.dm,
+                                                  height: 32.dm,
+                                                  child: const CircleAvatar(
+                                                    child: Icon(Icons.add),
+                                                  ),
+                                                ),
+                                                Text(
+                                                  'Add logo from file',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall,
+                                                ),
+                                              ],
+                                            ),
+                                    ),
+                                  ),
+                                  businessController.logoImage.value.image !=
+                                          null
+                                      ? Positioned(
+                                          bottom: 5,
+                                          right: 5,
+                                          child: ClipRRect(
+                                            borderRadius: kBorderRadius10,
+                                            child: InkWell(
+                                              onTap: () {
+                                                cameraAndGalleryPickImage(
+                                                  context: context,
+                                                  onPressCam: () {
                                                     businessController
-                                                        .logoImage.value.image!
-                                                  ],
-                                                  'initial': 0,
-                                                  'memory': businessController
-                                                          .logoImage
-                                                          .value
-                                                          .networkImage
-                                                      ? false
-                                                      : true,
-                                                });
-                                          },
-                                          child: businessController
-                                                  .logoImage.value.networkImage
-                                              ? NetworkImageWithLoader(
-                                                  businessController.logoImage
-                                                          .value.image ??
-                                                      '',
-                                                  fit: BoxFit.cover)
-                                              : ClipRRect(
-                                                borderRadius: kBorderRadius15 ,
-                                                child: Image.memory(
-                                                    base64.decode(
+                                                        .logImageAdding(true);
+                                                  },
+                                                  onPressGallery: () async {
+                                                    final pickedImage =
+                                                        await pickImageFromGallery();
+                                                    if (pickedImage != null) {
+                                                      Uint8List imageBytes =
+                                                          await pickedImage
+                                                              .readAsBytes();
+                                                      // Pass the image to the cropper
+                                                      final croppedImage =
+                                                          await Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              Croper(
+                                                                  imageToCrop:
+                                                                      imageBytes),
+                                                        ),
+                                                      );
+                                                      if (croppedImage !=
+                                                          null) {
                                                         businessController
                                                                 .logoImage
                                                                 .value
-                                                                .image ??
-                                                            ''),
-                                                    fit: BoxFit.cover,
-                                                    height: 200,
-                                                    width: double.infinity,
-                                                  ),
-                                              ),
-                                        )
-                                      : Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            SizedBox(
-                                              width: 32.dm,
-                                              height: 32.dm,
+                                                                .image =
+                                                            croppedImage;
+                                                      }
+                                                    }
+                                                  },
+                                                  tittle: 'Choose image',
+                                                );
+                                              },
                                               child: const CircleAvatar(
-                                                child: Icon(Icons.add),
+                                                radius: 30,
+                                                child: Icon(
+                                                    Icons.add_a_photo_outlined),
                                               ),
                                             ),
-                                            Text(
-                                              'Add logo from file',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall,
-                                            ),
-                                          ],
-                                        ),
-                                ),
-                              ),
-                              businessController.logoImage.value.image != null
-                                  ? Positioned(
-                                      bottom: 5,
-                                      right: 5,
-                                      child: ClipRRect(
-                                        borderRadius: kBorderRadius10,
-                                        child: InkWell(
-                                          onTap: () {
-                                            cameraAndGalleryPickImage(
-                                              context: context,
-                                              onPressCam: () {
-                                                businessController
-                                                    .logImageAdding(true);
-                                              },
-                                              onPressGallery: () async {
-                                                final pickedImage =
-                                                    await pickImageFromGallery();
-                                                if (pickedImage != null) {
-                                                  Uint8List imageBytes =
-                                                      await pickedImage
-                                                          .readAsBytes();
-                                                  // Pass the image to the cropper
-                                                  final croppedImage =
-                                                      await Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          Croper(
-                                                              imageToCrop:
-                                                                  imageBytes),
-                                                    ),
-                                                  );
-                                                  if (croppedImage != null) {
-                                                    businessController
-                                                        .logoImage
-                                                        .value
-                                                        .image = croppedImage;
-                                                  }
-                                                }
-                                              },
-                                              tittle: 'Choose image',
-                                            );
-                                          },
-                                          child: const CircleAvatar(
-                                            radius: 30,
-                                            child: Icon(
-                                                Icons.add_a_photo_outlined),
                                           ),
-                                        ),
-                                      ),
-                                    )
-                                  : kempty
-                            ],
-                          ),
-                  ),
-                )),
+                                        )
+                                      : kempty
+                                ],
+                              ),
+                      ),
+                    )),
               ),
             ),
             adjustHieght(khieght * .01),

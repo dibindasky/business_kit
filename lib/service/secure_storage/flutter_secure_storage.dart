@@ -10,6 +10,7 @@ class SecureStorage {
   static const String userNameKey = 'user_name';
   static const String onboardSetBool = 'on_board';
   static const String role = 'role';
+  static const String empId = 'employee_id';
   static const String showCaseSetBool = 'show_case_widget';
   static const String hasCardKey = 'has_card';
   static const String hasConnectionKey = 'has_connection';
@@ -25,6 +26,8 @@ class SecureStorage {
     await prefs.setString(accessKey, '');
     await prefs.setString(isLoged, '0');
     await prefs.setString(userNameKey, '');
+    await prefs.setString(empId, '');
+    await prefs.setString(role, '');
   }
 
   static Future<void> saveToken({required TokenModel tokenModel}) async {
@@ -35,6 +38,7 @@ class SecureStorage {
     await prefs.setString(userNameKey, tokenModel.name?.toString() ?? '');
     await prefs.setString(idKey, tokenModel.uid ?? '');
     await prefs.setString(role, tokenModel.role ?? 'user');
+    await setEmpId(id: tokenModel.employeeId ?? '');
   }
 
   static Future<TokenModel> getToken() async {
@@ -51,6 +55,7 @@ class SecureStorage {
         refreshToken: refreshToken,
         name: userName,
         role: rol,
+        employeeId: await getEmpId(),
         uid: uid);
   }
 
@@ -66,6 +71,20 @@ class SecureStorage {
     final rol = prefs.getString(role);
     log('get role =>($role)');
     return rol ?? 'user';
+  }
+
+  static Future<void> setEmpId({required String id}) async {
+    final prefs = await _getPrefs();
+    log('set emp id =>() $id');
+    await prefs.setString(empId, id);
+  }
+
+  static Future<String> getEmpId() async {
+    final prefs = await _getPrefs();
+    log('get empid =>()');
+    final id = prefs.getString(empId);
+    log('get emp id =>($id)');
+    return id ?? '';
   }
 
   static Future<void> setUserName({required String userName}) async {

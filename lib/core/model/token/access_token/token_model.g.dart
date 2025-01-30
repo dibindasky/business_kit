@@ -11,6 +11,7 @@ TokenModel _$TokenModelFromJson(Map<String, dynamic> json) => TokenModel(
       refreshToken: json['refresh'] as String?,
       name: json['name'] as String?,
       uid: json['user_id'] as String?,
+      employeeId: json['employee_id'] as String?,
       logoutFromDevice: json['logout_form_device'] as String?,
       organizationId: json['organization_id'] as String?,
       role: json['role'] as String?,
@@ -28,5 +29,6 @@ Map<String, dynamic> _$TokenModelToJson(TokenModel instance) =>
       'logout_form_device': instance.logoutFromDevice,
       'organization_id': instance.organizationId,
       'role': instance.role,
+      'employee_id': instance.employeeId,
       'allowed_accesses': instance.allowedAccesses,
     };

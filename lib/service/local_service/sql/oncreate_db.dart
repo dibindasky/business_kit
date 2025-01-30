@@ -35,6 +35,7 @@ class Sql {
         ${TokenModel.colRefresh} TEXT,
         ${TokenModel.colLogout} TEXT,
         ${TokenModel.colRole} TEXT,
+        ${TokenModel.colEmployeeId} TEXT,
         ${TokenModel.colOrganisationId} TEXT
       )
     ''';
