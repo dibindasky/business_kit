@@ -1,5 +1,6 @@
 import 'package:bizkit/module/biz_card/application/controller/notifications/bizcard_notification_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
+import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/scroll_to_top_button.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/sliver_delegates/reminder_sliver_header.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/sliver_delegates/reminders_tabs_section.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/sliver_delegates/todays_reminder_section.dart';
@@ -62,70 +63,81 @@ class _BizCardHomeScreenState extends State<BizCardHomeScreen>
     final notificationController = Get.find<BizcardNotificationController>();
     return Scaffold(
       body: SafeArea(
-        child: RefreshIndicator(
-          strokeWidth: 2,
-          edgeOffset: 0,
-          onRefresh: () async {
-            await bizcardController.getAllcards(true);
-            await connectionsController.fetchMyConnections(true);
-            await reminderController.fetchRemindersInOrder();
-          },
-          child: CustomScrollView(
-            controller: _scrollController,
-            slivers: [
-              // bizcard home appbar
-              SliverAppBar(
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                floating: false,
-                pinned: false,
-                flexibleSpace: const HomeAppBarWidget(),
-                expandedHeight: kToolbarHeight,
-              ),
+        child: Stack(
+          children: [
+            RefreshIndicator(
+              strokeWidth: 2,
+              edgeOffset: 0,
+              onRefresh: () async {
+                await bizcardController.getAllcards(true);
+                await connectionsController.fetchMyConnections(true);
+                await reminderController.fetchRemindersInOrder();
+              },
+              child: CustomScrollView(
+                controller: _scrollController,
+                slivers: [
+                  // bizcard home appbar
+                  SliverAppBar(
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                    floating: false,
+                    pinned: false,
+                    flexibleSpace: const HomeAppBarWidget(),
+                    expandedHeight: kToolbarHeight,
+                  ),
 
-              // Bizcards listing and my connections section
-              SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    adjustHieght(30.h),
-                    const BizcardsListSection(),
-                    const MyConnectionSection(),
-                  ],
-                ),
-              ),
+                  // Bizcards listing and my connections section
+                  SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        adjustHieght(30.h),
+                        const BizcardsListSection(),
+                        const MyConnectionSection(),
+                      ],
+                    ),
+                  ),
 
-              // Reminders pinned appbar
-              SliverPersistentHeader(
-                pinned: true,
-                floating: true,
-                delegate: RemindersSliverHeaderDelegate(),
-              ),
+                  // Reminders pinned appbar
+                  SliverPersistentHeader(
+                    pinned: true,
+                    floating: true,
+                    delegate: RemindersSliverHeaderDelegate(),
+                  ),
 
-              // Today's reminders horizontal lists section
-              SliverPersistentHeader(
-                floating: true,
-                delegate: TodaysRemindersSectionSliverHeaderDelegate(
-                  pageValue,
-                  pageController,
-                  (index) {
-                    setState(() {
-                      currentIndex = index;
-                    });
-                  },
-                ),
-              ),
+                  // Today's reminders horizontal lists section
+                  SliverPersistentHeader(
+                    floating: true,
+                    delegate: TodaysRemindersSectionSliverHeaderDelegate(
+                      pageValue,
+                      pageController,
+                      (index) {
+                        setState(() {
+                          currentIndex = index;
+                        });
+                      },
+                    ),
+                  ),
 
-              // Reminder's tabs section
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
-                sliver: SliverPersistentHeader(
-                  pinned: true,
-                  delegate: RemindersTabsSectionSliverHeaderDelegate(
-                      tabController, _scrollController),
-                ),
+                  // Reminder's tabs section
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    sliver: SliverPersistentHeader(
+                      pinned: true,
+                      delegate: RemindersTabsSectionSliverHeaderDelegate(
+                          tabController, _scrollController),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            Positioned(
+              bottom: 10,
+              right: 10,
+              child: ScrollToTopButton(
+                scrollController: _scrollController,
+              ),
+            )
+          ],
         ),
       ),
     );

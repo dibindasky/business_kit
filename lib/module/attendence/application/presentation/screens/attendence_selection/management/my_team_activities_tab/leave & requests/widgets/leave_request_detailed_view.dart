@@ -96,9 +96,9 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                           ),
                         ),
                         adjustWidth(10.w),
-                        Card(
-                          elevation: 0,
-                          child: Expanded(
+                        Expanded(
+                          child: Card(
+                            elevation: 0,
                             child: Container(
                               width: 150.w,
                               height: 50.h,
