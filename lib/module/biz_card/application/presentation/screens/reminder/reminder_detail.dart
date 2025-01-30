@@ -115,16 +115,16 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                     backgroundColor: kneon,
                     text: 'View card',
                     onTap: () {
-                      GoRouter.of(context).pop(context);
-                      connectionsController.getConnectionCardDetail(
-                          uid: reminder.userId ?? '',
-                          cardId: reminder.cardId ?? '');
+                      // GoRouter.of(context).pop(context);
                       GoRouter.of(context).pushNamed(Routes.cardDetailView,
                           pathParameters: {
                             'cardId': reminder.cardId ?? '',
                             'myCard': 'false',
                             'fromPreview': 'false'
                           });
+                      connectionsController.getConnectionCardDetail(
+                          uid: reminder.userId ?? '',
+                          cardId: reminder.cardId ?? '');
                     },
                   ),
                   kWidth5,

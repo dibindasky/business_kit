@@ -189,56 +189,6 @@ class _BizcardReminderCreateUpdateScreenState
                       kHeight10,
                       GestureDetector(
                         onTap: () {
-                          // showModalBottomSheet(
-                          //   context: context,
-                          //   isScrollControlled: true,
-                          //   builder: (BuildContext context) {
-                          //     return Column(
-                          //       mainAxisSize: MainAxisSize.min,
-                          //       children: [
-                          //         CalendarDatePicker(
-                          //           initialDate: DateTime.now(),
-                          //           firstDate: DateTime.now(),
-                          //           lastDate: DateTime.now()
-                          //               .add(const Duration(days: 365 * 100)),
-                          //           onDateChanged: (dates) {
-                          //             setState(() {
-                          //               reminderdates = dates;
-                          //               date = DateTimeFormater
-                          //                   .formatYearMonthDate(
-                          //                       dates.toString());
-                          //               '${dates.year}-${dates.month}-${dates.day}';
-                          //             });
-                          //           },
-                          //         ),
-                          //         Row(
-                          //           mainAxisAlignment: MainAxisAlignment.end,
-                          //           children: [
-                          //             OutlinedButton(
-                          //               onPressed: () {
-                          //                 Navigator.of(context).pop();
-                          //               },
-                          //               child: const Text(
-                          //                 'Cancel',
-                          //               ),
-                          //             ),
-                          //             adjustWidth(20),
-                          //             OutlinedButton(
-                          //               onPressed: () {
-                          //                 Navigator.of(context).pop();
-                          //               },
-                          //               child: const Text(
-                          //                 'Ok',
-                          //               ),
-                          //             ),
-                          //             adjustWidth(20)
-                          //           ],
-                          //         ),
-                          //         adjustHieght(15.h)
-                          //       ],
-                          //     );
-                          //   },
-                          // );
                           showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,
@@ -282,29 +232,6 @@ class _BizcardReminderCreateUpdateScreenState
                           ),
                         ),
                       ),
-                      // ClipRRect(
-                      //   borderRadius:
-                      //       const BorderRadius.all(Radius.circular(8)),
-                      //   child: ColoredBox(
-                      //     color: kwhite.withOpacity(0.05),
-                      //     child: CalendarDatePicker(
-                      //       initialDate: widget.reminder?.id == null
-                      //           ? DateTime.now()
-                      //           : DateTime.parse(date),
-                      //       firstDate: DateTime.now(),
-                      //       lastDate: DateTime.now()
-                      //           .add(const Duration(days: 365 * 100)),
-                      //       onDateChanged: (dates) {
-                      //         setState(() {
-                      //           dates = dates;
-                      //           date = DateTimeFormater.formatYearMonthDate(
-                      //               dates.toString());
-                      //           '${dates.year}-${dates.month}-${dates.day}';
-                      //         });
-                      //       },
-                      //     ),
-                      //   ),
-                      // ),
                       kHeight10,
                       InkWell(
                         onTap: () async {
@@ -319,7 +246,7 @@ class _BizcardReminderCreateUpdateScreenState
                               time =
                                   '${'${selectedTime.hour}'.length == 1 ? '0${selectedTime.hour}' : selectedTime.hour}:${'${selectedTime.minute}'.length == 1 ? '0${selectedTime.minute}' : selectedTime.minute}';
                               timeOfDay = selectedTime;
-                              log('timeOfDay ==> ${timeOfDay}');
+                              log('timeOfDay ==> $timeOfDay');
                             });
                           }
                         },

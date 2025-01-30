@@ -718,6 +718,9 @@ class CreateTaskController extends GetxController {
   // Changes the task type based on user selection
   void changeTaskType(TaskType type) {
     createTaskTupe.value = type;
+    if(type == TaskType.personal){
+      userslistNew.clear();
+    }
   }
 
   // Changes the priority level based on user selection
