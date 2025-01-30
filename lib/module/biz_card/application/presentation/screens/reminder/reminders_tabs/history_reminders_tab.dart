@@ -1,20 +1,14 @@
-import 'package:animate_do/animate_do.dart';
-import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/reminder/widgets/reminders_lsit_tile_widget.dart';
 import 'package:bizkit/module/biz_card/domain/model/reminder/reminders_success_responce/reminder.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/images/network_image_with_loader.dart';
-import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:iconsax/iconsax.dart';
 
 class HistoryRemindersTab extends StatelessWidget {
   const HistoryRemindersTab({
@@ -61,31 +55,44 @@ class HistoryRemindersTab extends StatelessWidget {
             onRefresh: () async {
               reminderController.fetchHistoryReminders();
             },
-            child: ListView.separated(
+            child: SingleChildScrollView(
               controller: reminderController.historyReminderScrollControler,
-              itemCount: reminderController.historyReminders.length + 2,
-              separatorBuilder: (context, index) => SizedBox(height: 3.h),
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-              shrinkWrap: true,
-              itemBuilder: (context, index) {
-                if (index >= reminderController.historyReminders.length &&
-                    reminderController.historyReminderLoadMoreLoading.value) {
-                  return ShimmerLoaderTile(
-                    height: 110.h,
-                    width: double.infinity,
-                  );
-                } else if (index >=
-                        reminderController.historyReminders.length &&
-                    !reminderController.historyReminderLoadMoreLoading.value) {
-                  return SizedBox(
-                    height: 50.h,
-                  );
-                }
+              child: Column(
+                children: [
+                  ListView.separated(
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: reminderController.historyReminders.length + 2,
+                    separatorBuilder: (context, index) => SizedBox(height: 3.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      if (index >= reminderController.historyReminders.length &&
+                          reminderController
+                              .historyReminderLoadMoreLoading.value) {
+                        return ShimmerLoaderTile(
+                          height: 110.h,
+                          width: double.infinity,
+                        );
+                      } else if (index >=
+                              reminderController.historyReminders.length &&
+                          !reminderController
+                              .historyReminderLoadMoreLoading.value) {
+                        return SizedBox(
+                          height: 50.h,
+                        );
+                      }
 
-                final Reminder historyReminder =
-                    reminderController.historyReminders[index];
-                return RemindersListTile(reminderController: reminderController,reminder:historyReminder );
-              },
+                      final Reminder historyReminder =
+                          reminderController.historyReminders[index];
+                      return RemindersListTile(
+                          reminderController: reminderController,
+                          reminder: historyReminder);
+                    },
+                  ),
+                  adjustHieght(40)
+                ],
+              ),
             ),
           );
         }

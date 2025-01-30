@@ -238,7 +238,7 @@ class RecentTasksSection extends StatelessWidget {
                                 Text(
                                     recnetTask.isOwned == true
                                         ? 'Created by you'
-                                        : 'Assgined by ${homeController.taskStatusTabIndex.value == 2 ? homeController.toMeTasks[index].createdBy?.name : 'name'}',
+                                        : 'Assgined by ${homeController.taskStatusTabIndex.value == 2 ? homeController.toMeTasks[index].createdBy?.name : 'Bizkit user'}',
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall

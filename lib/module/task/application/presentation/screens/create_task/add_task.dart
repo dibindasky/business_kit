@@ -105,6 +105,7 @@ class ScreenAddTask extends StatelessWidget {
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
                             hintText: 'Title',
+                            maxLength: 50,
                             controller: controller.titleTaskController,
                             validator: (value) {
                               if (value!.isEmpty) {
@@ -128,10 +129,11 @@ class ScreenAddTask extends StatelessWidget {
                           adjustHieght(3.h),
                           TaskTextField(
                             maxLines: 5,
+                            maxLength: 1000,
                             hintText: 'Description',
                             textCapitalization: TextCapitalization.sentences,
                             controller: controller.descriptionTaskController,
-                             validator: (value) {
+                            validator: (value) {
                               if (value!.isEmpty) {
                                 return 'Description is required';
                               }

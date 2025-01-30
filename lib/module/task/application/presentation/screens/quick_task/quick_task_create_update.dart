@@ -97,6 +97,7 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
                             hintText: 'Title',
+                            maxLength: 50,
                             controller: taskController.titleController,
                             validator: (value) {
                               if (value!.isEmpty) {
@@ -120,6 +121,7 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                           adjustHieght(3.h),
                           TaskTextField(
                             maxLines: 5,
+                            maxLength: 500,
                             hintText: 'Description',
                             textCapitalization: TextCapitalization.sentences,
                             controller: taskController.descriptionController,
