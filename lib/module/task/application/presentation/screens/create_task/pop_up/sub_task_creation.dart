@@ -79,10 +79,10 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               ),
               SizedBox(height: 9.h),
               TaskTextField(
-                
                 // onTapOutside: () => FocusScope.of(context).unfocus(),
                 hintText: 'Subtask Title',
                 controller: titleController,
+                maxLength: 50,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Subtask title is required';
@@ -95,12 +95,13 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               ),
               SizedBox(height: 10.h),
               TaskTextField(
-                maxLines: 3 , 
+                maxLines: 5,
+                maxLength: 500,
                 // onTapOutside: () => FocusScope.of(context).unfocus(),
                 textCapitalization: TextCapitalization.sentences,
                 hintText: 'Description',
                 validator: (value) {
-                  if (value == null ||value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return 'Subtask Description is required';
                   }
                   // if (value.length < 5) {
@@ -110,7 +111,6 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
                 },
                 controller: descriptionController,
               ),
-              
               SizedBox(height: 20.h),
               SizedBox(
                 width: double.infinity,

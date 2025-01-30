@@ -84,6 +84,10 @@ class DateTimeFormater {
     }
   }
 
+  static DateTime convertToUtc(DateTime dateTime){
+    return dateTime.add(const Duration(hours: 5, minutes: 30));
+  }
+
   static Map<String, dynamic>? checkCurrentDateMatch(List<String> dates) {
     final taskController = Get.find<CreateTaskController>();
 

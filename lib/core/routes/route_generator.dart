@@ -333,6 +333,7 @@ class GoRouterConfig {
         return BizcardReminderCreateUpdateScreen(
           cardId: extra['cardId'],
           connectionId: extra['connectionId'],
+          reminder: extra['reminder'],
         );
         // } else {
         //   return _errorScreen();

@@ -43,7 +43,7 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                   ),
                   adjustWidth(20.w),
                   Text(
-                    reminder.meetingLabel ?? '',
+                    reminderController.reminderDetail.value.meetingLabel ?? '',
                     style: Theme.of(context).textTheme.displayMedium,
                   )
                 ],
@@ -72,9 +72,13 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                         children: [
                           CircleAvatar(
                             radius: 30,
-                            child: reminder.profilePicture != null
+                            child: reminderController
+                                        .reminderDetail.value.profilePicture !=
+                                    null
                                 ? NetworkImageWithLoader(
-                                    reminder.profilePicture ?? '',
+                                    reminderController.reminderDetail.value
+                                            .profilePicture ??
+                                        '',
                                     radius: 50,
                                   )
                                 : Image.asset(userProfileDummy),
@@ -82,7 +86,9 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                           kWidth20,
                           Expanded(
                             child: Text(
-                              reminder.meetingLabel ?? '',
+                              reminderController
+                                      .reminderDetail.value.meetingLabel ??
+                                  '',
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
@@ -90,17 +96,35 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                         ],
                       ),
                       adjustHieght(20.h),
-                      buildTextRow('Name', reminder.ownerName ?? '', context),
                       buildTextRow(
-                          'Description', reminder.description ?? '', context),
-                      buildTextRow('Venue', reminder.venue ?? '', context),
-                      buildTextRow(
-                          'Created',
-                          DateTimeFormater.formatTimeAMPMDate(
-                              reminder.reminderDate ?? ''),
+                          'Name',
+                          reminderController.reminderDetail.value.ownerName ??
+                              '',
                           context),
+                      adjustHieght(3.h),
                       buildTextRow(
-                          'Occasion', reminder.occasion ?? '', context),
+                          'Description',
+                          reminderController.reminderDetail.value.description ??
+                              '',
+                          context),
+                      adjustHieght(3.h),
+                      buildTextRow(
+                          'Venue',
+                          reminderController.reminderDetail.value.venue ?? '',
+                          context),
+                      adjustHieght(3.h),
+                      buildTextRow(
+                          'Scheduled at',
+                          DateTimeFormater.formatTimeAMPMDate(reminderController
+                                  .reminderDetail.value.reminderDate ??
+                              ''),
+                          context),
+                      adjustHieght(3.h),
+                      buildTextRow(
+                          'Occasion',
+                          reminderController.reminderDetail.value.occasion ??
+                              '',
+                          context),
                     ],
                   ),
                 ),
@@ -116,15 +140,20 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                     text: 'View card',
                     onTap: () {
                       // GoRouter.of(context).pop(context);
-                      GoRouter.of(context).pushNamed(Routes.cardDetailView,
-                          pathParameters: {
-                            'cardId': reminder.cardId ?? '',
-                            'myCard': 'false',
-                            'fromPreview': 'false'
-                          });
+                      GoRouter.of(context)
+                          .pushNamed(Routes.cardDetailView, pathParameters: {
+                        'cardId':
+                            reminderController.reminderDetail.value.cardId ??
+                                '',
+                        'myCard': 'false',
+                        'fromPreview': 'false'
+                      });
                       connectionsController.getConnectionCardDetail(
-                          uid: reminder.userId ?? '',
-                          cardId: reminder.cardId ?? '');
+                          uid: reminderController.reminderDetail.value.userId ??
+                              '',
+                          cardId:
+                              reminderController.reminderDetail.value.cardId ??
+                                  '');
                     },
                   ),
                   kWidth5,
@@ -134,14 +163,19 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                     border: Border.all(color: kneon),
                     text: 'Postpone',
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              BizcardReminderCreateUpdateScreen(
-                                  reminder: reminder),
-                        ),
-                      );
+                      GoRouter.of(context).pushNamed(Routes.reminderCreation,
+                          extra: {
+                            'reminder': reminderController.reminderDetail.value
+                          });
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) =>
+                      //         BizcardReminderCreateUpdateScreen(
+                      //             reminder:
+                      //                 reminderController.reminderDetail.value),
+                      //   ),
+                      // );
                     },
                   ),
                   kWidth10,

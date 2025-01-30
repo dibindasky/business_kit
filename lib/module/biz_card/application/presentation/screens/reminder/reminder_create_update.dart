@@ -171,7 +171,6 @@ class _BizcardReminderCreateUpdateScreenState
                             ),
                             kHeight5,
                             CustomTextFormField(
-                              
                               onTapOutside: () =>
                                   FocusScope.of(context).unfocus(),
                               controller: reminderController.messageController,
@@ -363,25 +362,20 @@ class _BizcardReminderCreateUpdateScreenState
                                                       widget.cardId ?? '',
                                                   reminderId:
                                                       widget.reminder?.id ?? '',
-                                                  description:
-                                                      reminderController
-                                                          .messageController
-                                                          .text,
+                                                  description: reminderController
+                                                      .messageController.text,
                                                   meetingLabel:
                                                       reminderController
                                                           .meetingLabelController
                                                           .text,
                                                   occasion: reminderController
                                                       .occasionController.text,
-                                                  reminderDate: reminderdates
-                                                      .add(Duration(
-                                                          hours: timeOfDay.hour,
-                                                          minutes:
-                                                              timeOfDay.minute))
-                                                      .toUtc()
+                                                  reminderDate: DateTimeFormater.convertToUtc(
+                                                          reminderdates.add(Duration(
+                                                              hours: timeOfDay.hour,
+                                                              minutes: timeOfDay.minute)))
                                                       .toString(),
-                                                  venue: reminderController
-                                                      .venueController.text),
+                                                  venue: reminderController.venueController.text),
                                               context: context,
                                             );
                                     }

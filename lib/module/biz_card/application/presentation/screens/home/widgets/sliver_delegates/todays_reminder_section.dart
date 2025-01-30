@@ -289,7 +289,7 @@ class TodaysRemindersSectionSliverHeaderDelegate
             return const SizedBox.shrink();
           }
 
-          return Container(
+          return SizedBox(
             height: maxExtent,
             child: reminderController.todaysReminderLoading.value
                 ? _buildLoadingView()
@@ -359,7 +359,8 @@ class TodaysRemindersSectionSliverHeaderDelegate
   }
 
   void _handleReminderTap(BuildContext context, Reminder reminder) {
-    reminderController.getCardRemiderHistory(id: reminder.id ?? '');
+    reminderController.getCardRemiderHistory(
+        id: reminder.id ?? '', reminder: reminder);
     GoRouter.of(context).pushNamed(Routes.reminderDetail, extra: reminder);
   }
 

@@ -28,7 +28,7 @@ class RemindersListTile extends StatelessWidget {
       child: GestureDetector(
         onTap: () {
           reminderController.getCardRemiderHistory(
-              id: reminder.id ?? '');
+              id: reminder.id ?? '',reminder: reminder);
           GoRouter.of(context)
               .pushNamed(Routes.reminderDetail, extra: reminder);
         },
