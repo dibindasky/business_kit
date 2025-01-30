@@ -100,7 +100,7 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                               reminder.reminderDate ?? ''),
                           context),
                       buildTextRow(
-                          'Occation', reminder.occasion ?? '', context),
+                          'Occasion', reminder.occasion ?? '', context),
                     ],
                   ),
                 ),

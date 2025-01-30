@@ -107,8 +107,8 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                             GestureDetector(
                               onTap: () {
                                 (personalController.personalImages.isNotEmpty ||
-                                        cardController.personalInfoNetworkImage.value.isNotEmpty
-                                            )
+                                        cardController.personalInfoNetworkImage
+                                            .value.isNotEmpty)
                                     ? GoRouter.of(context).pushNamed(
                                         Routes.slidablePhotoGallery,
                                         extra: {
@@ -117,9 +117,14 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                                 ? personalController
                                                     .personalImages
                                                 : cardController
-                                                            .personalInfoNetworkImage.value.isNotEmpty
-                                                    ? [cardController
-                                                            .personalInfoNetworkImage.value]
+                                                        .personalInfoNetworkImage
+                                                        .value
+                                                        .isNotEmpty
+                                                    ? [
+                                                        cardController
+                                                            .personalInfoNetworkImage
+                                                            .value
+                                                      ]
                                                     : null,
                                             'initial': 0,
                                             'memory': personalController
@@ -151,10 +156,15 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                     child: personalController
                                             .personalImages.isNotEmpty
                                         ? null
-                                        : (cardController.personalInfoNetworkImage.value.isNotEmpty)
+                                        : (cardController
+                                                .personalInfoNetworkImage
+                                                .value
+                                                .isNotEmpty)
                                             ? NetworkImageWithLoader(
-                                                cardController.personalInfoNetworkImage.value,
-                                                radius: 100,  
+                                                cardController
+                                                    .personalInfoNetworkImage
+                                                    .value,
+                                                radius: 100,
                                               )
                                             : Image.asset(iconPersonOutline,
                                                 color: Theme.of(context)
@@ -167,12 +177,14 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                               right: 5.h,
                               child: GestureDetector(
                                 onTap: () {
-                                  if (cardController.personalInfoNetworkImage.value.isNotEmpty) {
+                                  if (cardController.personalInfoNetworkImage
+                                      .value.isNotEmpty) {
                                     showConfirmationDialog(
                                       context,
                                       actionButton: 'Delete',
                                       onPressed: () {
-                                        cardController.personalInfoNetworkImage.value = '';
+                                        cardController.personalInfoNetworkImage
+                                            .value = '';
                                       },
                                     );
 
@@ -203,7 +215,10 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                           Theme.of(context).colorScheme.primary,
                                       child: personalController
                                                   .personalImages.isNotEmpty ||
-                                              cardController.personalInfoNetworkImage.value.isNotEmpty
+                                              cardController
+                                                  .personalInfoNetworkImage
+                                                  .value
+                                                  .isNotEmpty
                                           ? const Icon(Icons.close)
                                           : Icon(Icons.add, size: 20.sp)),
                                 ),

@@ -204,127 +204,128 @@ class _BizCardSocialMediaCreateUpdateScreenState
                       ),
                       kHeight30,
                       Obx(() => Wrap(
-                                              children: List.generate(
-                                                !widget.fromBusiness
+                            children: List.generate(
+                              !widget.fromBusiness
+                                  ? (cardController
+                                          .bizcardDetail
+                                          .value
+                                          .personalDetails
+                                          ?.personalSocialMedia
+                                          ?.length ??
+                                      0)
+                                  : (cardController
+                                          .bizcardDetail
+                                          .value
+                                          .businessDetails
+                                          ?.businessSocialMedia
+                                          ?.length ??
+                                      0),
+                              (index) {
+                                final data = (!widget.fromBusiness)
+                                    ? (cardController
+                                        .bizcardDetail
+                                        .value
+                                        .personalDetails
+                                        ?.personalSocialMedia?[index])
+                                    : cardController
+                                        .bizcardDetail
+                                        .value
+                                        .businessDetails
+                                        ?.businessSocialMedia?[index];
+                                return Stack(
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        showDailoges(context,
+                                            heading: 'Social Media',
+                                            tittle: data?.label ?? '',
+                                            desc: data?.link ?? '');
+                                      },
+                                      child: Container(
+                                        margin: const EdgeInsets.all(8),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15, vertical: 8),
+                                        decoration: BoxDecoration(
+                                            border: Border.all(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .primary),
+                                            borderRadius: kBorderRadius10),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            CircleAvatar(
+                                                radius: 10,
+                                                child: Icon(Icons.link,
+                                                    size: 10.h)),
+                                            kWidth10,
+                                            Text(
+                                                widget.fromBusiness
                                                     ? (cardController
                                                             .bizcardDetail
                                                             .value
-                                                            .personalDetails
-                                                            ?.personalSocialMedia
-                                                            ?.length ??
-                                                        0)
-                                                    : (cardController
+                                                            .businessDetails
+                                                            ?.businessSocialMedia?[
+                                                                index]
+                                                            .label ??
+                                                        '')
+                                                    : cardController
                                                             .bizcardDetail
                                                             .value
-                                                            .businessDetails
-                                                            ?.businessSocialMedia
-                                                            ?.length ??
-                                                        0),
-                                                (index) {
-                                                  final data = (!widget.fromBusiness)
-                                                      ? (cardController
-                                                          .bizcardDetail
-                                                          .value
-                                                          .personalDetails
-                                                          ?.personalSocialMedia?[index])
-                                                      : cardController
-                                                          .bizcardDetail
-                                                          .value
-                                                          .businessDetails
-                                                          ?.businessSocialMedia?[index];
-                                                  return Stack(
-                                                    children: [
-                                                      GestureDetector(
-                                                        onTap: () {
-                                                          showDailoges(context,
-                                                              heading: 'Social Media',
-                                                              tittle: data?.label ?? '',
-                                                              desc: data?.link ?? '');
-                                                        },
-                                                        child: Container(
-                                                          margin: const EdgeInsets.all(8),
-                                                          padding: const EdgeInsets.symmetric(
-                                                              horizontal: 15, vertical: 8),
-                                                          decoration: BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Theme.of(context)
-                                                                      .colorScheme
-                                                                      .primary),
-                                                              borderRadius: kBorderRadius10),
-                                                          child: Row(
-                                                            mainAxisSize: MainAxisSize.min,
-                                                            children: [
-                                                              CircleAvatar(
-                                                                  radius: 10,
-                                                                  child:
-                                                                      Icon(Icons.link, size: 10.h)),
-                                                              kWidth10,
-                                                              Text(
-                                                                  widget.fromBusiness
-                                                                      ? (cardController
-                                                                              .bizcardDetail
-                                                                              .value
-                                                                              .businessDetails
-                                                                              ?.businessSocialMedia?[
-                                                                                  index]
-                                                                              .label ??
-                                                                          '')
-                                                                      : cardController
-                                                                              .bizcardDetail
-                                                                              .value
-                                                                              .personalDetails
-                                                                              ?.personalSocialMedia?[
-                                                                                  index]
-                                                                              .label ??
-                                                                          '',
-                                                                  style: Theme.of(context)
-                                                                      .textTheme
-                                                                      .displaySmall),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Positioned(
-                                                        right: 0,
-                                                        top: 0,
-                                                        child: InkWell(
-                                                          onTap: () {
-                                                            FocusScope.of(context).unfocus();
-                                                            showCustomConfirmationDialogue(
-                                                                context: context,
-                                                                description:
-                                                                    "Are You Sure Do You Want To Delete?",
-                                                                title: 'Delete Confirmation',
-                                                                buttonText: 'Delete',
-                                                                onTap: () {
-                                                                  !widget.fromBusiness
-                                                                      ? personalController
-                                                                          .personalSocialMediaDelete(
-                                                                              context: context, index)
-                                                                      : businessController
-                                                                          .socialMediaDelete(
-                                                                              index: index,
-                                                                              context: context);
-                                                                });
-                                                          },
-                                                          child:const ClipRRect(
-                                                            borderRadius: BorderRadius.all(
-                                                                Radius.circular(50)),
-                                                            child: ColoredBox(
-                                                                color: kblack,
-                                                                child: Padding(
-                                                                  padding: EdgeInsets.all(2.0),
-                                                                  child: Icon(Icons.close,
-                                                                      size: 15, color: kwhite),
-                                                                )),
-                                                          ),
-                                                        ),
-                                                      )
-                                                    ],
-                                                  );
-                                                },
-                                              ),
-                                            ))
+                                                            .personalDetails
+                                                            ?.personalSocialMedia?[
+                                                                index]
+                                                            .label ??
+                                                        '',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    Positioned(
+                                      right: 0,
+                                      top: 0,
+                                      child: InkWell(
+                                        onTap: () {
+                                          FocusScope.of(context).unfocus();
+                                          showCustomConfirmationDialogue(
+                                              context: context,
+                                              description:
+                                                  "Are You Sure Do You Want To Delete?",
+                                              title: 'Delete Confirmation',
+                                              buttonText: 'Delete',
+                                              onTap: () {
+                                                !widget.fromBusiness
+                                                    ? personalController
+                                                        .personalSocialMediaDelete(
+                                                            context: context,
+                                                            index)
+                                                    : businessController
+                                                        .socialMediaDelete(
+                                                            index: index,
+                                                            context: context);
+                                              });
+                                        },
+                                        child: const ClipRRect(
+                                          borderRadius: BorderRadius.all(
+                                              Radius.circular(50)),
+                                          child: ColoredBox(
+                                              color: kblack,
+                                              child: Padding(
+                                                padding: EdgeInsets.all(2.0),
+                                                child: Icon(Icons.close,
+                                                    size: 15, color: kwhite),
+                                              )),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                );
+                              },
+                            ),
+                          ))
                     ],
                   ),
                 ),

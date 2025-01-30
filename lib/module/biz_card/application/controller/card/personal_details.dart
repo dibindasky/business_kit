@@ -107,7 +107,7 @@ class PersonalDetailsController extends GetxController {
     if (personalPhoneNumbers.contains(phone)) {
       showSnackbar(context, message: 'Phone number alredy exist');
     } else {
-      personalPhoneNumbers.add(phone);
+      personalPhoneNumbers.insert(0,phone);
       personalPhoneController.text = '';
     }
     update(['personalPhoneNumber']);
@@ -227,7 +227,7 @@ class PersonalDetailsController extends GetxController {
         personalAchiment: personalAchiment);
     data.fold(
         (l) => showCustomToast(
-            message: 'Failed to add achivement, please try again',
+            message: 'Failed to add achievement, please try again',
             backgroundColor: kred), (r) {
       if (cardController.bizcardDetail.value.bizcardId ==
           personalAchiment.bizcardId) {
@@ -249,7 +249,7 @@ class PersonalDetailsController extends GetxController {
         var achivementList = cardController
                 .bizcardDetail.value.personalDetails?.personalAchievements ??
             [];
-        achivementList.add(achievement);
+        achivementList.insert(0,achievement);
         var personalData = cardController.bizcardDetail.value.personalDetails
             ?.copyWith(personalAchievements: achivementList);
         cardController.bizcardDetail.value = cardController.bizcardDetail.value
@@ -293,7 +293,7 @@ class PersonalDetailsController extends GetxController {
         personalAchiment: personalAchiment);
     data.fold(
       (l) => showCustomToast(
-          message: 'Failed to update achivement, please try again',
+          message: 'Failed to update achievement, please try again',
           backgroundColor: kred),
       (r) {
         final cardController = Get.find<CardController>();

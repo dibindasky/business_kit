@@ -73,7 +73,7 @@ class SecondScreenPageViewContents extends StatelessWidget {
               buildTextRow('Description', reminder?.description ?? ''),
               buildTextRow('Venue', reminder?.venue ?? ''),
               buildTextRow('Created', reminder?.reminderDate ?? ''),
-              buildTextRow('Occation', reminder?.occasion ?? ''),
+              buildTextRow('Occasion', reminder?.occasion ?? ''),
             ],
           ),
         ),

@@ -390,7 +390,7 @@ class BusinesDetailsController extends GetxController {
       (l) {
         achivementLoading.value = false;
         showCustomToast(
-            message: 'Failed to add achivement, please try again',
+            message: 'Failed to add achievement, please try again',
             backgroundColor: kred);
       },
       (r) {
@@ -423,7 +423,7 @@ class BusinesDetailsController extends GetxController {
         achievementModel: achievementModel);
     data.fold(
       (l) => showCustomToast(
-          message: 'Failed to update achivement, please try again',
+          message: 'Failed to update achievement, please try again',
           backgroundColor: kred),
       (r) {
         final cardController = Get.find<CardController>();

@@ -299,16 +299,16 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                                               .visitingCardDetails
                                               .value
                                               .occation ??
-                                          'Occation',
+                                          'Occasion',
                                     ),
-                                    ItemsContainer(
-                                      heading: 'Occupation',
-                                      item: visitingCardController
-                                              .visitingCardDetails
-                                              .value
-                                              .occupation ??
-                                          'Occupation',
-                                    ),
+                                    // ItemsContainer(
+                                    //   heading: 'Occupation',
+                                    //   item: visitingCardController
+                                    //           .visitingCardDetails
+                                    //           .value
+                                    //           .occupation ??
+                                    //       'Occupation',
+                                    // ),
                                     ItemsContainer(
                                       heading: 'Designation',
                                       item: visitingCardController

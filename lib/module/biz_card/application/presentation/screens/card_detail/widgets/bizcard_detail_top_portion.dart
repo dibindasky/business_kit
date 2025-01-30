@@ -160,6 +160,7 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                 PopupMenuItem(
                                                     onTap: () =>
                                                         showConfirmationDialog(
+                                                          actionButton: 'Delete',
                                                           title:
                                                               'Delete Confirmation',
                                                           heading:
