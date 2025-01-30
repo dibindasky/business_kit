@@ -171,6 +171,7 @@ class _BizcardReminderCreateUpdateScreenState
                             ),
                             kHeight5,
                             CustomTextFormField(
+                              
                               onTapOutside: () =>
                                   FocusScope.of(context).unfocus(),
                               controller: reminderController.messageController,
