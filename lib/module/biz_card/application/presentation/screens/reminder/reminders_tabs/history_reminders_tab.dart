@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
+import 'package:bizkit/module/biz_card/application/presentation/screens/reminder/widgets/reminders_lsit_tile_widget.dart';
 import 'package:bizkit/module/biz_card/domain/model/reminder/reminders_success_responce/reminder.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -83,78 +84,7 @@ class HistoryRemindersTab extends StatelessWidget {
 
                 final Reminder historyReminder =
                     reminderController.historyReminders[index];
-                return FadeInLeft(
-                  animate: true,
-                  child: GestureDetector(
-                    onTap: () {
-                      reminderController.getCardRemiderHistory(
-                          id: historyReminder.id ?? '');
-                      GoRouter.of(context).pushNamed(Routes.reminderDetail,
-                          extra: historyReminder);
-                    },
-                    child: Card(
-                      // margin: index ==
-                      //         reminderController.historyReminders.length - 1
-                      //     ? EdgeInsets.only(bottom: 100.h)
-                      //     : null,
-                      elevation: 0,
-                      child: Padding(
-                        padding: const EdgeInsets.all(20.0),
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    const Icon(Iconsax.calendar_tick),
-                                    adjustWidth(10.w),
-                                    Text(
-                                      historyReminder.meetingLabel ??
-                                          'meetingLabel',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                    ),
-                                  ],
-                                ),
-                                CircleAvatar(
-                                  radius: 20,
-                                  child: historyReminder.profilePicture != null
-                                      ? NetworkImageWithLoader(
-                                          historyReminder.profilePicture ??
-                                              userProfileDummy,
-                                          radius: 50,
-                                        )
-                                      : Image.asset(userProfileDummy),
-                                ),
-                              ],
-                            ),
-                            adjustHieght(10.h),
-                            Text(
-                              historyReminder.description ?? 'description',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 10, color: kGreyNormal),
-                            ),
-                            Align(
-                              alignment: Alignment.bottomRight,
-                              child: Text(
-                                DateTimeFormater.formatTimeAMPMDate(
-                                    historyReminder.reminderDate ?? ''),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 10),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                );
+                return RemindersListTile(reminderController: reminderController,reminder:historyReminder );
               },
             ),
           );
