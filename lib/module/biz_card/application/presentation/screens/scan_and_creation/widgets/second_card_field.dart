@@ -495,16 +495,16 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                         continueText: 'Create Received Card',
                                         onTap: () {
                                           FocusScope.of(context).unfocus();
-                                          if (meetingDataKey.currentState!
-                                                  .validate() &&
-                                              receivedCardController
-                                                  .locationController
-                                                  .text
-                                                  .isNotEmpty) {
+                                          // if (meetingDataKey.currentState!
+                                          //         .validate() &&
+                                          //     receivedCardController
+                                          //         .locationController
+                                          //         .text
+                                                  // .isNotEmpty) {
                                             receivedCardController
                                                 .createReceivedCard(
                                                     context: context);
-                                          }
+                                          // }
                                         }),
                               ),
                               kHeight10
