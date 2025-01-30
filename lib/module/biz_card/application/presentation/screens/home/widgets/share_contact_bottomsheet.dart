@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/contacts/contacts_controller.dart';
 import 'package:bizkit/module/biz_card/domain/model/contact/share_card_contact/share_card_contact.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -124,6 +125,8 @@ class ShareCardThroughContactBottomSheet extends StatelessWidget {
                     child: GestureDetector(
                       onTap: () {
                         controller.shareCardToContacts(context, cardId: cardId);
+                        Get.find<CardController>()
+                            .updateShareCount(cardId: cardId);
                       },
                       child: Container(
                         width: double.infinity,

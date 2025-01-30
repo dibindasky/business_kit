@@ -42,102 +42,65 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
   @override
   Widget build(BuildContext context) {
     final notificationController = Get.find<BizcardNotificationController>();
-    return Scaffold(
-      appBar: AppBar(
-        leading: Padding(
-          padding: const EdgeInsets.all(7.0),
-          child: GestureDetector(
-            onTap: () {
-              GoRouter.of(context).pop(context);
-            },
-            child: CircleAvatar(
-              backgroundColor: Theme.of(context).colorScheme.onPrimary,
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                size: 18.sp,
-                color: Theme.of(context).colorScheme.onTertiary,
+    return PopScope(
+      onPopInvoked: (didPop) {
+        clearNotifications(notificationController);
+        GoRouter.of(context).pop();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: Padding(
+            padding: const EdgeInsets.all(7.0),
+            child: GestureDetector(
+              onTap: () {
+                clearNotifications(notificationController);
+                GoRouter.of(context).pop(context);
+              },
+              child: CircleAvatar(
+                backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                child: Icon(
+                  Icons.arrow_back_ios_new,
+                  size: 18.sp,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
               ),
             ),
           ),
+          backgroundColor: knill,
+          surfaceTintColor: knill,
+          title: Text(
+            'Notifications',
+            style: Theme.of(context).textTheme.displayMedium,
+          ),
         ),
-        backgroundColor: knill,
-        surfaceTintColor: knill,
-        title: Text(
-          'Notifications',
-          style: Theme.of(context).textTheme.displayMedium,
-        ),
-      ),
-      body: notificationController.bizcardNotifications.isEmpty
-          ? Column(
-              children: [
-                SizedBox(child: Image.asset(emptyNodata2)),
-                Text(
-                  'No notifications available\n at the moment',
-                  style: Theme.of(context).textTheme.titleSmall,
-                  textAlign: TextAlign.center,
-                )
-              ],
-            )
-          : Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Obx(
-                () {
-                  return Column(
-                    children: [
-                      Expanded(
-                        child: ListView.separated(
-                          controller: scrollController,
-                          shrinkWrap: true,
-                          separatorBuilder: (context, index) {
-                            return adjustHieght(10);
-                          },
-                          itemCount: notificationController
-                              .bizcardNotifications.length,
-                          itemBuilder: (context, index) {
-                            // log('notification length ${!state.notificationLoading && state.notification!.length <= index}=>$index ${state.notification!.length}');
-                            // final notification = state.notification![index];
-
-                            // if (state.notificationLoading &&
-                            //     index >= state.notification!.length - 1) {
-                            //   return const LoadingAnimation();
-                            // } else {
-
-                            return GestureDetector(
-                              onTap: () {
-                                // if (notification.tag == 'Connection request') {
-                                //   Navigator.push(
-                                //     context,
-                                //     cardFadePageRoute(
-                                //         const ScreenConnectionRequests()),
-                                //   );
-                                // }
-                                // if (notification.tag == 'Connection accepted') {
-                                //   Navigator.push(
-                                //     context,
-                                //     cardFadePageRoute(
-                                //         const MyConnectionsViewAllContacts()),
-                                //   );
-                                // }
-                                // if (notification.tag == 'Company Request') {
-                                //   Map<String, String> map =
-                                //       notification.cardId != null
-                                //           ? {
-                                //               'myCard': 'true',
-                                //               'cardId':
-                                //                   notification.cardId!.toString(),
-                                //             }
-                                //           : <String, String>{};
-                                //   GoRouter.of(context).pushNamed(
-                                //       Routes.cardDetailView,
-                                //       pathParameters: map);
-                                // Navigator.push(
-                                //   context,
-                                //   fadePageRoute(const Tabs()),
-                                // );
-                                // }
-                                // if (notification.tag == 'Request Diclined') {}
-                              },
-                              child: Dismissible(
+        body: notificationController.bizcardNotifications.isEmpty
+            ? Column(
+                children: [
+                  SizedBox(child: Image.asset(emptyNodata2)),
+                  Text(
+                    'No notifications available\n at the moment',
+                    style: Theme.of(context).textTheme.titleSmall,
+                    textAlign: TextAlign.center,
+                  )
+                ],
+              )
+            : Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: Obx(
+                  () {
+                    return Column(
+                      children: [
+                        Expanded(
+                          child: ListView.separated(
+                            controller: scrollController,
+                            shrinkWrap: true,
+                            separatorBuilder: (context, index) {
+                              return adjustHieght(10);
+                            },
+                            itemCount: notificationController
+                                .bizcardNotifications.length,
+                            itemBuilder: (context, index) {
+                              return Dismissible(
                                 key: Key(notificationController
                                         .bizcardNotifications[index].id ??
                                     ''),
@@ -181,16 +144,6 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
-                                          // Text(
-                                          //   DateTimeFormater.formatTimeAMPM(
-                                          //       notificationController
-                                          //           .bizcardNotifications[index]
-                                          //           .createdAt),
-                                          //   style: Theme.of(context)
-                                          //       .textTheme
-                                          //       .displaySmall
-                                          //       ?.copyWith(color: kGreyNormal),
-                                          // ),
                                         ],
                                       ),
                                       adjustHieght(10),
@@ -205,47 +158,42 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
                                             ?.copyWith(fontSize: 12),
                                       ),
                                       adjustHieght(7.h),
-                                      // Text(
-                                      //   'click to get more information',
-                                      //   style: Theme.of(context)
-                                      //       .textTheme
-                                      //       .displaySmall
-                                      //       ?.copyWith(color: kGreyNormal),
-                                      // ),
-                                      // adjustHieght(10),
                                     ],
                                   ),
                                 ),
-                              ),
-                            );
-                          },
+                              );
+                            },
+                          ),
                         ),
-                      ),
-                      adjustHieght(20.h),
-                    ],
-                  );
-                },
-              ),
-            ),
-      floatingActionButton:
-          notificationController.bizcardNotifications.isNotEmpty
-              ? FloatingActionButton(
-                  backgroundColor: Get.isDarkMode ? kwhite : kblack,
-                  child: Icon(Iconsax.close_square,
-                      color: Get.isDarkMode ? kblack : kwhite),
-                  onPressed: () {
-                    final bizcardNotificationIds = notificationController
-                        .bizcardNotifications
-                        .map((notification) => notification.id)
-                        .toList();
-
-                    notificationController
-                        .clearNotification(bizcardNotificationIds);
-                    GoRouter.of(context).pop();
+                        adjustHieght(20.h),
+                      ],
+                    );
                   },
-                )
-              : null,
+                ),
+              ),
+        floatingActionButton:
+            notificationController.bizcardNotifications.isNotEmpty
+                ? FloatingActionButton(
+                    backgroundColor: Get.isDarkMode ? kwhite : kblack,
+                    child: Icon(Iconsax.close_square,
+                        color: Get.isDarkMode ? kblack : kwhite),
+                    onPressed: () {
+                      clearNotifications(notificationController);
+                      GoRouter.of(context).pop();
+                    },
+                  )
+                : null,
+      ),
     );
+  }
+
+  void clearNotifications(
+      BizcardNotificationController notificationController) {
+    final bizcardNotificationIds = notificationController.bizcardNotifications
+        .map((notification) => notification.id)
+        .toList();
+
+    notificationController.clearNotification(bizcardNotificationIds);
   }
 }
 

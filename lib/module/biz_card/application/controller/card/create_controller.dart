@@ -16,7 +16,6 @@ import 'package:bizkit/module/biz_card/domain/model/cards/create_card/create_car
 import 'package:bizkit/module/biz_card/domain/model/cards/get_all_cards/bizcard.dart';
 import 'package:bizkit/module/biz_card/domain/model/cards/get_card_views_responce/view.dart';
 import 'package:bizkit/module/biz_card/domain/repository/service/card/card_repo.dart';
-import 'package:bizkit/module/module_manager/application/controller/module_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -41,6 +40,7 @@ class CardController extends GetxController {
   String toUserId = '';
   // Loading
   RxBool isLoading = false.obs;
+  RxBool isCardListLoading = false.obs;
   RxBool loadingForCardViews = false.obs;
 
   /// scanned card is my card or not
@@ -128,7 +128,7 @@ class CardController extends GetxController {
 
   Future<void> getAllcards(bool isLoad) async {
     if (!isLoad && bizcards.isNotEmpty) return;
-    isLoading.value = true;
+    isCardListLoading.value = true;
     bizcards.value = <Bizcard>[];
 
     // Step 1: Fetch and display local data first
@@ -136,14 +136,14 @@ class CardController extends GetxController {
 
     // Step 2: Then update with any network data if available
     await fetchBizcardsFromNetWork();
-    isLoading.value = false;
+    isCardListLoading.value = false;
   }
 
   Future<void> fetchBizcardsFromNetWork() async {
     final data = await cardRepo.getAllCards();
     data.fold(
       (l) {
-        isLoading.value = false;
+        isCardListLoading.value = false;
         update();
       },
       (r) async {
@@ -161,14 +161,14 @@ class CardController extends GetxController {
             }
           }
         }
-        isLoading.value = false;
+        isCardListLoading.value = false;
         update();
       },
     );
   }
 
   Future<void> fetchBizcardsFromLocalDb() async {
-    isLoading.value = true;
+    isCardListLoading.value = true;
     final localData =
         await bizcardsLocalService.getBizcardsFromLocalLocalStorage();
     localData.fold(
@@ -180,7 +180,7 @@ class CardController extends GetxController {
           bizcards.assignAll(success);
           defaultBizcardId.value =
               bizcards.firstWhere((e) => e.isDefault ?? false).bizcardId ?? '';
-          isLoading.value = false;
+          isCardListLoading.value = false;
         }
       },
     );
@@ -214,7 +214,10 @@ class CardController extends GetxController {
     final profileController = Get.find<ProfileController>();
     final data = await cardRepo.getCardDetail(cardId: cardId);
     data.fold(
-      (l) => isLoading.value = false,
+      (l) {
+       isLoading.value = false;
+       
+      },
       (r) async {
         bizcardDetail.value = r;
         if (profileController.isBizCardStorageEnabled.isTrue) {
