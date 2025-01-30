@@ -17,6 +17,8 @@ class TokenModel {
   String? logoutFromDevice;
   @JsonKey(name: 'organization_id')
   String? organizationId;
+  @JsonKey(name: 'employee_id')
+  String? employeeId;
   String? role;
   @JsonKey(name: 'allowed_accesses')
   List<Access>? allowedAccesses;
@@ -30,6 +32,7 @@ class TokenModel {
     this.organizationId,
     this.role,
     this.allowedAccesses,
+    this.employeeId,
   });
 
   factory TokenModel.fromJson(Map<String, dynamic> json,
@@ -42,6 +45,7 @@ class TokenModel {
         logoutFromDevice: json['logout_form_device'] as String?,
         organizationId: json['organization_id'] as String?,
         role: json['role'] as String?,
+        employeeId: json['employee_id'] as String?,
         allowedAccesses: fromLocalDb
             ? null
             : (json['allowed_accesses'] as List<dynamic>?)
@@ -57,6 +61,7 @@ class TokenModel {
       String? refreshToken,
       String? name,
       String? uid,
+      String? employeeId,
       String? logoutFromDevice,
       String? organizationId,
       List<Access>? allowedAccesses,
@@ -66,6 +71,7 @@ class TokenModel {
       refreshToken: refreshToken ?? this.refreshToken,
       name: name ?? this.name,
       uid: uid ?? this.uid,
+      employeeId: employeeId ?? this.employeeId,
       logoutFromDevice: logoutFromDevice ?? this.logoutFromDevice,
       organizationId: organizationId ?? this.organizationId,
       role: role ?? this.role,
@@ -74,6 +80,7 @@ class TokenModel {
   }
 
   static const String colUserId = 'user_id';
+  static const String colEmployeeId = 'employee_id';
   static const String colAccess = 'access';
   static const String colRefresh = 'refresh';
   static const String colName = 'name';

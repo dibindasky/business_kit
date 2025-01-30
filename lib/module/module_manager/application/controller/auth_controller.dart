@@ -227,6 +227,7 @@ class AuthenticationController extends GetxController {
     }
     await usersLocalRepo.addUserToLocalStorageIfNotPresentInStorage(
         model: model.copyWith(logoutFromDevice: 'login'));
+     await LocalStoragePreference.setEmpId(model.employeeId??"");
     await Get.find<AccessController>().initUserData();
     loadingAccountSwitching.value = false;
     getUserName();

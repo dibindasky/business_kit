@@ -1,3 +1,4 @@
+import 'package:bizkit/module/module_manager/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/module/module_manager/data/sqflite/users_local_service.dart';
 import 'package:bizkit/module/module_manager/domain/model/access/access.dart';
 import 'package:bizkit/module/module_manager/domain/repository/sqflite/users_local_service_repo.dart';
@@ -13,14 +14,23 @@ class AccessController extends GetxController {
   /// role of current user
   RxString userRole = 'user'.obs;
 
+  /// employee id of current user
+  RxString employeId = ''.obs;
+
   Future<void> initUserData() async {
     await getUserRole();
+    await getEmployeeId();
     // await getUserAccess();
   }
 
   Future<String> getUserRole() async {
     userRole.value = await SecureStorage.getRoll();
     return userRole.value;
+  }
+
+  Future<String> getEmployeeId() async {
+    employeId.value = await LocalStoragePreference.getEmpId();
+    return employeId.value;
   }
 
   Future<void> getUserAccess() async {

@@ -39,8 +39,9 @@ class UsersLocalService implements UsersLocalRepo {
                   ${TokenModel.colRefresh},
                   ${TokenModel.colRole},
                   ${TokenModel.colOrganisationId},
+                  ${TokenModel.colEmployeeId},
                   ${TokenModel.colLogout})
-          VALUES (?,?,?,?,?,?,?)
+          VALUES (?,?,?,?,?,?,?,?)
           ''';
 
       await localService.rawInsert(query, [
@@ -50,6 +51,7 @@ class UsersLocalService implements UsersLocalRepo {
         model.refreshToken ?? '',
         model.role ?? '',
         model.organizationId ?? '',
+        model.employeeId ?? '',
         model.logoutFromDevice ?? 'login'
       ]);
       for (var data in model.allowedAccesses ?? []) {
@@ -75,6 +77,7 @@ class UsersLocalService implements UsersLocalRepo {
           ${TokenModel.colRefresh} = ?,
           ${TokenModel.colRole} = ?,
           ${TokenModel.colOrganisationId} = ?,
+          ${TokenModel.colEmployeeId} = ?,
           ${TokenModel.colLogout} = ?
         WHERE 
           ${TokenModel.colUserId} = ? 
@@ -86,6 +89,7 @@ class UsersLocalService implements UsersLocalRepo {
         model.refreshToken ?? '',
         model.role ?? '',
         model.organizationId ?? '',
+        model.employeeId ?? '',
         model.logoutFromDevice ?? 'login',
         model.uid ?? ''
       ]);
@@ -185,7 +189,7 @@ class UsersLocalService implements UsersLocalRepo {
         return await addAccessToStorage(access: access);
       }
     } catch (e) {
-      log('addUserToLocalStorageIfNotPresentInStorage ======> ${e.toString()}');
+      log('addAccessToLocalStorageIfNotPresentInStorage ======> ${e.toString()}');
       return Left(Failure());
     }
   }
