@@ -157,8 +157,6 @@ class BusinessCard extends StatelessWidget {
                             // share to contact
                             ListTile(
                               onTap: () async {
-                                bizcardController.updateShareCount(
-                                    cardId: bizcard.bizcardId ?? '');
                                 GoRouter.of(context).pop('result');
                                 await showModalBottomSheet(
                                   context: Scaffold.of(context).context,
@@ -220,12 +218,8 @@ class BusinessCard extends StatelessWidget {
                                       backgroundColor: kred);
                                 }
                               },
-                              title: Text(
-                                'share',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 11),
+                              title: const Text(
+                                'share'
                               ),
                               leading: const Icon(Icons.share),
                             ),

@@ -112,7 +112,8 @@ class CardTextExtractionController extends GetxController {
             GoRouter.of(context).pushNamed(Routes.scanedDataFeilds);
           } else {
             GoRouter.of(context)
-                .pushReplacementNamed(Routes.cardCreationDetailAdding);
+                .pushNamed(Routes.cardCreationDetailAdding);
+                // .pushReplacementNamed(Routes.cardCreationDetailAdding);
           }
         } catch (e) {
           continueLoading.value = false;

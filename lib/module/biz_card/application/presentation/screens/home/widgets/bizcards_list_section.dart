@@ -46,31 +46,12 @@ class _BizcardsListSectionState extends State<BizcardsListSection> {
     final internetConnectinController =
         Get.find<InternetConnectionController>();
     return Obx(() {
-      if (bizcardController.isLoading.value) {
+      if (bizcardController.isCardListLoading.value) {
         return _buildShimmerLoading();
       }
 
       // Get the length of cards or default to 0 if null
       final cardCount = bizcardController.bizcards.length;
-
-      // Show loading or empty state if no cards
-      // if (cardCount == 0) {
-      //   return Padding(
-      //     padding: const EdgeInsets.symmetric(horizontal: 10),
-      //     child: Column(
-      //       children: [
-      //         Text('BizCards',style: Theme.of(context).textTheme.displayMedium),
-      //         SizedBox(
-      //           width: 382.w,
-      //           height: 400.h,
-      //           child: Center(
-      //             child: Image.asset(emptyNodata2),
-      //           ),
-      //         ),
-      //       ],
-      //     ),
-      //   );
-      // }
 
       return SizedBox(
         width: 382.w,
@@ -117,7 +98,7 @@ class _BizcardsListSectionState extends State<BizcardsListSection> {
                       }
                     },
                   ),
-                  kHeight30,
+                  // kHeight30,
                 ],
               );
             }
