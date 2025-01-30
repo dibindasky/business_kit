@@ -116,7 +116,7 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                     ),
                     Tab(
                       child: Text(
-                        'Reciver Cards',
+                        'Receiver Cards',
                         style: Theme.of(context).textTheme.displaySmall,
                       ),
                     ),

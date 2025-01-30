@@ -5,6 +5,7 @@ import 'package:bizkit/module/biz_card/application/controller/received_card/rece
 import 'package:bizkit/module/biz_card/application/presentation/screens2/card_create/widgets/last_skip_and_continue.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
@@ -121,6 +122,7 @@ class CardSecondScannedDatas extends StatelessWidget {
                             children: [
                               adjustHieght(khieght * 0.008),
                               AutocompleteTextField(
+                                inputFormatters: [AlphabeticInputFormatter()],
                                 textCapitalization: TextCapitalization.words,
                                 autocompleteItems: const [],
                                 validate: Validate.notNull,

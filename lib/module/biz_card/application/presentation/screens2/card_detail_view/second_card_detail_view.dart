@@ -207,7 +207,7 @@ class _ScreenCardSecondDetailViewState
                               heading: 'Occasion',
                               item: visitingCardController
                                       .visitingCardDetails.value.occation ??
-                                  'Occation',
+                                  'Occasion',
                             ),
                             ItemsContainer(
                               heading: 'Occupation',

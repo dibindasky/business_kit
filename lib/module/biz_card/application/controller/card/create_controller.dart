@@ -225,7 +225,7 @@ class CardController extends GetxController {
               bizcardModel: r);
         }
         personalInfoNetworkImage.value =
-            (bizcardDetail.value.personalDetails?.images?.isEmpty ?? false)
+            (bizcardDetail.value.personalDetails?.images?.isEmpty ?? true)
                 ? ''
                 : bizcardDetail.value.personalDetails!.images!.first;
         if (toEdit) {
@@ -304,6 +304,7 @@ class CardController extends GetxController {
   void deleteACard(
       {required CardDeleteModel cardDelete,
       required BuildContext context}) async {
+        GoRouter.of(context).pop(); 
     isLoading.value = true;
     final data = await cardRepo.deleteTheCard(cardDelete: cardDelete);
     data.fold(
@@ -315,6 +316,7 @@ class CardController extends GetxController {
             ? showSnackbar(context, message: 'Deleted Successfully')
             : showSnackbar(context, message: 'Restore Successfully');
         isLoading.value = false;
+        GoRouter.of(context).pop(); 
       },
     );
   }
