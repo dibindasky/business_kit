@@ -20,7 +20,9 @@ class ScreenPollDetailTask extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const PopupBackButton(title: 'Poll Details',),
+            const PopupBackButton(
+              title: 'Poll Details',
+            ),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -266,17 +268,23 @@ class _PollDetailAnswerTileState extends State<PollDetailAnswerTile> {
                           ),
                         ),
                         // Center the text
-                        Align(
-                          alignment:
-                              Alignment.center, // Ensures text is centered
-                          child: Text(
-                            pollAnswer?.supporters?[selectedIndex].reason ?? '',
-                            textAlign: TextAlign
-                                .center, // Makes the text align centrally
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(fontSize: 13),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 50),
+                          child: Align(
+                            alignment:
+                                Alignment.center, // Ensures text is centered
+                            child: Text(
+                              pollAnswer?.supporters?[selectedIndex].reason ??
+                                  '',
+
+                              textAlign: TextAlign
+                                  .center, // Makes the text align centrally
+
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 12.sp),
+                            ),
                           ),
                         ),
                         // Left Arrow

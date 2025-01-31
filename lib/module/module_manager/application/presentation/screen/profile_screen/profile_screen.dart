@@ -60,7 +60,7 @@ class ProfileScreen extends StatelessWidget {
                                   image: profileController.image.value,
                                 )
                               : CircleAvatar(
-                                  backgroundColor: kgrey,
+                                  backgroundColor: kneon.withOpacity(0.2),
                                   child: FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: profileController

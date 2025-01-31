@@ -77,7 +77,7 @@ class RecivercardCreation extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                       borderRadius: kBorderRadius10,
-                      color: Theme.of(context).colorScheme.surface),
+                      color: Theme.of(context).colorScheme.primary),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                   height: 50,

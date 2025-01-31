@@ -139,7 +139,7 @@ class BizCardNavBarScreen extends StatelessWidget {
                   right: 0,
                   bottom: 0,
                   child: CustomBottomBar(
-                    selectedColor: kneonDark,
+                    selectedColor: kneon,
                     unselectedColor: kGreyDark,
                     onTap: (index) {
                       controller.slectedtabIndex.value = index;

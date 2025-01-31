@@ -148,7 +148,7 @@ class _AttendenceNavbarModuleScreenState
                     right: 0,
                     bottom: 0,
                     child: CustomBottomBar(
-                      selectedColor: kneonDark,
+                      selectedColor: kneon,
                       unselectedColor: kGreyDark,
                       onTap: (index) {
                         controller.taskBottomIndex.value = index;
