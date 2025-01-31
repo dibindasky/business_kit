@@ -38,7 +38,6 @@ class CardLastSkipContinueButtons extends StatelessWidget {
         InkWell(
           onTap: onTap,
           child: Container(
-            width: 150.w,
             padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
             decoration: BoxDecoration(
               gradient: neonNewLinearGradient,

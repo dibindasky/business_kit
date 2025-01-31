@@ -481,8 +481,10 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                 textCapitalization:
                                     TextCapitalization.sentences,
                                 // validate: Validate.notNull,
-                                maxLines: 3,
+                                maxLines: 5,
+                                maxlegth: 300,
                                 labelText: 'Notes',
+                                hintText: 'Max Char 300',
                                 controller:
                                     receivedCardController.notesController,
                                 inputType: TextInputType.name,
