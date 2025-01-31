@@ -401,7 +401,7 @@ class ItemsContainer extends StatelessWidget {
               )
             : kempty,
         item != null && item != '' && istime
-            ? const Divider(color: neonShade)
+            ? heading=='Notes'?const Divider( color: knill,):const Divider(color: neonShade)
             : kempty
       ],
     );
@@ -453,6 +453,33 @@ class CardViewRowWiceIcons extends StatelessWidget {
                       itemsHeading: ['personal'],
                     );
                   });
+            }else{
+              showDialog(
+                context: context,
+                builder: (context) => Dialog(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 20, horizontal: 20),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).scaffoldBackgroundColor),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        kHeight10,
+                        Icon(Icons.mobile_off_rounded,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                        kHeight10,
+                        Text(
+                          'Phone numbers are not available',
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        kHeight10
+                      ],
+                    ),
+                  ),
+                ),
+              ); 
             }
           },
           image: gifPhone,
@@ -466,6 +493,7 @@ class CardViewRowWiceIcons extends StatelessWidget {
                     null &&
                 visitingCardController
                     .visitingCardDetails.value.email!.isNotEmpty) {
+                      
               emails.add(
                   visitingCardController.visitingCardDetails.value.email ?? '');
             }
@@ -489,6 +517,33 @@ class CardViewRowWiceIcons extends StatelessWidget {
                       itemsHeading: const ['personal'],
                     );
                   });
+            }else{
+              showDialog(
+                context: context,
+                builder: (context) => Dialog(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 20, horizontal: 20),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).scaffoldBackgroundColor),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        kHeight10,
+                        Icon(Icons.mobile_off_rounded,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                        kHeight10,
+                        Text(
+                          'Emails are not available',
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        kHeight10
+                      ],
+                    ),
+                  ),
+                ),
+              );
             }
           },
           image: gifMail,
@@ -666,7 +721,34 @@ class CardViewRowWiceIcons extends StatelessWidget {
                             ],
                     ),
                   ));
-                },
+                }
+              );
+            }else{
+              showDialog(
+                context: context,
+                builder: (context) => Dialog(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 20, horizontal: 20),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).scaffoldBackgroundColor),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        kHeight10,
+                        Icon(Icons.mobile_off_rounded,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                        kHeight10,
+                        Text(
+                          'Websites link are not available',
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        kHeight10
+                      ],
+                    ),
+                  ),
+                ),
               );
             }
           },
@@ -755,6 +837,33 @@ class CardViewRowWiceIcons extends StatelessWidget {
                             ),
                           ],
                         ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }else{
+              showDialog(
+                context: context,
+                builder: (context) => Dialog(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 20, horizontal: 20),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).scaffoldBackgroundColor),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        kHeight10,
+                        Icon(Icons.mobile_off_rounded,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                        kHeight10,
+                        Text(
+                          'Location are not available',
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        kHeight10
                       ],
                     ),
                   ),
