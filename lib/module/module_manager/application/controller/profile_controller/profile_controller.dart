@@ -211,6 +211,19 @@ class ProfileController extends GetxController {
     });
   }
 
+  profileImageDelete() async {
+    imageChangingLoading.value = true;
+    final result = await profileService.deleteProfile();
+    result.fold((failure) {
+    imageChangingLoading.value = false;
+      showCustomToast(message: 'something went wrong', backgroundColor: kred);
+    }, (success) {
+    imageChangingLoading.value = false;
+    image.value='';
+      showCustomToast(message: 'Successfully updated', backgroundColor: kblack);
+    });
+  }
+
   void profileNameEditSave(BuildContext context) async {
     nameChangingLoading.value = true;
     ProfileModel profileModel = ProfileModel(name: name.value);

@@ -1,5 +1,6 @@
 import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/widgets/profile_edit_widgets/profile_image_widget.dart';
+import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/widgets/profile_screen_bottom_sheet.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
@@ -72,11 +73,11 @@ class ScreenProfileEdit extends StatelessWidget {
                             isProfileScreen: false,
                             image: controller.image.value,
                             onCamPressed: () {
-                              controller.profileIamgePicking(context, true);
+                              // controller.profileIamgePicking(context, true);
                             },
-                            onGalleryPressed: () =>
-                                controller.profileIamgePicking(context, false),
-                          )
+                            onGalleryPressed: () {}
+                            // controller.profileIamgePicking(context, false),
+                            )
                         : SizedBox(
                             width: 135.w,
                             height: 135.h,
@@ -107,19 +108,28 @@ class ScreenProfileEdit extends StatelessWidget {
                                       alignment: Alignment.bottomRight,
                                       child: IconButton(
                                           onPressed: () {
-                                            cameraAndGalleryPickImage(
-                                                context: context,
-                                                onPressCam: () {
-                                                  controller
-                                                      .profileIamgePicking(
-                                                          context, true);
-                                                },
-                                                onPressGallery: () {
-                                                  controller
-                                                      .profileIamgePicking(
-                                                          context, false);
-                                                },
-                                                tittle: 'Pick Image');
+                                            showModalBottomSheet(
+                                              
+                                              showDragHandle: true,
+                                              context: context,
+                                              backgroundColor:
+                                                  Colors.white,
+                                              builder: (context) =>
+                                                  const ProfileBottomSheet(),
+                                            );
+                                            // cameraAndGalleryPickImage(
+                                            //     context: context,
+                                            //     onPressCam: () {
+                                            //       controller
+                                            //           .profileIamgePicking(
+                                            //               context, true);
+                                            //     },
+                                            //     onPressGallery: () {
+                                            //       controller
+                                            //           .profileIamgePicking(
+                                            //               context, false);
+                                            //     },
+                                            //     tittle: 'Pick Image');
                                           },
                                           icon: const Icon(
                                             Icons.camera_alt_rounded,

@@ -1,3 +1,4 @@
+import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/widgets/profile_screen_bottom_sheet.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:flutter/material.dart';
@@ -42,20 +43,18 @@ class _ProfileImagePreviewState extends State<ProfileImagePreview> {
                   alignment: Alignment.bottomRight,
                   child: IconButton(
                       onPressed: () {
-                        cameraAndGalleryPickImage(
-                            context: context,
-                            onPressCam: () {
-                              widget.onCamPressed!();
-                            },
-                            onPressGallery: () {
-                              widget.onGalleryPressed!();
-                            },
-                            tittle: 'Pick Image');
+                        showModalBottomSheet(
+                          showDragHandle: true,
+                          
+                          context: context,
+                          backgroundColor: Colors.white ,
+                          builder: (context) => const ProfileBottomSheet(),
+                        );
                       },
                       icon: const Icon(
                         Icons.camera_alt_rounded,
                         color: neonShade,
-                      )))
+                      )) )
               : const SizedBox()
         ],
       ),
