@@ -322,8 +322,6 @@ class TotalTasksScreen extends StatelessWidget {
                                     'Completed Tasks' ||
                                 homeController.taskCategory.value !=
                                     'Killed Tasks') {
-                              print(
-                                  'filete type refresh call -----------------------------------------');
                               taskController.filterByType();
                               taskController.filterPinnedTasksByType(
                                   refresh: true);

@@ -134,7 +134,7 @@ class _ScreenLoginState extends State<ScreenLogin>
                             CustomTextFormField(
                               labelText: 'Email or Phone',
                               controller: emailPhoneController,
-                              validate: Validate.emailOrPhone,
+                              // validate: Validate.emailOrPhone,
                               inputType: TextInputType.emailAddress,
                             ),
                             kHeight20,
@@ -209,7 +209,7 @@ class _ScreenLoginState extends State<ScreenLogin>
                             CustomTextFormField(
                               labelText: 'Email or Phone',
                               controller: emailPhonePasswordController,
-                              validate: Validate.emailOrPhone,
+                              // validate: Validate.emailOrPhone,
                               inputType: TextInputType.emailAddress,
                             ),
                             kHeight20,

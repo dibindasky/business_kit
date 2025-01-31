@@ -87,7 +87,7 @@ class TaskContainer extends StatelessWidget {
         typeTask?.deadLine ??
         tasksInsideFolder?.deadLine ??
         tasksInsideInnerFolder?.deadLine ??
-        'No deadline';
+        'No Deadline';
 
 // Define the text color
     final textColor = isMatched ? kOrange : kblack;
@@ -433,8 +433,9 @@ class TaskContainer extends StatelessWidget {
                           ? adjustHieght(10.h)
                           : adjustHieght(0),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                          adjustWidth(20),
                           isMatched
                               ? Flash(
                                   //Flash , ShakeX
@@ -461,7 +462,7 @@ class TaskContainer extends StatelessWidget {
                                       .displaySmall
                                       ?.copyWith(color: textColor),
                                 ),
-                          adjustWidth(50.w),
+                          const Spacer(),
                           Text(
                             maxLines: 1,
                             softWrap: true,

@@ -166,6 +166,8 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                             AutocompleteTextField(
                               validate: Validate.notNull,
                               label: 'Name *',
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               inputFormatters: [AlphabeticInputFormatter()],
                               controller: cardController.nameController,
                               inputType: TextInputType.text,
@@ -181,6 +183,9 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                               validate: Validate.phone,
                               maxLength: 10,
                               label: 'Phone Number *',
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              inputFormatters: [NumericInputFormatter()],
                               controller: cardController.phoneController,
                               inputType: TextInputType.phone,
                               autocompleteItems: textExtractionController
@@ -193,6 +198,8 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                             AutocompleteTextField(
                               validate: Validate.email,
                               label: 'Email *',
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               controller: cardController.emailController,
                               inputType: TextInputType.emailAddress,
                               autocompleteItems:
@@ -206,6 +213,8 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                               showDropdownOnTap: true,
                               validate: Validate.notNull,
                               label: 'Company Name *',
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               textCapitalization: TextCapitalization.words,
                               controller: cardController.companyNameController,
                               autocompleteItems:
@@ -216,6 +225,8 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                                 onTap: () => FocusManager.instance.primaryFocus
                                     ?.unfocus(),
                                 enabled: false,
+                                autoValidateMode:
+                                    AutovalidateMode.onUserInteraction,
                                 validate: Validate.notNull,
                                 label: 'Business Category *',
                                 controller:
@@ -228,6 +239,8 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                             AutocompleteTextField(
                               showDropdownOnTap: true,
                               validate: Validate.notNull,
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               label: 'Designation *',
                               textCapitalization: TextCapitalization.words,
                               controller: cardController.designationController,
