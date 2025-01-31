@@ -147,4 +147,13 @@ class ApiEndPoints {
   static const String quickTask = '/quick-tasks/';
   static const String quickTasksRequests = '/quick-tasks-requests/';
   static const String taskHierarchy = '/monitor-tasks/';
+
+  // -------------------------------------------------------------------------------------
+
+  /// [ ATTENDENCE MODULE ]
+  ///
+  static const String attendence = '/organization/get-attendance/';
+  static const String clockInOrOut = '/attendance/mark-attendance/';
+  static const String breakOutOrIn = '/attendance/mark-breaks/';
+  static const String pellAndPeltDetails = '/attendance/get-pell-pelt-details/';
 }

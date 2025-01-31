@@ -1,6 +1,7 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SkipOrContinueButtons extends StatelessWidget {
   const SkipOrContinueButtons(
@@ -25,7 +26,7 @@ class SkipOrContinueButtons extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
                   decoration: BoxDecoration(
-                    border: Border.all(color: neonShade),
+                    border: Border.all(color: kneon),
                     borderRadius: const BorderRadius.all(
                       Radius.circular(5),
                     ),
@@ -38,10 +39,11 @@ class SkipOrContinueButtons extends StatelessWidget {
         InkWell(
           onTap: onTap,
           child: Container(
+            width: 150.w,
             padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
-            decoration: const BoxDecoration(
-              color: neonShade,
-              borderRadius: BorderRadius.all(
+            decoration: BoxDecoration(
+              gradient: neonNewLinearGradient,
+              borderRadius: const BorderRadius.all(
                 Radius.circular(5),
               ),
             ),

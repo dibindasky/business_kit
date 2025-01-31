@@ -52,14 +52,20 @@ class ScreenProfileEdit extends StatelessWidget {
                 return SizedBox(
                   height: 135.h,
                   width: 135.w,
-                  child: const Center(child: CircularProgressIndicator()),
+                  child: const Center(
+                      child: CircularProgressIndicator(
+                    strokeWidth: 3,
+                  )),
                 );
               } else {
                 return controller.imageChangingLoading.value
                     ? SizedBox(
                         height: 135.h,
                         width: 135.w,
-                        child: const Center(child: CircularProgressIndicator()),
+                        child: const Center(
+                            child: CircularProgressIndicator(
+                          strokeWidth: 3,
+                        )),
                       )
                     : controller.image.value.isNotEmpty
                         ? ProfileImagePreview(
@@ -81,14 +87,15 @@ class ScreenProfileEdit extends StatelessWidget {
                                       width: 135.w,
                                       height: 135.h,
                                       child: CircleAvatar(
-                                          backgroundColor: kgrey,
+                                          backgroundColor:
+                                              kneon.withOpacity(0.2),
                                           child: FittedBox(
                                               fit: BoxFit.scaleDown,
                                               child: Text(
                                                   style:
                                                       textHeadStyle1.copyWith(
                                                           color: kblack,
-                                                          fontSize: 80.sp),
+                                                          fontSize: 75.sp),
                                                   controller.name.value
                                                               .length <=
                                                           1
@@ -116,7 +123,7 @@ class ScreenProfileEdit extends StatelessWidget {
                                           },
                                           icon: const Icon(
                                             Icons.camera_alt_rounded,
-                                            color: neonShade,
+                                            color: kblack,
                                           ))),
                                 ],
                               ),
@@ -145,7 +152,7 @@ class ScreenProfileEdit extends StatelessWidget {
                               ? IconButton(
                                   icon: const Icon(
                                     Icons.check_circle_outline,
-                                    color: neonShade,
+                                    color: kneon,
                                   ),
                                   onPressed: () {
                                     controller.profileNameEditSave(context);
@@ -181,7 +188,7 @@ class ScreenProfileEdit extends StatelessWidget {
                                     },
                                     icon: const Icon(
                                       Icons.check_circle_outline,
-                                      color: neonShade,
+                                      color: kneon,
                                     ))
                                 : null),
               );

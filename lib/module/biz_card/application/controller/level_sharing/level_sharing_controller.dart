@@ -11,6 +11,7 @@ import 'package:bizkit/module/biz_card/domain/repository/service/level_sharing/l
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -132,33 +133,24 @@ class LevelSharingController extends GetxController {
       {required UpdateCommonSharedFieldsModel updateCommonSharedFields,
       required BuildContext context}) async {
     commonLevelSharingLoading.value = true;
-    final scaffoldMessenger = ScaffoldMessenger.of(context);
+
     final data = await levelSharingService.updateCommonSharedFields(
         updateCommonSharedFields: updateCommonSharedFields);
 
     data.fold(
       (failure) {
         commonLevelSharingLoading.value = false;
-        scaffoldMessenger.showSnackBar(
-          SnackBar(
-            content: Text(
-              errorMessage,
-              style: Theme.of(context).textTheme.displaySmall,
-            ),
-            backgroundColor: kred,
-          ),
+
+        showCustomToast(
+          message: errorMessage,
+          backgroundColor: kred,
         );
       },
       (success) {
         commonLevelSharingLoading.value = false;
-        scaffoldMessenger.showSnackBar(
-          SnackBar(
-            content: Text(
-              'Common shared fields updated successfully',
-              style: Theme.of(context).textTheme.displaySmall?.copyWith(color:kwhite),
-            ),
-            backgroundColor: neonShade,
-          ),
+
+        showCustomToast(
+          message: 'Common shared fields updated successfully',
         );
         fetchIndividualSharedFields(
             queryParameter: IndividualSharedFieldsQueryParamsModel(
@@ -200,7 +192,7 @@ class LevelSharingController extends GetxController {
       {required IndividualSharedFieldsResponce updateIndividualSharedFields,
       required BuildContext context}) async {
     individualLevelSharingLoading.value = true;
-    final scaffoldMessenger = ScaffoldMessenger.of(context);
+
     final data = await levelSharingService.updateIndividualSharedFields(
         updateIndividualSharedFields: updateIndividualSharedFields,
         sendPersonalOnly:
@@ -209,26 +201,14 @@ class LevelSharingController extends GetxController {
     data.fold(
       (failure) {
         individualLevelSharingLoading.value = false;
-        scaffoldMessenger.showSnackBar(
-          SnackBar(
-            content: Text(
-              errorMessage,
-              style: Theme.of(context).textTheme.displaySmall,
-            ),
-            backgroundColor: kred,
-          ),
-        );
+
+        showCustomToast(message: errorMessage, backgroundColor: kred);
       },
       (success) {
         individualLevelSharingLoading.value = false;
-        scaffoldMessenger.showSnackBar(
-          SnackBar(
-            content: Text(
-              'Individual shared fields updated successfully',
-              style: Theme.of(context).textTheme.displaySmall?.copyWith(color:kwhite),
-            ),
-            backgroundColor: neonShade,
-          ),
+
+        showCustomToast(
+          message: 'Individual shared fields updated successfully',
         );
 
         // GoRouter.of(context).pop();

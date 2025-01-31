@@ -2,8 +2,10 @@ import 'package:bizkit/module/attendence/application/presentation/widgets/attend
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 import '../../../../../../utils/constants/colors.dart';
+import '../../../controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'widgets/activity_container_widget.dart';
 import 'widgets/home_middle_section.dart';
 
@@ -12,6 +14,7 @@ class AttendenceHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // final peltAndPellController = Get.find<PeltAndPellController>();
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
