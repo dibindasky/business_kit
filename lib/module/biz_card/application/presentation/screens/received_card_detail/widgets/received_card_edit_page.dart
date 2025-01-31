@@ -9,6 +9,7 @@ import 'package:bizkit/utils/images/image_preview.dart';
 import 'package:bizkit/module/biz_card/domain/model/received_cards/visiting_card_edit_model/visiting_card_edit_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
@@ -183,7 +184,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                       ),
                                     ),
                                   )
-                                : SizedBox()
+                                : const SizedBox()
                           ],
                         ),
                         adjustHieght(20),
@@ -281,143 +282,72 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 ],
                               ),
                         adjustHieght(20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('Selfie image',
-                                style: Theme.of(context).textTheme.titleMedium),
-                            visitingCardController.selfiesListForEdit.isEmpty
-                                ? SizedBox(
-                                    height: 30,
-                                    width: 30,
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(10),
-                                      child: ColoredBox(
-                                        color: neonShade,
-                                        child: IconButton(
-                                          padding: EdgeInsets.zero,
-                                          onPressed: () {
-                                            cameraAndGalleryPickImage(
-                                              context: context,
-                                              onPressCam: () async {
-                                                final img =
-                                                    await ImagePickerClass
-                                                        .getImage(camera: true);
-                                                if (img != null) {
-                                                  // imageList.insert(0, Selfie(selfie: img.base64));
-                                                  // newImageList.add(Selfie(selfie: img.base64));
-                                                  visitingCardController
-                                                      .selfiesListForEdit
-                                                      .add(ImageCard(
-                                                          image: img.base64 ??
-                                                              ''));
-                                                  setState(() {});
-                                                }
+                        Obx(() => Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text('Selfie image',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium),
+                                visitingCardController
+                                        .selfiesListForEdit.isEmpty
+                                    ? SizedBox(
+                                        height: 30,
+                                        width: 30,
+                                        child: ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          child: ColoredBox(
+                                            color: neonShade,
+                                            child: IconButton(
+                                              padding: EdgeInsets.zero,
+                                              onPressed: () {
+                                                pickSelfieImage(context);
                                               },
-                                              onPressGallery: () async {
-                                                final img =
-                                                    await ImagePickerClass
-                                                        .getImage(
-                                                            camera: false);
-                                                if (img != null) {
-                                                  // imageList.insert(0, Selfie(selfie: img.base64));
-                                                  // newImageList.add(Selfie(selfie: img.base64));
-                                                  visitingCardController
-                                                      .selfiesListForEdit
-                                                      .add(ImageCard(
-                                                          image: img.base64 ??
-                                                              ''));
-                                                  setState(() {});
-                                                }
-                                              },
-                                            );
-                                          },
-                                          icon: const Icon(
-                                            size: 20,
-                                            color: kwhite,
-                                            Icons.add,
+                                              icon: const Icon(
+                                                size: 20,
+                                                color: kwhite,
+                                                Icons.add,
+                                              ),
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  )
-                                :const SizedBox(),
-                          ],
-                        ),
+                                      )
+                                    : const SizedBox(),
+                              ],
+                            )),
                         adjustHieght(20),
                         Obx(
                           () => (visitingCardController.visitingCardDetails
                                       .value.selfie?.isEmpty ??
                                   false)
                               ? const Text('Selfie image is empty')
-                              :visitingCardController.selfiesListForEdit.isEmpty
-                                ?const SizedBox(): Stack(
-                                  children: [
-                                    SizedBox(
-                                      height: 170.dm,
-                                      child: ListView.separated(
-                                        separatorBuilder: (context, index) {
-                                          return adjustWidth(10);
-                                        },
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: visitingCardController
-                                            .selfiesListForEdit.length,
-                                        itemBuilder: (context, index) {
-                                          //  final imageSelfie = imageList[index];
-                                          // if (imageSelfie.selfie == null) {
-                                          //   return kempty;
-                                          // }
-                                          return Stack(
-                                            children: [
-                                              InkWell(
-                                                onTap: () {
-                                                  // Navigator.push(
-                                                  //   context,
-                                                  //   MaterialPageRoute(
-                                                  //     builder: (context) =>
-                                                  //         SlidablePhotoGallery(
-                                                  //       images: imageList
-                                                  //           .map((e) => e.selfie!)
-                                                  //           .toList(),
-                                                  //       initialIndex: index,
-                                                  //     ),
-                                                  //   ),
-                                                  // );
-                                                },
-                                                child: visitingCardController
-                                                        .selfiesListForEdit[
-                                                            index]
-                                                        .networkImage
-                                                    ? AspectRatio(
-                                                        aspectRatio: 1.3 / 1,
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(20),
-                                                          child: SizedBox(
-                                                            width: 300.dm,
-                                                            height: 170.dm,
-                                                            child:
-                                                                Image.network(
-                                                              visitingCardController
-                                                                      .selfiesListForEdit[
-                                                                          index]
-                                                                      .image ??
-                                                                  '',
-                                                              fit: BoxFit.cover,
-                                                              errorBuilder:
-                                                                  (context,
-                                                                      error,
-                                                                      stackTrace) {
-                                                                return const Icon(
-                                                                    Icons
-                                                                        .error);
-                                                              },
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      )
-                                                    : Obx(() => AspectRatio(
+                              : visitingCardController
+                                      .selfiesListForEdit.isEmpty
+                                  ? const SizedBox()
+                                  : Stack(
+                                      children: [
+                                        SizedBox(
+                                          height: 170.dm,
+                                          child: ListView.separated(
+                                            separatorBuilder: (context, index) {
+                                              return adjustWidth(10);
+                                            },
+                                            scrollDirection: Axis.horizontal,
+                                            itemCount: visitingCardController
+                                                .selfiesListForEdit.length,
+                                            itemBuilder: (context, index) {
+                                              //  final imageSelfie = imageList[index];
+                                              // if (imageSelfie.selfie == null) {
+                                              //   return kempty;
+                                              // }
+                                              return Stack(
+                                                children: [
+                                                  visitingCardController
+                                                          .selfiesListForEdit[
+                                                              index]
+                                                          .networkImage
+                                                      ? AspectRatio(
                                                           aspectRatio: 1.3 / 1,
                                                           child: ClipRRect(
                                                             borderRadius:
@@ -428,12 +358,12 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                               width: 300.dm,
                                                               height: 170.dm,
                                                               child:
-                                                                  Image.memory(
-                                                                base64Decode(visitingCardController
+                                                                  Image.network(
+                                                                visitingCardController
                                                                         .selfiesListForEdit[
                                                                             index]
                                                                         .image ??
-                                                                    ''),
+                                                                    '',
                                                                 fit: BoxFit
                                                                     .cover,
                                                                 errorBuilder:
@@ -447,54 +377,107 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                               ),
                                                             ),
                                                           ),
-                                                        )),
-                                              ),
-                                              Positioned(
-                                                top: 10,
-                                                right: 10,
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                  child: ColoredBox(
-                                                    color: neonShade,
-                                                    child: IconButton(
-                                                      onPressed: () {
-                                                        showCustomConfirmationDialogue(
-                                                          context: context,
-                                                          buttonText: 'Delete',
-                                                          description:
-                                                              'Are you sure you want to delete this image',
-                                                          title:
-                                                              'Delete Confirmation',
-                                                          onTap: () {
-                                                            visitingCardController
-                                                                .selfiesListForEdit
-                                                                .removeWhere(
-                                                              (element) =>
-                                                                  element ==
-                                                                  visitingCardController
+                                                        )
+                                                      : Obx(() => AspectRatio(
+                                                            aspectRatio:
+                                                                1.3 / 1,
+                                                            child: ClipRRect(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          20),
+                                                              child: SizedBox(
+                                                                width: 300.dm,
+                                                                height: 170.dm,
+                                                                child: Image
+                                                                    .memory(
+                                                                  base64Decode(visitingCardController
                                                                           .selfiesListForEdit[
-                                                                      index],
+                                                                              index]
+                                                                          .image ??
+                                                                      ''),
+                                                                  fit: BoxFit
+                                                                      .cover,
+                                                                  errorBuilder:
+                                                                      (context,
+                                                                          error,
+                                                                          stackTrace) {
+                                                                    return const Icon(
+                                                                        Icons
+                                                                            .error);
+                                                                  },
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          )),
+                                                  Positioned(
+                                                    top: 10,
+                                                    right: 10,
+                                                    child: ClipRRect(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10),
+                                                      child: ColoredBox(
+                                                        color: neonShade,
+                                                        child: IconButton(
+                                                          onPressed: () {
+                                                            showCustomConfirmationDialogue(
+                                                              context: context,
+                                                              buttonText:
+                                                                  'Delete',
+                                                              description:
+                                                                  'Are you sure you want to delete this image',
+                                                              title:
+                                                                  'Delete Confirmation',
+                                                              onTap: () {
+                                                                visitingCardController
+                                                                    .selfiesListForEdit
+                                                                    .removeWhere(
+                                                                  (element) =>
+                                                                      element ==
+                                                                      visitingCardController
+                                                                              .selfiesListForEdit[
+                                                                          index],
+                                                                );
+                                                              },
                                                             );
                                                           },
-                                                        );
-                                                      },
-                                                      icon: const Icon(
-                                                        size: 30,
-                                                        color: kwhite,
-                                                        Icons.delete,
+                                                          icon: const Icon(
+                                                            size: 30,
+                                                            color: kwhite,
+                                                            Icons.delete,
+                                                          ),
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
+                                                ],
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                        Positioned(
+                                            bottom: 5,
+                                            right: 5,
+                                            child: GestureDetector(
+                                              onTap: () {
+                                                pickSelfieImage(context);
+                                              },
+                                              child: Container(
+                                                height: 50,
+                                                width: 50,
+                                                decoration: BoxDecoration(
+                                                    color: neonShade,
+                                                    borderRadius:
+                                                        kBorderRadius10),
+                                                child: const Icon(
+                                                  Icons.add,
+                                                  color: kwhite,
                                                 ),
                                               ),
-                                            ],
-                                          );
-                                        },
-                                      ),
+                                            ))
+                                      ],
                                     ),
-                                  ],
-                                ),
                         ),
                         kHeight15,
                         Form(
@@ -609,17 +592,16 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 inputType: TextInputType.name,
                               ),
                               adjustHieght(20),
-                              CardLastSkipContinueButtons(
-                                continueText: '  Save  ',
-                                onTap: () {
-                                  // final cardImage = visitingCardController
-                                  //                 .visitingCardDetails
-                                  //                 .value
-                                  //                 .cardImage;
-                                  visitingCardController.editVisitingCard(
-                                      context: context);
-                                },
-                              ),
+                              Obx(() => visitingCardController
+                                      .recivedCardSaveLoading.value
+                                  ? const LoadingAnimation()
+                                  : CardLastSkipContinueButtons(
+                                      continueText: '  Save  ',
+                                      onTap: () {
+                                        visitingCardController.editVisitingCard(
+                                            context: context);
+                                      },
+                                    )),
                               adjustHieght(40)
                             ],
                           ),
@@ -633,6 +615,28 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<dynamic> pickSelfieImage(BuildContext context) {
+    return cameraAndGalleryPickImage(
+      context: context,
+      onPressCam: () async {
+        final img = await ImagePickerClass.getImage(camera: true);
+        if (img != null) {
+          visitingCardController.selfiesListForEdit.insert(
+              0, ImageCard(image: img.base64 ?? '', networkImage: false));
+          setState(() {});
+        }
+      },
+      onPressGallery: () async {
+        final img = await ImagePickerClass.getImage(camera: false);
+        if (img != null) {
+          visitingCardController.selfiesListForEdit.insert(
+              0, ImageCard(image: img.base64 ?? '', networkImage: false));
+          setState(() {});
+        }
+      },
     );
   }
 }
