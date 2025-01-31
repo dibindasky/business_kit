@@ -95,4 +95,19 @@ class ProfileService implements ProfileRepo {
       return Left(Failure(message: errorMessage));
     }
   }
+  
+  @override
+  Future<Either<Failure, SuccessResponce>> deleteProfile()async {
+    try{
+      await apiService.delete(ApiEndPoints.nameAndImage);
+      return Right(SuccessResponce(message: 'successfully done'));
+
+    }on DioException catch(e){
+      log(e.message.toString());
+      return Left(Failure(message: e.message));
+    }catch(e){
+      log(e.toString());
+      return Left(Failure(message: e.toString()));
+    }
+  }
 }
