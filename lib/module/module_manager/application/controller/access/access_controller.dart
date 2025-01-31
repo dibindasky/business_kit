@@ -23,6 +23,10 @@ class AccessController extends GetxController {
     // await getUserAccess();
   }
 
+  // is an employee loged in
+  bool isEmployee() => userRole.value == 'employee';
+  bool isUser() => userRole.value == 'user';
+
   Future<String> getUserRole() async {
     userRole.value = await SecureStorage.getRoll();
     return userRole.value;

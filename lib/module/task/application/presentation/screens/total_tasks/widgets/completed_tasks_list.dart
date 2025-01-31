@@ -21,9 +21,9 @@ class CompletedTasksListView extends StatelessWidget {
   Widget build(BuildContext context) {
     final internetConnectinController =
         Get.find<InternetConnectionController>();
-        
+
     final taskController = Get.find<CreateTaskController>();
-   log('competed tasks ${taskController.completedTasks.first.toJson()}');
+    log('competed tasks ${taskController.completedTasks.first.toJson()}');
     return Obx(
       () {
         if (taskController.filterByTypeLoading.value) {
@@ -46,7 +46,7 @@ class CompletedTasksListView extends StatelessWidget {
                     },
                   )));
         } else if (taskController.completedTasks.isEmpty) {
-            return Container();
+          return Container();
           // return ErrorRefreshIndicator(
           //   image: emptyNodata2,
           //   errorMessage: 'No completed tasks',
@@ -107,10 +107,19 @@ class CompletedTasksListView extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  typeTask.deadLine ?? '',
+                                  'Deadline : ',
+                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 11, color: kgrey),
+                                ),
+                                Text(
+                                  typeTask.deadLine ?? 'No Deadline',
                                   overflow: TextOverflow.ellipsis,
                                   softWrap: true,
                                   style: Theme.of(context)
@@ -118,13 +127,15 @@ class CompletedTasksListView extends StatelessWidget {
                                       .displaySmall
                                       ?.copyWith(fontSize: 10),
                                 ),
+                                const Spacer(),
                                 Text(
                                     maxLines: 1,
                                     softWrap: true,
                                     overflow: TextOverflow.ellipsis,
                                     typeTask.isOwned == true
-                                        ? 'Created by  ${typeTask.createdBy?.name ?? 'no name'}'
-                                        : 'Assigned by ${typeTask.createdBy?.name ?? 'no name'}',
+                                        ? 'Created by you'
+                                        // ? 'Created by  ${typeTask.createdBy?.name ?? 'no name'}'
+                                        : 'Assigned by ${typeTask.createdBy?.name ?? 'Bizkit User'}',
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall
@@ -132,7 +143,7 @@ class CompletedTasksListView extends StatelessWidget {
                               ],
                             ),
                           ),
-                          adjustHieght(10),
+                          // adjustHieght(10),
                         ],
                       ),
                     ),

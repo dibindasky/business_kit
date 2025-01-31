@@ -565,6 +565,9 @@ class ChatController extends GetxController {
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
 
+      case 'subtask_completion':
+        
+
       case 'delete_file':
         if (!((decodedMessage['message_exist'] as bool?) ?? true)) {
           noMessage.value = true;
