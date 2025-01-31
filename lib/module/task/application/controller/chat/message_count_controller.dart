@@ -48,8 +48,8 @@ class MessageCountController extends GetxController {
                 if (task.notificationType != null) {
                   // log('TASK MODULE NOTIFICATION ', name: 'TASK NOTIFICATION');
 
-                  audioPlayerHandler
-                      .showNotificationWithSound(task.message ?? '');
+                  // audioPlayerHandler
+                  //     .showNotificationWithSound(task.message ?? '');
                 }
                 viewed.value = true;
               } else {
@@ -61,6 +61,10 @@ class MessageCountController extends GetxController {
             for (var k in (unread.unreadCounts?.keys.toList()) ?? []) {
               unreadCounts[k] = (unread.unreadCounts?[k] ?? 0).obs;
             }
+          } else if (decodedData.containsKey('type')) {
+            print(decodedData);
+            audioPlayerHandler
+                .showNotificationWithSound(decodedData['message'] ?? '');
           }
         },
         onErrors: (error) {
