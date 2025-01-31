@@ -254,7 +254,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                                   const SizedBox(height: 20),
                                   Text(
                                     visitingCardController.visitingCardDetails
-                                            .value.company ??
+                                            .value.name ??
                                         '',
                                     overflow: TextOverflow.ellipsis,
                                     style: Theme.of(context)
@@ -286,12 +286,19 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                                   children: [
                                     adjustHieght(10),
                                     ItemsContainer(
+                                      heading: 'Company',
+                                      item: visitingCardController.visitingCardDetails
+                                            .value.company ??
+                                        ' ',
+                                    ),
+                                    adjustHieght(10),
+                                    ItemsContainer(
                                       heading: 'Location',
                                       item: visitingCardController
                                               .visitingCardDetails
                                               .value
                                               .location ??
-                                          'Location',
+                                          ' ',
                                     ),
                                     ItemsContainer(
                                       heading: 'Occasion',
@@ -299,7 +306,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                                               .visitingCardDetails
                                               .value
                                               .occation ??
-                                          'Occasion',
+                                          ' ',
                                     ),
                                     // ItemsContainer(
                                     //   heading: 'Occupation',
@@ -315,7 +322,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                                               .visitingCardDetails
                                               .value
                                               .designation ??
-                                          'Designation',
+                                          ' ',
                                     ),
                                     ItemsContainer(
                                       heading: 'Notes',
@@ -323,7 +330,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                                               .visitingCardDetails
                                               .value
                                               .notes ??
-                                          'Notes',
+                                          ' ',
                                     ),
                                     // const ItemsContainer(
                                     //   heading: 'Date',

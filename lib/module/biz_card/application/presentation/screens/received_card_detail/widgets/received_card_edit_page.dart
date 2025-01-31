@@ -109,7 +109,9 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
         body: SafeArea(
           child: Column(
             children: [
-              const PopupBackButton(title: 'Update Received Card',),
+              const PopupBackButton(
+                title: 'Update Received Card',
+              ),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -118,27 +120,87 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         adjustHieght(10),
-                        visitingCardController
-                                    .visitingCardDetails.value.cardImage ==
-                                null
-                            ? kempty
-                            : Text(
-                                'Received card image',
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Received card image',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            visitingCardController.editCardImage.value == '' ||
+                                    visitingCardController
+                                            .editCardImage.value ==
+                                        null
+                                ? SizedBox(
+                                    height: 30,
+                                    width: 30,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(10),
+                                      child: ColoredBox(
+                                        color: neonShade,
+                                        child: IconButton(
+                                          padding: EdgeInsets.zero,
+                                          onPressed: () {
+                                            cameraAndGalleryPickImage(
+                                              context: context,
+                                              onPressCam: () async {
+                                                final img =
+                                                    await ImagePickerClass
+                                                        .getImage(camera: true);
+                                                if (img != null) {
+                                                  // imageList.insert(0, Selfie(selfie: img.base64));
+                                                  // newImageList.add(Selfie(selfie: img.base64));
+                                                  visitingCardController
+                                                      .editCardImage
+                                                      .value = img.base64 ?? '';
+
+                                                  setState(() {});
+                                                }
+                                              },
+                                              onPressGallery: () async {
+                                                final img =
+                                                    await ImagePickerClass
+                                                        .getImage(
+                                                            camera: false);
+                                                if (img != null) {
+                                                  // imageList.insert(0, Selfie(selfie: img.base64));
+                                                  // newImageList.add(Selfie(selfie: img.base64));
+                                                  visitingCardController
+                                                      .editCardImage
+                                                      .value = img.base64 ?? '';
+
+                                                  setState(() {});
+                                                }
+                                              },
+                                            );
+                                          },
+                                          icon: const Icon(
+                                            size: 20,
+                                            color: kwhite,
+                                            Icons.add,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : SizedBox()
+                          ],
+                        ),
                         adjustHieght(20),
-                        visitingCardController
-                                    .visitingCardDetails.value.cardImage ==
-                                null
-                            ? kempty
+                        visitingCardController.editCardImage.value == '' ||
+                                visitingCardController.editCardImage.value ==
+                                    null
+                            ? const SizedBox()
                             : Stack(
                                 children: [
                                   InkWell(
-                                    onTap: () => Navigator.of(context).push(
-                                      cardFadePageRoute(ScreenImagePreview(
-                                          image: visitingCardController
-                                              .editCardImage.value)),
-                                    ),
+                                    onTap: () {
+                                      Navigator.of(context).push(
+                                        cardFadePageRoute(ScreenImagePreview(
+                                            image: visitingCardController
+                                                .editCardImage.value)),
+                                      );
+                                    },
                                     child: Container(
                                       height: kwidth * 0.60,
                                       width: double.infinity,
@@ -185,110 +247,111 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                       //         '')),
                                     ),
                                   ),
-                                  visitingCardController.editCardImage.value ==
-                                              '' ||
-                                          visitingCardController
-                                                  .editCardImage.value ==
-                                              null
-                                      ? Positioned(
-                                          right: 10,
-                                          bottom: 10,
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            child: ColoredBox(
-                                              color: neonShade,
-                                              child: IconButton(
-                                                onPressed: () {
-                                                  cameraAndGalleryPickImage(
-                                                    context: context,
-                                                    onPressCam: () async {
-                                                      final img =
-                                                          await ImagePickerClass
-                                                              .getImage(
-                                                                  camera: true);
-                                                      if (img != null) {
-                                                        // imageList.insert(0, Selfie(selfie: img.base64));
-                                                        // newImageList.add(Selfie(selfie: img.base64));
-                                                        visitingCardController
-                                                                .editCardImage
-                                                                .value =
-                                                            img.base64 ?? '';
-
-                                                        setState(() {});
-                                                      }
-                                                    },
-                                                    onPressGallery: () async {
-                                                      final img =
-                                                          await ImagePickerClass
-                                                              .getImage(
-                                                                  camera:
-                                                                      false);
-                                                      if (img != null) {
-                                                        // imageList.insert(0, Selfie(selfie: img.base64));
-                                                        // newImageList.add(Selfie(selfie: img.base64));
-                                                        visitingCardController
-                                                                .editCardImage
-                                                                .value =
-                                                            img.base64 ?? '';
-
-                                                        setState(() {});
-                                                      }
-                                                    },
-                                                  );
-                                                },
-                                                icon: const Icon(
-                                                  size: 30,
-                                                  color: kwhite,
-                                                  Icons.add,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      : Positioned(
-                                          right: 10,
-                                          bottom: 10,
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            child: ColoredBox(
-                                              color: neonShade,
-                                              child: IconButton(
-                                                onPressed: () {
-                                                  showCustomConfirmationDialogue(
-                                                    context: context,
-                                                    buttonText: 'Delete',
-                                                    description: 'Are you sure you want to delete this image',
-                                                    title:'Delete Confirmation',
-                                                    onTap: () {
-                                                      visitingCardController
-                                                          .editCardImage
-                                                          .value = '';
-                                                      setState(() {});
-                                                    },
-                                                  );
-                                                },
-                                                icon: const Icon(
-                                                  size: 30,
-                                                  color: kwhite,
-                                                  Icons.delete,
-                                                ),
-                                              ),
-                                            ),
+                                  Positioned(
+                                    right: 10,
+                                    bottom: 10,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(15),
+                                      child: ColoredBox(
+                                        color: neonShade,
+                                        child: IconButton(
+                                          onPressed: () {
+                                            showCustomConfirmationDialogue(
+                                              context: context,
+                                              buttonText: 'Delete',
+                                              description:
+                                                  'Are you sure you want to delete this image',
+                                              title: 'Delete Confirmation',
+                                              onTap: () {
+                                                visitingCardController
+                                                    .editCardImage.value = '';
+                                                setState(() {});
+                                              },
+                                            );
+                                          },
+                                          icon: const Icon(
+                                            size: 30,
+                                            color: kwhite,
+                                            Icons.delete,
                                           ),
                                         ),
+                                      ),
+                                    ),
+                                  ),
                                 ],
                               ),
                         adjustHieght(20),
-                        Text('Selfie image',
-                            style: Theme.of(context).textTheme.titleMedium),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('Selfie image',
+                                style: Theme.of(context).textTheme.titleMedium),
+                            visitingCardController.selfiesListForEdit.isEmpty
+                                ? SizedBox(
+                                    height: 30,
+                                    width: 30,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(10),
+                                      child: ColoredBox(
+                                        color: neonShade,
+                                        child: IconButton(
+                                          padding: EdgeInsets.zero,
+                                          onPressed: () {
+                                            cameraAndGalleryPickImage(
+                                              context: context,
+                                              onPressCam: () async {
+                                                final img =
+                                                    await ImagePickerClass
+                                                        .getImage(camera: true);
+                                                if (img != null) {
+                                                  // imageList.insert(0, Selfie(selfie: img.base64));
+                                                  // newImageList.add(Selfie(selfie: img.base64));
+                                                  visitingCardController
+                                                      .selfiesListForEdit
+                                                      .add(ImageCard(
+                                                          image: img.base64 ??
+                                                              ''));
+                                                  setState(() {});
+                                                }
+                                              },
+                                              onPressGallery: () async {
+                                                final img =
+                                                    await ImagePickerClass
+                                                        .getImage(
+                                                            camera: false);
+                                                if (img != null) {
+                                                  // imageList.insert(0, Selfie(selfie: img.base64));
+                                                  // newImageList.add(Selfie(selfie: img.base64));
+                                                  visitingCardController
+                                                      .selfiesListForEdit
+                                                      .add(ImageCard(
+                                                          image: img.base64 ??
+                                                              ''));
+                                                  setState(() {});
+                                                }
+                                              },
+                                            );
+                                          },
+                                          icon: const Icon(
+                                            size: 20,
+                                            color: kwhite,
+                                            Icons.add,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                :const SizedBox(),
+                          ],
+                        ),
                         adjustHieght(20),
                         Obx(
-                          () => visitingCardController
-                                  .visitingCardDetails.value.selfie!.isEmpty
+                          () => (visitingCardController.visitingCardDetails
+                                      .value.selfie?.isEmpty ??
+                                  false)
                               ? const Text('Selfie image is empty')
-                              : Stack(
+                              :visitingCardController.selfiesListForEdit.isEmpty
+                                ?const SizedBox(): Stack(
                                   children: [
                                     SizedBox(
                                       height: 170.dm,
@@ -399,7 +462,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                         showCustomConfirmationDialogue(
                                                           context: context,
                                                           buttonText: 'Delete',
-                                                           description: 'Are you sure you want to delete this image',
+                                                          description:
+                                                              'Are you sure you want to delete this image',
                                                           title:
                                                               'Delete Confirmation',
                                                           onTap: () {
@@ -429,50 +493,6 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                         },
                                       ),
                                     ),
-                                    Positioned(
-                                      right: 5,
-                                      bottom: 5,
-                                      child: InkWell(
-                                        onTap: () {
-                                          cameraAndGalleryPickImage(
-                                            context: context,
-                                            onPressCam: () async {
-                                              final img = await ImagePickerClass
-                                                  .getImage(camera: true);
-                                              if (img != null) {
-                                                // imageList.insert(0, Selfie(selfie: img.base64));
-                                                // newImageList.add(Selfie(selfie: img.base64));
-                                                visitingCardController
-                                                    .selfiesListForEdit
-                                                    .add(ImageCard(
-                                                        image:
-                                                            img.base64 ?? ''));
-                                                setState(() {});
-                                              }
-                                            },
-                                            onPressGallery: () async {
-                                              final img = await ImagePickerClass
-                                                  .getImage(camera: false);
-                                              if (img != null) {
-                                                // imageList.insert(0, Selfie(selfie: img.base64));
-                                                // newImageList.add(Selfie(selfie: img.base64));
-                                                visitingCardController
-                                                    .selfiesListForEdit
-                                                    .add(ImageCard(
-                                                        image:
-                                                            img.base64 ?? ''));
-                                                setState(() {});
-                                              }
-                                            },
-                                          );
-                                        },
-                                        child: const CircleAvatar(
-                                          radius: 30,
-                                          child:
-                                              Icon(Icons.add_a_photo_outlined),
-                                        ),
-                                      ),
-                                    )
                                   ],
                                 ),
                         ),

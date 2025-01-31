@@ -190,7 +190,7 @@ class ReceivedCardController extends GetxController {
     final VisitingCardEditModel updatedReceivedCard = VisitingCardEditModel(
       cardId: visitingCardDetails.value.id,
       // cardImage: visitingCardDetails.value.cardImage ,
-      cardImage: visitingCardImage.value != editCardImage.value
+      cardImage:  editCardImage.value.isNotEmpty
           ? editCardImage.value
           : null,
 
