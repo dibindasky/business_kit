@@ -29,7 +29,7 @@ class AuthenticationService implements AuthenticationRepo {
     } on DioException catch (e) {
       log('DioException registerUser $e');
       return Left(
-          Failure(message: e.response?.data["message"] ?? errorMessage));
+          Failure(message: e.response?.data?["message"] ?? errorMessage));
     } catch (e) {
       log('catch registerUser $e');
       return Left(Failure(message: errorMessage));
@@ -51,7 +51,7 @@ class AuthenticationService implements AuthenticationRepo {
     } on DioException catch (e) {
       log('DioException otpVerification $e');
       return Left(
-          Failure(message: e.response?.data["message"] ?? errorMessage));
+          Failure(message: e.response?.data?["message"] ?? errorMessage));
     } catch (e) {
       log('catch otpVerification $e');
       return Left(Failure(message: e.toString()));
@@ -74,7 +74,7 @@ class AuthenticationService implements AuthenticationRepo {
       log('DioException otpVerification $e');
       log('DioException otpVerification ${e.response?.data}');
       return Left(
-          Failure(message: e.response?.data["message"] ?? errorMessage));
+          Failure(message: e.response?.data?["message"] ?? errorMessage));
     } catch (e) {
       log('catch otpVerification $e');
       return Left(Failure(message: e.toString()));
@@ -97,7 +97,7 @@ class AuthenticationService implements AuthenticationRepo {
       log('DioException loginUser $e');
       log('DioException loginUser ${e.response?.data}');
       return Left(
-          Failure(message: e.response?.data["message"] ?? errorMessage));
+          Failure(message: e.response?.data?["message"] ?? errorMessage));
     } catch (e) {
       log('catch loginUser $e');
       return Left(Failure(message: e.toString()));
@@ -122,12 +122,11 @@ class AuthenticationService implements AuthenticationRepo {
     } on DioException catch (e) {
       log('DioException logOut $e');
       log('DioException logOut ${e.response?.statusCode}');
-      log('DioException logOut ${(e.response?.data as Map<String, dynamic>)["error"]}');
-      return Left(
-          Failure(message: e.response?.data["message"] ?? errorMessage));
+      log('DioException logOut ${(e.response?.data)}');
+      return Left(Failure(message: errorMessage));
     } catch (e) {
       log('catch logOut $e');
-      return Left(Failure(message: e.toString()));
+      return Left(Failure(message: errorMessage));
     }
   }
 
@@ -147,7 +146,7 @@ class AuthenticationService implements AuthenticationRepo {
       log('DioException loginUsingPassword $e');
       log('DioException loginUsingPassword ${e.response?.data}');
       return Left(
-          Failure(message: e.response?.data["message"] ?? errorMessage));
+          Failure(message: e.response?.data?["message"] ?? errorMessage));
     } catch (e) {
       log('catch loginUsingPassword $e');
       return Left(Failure(message: e.toString()));
