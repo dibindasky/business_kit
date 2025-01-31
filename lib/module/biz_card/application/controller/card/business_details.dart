@@ -548,7 +548,9 @@ class BusinesDetailsController extends GetxController {
     final cardController = Get.find<CardController>();
     isLoading.value = true;
     final result = await businessRepo.businessLogoDeleting(
-        bussinessId: cardController.bizcardDetail.value.bizcardId ?? "");
+        bussinessId:
+            cardController.bizcardDetail.value.businessDetails?.id ?? "",
+        cardId: cardController.bizcardDetail.value.bizcardId ?? "");
     result.fold((l) {
       isLoading.value = false;
       showCustomToast(message: 'Failed to remove logo and logo story');

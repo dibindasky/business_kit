@@ -1,3 +1,4 @@
+import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/data/service/reminder/reminder_service.dart';
 import 'package:bizkit/module/biz_card/domain/model/reminder/biz_card_reminders_responce/reminder.dart';
 import 'package:bizkit/module/biz_card/domain/model/reminder/create_reminder_model/create_reminder_model.dart';
@@ -139,7 +140,9 @@ class ReminderController extends GetxController {
       (success) {
         createReminderLoading.value = false;
         clearAllTextEditingControllers();
-
+        getCardRemiderHistory(
+            card: true,
+            id: Get.find<CardController>().bizcardDetail.value.bizcardId ?? "");
         showCustomToast(
           message: "Reminder set successfully",
         );

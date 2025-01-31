@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'dart:developer';
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
 import 'package:bizkit/module/module_manager/data/service/profile/profile_service.dart';
 import 'package:bizkit/module/module_manager/data/sqflite/users_local_service.dart';
 import 'package:bizkit/module/module_manager/domain/model/profile_model/profile_model.dart';
 import 'package:bizkit/module/module_manager/domain/repository/service/profile_repo/profile_repo.dart';
 import 'package:bizkit/module/module_manager/domain/repository/sqflite/users_local_service_repo.dart';
 import 'package:bizkit/module/task/data/local_storage/local_storage_preference.dart';
+import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
@@ -217,11 +219,16 @@ class ProfileController extends GetxController {
     result.fold((left) {
       showCustomToast(backgroundColor: kred, message: 'something went wrong');
       nameChangingLoading.value = false;
-    }, (right) {
+    }, (right) async {
       showCustomToast(message: 'Successfully updated');
       name.value = right.name ?? '';
       checkName = right.name ?? '';
       nameChangingLoading.value = false;
+      await SecureStorage.setUserName(userName: name.value);
+      Get.find<AuthenticationController>().userName.value = name.value;
+      final model = await SecureStorage.getToken();
+      await userLocalRepo.addUserToLocalStorageIfNotPresentInStorage(
+          model: model);
     });
   }
 
@@ -237,7 +244,6 @@ class ProfileController extends GetxController {
       }, (ifRight) {
         emailChangingLoading.value = false;
         checkEmail = email.value;
-
         GoRouter.of(context).pushNamed(Routes.otpPage,
             extra: {'email': true, 'route': Routes.editProfile});
       });

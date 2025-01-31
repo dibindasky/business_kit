@@ -246,10 +246,10 @@ class BusinessService implements BusinessRepo {
 
   @override
   Future<Either<Failure, SuccessResponseModel>> businessLogoDeleting(
-      {required String bussinessId}) async {
+      {required String bussinessId, required String cardId}) async {
     try {
       final responce = await apiService.delete(ApiEndPoints.businessLogo,
-          data: {"business_details_id": bussinessId});
+          data: {"business_details_id": bussinessId, "bizcard_id": cardId});
       log('businessLogoAdding ==>success');
       return Right(SuccessResponseModel.fromJson(responce.data));
     } on DioException catch (e) {
