@@ -400,11 +400,13 @@ class CreateTaskController extends GetxController {
   bool channelConnected = false;
 
   void connectChannel({required String taskId}) async {
+    print("channel connect ->>>2");
     try {
       if (channelConnected && taskId == singleTask.value.id) return;
       if (channelConnected) {
         disConnectChannel();
       }
+      print("channel connect ->>>");
       final token = await SecureStorage.getToken();
       final accessToken = token.accessToken ?? '';
       webSocketService = WebSocketService(
@@ -415,6 +417,7 @@ class CreateTaskController extends GetxController {
           channelConnected = true;
           final decodedData =
               jsonDecode(data as String) as Map<String, dynamic>;
+          print("task detail page --> ${decodedData}");
           switch (decodedData['message_type']) {
             case 'task_update':
               bool? isOwned = singleTask.value.isOwned;
@@ -429,6 +432,7 @@ class CreateTaskController extends GetxController {
                   showStatusAnimation.value = true;
                 });
               }
+              singleTask.value = task;
               checkUserAccess();
               taskLocalService
                   .addTaskFullDetailsToLocalStorageIfNotPresentInStorage(
@@ -718,7 +722,7 @@ class CreateTaskController extends GetxController {
   // Changes the task type based on user selection
   void changeTaskType(TaskType type) {
     createTaskTupe.value = type;
-    if(type == TaskType.personal){
+    if (type == TaskType.personal) {
       userslistNew.clear();
     }
   }
