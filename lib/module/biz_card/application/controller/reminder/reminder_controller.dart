@@ -1,3 +1,4 @@
+import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/data/service/reminder/reminder_service.dart';
 import 'package:bizkit/module/biz_card/domain/model/reminder/biz_card_reminders_responce/reminder.dart';
 import 'package:bizkit/module/biz_card/domain/model/reminder/create_reminder_model/create_reminder_model.dart';
@@ -47,6 +48,8 @@ class ReminderController extends GetxController {
   RxList<Reminder> todaysReminders = <Reminder>[].obs;
   RxList<Reminder> upcomingReminders = <Reminder>[].obs;
   RxList<Reminder> historyReminders = <Reminder>[].obs;
+
+  Rx<Reminder> reminderDetail = Reminder().obs;
 
   /// history of a reminder for detail view
   RxList<BizCardReminder> historyCardReminders = <BizCardReminder>[].obs;
@@ -137,7 +140,9 @@ class ReminderController extends GetxController {
       (success) {
         createReminderLoading.value = false;
         clearAllTextEditingControllers();
-
+        getCardRemiderHistory(
+            card: true,
+            id: Get.find<CardController>().bizcardDetail.value.bizcardId ?? "");
         showCustomToast(
           message: "Reminder set successfully",
         );
@@ -170,6 +175,34 @@ class ReminderController extends GetxController {
       },
       (success) {
         createReminderLoading.value = false;
+        reminderDetail.value = reminderDetail.value.copyWith(
+          description: updateReminderModel.description,
+          meetingLabel: updateReminderModel.meetingLabel,
+          occasion: updateReminderModel.occasion,
+          reminderDate: updateReminderModel.reminderDate,
+          venue: updateReminderModel.venue,
+        );
+        // check wether the reminder is in which list and update it
+        int index1 = todaysReminders
+            .indexWhere((e) => e.id == updateReminderModel.reminderId);
+        if (index1 != -1) {
+          todaysReminders[index1] = reminderDetail.value;
+        }
+        int index2 = historyReminders
+            .indexWhere((e) => e.id == updateReminderModel.reminderId);
+        if (index2 != -1) {
+          historyReminders[index2] = reminderDetail.value;
+        }
+        int index3 = allReminders
+            .indexWhere((e) => e.id == updateReminderModel.reminderId);
+        if (index3 != -1) {
+          allReminders[index3] = reminderDetail.value;
+        }
+        int index4 = upcomingReminders
+            .indexWhere((e) => e.id == updateReminderModel.reminderId);
+        if (index4 != -1) {
+          upcomingReminders[index4] = reminderDetail.value;
+        }
         GoRouter.of(context).pop();
 
         showCustomToast(
@@ -417,8 +450,9 @@ class ReminderController extends GetxController {
   }
 
   Future<void> getCardRemiderHistory(
-      {required String id, bool card = false}) async {
+      {required String id, bool card = false, Reminder? reminder}) async {
     if (!card) {
+      reminderDetail.value = reminder ?? Reminder();
       reminderHistoryCardLoading.value = true;
       historyCardReminders.value = [];
     }

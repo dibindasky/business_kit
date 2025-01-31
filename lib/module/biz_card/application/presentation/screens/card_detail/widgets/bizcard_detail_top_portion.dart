@@ -85,7 +85,10 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                     cardController.bizcardDetail.value.bizcardId
                                 ? const SizedBox()
                                 : accessController.userRole.value == 'user'
-                                    ? cardController.isLoading.value
+                                    ? cardController.isLoading.value ||
+                                            (cardController.bizcardDetail.value
+                                                    .bizcardId?.isEmpty ??
+                                                true)
                                         ? kempty
                                         : PopupMenuButton<String>(
                                             icon: CircleAvatar(
@@ -160,7 +163,8 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                 PopupMenuItem(
                                                     onTap: () =>
                                                         showConfirmationDialog(
-                                                          actionButton: 'Delete',
+                                                          actionButton:
+                                                              'Delete',
                                                           title:
                                                               'Delete Confirmation',
                                                           heading:

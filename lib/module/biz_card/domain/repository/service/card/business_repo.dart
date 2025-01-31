@@ -51,7 +51,7 @@ abstract class BusinessRepo {
   Future<Either<Failure, SuccessResponseModel>> businessLogoAdding(
       {required LogoModel logoModel});
   Future<Either<Failure, SuccessResponseModel>> businessLogoDeleting(
-      {required String bussinessId});
+      {required String bussinessId,required String cardId});
   Future<Either<Failure, SuccessResponseModel>> businessBankDetails(
       {required BankingDetailsModel bankingDetail});
 }

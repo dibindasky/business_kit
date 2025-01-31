@@ -112,7 +112,7 @@ class ScreenAddTask extends StatelessWidget {
                                 return 'Title is required';
                               }
                               if (value.length < 3) {
-                                return 'Title have minimum 3 charecters';
+                                return 'Title have minimum 3 characters';
                               }
                               return null;
                             },
@@ -138,7 +138,7 @@ class ScreenAddTask extends StatelessWidget {
                                 return 'Description is required';
                               }
                               if (value.length < 3) {
-                                return 'Description have minimum 3 charecters';
+                                return 'Description have minimum 3 characters';
                               }
                               return null;
                             },

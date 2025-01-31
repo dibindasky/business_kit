@@ -5,7 +5,9 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/business_details.dart';
+import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/widgets/skip_or_continue_button.dart';
+import 'package:bizkit/module/biz_card/domain/model/cards/image_card/image_card.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/image_croper.dart';
@@ -191,6 +193,21 @@ class _CardUpdateLogoStoryDetailsState
                                   businessController.logoImage.value.image !=
                                           null
                                       ? Positioned(
+                                          top: 5,
+                                          right: 5,
+                                          child: GestureDetector(
+                                              onTap: () {
+                                                businessController.logoImage
+                                                    .value = ImageCard();
+                                              },
+                                              child: const CircleAvatar(
+                                                child: Icon(Icons.delete),
+                                              )),
+                                        )
+                                      : kempty,
+                                  businessController.logoImage.value.image !=
+                                          null
+                                      ? Positioned(
                                           bottom: 5,
                                           right: 5,
                                           child: ClipRRect(
@@ -285,6 +302,16 @@ class _CardUpdateLogoStoryDetailsState
                       continueText: 'Update',
                       onTap: () {
                         FocusScope.of(context).unfocus();
+                        if (businessController.logoImage.value.image == null &&
+                            Get.find<CardController>()
+                                    .bizcardDetail
+                                    .value
+                                    .businessDetails
+                                    ?.businessLogo !=
+                                null) {
+                          businessController.deleteLogoImageFromCard(context: context);
+                          return;
+                        }
                         if (businessController.logoImage.value.image == null) {
                           setState(() {
                             showLogoError = true;

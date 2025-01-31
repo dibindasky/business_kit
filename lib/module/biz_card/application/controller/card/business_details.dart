@@ -537,9 +537,33 @@ class BusinesDetailsController extends GetxController {
         GoRouter.of(context).pop();
         showCustomToast(message: 'Logo Added Successfully');
         isLoading.value = false;
+        cardController.cardDetail(
+            cardId: cardController.bizcardDetail.value.bizcardId ?? '');
       },
     );
     isLoading.value = false;
+  }
+
+  void deleteLogoImageFromCard({required BuildContext context}) async {
+    final cardController = Get.find<CardController>();
+    isLoading.value = true;
+    final result = await businessRepo.businessLogoDeleting(
+        bussinessId:
+            cardController.bizcardDetail.value.businessDetails?.id ?? "",
+        cardId: cardController.bizcardDetail.value.bizcardId ?? "");
+    result.fold((l) {
+      isLoading.value = false;
+      showCustomToast(message: 'Failed to remove logo and logo story');
+    }, (r) {
+      cardController.bizcardDetail.value.copyWith(
+          businessDetails: cardController.bizcardDetail.value.businessDetails
+              ?.copyWith(logoStory: '', businessLogo: ''));
+      GoRouter.of(context).pop();
+      showCustomToast(message: 'Logo and Logo Story Removed Successfully');
+      isLoading.value = false;
+      cardController.cardDetail(
+          cardId: cardController.bizcardDetail.value.bizcardId ?? '');
+    });
   }
 
   void takeLogoDetails() {
