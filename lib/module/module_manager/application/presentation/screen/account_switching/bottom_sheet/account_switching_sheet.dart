@@ -71,11 +71,12 @@ class AccountSwitcherBottomSheet extends StatelessWidget {
                             if (!formLoginPage) {
                               GoRouter.of(context).pop();
                               return;
-                            } else if (formLoginPage) {
-                              GoRouter.of(context).pop();
-                              GoRouter.of(context).pop();
-                              return;
                             }
+                            //  else if (formLoginPage) {
+                            //   GoRouter.of(context).pop();
+                            //   GoRouter.of(context).pop();
+                            //   return;
+                            // }
                           }
                           GoRouter.of(context)
                               .pushReplacementNamed(Routes.accountSwitching);
@@ -133,10 +134,10 @@ class AccountSwitcherBottomSheet extends StatelessWidget {
                     onTap: () {
                       // logout from application with out clalling logout to server
                       // user account will be avilable for account switching
-                      // controller.logOut(context, false);
-                      //  context.go(Routes.loginPage);
-                      GoRouter.of(context).pop();
-                      GoRouter.of(context).pushNamed(Routes.loginPage);
+                      controller.logOut(context, false);
+                       context.go(Routes.loginPage);
+                      // GoRouter.of(context).pop();
+                      // GoRouter.of(context).pushNamed(Routes.loginPage);
                     },
                     leading: const CircleAvatar(
                       backgroundImage: AssetImage(bizcardBgImage),

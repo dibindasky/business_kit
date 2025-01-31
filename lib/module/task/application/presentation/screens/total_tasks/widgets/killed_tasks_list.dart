@@ -77,7 +77,7 @@ class KilledTasksListView extends StatelessWidget {
                             children: [
                               Row(
                                 children: [
-                                  adjustWidth(10),
+                                  adjustWidth(5),
                                   Text(
                                     overflow: TextOverflow.ellipsis,
                                     softWrap: true,
@@ -135,12 +135,21 @@ class KilledTasksListView extends StatelessWidget {
                             ],
                           ),
                           Padding(
-                            padding: const EdgeInsets.all(0.0),
+                            padding: const EdgeInsets.only(top: 5, left: 5),
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  typeTask.deadLine ?? '',
+                                  'Deadline : ',
+                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 11, color: kgrey),
+                                ),
+                                Text(
+                                  typeTask.deadLine ?? 'No Deadline',
                                   overflow: TextOverflow.ellipsis,
                                   softWrap: true,
                                   style: Theme.of(context)
@@ -148,13 +157,15 @@ class KilledTasksListView extends StatelessWidget {
                                       .displaySmall
                                       ?.copyWith(fontSize: 10),
                                 ),
+                                const Spacer(),
                                 Text(
                                     maxLines: 1,
                                     softWrap: true,
                                     overflow: TextOverflow.ellipsis,
                                     typeTask.isOwned == true
-                                        ? 'Created by  ${typeTask.createdBy?.name ?? 'no name'}'
-                                        : 'Assigned by ${typeTask.createdBy?.name ?? 'no name'}',
+                                        ? 'Created by you'
+                                        // ? 'Created by  ${typeTask.createdBy?.name ?? 'Bizkit User'}'
+                                        : 'Assigned by ${typeTask.createdBy?.name ?? 'Bizkit User'}',
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall

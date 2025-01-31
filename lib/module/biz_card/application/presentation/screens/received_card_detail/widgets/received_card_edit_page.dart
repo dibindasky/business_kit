@@ -285,8 +285,8 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                             style: Theme.of(context).textTheme.titleMedium),
                         adjustHieght(20),
                         Obx(
-                          () => visitingCardController
-                                  .visitingCardDetails.value.selfie!.isEmpty
+                          () => (visitingCardController
+                                  .visitingCardDetails.value.selfie?.isEmpty??true)
                               ? const Text('Selfie image is empty')
                               : Stack(
                                   children: [

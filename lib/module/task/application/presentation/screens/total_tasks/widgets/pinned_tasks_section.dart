@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
+import 'package:bizkit/module/task/domain/model/task/pinned_task/unpin_a_task_model/unpin_a_task_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
@@ -151,11 +152,12 @@ class PinnedTasksSection extends StatelessWidget {
                                                 ),
                                                 adjustWidth(3.w),
                                                 Text(
-                                                  taskController
+                                                  (taskController
                                                               .allPinnedTasks[
                                                                   index]
-                                                              .deadLine !=
-                                                          null
+                                                              .deadLine
+                                                              ?.isNotEmpty ??
+                                                          false)
                                                       ? DateTimeFormater
                                                           .formatDateForPinnedTaskCard(
                                                               taskController
@@ -163,7 +165,7 @@ class PinnedTasksSection extends StatelessWidget {
                                                                           index]
                                                                       .deadLine ??
                                                                   '')
-                                                      : '',
+                                                      : 'No Deadline',
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .displaySmall
@@ -203,14 +205,30 @@ class PinnedTasksSection extends StatelessWidget {
                                     Positioned(
                                       right: -1,
                                       top: 1,
-                                      child: CircleAvatar(
-                                        backgroundColor:
-                                            kwhite.withOpacity(0.2),
-                                        child: Transform.rotate(
-                                          angle: 0.7,
-                                          child: const Icon(
-                                            Icons.push_pin,
-                                            color: kwhite,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          taskController.unpinATask(
+                                            tasksFromFilterSection: true,
+                                            tasksFromTasksList: true,
+                                            context: context,
+                                            unpinATask: UnpinATaskModel(
+                                              taskId: taskController
+                                                      .allPinnedTasks[index]
+                                                      .id ??
+                                                  '',
+                                              isPinned: false,
+                                            ),
+                                          );
+                                        },
+                                        child: CircleAvatar(
+                                          backgroundColor:
+                                              kwhite.withOpacity(0.2),
+                                          child: Transform.rotate(
+                                            angle: -0.7,
+                                            child: const Icon(
+                                              Iconsax.undo,
+                                              color: kwhite,
+                                            ),
                                           ),
                                         ),
                                       ),

@@ -93,7 +93,9 @@ class BizCardProductsOrBrands extends StatelessWidget {
                           itemCount: (cardController.bizcardDetail.value
                                       .businessDetails?.product?.length ??
                                   0) +
-                              (myCard ? 1 : 0),
+                              ((Get.find<AccessController>().isUser() && myCard)
+                                  ? 1
+                                  : 0),
                           scrollDirection: Axis.horizontal,
                           itemBuilder: (context, index) {
                             if (index ==

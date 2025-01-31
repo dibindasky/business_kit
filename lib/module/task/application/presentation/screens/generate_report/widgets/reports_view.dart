@@ -100,8 +100,7 @@ class ReportsView extends StatelessWidget {
                                       Theme.of(context).textTheme.displaySmall,
                                 ),
                                 subtitle: Text(
-                                  controller.reportTasks[index].deadLine ??
-                                      'deadLine',
+                                  (controller.reportTasks[index].deadLine?.isEmpty??true)?'N/A':controller.reportTasks[index].deadLine!,
                                   style: Theme.of(context)
                                       .textTheme
                                       .displaySmall
@@ -133,7 +132,7 @@ class ReportsView extends StatelessWidget {
               EventButton(
                 color: neonNewLinearGradient,
                 textColr: kwhite,
-                text: 'Confirm to generate report',
+                text: 'Confirm to Generate Report',
                 onTap: () {
                   if (controller.selectedTaskIds.isEmpty) {
                     showSnackbar(context,
