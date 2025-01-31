@@ -71,290 +71,301 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
         Get.find<InternetConnectionController>();
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(left: 20.h),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        GoRouter.of(context).pop(context);
-                      },
-                      child: CircleAvatar(
-                        backgroundColor:
-                            Theme.of(context).colorScheme.onPrimary,
-                        child: Icon(
-                          Icons.arrow_back_ios_new,
-                          size: 18.sp,
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
-                      ),
-                    ),
-                    adjustWidth(10.w),
-                    Text(
-                      'Received Card',
-                      style: Theme.of(context).textTheme.displayMedium,
-                    ),
-                    const Spacer(),
-                    PopupMenuButton<String>(
-                      position: PopupMenuPosition.under,
-                      enabled: internetConnectinController
-                          .isConnectedToInternet.value,
-                      icon: Container(
-                        width: 45.w,
-                        height: 45.h,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: klightgrey),
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10),
+        child: RefreshIndicator(
+          onRefresh: () async {
+            visitingCardController.fetchReceivedCardDetails(
+                receivedCardId:
+                    visitingCardController.visitingCardDetails.value.id ?? '');
+          },
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(left: 20.h),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          GoRouter.of(context).pop(context);
+                        },
+                        child: CircleAvatar(
+                          backgroundColor:
+                              Theme.of(context).colorScheme.onPrimary,
                           child: Icon(
-                            Icons.more_vert,
-                            size: 25,
+                            Icons.arrow_back_ios_new,
+                            size: 18.sp,
+                            color: Theme.of(context).colorScheme.onTertiary,
                           ),
                         ),
                       ),
-                      onSelected: (value) {},
-                      itemBuilder: (context) {
-                        List<PopupMenuEntry<String>> items = [];
-
-                        items.addAll(
-                          [
-                            PopupMenuItem(
-                              onTap: () {
-                                Navigator.of(context).push(MaterialPageRoute(
-                                    builder: (context) =>
-                                        const CardSecondUpdation()));
-                                // GoRouter.of(context).pushNamed(Routes.receivedCardEdit);
-                              },
-                              value: 'Edit card',
-                              child: const Text('Edit card'),
-                            ),
-                            PopupMenuItem(
-                              onTap: () => showConfirmationDialog(
-                                actionButton: 'Delete',
-                                title: 'Delete Confirmation',
-                                heading:
-                                    'Are you sure you want to delete your receiver card',
-                                context,
-                                onPressed: () {
-                                  visitingCardController.deleteVisitingCard(
-                                      context: context,
-                                      visitingCardDeleteModel:
-                                          VisitingCardDeleteModel(
-                                        cardId: visitingCardController
-                                                .visitingCardDetails.value.id ??
-                                            '',
-                                        isDisabled: true,
-                                      ));
-                                },
-                              ),
-                              value: 'Delete card',
-                              child: const Text('Delete card'),
-                            ),
-                            PopupMenuItem(
-                              onTap: () {
-                                SharePlus.shareVisitingCardDetails(
-                                    visitingCardController
-                                        .visitingCardDetails.value);
-                              },
-                              value: 'Share card',
-                              child: const Text('Share card'),
-                            )
-                          ],
-                        );
-                        return items;
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              Obx(
-                () {
-                  if (visitingCardController.isLoading.value) {
-                    return SizedBox(
-                      height: khieght,
-                      child: const Center(
-                          child: CircularProgressIndicator(
-                        strokeWidth: 3,
-                      )),
-                    );
-                  } else if (visitingCardController.filterdVisitingCards ==
-                      null) {
-                    return GestureDetector(
-                      onTap: () {
-                        if (widget.visitingCardId != null) {
-                          visitingCardController.fetchReceivedCardDetails(
-                              receivedCardId: widget.visitingCardId ?? '');
-                        }
-                      },
-                      child: const Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.refresh),
-                            Text('Tap to retry'),
-                          ],
-                        ),
+                      adjustWidth(10.w),
+                      Text(
+                        'Received Card',
+                        style: Theme.of(context).textTheme.displayMedium,
                       ),
-                    );
-                  }
+                      const Spacer(),
+                      PopupMenuButton<String>(
+                        position: PopupMenuPosition.under,
+                        enabled: internetConnectinController
+                            .isConnectedToInternet.value,
+                        icon: Container(
+                          width: 45.w,
+                          height: 45.h,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: klightgrey),
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Icon(
+                              Icons.more_vert,
+                              size: 25,
+                            ),
+                          ),
+                        ),
+                        onSelected: (value) {},
+                        itemBuilder: (context) {
+                          List<PopupMenuEntry<String>> items = [];
 
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 15),
-                    child: RefreshIndicator(
-                      onRefresh: () async {
-                        visitingCardController.fetchReceivedCardDetails(
-                            receivedCardId: widget.visitingCardId ?? '');
-                      },
-                      child: SingleChildScrollView(
-                        child: SizedBox(
-                          height: khieght,
+                          items.addAll(
+                            [
+                              PopupMenuItem(
+                                onTap: () {
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (context) =>
+                                          const CardSecondUpdation()));
+                                  // GoRouter.of(context).pushNamed(Routes.receivedCardEdit);
+                                },
+                                value: 'Edit card',
+                                child: const Text('Edit card'),
+                              ),
+                              PopupMenuItem(
+                                onTap: () => showConfirmationDialog(
+                                  actionButton: 'Delete',
+                                  title: 'Delete Confirmation',
+                                  heading:
+                                      'Are you sure you want to delete your receiver card',
+                                  context,
+                                  onPressed: () {
+                                    visitingCardController.deleteVisitingCard(
+                                        context: context,
+                                        visitingCardDeleteModel:
+                                            VisitingCardDeleteModel(
+                                          cardId: visitingCardController
+                                                  .visitingCardDetails
+                                                  .value
+                                                  .id ??
+                                              '',
+                                          isDisabled: true,
+                                        ));
+                                  },
+                                ),
+                                value: 'Delete card',
+                                child: const Text('Delete card'),
+                              ),
+                              PopupMenuItem(
+                                onTap: () {
+                                  SharePlus.shareVisitingCardDetails(
+                                      visitingCardController
+                                          .visitingCardDetails.value);
+                                },
+                                value: 'Share card',
+                                child: const Text('Share card'),
+                              )
+                            ],
+                          );
+                          return items;
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                Obx(
+                  () {
+                    if (visitingCardController.isLoading.value) {
+                      return SizedBox(
+                        height: khieght,
+                        child: const Center(
+                            child: CircularProgressIndicator(
+                          strokeWidth: 3,
+                        )),
+                      );
+                    } else if (visitingCardController.filterdVisitingCards ==
+                        null) {
+                      return GestureDetector(
+                        onTap: () {
+                          if (widget.visitingCardId != null) {
+                            visitingCardController.fetchReceivedCardDetails(
+                                receivedCardId: widget.visitingCardId ?? '');
+                          }
+                        },
+                        child: const Center(
                           child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              adjustHieght(20),
-                              // image carosal view
-                              SizedBox(
-                                  height: 200,
-                                  child: PagviewAnimateBuilder(
-                                      pageController: pageController,
-                                      pageValue: pageValue,
-                                      pageCount:
-                                          visitingCardController.selfie.length,
-                                      onpageCallBack: (index) {
-                                        setState(() {
-                                          currentIndex = index;
-                                        });
-                                      },
-                                      child: (index, context) => Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              GoRouter.of(context).pushNamed(
-                                                  Routes.slidablePhotoGallery,
-                                                  extra: {
-                                                    'images':
-                                                        visitingCardController
-                                                            .selfie,
-                                                    'initial': index,
-                                                    'memory': false,
-                                                  });
-                                            },
-                                            child: NetworkImageWithLoader(
-                                                radius: 25,
-                                                visitingCardController
-                                                    .selfie[index]),
-                                          )))),
-                              Column(
-                                children: [
-                                  const SizedBox(height: 20),
-                                  Text(
-                                    visitingCardController.visitingCardDetails
-                                            .value.name ??
-                                        '',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium,
-                                  ),
-                                  Text(
-                                    visitingCardController.visitingCardDetails
-                                            .value.designation ??
-                                        '',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                  adjustHieght(khieght * .02),
-                                ],
-                              ),
-                              const CardViewRowWiceIcons(),
-                              adjustHieght(khieght * .02),
-                              Container(
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 4),
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: neonShade),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Column(
-                                  children: [
-                                    adjustHieght(10),
-                                    ItemsContainer(
-                                      heading: 'Company',
-                                      item: visitingCardController.visitingCardDetails
-                                            .value.company ??
-                                        ' ',
-                                    ),
-                                    adjustHieght(10),
-                                    ItemsContainer(
-                                      heading: 'Location',
-                                      item: visitingCardController
-                                              .visitingCardDetails
-                                              .value
-                                              .location ??
-                                          ' ',
-                                    ),
-                                    ItemsContainer(
-                                      heading: 'Occasion',
-                                      item: visitingCardController
-                                              .visitingCardDetails
-                                              .value
-                                              .occation ??
-                                          ' ',
-                                    ),
-                                    // ItemsContainer(
-                                    //   heading: 'Occupation',
-                                    //   item: visitingCardController
-                                    //           .visitingCardDetails
-                                    //           .value
-                                    //           .occupation ??
-                                    //       'Occupation',
-                                    // ),
-                                    ItemsContainer(
-                                      heading: 'Designation',
-                                      item: visitingCardController
-                                              .visitingCardDetails
-                                              .value
-                                              .designation ??
-                                          ' ',
-                                    ),
-                                    ItemsContainer(
-                                      heading: 'Notes',
-                                      item: visitingCardController
-                                              .visitingCardDetails
-                                              .value
-                                              .notes ??
-                                          ' ',
-                                    ),
-                                    // const ItemsContainer(
-                                    //   heading: 'Date',
-                                    //   item: 'Date',
-                                    // ),
-                                    // const ItemsContainer(
-                                    //   heading: 'Time',
-                                    //   item: 'Time',
-                                    //   istime: false,
-                                    // ),
-                                    // adjustHieght(10),
-                                  ],
-                                ),
-                              ),
-                              adjustHieght(30),
+                              Icon(Icons.refresh),
+                              Text('Tap to retry'),
                             ],
                           ),
                         ),
+                      );
+                    }
+
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          visitingCardController.fetchReceivedCardDetails(
+                              receivedCardId: widget.visitingCardId ?? '');
+                        },
+                        child: SingleChildScrollView(
+                          child: SizedBox(
+                            height: khieght,
+                            child: Column(
+                              children: [
+                                adjustHieght(20),
+                                // image carosal view
+                                SizedBox(
+                                    height: 200,
+                                    child: PagviewAnimateBuilder(
+                                        pageController: pageController,
+                                        pageValue: pageValue,
+                                        pageCount: visitingCardController
+                                            .selfie.length,
+                                        onpageCallBack: (index) {
+                                          setState(() {
+                                            currentIndex = index;
+                                          });
+                                        },
+                                        child: (index, context) => Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: GestureDetector(
+                                              onTap: () {
+                                                GoRouter.of(context).pushNamed(
+                                                    Routes.slidablePhotoGallery,
+                                                    extra: {
+                                                      'images':
+                                                          visitingCardController
+                                                              .selfie,
+                                                      'initial': index,
+                                                      'memory': false,
+                                                    });
+                                              },
+                                              child: NetworkImageWithLoader(
+                                                  radius: 25,
+                                                  visitingCardController
+                                                      .selfie[index]),
+                                            )))),
+                                Column(
+                                  children: [
+                                    const SizedBox(height: 20),
+                                    Text(
+                                      visitingCardController
+                                              .visitingCardDetails.value.name ??
+                                          '',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayMedium,
+                                    ),
+                                    Text(
+                                      visitingCardController.visitingCardDetails
+                                              .value.designation ??
+                                          '',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    ),
+                                    adjustHieght(khieght * .02),
+                                  ],
+                                ),
+                                const CardViewRowWiceIcons(),
+                                adjustHieght(khieght * .02),
+                                Container(
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: neonShade),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      adjustHieght(10),
+                                      ItemsContainer(
+                                        heading: 'Company',
+                                        item: visitingCardController
+                                                .visitingCardDetails
+                                                .value
+                                                .company ??
+                                            ' ',
+                                      ),
+                                      adjustHieght(10),
+                                      ItemsContainer(
+                                        heading: 'Location',
+                                        item: visitingCardController
+                                                .visitingCardDetails
+                                                .value
+                                                .location ??
+                                            ' ',
+                                      ),
+                                      ItemsContainer(
+                                        heading: 'Occasion',
+                                        item: visitingCardController
+                                                .visitingCardDetails
+                                                .value
+                                                .occation ??
+                                            ' ',
+                                      ),
+                                      // ItemsContainer(
+                                      //   heading: 'Occupation',
+                                      //   item: visitingCardController
+                                      //           .visitingCardDetails
+                                      //           .value
+                                      //           .occupation ??
+                                      //       'Occupation',
+                                      // ),
+                                      ItemsContainer(
+                                        heading: 'Designation',
+                                        item: visitingCardController
+                                                .visitingCardDetails
+                                                .value
+                                                .designation ??
+                                            ' ',
+                                      ),
+                                      ItemsContainer(
+                                        heading: 'Notes',
+                                        item: visitingCardController
+                                                .visitingCardDetails
+                                                .value
+                                                .notes ??
+                                            ' ',
+                                      ),
+                                      // const ItemsContainer(
+                                      //   heading: 'Date',
+                                      //   item: 'Date',
+                                      // ),
+                                      // const ItemsContainer(
+                                      //   heading: 'Time',
+                                      //   item: 'Time',
+                                      //   istime: false,
+                                      // ),
+                                      // adjustHieght(10),
+                                    ],
+                                  ),
+                                ),
+                                adjustHieght(30),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  );
-                },
-              ),
-            ],
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

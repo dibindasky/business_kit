@@ -65,7 +65,7 @@ class VisitingCardEditModel {
       data['occupation'] = occupation;
     }
     if (notes != null && notes!.isNotEmpty) data['notes'] = notes;
-    if (selfie != null && selfie!.isNotEmpty) data['selfie'] = selfie;
+    if (selfie != null) data['selfie'] = selfie;
     if (cardImage != null && cardImage!.isNotEmpty) {
       data['card_image'] = cardImage;
     }

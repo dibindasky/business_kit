@@ -13,6 +13,7 @@ import 'package:bizkit/module/biz_card/domain/repository/service/recieved_cards/
 import 'package:bizkit/packages/location/location_service.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/snackbar/snackbar.dart';
+import 'package:bizkit/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart' as mat;
@@ -181,18 +182,19 @@ class ReceivedCardController extends GetxController {
     );
   }
 
-  RxString visitingCardImage=''.obs;
+  RxString visitingCardImage = ''.obs;
+  RxBool recivedCardSaveLoading = false.obs;
   // Edit visting card
   void editVisitingCard({required BuildContext context}) async {
-    final editedSelfieImages =
-        selfiesListForEdit.map((f) => f.image as String).toList();
+    recivedCardSaveLoading.value = true;
+    final editedSelfieImages = selfiesListForEdit.isEmpty
+        ? <String>[]
+        : selfiesListForEdit.map((f) => f.image as String).toList();
 
     final VisitingCardEditModel updatedReceivedCard = VisitingCardEditModel(
       cardId: visitingCardDetails.value.id,
       // cardImage: visitingCardDetails.value.cardImage ,
-      cardImage:  editCardImage.value.isNotEmpty
-          ? editCardImage.value
-          : null,
+      cardImage: isURLValid(editCardImage.value) ? null : editCardImage.value,
 
       company: companyNameController.text != visitingCardDetails.value.company
           ? companyNameController.text
@@ -223,22 +225,19 @@ class ReceivedCardController extends GetxController {
           ? phoneController.text
           : null,
 
-      selfie: editedSelfieImages != visitingCardDetails.value.selfie
-          ? editedSelfieImages
-          : null,
+      selfie: editedSelfieImages,
       website: websiteController.text != visitingCardDetails.value.website
           ? websiteController.text
           : null,
     );
 
-    isLoading.value = true;
-    log(updatedReceivedCard.toJson().toString());
+    recivedCardSaveLoading.value = true;
+    log('update model received card -> ${updatedReceivedCard.toJson().toString()}');
     final data = await receivedCardService.editVisitingCard(
         visitingCardEditModel: updatedReceivedCard);
-    log(updatedReceivedCard.toJson().toString());
     data.fold(
       (l) {
-        isLoading.value = false;
+        recivedCardSaveLoading.value = false;
         showSnackbar(context, message: errorMessage);
       },
       (r) {
@@ -254,14 +253,13 @@ class ReceivedCardController extends GetxController {
 
         showSnackbar(context, message: 'Visiting Card Edited Successfully');
         GoRouter.of(context).pop();
-        isLoading.value = false;
+        recivedCardSaveLoading.value = false;
       },
     );
   }
 
   // Fetch all received cards
   void fetchAllreceivedCards({bool refresh = false}) async {
-
     if (visitingCards.isNotEmpty && !refresh) {
       filterdVisitingCards.assignAll(visitingCards);
       return;
@@ -339,7 +337,10 @@ class ReceivedCardController extends GetxController {
 
   // Fetch visiting card details
   void fetchReceivedCardDetails({required String receivedCardId}) async {
-    isLoading.value = true;
+    if (receivedCardId != visitingCardDetails.value.id) {
+      isLoading.value = true;
+      visitingCardDetails.value = VisitingCardDetailsResponce();
+    }
 
     final data = await receivedCardService.getReceivedCardDetails(
         receivedCardId: receivedCardId);
@@ -350,7 +351,7 @@ class ReceivedCardController extends GetxController {
         visitingCardDetails.value = r;
         selfie.assignAll(visitingCardDetails.value.selfie ?? []);
         selfie.insert(0, visitingCardDetails.value.cardImage ?? '');
-        visitingCardImage.value=visitingCardDetails.value.cardImage??'';
+        visitingCardImage.value = visitingCardDetails.value.cardImage ?? '';
         selfiesListForEdit.assignAll(visitingCardDetails.value.selfie?.map(
                 (toElement) =>
                     ImageCard(image: toElement, networkImage: true)) ??
