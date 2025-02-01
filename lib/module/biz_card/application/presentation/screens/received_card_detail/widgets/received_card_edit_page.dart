@@ -138,7 +138,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(10),
                                       child: ColoredBox(
-                                        color: neonShade,
+                                        color: kneon,
                                         child: IconButton(
                                           padding: EdgeInsets.zero,
                                           onPressed: () {
@@ -254,7 +254,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(15),
                                       child: ColoredBox(
-                                        color: neonShade,
+                                        color: kneon,
                                         child: IconButton(
                                           onPressed: () {
                                             showCustomConfirmationDialogue(
@@ -298,7 +298,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                           borderRadius:
                                               BorderRadius.circular(10),
                                           child: ColoredBox(
-                                            color: neonShade,
+                                            color: kneon,
                                             child: IconButton(
                                               padding: EdgeInsets.zero,
                                               onPressed: () {
@@ -321,7 +321,11 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                           () => (visitingCardController.visitingCardDetails
                                       .value.selfie?.isEmpty ??
                                   false)
-                              ? const Text('Selfie image is empty')
+                              ? Text(
+                                  'Selfie image is empty',
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                )
                               : visitingCardController
                                       .selfiesListForEdit.isEmpty
                                   ? const SizedBox()
@@ -418,7 +422,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                           BorderRadius.circular(
                                                               10),
                                                       child: ColoredBox(
-                                                        color: neonShade,
+                                                        color: kneon,
                                                         child: IconButton(
                                                           onPressed: () {
                                                             showCustomConfirmationDialogue(

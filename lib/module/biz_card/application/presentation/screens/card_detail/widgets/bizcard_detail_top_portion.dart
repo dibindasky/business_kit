@@ -96,7 +96,7 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                   .scaffoldBackgroundColor,
                                               child: Icon(
                                                 Icons.more_vert,
-                                                size: 18.sp,
+                                                size: 22.sp,
                                               ),
                                             ),
                                             onSelected: (value) {},

@@ -61,7 +61,7 @@ class BizcardDetailEditButton extends StatelessWidget {
                   borderRadius: const BorderRadius.all(
                     Radius.circular(25),
                   ),
-                  color: Theme.of(context).colorScheme.surface,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
               // data
