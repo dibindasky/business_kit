@@ -16,32 +16,23 @@ import 'package:dio/dio.dart';
 
 class AttendenceService implements AttendenceRepo {
   final ApiService apiService = ApiService();
-  @override
-  Future<Either<Failure, OwnPeltAndPellDetails>>
-      getOwnPeltAndPellDetails() async {
-    try {
-      final response = await apiService.get(ApiEndPoints.pellAndPeltDetails);
-
-      return Right(OwnPeltAndPellDetails.fromJson(response.data));
-    } on DioException catch (e) {
-      log('DioException getOwnPeltAndPellDetails $e');
-      return Left(Failure(message: e.message ?? errorMessage));
-    } catch (e) {
-      log('catch getOwnPeltAndPellDetails $e');
-      return Left(Failure(message: '$e'));
-    }
-  }
 
   @override
   Future<Either<Failure, AttendenceResponce>> getAttendence(
       {required AttendenceModel attendenceModel}) async {
     try {
-      final response = await apiService.get(
+      final response = await apiService.post(
         ApiEndPoints.attendence,
         data: attendenceModel.toJson(),
       );
 
-      return Right(AttendenceResponce.fromJson(response.data));
+      var data = response.data as List<dynamic>?;
+      if (data?.isEmpty ?? true) {
+        return Left(Failure(message: 'Attendance not fouond for employee'));
+      }
+      var model =
+          AttendenceResponce.fromJson(data!.first as Map<String, dynamic>);
+      return Right(model);
     } on DioException catch (e) {
       log('DioException getAttendence $e');
       return Left(Failure(message: e.message ?? errorMessage));

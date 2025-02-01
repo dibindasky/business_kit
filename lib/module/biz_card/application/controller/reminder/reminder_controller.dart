@@ -468,3 +468,11 @@ class ReminderController extends GetxController {
     reminderHistoryCardLoading.value = false;
   }
 }
+
+
+extension ReminderControllerExtension on ReminderController {
+  void swapReminderWithHistory({required String id }) {
+    
+ 
+  }
+}

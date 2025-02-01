@@ -225,38 +225,49 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                             child: Column(
                               children: [
                                 adjustHieght(20),
-                                // image carosal view
-                                SizedBox(
-                                    height: 200,
-                                    child: PagviewAnimateBuilder(
-                                        pageController: pageController,
-                                        pageValue: pageValue,
-                                        pageCount: visitingCardController
-                                            .selfie.length,
-                                        onpageCallBack: (index) {
-                                          setState(() {
-                                            currentIndex = index;
-                                          });
-                                        },
-                                        child: (index, context) => Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: GestureDetector(
-                                              onTap: () {
-                                                GoRouter.of(context).pushNamed(
-                                                    Routes.slidablePhotoGallery,
-                                                    extra: {
-                                                      'images':
-                                                          visitingCardController
-                                                              .selfie,
-                                                      'initial': index,
-                                                      'memory': false,
-                                                    });
-                                              },
-                                              child: NetworkImageWithLoader(
-                                                  radius: 25,
-                                                  visitingCardController
-                                                      .selfie[index]),
-                                            )))),
+                                Obx(() {
+                                  if (visitingCardController.selfie.isEmpty) {
+                                    return const SizedBox(
+                                        height: 200,
+                                        width: double.infinity,
+                                        child: Center(
+                                            child: Text('No Images Added')));
+                                  }
+                                  // image carosal view
+                                  return SizedBox(
+                                      height: 200,
+                                      child: PagviewAnimateBuilder(
+                                          pageController: pageController,
+                                          pageValue: pageValue,
+                                          pageCount: visitingCardController
+                                              .selfie.length,
+                                          onpageCallBack: (index) {
+                                            setState(() {
+                                              currentIndex = index;
+                                            });
+                                          },
+                                          child: (index, context) => Padding(
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
+                                              child: GestureDetector(
+                                                onTap: () {
+                                                  GoRouter.of(context).pushNamed(
+                                                      Routes
+                                                          .slidablePhotoGallery,
+                                                      extra: {
+                                                        'images':
+                                                            visitingCardController
+                                                                .selfie,
+                                                        'initial': index,
+                                                        'memory': false,
+                                                      });
+                                                },
+                                                child: NetworkImageWithLoader(
+                                                    radius: 25,
+                                                    visitingCardController
+                                                        .selfie[index]),
+                                              ))));
+                                }),
                                 Column(
                                   children: [
                                     const SizedBox(height: 20),
@@ -535,6 +546,8 @@ class ItemsContainer extends StatelessWidget {
                     color: knill,
                   )
                 : const Divider(color: kneon)
+                
+
             : kempty
       ],
     );
@@ -852,6 +865,83 @@ class CardViewRowWiceIcons extends StatelessWidget {
                                                 .onPrimary),
                                         label: Text(
                                           'View Website',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ]
+                            : [
+                                kHeight10,
+                                Icon(Icons.web_sharp,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary),
+                                kHeight10,
+                                Text(
+                                  'Website details not available',
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ),
+                                Text('Website Link',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayMedium),
+                                kHeight10,
+                                Text(
+                                  website,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                        fontSize: 13.sp,
+                                      ),
+                                ),
+                                kHeight10,
+                                FittedBox(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                            side: BorderSide(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .secondary)),
+                                        onPressed: () async {
+                                          await LaunchUrl.googleSearch(
+                                            url: website,
+                                          ).then(
+                                            (value) =>
+                                                GoRouter.of(context).pop(),
+                                          );
+                                        },
+                                        icon: Icon(Iconsax.direct_send,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary),
+                                        label: Text(
+                                          'View Website',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                      ),
+                                      adjustWidth(10),
+                                      OutlinedButton(
+                                        style: OutlinedButton.styleFrom(
+                                            side: BorderSide(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .secondary)),
+                                        onPressed: () {
+                                          GoRouter.of(context).pop();
+                                        },
+                                        child: Text(
+                                          'Cancel',
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall,

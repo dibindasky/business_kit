@@ -55,7 +55,7 @@ class TaskStatusTabBar extends StatelessWidget {
                   radius: 8, // Reduced radius
                   backgroundColor: kgrey,
                   child: Obx(() => Text(
-                        '${homeController.progresBarCounts.value.selfToSelf?.all ?? 0}',
+                        '${(homeController.progresBarCounts.value.selfToSelf?.all ?? 0) - (homeController.progresBarCounts.value.selfToSelf?.killed ?? 0)}',
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
@@ -87,7 +87,7 @@ class TaskStatusTabBar extends StatelessWidget {
                   radius: 8, // Reduced radius
                   backgroundColor: kgrey,
                   child: Obx(() => Text(
-                        '${homeController.progresBarCounts.value.selfToOthers?.all ?? 0}',
+                        '${(homeController.progresBarCounts.value.selfToOthers?.all ?? 0) - (homeController.progresBarCounts.value.selfToOthers?.killed ?? 0)}',
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
@@ -119,7 +119,7 @@ class TaskStatusTabBar extends StatelessWidget {
                   radius: 8, // Reduced radius
                   backgroundColor: kgrey,
                   child: Obx(() => Text(
-                        '${homeController.progresBarCounts.value.othersToSelf?.all ?? 0}',
+                        '${(homeController.progresBarCounts.value.othersToSelf?.all ?? 0) - (homeController.progresBarCounts.value.othersToSelf?.killed ?? 0)}',
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall

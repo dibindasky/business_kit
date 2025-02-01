@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'available_pell_and_pelt.dart';
 
-part 'datum.g.dart';
+part 'pell_and_pelt_details.g.dart';
 
 @JsonSerializable()
 class PeltAndPellDetails {
@@ -12,12 +12,20 @@ class PeltAndPellDetails {
   AvailablePellAndPelt? availablePellAndPelt;
   @JsonKey(name: 'temporay_details')
   bool? temporayDetails;
+  @JsonKey(name: 'requested_details')
+  bool? requestedDetails;
+  @JsonKey(name: 'default_details')
+  bool? defaultDetails;
 
   PeltAndPellDetails(
-      {this.id, this.availablePellAndPelt, this.temporayDetails});
+      {this.id,
+      this.availablePellAndPelt,
+      this.temporayDetails,
+      this.defaultDetails,
+      this.requestedDetails});
 
   factory PeltAndPellDetails.fromJson(Map<String, dynamic> json) =>
-      _$DatumFromJson(json);
+      _$PeltAndPellDetailsFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DatumToJson(this);
+  Map<String, dynamic> toJson() => _$PeltAndPellDetailsToJson(this);
 }
