@@ -1,12 +1,16 @@
+import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/outside_or_office_dialog.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 import '../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../utils/constants/constant.dart';
 
 showTrunOnLocationDialog({required BuildContext context}) {
+  final controller = Get.find<AttendenceController>();
   return showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -18,13 +22,15 @@ showTrunOnLocationDialog({required BuildContext context}) {
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Enable Location',
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 14.sp),
-            ),
+            Obx(() => Text(
+                  controller.currentLocation.value.isNotEmpty
+                      ? 'Clock-In'
+                      : 'Enable Location',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 14.sp),
+                )),
             GestureDetector(
               onTap: () {
                 Navigator.of(context).pop();
@@ -60,27 +66,36 @@ showTrunOnLocationDialog({required BuildContext context}) {
                         fit: BoxFit.cover,
                       ),
                       adjustHieght(10.h),
-                      Text(
-                        'Enable Location for Seamless Attendance',
-                        style: Theme.of(context).textTheme.displaySmall,
-                        textAlign: TextAlign.center,
-                      ),
+                      Obx(() => Text(
+                            controller.currentLocation.value.isNotEmpty
+                                ? controller.currentLocation.value
+                                : 'Enable Location for Seamless Attendance',
+                            style: Theme.of(context).textTheme.displaySmall,
+                            textAlign: TextAlign.center,
+                          )),
                       adjustHieght(10.h),
-                      EventButton(
-                        text: 'Trun on location',
-                        textColr: kwhite,
-                        onTap: () {
-                          Navigator.of(context).pop();
-                          showOutSideOrOfficeDialog(context: context);
-                        },
-                        color: const LinearGradient(
-                          colors: [
-                            kblack,
-                            kblack,
-                          ],
-                        ),
-                        width: 300.w,
-                      ),
+                      Obx(() => EventButton(
+                            text: controller.currentLocation.value.isNotEmpty
+                                ? 'Mark Clock-In'
+                                : 'Trun on location',
+                            textColr: kwhite,
+                            onTap: () async{
+                              if(controller.currentLocation.value.isEmpty){
+                                controller.fetchCurrentLocation();
+                              }else{
+                              final success =   await controller.clockIn();
+                              showOutSideOrOfficeDialog(context: context);
+                              }
+                              Navigator.of(context).pop();
+                            },
+                            width: double.infinity,
+                            color: const LinearGradient(
+                              colors: [
+                                kblack,
+                                kblack,
+                              ],
+                            ),
+                          )),
                     ],
                   ),
                 ],

@@ -177,7 +177,7 @@ class AuthenticationController extends GetxController {
                 'device_id': deviceId
               });
     result.fold((l) {
-      GoRouter.of(context).pop();
+      // GoRouter.of(context).pop();
       showCustomToast(
         message: l.message ?? errorMessage,
         backgroundColor: kred,

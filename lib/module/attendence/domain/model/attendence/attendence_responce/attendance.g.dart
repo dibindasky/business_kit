@@ -10,11 +10,16 @@ Attendance _$AttendanceFromJson(Map<String, dynamic> json) => Attendance(
       id: json['_id'] as String?,
       userId: json['user_id'] as String?,
       employeeId: json['employee_id'] as String?,
+      logoutTime: json['logout_time'] as String?,
       loginTime: json['login_time'] as String?,
       loginLocation: (json['login_location'] as List<dynamic>?)
-          ?.map((e) => (e as num).toInt())
+          ?.map((e) => (e as num).toDouble())
+          .toList(),
+      logoutLocation: (json['logout_location'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
           .toList(),
       date: json['date'] as String?,
+      expectedLogoutTime: json['expected_logout_time'] as String?,
       expectedLoginTime: json['expected_login_time'] as String?,
       expectedLoginLocation: (json['expected_login_location'] as List<dynamic>?)
           ?.map((e) => e as String)

@@ -20,6 +20,7 @@ AvailablePellAndPelt _$AvailablePellAndPeltFromJson(
           .toList(),
       fromDate: json['from_date'] as String?,
       toDate: json['to_date'] as String?,
+      topPriority: json['top_priority'] as bool?,
       id: json['_id'] as String?,
     );
 
@@ -35,5 +36,6 @@ Map<String, dynamic> _$AvailablePellAndPeltToJson(
       'location_coordinates': instance.locationCoordinates,
       'from_date': instance.fromDate,
       'to_date': instance.toDate,
+      'top_priority': instance.topPriority,
       '_id': instance.id,
     };

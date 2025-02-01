@@ -225,38 +225,49 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                             child: Column(
                               children: [
                                 adjustHieght(20),
-                                // image carosal view
-                                SizedBox(
-                                    height: 200,
-                                    child: PagviewAnimateBuilder(
-                                        pageController: pageController,
-                                        pageValue: pageValue,
-                                        pageCount: visitingCardController
-                                            .selfie.length,
-                                        onpageCallBack: (index) {
-                                          setState(() {
-                                            currentIndex = index;
-                                          });
-                                        },
-                                        child: (index, context) => Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: GestureDetector(
-                                              onTap: () {
-                                                GoRouter.of(context).pushNamed(
-                                                    Routes.slidablePhotoGallery,
-                                                    extra: {
-                                                      'images':
-                                                          visitingCardController
-                                                              .selfie,
-                                                      'initial': index,
-                                                      'memory': false,
-                                                    });
-                                              },
-                                              child: NetworkImageWithLoader(
-                                                  radius: 25,
-                                                  visitingCardController
-                                                      .selfie[index]),
-                                            )))),
+                                Obx(() {
+                                  if (visitingCardController.selfie.isEmpty) {
+                                    return const SizedBox(
+                                        height: 200,
+                                        width: double.infinity,
+                                        child: Center(
+                                            child: Text('No Images Added')));
+                                  }
+                                  // image carosal view
+                                  return SizedBox(
+                                      height: 200,
+                                      child: PagviewAnimateBuilder(
+                                          pageController: pageController,
+                                          pageValue: pageValue,
+                                          pageCount: visitingCardController
+                                              .selfie.length,
+                                          onpageCallBack: (index) {
+                                            setState(() {
+                                              currentIndex = index;
+                                            });
+                                          },
+                                          child: (index, context) => Padding(
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
+                                              child: GestureDetector(
+                                                onTap: () {
+                                                  GoRouter.of(context).pushNamed(
+                                                      Routes
+                                                          .slidablePhotoGallery,
+                                                      extra: {
+                                                        'images':
+                                                            visitingCardController
+                                                                .selfie,
+                                                        'initial': index,
+                                                        'memory': false,
+                                                      });
+                                                },
+                                                child: NetworkImageWithLoader(
+                                                    radius: 25,
+                                                    visitingCardController
+                                                        .selfie[index]),
+                                              ))));
+                                }),
                                 Column(
                                   children: [
                                     const SizedBox(height: 20),
@@ -412,7 +423,11 @@ class ItemsContainer extends StatelessWidget {
               )
             : kempty,
         item != null && item != '' && istime
-            ? heading=='Notes'?const Divider( color: knill,):const Divider(color: neonShade)
+            ? heading == 'Notes'
+                ? const Divider(
+                    color: knill,
+                  )
+                : const Divider(color: neonShade)
             : kempty
       ],
     );
@@ -464,7 +479,7 @@ class CardViewRowWiceIcons extends StatelessWidget {
                       itemsHeading: ['personal'],
                     );
                   });
-            }else{
+            } else {
               showDialog(
                 context: context,
                 builder: (context) => Dialog(
@@ -490,7 +505,7 @@ class CardViewRowWiceIcons extends StatelessWidget {
                     ),
                   ),
                 ),
-              ); 
+              );
             }
           },
           image: gifPhone,
@@ -504,7 +519,6 @@ class CardViewRowWiceIcons extends StatelessWidget {
                     null &&
                 visitingCardController
                     .visitingCardDetails.value.email!.isNotEmpty) {
-                      
               emails.add(
                   visitingCardController.visitingCardDetails.value.email ?? '');
             }
@@ -528,7 +542,7 @@ class CardViewRowWiceIcons extends StatelessWidget {
                       itemsHeading: const ['personal'],
                     );
                   });
-            }else{
+            } else {
               showDialog(
                 context: context,
                 builder: (context) => Dialog(
@@ -575,166 +589,168 @@ class CardViewRowWiceIcons extends StatelessWidget {
                 visitingCardController.visitingCardDetails.value.website !=
                     null) {
               showDialog(
-                context: context,
-                builder: (context) {
-                  // return Dialog(
-                  //   child: Container(
-                  //     padding: const EdgeInsets.symmetric(
-                  //         vertical: 20, horizontal: 20),
-                  //     decoration: BoxDecoration(
-                  //         border: Border.all(color: neonShade),
-                  //         borderRadius: BorderRadius.circular(10),
-                  //         color: Theme.of(context).scaffoldBackgroundColor),
-                  //     child: Column(
-                  //       mainAxisSize: MainAxisSize.min,
-                  //       children: [
-                  //         Text('Website',
-                  //             style: Theme.of(context).textTheme.titleMedium),
-                  //         adjustHieght(10),
-                  //         TextButton(
-                  //           onPressed: () async {
-                  //             await LaunchUrl.googleSearch(
-                  //               url: website,
-                  //             ).then((value) => Navigator.pop(context));
-                  //           },
-                  //           child: Text(
-                  //             website,
-                  //             style: textStyle1.copyWith(
-                  //               color: kblue,
-                  //               decoration: TextDecoration.underline,
-                  //               decorationColor: kblue,
-                  //             ),
-                  //           ),
-                  //         ),
-                  //         adjustHieght(10),
-                  //         Row(
-                  //           mainAxisAlignment: MainAxisAlignment.center,
-                  //           children: [
-                  //             OutlinedButton.icon(
-                  //               style: OutlinedButton.styleFrom(
-                  //                   side: const BorderSide(color: neonShade)),
-                  //               onPressed: () async {
-                  //                 await LaunchUrl.googleSearch(
-                  //                   url: website,
-                  //                 ).then((value) => Navigator.pop(context));
-                  //               },
-                  //               icon: const Icon(Icons.webhook_rounded),
-                  //               label: const Text(
-                  //                 'View site',
-                  //                 style: TextStyle(color: neonShade),
-                  //               ),
-                  //             ),
-                  //             adjustWidth(10),
-                  //             OutlinedButton(
-                  //               style: OutlinedButton.styleFrom(
-                  //                   side: const BorderSide(color: neonShade)),
-                  //               onPressed: () {
-                  //                 Navigator.pop(context);
-                  //               },
-                  //               child: const Text(
-                  //                 'Cancel',
-                  //                 style: TextStyle(color: neonShade),
-                  //               ),
-                  //             ),
-                  //           ],
-                  //         )
-                  //       ],
-                  //     ),
-                  //   ),
-                  // );
+                  context: context,
+                  builder: (context) {
+                    // return Dialog(
+                    //   child: Container(
+                    //     padding: const EdgeInsets.symmetric(
+                    //         vertical: 20, horizontal: 20),
+                    //     decoration: BoxDecoration(
+                    //         border: Border.all(color: neonShade),
+                    //         borderRadius: BorderRadius.circular(10),
+                    //         color: Theme.of(context).scaffoldBackgroundColor),
+                    //     child: Column(
+                    //       mainAxisSize: MainAxisSize.min,
+                    //       children: [
+                    //         Text('Website',
+                    //             style: Theme.of(context).textTheme.titleMedium),
+                    //         adjustHieght(10),
+                    //         TextButton(
+                    //           onPressed: () async {
+                    //             await LaunchUrl.googleSearch(
+                    //               url: website,
+                    //             ).then((value) => Navigator.pop(context));
+                    //           },
+                    //           child: Text(
+                    //             website,
+                    //             style: textStyle1.copyWith(
+                    //               color: kblue,
+                    //               decoration: TextDecoration.underline,
+                    //               decorationColor: kblue,
+                    //             ),
+                    //           ),
+                    //         ),
+                    //         adjustHieght(10),
+                    //         Row(
+                    //           mainAxisAlignment: MainAxisAlignment.center,
+                    //           children: [
+                    //             OutlinedButton.icon(
+                    //               style: OutlinedButton.styleFrom(
+                    //                   side: const BorderSide(color: neonShade)),
+                    //               onPressed: () async {
+                    //                 await LaunchUrl.googleSearch(
+                    //                   url: website,
+                    //                 ).then((value) => Navigator.pop(context));
+                    //               },
+                    //               icon: const Icon(Icons.webhook_rounded),
+                    //               label: const Text(
+                    //                 'View site',
+                    //                 style: TextStyle(color: neonShade),
+                    //               ),
+                    //             ),
+                    //             adjustWidth(10),
+                    //             OutlinedButton(
+                    //               style: OutlinedButton.styleFrom(
+                    //                   side: const BorderSide(color: neonShade)),
+                    //               onPressed: () {
+                    //                 Navigator.pop(context);
+                    //               },
+                    //               child: const Text(
+                    //                 'Cancel',
+                    //                 style: TextStyle(color: neonShade),
+                    //               ),
+                    //             ),
+                    //           ],
+                    //         )
+                    //       ],
+                    //     ),
+                    //   ),
+                    // );
 
-                  return Dialog(
-                      child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 20, horizontal: 20),
-                    decoration: BoxDecoration(
-                        borderRadius: kBorderRadius10,
-                        color: Theme.of(context).scaffoldBackgroundColor),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: website != null
-                          ? [
-                              Text('Website Link',
+                    return Dialog(
+                        child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 20, horizontal: 20),
+                      decoration: BoxDecoration(
+                          borderRadius: kBorderRadius10,
+                          color: Theme.of(context).scaffoldBackgroundColor),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: website != null
+                            ? [
+                                Text('Website Link',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayMedium),
+                                kHeight10,
+                                Text(
+                                  website,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .displayMedium),
-                              kHeight10,
-                              Text(
-                                website,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(
-                                      fontSize: 13.sp,
-                                    ),
-                              ),
-                              kHeight10,
-                              FittedBox(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    OutlinedButton.icon(
-                                      style: OutlinedButton.styleFrom(
-                                          side: BorderSide(
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .secondary)),
-                                      onPressed: () async {
-                                        await LaunchUrl.googleSearch(
-                                          url: website,
-                                        ).then(
-                                          (value) => GoRouter.of(context).pop(),
-                                        );
-                                      },
-                                      icon: Icon(Iconsax.direct_send,
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onPrimary),
-                                      label: Text(
-                                        'View Website',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
+                                      .displaySmall
+                                      ?.copyWith(
+                                        fontSize: 13.sp,
                                       ),
-                                    ),
-                                    adjustWidth(10),
-                                    OutlinedButton(
-                                      style: OutlinedButton.styleFrom(
-                                          side: BorderSide(
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .secondary)),
-                                      onPressed: () {
-                                        GoRouter.of(context).pop();
-                                      },
-                                      child: Text(
-                                        'Cancel',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
-                                      ),
-                                    ),
-                                  ],
                                 ),
-                              )
-                            ]
-                          : [
-                              kHeight10,
-                              Icon(Icons.web_sharp,
-                                  color:
-                                      Theme.of(context).colorScheme.onPrimary),
-                              kHeight10,
-                              Text(
-                                'Website details not available',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                              kHeight10
-                            ],
-                    ),
-                  ));
-                }
-              );
-            }else{
+                                kHeight10,
+                                FittedBox(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                            side: BorderSide(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .secondary)),
+                                        onPressed: () async {
+                                          await LaunchUrl.googleSearch(
+                                            url: website,
+                                          ).then(
+                                            (value) =>
+                                                GoRouter.of(context).pop(),
+                                          );
+                                        },
+                                        icon: Icon(Iconsax.direct_send,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary),
+                                        label: Text(
+                                          'View Website',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                      ),
+                                      adjustWidth(10),
+                                      OutlinedButton(
+                                        style: OutlinedButton.styleFrom(
+                                            side: BorderSide(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .secondary)),
+                                        onPressed: () {
+                                          GoRouter.of(context).pop();
+                                        },
+                                        child: Text(
+                                          'Cancel',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ]
+                            : [
+                                kHeight10,
+                                Icon(Icons.web_sharp,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary),
+                                kHeight10,
+                                Text(
+                                  'Website details not available',
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ),
+                                kHeight10
+                              ],
+                      ),
+                    ));
+                  });
+            } else {
               showDialog(
                 context: context,
                 builder: (context) => Dialog(
@@ -853,7 +869,7 @@ class CardViewRowWiceIcons extends StatelessWidget {
                   ),
                 ),
               );
-            }else{
+            } else {
               showDialog(
                 context: context,
                 builder: (context) => Dialog(

@@ -1,14 +1,18 @@
-import 'package:bizkit/module/attendence/data/service/attendence_service.dart';
-import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/datum.dart';
-import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
+import 'package:bizkit/module/attendence/data/service/pell_and_pelt/pell_and_pelt_service.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/pell_and_pelt_details.dart';
+import 'package:bizkit/module/attendence/domain/repository/service/pell_and_pelt_repo.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:get/get.dart';
 
 class PeltAndPellController extends GetxController {
-  final AttendenceRepo attendenceService = AttendenceService();
+  final PellAndPeltRepo pellAndPeltService = PellAndPeltService();
   // Loading
   RxBool peltAndPellLoading = false.obs;
 
-  RxList<PeltAndPellDetails> peltAndPellDetails = <PeltAndPellDetails>[].obs;
+  /// all avalilvable
+  RxList<PeltAndPellDetails> peltAndPellDetailsList =
+      <PeltAndPellDetails>[].obs;
+  Rx<PeltAndPellDetails> toDaysPellAndPelt = PeltAndPellDetails().obs;
 
   @override
   void onInit() {
@@ -19,14 +23,39 @@ class PeltAndPellController extends GetxController {
   Future<void> fetchPeltAndPellDetails() async {
     peltAndPellLoading.value = true;
 
-    final result = await attendenceService.getOwnPeltAndPellDetails();
+    final result = await pellAndPeltService.getOwnPeltAndPellDetails();
 
     result.fold(
       (failure) {
         peltAndPellLoading.value = false;
       },
       (success) {
-        peltAndPellDetails.value = success.data ?? [];
+        peltAndPellDetailsList.value = success.data ?? [];
+
+        /// find to days pell and pelt for 
+        for (var element in peltAndPellDetailsList) {
+          if (element.availablePellAndPelt?.topPriority == true) {
+            toDaysPellAndPelt.value = element;
+            break;
+          }
+          if (element.requestedDetails == true &&
+              DateTimeFormater.isTodayInRange(
+                  element.availablePellAndPelt?.fromDate ?? '',
+                  element.availablePellAndPelt?.toDate ?? '')) {
+            toDaysPellAndPelt.value = element;
+            break;
+          }
+          if (element.temporayDetails == true &&
+              DateTimeFormater.isTodayInRange(
+                  element.availablePellAndPelt?.fromDate ?? '',
+                  element.availablePellAndPelt?.toDate ?? '')) {
+            toDaysPellAndPelt.value = element;
+            break;
+          }
+          if (element.defaultDetails == true) {
+            toDaysPellAndPelt.value = element;
+          }
+        }
         peltAndPellLoading.value = false;
       },
     );

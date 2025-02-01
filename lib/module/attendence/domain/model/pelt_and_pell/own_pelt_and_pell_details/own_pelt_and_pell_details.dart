@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
-import 'datum.dart';
+import 'pell_and_pelt_details.dart';
 
 part 'own_pelt_and_pell_details.g.dart';
 

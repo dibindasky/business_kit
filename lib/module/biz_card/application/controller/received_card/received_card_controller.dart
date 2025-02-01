@@ -194,7 +194,9 @@ class ReceivedCardController extends GetxController {
     final VisitingCardEditModel updatedReceivedCard = VisitingCardEditModel(
       cardId: visitingCardDetails.value.id,
       // cardImage: visitingCardDetails.value.cardImage ,
-      cardImage: isURLValid(editCardImage.value) ? null : editCardImage.value,
+      cardImage: editCardImage.value == visitingCardDetails.value.cardImage
+          ? null
+          : editCardImage.value,
 
       company: companyNameController.text != visitingCardDetails.value.company
           ? companyNameController.text
@@ -350,7 +352,9 @@ class ReceivedCardController extends GetxController {
       (r) {
         visitingCardDetails.value = r;
         selfie.assignAll(visitingCardDetails.value.selfie ?? []);
-        selfie.insert(0, visitingCardDetails.value.cardImage ?? '');
+        if (visitingCardDetails.value.cardImage?.isNotEmpty ?? false) {
+          selfie.insert(0, visitingCardDetails.value.cardImage ?? '');
+        }
         visitingCardImage.value = visitingCardDetails.value.cardImage ?? '';
         selfiesListForEdit.assignAll(visitingCardDetails.value.selfie?.map(
                 (toElement) =>
