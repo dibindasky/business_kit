@@ -1,5 +1,4 @@
 import 'package:bizkit/core/routes/routes.dart';
-import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/image_viewer.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
@@ -35,13 +34,19 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
-                  'Attachments ',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall
-                      ?.copyWith(fontSize: 14),
+                GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context).pushNamed(Routes.taskAttachmetnsList);
+                  },
+                  child: Text(
+                    'Attachments ',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(fontSize: 14),
+                  ),
                 ),
+
                 const Spacer(),
                 Obx(() => controller.selectedAttachment.value
                     ? GestureDetector(
@@ -68,17 +73,17 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
             const SizedBox(height: 8),
             Obx(
               () {
+                const maxAttachmentsToShow = 5;
+
                 if (controller.isLoading.value) {
                   return SizedBox(
                     height: 30.h,
                     child: ShimmerLoader(
                       height: 30.h,
-                      itemCount: 5,
+                      itemCount: maxAttachmentsToShow,
                       width: 80.w,
                       scrollDirection: Axis.horizontal,
-                      seprator: const SizedBox(
-                        width: 8,
-                      ),
+                      seprator: const SizedBox(width: 8),
                     ),
                   );
                 } else if (controller.singleTask.value.attachments == null ||
@@ -90,10 +95,7 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall
-                                ?.copyWith(
-                                  fontSize: 11,
-                                  color: kGreyNormal,
-                                )),
+                                ?.copyWith(fontSize: 11, color: kGreyNormal)),
                         adjustHieght(10.h),
                       ],
                     ),
@@ -103,48 +105,104 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                       (controller.singleTask.value.attachments)
                           ?.reversed
                           .toList();
+
+                  final displayAttachments =
+                      listAttachment!.length > maxAttachmentsToShow
+                          ? listAttachment.take(maxAttachmentsToShow).toList()
+                          : listAttachment;
+
                   return SizedBox(
                     height: 90,
-                    child: ListView.builder(
-                      itemCount: listAttachment?.length,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder: (context, index) {
-                        final attachment = listAttachment?[index];
-
-                        return GestureDetector(
-                          onTap: () {
-                            if (controller
-                                .selectedAttachmentsDatas.isNotEmpty) {
-                              controller.longPressOrOnTap(
-                                  attachment?.attachment ?? '');
-                            } else {
-                              _handleAttachmentTap(
-                                context,
-                                attachment?.attachment ?? '',
-                                attachment?.type ?? '',
-                                controller,
-                                index,
-                              );
-                            }
-                            // log('Attachment Type ==== > ${attachment?.type}');
-                          },
-                          onLongPress: () {
-                            controller
-                                .longPressOrOnTap(attachment?.attachment ?? '');
-                          },
-                          child: GetBuilder<CreateTaskController>(
-                              id: attachment?.attachment,
-                              builder: (_) => AttachmentTile(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: ListView.builder(
+                            itemCount: displayAttachments.length +
+                                (listAttachment.length > maxAttachmentsToShow
+                                    ? 1
+                                    : 0),
+                            scrollDirection: Axis.horizontal,
+                            itemBuilder: (context, index) {
+                              // If it's the last item and there are more attachments, show View More
+                              if (index == displayAttachments.length &&
+                                  listAttachment.length >
+                                      maxAttachmentsToShow) {
+                                return Column(
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        GoRouter.of(context).pushNamed(
+                                            Routes.taskAttachmetnsList,
+                                            extra: controller.singleTask.value
+                                                    .attachments ??
+                                                []);
+                                      },
+                                      child: Container(
+                                        width: 80.w,
+                                        height: 70.h,
+                                        margin: EdgeInsets.symmetric(
+                                            horizontal: 4.0.w, vertical: 0),
+                                        decoration: BoxDecoration(
+                                            borderRadius: kBorderRadius15,
+                                            border: Border.all(
+                                                color: kGreyNormal
+                                                    .withOpacity(0.3))),
+                                        child: Center(
+                                          child: Text(
+                                            'View More',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                    fontSize: 11.sp,
+                                                    color:
+                                                        kGreyNormal.withOpacity(
+                                                      0.6,
+                                                    )),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              } // Normal attachment tiles
+                              final attachment = displayAttachments[index];
+                              return GestureDetector(
+                                onTap: () {
+                                  if (controller
+                                      .selectedAttachmentsDatas.isNotEmpty) {
+                                    controller.longPressOrOnTap(
+                                        attachment.attachment ?? '');
+                                  } else {
+                                    _handleAttachmentTap(
+                                      context,
+                                      attachment.attachment ?? '',
+                                      attachment.type ?? '',
+                                      controller,
+                                      index,
+                                    );
+                                  }
+                                },
+                                onLongPress: () {
+                                  controller.longPressOrOnTap(
+                                      attachment.attachment ?? '');
+                                },
+                                child: GetBuilder<CreateTaskController>(
+                                  id: attachment.attachment,
+                                  builder: (_) => AttachmentTile(
                                     isSelected: controller
                                         .selectedAttachmentsDatas
-                                        .contains(attachment?.attachment ?? ''),
-                                    // file: attachment.
-                                    attachmet: attachment?.attachment ??
+                                        .contains(attachment.attachment ?? ''),
+                                    attachmet: attachment.attachment ??
                                         'No Attachment',
-                                    type: attachment?.type ?? 'Unknown Type',
-                                  )),
-                        );
-                      },
+                                    type: attachment.type ?? 'Unknown Type',
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 }
@@ -227,6 +285,9 @@ class AttachmentTile extends StatelessWidget {
       children: [
         BlurMaker(
           show: isSelected,
+          sigmaY: 4,
+          sigmaX: 0.5,
+          borderRadius: kBorderRadius15,
           child: Container(
             width: 80.w,
             height: 80.w,
@@ -269,11 +330,17 @@ class AttachmentTile extends StatelessWidget {
           ),
         ),
         isSelected
-            ? const Center(
-                child: Icon(
-                Icons.check,
-                size: 50,
-              ))
+            ? Positioned(
+                left: 20,
+                top: 20,
+                child: CircleAvatar(
+                  backgroundColor: kGreyNormal.withOpacity(0.6),
+                  child: const Icon(
+                    Icons.check,
+                    size: 20,
+                  ),
+                ),
+              )
             : kempty
       ],
     );

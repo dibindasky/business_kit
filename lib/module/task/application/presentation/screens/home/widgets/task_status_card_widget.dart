@@ -215,6 +215,8 @@ class TaskStatusCardWidget extends StatelessWidget {
                                             "taskId": tasks.taskId ?? ''
                                           },
                                         );
+                                        taskController.selectedAttachmentsDatas
+                                            .clear();
                                       },
                                       child: Container(
                                         width: 140.w,

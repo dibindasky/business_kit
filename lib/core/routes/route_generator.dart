@@ -112,6 +112,8 @@ import 'package:bizkit/module/task/application/presentation/screens/task_detail/
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/task/domain/model/task/get_task_responce/attachment.dart';
+
 class GoRouterConfig {
   static final router = GoRouter(
     initialLocation: Routes.initial,
@@ -993,8 +995,12 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.taskAttachmetnsList,
       path: Routes.taskAttachmetnsList,
-      builder: (context, state) {
-        return const ScreenTaskDetailAttachmentsDetailList();
+      pageBuilder: (context, state) {
+        final extra = state.extra as List<Attachment>;
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: ScreenTaskDetailAttachmentsDetailList(attachments: extra),
+        );
       },
     ),
 

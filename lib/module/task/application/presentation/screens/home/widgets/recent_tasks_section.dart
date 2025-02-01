@@ -141,6 +141,7 @@ class RecentTasksSection extends StatelessWidget {
                         Routes.taskDeail,
                         pathParameters: {"taskId": recnetTask.taskId ?? ''},
                       );
+                      taskController.selectedAttachmentsDatas.clear();
                     },
                     child: FadeIn(
                       animate: true,
