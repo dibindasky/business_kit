@@ -63,70 +63,75 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                         fit: BoxFit.cover,
                       ),
                       borderRadius: BorderRadius.all(Radius.circular(13))),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                  child: Obx(() => Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CircleAvatar(
-                            radius: 30,
-                            child: reminderController
-                                        .reminderDetail.value.profilePicture !=
-                                    null
-                                ? NetworkImageWithLoader(
-                                    reminderController.reminderDetail.value
-                                            .profilePicture ??
-                                        '',
-                                    radius: 50,
-                                  )
-                                : Image.asset(userProfileDummy),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              CircleAvatar(
+                                radius: 30,
+                                child: reminderController.reminderDetail.value
+                                            .profilePicture !=
+                                        null
+                                    ? NetworkImageWithLoader(
+                                        reminderController.reminderDetail.value
+                                                .profilePicture ??
+                                            '',
+                                        radius: 50,
+                                      )
+                                    : Image.asset(userProfileDummy),
+                              ),
+                              kWidth20,
+                              Expanded(
+                                child: Text(
+                                  reminderController
+                                          .reminderDetail.value.meetingLabel ??
+                                      '',
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              )
+                            ],
                           ),
-                          kWidth20,
-                          Expanded(
-                            child: Text(
+                          adjustHieght(20.h),
+                          buildTextRow(
+                              'Name',
                               reminderController
-                                      .reminderDetail.value.meetingLabel ??
+                                      .reminderDetail.value.ownerName ??
                                   '',
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                          )
+                              context),
+                          adjustHieght(3.h),
+                          buildTextRow(
+                              'Description',
+                              reminderController
+                                      .reminderDetail.value.description ??
+                                  '',
+                              context),
+                          adjustHieght(3.h),
+                          buildTextRow(
+                              'Venue',
+                              reminderController.reminderDetail.value.venue ??
+                                  '',
+                              context),
+                          adjustHieght(3.h),
+                          buildTextRow(
+                              'Scheduled at',
+                              DateTimeFormater.formatTimeAMPMDate(
+                                  reminderController
+                                          .reminderDetail.value.reminderDate ??
+                                      ''),
+                              context),
+                          adjustHieght(3.h),
+                          buildTextRow(
+                              'Occasion',
+                              reminderController
+                                      .reminderDetail.value.occasion ??
+                                  '',
+                              context),
                         ],
-                      ),
-                      adjustHieght(20.h),
-                      buildTextRow(
-                          'Name',
-                          reminderController.reminderDetail.value.ownerName ??
-                              '',
-                          context),
-                      adjustHieght(3.h),
-                      buildTextRow(
-                          'Description',
-                          reminderController.reminderDetail.value.description ??
-                              '',
-                          context),
-                      adjustHieght(3.h),
-                      buildTextRow(
-                          'Venue',
-                          reminderController.reminderDetail.value.venue ?? '',
-                          context),
-                      adjustHieght(3.h),
-                      buildTextRow(
-                          'Scheduled at',
-                          DateTimeFormater.formatTimeAMPMDate(reminderController
-                                  .reminderDetail.value.reminderDate ??
-                              ''),
-                          context),
-                      adjustHieght(3.h),
-                      buildTextRow(
-                          'Occasion',
-                          reminderController.reminderDetail.value.occasion ??
-                              '',
-                          context),
-                    ],
-                  ),
+                      )),
                 ),
               ),
               adjustHieght(10.h),
