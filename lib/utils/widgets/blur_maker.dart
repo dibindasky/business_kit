@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/widgets.dart';
 
 class BlurMaker extends StatelessWidget {
@@ -8,6 +7,7 @@ class BlurMaker extends StatelessWidget {
       {super.key,
       required this.child,
       required this.show,
+      this.borderRadius,
       this.sigmaX = 5,
       this.sigmaY = 5});
 
@@ -15,6 +15,7 @@ class BlurMaker extends StatelessWidget {
   final bool show;
   final double sigmaX;
   final double sigmaY;
+  final BorderRadiusGeometry? borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +25,7 @@ class BlurMaker extends StatelessWidget {
         Visibility(
           visible: show,
           child: ClipRRect(
+            borderRadius: borderRadius ?? BorderRadius.zero,
             child: ImageFiltered(
               imageFilter: ImageFilter.blur(sigmaX: sigmaX, sigmaY: sigmaY),
               child: child,

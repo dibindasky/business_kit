@@ -21,7 +21,10 @@ class DetailSharingIconBizcardDetail extends StatelessWidget {
         ),
         height: kwidth * 0.13,
         width: kwidth * 0.13,
-        child: Image.asset(image),
+        child: Image.asset(
+          image,
+          color: kneon,
+        ),
       ),
     );
   }

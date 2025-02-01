@@ -73,6 +73,7 @@ class Routes {
   static const String reminderCreation = '/reminder_creation';
   static const String cardPickedScanningCards = '/picked_scanning_cards';
   static const String connectionDetailFilling = '/connection_detail_filling';
+  static const String connectionDetail = '/connection_detail_page';
   static const String sharedCardsScreeen = '/shared_cards_screeen';
 
   // Task module

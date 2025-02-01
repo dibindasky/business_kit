@@ -172,6 +172,7 @@ class _TaskListViewState extends State<TaskListView> {
         Routes.taskDeail,
         pathParameters: {"taskId": '${task.id}'},
       );
+      taskController.selectedAttachmentsDatas.clear();
     }
   }
 }

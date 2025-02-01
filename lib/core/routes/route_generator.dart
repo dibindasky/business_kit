@@ -34,6 +34,7 @@ import 'package:bizkit/module/biz_card/application/presentation/screens/card_cre
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/create_bizcard.dart/create_business_card.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/create_card_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_detail/connection_detils/card_detail_connection_detils_create.dart';
+import 'package:bizkit/module/biz_card/application/presentation/screens/card_detail/connection_detils/connection_detail_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_detail/scan_and_connect_card_detail_page.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_detail/widgets/achivement/bizcard_detail_achivements.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_detail/widgets/personal_and_banking/bizcard_detail_banking_and_personal_detail.dart';
@@ -111,6 +112,8 @@ import 'package:bizkit/module/task/application/presentation/screens/task_detail/
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/task/domain/model/task/get_task_responce/attachment.dart';
+
 class GoRouterConfig {
   static final router = GoRouter(
     initialLocation: Routes.initial,
@@ -143,14 +146,23 @@ class GoRouterConfig {
     ),
 
     GoRoute(
-        name: Routes.varificationScreen,
-        path: Routes.varificationScreen,
-        builder: (context, state) {
-          final data = state.extra as bool;
-          return VarificationScreen(
-            islogin: data,
-          );
-        }),
+      name: Routes.varificationScreen,
+      path: Routes.varificationScreen,
+      // builder: (context, state) {
+      //   final data = state.extra as bool;
+      //   return VarificationScreen(
+      //     islogin: data,
+      //   );
+      // },
+      pageBuilder: (context, state) {
+        final data = state.extra as bool;
+        return FadeTransitionPage(
+            key: state.pageKey,
+            child: VarificationScreen(
+              islogin: data,
+            ));
+      },
+    ),
 
     GoRoute(
       path: Routes.machoMeterScreen,
@@ -423,9 +435,25 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.connectionDetailFilling,
       path: Routes.connectionDetailFilling,
-      builder: (context, state) {
-        return BizCardConnectionDetailUpdateScreen(
-          cardDetailModel: (state.extra as CardDetailModel?),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: BizCardConnectionDetailUpdateScreen(
+            cardDetailModel: (state.extra as CardDetailModel?),
+          ),
+        );
+      },
+    ),
+    // connection detail screen
+    GoRoute(
+      name: Routes.connectionDetail,
+      path: Routes.connectionDetail,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: BizCardConnectionDetail(
+            cardDetailModel: (state.extra as CardDetailModel?),
+          ),
         );
       },
     ),
@@ -433,8 +461,11 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.secondcardDetail,
       path: Routes.secondcardDetail,
-      builder: (context, state) {
-        return const ScreenCardSecondDetailView();
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const ScreenCardSecondDetailView(),
+        );
       },
     ),
 
@@ -964,8 +995,12 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.taskAttachmetnsList,
       path: Routes.taskAttachmetnsList,
-      builder: (context, state) {
-        return const ScreenTaskDetailAttachmentsDetailList();
+      pageBuilder: (context, state) {
+        final extra = state.extra as List<Attachment>;
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: ScreenTaskDetailAttachmentsDetailList(attachments: extra),
+        );
       },
     ),
 

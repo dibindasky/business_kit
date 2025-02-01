@@ -36,6 +36,7 @@ class BizCardDetailScreen extends StatelessWidget {
           child: Column(
             children: [
               // card user data and images
+
               BizcardDetailTopPotion(myCard: myCard, fromPreview: fromPreview),
               Column(
                 children: [

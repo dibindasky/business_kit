@@ -6,6 +6,8 @@ import 'package:bizkit/module/biz_card/domain/model/connections/connection_detai
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
+import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:bizkit/utils/text_field/auto_fill_text_field.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:bizkit/utils/validators/validators.dart';
@@ -69,7 +71,7 @@ class _BizCardConnectionDetailUpdateScreenState
                 ),
               ),
               kWidth10,
-              Text('Connection Details',
+              Text('Update Connection Details',
                   style: Theme.of(context).textTheme.displayMedium),
               const Spacer(),
             ],
@@ -153,51 +155,66 @@ class _BizCardConnectionDetailUpdateScreenState
                           bottom: 10,
                           right: 10,
                           child: GestureDetector(
-                            onTap: () => showDialog(
-                              context: context,
-                              builder: (context) => AlertDialog(
-                                title: Text(
-                                  'Choose an option',
-                                  style:
-                                      Theme.of(context).textTheme.displayMedium,
-                                ),
-                                content: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    ListTile(
-                                      leading: const Icon(Icons.camera_alt),
-                                      title: Text(
-                                        'Take a photo',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(fontSize: 14),
-                                      ),
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-                                        controller.addSelfieimageToList(
-                                            cameraOrGallery: true);
-                                      },
-                                    ),
-                                    ListTile(
-                                      leading: const Icon(Icons.photo_library),
-                                      title: Text(
-                                        'Choose from gallery',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(fontSize: 14),
-                                      ),
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-                                        controller.addSelfieimageToList(
-                                            cameraOrGallery: false);
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
+                            onTap: () {
+                              cameraAndGalleryPickImage(
+                                  tittle: 'Choose an option',
+                                  context: context,
+                                  onPressCam: () async {
+                                    controller.addSelfieimageToList(
+                                        cameraOrGallery: true);
+                                  },
+                                  onPressGallery: () async {
+                                    controller.addSelfieimageToList(
+                                        cameraOrGallery: false);
+                                  });
+                              // showDialog(
+                              //   context: context,
+                              //   builder: (context) => AlertDialog(
+                              //     title: Text(
+                              //       'Choose an option',
+                              //       style: Theme.of(context)
+                              //           .textTheme
+                              //           .displayMedium,
+                              //     ),
+                              //     content: Column(
+                              //       mainAxisSize: MainAxisSize.min,
+                              //       children: [
+                              //         ListTile(
+                              //           leading: const Icon(Icons.camera_alt),
+                              //           title: Text(
+                              //             'Take a photo',
+                              //             style: Theme.of(context)
+                              //                 .textTheme
+                              //                 .displaySmall
+                              //                 ?.copyWith(fontSize: 14),
+                              //           ),
+                              //           onTap: () {
+                              //             Navigator.of(context).pop();
+                              //             controller.addSelfieimageToList(
+                              //                 cameraOrGallery: true);
+                              //           },
+                              //         ),
+                              //         ListTile(
+                              //           leading:
+                              //               const Icon(Icons.photo_library),
+                              //           title: Text(
+                              //             'Choose from gallery',
+                              //             style: Theme.of(context)
+                              //                 .textTheme
+                              //                 .displaySmall
+                              //                 ?.copyWith(fontSize: 14),
+                              //           ),
+                              //           onTap: () {
+                              //             Navigator.of(context).pop();
+                              //             controller.addSelfieimageToList(
+                              //                 cameraOrGallery: false);
+                              //           },
+                              //         ),
+                              //       ],
+                              //     ),
+                              //   ),
+                              // );
+                            },
                             child: const CircleAvatar(
                               child: Icon(Icons.add),
                             ),
@@ -207,6 +224,7 @@ class _BizCardConnectionDetailUpdateScreenState
                     ),
                     kHeight20,
                     CustomTextFormField(
+                        maxLines: 5,
                         labelText: 'Notes',
                         controller: notesController,
                         textCapitalization: TextCapitalization.words),
@@ -230,7 +248,7 @@ class _BizCardConnectionDetailUpdateScreenState
                     Obx(() {
                       return controller.connectionDetailLoading.value
                           ? const Center(
-                              child: CircularProgressIndicator(),
+                              child: LoadingAnimation(),
                             )
                           : EventButton(
                               showGradiant: false,

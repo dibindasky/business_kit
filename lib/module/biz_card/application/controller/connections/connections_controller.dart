@@ -828,6 +828,7 @@ class ConnectionsController extends GetxController {
       final controller = Get.find<CardController>();
       //  controller.bizcardDetail.value = controller.bizcardDetail.value.copyWith(selfie: r.data['image']);
       GoRouter.of(context).pop();
+      GoRouter.of(context).pop();
       connectionSelfieIamges.value = [];
       connectionDetailLoading.value = false;
     });

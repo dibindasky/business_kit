@@ -81,7 +81,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
             child: Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.only(left: 20.h),
+                  padding: EdgeInsets.only(left: 10.h),
                   child: Row(
                     children: [
                       GestureDetector(
@@ -294,75 +294,132 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                                 ),
                                 const CardViewRowWiceIcons(),
                                 adjustHieght(khieght * .02),
+                                // Container(
+                                //   margin: const EdgeInsets.symmetric(
+                                //       horizontal: 20, vertical: 4),
+                                //   decoration: BoxDecoration(
+                                //     border: Border.all(color: kneon),
+                                //     borderRadius: BorderRadius.circular(10),
+                                //   ),
+                                //   child: Column(
+                                //     children: [
+                                //       adjustHieght(10),
+                                //       ItemsContainer(
+                                //         heading: 'Company',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .company ??
+                                //             ' ',
+                                //       ),
+                                //       adjustHieght(10),
+                                //       ItemsContainer(
+                                //         heading: 'Location',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .location ??
+                                //             ' ',
+                                //       ),
+                                //       ItemsContainer(
+                                //         heading: 'Occasion',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .occation ??
+                                //             ' ',
+                                //       ),
+                                //       // ItemsContainer(
+                                //       //   heading: 'Occupation',
+                                //       //   item: visitingCardController
+                                //       //           .visitingCardDetails
+                                //       //           .value
+                                //       //           .occupation ??
+                                //       //       'Occupation',
+                                //       // ),
+                                //       ItemsContainer(
+                                //         heading: 'Designation',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .designation ??
+                                //             ' ',
+                                //       ),
+                                //       ItemsContainer(
+                                //         heading: 'Notes',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .notes ??
+                                //             ' ',
+                                //       ),
+                                //       // const ItemsContainer(
+                                //       //   heading: 'Date',
+                                //       //   item: 'Date',
+                                //       // ),
+                                //       // const ItemsContainer(
+                                //       //   heading: 'Time',
+                                //       //   item: 'Time',
+                                //       //   istime: false,
+                                //       // ),
+                                //       // adjustHieght(10),
+                                //     ],
+                                //   ),
+                                // ),
                                 Container(
                                   margin: const EdgeInsets.symmetric(
-                                      horizontal: 20, vertical: 4),
+                                      horizontal: 7, vertical: 10),
                                   decoration: BoxDecoration(
-                                    border: Border.all(color: neonShade),
-                                    borderRadius: BorderRadius.circular(10),
+                                    // color: Theme.of(context).cardColor,
+                                    borderRadius: BorderRadius.circular(15),
+                                    border: Border.all(
+                                        color: kGreyNormal.withOpacity(0.2)),
                                   ),
                                   child: Column(
                                     children: [
-                                      adjustHieght(10),
-                                      ItemsContainer(
-                                        heading: 'Company',
-                                        item: visitingCardController
+                                      _buildDetailItem(
+                                        context: context,
+                                        icon: Icons.business,
+                                        title: 'Company',
+                                        value: visitingCardController
                                                 .visitingCardDetails
                                                 .value
                                                 .company ??
-                                            ' ',
+                                            '',
                                       ),
-                                      adjustHieght(10),
-                                      ItemsContainer(
-                                        heading: 'Location',
-                                        item: visitingCardController
-                                                .visitingCardDetails
-                                                .value
-                                                .location ??
-                                            ' ',
-                                      ),
-                                      ItemsContainer(
-                                        heading: 'Occasion',
-                                        item: visitingCardController
+                                      _buildDivider(),
+                                      _buildDetailItem(
+                                        context: context,
+                                        icon: Icons.event,
+                                        title: 'Occasion',
+                                        value: visitingCardController
                                                 .visitingCardDetails
                                                 .value
                                                 .occation ??
-                                            ' ',
+                                            '',
                                       ),
-                                      // ItemsContainer(
-                                      //   heading: 'Occupation',
-                                      //   item: visitingCardController
-                                      //           .visitingCardDetails
-                                      //           .value
-                                      //           .occupation ??
-                                      //       'Occupation',
-                                      // ),
-                                      ItemsContainer(
-                                        heading: 'Designation',
-                                        item: visitingCardController
+                                      _buildDivider(),
+                                      _buildDetailItem(
+                                        context: context,
+                                        icon: Icons.badge,
+                                        title: 'Designation',
+                                        value: visitingCardController
                                                 .visitingCardDetails
                                                 .value
                                                 .designation ??
-                                            ' ',
+                                            '',
                                       ),
-                                      ItemsContainer(
-                                        heading: 'Notes',
-                                        item: visitingCardController
+                                      _buildDivider(),
+                                      _buildDetailItem(
+                                        context: context,
+                                        icon: Icons.sticky_note_2_outlined,
+                                        title: 'Notes',
+                                        value: visitingCardController
                                                 .visitingCardDetails
                                                 .value
                                                 .notes ??
-                                            ' ',
+                                            '',
                                       ),
-                                      // const ItemsContainer(
-                                      //   heading: 'Date',
-                                      //   item: 'Date',
-                                      // ),
-                                      // const ItemsContainer(
-                                      //   heading: 'Time',
-                                      //   item: 'Time',
-                                      //   istime: false,
-                                      // ),
-                                      // adjustHieght(10),
                                     ],
                                   ),
                                 ),
@@ -379,6 +436,67 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildDetailItem({
+    required BuildContext context,
+    required IconData icon,
+    required String title,
+    required String value,
+  }) {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: 20.w,
+        vertical: 15.h,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(
+              icon,
+              size: 20,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+          SizedBox(width: 15.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        color: kGreyNormal,
+                        fontSize: 12.sp,
+                      ),
+                ),
+                SizedBox(height: 4.h),
+                Text(
+                  value,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDivider() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      child: Divider(
+        color: Colors.grey.withOpacity(0.2),
+        height: 1,
       ),
     );
   }
@@ -427,7 +545,9 @@ class ItemsContainer extends StatelessWidget {
                 ? const Divider(
                     color: knill,
                   )
-                : const Divider(color: neonShade)
+                : const Divider(color: kneon)
+                
+
             : kempty
       ],
     );
@@ -668,6 +788,104 @@ class CardViewRowWiceIcons extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: website != null
                             ? [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    Text('Website Link',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium),
+                                    const Spacer(),
+                                    GestureDetector(
+                                      onTap: () {
+                                        GoRouter.of(context).pop();
+                                      },
+                                      child: const CircleAvatar(
+                                        radius: 15,
+                                        backgroundColor: kblack,
+                                        child: Icon(
+                                          Icons.close,
+                                          color: kwhite,
+                                          size: 14,
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                                kHeight10,
+                                Text(
+                                  website,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                        fontSize: 13.sp,
+                                      ),
+                                ),
+                                kHeight10,
+                                FittedBox(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      // OutlinedButton(
+                                      //   style: OutlinedButton.styleFrom(
+                                      //       side: BorderSide(
+                                      //           color: Theme.of(context)
+                                      //               .colorScheme
+                                      //               .secondary)),
+                                      //   onPressed: () {
+                                      //     GoRouter.of(context).pop();
+                                      //   },
+                                      //   child: Text(
+                                      //     'Cancel',
+                                      //     style: Theme.of(context)
+                                      //         .textTheme
+                                      //         .displaySmall,
+                                      //   ),
+                                      // ),
+                                      adjustWidth(10),
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                            side: BorderSide(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .secondary)),
+                                        onPressed: () async {
+                                          await LaunchUrl.googleSearch(
+                                            url: website,
+                                          ).then(
+                                            (value) =>
+                                                GoRouter.of(context).pop(),
+                                          );
+                                        },
+                                        icon: Icon(Iconsax.direct_send,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary),
+                                        label: Text(
+                                          'View Website',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ]
+                            : [
+                                kHeight10,
+                                Icon(Icons.web_sharp,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary),
+                                kHeight10,
+                                Text(
+                                  'Website details not available',
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ),
                                 Text('Website Link',
                                     style: Theme.of(context)
                                         .textTheme
@@ -810,9 +1028,28 @@ class CardViewRowWiceIcons extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'Address',
-                          style: Theme.of(context).textTheme.displayMedium,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            Text('Address',
+                                style:
+                                    Theme.of(context).textTheme.displayMedium),
+                            const Spacer(),
+                            GestureDetector(
+                              onTap: () {
+                                GoRouter.of(context).pop();
+                              },
+                              child: const CircleAvatar(
+                                radius: 15,
+                                backgroundColor: kblack,
+                                child: Icon(
+                                  Icons.close,
+                                  color: kwhite,
+                                  size: 14,
+                                ),
+                              ),
+                            )
+                          ],
                         ),
                         adjustHieght(10),
                         Text(
@@ -823,46 +1060,24 @@ class CardViewRowWiceIcons extends StatelessWidget {
                           textAlign: TextAlign.center,
                         ),
                         adjustHieght(10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                  side: BorderSide(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary)),
-                              onPressed: () async {
-                                await LaunchUrl.launchMap(
-                                  address: location,
-                                  context: context,
-                                ).then((value) => Navigator.pop(context));
-                              },
-                              icon: const Icon(
-                                Iconsax.location,
-                                color: kblack,
-                              ),
-                              label: Text(
-                                'ViewMap',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                            ),
-                            adjustWidth(10),
-                            OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                  side: BorderSide(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary)),
-                              onPressed: () {
-                                Navigator.pop(context);
-                              },
-                              child: Text(
-                                'Cancel',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                            ),
-                          ],
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                                  color:
+                                      Theme.of(context).colorScheme.secondary)),
+                          onPressed: () async {
+                            await LaunchUrl.launchMap(
+                              address: location,
+                              context: context,
+                            ).then((value) => Navigator.pop(context));
+                          },
+                          icon: const Icon(
+                            Iconsax.location,
+                            color: kblack,
+                            size: 15,
+                          ),
+                          label: Text('ViewMap',
+                              style: Theme.of(context).textTheme.displaySmall),
                         ),
                       ],
                     ),
