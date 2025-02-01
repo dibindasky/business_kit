@@ -207,7 +207,7 @@ class _BizCardConnectionDetailUpdateScreenState
                     ),
                     kHeight20,
                     CustomTextFormField(
-                        labelText: 'notes',
+                        labelText: 'Notes',
                         controller: notesController,
                         textCapitalization: TextCapitalization.words),
                     kHeight10,

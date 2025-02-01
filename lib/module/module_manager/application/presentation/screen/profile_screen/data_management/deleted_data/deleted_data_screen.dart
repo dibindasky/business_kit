@@ -150,6 +150,7 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                                 ),
                               );
                             } else {
+                              final list=controller.deletedCards.reversed.toList();
                               return Padding(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 16),
@@ -162,7 +163,7 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                                   separatorBuilder: (context, index) =>
                                       adjustHieght(khieght * .01),
                                   itemBuilder: (context, index) {
-                                    final card = controller.deletedCards[index];
+                                    final card = list[index];
                                     return InkWell(
                                         onTap: () {},
                                         child: SizedBox(
@@ -184,9 +185,7 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                                                   controller.deleteACard(
                                                       context: context,
                                                       cardDelete: CardDeleteModel(
-                                                          bizcardId: controller
-                                                                  .deletedCards[
-                                                                      index]
+                                                          bizcardId: card
                                                                   .bizcardId ??
                                                               '',
                                                           isDisabled: false));

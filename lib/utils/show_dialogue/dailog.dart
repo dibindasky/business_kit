@@ -83,9 +83,12 @@ showConfirmationDialog(
                         onPressed?.call(); // Invoke onPressed function
                         GoRouter.of(context).pop(false);
                       },
-                      child: Text(
-                        actionButton ?? '',
-                        style: Theme.of(context).textTheme.bodySmall,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          actionButton ?? '',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ),
                     ),
                   ),

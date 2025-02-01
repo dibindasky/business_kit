@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/text_extraction/text_extraction_controller.dart';
 import 'package:bizkit/module/biz_card/domain/model/text_extraction/text_extraction_model/text_extraction_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -18,6 +19,7 @@ class BizcardCreateScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textExtractionController = Get.find<CardTextExtractionController>();
+    final cardController = Get.find<CardController>();
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -279,6 +281,13 @@ class BizcardCreateScreen extends StatelessWidget {
                         width: double.infinity,
                         onTap: () {
                           if (textExtractionController.pickedImageUrl.isEmpty) {
+                            cardController.nameController.clear();
+                            cardController.phoneController.clear();
+                            cardController.emailController.clear();
+                            cardController.companyNameController.clear();
+                            cardController.designationController.clear();
+                            cardController.businessCategeryController.clear();
+                            textExtractionController.pickedImageUrl.clear();
                             GoRouter.of(context)
                                 .pushNamed(Routes.cardCreationDetailAdding);
                           } else {
