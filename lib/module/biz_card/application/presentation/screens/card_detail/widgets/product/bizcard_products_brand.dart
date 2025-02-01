@@ -68,16 +68,14 @@ class BizCardProductsOrBrands extends StatelessWidget {
                                   },
                                   child: Container(
                                     margin: const EdgeInsets.symmetric(
-                                        horizontal: 3, vertical: 6),
+                                        horizontal: 3, vertical: 10),
                                     decoration: BoxDecoration(
                                       border: Border.all(
-                                          color: kGreyNormal.withOpacity(0.4)),
+                                          color: kGreyNormal.withOpacity(0.5)),
                                       borderRadius: kBorderRadius10,
                                     ),
-                                    child: const Icon(
-                                      Icons.add,
-                                      color: kGreyNormal,
-                                    ),
+                                    child: Icon(Icons.add,
+                                        color: kGreyNormal.withOpacity(0.5)),
                                   ),
                                 ),
                               ),
@@ -85,10 +83,8 @@ class BizCardProductsOrBrands extends StatelessWidget {
                             Align(
                               alignment: Alignment.center,
                               child: Text('Products not available.',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(color: kGreyNormal)),
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall),
                             ),
                           ],
                         )

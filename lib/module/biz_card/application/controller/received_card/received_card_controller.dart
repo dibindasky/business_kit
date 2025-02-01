@@ -11,7 +11,9 @@ import 'package:bizkit/module/biz_card/domain/model/received_cards/visiting_card
 import 'package:bizkit/module/biz_card/domain/model/received_cards/visiting_card_edit_model/visiting_card_edit_model.dart';
 import 'package:bizkit/module/biz_card/domain/repository/service/recieved_cards/received_card_repo.dart';
 import 'package:bizkit/packages/location/location_service.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:bizkit/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
@@ -162,14 +164,16 @@ class ReceivedCardController extends GetxController {
       (l) {
         isLoading.value = false;
         clearAllTextEditingControllers();
-        showSnackbar(context, message: errorMessage);
+
+        showCustomToast(message: errorMessage, backgroundColor: kred);
       },
       (r) {
         visitingCardId.value = r.visitingCardId ?? '';
         clearAllTextEditingControllers();
         fetchAllreceivedCards(refresh: true);
         cardTextExtractionController.pickedImageUrl.clear();
-        showSnackbar(context, message: 'Received card created successfully');
+
+        showCustomToast(message: 'Received card created successfully');
         navbarController.slectedtabIndex.value = 2;
         isLoading.value = false;
         GoRouter.of(context).pop();
@@ -238,7 +242,7 @@ class ReceivedCardController extends GetxController {
     data.fold(
       (l) {
         recivedCardSaveLoading.value = false;
-        showSnackbar(context, message: errorMessage);
+        showCustomToast(message: errorMessage, backgroundColor: kred);
       },
       (r) {
         // final cardImageUrl = (r.data["card_image_url"] as String?) ?? '';
@@ -251,7 +255,9 @@ class ReceivedCardController extends GetxController {
             receivedCardId: visitingCardDetails.value.id ?? '');
         clearAllTextEditingControllers();
 
-        showSnackbar(context, message: 'Visiting Card Edited Successfully');
+        showCustomToast(
+          message: 'Received Card Edited Successfully',
+        );
         GoRouter.of(context).pop();
         recivedCardSaveLoading.value = false;
       },
@@ -305,15 +311,19 @@ class ReceivedCardController extends GetxController {
         visitingCardDeleteModel: visitingCardDeleteModel);
     data.fold(
       (l) {
-        showSnackbar(context, message: errorMessage);
+        showCustomToast(backgroundColor: kred, message: errorMessage);
         loadingForVisitingCard.value = false;
       },
       (r) {
         fetchAllreceivedCards(refresh: true);
         fetchAllDeletedVisitingCards();
         visitingCardDeleteModel.isDisabled == true
-            ? showSnackbar(context, message: 'Deleted Successfully')
-            : showSnackbar(context, message: 'Restore Successfully');
+            ? showCustomToast(
+                message: 'Deleted Successfully',
+              )
+            : showCustomToast(
+                message: 'Restore Successfully',
+              );
         GoRouter.of(context).pop();
         loadingForVisitingCard.value = false;
       },

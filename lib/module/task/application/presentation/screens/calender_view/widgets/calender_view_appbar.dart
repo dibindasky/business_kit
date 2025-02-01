@@ -65,6 +65,7 @@ class TaskCalenderViewAppBar extends StatelessWidget {
                   taskController.userslistNew.clear();
                   taskController.tags.clear();
                   taskController.tagsForEdit.clear();
+                  taskController.selectedFiles.clear();
                 } else {
                   showCustomToast(
                       message:

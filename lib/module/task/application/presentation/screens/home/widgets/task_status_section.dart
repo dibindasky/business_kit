@@ -71,6 +71,7 @@ class TaskStatusSection extends StatelessWidget {
                   taskController.userslistNew.clear();
                   taskController.tags.clear();
                   taskController.tagsForEdit.clear();
+                  taskController.selectedFiles.clear();
 
                   // taskController.tags.clear();
                   // taskController.subTasks.clear();

@@ -142,110 +142,115 @@ class RecentTasksSection extends StatelessWidget {
                         pathParameters: {"taskId": recnetTask.taskId ?? ''},
                       );
                     },
-                    child: Card(
-                      elevation: 1,
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 15, right: 8),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              recnetTask.taskTitle ?? '',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 13),
-                            ),
-                            Text(
-                              recnetTask.deadLine ?? '',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 10),
-                            ),
-                            adjustHieght(1.h),
-                            Obx(
-                              () {
-                                if (messageCountController
-                                            .unreadCounts[recnetTask.taskId] ==
-                                        null ||
-                                    messageCountController
-                                            .unreadCounts[recnetTask.taskId]
-                                            ?.value ==
-                                        0) {
-                                  return kempty;
-                                } else {
-                                  return Padding(
-                                    padding: const EdgeInsets.only(left: 50),
-                                    child: Flash(
-                                      // infinite: true,
-                                      animate: true,
-                                      child: Text(
-                                          'Unread messages ${messageCountController.unreadCounts[recnetTask.taskId]}',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(
-                                                  color: kneonDark,
-                                                  fontSize: 8,
-                                                  fontWeight: FontWeight.w500)),
-                                    ),
-                                  );
-                                }
-                              },
-                            ),
-                            adjustHieght(5.h),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Row(
-                                  children: [
-                                    Text(
-                                      "Endline",
+                    child: FadeIn(
+                      animate: true,
+                      child: Card(
+                        elevation: 1,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 15, right: 8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                recnetTask.taskTitle ?? '',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(fontSize: 13),
+                              ),
+                              Text(
+                                recnetTask.deadLine ?? '',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(fontSize: 10),
+                              ),
+                              adjustHieght(1.h),
+                              Obx(
+                                () {
+                                  if (messageCountController.unreadCounts[
+                                              recnetTask.taskId] ==
+                                          null ||
+                                      messageCountController
+                                              .unreadCounts[recnetTask.taskId]
+                                              ?.value ==
+                                          0) {
+                                    return kempty;
+                                  } else {
+                                    return Padding(
+                                      padding: const EdgeInsets.only(left: 50),
+                                      child: Flash(
+                                        // infinite: true,
+                                        animate: true,
+                                        child: Text(
+                                            'Unread messages ${messageCountController.unreadCounts[recnetTask.taskId]}',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                    color: kneonDark,
+                                                    fontSize: 8,
+                                                    fontWeight:
+                                                        FontWeight.w500)),
+                                      ),
+                                    );
+                                  }
+                                },
+                              ),
+                              adjustHieght(5.h),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Text(
+                                        "Endline",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(
+                                                fontSize: 9,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .secondary),
+                                      ),
+                                      adjustWidth(8.w),
+                                      SizedBox(
+                                        width: 100,
+                                        child: ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                          child: LinearProgressIndicator(
+                                            minHeight: 8,
+                                            value: homeController
+                                                .recentTaskProgress(
+                                                    recnetTask.createdAt,
+                                                    recnetTask.deadLine),
+                                            backgroundColor: klightGrey,
+                                            valueColor:
+                                                AlwaysStoppedAnimation<Color>(
+                                                    taskSpotLightColorChanger(
+                                                        recnetTask.createdAt,
+                                                        recnetTask.deadLine)),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  adjustHieght(10.h),
+                                  Text(
+                                      recnetTask.isOwned == true
+                                          ? 'Created by you'
+                                          : 'Assigned by ${homeController.taskStatusTabIndex.value == 2 ? homeController.toMeTasks[index].createdBy?.name : 'Bizkit user'}',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall
-                                          ?.copyWith(
-                                              fontSize: 9,
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .secondary),
-                                    ),
-                                    adjustWidth(8.w),
-                                    SizedBox(
-                                      width: 100,
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(12),
-                                        child: LinearProgressIndicator(
-                                          minHeight: 8,
-                                          value:
-                                              homeController.recentTaskProgress(
-                                                  recnetTask.createdAt,
-                                                  recnetTask.deadLine),
-                                          backgroundColor: klightGrey,
-                                          valueColor:
-                                              AlwaysStoppedAnimation<Color>(
-                                                  taskSpotLightColorChanger(
-                                                      recnetTask.createdAt,
-                                                      recnetTask.deadLine)),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                adjustHieght(10.h),
-                                Text(
-                                    recnetTask.isOwned == true
-                                        ? 'Created by you'
-                                        : 'Assigned by ${homeController.taskStatusTabIndex.value == 2 ? homeController.toMeTasks[index].createdBy?.name : 'Bizkit user'}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall
-                                        ?.copyWith(fontSize: 8)),
-                              ],
-                            ),
-                          ],
+                                          ?.copyWith(fontSize: 8)),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
