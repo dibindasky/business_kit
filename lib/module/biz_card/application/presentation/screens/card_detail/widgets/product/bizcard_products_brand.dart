@@ -68,23 +68,27 @@ class BizCardProductsOrBrands extends StatelessWidget {
                                   },
                                   child: Container(
                                     margin: const EdgeInsets.symmetric(
-                                        horizontal: 5, vertical: 5),
+                                        horizontal: 3, vertical: 6),
                                     decoration: BoxDecoration(
-                                        borderRadius: kBorderRadius10,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .secondary
-                                            .withOpacity(0.2)),
-                                    child: const Icon(Icons.add),
+                                      border: Border.all(
+                                          color: kGreyNormal.withOpacity(0.4)),
+                                      borderRadius: kBorderRadius10,
+                                    ),
+                                    child: const Icon(
+                                      Icons.add,
+                                      color: kGreyNormal,
+                                    ),
                                   ),
                                 ),
                               ),
                             kWidth10,
                             Align(
                               alignment: Alignment.center,
-                              child: Text('Products not available',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall),
+                              child: Text('Products not available.',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(color: kGreyNormal)),
                             ),
                           ],
                         )
@@ -112,14 +116,16 @@ class BizCardProductsOrBrands extends StatelessWidget {
                                   aspectRatio: 0.9,
                                   child: Container(
                                     margin: const EdgeInsets.symmetric(
-                                        horizontal: 5, vertical: 5),
+                                        horizontal: 3, vertical: 6),
                                     decoration: BoxDecoration(
-                                        borderRadius: kBorderRadius10,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .secondary
-                                            .withOpacity(0.2)),
-                                    child: const Icon(Icons.add),
+                                      borderRadius: kBorderRadius10,
+                                      border: Border.all(
+                                          color: kGreyNormal.withOpacity(0.4)),
+                                    ),
+                                    child: const Icon(
+                                      Icons.add,
+                                      color: kGreyNormal,
+                                    ),
                                   ),
                                 ),
                               );

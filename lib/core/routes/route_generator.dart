@@ -458,9 +458,12 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.cardUpdating,
       path: Routes.cardUpdating,
-      builder: (context, state) {
-        return BizcardCreateOrUpdateScreen(
-          index: (state.extra as int?) ?? 0,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: BizcardCreateOrUpdateScreen(
+            index: (state.extra as int?) ?? 0,
+          ),
         );
       },
     ),
@@ -468,21 +471,36 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.cardCreationProfilePage,
       path: Routes.cardCreationProfilePage,
-      builder: (context, state) => const ScreenCardProfileCreation(),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const ScreenCardProfileCreation(),
+        );
+      },
     ),
 
     GoRoute(
       name: Routes.cardBankingOrPersonalDetail,
       path: Routes.cardBankingOrPersonalDetail,
-      builder: (context, state) => BizcardDetailBankingAndPersonalDetail(
-        isFromBankScreen: state.extra as bool,
-      ),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: BizcardDetailBankingAndPersonalDetail(
+            isFromBankScreen: state.extra as bool,
+          ),
+        );
+      },
     ),
 
     GoRoute(
       name: Routes.cardAchivements,
       path: Routes.cardAchivements,
-      builder: (context, state) => const BizCardDeatailAchivements(),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const BizCardDeatailAchivements(),
+        );
+      },
     ),
 
     GoRoute(
