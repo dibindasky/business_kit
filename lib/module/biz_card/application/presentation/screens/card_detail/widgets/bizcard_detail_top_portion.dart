@@ -126,7 +126,7 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                   },
                                                   value: 'Default',
                                                   child: const Text(
-                                                      'Set as default'),
+                                                      'Set as Default'),
                                                 ),
                                               );
                                               items.addAll([

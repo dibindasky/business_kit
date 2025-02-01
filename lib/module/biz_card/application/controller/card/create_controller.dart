@@ -263,18 +263,22 @@ class CardController extends GetxController {
   /// Set card as default
   void setDefaultCard(
       {required String cardId, required BuildContext context}) async {
+        GoRouter.of(context).pop();
     log('cardId ==> $cardId');
     isLoading.value = true;
     final data = await cardRepo.setDefaultCard(cardId: cardId);
     data.fold(
       (l) {
         isLoading.value = false;
-        showSnackbar(context, message: errorMessage);
+        showCustomToast(message: 'Failed to Set as Default'); 
       },
       (r) {
         getAllcards(true);
-        showSnackbar(context, message: 'This card set as default');
+         showCustomToast(message: 'Card is Set as Default'); 
+        // showSnackbar(context, message: 'This card set as default');
         isLoading.value = false;
+        GoRouter.of(context).pop(); 
+          
       },
     );
   }
