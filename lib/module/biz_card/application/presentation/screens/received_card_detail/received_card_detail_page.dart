@@ -546,8 +546,6 @@ class ItemsContainer extends StatelessWidget {
                     color: knill,
                   )
                 : const Divider(color: kneon)
-                
-
             : kempty
       ],
     );
@@ -778,195 +776,184 @@ class CardViewRowWiceIcons extends StatelessWidget {
                     // );
 
                     return Dialog(
-                        child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 20, horizontal: 20),
-                      decoration: BoxDecoration(
-                          borderRadius: kBorderRadius10,
-                          color: Theme.of(context).scaffoldBackgroundColor),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: website != null
-                            ? [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 20, horizontal: 20),
+                        decoration: BoxDecoration(
+                            borderRadius: kBorderRadius10,
+                            color: Theme.of(context).scaffoldBackgroundColor),
+                        child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: website != null
+                                ? [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceAround,
+                                      children: [
+                                        Text('Website Link',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium),
+                                        const Spacer(),
+                                        GestureDetector(
+                                          onTap: () {
+                                            GoRouter.of(context).pop();
+                                          },
+                                          child: const CircleAvatar(
+                                            radius: 15,
+                                            backgroundColor: kblack,
+                                            child: Icon(
+                                              Icons.close,
+                                              color: kwhite,
+                                              size: 14,
+                                            ),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                    kHeight10,
+                                    Text(
+                                      website,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            fontSize: 13.sp,
+                                          ),
+                                    ),
+                                    kHeight10,
+                                    FittedBox(
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          // OutlinedButton(
+                                          //   style: OutlinedButton.styleFrom(
+                                          //       side: BorderSide(
+                                          //           color: Theme.of(context)
+                                          //               .colorScheme
+                                          //               .secondary)),
+                                          //   onPressed: () {
+                                          //     GoRouter.of(context).pop();
+                                          //   },
+                                          //   child: Text(
+                                          //     'Cancel',
+                                          //     style: Theme.of(context)
+                                          //         .textTheme
+                                          //         .displaySmall,
+                                          //   ),
+                                          // ),
+                                          adjustWidth(10),
+                                          OutlinedButton.icon(
+                                            style: OutlinedButton.styleFrom(
+                                                side: BorderSide(
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .secondary)),
+                                            onPressed: () async {
+                                              await LaunchUrl.googleSearch(
+                                                url: website,
+                                              ).then(
+                                                (value) =>
+                                                    GoRouter.of(context).pop(),
+                                              );
+                                            },
+                                            icon: Icon(Iconsax.direct_send,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onPrimary),
+                                            label: Text(
+                                              'View Website',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    )
+                                  ]
+                                : [
+                                    kHeight10,
+                                    Icon(Icons.web_sharp,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary),
+                                    kHeight10,
+                                    Text(
+                                      'Website details not available',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    ),
                                     Text('Website Link',
                                         style: Theme.of(context)
                                             .textTheme
                                             .displayMedium),
-                                    const Spacer(),
-                                    GestureDetector(
-                                      onTap: () {
-                                        GoRouter.of(context).pop();
-                                      },
-                                      child: const CircleAvatar(
-                                        radius: 15,
-                                        backgroundColor: kblack,
-                                        child: Icon(
-                                          Icons.close,
-                                          color: kwhite,
-                                          size: 14,
-                                        ),
+                                    kHeight10,
+                                    Text(
+                                      website,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            fontSize: 13.sp,
+                                          ),
+                                    ),
+                                    kHeight10,
+                                    FittedBox(
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          OutlinedButton.icon(
+                                            style: OutlinedButton.styleFrom(
+                                                side: BorderSide(
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .secondary)),
+                                            onPressed: () async {
+                                              await LaunchUrl.googleSearch(
+                                                url: website,
+                                              ).then(
+                                                (value) =>
+                                                    GoRouter.of(context).pop(),
+                                              );
+                                            },
+                                            icon: Icon(Iconsax.direct_send,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onPrimary),
+                                            label: Text(
+                                              'View Website',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall,
+                                            ),
+                                          ),
+                                          adjustWidth(10),
+                                          OutlinedButton(
+                                            style: OutlinedButton.styleFrom(
+                                                side: BorderSide(
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .secondary)),
+                                            onPressed: () {
+                                              GoRouter.of(context).pop();
+                                            },
+                                            child: Text(
+                                              'Cancel',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     )
-                                  ],
-                                ),
-                                kHeight10,
-                                Text(
-                                  website,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                        fontSize: 13.sp,
-                                      ),
-                                ),
-                                kHeight10,
-                                FittedBox(
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      // OutlinedButton(
-                                      //   style: OutlinedButton.styleFrom(
-                                      //       side: BorderSide(
-                                      //           color: Theme.of(context)
-                                      //               .colorScheme
-                                      //               .secondary)),
-                                      //   onPressed: () {
-                                      //     GoRouter.of(context).pop();
-                                      //   },
-                                      //   child: Text(
-                                      //     'Cancel',
-                                      //     style: Theme.of(context)
-                                      //         .textTheme
-                                      //         .displaySmall,
-                                      //   ),
-                                      // ),
-                                      adjustWidth(10),
-                                      OutlinedButton.icon(
-                                        style: OutlinedButton.styleFrom(
-                                            side: BorderSide(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .secondary)),
-                                        onPressed: () async {
-                                          await LaunchUrl.googleSearch(
-                                            url: website,
-                                          ).then(
-                                            (value) =>
-                                                GoRouter.of(context).pop(),
-                                          );
-                                        },
-                                        icon: Icon(Iconsax.direct_send,
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .onPrimary),
-                                        label: Text(
-                                          'View Website',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              ]
-                            : [
-                                kHeight10,
-                                Icon(Icons.web_sharp,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onPrimary),
-                                kHeight10,
-                                Text(
-                                  'Website details not available',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                                Text('Website Link',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium),
-                                kHeight10,
-                                Text(
-                                  website,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                        fontSize: 13.sp,
-                                      ),
-                                ),
-                                kHeight10,
-                                FittedBox(
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      OutlinedButton.icon(
-                                        style: OutlinedButton.styleFrom(
-                                            side: BorderSide(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .secondary)),
-                                        onPressed: () async {
-                                          await LaunchUrl.googleSearch(
-                                            url: website,
-                                          ).then(
-                                            (value) =>
-                                                GoRouter.of(context).pop(),
-                                          );
-                                        },
-                                        icon: Icon(Iconsax.direct_send,
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .onPrimary),
-                                        label: Text(
-                                          'View Website',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        ),
-                                      ),
-                                      adjustWidth(10),
-                                      OutlinedButton(
-                                        style: OutlinedButton.styleFrom(
-                                            side: BorderSide(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .secondary)),
-                                        onPressed: () {
-                                          GoRouter.of(context).pop();
-                                        },
-                                        child: Text(
-                                          'Cancel',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              ]
-                            : [
-                                kHeight10,
-                                Icon(Icons.web_sharp,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onPrimary),
-                                kHeight10,
-                                Text(
-                                  'Website details not available',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                                kHeight10
-                              ],
+                                  ]),
                       ),
-                    ));
+                    );
                   });
             } else {
               showDialog(
