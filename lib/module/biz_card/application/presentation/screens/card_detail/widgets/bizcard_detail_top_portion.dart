@@ -230,6 +230,55 @@ class BizcardDetailTopPotion extends StatelessWidget {
                               items.addAll([
                                 PopupMenuItem(
                                     onTap: () {
+                                      if ((cardController.bizcardDetail.value
+                                                  .notes?.isEmpty ??
+                                              false) ||
+                                          (cardController.bizcardDetail.value
+                                                  .location?.isEmpty ??
+                                              false) ||
+                                          (cardController.bizcardDetail.value
+                                                  .occasion?.isEmpty ??
+                                              false) ||
+                                          (cardController.bizcardDetail.value
+                                                  .selfie?.isEmpty ??
+                                              false) ||
+                                          (cardController.bizcardDetail.value
+                                                  .category?.isEmpty ??
+                                              false)) {
+                                        GoRouter.of(context).push(
+                                            Routes.connectionDetailFilling,
+                                            extra: cardController
+                                                .bizcardDetail.value);
+                                      } else {
+                                        GoRouter.of(context).push(
+                                            Routes.connectionDetail,
+                                            extra: cardController
+                                                .bizcardDetail.value);
+                                      }
+                                    },
+                                    value: 'Connection Details',
+                                    child: const Text('Connection Details')),
+                                PopupMenuItem(
+                                    onTap: () {
+                                      GoRouter.of(context).pushNamed(
+                                          Routes.reminderCreation,
+                                          extra: {
+                                            'cardId': cardController
+                                                    .bizcardDetail
+                                                    .value
+                                                    .bizcardId ??
+                                                '',
+                                            'connectionId': cardController
+                                                    .bizcardDetail
+                                                    .value
+                                                    .connectionId ??
+                                                ''
+                                          });
+                                    },
+                                    value: 'Add Reminder',
+                                    child: const Text('Add Reminder')),
+                                PopupMenuItem(
+                                    onTap: () {
                                       showConfirmationDialog(
                                         title: 'Unfollow Confirmation',
                                         actionButton: 'Unfollow',
@@ -253,34 +302,6 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                     },
                                     value: 'Unfollow',
                                     child: const Text('Unfollow')),
-                                PopupMenuItem(
-                                    onTap: () {
-                                      GoRouter.of(context).pushNamed(
-                                          Routes.reminderCreation,
-                                          extra: {
-                                            'cardId': cardController
-                                                    .bizcardDetail
-                                                    .value
-                                                    .bizcardId ??
-                                                '',
-                                            'connectionId': cardController
-                                                    .bizcardDetail
-                                                    .value
-                                                    .connectionId ??
-                                                ''
-                                          });
-                                    },
-                                    value: 'Add Reminder',
-                                    child: const Text('Add Reminder')),
-                                PopupMenuItem(
-                                    onTap: () {
-                                      GoRouter.of(context).push(
-                                          Routes.connectionDetailFilling,
-                                          extra: cardController
-                                              .bizcardDetail.value);
-                                    },
-                                    value: 'Connection Details',
-                                    child: const Text('Connection Details')),
                               ]);
                               return items;
                             },

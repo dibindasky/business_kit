@@ -24,14 +24,15 @@ class BizCardRminderNotes extends StatelessWidget {
                 reminderController.reminderHistoryCardLoading.value
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   kHeight10,
                   Text('Reminders',
                       style: Theme.of(context).textTheme.titleSmall),
-                  kHeight10,
+                  // kHeight10,
                   ShimmerLoader(
-                    itemCount: 6,
-                    height: 40.h,
+                    itemCount: 4,
+                    height: 50.h,
                     width: double.infinity,
                     seprator: kHeight10,
                   )
