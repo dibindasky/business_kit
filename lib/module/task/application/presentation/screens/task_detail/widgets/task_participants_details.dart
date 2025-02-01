@@ -538,25 +538,57 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                         height: 9.h, width: 50.w),
                                   )
                                 else
-                                  Obx(() => Pulse(
-                                        // infinite: true,
-                                        animate: true,
-                                        child: Text(
-                                          ((taskController
-                                                      .singleTask.value.status
-                                                      .replaceAll(' ', ''))
-                                                  .isEmpty)
-                                              ? '0%'
-                                              : '${taskController.singleTask.value.status}%',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displayMedium
-                                              ?.copyWith(
-                                                fontSize: 13,
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                        ),
-                                      )),
+                                  Obx(
+                                    () {
+                                      // return Pulse(
+                                      //   // infinite: true,
+                                      //   animate: true,
+                                      //   child: Text(
+                                      //     ((taskController
+                                      //                 .singleTask.value.status
+                                      //                 .replaceAll(' ', ''))
+                                      //             .isEmpty)
+                                      //         ? '0%'
+                                      //         : '${taskController.singleTask.value.status}%',
+                                      //     style: Theme.of(context)
+                                      //         .textTheme
+                                      //         .displayMedium
+                                      //         ?.copyWith(
+                                      //           fontSize: 13,
+                                      //           overflow: TextOverflow.ellipsis,
+                                      //         ),
+                                      //   ),
+                                      // );
+
+                                      return TweenAnimationBuilder<int>(
+                                        tween: IntTween(
+                                            begin: 0,
+                                            end: int.parse(((taskController
+                                                        .singleTask.value.status
+                                                        .replaceAll(' ', ''))
+                                                    .isEmpty)
+                                                ? '0'
+                                                : taskController
+                                                    .singleTask.value.status)),
+                                        duration: const Duration(seconds: 1),
+                                        builder: (context, value, child) {
+                                          return FadeIn(
+                                            animate: true,
+                                            child: Text(
+                                              '$value%',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displayMedium
+                                                  ?.copyWith(
+                                                      fontSize: 13,
+                                                      overflow: TextOverflow
+                                                          .ellipsis),
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    },
+                                  ),
                               ],
                             ),
                           ],
@@ -629,6 +661,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                           height: 9.h, width: double.infinity)
                                     else
                                       FittedBox(
+                                        fit: BoxFit.scaleDown,
                                         child: Text(
                                           DateTimeFormater
                                               .convertMinutesToHourMinuteFormat(
@@ -711,16 +744,36 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                           height: 9.h, width: double.infinity)
                                     else
                                       FittedBox(
-                                        child: Text(
-                                          NumberFormat.currency(
-                                                  locale: "en_IN", symbol: "₹")
-                                              .format(task.totalExpense ?? 0),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(fontSize: 14),
+                                        fit: BoxFit.scaleDown,
+                                        child: TweenAnimationBuilder<int>(
+                                          tween: IntTween(
+                                              begin: 0,
+                                              end: task.totalExpense ?? 0),
+                                          duration: const Duration(seconds: 1),
+                                          builder: (context, value, child) {
+                                            return Text(
+                                              NumberFormat.currency(
+                                                      locale: "en_IN",
+                                                      symbol: "₹")
+                                                  .format(value),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall,
+                                            );
+                                          },
                                         ),
                                       ),
+                                    // FittedBox(
+                                    //   child: Text(
+                                    //     NumberFormat.currency(
+                                    //             locale: "en_IN", symbol: "₹")
+                                    //         .format(task.totalExpense ?? 0),
+                                    //     style: Theme.of(context)
+                                    //         .textTheme
+                                    //         .displaySmall
+                                    //         ?.copyWith(fontSize: 14),
+                                    //   ),
+                                    // ),
                                   ],
                                 ),
                               )
