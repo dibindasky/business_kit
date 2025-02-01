@@ -81,7 +81,7 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
             child: Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.only(left: 20.h),
+                  padding: EdgeInsets.only(left: 10.h),
                   child: Row(
                     children: [
                       GestureDetector(
@@ -775,10 +775,31 @@ class CardViewRowWiceIcons extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: website != null
                             ? [
-                                Text('Website Link',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    Text('Website Link',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium),
+                                    const Spacer(),
+                                    GestureDetector(
+                                      onTap: () {
+                                        GoRouter.of(context).pop();
+                                      },
+                                      child: const CircleAvatar(
+                                        radius: 15,
+                                        backgroundColor: kblack,
+                                        child: Icon(
+                                          Icons.close,
+                                          color: kwhite,
+                                          size: 14,
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
                                 kHeight10,
                                 Text(
                                   website,
@@ -794,6 +815,23 @@ class CardViewRowWiceIcons extends StatelessWidget {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
+                                      // OutlinedButton(
+                                      //   style: OutlinedButton.styleFrom(
+                                      //       side: BorderSide(
+                                      //           color: Theme.of(context)
+                                      //               .colorScheme
+                                      //               .secondary)),
+                                      //   onPressed: () {
+                                      //     GoRouter.of(context).pop();
+                                      //   },
+                                      //   child: Text(
+                                      //     'Cancel',
+                                      //     style: Theme.of(context)
+                                      //         .textTheme
+                                      //         .displaySmall,
+                                      //   ),
+                                      // ),
+                                      adjustWidth(10),
                                       OutlinedButton.icon(
                                         style: OutlinedButton.styleFrom(
                                             side: BorderSide(
@@ -814,23 +852,6 @@ class CardViewRowWiceIcons extends StatelessWidget {
                                                 .onPrimary),
                                         label: Text(
                                           'View Website',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        ),
-                                      ),
-                                      adjustWidth(10),
-                                      OutlinedButton(
-                                        style: OutlinedButton.styleFrom(
-                                            side: BorderSide(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .secondary)),
-                                        onPressed: () {
-                                          GoRouter.of(context).pop();
-                                        },
-                                        child: Text(
-                                          'Cancel',
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall,
@@ -917,9 +938,28 @@ class CardViewRowWiceIcons extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'Address',
-                          style: Theme.of(context).textTheme.displayMedium,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            Text('Address',
+                                style:
+                                    Theme.of(context).textTheme.displayMedium),
+                            const Spacer(),
+                            GestureDetector(
+                              onTap: () {
+                                GoRouter.of(context).pop();
+                              },
+                              child: const CircleAvatar(
+                                radius: 15,
+                                backgroundColor: kblack,
+                                child: Icon(
+                                  Icons.close,
+                                  color: kwhite,
+                                  size: 14,
+                                ),
+                              ),
+                            )
+                          ],
                         ),
                         adjustHieght(10),
                         Text(
@@ -930,46 +970,24 @@ class CardViewRowWiceIcons extends StatelessWidget {
                           textAlign: TextAlign.center,
                         ),
                         adjustHieght(10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                  side: BorderSide(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary)),
-                              onPressed: () async {
-                                await LaunchUrl.launchMap(
-                                  address: location,
-                                  context: context,
-                                ).then((value) => Navigator.pop(context));
-                              },
-                              icon: const Icon(
-                                Iconsax.location,
-                                color: kblack,
-                              ),
-                              label: Text(
-                                'ViewMap',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                            ),
-                            adjustWidth(10),
-                            OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                  side: BorderSide(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary)),
-                              onPressed: () {
-                                Navigator.pop(context);
-                              },
-                              child: Text(
-                                'Cancel',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                            ),
-                          ],
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                                  color:
+                                      Theme.of(context).colorScheme.secondary)),
+                          onPressed: () async {
+                            await LaunchUrl.launchMap(
+                              address: location,
+                              context: context,
+                            ).then((value) => Navigator.pop(context));
+                          },
+                          icon: const Icon(
+                            Iconsax.location,
+                            color: kblack,
+                            size: 15,
+                          ),
+                          label: Text('ViewMap',
+                              style: Theme.of(context).textTheme.displaySmall),
                         ),
                       ],
                     ),
