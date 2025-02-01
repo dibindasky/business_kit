@@ -35,6 +35,7 @@ class DateTimeFormater {
   //   }
   // }
 
+  // Convert the DateTime to the user's local time zone
   static String formatDateOnly(String dateTime) {
     final date = DateTime.parse(
         dateTime); // Convert the DateTime to the user's local time zone
@@ -84,7 +85,7 @@ class DateTimeFormater {
     }
   }
 
-  static DateTime convertToUtc(DateTime dateTime){
+  static DateTime convertToUtc(DateTime dateTime) {
     return dateTime.add(const Duration(hours: 5, minutes: 30));
   }
 
@@ -172,9 +173,7 @@ class DateTimeFormater {
     }
   }
 
-  static String dateTimeFormat(
-    DateTime date,
-  ) {
+  static String dateTimeFormat(DateTime date) {
     return DateFormat('yyyy-MM-dd').format(date);
   }
 
@@ -481,5 +480,14 @@ class DateTimeFormater {
     } else {
       return formattedDate.format(timestamp);
     }
+  }
+
+  static bool isTodayInRange(String startDate, String endDate) {
+    DateTime today = DateTime.now();
+    DateTime start = DateTime.parse(startDate);
+    DateTime end = DateTime.parse(endDate);
+
+    return today.isAfter(start.subtract(const Duration(days: 1))) &&
+        today.isBefore(end.add(const Duration(days: 1)));
   }
 }

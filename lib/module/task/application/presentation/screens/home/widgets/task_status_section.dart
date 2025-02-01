@@ -175,7 +175,7 @@ class TaskStatusSection extends StatelessWidget {
                             0
                         : 0,
                     killedTaskCount:
-                        homeController.taskStatusTabIndex.value == 2
+                        homeController.taskStatusTabIndex.value == 0
                             ? homeController.progresBarCounts.value.selfToSelf
                                     ?.killed ??
                                 0
@@ -211,7 +211,7 @@ class TaskStatusSection extends StatelessWidget {
                             0
                         : 0,
                     killedTaskCount:
-                        homeController.taskStatusTabIndex.value == 2
+                        homeController.taskStatusTabIndex.value == 1
                             ? homeController.progresBarCounts.value.selfToOthers
                                     ?.killed ??
                                 0

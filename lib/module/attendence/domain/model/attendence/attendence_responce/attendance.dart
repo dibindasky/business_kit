@@ -12,13 +12,19 @@ class Attendance {
   String? userId;
   @JsonKey(name: 'employee_id')
   String? employeeId;
+  @JsonKey(name: 'logout_time')
+  String? logoutTime;
   @JsonKey(name: 'login_time')
   String? loginTime;
+  @JsonKey(name: 'logout_location')
+  List<double>? logoutLocation;
   @JsonKey(name: 'login_location')
-  List<int>? loginLocation;
+  List<double>? loginLocation;
   String? date;
   @JsonKey(name: 'expected_login_time')
   String? expectedLoginTime;
+  @JsonKey(name: 'expected_logout_time')
+  String? expectedLogoutTime;
   @JsonKey(name: 'expected_login_location')
   List<String>? expectedLoginLocation;
   @JsonKey(name: 'expected_work_mode')
@@ -36,9 +42,12 @@ class Attendance {
     this.userId,
     this.employeeId,
     this.loginTime,
+    this.logoutTime,
     this.loginLocation,
+    this.logoutLocation,
     this.date,
     this.expectedLoginTime,
+    this.expectedLogoutTime,
     this.expectedLoginLocation,
     this.expectedWorkMode,
     this.isPresent,

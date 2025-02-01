@@ -1,12 +1,12 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'datum.dart';
+part of 'pell_and_pelt_details.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-PeltAndPellDetails _$DatumFromJson(Map<String, dynamic> json) =>
+PeltAndPellDetails _$PeltAndPellDetailsFromJson(Map<String, dynamic> json) =>
     PeltAndPellDetails(
       id: json['_id'] as String?,
       availablePellAndPelt: json['available_pell_and_pelt'] == null
@@ -14,11 +14,15 @@ PeltAndPellDetails _$DatumFromJson(Map<String, dynamic> json) =>
           : AvailablePellAndPelt.fromJson(
               json['available_pell_and_pelt'] as Map<String, dynamic>),
       temporayDetails: json['temporay_details'] as bool?,
+      requestedDetails: json['requested_details'] as bool?,
+      defaultDetails: json['default_details'] as bool?,
     );
 
-Map<String, dynamic> _$DatumToJson(PeltAndPellDetails instance) =>
+Map<String, dynamic> _$PeltAndPellDetailsToJson(PeltAndPellDetails instance) =>
     <String, dynamic>{
       '_id': instance.id,
       'available_pell_and_pelt': instance.availablePellAndPelt,
       'temporay_details': instance.temporayDetails,
+      'requested_details': instance.requestedDetails,
+      'default_details': instance.defaultDetails,
     };

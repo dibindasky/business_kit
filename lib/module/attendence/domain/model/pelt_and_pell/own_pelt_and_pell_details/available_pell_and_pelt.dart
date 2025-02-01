@@ -21,6 +21,8 @@ class AvailablePellAndPelt {
   String? fromDate;
   @JsonKey(name: 'to_date')
   String? toDate;
+  @JsonKey(name: 'top_priority')
+  bool? topPriority;
   @JsonKey(name: '_id')
   String? id;
 
@@ -34,6 +36,7 @@ class AvailablePellAndPelt {
     this.locationCoordinates,
     this.fromDate,
     this.toDate,
+    this.topPriority,
     this.id,
   });
 
