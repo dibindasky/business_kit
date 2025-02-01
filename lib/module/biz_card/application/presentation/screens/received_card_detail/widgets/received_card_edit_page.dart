@@ -588,6 +588,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                 textCapitalization: TextCapitalization.words,
                                 //validate: Validate.notNull,
                                 labelText: 'Notes',
+                                maxLines: 5,
                                 controller:
                                     visitingCardController.notesController,
                                 // controller: context

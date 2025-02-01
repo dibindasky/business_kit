@@ -283,75 +283,132 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                                 ),
                                 const CardViewRowWiceIcons(),
                                 adjustHieght(khieght * .02),
+                                // Container(
+                                //   margin: const EdgeInsets.symmetric(
+                                //       horizontal: 20, vertical: 4),
+                                //   decoration: BoxDecoration(
+                                //     border: Border.all(color: kneon),
+                                //     borderRadius: BorderRadius.circular(10),
+                                //   ),
+                                //   child: Column(
+                                //     children: [
+                                //       adjustHieght(10),
+                                //       ItemsContainer(
+                                //         heading: 'Company',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .company ??
+                                //             ' ',
+                                //       ),
+                                //       adjustHieght(10),
+                                //       ItemsContainer(
+                                //         heading: 'Location',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .location ??
+                                //             ' ',
+                                //       ),
+                                //       ItemsContainer(
+                                //         heading: 'Occasion',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .occation ??
+                                //             ' ',
+                                //       ),
+                                //       // ItemsContainer(
+                                //       //   heading: 'Occupation',
+                                //       //   item: visitingCardController
+                                //       //           .visitingCardDetails
+                                //       //           .value
+                                //       //           .occupation ??
+                                //       //       'Occupation',
+                                //       // ),
+                                //       ItemsContainer(
+                                //         heading: 'Designation',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .designation ??
+                                //             ' ',
+                                //       ),
+                                //       ItemsContainer(
+                                //         heading: 'Notes',
+                                //         item: visitingCardController
+                                //                 .visitingCardDetails
+                                //                 .value
+                                //                 .notes ??
+                                //             ' ',
+                                //       ),
+                                //       // const ItemsContainer(
+                                //       //   heading: 'Date',
+                                //       //   item: 'Date',
+                                //       // ),
+                                //       // const ItemsContainer(
+                                //       //   heading: 'Time',
+                                //       //   item: 'Time',
+                                //       //   istime: false,
+                                //       // ),
+                                //       // adjustHieght(10),
+                                //     ],
+                                //   ),
+                                // ),
                                 Container(
                                   margin: const EdgeInsets.symmetric(
-                                      horizontal: 20, vertical: 4),
+                                      horizontal: 7, vertical: 10),
                                   decoration: BoxDecoration(
-                                    border: Border.all(color: kneon),
-                                    borderRadius: BorderRadius.circular(10),
+                                    // color: Theme.of(context).cardColor,
+                                    borderRadius: BorderRadius.circular(15),
+                                    border: Border.all(
+                                        color: kGreyNormal.withOpacity(0.2)),
                                   ),
                                   child: Column(
                                     children: [
-                                      adjustHieght(10),
-                                      ItemsContainer(
-                                        heading: 'Company',
-                                        item: visitingCardController
+                                      _buildDetailItem(
+                                        context: context,
+                                        icon: Icons.business,
+                                        title: 'Company',
+                                        value: visitingCardController
                                                 .visitingCardDetails
                                                 .value
                                                 .company ??
-                                            ' ',
+                                            '',
                                       ),
-                                      adjustHieght(10),
-                                      ItemsContainer(
-                                        heading: 'Location',
-                                        item: visitingCardController
-                                                .visitingCardDetails
-                                                .value
-                                                .location ??
-                                            ' ',
-                                      ),
-                                      ItemsContainer(
-                                        heading: 'Occasion',
-                                        item: visitingCardController
+                                      _buildDivider(),
+                                      _buildDetailItem(
+                                        context: context,
+                                        icon: Icons.event,
+                                        title: 'Occasion',
+                                        value: visitingCardController
                                                 .visitingCardDetails
                                                 .value
                                                 .occation ??
-                                            ' ',
+                                            '',
                                       ),
-                                      // ItemsContainer(
-                                      //   heading: 'Occupation',
-                                      //   item: visitingCardController
-                                      //           .visitingCardDetails
-                                      //           .value
-                                      //           .occupation ??
-                                      //       'Occupation',
-                                      // ),
-                                      ItemsContainer(
-                                        heading: 'Designation',
-                                        item: visitingCardController
+                                      _buildDivider(),
+                                      _buildDetailItem(
+                                        context: context,
+                                        icon: Icons.badge,
+                                        title: 'Designation',
+                                        value: visitingCardController
                                                 .visitingCardDetails
                                                 .value
                                                 .designation ??
-                                            ' ',
+                                            '',
                                       ),
-                                      ItemsContainer(
-                                        heading: 'Notes',
-                                        item: visitingCardController
+                                      _buildDivider(),
+                                      _buildDetailItem(
+                                        context: context,
+                                        icon: Icons.sticky_note_2_outlined,
+                                        title: 'Notes',
+                                        value: visitingCardController
                                                 .visitingCardDetails
                                                 .value
                                                 .notes ??
-                                            ' ',
+                                            '',
                                       ),
-                                      // const ItemsContainer(
-                                      //   heading: 'Date',
-                                      //   item: 'Date',
-                                      // ),
-                                      // const ItemsContainer(
-                                      //   heading: 'Time',
-                                      //   item: 'Time',
-                                      //   istime: false,
-                                      // ),
-                                      // adjustHieght(10),
                                     ],
                                   ),
                                 ),
@@ -368,6 +425,67 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildDetailItem({
+    required BuildContext context,
+    required IconData icon,
+    required String title,
+    required String value,
+  }) {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: 20.w,
+        vertical: 15.h,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(
+              icon,
+              size: 20,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+          SizedBox(width: 15.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        color: kGreyNormal,
+                        fontSize: 12.sp,
+                      ),
+                ),
+                SizedBox(height: 4.h),
+                Text(
+                  value,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDivider() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      child: Divider(
+        color: Colors.grey.withOpacity(0.2),
+        height: 1,
       ),
     );
   }
