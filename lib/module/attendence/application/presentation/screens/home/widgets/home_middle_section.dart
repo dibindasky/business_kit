@@ -16,7 +16,8 @@ import '../../../../../../../utils/constants/colors.dart';
 import '../../../../controller/home/home_controller.dart';
 import 'home_dialogs/break_dialog.dart';
 import 'home_dialogs/clockout_success_dialog.dart';
-import 'home_dialogs/location_dialog.dart';
+import 'home_dialogs/clockin_or_location_dialog.dart';
+import 'home_dialogs/cockout_location_dialoge.dart';
 
 class AttendenceHomeMiddleSection extends StatelessWidget {
   const AttendenceHomeMiddleSection({super.key});
@@ -31,6 +32,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
         return Column(
           children: [
             adjustHieght(14.h),
+            // mini notifications
             Center(
               child: Obx(
                 () => FadeIn(
@@ -49,6 +51,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
               ),
             ),
             adjustHieght(16.h),
+            // time updation real time
             const RealTimeTimeDateUpdation(),
             adjustHieght(19.h),
             Row(
@@ -65,24 +68,23 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                       showBreakDialog(context: context);
                     },
                   ),
-                ), 
+                ),
                 // clock in, clock out
                 FadeIn(
                   animate: true,
                   child: AttendenceHSThreeCard(
                     width: 110,
                     height: 110,
-                    imageUrl: attendaceHomeController.clockIn.value
-                        ? attendenceClockInBtn
-                        : attendenceClockOutBtn,
+                    imageUrl: attendanceController.isUserClockIn()
+                        ? attendenceClockOutBtn
+                        : attendenceClockInBtn,
                     onTap: () {
-                      if (attendaceHomeController.clockIn.value) {
-                        showTrunOnLocationDialog(context: context);
+                      if (!attendanceController.isUserClockIn()) {
+                        showClockInOrTrunOnLocationDialog(context: context);
+                      } else if (attendanceController.isUserClockIn()) {
+                        showClockOutOrTrunOnLocationDialog(context: context);
                       } else {
-                        showClockOutSuccessDialog(
-                          context: context,
-                          attendenceHomeConroller: attendaceHomeController,
-                        );
+                        // handle next case if necessary
                       }
                     },
                   ),
@@ -145,34 +147,33 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                     imageUrl: clockImg,
                     text1: attendanceController
                             .attendence.value.attendance?.loginTime ??
-                        "00:00",
+                        peltAndPellController.toDaysPellAndPelt.value
+                            .availablePellAndPelt?.loginTime ??
+                        "--:--",
                     text2: 'Clock-In',
-                    decoration:
-                        attendaceHomeController.clockIn.value ? true : false,
                   );
                 }),
-                Obx(() => ClocksContainerWidget(
-                    color: attendanceController
-                                .attendence.value.attendance?.logoutTime !=
-                            null
-                        ? null
-                        : kGreyNormal,
-                    imageUrl: afternoonClockImg,
-                    text1: attendanceController
-                            .attendence.value.attendance?.logoutTime ??
-                        peltAndPellController.toDaysPellAndPelt.value
-                            .availablePellAndPelt?.logoutTime ??
-                        '--:--',
-                    text2: 'Clock-Out',
-                    decoration: true)),
+                Obx(() {
+                  final dataNotEmpty = attendanceController
+                          .attendence.value.attendance?.logoutTime !=
+                      null;
+                  return ClocksContainerWidget(
+                      color: dataNotEmpty ? null : kGreyNormal,
+                      imageUrl: afternoonClockImg,
+                      text1: attendanceController
+                              .attendence.value.attendance?.logoutTime ??
+                          peltAndPellController.toDaysPellAndPelt.value
+                              .availablePellAndPelt?.logoutTime ??
+                          '--:--',
+                      text2: 'Clock-Out',
+                      decoration: true);
+                }),
                 ClocksContainerWidget(
                   imageUrl: countDownClockImg,
-                  text1: attendaceHomeController.clockIn.value
+                  text1: attendanceController.isUserClockIn()
                       ? '00h 00m'
                       : '09h 23m',
                   text2: 'Working Hrs',
-                  decoration:
-                      attendaceHomeController.clockIn.value ? false : false,
                 ),
               ],
             ),

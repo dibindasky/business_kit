@@ -1,6 +1,7 @@
 import 'package:bizkit/module/attendence/data/service/attendance/attendence_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/break.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
@@ -43,7 +44,7 @@ class AttendenceController extends GetxController {
   }
 
   /// fetch todays attendaence for inatial view
-  fetchTodaysAttendanceHistory() async {
+  Future<void> fetchTodaysAttendanceHistory() async {
     final date = DateTimeFormater.dateTimeFormat(DateTime.now());
     fetchAttendence(
       attendenceModel: AttendenceModel(
@@ -52,6 +53,24 @@ class AttendenceController extends GetxController {
         toDate: date,
       ),
     );
+  }
+
+  /// is user clocked in return true
+  bool isUserClockIn() => attendence.value.attendance?.loginTime != null;
+
+  /// is user clocked out return true
+  bool isUserClockOut() => attendence.value.attendance?.logoutTime != null;
+
+  /// is user on break return break id
+  Future<Break?> isUserOnBreak() async {
+    Break? breaks;
+    for (var element in attendence.value.attendance?.breaks ?? <Break>[]) {
+      if (element.breakInTime != null) {
+        breaks = element;
+        break;
+      }
+    }
+    return breaks;
   }
 
   /// fetch current location of the employee for mark attendance
@@ -67,6 +86,7 @@ class AttendenceController extends GetxController {
             backgroundColor: kred);
         return;
       }
+      this.location = location;
       currentLocation.value = await locationService.getAddressFromLatLng(
               location[0], location[1]) ??
           '';
@@ -80,10 +100,10 @@ class AttendenceController extends GetxController {
   }
 
   /// clock in
-  Future<void> clockIn() async {
+  Future<bool> clockIn() async {
     clockInLoading.value = true;
 
-    /// check clock in and add bool to return
+    bool clockedIn = false;
 
     final result = await attendenceService.clockIn(
         clockIn: ClockInModel(
@@ -92,26 +112,35 @@ class AttendenceController extends GetxController {
     result.fold(
       (failure) {
         clockInLoading.value = false;
+        clockedIn = false;
       },
       (success) {
         clockInLoading.value = false;
+        clockedIn = true;
       },
     );
+    return clockedIn;
   }
 
-  Future<void> clockOut({required ClockOutModel clockOut}) async {
+  Future<bool> clockOut() async {
     clockOutLoading.value = true;
+    bool clockout = false;
 
-    final result = await attendenceService.clockOut(clockOut: clockOut);
+    final result = await attendenceService.clockOut(
+        clockOut: ClockOutModel(
+            logoutLocation: location.map((e) => e.toString()).toList()));
 
     result.fold(
       (failure) {
         clockOutLoading.value = false;
+        clockout = false;
       },
       (success) {
         clockOutLoading.value = false;
+        clockout = true;
       },
     );
+    return clockout;
   }
 
   Future<void> fetchAttendence(

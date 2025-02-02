@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:get/get.dart';
 
 class AttendenceHomeConroller extends GetxController {
-  var clockIn = true.obs;
 
   final List<String> notifications = [
     'You are late by 20:00 Mins already.',
@@ -22,9 +21,6 @@ class AttendenceHomeConroller extends GetxController {
   late Timer timer;
   var opacity = 1.0.obs;
 
-  void clockinOrClockout() {
-    clockIn.value = !clockIn.value;
-  }
 
   @override
   void onInit() {

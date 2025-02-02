@@ -1,3 +1,4 @@
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import 'break.dart';
@@ -57,7 +58,40 @@ class Attendance {
   });
 
   factory Attendance.fromJson(Map<String, dynamic> json) {
-    return _$AttendanceFromJson(json);
+    // default generated fromJson use if needed
+    // return _$AttendanceFromJson(json);
+
+    // custom form json
+    return Attendance(
+      id: json['_id'] as String?,
+      userId: json['user_id'] as String?,
+      employeeId: json['employee_id'] as String?,
+      logoutTime: DateTimeFormater.convertHHMMutcToLocal(
+          json['logout_time'] as String?),
+      loginTime:
+          DateTimeFormater.convertHHMMutcToLocal(json['login_time'] as String?),
+      loginLocation: (json['login_location'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
+          .toList(),
+      logoutLocation: (json['logout_location'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
+          .toList(),
+      date: json['date'] as String?,
+      expectedLogoutTime: DateTimeFormater.convertHHMMutcToLocal(
+          json['expected_logout_time'] as String?),
+      expectedLoginTime: DateTimeFormater.convertHHMMutcToLocal(
+          json['expected_login_time'] as String?),
+      expectedLoginLocation: (json['expected_login_location'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      expectedWorkMode: json['expected_work_mode'] as String?,
+      isPresent: json['is_present'] as bool?,
+      branchId: json['branch_id'] as String?,
+      lateLoginRequestId: json['late_login_request_id'] as String?,
+      breaks: (json['breaks'] as List<dynamic>?)
+          ?.map((e) => Break.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
   }
 
   Map<String, dynamic> toJson() => _$AttendanceToJson(this);

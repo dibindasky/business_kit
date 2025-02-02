@@ -1,15 +1,17 @@
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/outside_or_office_dialog.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../utils/constants/constant.dart';
 
-showTrunOnLocationDialog({required BuildContext context}) {
+showClockInOrTrunOnLocationDialog({required BuildContext context}) {
   final controller = Get.find<AttendenceController>();
   return showDialog(
     context: context,
@@ -74,28 +76,42 @@ showTrunOnLocationDialog({required BuildContext context}) {
                             textAlign: TextAlign.center,
                           )),
                       adjustHieght(10.h),
-                      Obx(() => EventButton(
-                            text: controller.currentLocation.value.isNotEmpty
-                                ? 'Mark Clock-In'
-                                : 'Trun on location',
-                            textColr: kwhite,
-                            onTap: () async{
-                              if(controller.currentLocation.value.isEmpty){
-                                controller.fetchCurrentLocation();
-                              }else{
-                              final success =   await controller.clockIn();
-                              showOutSideOrOfficeDialog(context: context);
-                              }
-                              Navigator.of(context).pop();
-                            },
-                            width: double.infinity,
-                            color: const LinearGradient(
-                              colors: [
-                                kblack,
-                                kblack,
-                              ],
-                            ),
-                          )),
+                      Obx(() => controller.clockInLoading.value
+                          ? const LoadingAnimation()
+                          : EventButton(
+                              text: controller.locationFetchingLoading.value
+                                  ? 'Fetching Location...'
+                                  : controller.currentLocation.value.isNotEmpty
+                                      ? 'Mark Clock-In'
+                                      : 'Trun on location',
+                              textColr: kwhite,
+                              onTap: () async {
+                                if (controller.locationFetchingLoading.value ||
+                                    controller.clockInLoading.value) {
+                                  return;
+                                }
+                                if (controller.currentLocation.value.isEmpty) {
+                                  controller.fetchCurrentLocation();
+                                } else {
+                                  await controller.clockIn().then((v) {
+                                    print('after login success -> $v');
+                                    if (!v) {
+                                      print('inside -> show error dialog');
+                                      showOutSideOrOfficeDialog(
+                                          context: context);
+                                    }
+                                    // GoRouter.of(context).pop();
+                                  });
+                                }
+                              },
+                              width: double.infinity,
+                              color: const LinearGradient(
+                                colors: [
+                                  kblack,
+                                  kblack,
+                                ],
+                              ),
+                            )),
                     ],
                   ),
                 ],

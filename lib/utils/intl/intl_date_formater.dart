@@ -3,6 +3,45 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class DateTimeFormater {
+  /// Converts UTC time to the user's local time zone.
+  static DateTime convertUtcToLocal(String utcTime) {
+    DateTime utcDateTime = DateTime.parse(utcTime).toUtc();
+    return utcDateTime.toLocal();
+  }
+
+  /// Converts a local time to UTC.
+  static String convertLocalToUtc(DateTime localTime) {
+    DateTime utcDateTime = localTime.toUtc();
+    return utcDateTime.toIso8601String();
+  }
+
+  static String? convertHHMMutcToLocal(String? utcTimeString) {
+    try {
+      if (utcTimeString == null) return null;
+
+      // Parse the UTC time string into a DateTime object
+      DateTime utcTime = DateFormat("HH:mm").parse(utcTimeString);
+
+      // Explicitly set the time zone to UTC
+      DateTime utcTimeWithZone = DateTime.utc(
+        DateTime.now().year,
+        DateTime.now().month,
+        DateTime.now().day,
+        utcTime.hour,
+        utcTime.minute,
+      );
+
+      // Convert the UTC time to local time
+      DateTime localTime = utcTimeWithZone.toLocal();
+
+      // Format the local time as needed
+      String formattedLocalTime = DateFormat("HH:mm").format(localTime);
+      return formattedLocalTime;
+    } catch (e) {
+      return null;
+    }
+  }
+
   // return HH:MM AM/PM bu adding 5 hr 30 min to get indian time
   static String formatTimeAMPM(String? timestamp) {
     if (timestamp == null || timestamp.isEmpty) return '';

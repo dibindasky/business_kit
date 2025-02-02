@@ -2,15 +2,12 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
 import '../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../utils/constants/constant.dart';
 import '../../../../../../../../utils/widgets/event_button.dart';
-import '../../../../../controller/home/home_controller.dart';
 
 showClockInSuccessDialog({required BuildContext context}) {
-  final controller = Get.find<AttendenceHomeConroller>();
   return showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -59,7 +56,7 @@ showClockInSuccessDialog({required BuildContext context}) {
                           textColr: kwhite,
                           text: 'Done',
                           onTap: () {
-                            controller.clockinOrClockout();
+                            // controller.clockinOrClockout();
                             Navigator.of(context).pop();
                           },
                           width: 300.w,
