@@ -40,10 +40,10 @@ class _PreviewScreenRowIconsModelSheetState
       ),
       child: SizedBox(
         height: 270,
-        child: widget.items == null || widget.items!.isEmpty
+        child: widget.items?.length==0
             ? Center(
                 child: Text('Nothing to show',
-                    style: Theme.of(context).textTheme.bodyMedium))
+                    style: Theme.of(context).textTheme.titleMedium))
             : ListView.builder(
                 padding: const EdgeInsets.all(0),
                 itemCount: widget.items!.length,
