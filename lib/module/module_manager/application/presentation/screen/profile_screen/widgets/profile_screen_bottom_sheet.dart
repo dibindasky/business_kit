@@ -5,19 +5,16 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ProfileBottomSheet extends StatelessWidget {
-
   const ProfileBottomSheet({
     Key? key,
   }) : super(key: key);
 
-
   @override
   Widget build(BuildContext context) {
-        final ProfileController controller = Get.find<ProfileController>();
-    return 
-    SizedBox(
+    final ProfileController controller = Get.find<ProfileController>();
+    return SizedBox(
       height: 150,
-      
+
       // decoration: const BoxDecoration(
       //   color: Colors.white,
       //   borderRadius: BorderRadius.only(
@@ -49,38 +46,38 @@ class ProfileBottomSheet extends StatelessWidget {
             children: [
               // Camera Option
               _buildOption(
-                context: context,
-                icon: Icons.camera_alt,
-                label: 'Camera',
-                color: Colors.blue,
-                onTap: () {
-                  controller.profileIamgePicking(context, true);
-                  GoRouter.of(context).pop();
-                } 
-              ),
+                  context: context,
+                  icon: Icons.camera_alt,
+                  label: 'Camera',
+                  color: Colors.blue,
+                  onTap: () {
+                    controller.profileIamgePicking(context, true);
+                    GoRouter.of(context).pop();
+                  }),
               // Gallery Option
               _buildOption(
-                context: context,
-                icon: Icons.photo_library,
-                label: 'Gallery',
-                color: Colors.green,
-                onTap: () {
-                  controller.profileIamgePicking(context, false);
-                  GoRouter.of(context).pop();
-                } 
-              ),
-              controller.image.value.isEmpty?SizedBox():
-              // Delete Option
-              _buildOption(
-                context: context,
-                icon: Icons.delete,
-                label: 'Remove',
-                color: Colors.red,
-                onTap: () {
-                  controller.profileImageDelete();
-                  Navigator.pop(context);
-                },
-              ),
+                  context: context,
+                  icon: Icons.photo_library,
+                  label: 'Gallery',
+                  color: Colors.green,
+                  onTap: () {
+                    controller.profileIamgePicking(context, false);
+                    GoRouter.of(context).pop();
+                  }),
+              controller.image.value.isEmpty
+                  ? SizedBox()
+                  :
+                  // Delete Option
+                  _buildOption(
+                      context: context,
+                      icon: Icons.delete,
+                      label: 'Remove',
+                      color: Colors.red,
+                      onTap: () {
+                        controller.profileImageDelete();
+                        Navigator.pop(context);
+                      },
+                    ),
             ],
           ),
         ],

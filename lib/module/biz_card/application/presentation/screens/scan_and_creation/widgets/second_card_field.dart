@@ -502,10 +502,10 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                           //     receivedCardController
                                           //         .locationController
                                           //         .text
-                                                  // .isNotEmpty) {
-                                            receivedCardController
-                                                .createReceivedCard(
-                                                    context: context);
+                                          // .isNotEmpty) {
+                                          receivedCardController
+                                              .createReceivedCard(
+                                                  context: context);
                                           // }
                                         }),
                               ),

@@ -16,7 +16,7 @@ AvailablePellAndPelt _$AvailablePellAndPeltFromJson(
       workMode: json['work_mode'] as String?,
       isDefault: json['is_default'] as bool?,
       locationCoordinates: (json['location_coordinates'] as List<dynamic>?)
-          ?.map((e) => e as String)
+          ?.map((e) => (e as num).toDouble())
           .toList(),
       fromDate: json['from_date'] as String?,
       toDate: json['to_date'] as String?,

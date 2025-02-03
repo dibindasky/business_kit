@@ -48,7 +48,7 @@ class ProfileScreen extends StatelessWidget {
                       child: Obx(() {
                         if (profileController.isLoadingImage.value) {
                           return ShimmerLoaderCircle(
-                            radius: 38 ,
+                            radius: 38,
                             seprator: adjustWidth(kwidth * .02),
                             // scrollDirection: Axis.horizontal,
                             itemCount: 1,

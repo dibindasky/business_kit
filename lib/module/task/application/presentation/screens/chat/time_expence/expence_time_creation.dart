@@ -38,28 +38,27 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     'Update Time/Money',
-                    style:
-                       Theme.of(context).textTheme.titleMedium, 
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                   GestureDetector(
                     onTap: () {
                       GoRouter.of(context).pop();
                     },
                     child: const CircleAvatar(
-                                        backgroundColor: kblack,
-                                        radius: 13,
-                                        child: Icon(
-                                          Icons.close,
-                                          color: kwhite,
-                                          size: 12,
-                                        ),
-                                      ),
+                      backgroundColor: kblack,
+                      radius: 13,
+                      child: Icon(
+                        Icons.close,
+                        color: kwhite,
+                        size: 12,
+                      ),
+                    ),
                   ),
-                  
                 ],
               ),
               kHeight10,
@@ -109,7 +108,6 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
               ),
               kHeight5,
               _buildTextField(
-
                   label: 'Description here',
                   maxLines: 4,
                   description: true,

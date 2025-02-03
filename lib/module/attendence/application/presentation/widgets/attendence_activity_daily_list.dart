@@ -1,8 +1,11 @@
+import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/activity_container_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class ActivityListDayWise extends StatelessWidget {
   const ActivityListDayWise({
@@ -11,6 +14,7 @@ class ActivityListDayWise extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<AttendenceController>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -27,7 +31,7 @@ class ActivityListDayWise extends StatelessWidget {
                     ?.copyWith(fontSize: 14.sp),
               ),
               adjustHieght(3.h),
-              Text('Yesterday',
+              Text('Today',
                   style: Theme.of(context).textTheme.displaySmall?.copyWith(
                         color: kGreyNormal,
                         fontSize: 11.sp,
@@ -37,29 +41,94 @@ class ActivityListDayWise extends StatelessWidget {
         ),
         adjustHieght(10.h),
         SizedBox(
-          height: 350.h,
+          // height: 350.h,
+          width: double.infinity,
           child: Padding(
-            padding: const EdgeInsets.only(top: 5, bottom: 10),
-            child: ListView.separated(
-                shrinkWrap: true,
-                itemBuilder: (context, index) {
-                  return AttendenceActivityContainerWidget(
-                    color: lightColr,
-                    icon: (index == 1 || index == 3)
-                        ? Icons.coffee
-                        : Icons.logout,
-                    title: (index == 1 || index == 3)
-                        ? 'Coffee Break'
-                        : 'Clock-Out',
-                    subTitle: '31 Septermber 2023',
-                    trailingStatus:
-                        (index == 1 || index == 3) ? 'Break' : 'On-time',
-                    trailingTime: '7 : 30',
+              padding: const EdgeInsets.only(top: 5, bottom: 10),
+              child: Obx(
+                () {
+                  if (controller.attendenceLoading.value) {
+                    return ShimmerLoader(
+                      itemCount: 5,
+                      height: 80,
+                      width: double.infinity,
+                      seprator: adjustHieght(5),
+                    );
+                  }
+                  final breaksLength =
+                      controller.attendence.value.attendance?.breaks?.length ??
+                          0;
+                  final listLength = breaksLength +
+                      (controller.attendence.value.attendance?.loginTime
+                                  ?.isNotEmpty ??
+                              false
+                          ? 1
+                          : 0) +
+                      (controller.attendence.value.attendance?.logoutTime
+                                  ?.isNotEmpty ??
+                              false
+                          ? 1
+                          : 0);
+                  final clockOut =
+                      controller.attendence.value.attendance?.logoutTime !=
+                          null;
+                  print(listLength);
+                  if (listLength == 0) {
+                    return Align(
+                        alignment: Alignment.topCenter,
+                        child: Text('No activites to show',
+                            style: Theme.of(context).textTheme.displaySmall));
+                  }
+                  return Expanded(
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        if (index >= listLength) return adjustHieght(30);
+                        return AttendenceActivityContainerWidget(
+                            color: lightColr,
+                            icon: index == 0
+                                ? Icons.login
+                                : clockOut && (index == (listLength + 1))
+                                    ? Icons.logout
+                                    : Icons.coffee,
+                            title: index == 0
+                                ? 'Clock-In'
+                                : clockOut && (index == (listLength + 1))
+                                    ? 'Clock-Out'
+                                    : controller.attendence.value.attendance
+                                            ?.breaks?[index - 1].label ??
+                                        'break',
+                            subTitle:
+                                controller.attendence.value.attendance?.date ??
+                                    'Date',
+                            trailingStatus: index == 0
+                                ? 'On time'
+                                : clockOut && (index == (listLength + 1))
+                                    ? 'On time'
+                                    : controller.attendence.value.attendance
+                                            ?.breaks?[index - 1].breakInTime ??
+                                        '',
+                            trailingTime: index == 0
+                                ? controller.attendence.value.attendance
+                                        ?.loginTime ??
+                                    ''
+                                : clockOut && (index == (listLength + 1))
+                                    ? controller.attendence.value.attendance
+                                            ?.logoutTime ??
+                                        ''
+                                    : controller.attendence.value.attendance
+                                            ?.breaks?[index - 1].breakOutTime ??
+                                        'time'
+                            //  '7 : 30',
+                            );
+                      },
+                      separatorBuilder: (context, index) => kHeight5,
+                      itemCount: listLength + 1,
+                    ),
                   );
                 },
-                separatorBuilder: (context, index) => kHeight5,
-                itemCount: 10),
-          ),
+              )),
         ),
         kHeight40
       ],

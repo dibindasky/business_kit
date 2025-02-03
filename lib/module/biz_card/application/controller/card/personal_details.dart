@@ -107,7 +107,7 @@ class PersonalDetailsController extends GetxController {
     if (personalPhoneNumbers.contains(phone)) {
       showSnackbar(context, message: 'Phone number alredy exist');
     } else {
-      personalPhoneNumbers.insert(0,phone);
+      personalPhoneNumbers.insert(0, phone);
       personalPhoneController.text = '';
     }
     update(['personalPhoneNumber']);
@@ -249,7 +249,7 @@ class PersonalDetailsController extends GetxController {
         var achivementList = cardController
                 .bizcardDetail.value.personalDetails?.personalAchievements ??
             [];
-        achivementList.insert(0,achievement);
+        achivementList.insert(0, achievement);
         var personalData = cardController.bizcardDetail.value.personalDetails
             ?.copyWith(personalAchievements: achivementList);
         cardController.bizcardDetail.value = cardController.bizcardDetail.value

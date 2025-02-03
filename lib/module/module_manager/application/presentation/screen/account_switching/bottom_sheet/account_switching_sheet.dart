@@ -135,7 +135,7 @@ class AccountSwitcherBottomSheet extends StatelessWidget {
                       // logout from application with out clalling logout to server
                       // user account will be avilable for account switching
                       controller.logOut(context, false);
-                       context.go(Routes.loginPage);
+                      context.go(Routes.loginPage);
                       // GoRouter.of(context).pop();
                       // GoRouter.of(context).pushNamed(Routes.loginPage);
                     },

@@ -51,7 +51,7 @@ class AttachmentChooserTaskCreation extends StatelessWidget {
                                 'Browse File or Upload',
                                 style: Theme.of(context).textTheme.displaySmall,
                               ),
-                              const SizedBox(height: 5), 
+                              const SizedBox(height: 5),
                               Text(
                                 'Allowed file types: JPG, PDF\nonly Files under 1 Mb can be uploaded',
                                 style: Theme.of(context)

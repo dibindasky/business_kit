@@ -12,5 +12,5 @@ abstract class ProfileRepo {
       {required ProfileModel profileModel});
   Future<Either<Failure, ProfileModel>> getUserProfileData();
 
-  Future<Either<Failure,SuccessResponce>>deleteProfile();
+  Future<Either<Failure, SuccessResponce>> deleteProfile();
 }

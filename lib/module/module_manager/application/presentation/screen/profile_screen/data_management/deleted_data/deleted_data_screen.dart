@@ -56,7 +56,6 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       // appBar: AppBar(
       //   leading: Padding(
       //     padding: const EdgeInsets.all(7.0),
@@ -80,13 +79,14 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
       //     style: Theme.of(context).textTheme.displayMedium,
       //   ),
       // ),
-      body:
-       SafeArea(
-         child: Column(
+      body: SafeArea(
+        child: Column(
           children: [
-            const PopupBackButton(title: 'Deleted Cards',),
+            const PopupBackButton(
+              title: 'Deleted Cards',
+            ),
             Padding(
-              padding: const EdgeInsets.only(left:  15.0,right: 15.0 ),
+              padding: const EdgeInsets.only(left: 15.0, right: 15.0),
               child: Container(
                 decoration: BoxDecoration(
                   border: Border.all(
@@ -150,7 +150,8 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                                 ),
                               );
                             } else {
-                              final list=controller.deletedCards.reversed.toList();
+                              final list =
+                                  controller.deletedCards.reversed.toList();
                               return Padding(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 16),
@@ -185,9 +186,9 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                                                   controller.deleteACard(
                                                       context: context,
                                                       cardDelete: CardDeleteModel(
-                                                          bizcardId: card
-                                                                  .bizcardId ??
-                                                              '',
+                                                          bizcardId:
+                                                              card.bizcardId ??
+                                                                  '',
                                                           isDisabled: false));
                                                 },
                                               );
@@ -264,9 +265,9 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                                                         controller.deleteVisitingCard(
                                                             visitingCardDeleteModel:
                                                                 VisitingCardDeleteModel(
-                                                                    cardId: visitingCards
-                                                                            .id ??
-                                                                        '',
+                                                                    cardId:
+                                                                        visitingCards.id ??
+                                                                            '',
                                                                     isDisabled:
                                                                         false),
                                                             context: context);
@@ -287,8 +288,8 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
               ),
             ),
           ],
-               ),
-       ),
+        ),
+      ),
     );
   }
 }

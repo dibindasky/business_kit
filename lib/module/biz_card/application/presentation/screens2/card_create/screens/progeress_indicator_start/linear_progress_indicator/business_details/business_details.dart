@@ -357,7 +357,6 @@ showBranchDialoge(context, String? id, int? index) {
                         '${id != null ? 'Update' : 'Enter'} Branch Office Details'),
                     kHeight10,
                     CustomTextFormField(
-                
                         labelText: 'Branch Name',
                         textCapitalization: TextCapitalization.words,
                         controller:

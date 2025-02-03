@@ -48,5 +48,5 @@ Map<String, dynamic> _$TaskToJson(Task instance) => <String, dynamic>{
       'status': instance.status,
       'created_by': instance.createdBy,
       'matched_next_action_dates': instance.matchedNextActionDates,
-      'all_action_dates': instance.allActionDates
+      'all_action_dates': instance.allActionDates,
     };

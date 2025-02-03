@@ -23,7 +23,7 @@ class QuickTaskRequests {
   });
 
   factory QuickTaskRequests.fromJson(Map<String, dynamic> json) =>
-      _$DatumFromJson(json);
+      _$QuickTaskRequestsFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DatumToJson(this);
+  Map<String, dynamic> toJson() => _$QuickTaskRequestsToJson(this);
 }

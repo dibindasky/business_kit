@@ -13,7 +13,7 @@ BizcardSingleNotification _$BizcardSingleNotificationFromJson(
       title: json['title'] as String?,
       message: json['message'] as String?,
       bizcardId: json['bizcard_id'] as String?,
-      createdAt: json['created_at'] as String,
+      createdAt: json['created_at'] as String?,
       connectionId: json['connection_id'] as String?,
     );
 

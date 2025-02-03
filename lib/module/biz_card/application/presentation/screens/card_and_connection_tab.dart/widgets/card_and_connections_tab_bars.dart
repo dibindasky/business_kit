@@ -37,21 +37,21 @@ class CardAndConnectionsTabBar extends StatelessWidget {
         ),
         Tab(
           // child: Badge(
-            // offset: const Offset(10, -3),
-            // label:
-            //  Obx(() =>
-              //  Text(
-              //   '${connectionsController.filterdConnectionRequest.length}',
-              //   style: const TextStyle(color: kblack),
-              // ),
-            // ),
-            // isLabelVisible: true,
-            // backgroundColor: kneon,
-            // textColor: kblack,
-            child: Text(
-              'Connection requests',
-              style: Theme.of(context).textTheme.displaySmall,
-            ),
+          // offset: const Offset(10, -3),
+          // label:
+          //  Obx(() =>
+          //  Text(
+          //   '${connectionsController.filterdConnectionRequest.length}',
+          //   style: const TextStyle(color: kblack),
+          // ),
+          // ),
+          // isLabelVisible: true,
+          // backgroundColor: kneon,
+          // textColor: kblack,
+          child: Text(
+            'Connection requests',
+            style: Theme.of(context).textTheme.displaySmall,
+          ),
           // ),
         ),
         Tab(

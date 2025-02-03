@@ -24,10 +24,11 @@ QuickTasks _$QuickTasksFromJson(Map<String, dynamic> json) => QuickTasks(
           .toList(),
       completedAt: json['completed_at'] as String?,
       isOwned: json['is_owned'] as bool?,
-    );
+    )..localId = json['localId'] as int?;
 
 Map<String, dynamic> _$QuickTasksToJson(QuickTasks instance) =>
     <String, dynamic>{
+      'localId': instance.localId,
       '_id': instance.id,
       'title': instance.title,
       'description': instance.description,

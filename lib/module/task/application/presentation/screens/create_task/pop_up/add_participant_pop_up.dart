@@ -236,22 +236,30 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                                         ', ',
                                       )}');
                                 },
-                                child:Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
-                                    ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
-                                    ),
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 15.w, vertical: 5.w),
+                                  decoration: BoxDecoration(
+                                    color: isAlreadyAdded ? null : kneon,
+                                    borderRadius: kBorderRadius5,
+                                    border: Border.all(color: kneonDark),
                                   ),
+                                  child: isAlreadyAdded
+                                      ? Text(
+                                          'Remove',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(color: kneonDark),
+                                        )
+                                      : Text(
+                                          'Add',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(color: kwhite),
+                                        ),
+                                ),
                               ),
                             ),
                           );
@@ -382,17 +390,25 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                                     padding: EdgeInsets.symmetric(
                                         horizontal: 15.w, vertical: 5.w),
                                     decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
+                                      color: isAlreadyAdded ? null : kneon,
                                       borderRadius: kBorderRadius5,
                                       border: Border.all(color: kneonDark),
                                     ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
-                                    ),
+                                    child: isAlreadyAdded
+                                        ? Text(
+                                            'Remove',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(color: kneonDark),
+                                          )
+                                        : Text(
+                                            'Add',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(color: kwhite),
+                                          ),
                                   ),
                                 ),
                               ),
@@ -532,21 +548,29 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                                           )}');
                                     },
                                     child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 15.w, vertical: 5.w),
+                                      decoration: BoxDecoration(
+                                        color: isAlreadyAdded ? null : kneon,
+                                        borderRadius: kBorderRadius5,
+                                        border: Border.all(color: kneonDark),
+                                      ),
+                                      child: isAlreadyAdded
+                                          ? Text(
+                                              'Remove',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(color: kneonDark),
+                                            )
+                                          : Text(
+                                              'Add',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(color: kwhite),
+                                            ),
                                     ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
-                                    ),
-                                  ),
                                   ),
                                 ),
                               );

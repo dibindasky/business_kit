@@ -21,8 +21,6 @@ import 'package:get/get.dart';
 class TaskHomeScreenController extends GetxController {
   final HomeRepo homeService = HomeService();
 
- 
-
   RxBool isLoading = false.obs;
   RxBool loadingForGetReports = false.obs;
   RxBool fileDownloading = false.obs;

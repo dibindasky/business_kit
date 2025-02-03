@@ -93,12 +93,17 @@ class ReceivedCardsTab extends StatelessWidget {
                                 child: NetworkImageWithLoader(
                                   receivedCardController
                                           .filterdVisitingCards[index]
-                                          .cardImage ?? receivedCardController
-                                          .filterdVisitingCards[index]
-                                          .selfie??''
-                                      '',
+                                          .cardImage ??
+                                      receivedCardController
+                                          .filterdVisitingCards[index].selfie ??
+                                      ''
+                                          '',
                                   radius: 8,
-                                  errorWidget:  Icon(Icons.image_not_supported_outlined,size: 70.h,color: kGreyNormal,),
+                                  errorWidget: Icon(
+                                    Icons.image_not_supported_outlined,
+                                    size: 70.h,
+                                    color: kGreyNormal,
+                                  ),
                                 ),
                               ),
                               adjustHieght(10.h),

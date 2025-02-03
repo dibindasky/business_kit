@@ -60,7 +60,8 @@ class CustomBottomBar extends StatelessWidget {
                           child: Container(
                             color: Colors.transparent,
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8.0),
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 8.0),
                               child: Image.asset(
                                 imageAssets[index],
                                 // width: imageSize.h,

@@ -45,16 +45,15 @@ class _ProfileImagePreviewState extends State<ProfileImagePreview> {
                       onPressed: () {
                         showModalBottomSheet(
                           showDragHandle: true,
-                          
                           context: context,
-                          backgroundColor: Colors.white ,
+                          backgroundColor: Colors.white,
                           builder: (context) => const ProfileBottomSheet(),
                         );
                       },
                       icon: const Icon(
                         Icons.camera_alt_rounded,
                         color: neonShade,
-                      )) )
+                      )))
               : const SizedBox()
         ],
       ),

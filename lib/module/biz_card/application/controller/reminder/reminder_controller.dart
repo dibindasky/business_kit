@@ -469,10 +469,6 @@ class ReminderController extends GetxController {
   }
 }
 
-
 extension ReminderControllerExtension on ReminderController {
-  void swapReminderWithHistory({required String id }) {
-    
- 
-  }
+  void swapReminderWithHistory({required String id}) {}
 }

@@ -3,29 +3,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TaskTextField extends StatelessWidget {
-  const TaskTextField({
-
-    Key? key,
-    this.fillColor,
-    this.hintText,
-    this.icon,
-    this.suffixIcon,
-    this.maxLines,
-    this.showBorder = false,
-    this.textColor = klightgrey,
-    this.labelText,
-    this.prefixIcon,
-    this.controller,
-    this.textCapitalization,
-    this.onChanged,
-    this.onTapOutside,
-    this.maxLength,
-    this.validator,
-    this.enabled = true,
-    this.onTap,
-    this.onSubmitted,
-    this.textImputAction
-  }) : super(key: key);
+  const TaskTextField(
+      {Key? key,
+      this.fillColor,
+      this.hintText,
+      this.icon,
+      this.suffixIcon,
+      this.maxLines,
+      this.showBorder = false,
+      this.textColor = klightgrey,
+      this.labelText,
+      this.prefixIcon,
+      this.controller,
+      this.textCapitalization,
+      this.onChanged,
+      this.onTapOutside,
+      this.maxLength,
+      this.validator,
+      this.enabled = true,
+      this.onTap,
+      this.onSubmitted,
+      this.textImputAction})
+      : super(key: key);
 
   final Function(String? value)? onSubmitted;
   final Color? fillColor;
@@ -45,13 +44,13 @@ class TaskTextField extends StatelessWidget {
   final void Function()? onTap;
   final String? Function(String?)? validator;
   final bool? enabled;
-  final TextInputAction?textImputAction;
+  final TextInputAction? textImputAction;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      onFieldSubmitted:onSubmitted ,
-      textInputAction: textImputAction,  
+      onFieldSubmitted: onSubmitted,
+      textInputAction: textImputAction,
       showCursor: true,
       enabled: enabled,
       autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -70,7 +69,7 @@ class TaskTextField extends StatelessWidget {
       validator: validator,
       decoration: InputDecoration(
         alignLabelWithHint: true,
-        counter: const SizedBox.shrink(), 
+        counter: const SizedBox.shrink(),
         // contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 5.h),
         hintText: hintText,
         hintStyle: Theme.of(context).textTheme.displaySmall,

@@ -235,21 +235,29 @@ class _AddParticipentForTaskEditBottomSheetState
                               log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                             },
                             child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
-                                    ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 15.w, vertical: 5.w),
+                              decoration: BoxDecoration(
+                                color: isAlreadyAdded ? null : kneon,
+                                borderRadius: kBorderRadius5,
+                                border: Border.all(color: kneonDark),
+                              ),
+                              child: isAlreadyAdded
+                                  ? Text(
+                                      'Remove',
                                       style: Theme.of(context)
                                           .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
+                                          .displaySmall
+                                          ?.copyWith(color: kneonDark),
+                                    )
+                                  : Text(
+                                      'Add',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(color: kwhite),
                                     ),
-                                  ),
+                            ),
                           ),
                         ),
                       );
@@ -373,22 +381,30 @@ class _AddParticipentForTaskEditBottomSheetState
                                     )}');
                                 log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                               },
-                              child:Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
-                                    ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
-                                    ),
-                                  ),
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 15.w, vertical: 5.w),
+                                decoration: BoxDecoration(
+                                  color: isAlreadyAdded ? null : kneon,
+                                  borderRadius: kBorderRadius5,
+                                  border: Border.all(color: kneonDark),
+                                ),
+                                child: isAlreadyAdded
+                                    ? Text(
+                                        'Remove',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kneonDark),
+                                      )
+                                    : Text(
+                                        'Add',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kwhite),
+                                      ),
+                              ),
                             ),
                           ),
                         );
@@ -521,21 +537,29 @@ class _AddParticipentForTaskEditBottomSheetState
                                   log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                                 },
                                 child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
-                                    ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
-                                    ),
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 15.w, vertical: 5.w),
+                                  decoration: BoxDecoration(
+                                    color: isAlreadyAdded ? null : kneon,
+                                    borderRadius: kBorderRadius5,
+                                    border: Border.all(color: kneonDark),
                                   ),
+                                  child: isAlreadyAdded
+                                      ? Text(
+                                          'Remove',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(color: kneonDark),
+                                        )
+                                      : Text(
+                                          'Add',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(color: kwhite),
+                                        ),
+                                ),
                               ),
                             ),
                           );
@@ -773,21 +797,29 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                               log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                             },
                             child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
-                                    ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 15.w, vertical: 5.w),
+                              decoration: BoxDecoration(
+                                color: isAlreadyAdded ? null : kneon,
+                                borderRadius: kBorderRadius5,
+                                border: Border.all(color: kneonDark),
+                              ),
+                              child: isAlreadyAdded
+                                  ? Text(
+                                      'Remove',
                                       style: Theme.of(context)
                                           .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
+                                          .displaySmall
+                                          ?.copyWith(color: kneonDark),
+                                    )
+                                  : Text(
+                                      'Add',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(color: kwhite),
                                     ),
-                                  ),
+                            ),
                           ),
                         ),
                       );
@@ -912,21 +944,29 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                                 log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                               },
                               child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
-                                    ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
-                                    ),
-                                  ),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 15.w, vertical: 5.w),
+                                decoration: BoxDecoration(
+                                  color: isAlreadyAdded ? null : kneon,
+                                  borderRadius: kBorderRadius5,
+                                  border: Border.all(color: kneonDark),
+                                ),
+                                child: isAlreadyAdded
+                                    ? Text(
+                                        'Remove',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kneonDark),
+                                      )
+                                    : Text(
+                                        'Add',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kwhite),
+                                      ),
+                              ),
                             ),
                           ),
                         );
@@ -1059,21 +1099,29 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                                   log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
                                 },
                                 child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color:isAlreadyAdded ?null:kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
-                                    ),
-                                    child:isAlreadyAdded ?Text('Remove',style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kneonDark),):
-                                     Text(
-                                       'Add',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall?.copyWith(color: kwhite),
-                                    ),
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 15.w, vertical: 5.w),
+                                  decoration: BoxDecoration(
+                                    color: isAlreadyAdded ? null : kneon,
+                                    borderRadius: kBorderRadius5,
+                                    border: Border.all(color: kneonDark),
                                   ),
+                                  child: isAlreadyAdded
+                                      ? Text(
+                                          'Remove',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(color: kneonDark),
+                                        )
+                                      : Text(
+                                          'Add',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(color: kwhite),
+                                        ),
+                                ),
                               ),
                             ),
                           );

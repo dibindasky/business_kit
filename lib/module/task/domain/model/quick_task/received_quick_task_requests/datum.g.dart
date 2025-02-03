@@ -6,7 +6,7 @@ part of 'datum.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-QuickTaskRequests _$DatumFromJson(Map<String, dynamic> json) =>
+QuickTaskRequests _$QuickTaskRequestsFromJson(Map<String, dynamic> json) =>
     QuickTaskRequests(
       id: json['id'] as String?,
       title: json['title'] as String?,
@@ -17,7 +17,7 @@ QuickTaskRequests _$DatumFromJson(Map<String, dynamic> json) =>
       createdAt: json['created_at'] as String?,
     );
 
-Map<String, dynamic> _$DatumToJson(QuickTaskRequests instance) =>
+Map<String, dynamic> _$QuickTaskRequestsToJson(QuickTaskRequests instance) =>
     <String, dynamic>{
       'id': instance.id,
       'title': instance.title,

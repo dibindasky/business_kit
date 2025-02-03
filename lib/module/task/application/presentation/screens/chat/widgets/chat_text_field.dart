@@ -230,13 +230,6 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
   }
 }
 
-
-
-
-
-
-
-
 // class ChatTextfieldContainer extends StatefulWidget {
 //   const ChatTextfieldContainer({
 //     super.key,

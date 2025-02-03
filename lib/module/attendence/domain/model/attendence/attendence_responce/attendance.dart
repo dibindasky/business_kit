@@ -27,7 +27,7 @@ class Attendance {
   @JsonKey(name: 'expected_logout_time')
   String? expectedLogoutTime;
   @JsonKey(name: 'expected_login_location')
-  List<String>? expectedLoginLocation;
+  List<double>? expectedLoginLocation;
   @JsonKey(name: 'expected_work_mode')
   String? expectedWorkMode;
   @JsonKey(name: 'is_present')
@@ -71,10 +71,10 @@ class Attendance {
       loginTime:
           DateTimeFormater.convertHHMMutcToLocal(json['login_time'] as String?),
       loginLocation: (json['login_location'] as List<dynamic>?)
-          ?.map((e) => (e as num).toDouble())
+          ?.map((e) => double.tryParse(e.toString()) ?? 00.00)
           .toList(),
       logoutLocation: (json['logout_location'] as List<dynamic>?)
-          ?.map((e) => (e as num).toDouble())
+          ?.map((e) => double.tryParse(e.toString()) ?? 00.00)
           .toList(),
       date: json['date'] as String?,
       expectedLogoutTime: DateTimeFormater.convertHHMMutcToLocal(
@@ -82,7 +82,7 @@ class Attendance {
       expectedLoginTime: DateTimeFormater.convertHHMMutcToLocal(
           json['expected_login_time'] as String?),
       expectedLoginLocation: (json['expected_login_location'] as List<dynamic>?)
-          ?.map((e) => e as String)
+          ?.map((e) => double.tryParse(e.toString()) ?? 00.00)
           .toList(),
       expectedWorkMode: json['expected_work_mode'] as String?,
       isPresent: json['is_present'] as bool?,

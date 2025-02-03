@@ -9,16 +9,16 @@ part of 'business_shared_fields.dart';
 BusinessSharedFields _$BusinessSharedFieldsFromJson(
         Map<String, dynamic> json) =>
     BusinessSharedFields(
-      businessCategory: json['business_category'] as bool?,
-      designation: json['designation'] as bool?,
-      product: json['product'] as bool?,
-      businessAchievements: json['business_achievements'] as bool?,
-      businessSocialMedia: json['business_social_media'] as bool?,
-      branchOffices: json['branch_offices'] as bool?,
-      brochure: json['brochure'] as bool?,
-      businessLogo: json['business_logo'] as bool?,
-      bankDetails: json['bank_details'] as bool?,
-      logoStory: json['logo_story'] as bool?,
+      businessCategory: json['business_category'] as bool? ?? false,
+      designation: json['designation'] as bool? ?? true,
+      product: json['product'] as bool? ?? false,
+      businessAchievements: json['business_achievements'] as bool? ?? false,
+      businessSocialMedia: json['business_social_media'] as bool? ?? false,
+      branchOffices: json['branch_offices'] as bool? ?? false,
+      brochure: json['brochure'] as bool? ?? false,
+      businessLogo: json['business_logo'] as bool? ?? false,
+      bankDetails: json['bank_details'] as bool? ?? false,
+      logoStory: json['logo_story'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$BusinessSharedFieldsToJson(

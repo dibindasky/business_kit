@@ -14,8 +14,8 @@ PeltAndPellDetails _$PeltAndPellDetailsFromJson(Map<String, dynamic> json) =>
           : AvailablePellAndPelt.fromJson(
               json['available_pell_and_pelt'] as Map<String, dynamic>),
       temporayDetails: json['temporay_details'] as bool?,
-      requestedDetails: json['requested_details'] as bool?,
       defaultDetails: json['default_details'] as bool?,
+      requestedDetails: json['requested_details'] as bool?,
     );
 
 Map<String, dynamic> _$PeltAndPellDetailsToJson(PeltAndPellDetails instance) =>

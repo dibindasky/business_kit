@@ -15,11 +15,12 @@ NextActionDateResponce _$NextActionDateResponceFromJson(
       userId: json['user_id'] as String?,
       date: json['date'] as String?,
       description: json['description'] as String?,
-    );
+    )..localId = json['localId'] as int?;
 
 Map<String, dynamic> _$NextActionDateResponceToJson(
         NextActionDateResponce instance) =>
     <String, dynamic>{
+      'localId': instance.localId,
       'user_name': instance.userName,
       'user_email': instance.userEmail,
       'user_profile': instance.userProfile,

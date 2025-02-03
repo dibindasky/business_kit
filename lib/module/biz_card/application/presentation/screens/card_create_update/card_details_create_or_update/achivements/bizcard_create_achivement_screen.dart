@@ -114,8 +114,11 @@ class _BizCardAchivementCreationAndUpdationState
                           // images adding or deleting section
                           Container(
                             decoration: BoxDecoration(
-                                border: Border.all(color:personalController
-                                            .personalAchivementImage.isEmpty?kGreyNormal:knill ),
+                                border: Border.all(
+                                    color: personalController
+                                            .personalAchivementImage.isEmpty
+                                        ? kGreyNormal
+                                        : knill),
                                 borderRadius: BorderRadius.circular(20)),
                             height: 200.dm,
                             width: double.infinity,
@@ -332,12 +335,12 @@ class _BizCardAchivementCreationAndUpdationState
                             onChanaged: (value) {
                               personalController.achievementDescriptionChange =
                                   value;
-                            },                           
+                            },
                             textCapitalization: TextCapitalization.sentences,
                             labelText: 'Description',
                             maxLines: 6,
                             hintText: 'Enter description (Max: 500 characters)',
-                            inputType: TextInputType.name, 
+                            inputType: TextInputType.name,
                             validate: Validate.notNull,
                           ),
                           adjustHieght(khieght * .02),
@@ -430,10 +433,9 @@ class _CardAchivementImageMakerState extends State<CardAchivementImageMaker> {
   @override
   Widget build(BuildContext context) {
     final Uint8List image = !widget.image![widget.index].networkImage
-        ? base64.decode(
-            widget.image![widget.index].image!.startsWith('data')
-                ? widget.image![widget.index].image!.substring(22)
-                : widget.image![widget.index].image!)
+        ? base64.decode(widget.image![widget.index].image!.startsWith('data')
+            ? widget.image![widget.index].image!.substring(22)
+            : widget.image![widget.index].image!)
         : Uint8List(0);
 
     return SizedBox(
@@ -443,7 +445,8 @@ class _CardAchivementImageMakerState extends State<CardAchivementImageMaker> {
         children: [
           InkWell(
             onTap: () {
-              GoRouter.of(context).pushNamed(Routes.slidablePhotoGallery, extra: {
+              GoRouter.of(context)
+                  .pushNamed(Routes.slidablePhotoGallery, extra: {
                 'images': [widget.image![widget.index].image!],
                 'initial': widget.index,
                 'memory': !widget.image![widget.index].networkImage,
@@ -457,7 +460,9 @@ class _CardAchivementImageMakerState extends State<CardAchivementImageMaker> {
                       widget.image![widget.index].image ?? "",
                       radius: 10,
                     )
-                  : ClipRRect(borderRadius: kBorderRadius10, child: Image.memory(image, fit: BoxFit.cover)),
+                  : ClipRRect(
+                      borderRadius: kBorderRadius10,
+                      child: Image.memory(image, fit: BoxFit.cover)),
             ),
           ),
           Positioned(

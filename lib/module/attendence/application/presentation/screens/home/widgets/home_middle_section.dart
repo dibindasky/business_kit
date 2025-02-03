@@ -70,23 +70,26 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                   ),
                 ),
                 // clock in, clock out
-                FadeIn(
-                  animate: true,
-                  child: AttendenceHSThreeCard(
-                    width: 110,
-                    height: 110,
-                    imageUrl: attendanceController.isUserClockIn()
-                        ? attendenceClockOutBtn
-                        : attendenceClockInBtn,
-                    onTap: () {
-                      if (!attendanceController.isUserClockIn()) {
-                        showClockInOrTrunOnLocationDialog(context: context);
-                      } else if (attendanceController.isUserClockIn()) {
-                        showClockOutOrTrunOnLocationDialog(context: context);
-                      } else {
-                        // handle next case if necessary
-                      }
-                    },
+                Obx(
+                  () => FadeIn(
+                    child: AttendenceHSThreeCard(
+                      width: 110,
+                      height: 110,
+                      imageUrl: attendanceController
+                                  .attendence.value.attendance?.loginTime !=
+                              null
+                          ? attendenceClockOutBtn
+                          : attendenceClockInBtn,
+                      onTap: () {
+                        if (!attendanceController.isUserClockIn()) {
+                          showClockInOrTrunOnLocationDialog(context: context);
+                        } else if (attendanceController.isUserClockIn()) {
+                          showClockOutOrTrunOnLocationDialog(context: context);
+                        } else {
+                          // handle next case if necessary
+                        }
+                      },
+                    ),
                   ),
                 ),
                 // early leave or login

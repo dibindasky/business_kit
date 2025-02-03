@@ -52,8 +52,9 @@ class HistoryCardsReminders extends StatelessWidget {
                           meetingLabel: data.meetingLabel);
                   reminderController.getCardRemiderHistory(
                       id: data.reminderId ?? '', reminder: reminderData);
-                  GoRouter.of(context)
-                      .pushReplacementNamed(Routes.reminderDetail, extra: reminderData);
+                  GoRouter.of(context).pushReplacementNamed(
+                      Routes.reminderDetail,
+                      extra: reminderData);
                 },
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 1.w),

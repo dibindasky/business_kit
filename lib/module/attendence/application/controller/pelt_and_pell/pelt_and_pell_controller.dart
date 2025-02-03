@@ -32,7 +32,7 @@ class PeltAndPellController extends GetxController {
       (success) {
         peltAndPellDetailsList.value = success.data ?? [];
 
-        /// find to days pell and pelt for 
+        /// find to days pell and pelt for
         for (var element in peltAndPellDetailsList) {
           if (element.availablePellAndPelt?.topPriority == true) {
             toDaysPellAndPelt.value = element;

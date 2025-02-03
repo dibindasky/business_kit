@@ -34,20 +34,23 @@ class TabNotificationItemBuilder extends StatelessWidget {
             },
             child: Column(
               children: [
-                taskController.loadingForRecivedRequests.value?
-                Text('Data Syncing',style: Theme.of(context).textTheme.titleMedium ):const SizedBox( ),
+                taskController.loadingForRecivedRequests.value
+                    ? Text('Data Syncing',
+                        style: Theme.of(context).textTheme.titleMedium)
+                    : const SizedBox(),
                 Expanded(
                   child: ListView.separated(
-                   
                     separatorBuilder: (context, index) => adjustHieght(10.h),
                     itemCount: taskController.receivedRequests.length,
                     itemBuilder: (context, index) {
                       return NotificationRequestCard(
-                        name: taskController.receivedRequests[index].createdBy?.name,
+                        name: taskController
+                            .receivedRequests[index].createdBy?.name,
                         taskId: taskController.receivedRequests[index].taskId,
                         title: taskController.receivedRequests[index].taskTitle,
                         des: taskController.receivedRequests[index].description,
-                        deadline: taskController.receivedRequests[index].deadLine,
+                        deadline:
+                            taskController.receivedRequests[index].deadLine,
                       );
                     },
                   ),

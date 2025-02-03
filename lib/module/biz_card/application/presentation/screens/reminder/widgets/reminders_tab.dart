@@ -49,7 +49,7 @@ class RemindersTabs extends StatelessWidget {
                 style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
-             Tab(
+            Tab(
               child: Text(
                 'All reminders',
                 style: Theme.of(context).textTheme.displaySmall,

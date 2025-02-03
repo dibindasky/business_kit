@@ -26,10 +26,10 @@ class QuickTaskAssignedToResponce {
           status: json[colQuickTaskAssignedToStatus],
           userId: json[colQuickTaskAssignedToUserId]);
     }
-    return _$AssignedToFromJson(json);
+    return _$QuickTaskAssignedToResponceFromJson(json);
   }
 
-  Map<String, dynamic> toJson() => _$AssignedToToJson(this);
+  Map<String, dynamic> toJson() => _$QuickTaskAssignedToResponceToJson(this);
 
   static const colQuickTaskAssignedToLocalId =
       'quick_task_assigned_to_local_id';

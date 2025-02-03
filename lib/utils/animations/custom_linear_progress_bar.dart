@@ -71,7 +71,8 @@ class _CustomLinearProgressBarState extends State<CustomLinearProgressBar>
         color: widget.backgroundColor,
         borderRadius: BorderRadius.circular(5.0),
       ),
-      child: Align(alignment: Alignment.centerLeft,
+      child: Align(
+        alignment: Alignment.centerLeft,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(5.0),
           child: FractionallySizedBox(

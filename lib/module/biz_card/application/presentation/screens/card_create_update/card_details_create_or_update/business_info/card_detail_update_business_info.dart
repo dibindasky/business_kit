@@ -55,10 +55,10 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               // Business name
               CustomTextFormField(
                   labelText: 'Business Name',
-                  // validate: Validate.notNull, 
+                  // validate: Validate.notNull,
                   textCapitalization: TextCapitalization.words,
                   controller: businessController.businessName),
-                  kHeight5,
+              kHeight5,
               // company name
               AutocompleteTextField(
                 // validate: Validate.notNull,
@@ -70,7 +70,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 textCapitalization: TextCapitalization.words,
                 controller: businessController.commpanyName,
               ),
-               kHeight5,
+              kHeight5,
               // designation
               AutocompleteTextField(
                 label: 'Designation',
@@ -81,7 +81,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 autocompleteItems: const [],
                 autoValidateMode: AutovalidateMode.onUserInteraction,
               ),
-               kHeight5,
+              kHeight5,
               // compnay mail
               AutocompleteTextField(
                 inputType: TextInputType.emailAddress,
@@ -92,7 +92,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 controller: businessController.companyEmail,
                 autocompleteItems: const [],
               ),
-               
+
               // Company Number
               Form(
                 key: businessDataPhoneNumber,
@@ -117,7 +117,8 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                                 child: const Icon(Icons.add)),
                             maxLength: 10,
                             validate: Validate.mobOrLandline,
-                            autoValidateMode: AutovalidateMode.onUserInteraction,
+                            autoValidateMode:
+                                AutovalidateMode.onUserInteraction,
                             inputType: TextInputType.phone,
                             label: 'Company Number',
                             doAutoFill: false,
@@ -130,13 +131,13 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               AutocompleteTextField(
                 inputType: TextInputType.url,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                validate: Validate.ifValidWebsite, 
+                validate: Validate.ifValidWebsite,
                 label: 'Company Website link',
                 doAutoFill: false,
                 controller: businessController.companyWebsiteLink,
                 autocompleteItems: const [],
               ),
-               kHeight5,
+              kHeight5,
               // company story
               CustomTextFormField(
                 validate: Validate.none,
@@ -144,7 +145,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 maxLines: 5,
                 controller: businessController.companyStoryController,
               ),
-               kHeight5,
+              kHeight5,
               // Business Achivements
               Obx(
                 () => ImageOrTextPreviewUnderWidget(
@@ -323,7 +324,7 @@ showBranchDialoge(context, String? id, int? index) {
                       kHeight10,
                       CustomTextFormField(
                           labelText: 'Branch name',
-                           validate: Validate.notNull, 
+                          validate: Validate.notNull,
                           textCapitalization: TextCapitalization.words,
                           controller:
                               businessController.businessBranchOfficeName),
@@ -337,19 +338,19 @@ showBranchDialoge(context, String? id, int? index) {
                           controller:
                               businessController.businessBranchOfficesAddress),
                       kHeight10,
-                      CustomTextFormField(     
+                      CustomTextFormField(
                           labelText: 'Contact Person',
                           textCapitalization: TextCapitalization.words,
-                          controller:
-                              businessController.businessBranchOfficesPersonName),
+                          controller: businessController
+                              .businessBranchOfficesPersonName),
                       kHeight10,
                       CustomTextFormField(
                         validate: Validate.ifValidnumber,
                         maxlegth: 10,
                         inputType: TextInputType.phone,
                         labelText: 'Contact Number',
-                        controller:
-                            businessController.businessBranchOfficesPersonNumber,
+                        controller: businessController
+                            .businessBranchOfficesPersonNumber,
                       ),
                       kHeight10,
                       Obx(
@@ -365,7 +366,8 @@ showBranchDialoge(context, String? id, int? index) {
                                         ? businessController.branchAdding(
                                             context: context)
                                         : businessController.branchUpdate(
-                                            context: context, index: index ?? 0);
+                                            context: context,
+                                            index: index ?? 0);
                                   }
                                 },
                               ),

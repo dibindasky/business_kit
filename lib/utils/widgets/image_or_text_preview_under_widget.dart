@@ -86,7 +86,8 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
                                         height: 80.w,
                                         width: 80.w,
                                         decoration: BoxDecoration(
-                                          border: Border.all(color: kGreyNormal),
+                                            border:
+                                                Border.all(color: kGreyNormal),
                                             borderRadius:
                                                 const BorderRadius.all(
                                                     Radius.circular(10)),
@@ -194,13 +195,12 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
     BuildContext context,
   ) {
     return const ClipRRect(
-      borderRadius:  BorderRadius.all(Radius.circular(50)),
+      borderRadius: BorderRadius.all(Radius.circular(50)),
       child: ColoredBox(
           color: kblack,
           child: Padding(
             padding: EdgeInsets.all(2.0),
-            child: Icon(Icons.close,
-                size: 15, color: kwhite),
+            child: Icon(Icons.close, size: 15, color: kwhite),
           )),
     );
   }

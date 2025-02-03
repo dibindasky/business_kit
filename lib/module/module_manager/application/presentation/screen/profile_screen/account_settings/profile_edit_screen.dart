@@ -21,23 +21,25 @@ class ScreenProfileEdit extends StatelessWidget {
     final ProfileController controller = Get.find<ProfileController>();
     return Scaffold(
         body: SafeArea(
-          child: Column(
-            children: [
-             const PopupBackButton(title: 'Edit Profile',),
-              Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: SingleChildScrollView(
+      child: Column(
+        children: [
+          const PopupBackButton(
+            title: 'Edit Profile',
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: SingleChildScrollView(
               child: Column(
                 children: [
                   kHeight50,
                   Obx(() {
                     if (controller.isLoadingImage.value) {
                       return const ShimmerLoaderCircle(
-                                  radius: 75 ,
-                                  // seprator: adjustWidth(kwidth * .02),
-                                  // scrollDirection: Axis.horizontal,
-                                  itemCount: 1,
-                                );
+                        radius: 75,
+                        // seprator: adjustWidth(kwidth * .02),
+                        // scrollDirection: Axis.horizontal,
+                        itemCount: 1,
+                      );
                       // SizedBox(
                       //   height: 135.h,
                       //   width: 135.w,
@@ -49,26 +51,24 @@ class ScreenProfileEdit extends StatelessWidget {
                     } else {
                       return controller.imageChangingLoading.value
                           ? const ShimmerLoaderCircle(
-                                  radius: 80,
-                                  // seprator: adjustWidth(kwidth * .02),
-                                  // scrollDirection: Axis.horizontal,
-                                  itemCount: 1,
-                                )
+                              radius: 80,
+                              // seprator: adjustWidth(kwidth * .02),
+                              // scrollDirection: Axis.horizontal,
+                              itemCount: 1,
+                            )
                           : controller.image.value.isNotEmpty
-                              ? 
-                                ProfileImagePreview( 
-                                    isProfileScreen: false,
-                                    image: controller.image.value,
-                                    onCamPressed: () {
-                                      // controller.profileIamgePicking(context, true);
-                                    },
-                                    onGalleryPressed: () {}
-                                    // controller.profileIamgePicking(context, false),
-                                    )
-                              
+                              ? ProfileImagePreview(
+                                  isProfileScreen: false,
+                                  image: controller.image.value,
+                                  onCamPressed: () {
+                                    // controller.profileIamgePicking(context, true);
+                                  },
+                                  onGalleryPressed: () {}
+                                  // controller.profileIamgePicking(context, false),
+                                  )
                               : Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: SizedBox(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: SizedBox(
                                     width: 135.w,
                                     height: 135.h,
                                     child: Stack(children: [
@@ -83,23 +83,25 @@ class ScreenProfileEdit extends StatelessWidget {
                                                   child: FittedBox(
                                                       fit: BoxFit.scaleDown,
                                                       child: Text(
-                                                          style:
-                                                              textHeadStyle1.copyWith(
+                                                          style: textHeadStyle1
+                                                              .copyWith(
                                                                   color: kblack,
-                                                                  fontSize: 75.sp),
+                                                                  fontSize:
+                                                                      75.sp),
                                                           controller.name.value
                                                                       .length <=
                                                                   1
-                                                              ? controller.name.value
+                                                              ? controller
+                                                                  .name.value
                                                               : controller.name
-                                                                  .substring(0, 2)
+                                                                  .substring(
+                                                                      0, 2)
                                                                   .toUpperCase())))),
                                           Align(
                                               alignment: Alignment.bottomRight,
                                               child: IconButton(
                                                   onPressed: () {
                                                     showModalBottomSheet(
-                                                      
                                                       showDragHandle: true,
                                                       context: context,
                                                       backgroundColor:
@@ -129,13 +131,14 @@ class ScreenProfileEdit extends StatelessWidget {
                                       ),
                                     ]),
                                   ),
-                              );
+                                );
                     }
                   }),
                   kHeight50,
                   Obx(() {
                     return controller.isLoadingName.value
-                        ? ShimmerLoaderTile(width: double.infinity, height: 40.h)
+                        ? ShimmerLoaderTile(
+                            width: double.infinity, height: 40.h)
                         : CustomTextFormField(
                             labelText: 'Name',
                             controller: controller.userName,
@@ -148,7 +151,8 @@ class ScreenProfileEdit extends StatelessWidget {
                                     child: SizedBox(
                                         width: 50, child: LoadingAnimation()),
                                   )
-                                : controller.checkName != controller.name.value &&
+                                : controller.checkName !=
+                                            controller.name.value &&
                                         controller.name.value.isNotEmpty
                                     ? IconButton(
                                         icon: const Icon(
@@ -156,7 +160,8 @@ class ScreenProfileEdit extends StatelessWidget {
                                           color: kneon,
                                         ),
                                         onPressed: () {
-                                          controller.profileNameEditSave(context);
+                                          controller
+                                              .profileNameEditSave(context);
                                         },
                                       )
                                     : null,
@@ -168,9 +173,10 @@ class ScreenProfileEdit extends StatelessWidget {
                       key: controller.mailKey,
                       child: controller.isLoadingEmail.value
                           ? Padding(
-                            padding: const EdgeInsets.only(top: 5),
-                            child: ShimmerLoaderTile(width: double.infinity, height: 40.h),
-                          )
+                              padding: const EdgeInsets.only(top: 5),
+                              child: ShimmerLoaderTile(
+                                  width: double.infinity, height: 40.h),
+                            )
                           : CustomTextFormField(
                               inputType: TextInputType.emailAddress,
                               validate: Validate.email,
@@ -185,7 +191,8 @@ class ScreenProfileEdit extends StatelessWidget {
                                       child: SizedBox(
                                           width: 50, child: LoadingAnimation()),
                                     )
-                                  : controller.checkEmail != controller.email.value
+                                  : controller.checkEmail !=
+                                          controller.email.value
                                       ? IconButton(
                                           onPressed: () {
                                             controller.updateEmail(context);
@@ -203,9 +210,10 @@ class ScreenProfileEdit extends StatelessWidget {
                       key: controller.phoneKey,
                       child: controller.isLoadingPhone.value
                           ? Padding(
-                            padding: const EdgeInsets.only(top: 5),
-                            child: ShimmerLoaderTile(width: double.infinity, height: 40.h),
-                          )
+                              padding: const EdgeInsets.only(top: 5),
+                              child: ShimmerLoaderTile(
+                                  width: double.infinity, height: 40.h),
+                            )
                           : CustomTextFormField(
                               inputType: TextInputType.number,
                               validate: Validate.phone,
@@ -220,7 +228,8 @@ class ScreenProfileEdit extends StatelessWidget {
                                       child: SizedBox(
                                           width: 50, child: LoadingAnimation()),
                                     )
-                                  : controller.checkPhone != controller.phone.value
+                                  : controller.checkPhone !=
+                                          controller.phone.value
                                       ? IconButton(
                                           icon: const Icon(
                                             Icons.check_circle_outline,
@@ -236,10 +245,10 @@ class ScreenProfileEdit extends StatelessWidget {
                   }),
                 ],
               ),
-                    ),
-                  ),
-            ],
+            ),
           ),
-        ));
+        ],
+      ),
+    ));
   }
 }
