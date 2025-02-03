@@ -181,7 +181,7 @@ void showConnectionAcceptDialog(
                                     ),
                                   ),
                                   adjustHieght(khieght * .01),
-                                  
+
                                   // business category
                                   buildSwitch(
                                     "Business category",
@@ -204,7 +204,7 @@ void showConnectionAcceptDialog(
                                                               value));
                                     },
                                   ),
-                                  
+
                                   // product
                                   buildSwitch(
                                     "Product",
@@ -226,7 +226,7 @@ void showConnectionAcceptDialog(
                                                           product: value));
                                     },
                                   ),
-                                  
+
                                   // business achievements
                                   buildSwitch(
                                     "Business achievements",
@@ -249,7 +249,7 @@ void showConnectionAcceptDialog(
                                                               value));
                                     },
                                   ),
-                                  
+
                                   // business social medias
                                   buildSwitch(
                                     "Business social medias",
@@ -272,7 +272,7 @@ void showConnectionAcceptDialog(
                                                               value));
                                     },
                                   ),
-                                  
+
                                   // branch offices
                                   buildSwitch(
                                     "Branch offices",
@@ -316,7 +316,7 @@ void showConnectionAcceptDialog(
                                   //                         brochure: value));
                                   //   },
                                   // ),
-                                  
+
                                   // bank details
                                   buildSwitch(
                                     "Bank details",
@@ -338,7 +338,7 @@ void showConnectionAcceptDialog(
                                                           bankDetails: value));
                                     },
                                   ),
-                                  
+
                                   // business logo
                                   buildSwitch(
                                     "Business logo",
@@ -360,7 +360,7 @@ void showConnectionAcceptDialog(
                                                           businessLogo: value));
                                     },
                                   ),
-                                  
+
                                   // logo story
                                   buildSwitch(
                                     "Logo story",

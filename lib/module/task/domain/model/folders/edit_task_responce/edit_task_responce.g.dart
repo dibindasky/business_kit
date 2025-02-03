@@ -9,7 +9,6 @@ part of 'edit_task_responce.dart';
 EditTaskModel _$EditTaskModelFromJson(Map<String, dynamic> json) =>
     EditTaskModel(
       title: json['title'] as String?,
-      status: json['status'] as String?,
       description: json['description'] as String?,
       tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList(),
       taskId: json['task_id'] as String?,
@@ -20,16 +19,23 @@ EditTaskModel _$EditTaskModelFromJson(Map<String, dynamic> json) =>
       nextActionDate: (json['next_action_date'] as List<dynamic>?)
           ?.map((e) => NextActionDate.fromJson(e as Map<String, dynamic>))
           .toList(),
+      status: json['status'] as String?,
+      removedUsers: (json['removed_users'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      updatedMessage: json['updated_message'] as String?,
     );
 
 Map<String, dynamic> _$EditTaskModelToJson(EditTaskModel instance) =>
     <String, dynamic>{
-      'status':instance.status,
       'title': instance.title,
+      'status': instance.status,
       'description': instance.description,
       'tags': instance.tags,
       'task_id': instance.taskId,
       'dead_line': instance.deadLine,
       'assigned_to': instance.assignedTo,
       'next_action_date': instance.nextActionDate,
+      'removed_users': instance.removedUsers,
+      'updated_message': instance.updatedMessage,
     };

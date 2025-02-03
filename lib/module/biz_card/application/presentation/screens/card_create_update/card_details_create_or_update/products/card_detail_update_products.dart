@@ -193,11 +193,10 @@ class ProductBuilder extends StatelessWidget {
             cardController
                 .bizcardDetail.value.businessDetails!.product!.isEmpty) {
           return SizedBox(
-            height: 50.h,
-            child: const Center(
-              child: Text('No Products'),
-            )
-          );
+              height: 50.h,
+              child: const Center(
+                child: Text('No Products'),
+              ));
         }
         return GridView.builder(
           itemCount: (cardController
@@ -206,7 +205,7 @@ class ProductBuilder extends StatelessWidget {
               1,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             mainAxisSpacing: 10,
             crossAxisSpacing: 10,
@@ -214,8 +213,8 @@ class ProductBuilder extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             if (index ==
-                (cardController.bizcardDetail.value.businessDetails?.product
-                        ?.length ??
+                (cardController
+                        .bizcardDetail.value.businessDetails?.product?.length ??
                     0)) {
               return GestureDetector(
                 onTap: () {
@@ -266,8 +265,9 @@ class ProductBuilder extends StatelessWidget {
                       onTap: () {
                         showCustomConfirmationDialogue(
                           context: context,
-                          title: 'Delete Confirmation' ,
-                          description:'Are you sure you want to delete this product?' ,
+                          title: 'Delete Confirmation',
+                          description:
+                              'Are you sure you want to delete this product?',
                           buttonText: 'Delete',
                           onTap: () {
                             bussinessController.productDelete(
@@ -281,7 +281,7 @@ class ProductBuilder extends StatelessWidget {
                           color: kblack,
                           child: Padding(
                             padding: EdgeInsets.all(5),
-                            child: Icon(Icons.close, size: 12,color: kwhite),
+                            child: Icon(Icons.close, size: 12, color: kwhite),
                           ),
                         ),
                       ),

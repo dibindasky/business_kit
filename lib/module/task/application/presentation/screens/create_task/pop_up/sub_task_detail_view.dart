@@ -78,7 +78,6 @@ class SubTaskDetailView extends StatelessWidget {
             if (formattedDuration != null)
               Text(
                 textAlign: TextAlign.center,
-                
                 'Total Time Taken: $formattedDuration',
                 style: Theme.of(context).textTheme.displaySmall,
               ),

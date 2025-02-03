@@ -18,5 +18,6 @@ abstract class LevelSharingRepo {
           {required IndividualSharedFieldsQueryParamsModel queryParameter});
 
   Future<Either<Failure, SuccessResponseModel>> updateIndividualSharedFields(
-      {required IndividualSharedFieldsResponce updateIndividualSharedFields, bool sendPersonalOnly = false});
+      {required IndividualSharedFieldsResponce updateIndividualSharedFields,
+      bool sendPersonalOnly = false});
 }

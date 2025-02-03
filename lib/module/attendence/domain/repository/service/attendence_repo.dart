@@ -1,17 +1,26 @@
 import 'package:bizkit/core/model/failure/failure.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/break_request_model/break_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
 import 'package:bizkit/module/task/domain/model/success_responce/success_responce.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class AttendenceRepo {
+  /// get attedndance with date range
   Future<Either<Failure, AttendenceResponce>> getAttendence(
       {required AttendenceModel attendenceModel});
 
+  /// clock in user
   Future<Either<Failure, SuccessResponce>> clockIn(
       {required ClockInModel clockIn});
+
+  // clock out user
   Future<Either<Failure, SuccessResponce>> clockOut(
       {required ClockOutModel clockOut});
+
+  // mark unmark breaks
+  Future<Either<Failure, SuccessResponce>> markBreak(
+      {required BreakRequestModel breakRequestModel});
 }

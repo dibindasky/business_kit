@@ -120,7 +120,8 @@ class CurrentLocationCard extends StatelessWidget {
                                                     sender ? kwhite : kblack),
                                       ),
                                     ),
-                                  ),adjustWidth(5)
+                                  ),
+                                  adjustWidth(5)
                                 ],
                               ),
                               GestureDetector(

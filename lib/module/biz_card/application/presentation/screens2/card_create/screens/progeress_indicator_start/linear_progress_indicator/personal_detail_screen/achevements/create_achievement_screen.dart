@@ -232,7 +232,6 @@ class _CardScreenAchievementsCreateState
                               setState(() {
                                 personalController.achievementDate.text = date;
                               });
-                             
                             },
                             datePicker: personalController.achievementDate,
                           );

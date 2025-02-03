@@ -19,9 +19,11 @@ class ClearAllLocalDataScreen extends StatelessWidget {
       body: SafeArea(
           child: Column(
         children: [
-          const PopupBackButton(title: 'Clear Local Storage',),
+          const PopupBackButton(
+            title: 'Clear Local Storage',
+          ),
           Padding(
-            padding: const EdgeInsets.only(left: 15,right: 15),
+            padding: const EdgeInsets.only(left: 15, right: 15),
             child: Card(
               elevation: 0,
               child: Padding(
@@ -59,7 +61,7 @@ class ClearAllLocalDataScreen extends StatelessWidget {
           ),
           adjustHieght(3.h),
           Padding(
-            padding: const EdgeInsets.only(left: 15,right: 15),
+            padding: const EdgeInsets.only(left: 15, right: 15),
             child: Card(
               elevation: 0,
               child: Padding(

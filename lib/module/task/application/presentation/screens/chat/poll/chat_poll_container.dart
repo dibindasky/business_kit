@@ -103,8 +103,8 @@ class _PollContainerChatState extends State<PollContainerChat> {
   void markUnMarkAnswer(PollAnswer? answer) {
     if (!expired) {
       setState(() {
-        if(selectedOption.contains(answer?.answerId??'')){
-          selectedOption.remove(answer?.answerId??'');
+        if (selectedOption.contains(answer?.answerId ?? '')) {
+          selectedOption.remove(answer?.answerId ?? '');
           markAnswer();
           return;
         }
@@ -441,7 +441,7 @@ class _PollContainerChatState extends State<PollContainerChat> {
                                 sender ? kWidth10 : kempty,
                                 sender
                                     ? MessageReadMarker(
-                                      message: widget.message,
+                                        message: widget.message,
                                         read: message.readByAll,
                                         pending:
                                             message.messageId?.isEmpty ?? true)

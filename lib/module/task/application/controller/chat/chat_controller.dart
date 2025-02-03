@@ -566,8 +566,6 @@ class ChatController extends GetxController {
         break;
 
       case 'subtask_completion':
-        
-
       case 'delete_file':
         if (!((decodedMessage['message_exist'] as bool?) ?? true)) {
           noMessage.value = true;

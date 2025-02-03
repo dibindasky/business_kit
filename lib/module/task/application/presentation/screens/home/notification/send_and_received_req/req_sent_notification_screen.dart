@@ -49,12 +49,10 @@ class ReqSentNotificationScreen extends StatelessWidget {
           } else {}
         },
         child: Card(
-          
           elevation: 0,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
             decoration: BoxDecoration(
-              
               borderRadius: kBorderRadius15,
             ),
             child: Column(
@@ -71,19 +69,19 @@ class ReqSentNotificationScreen extends StatelessWidget {
                     Expanded(
                       child: Text(
                         title ?? '',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displayMedium
-                            ?.copyWith(
-                              fontWeight: FontWeight.w500,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.displayMedium?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     Text(
                       createdAtDateTime != null
                           // ? DateTimeFormater.timeAgo(createdAtDateTime)
-                          ? DateTimeFormater.timeAgoString(createdAtDateTime.toString(),uts: false)
+                          ? DateTimeFormater.timeAgoString(
+                              createdAtDateTime.toString(),
+                              uts: false)
                           : 'Unknown time',
                       style: Theme.of(context).textTheme.displaySmall,
                     ),
@@ -107,10 +105,9 @@ class ReqSentNotificationScreen extends StatelessWidget {
                       : 'No users assigned',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style:
-                      Theme.of(context).textTheme.displaySmall?.copyWith(
-                            fontWeight: FontWeight.w500,
-                          ),
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
                 ),
               ],
             ),

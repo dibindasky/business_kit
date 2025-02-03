@@ -10,8 +10,8 @@ Attendance _$AttendanceFromJson(Map<String, dynamic> json) => Attendance(
       id: json['_id'] as String?,
       userId: json['user_id'] as String?,
       employeeId: json['employee_id'] as String?,
-      logoutTime: json['logout_time'] as String?,
       loginTime: json['login_time'] as String?,
+      logoutTime: json['logout_time'] as String?,
       loginLocation: (json['login_location'] as List<dynamic>?)
           ?.map((e) => (e as num).toDouble())
           .toList(),
@@ -19,10 +19,10 @@ Attendance _$AttendanceFromJson(Map<String, dynamic> json) => Attendance(
           ?.map((e) => (e as num).toDouble())
           .toList(),
       date: json['date'] as String?,
-      expectedLogoutTime: json['expected_logout_time'] as String?,
       expectedLoginTime: json['expected_login_time'] as String?,
+      expectedLogoutTime: json['expected_logout_time'] as String?,
       expectedLoginLocation: (json['expected_login_location'] as List<dynamic>?)
-          ?.map((e) => e as String)
+          ?.map((e) => (e as num).toDouble())
           .toList(),
       expectedWorkMode: json['expected_work_mode'] as String?,
       isPresent: json['is_present'] as bool?,
@@ -38,10 +38,13 @@ Map<String, dynamic> _$AttendanceToJson(Attendance instance) =>
       '_id': instance.id,
       'user_id': instance.userId,
       'employee_id': instance.employeeId,
+      'logout_time': instance.logoutTime,
       'login_time': instance.loginTime,
+      'logout_location': instance.logoutLocation,
       'login_location': instance.loginLocation,
       'date': instance.date,
       'expected_login_time': instance.expectedLoginTime,
+      'expected_logout_time': instance.expectedLogoutTime,
       'expected_login_location': instance.expectedLoginLocation,
       'expected_work_mode': instance.expectedWorkMode,
       'is_present': instance.isPresent,

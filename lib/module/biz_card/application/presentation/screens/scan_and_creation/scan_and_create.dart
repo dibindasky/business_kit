@@ -62,10 +62,12 @@ class _BizCardScanAndCreateScreenState extends State<BizCardScanAndCreateScreen>
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         title: indexofButton == 0
-            ?  Text('QR Scanner',style: Theme.of(context).textTheme.displayMedium )
+            ? Text('QR Scanner',
+                style: Theme.of(context).textTheme.displayMedium)
             : indexofButton == 1
-                ?  Text('Create Receiver Card',style: Theme.of(context).textTheme.displayMedium)
-                :  Text('NFC',style: Theme.of(context).textTheme.displayMedium),
+                ? Text('Create Receiver Card',
+                    style: Theme.of(context).textTheme.displayMedium)
+                : Text('NFC', style: Theme.of(context).textTheme.displayMedium),
       ),
       body: Container(
         width: kwidth,

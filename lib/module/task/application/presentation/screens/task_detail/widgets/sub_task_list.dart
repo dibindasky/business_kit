@@ -246,7 +246,9 @@ class SubTaskTileDetailPage extends StatelessWidget {
         child: Card(
           elevation: 0,
           child: Container(
-            margin: (isSubTaskCompleted??false)? EdgeInsets.symmetric(vertical: 10.w):null,
+            margin: (isSubTaskCompleted ?? false)
+                ? EdgeInsets.symmetric(vertical: 10.w)
+                : null,
             padding: EdgeInsets.all(10.w),
             decoration: BoxDecoration(
               borderRadius: kBorderRadius10,
@@ -255,18 +257,16 @@ class SubTaskTileDetailPage extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Expanded(   
-                       child:    Text(
-                            subTaskTitle ?? ' ',
-                            style: Theme.of(context)
-                                .textTheme
-                                .displayMedium
-                                ?.copyWith(
+                    Expanded(
+                      child: Text(
+                        subTaskTitle ?? ' ',
+                        style:
+                            Theme.of(context).textTheme.displayMedium?.copyWith(
                                   color: kneonDark,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500,
                                 ),
-                          ),
+                      ),
                     ),
                     adjustWidth(20.w),
                     if (isSubTaskCompleted == true)
@@ -286,7 +286,7 @@ class SubTaskTileDetailPage extends StatelessWidget {
                       isOwned == true
                           ? Obx(
                               () => Padding(
-                                padding: const EdgeInsets.only(right:  15),
+                                padding: const EdgeInsets.only(right: 15),
                                 child: PopupMenuButton(
                                   position: PopupMenuPosition.under,
                                   enabled: internetConnectinController
@@ -375,7 +375,7 @@ class SubTaskTileDetailPage extends StatelessWidget {
                                         ),
                                       ),
                                     ];
-                                
+
                                     return items;
                                   },
                                 ),
@@ -428,7 +428,7 @@ class SubTaskTileDetailPage extends StatelessWidget {
                     kWidth20,
                     if (isSubTaskCompleted == true)
                       Padding(
-                        padding: const EdgeInsets.only(right:10),
+                        padding: const EdgeInsets.only(right: 10),
                         child: Text(
                           'Completed',
                           style: Theme.of(context)
@@ -441,7 +441,7 @@ class SubTaskTileDetailPage extends StatelessWidget {
                       Column(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.only(right: 20 ),
+                            padding: const EdgeInsets.only(right: 20),
                             child: Text(
                               'Pending',
                               style: Theme.of(context)

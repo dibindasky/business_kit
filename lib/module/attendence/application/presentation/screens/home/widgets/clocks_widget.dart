@@ -36,13 +36,14 @@ class ClocksContainerWidget extends StatelessWidget {
               imageUrl,
               width: 35,
               height: 30,
-              color:color?? kblack,
+              color: color ?? kblack,
             ),
             adjustHieght(8.h),
             Text(
               text1,
               style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    fontSize: 14.sp,color:color,
+                    fontSize: 14.sp,
+                    color: color,
                   ),
             ),
             Text(

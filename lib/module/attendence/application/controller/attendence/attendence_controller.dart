@@ -2,6 +2,7 @@ import 'package:bizkit/module/attendence/data/service/attendance/attendence_serv
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/break.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/break_request_model/break_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
@@ -10,6 +11,7 @@ import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AttendenceController extends GetxController {
@@ -26,6 +28,12 @@ class AttendenceController extends GetxController {
 
   /// location fetching loading
   RxBool locationFetchingLoading = false.obs;
+
+  /// brek out loading
+  RxBool beakOutLoading = false.obs;
+
+  /// break label text controller
+  final TextEditingController breakLabelController = TextEditingController();
 
   /// attendence response for a day
   var attendence = AttendenceResponce().obs;
@@ -44,7 +52,7 @@ class AttendenceController extends GetxController {
   }
 
   /// fetch todays attendaence for inatial view
-  Future<void> fetchTodaysAttendanceHistory() async {
+  Future<void> fetchTodaysAttendanceHistory({bool load = true}) async {
     final date = DateTimeFormater.dateTimeFormat(DateTime.now());
     fetchAttendence(
       attendenceModel: AttendenceModel(
@@ -52,6 +60,7 @@ class AttendenceController extends GetxController {
         fromDate: date,
         toDate: date,
       ),
+      load: load,
     );
   }
 
@@ -122,6 +131,7 @@ class AttendenceController extends GetxController {
     return clockedIn;
   }
 
+  /// clock out
   Future<bool> clockOut() async {
     clockOutLoading.value = true;
     bool clockout = false;
@@ -143,9 +153,10 @@ class AttendenceController extends GetxController {
     return clockout;
   }
 
+  /// fetch atedndance with the given date range
   Future<void> fetchAttendence(
-      {required AttendenceModel attendenceModel}) async {
-    attendenceLoading.value = true;
+      {required AttendenceModel attendenceModel, bool load = true}) async {
+    attendenceLoading.value = load;
 
     final result =
         await attendenceService.getAttendence(attendenceModel: attendenceModel);
@@ -159,5 +170,33 @@ class AttendenceController extends GetxController {
         attendenceLoading.value = false;
       },
     );
+  }
+
+  /// mark break out
+  Future<void> markBreakOut() async {
+    beakOutLoading.value = true;
+    final result = await attendenceService.markBreak(
+        breakRequestModel:
+            BreakRequestModel(label: breakLabelController.text.trim()));
+    result.fold((l) {
+      beakOutLoading.value = false;
+    }, (r) {
+      fetchTodaysAttendanceHistory(load: false);
+      breakLabelController.text = '';
+      beakOutLoading.value = false;
+    });
+  }
+
+  /// mark break in
+  Future<void> markBreakIn({required String id}) async {
+    beakOutLoading.value = true;
+    final result = await attendenceService.markBreak(
+        breakRequestModel: BreakRequestModel(breakId: id));
+    result.fold((l) {
+      beakOutLoading.value = false;
+    }, (r) {
+      fetchTodaysAttendanceHistory(load: false);
+      beakOutLoading.value = false;
+    });
   }
 }

@@ -34,9 +34,11 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
       body: SafeArea(
         child: Column(
           children: [
-             const PopupBackButton(title: 'Data Management',),
+            const PopupBackButton(
+              title: 'Data Management',
+            ),
             Padding(
-              padding: const EdgeInsets.only(left: 15,right: 15),
+              padding: const EdgeInsets.only(left: 15, right: 15),
               child: Column(
                 children: [
                   if (moduleController.currentModule.value == Module.card)
@@ -155,7 +157,7 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
                   //       profileController.isBizCardStorageEnabled.value = value;
                   //       profileController.saveBizCardStoragePreference();
                   //     })),
-                    
+
                   Card(
                     elevation: 0,
                     child: GestureDetector(

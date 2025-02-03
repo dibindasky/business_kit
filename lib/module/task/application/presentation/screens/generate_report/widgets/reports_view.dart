@@ -100,7 +100,11 @@ class ReportsView extends StatelessWidget {
                                       Theme.of(context).textTheme.displaySmall,
                                 ),
                                 subtitle: Text(
-                                  (controller.reportTasks[index].deadLine?.isEmpty??true)?'N/A':controller.reportTasks[index].deadLine!,
+                                  (controller.reportTasks[index].deadLine
+                                              ?.isEmpty ??
+                                          true)
+                                      ? 'N/A'
+                                      : controller.reportTasks[index].deadLine!,
                                   style: Theme.of(context)
                                       .textTheme
                                       .displaySmall

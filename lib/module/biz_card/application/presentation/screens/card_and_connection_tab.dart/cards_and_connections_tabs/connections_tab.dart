@@ -244,7 +244,7 @@ class ConnectionsTab extends StatelessWidget {
           onPressed: () {
             connectionsController.searchBizkitUsers();
             GoRouter.of(context).pushNamed(Routes.addConnection);
-            connectionsController.searchBizkitUsersController.text='';
+            connectionsController.searchBizkitUsersController.text = '';
           },
           child: const Icon(Icons.add),
         ),

@@ -135,7 +135,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                     },
                     obscureText: showPassword != 1,
                     validate: Validate.password,
-                    labelText: 'Password', 
+                    labelText: 'Password',
                     onTapOutside: () {
                       FocusScope.of(context).unfocus();
                     },
@@ -189,7 +189,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                     child: Center(
                       child: Text.rich(
                         TextSpan(
-                          text: 'Already have an account? ', 
+                          text: 'Already have an account? ',
                           style: Theme.of(context)
                               .textTheme
                               .titleMedium

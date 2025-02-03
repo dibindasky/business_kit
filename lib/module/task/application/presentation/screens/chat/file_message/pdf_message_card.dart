@@ -19,9 +19,8 @@ class PdfMessageCard extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 3.h, horizontal: 3.h),
       decoration: BoxDecoration(
           borderRadius: kBorderRadius5,
-          color: sender
-              ? kwhite.withOpacity(0.3)
-              : kGreyNormal.withOpacity(0.1)),
+          color:
+              sender ? kwhite.withOpacity(0.3) : kGreyNormal.withOpacity(0.1)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -56,8 +55,7 @@ class PdfMessageCard extends StatelessWidget {
                           // White shadow at the bottom
                           BoxShadow(
                             color: kblack.withOpacity(0.5),
-                            offset:
-                                const Offset(0, 4), // Offset to the bottom
+                            offset: const Offset(0, 4), // Offset to the bottom
                             blurRadius: 10,
                           ),
                         ],

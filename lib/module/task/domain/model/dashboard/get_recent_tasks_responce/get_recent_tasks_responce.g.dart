@@ -18,11 +18,12 @@ GetRecentTasksResponce _$GetRecentTasksResponceFromJson(
       othersToSelf: (json['others_to_self'] as List<dynamic>?)
           ?.map((e) => RecentTasks.fromJson(e as Map<String, dynamic>))
           .toList(),
-    );
+    )..localId = json['localId'] as int?;
 
 Map<String, dynamic> _$GetRecentTasksResponceToJson(
         GetRecentTasksResponce instance) =>
     <String, dynamic>{
+      'localId': instance.localId,
       'self_to_self': instance.selfToSelf,
       'self_to_others': instance.selfToOthers,
       'others_to_self': instance.othersToSelf,

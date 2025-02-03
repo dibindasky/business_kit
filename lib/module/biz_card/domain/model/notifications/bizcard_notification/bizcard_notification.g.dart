@@ -14,8 +14,8 @@ BizcardNotification _$BizcardNotificationFromJson(Map<String, dynamic> json) =>
       title: json['title'] as String?,
       message: json['message'] as String?,
       isRead: json['is_read'] as bool?,
-      createdAt: json['created_at'] as String,
-      updatedAt: json['updated_at'] as String,
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
       notificationType: json['notification_type'] as String?,
       connectionId: json['connection_id'] as String?,
     );

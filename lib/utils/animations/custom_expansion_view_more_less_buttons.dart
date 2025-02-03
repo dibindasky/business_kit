@@ -19,10 +19,12 @@ class ExpandableViewMoreViewLessContainer extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<ExpandableViewMoreViewLessContainer> createState() => _ExpandableViewMoreViewLessContainerState();
+  State<ExpandableViewMoreViewLessContainer> createState() =>
+      _ExpandableViewMoreViewLessContainerState();
 }
 
-class _ExpandableViewMoreViewLessContainerState extends State<ExpandableViewMoreViewLessContainer> {
+class _ExpandableViewMoreViewLessContainerState
+    extends State<ExpandableViewMoreViewLessContainer> {
   bool isExpanded = false;
   late GlobalKey _contentKey;
   double? contentHeight;

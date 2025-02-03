@@ -28,16 +28,33 @@ class TaskNotification {
   factory TaskNotification.fromJson(Map<String, dynamic> json) {
     return TaskNotification(
       id: json['_id'] != null && json['_id'].isNotEmpty ? json['_id'] : null,
-      userId: json['user_id'] != null && json['user_id'].isNotEmpty ? json['user_id'] : null,
-      taskId: json['task_id'] != null && json['task_id'].isNotEmpty ? json['task_id'] : null,
-      message: json['message'] != null && json['message'].isNotEmpty ? json['message'] : null,
-      createdAt: json['created_at'] != null && json['created_at'].isNotEmpty ? json['created_at'] : null,
-      updatedAt: json['updated_at'] != null && json['updated_at'].isNotEmpty ? json['updated_at'] : null,
+      userId: json['user_id'] != null && json['user_id'].isNotEmpty
+          ? json['user_id']
+          : null,
+      taskId: json['task_id'] != null && json['task_id'].isNotEmpty
+          ? json['task_id']
+          : null,
+      message: json['message'] != null && json['message'].isNotEmpty
+          ? json['message']
+          : null,
+      createdAt: json['created_at'] != null && json['created_at'].isNotEmpty
+          ? json['created_at']
+          : null,
+      updatedAt: json['updated_at'] != null && json['updated_at'].isNotEmpty
+          ? json['updated_at']
+          : null,
       isRead: json['is_read'],
-      notificationType: json['notification_type'] != null && json['notification_type'].isNotEmpty ? json['notification_type'] : null,
+      notificationType: json['notification_type'] != null &&
+              json['notification_type'].isNotEmpty
+          ? json['notification_type']
+          : null,
       isNewTask: json['is_new_task'],
-      taskTitle: json['task_title'] != null && json['task_title'].isNotEmpty ? json['task_title'] : null, // Handle task_title
-      title: json['title'] != null && json['title'].isNotEmpty ? json['title'] : null, // Handle title
+      taskTitle: json['task_title'] != null && json['task_title'].isNotEmpty
+          ? json['task_title']
+          : null, // Handle task_title
+      title: json['title'] != null && json['title'].isNotEmpty
+          ? json['title']
+          : null, // Handle title
     );
   }
 
@@ -52,7 +69,8 @@ class TaskNotification {
       if (isRead != null) 'is_read': isRead,
       if (notificationType != null) 'notification_type': notificationType,
       if (isNewTask != null) 'is_new_task': isNewTask,
-      if (taskTitle != null) 'task_title': taskTitle, // Include task_title if not null
+      if (taskTitle != null)
+        'task_title': taskTitle, // Include task_title if not null
       if (title != null) 'title': title, // Include title if not null
     };
   }

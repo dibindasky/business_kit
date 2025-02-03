@@ -35,7 +35,7 @@ class _MachoMeterScreenState extends State<MachoMeterScreen> {
       body: SafeArea(
         child: Column(
           children: [
-           PopupBackButton(),
+            PopupBackButton(),
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(

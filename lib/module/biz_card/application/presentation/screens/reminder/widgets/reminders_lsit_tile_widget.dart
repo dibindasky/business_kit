@@ -28,7 +28,7 @@ class RemindersListTile extends StatelessWidget {
       child: GestureDetector(
         onTap: () {
           reminderController.getCardRemiderHistory(
-              id: reminder.id ?? '',reminder: reminder);
+              id: reminder.id ?? '', reminder: reminder);
           GoRouter.of(context)
               .pushNamed(Routes.reminderDetail, extra: reminder);
         },
@@ -39,9 +39,11 @@ class RemindersListTile extends StatelessWidget {
           elevation: 0,
           child: Padding(
             padding: const EdgeInsets.all(20.0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       DateTimeFormater.formatTimeAMPMDate(
@@ -51,10 +53,13 @@ class RemindersListTile extends StatelessWidget {
                           .displaySmall
                           ?.copyWith(fontSize: 10),
                     ),
-                    Text(reminder.ownerName??'',style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(fontSize: 10),)
+                    Text(
+                      reminder.ownerName ?? '',
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(fontSize: 10),
+                    )
                   ],
                 ),
                 kHeight10,
@@ -67,18 +72,15 @@ class RemindersListTile extends StatelessWidget {
                         adjustWidth(10.w),
                         Text(
                           reminder.meetingLabel ?? '',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall,
+                          style: Theme.of(context).textTheme.displaySmall,
                         ),
                       ],
                     ),
                     CircleAvatar(
-                      radius: 15 ,
+                      radius: 15,
                       child: reminder.profilePicture != null
                           ? NetworkImageWithLoader(
-                              reminder.profilePicture ??
-                                  userProfileDummy,
+                              reminder.profilePicture ?? userProfileDummy,
                               radius: 50,
                             )
                           : Image.asset(userProfileDummy),

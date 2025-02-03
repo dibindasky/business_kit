@@ -61,9 +61,7 @@ class BizCardRminderNotes extends StatelessWidget {
                     (index) => Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: GestureDetector(
-                        onTap: () {
-           
-                        },
+                        onTap: () {},
                         child: Card(
                           color: Theme.of(context)
                               .colorScheme
@@ -88,7 +86,7 @@ class BizCardRminderNotes extends StatelessWidget {
                                                   .reminderDate ??
                                               ''
                                           // '0${index + 1}-0${index + 1}-2024'
-                        
+
                                           ),
                                       style: Theme.of(context)
                                           .textTheme

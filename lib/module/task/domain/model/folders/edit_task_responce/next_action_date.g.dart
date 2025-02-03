@@ -17,5 +17,5 @@ Map<String, dynamic> _$NextActionDateToJson(NextActionDate instance) =>
     <String, dynamic>{
       'date': instance.date,
       'description': instance.description,
-      'by_whom': instance.byWhom
+      'by_whom': instance.byWhom,
     };

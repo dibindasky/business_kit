@@ -215,11 +215,11 @@ class ProfileController extends GetxController {
     imageChangingLoading.value = true;
     final result = await profileService.deleteProfile();
     result.fold((failure) {
-    imageChangingLoading.value = false;
+      imageChangingLoading.value = false;
       showCustomToast(message: 'something went wrong', backgroundColor: kred);
     }, (success) {
-    imageChangingLoading.value = false;
-    image.value='';
+      imageChangingLoading.value = false;
+      image.value = '';
       showCustomToast(message: 'Successfully updated', backgroundColor: kblack);
     });
   }

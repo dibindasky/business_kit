@@ -309,7 +309,8 @@ class _CardUpdateLogoStoryDetailsState
                                     .businessDetails
                                     ?.businessLogo !=
                                 null) {
-                          businessController.deleteLogoImageFromCard(context: context);
+                          businessController.deleteLogoImageFromCard(
+                              context: context);
                           return;
                         }
                         if (businessController.logoImage.value.image == null) {

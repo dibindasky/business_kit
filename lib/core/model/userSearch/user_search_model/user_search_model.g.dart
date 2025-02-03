@@ -19,5 +19,5 @@ Map<String, dynamic> _$UserSearchModelToJson(UserSearchModel instance) =>
       'search_term': instance.searchTerm,
       'page': instance.page,
       'page_size': instance.pageSize,
-      'filter_type': instance.filterType
+      'filter_type': instance.filterType,
     };

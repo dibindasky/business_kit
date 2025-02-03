@@ -215,8 +215,7 @@ class CardController extends GetxController {
     final data = await cardRepo.getCardDetail(cardId: cardId);
     data.fold(
       (l) {
-       isLoading.value = false;
-       
+        isLoading.value = false;
       },
       (r) async {
         bizcardDetail.value = r;
@@ -263,22 +262,21 @@ class CardController extends GetxController {
   /// Set card as default
   void setDefaultCard(
       {required String cardId, required BuildContext context}) async {
-        GoRouter.of(context).pop();
+    GoRouter.of(context).pop();
     log('cardId ==> $cardId');
     isLoading.value = true;
     final data = await cardRepo.setDefaultCard(cardId: cardId);
     data.fold(
       (l) {
         isLoading.value = false;
-        showCustomToast(message: 'Failed to Set as Default'); 
+        showCustomToast(message: 'Failed to Set as Default');
       },
       (r) {
         getAllcards(true);
-         showCustomToast(message: 'Card is Set as Default'); 
+        showCustomToast(message: 'Card is Set as Default');
         // showSnackbar(context, message: 'This card set as default');
         isLoading.value = false;
-        GoRouter.of(context).pop(); 
-          
+        GoRouter.of(context).pop();
       },
     );
   }
@@ -308,7 +306,7 @@ class CardController extends GetxController {
   void deleteACard(
       {required CardDeleteModel cardDelete,
       required BuildContext context}) async {
-        GoRouter.of(context).pop(); 
+    GoRouter.of(context).pop();
     isLoading.value = true;
     final data = await cardRepo.deleteTheCard(cardDelete: cardDelete);
     data.fold(
@@ -320,7 +318,7 @@ class CardController extends GetxController {
             ? showSnackbar(context, message: 'Deleted Successfully')
             : showSnackbar(context, message: 'Restore Successfully');
         isLoading.value = false;
-        GoRouter.of(context).pop(); 
+        GoRouter.of(context).pop();
       },
     );
   }

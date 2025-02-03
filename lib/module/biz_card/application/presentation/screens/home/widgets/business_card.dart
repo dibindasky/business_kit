@@ -218,9 +218,7 @@ class BusinessCard extends StatelessWidget {
                                       backgroundColor: kred);
                                 }
                               },
-                              title: const Text(
-                                'share'
-                              ),
+                              title: const Text('share'),
                               leading: const Icon(Icons.share),
                             ),
                           ],

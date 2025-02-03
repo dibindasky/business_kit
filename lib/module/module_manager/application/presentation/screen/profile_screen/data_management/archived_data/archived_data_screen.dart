@@ -55,9 +55,11 @@ class _ArchivedCardScreenState extends State<ArchivedCardScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const PopupBackButton(title: 'Archived Cards',),
+            const PopupBackButton(
+              title: 'Archived Cards',
+            ),
             Padding(
-              padding: const EdgeInsets.only(left: 18,right: 18),
+              padding: const EdgeInsets.only(left: 18, right: 18),
               child: RefreshIndicator(
                 onRefresh: onRefresh,
                 child: GetBuilder<CardController>(
@@ -65,7 +67,8 @@ class _ArchivedCardScreenState extends State<ArchivedCardScreen> {
                     if (controller.isLoading.value) {
                       return SizedBox(
                           height: 550.h,
-                          child: const Center(child: CircularProgressIndicator()));
+                          child:
+                              const Center(child: CircularProgressIndicator()));
                     } else if (controller.archivedCards.isEmpty) {
                       return SizedBox(
                         height: 400.h,

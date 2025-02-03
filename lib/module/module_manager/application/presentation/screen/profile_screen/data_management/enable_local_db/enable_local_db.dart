@@ -17,10 +17,12 @@ class EnableLocalDbScreen extends StatelessWidget {
       body: SafeArea(
           child: Column(
         children: [
-          const PopupBackButton(title: 'Enable Local Save Option',),
+          const PopupBackButton(
+            title: 'Enable Local Save Option',
+          ),
           Obx(() => Padding(
-            padding: const EdgeInsets.only(left: 15,right: 15),
-            child: Card(
+                padding: const EdgeInsets.only(left: 15, right: 15),
+                child: Card(
                   elevation: 0,
                   child: Padding(
                     padding:
@@ -33,11 +35,11 @@ class EnableLocalDbScreen extends StatelessWidget {
                     }),
                   ),
                 ),
-          )),
+              )),
           adjustHieght(3.h),
           Obx(() => Padding(
-            padding: const EdgeInsets.only(left: 15,right: 15),
-            child: Card(
+                padding: const EdgeInsets.only(left: 15, right: 15),
+                child: Card(
                   elevation: 0,
                   child: Padding(
                     padding:
@@ -49,7 +51,7 @@ class EnableLocalDbScreen extends StatelessWidget {
                     }),
                   ),
                 ),
-          )),
+              )),
         ],
       )),
     );

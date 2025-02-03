@@ -86,8 +86,8 @@ class _ImageMessageCardState extends State<ImageMessageCard> {
                                 // Black shadow at the top
                                 BoxShadow(
                                   color: kblack.withOpacity(0.5),
-                                  offset: const Offset(
-                                      0, -4), // Offset to the top
+                                  offset:
+                                      const Offset(0, -4), // Offset to the top
                                   blurRadius: 10,
                                 ),
                                 // White shadow at the bottom

@@ -5,7 +5,6 @@ import 'package:path/path.dart' as path;
 // import 'package:image_compress/image_compress.dart';
 
 class FilePickerHelper {
-
   static Future<List<PlatformFile>> pickFilesUnder1MB() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.any,
@@ -15,7 +14,7 @@ class FilePickerHelper {
     );
 
     if (result == null) return [];
-    
+
     int len = result.files.length;
 
     final data = result.files
@@ -23,7 +22,7 @@ class FilePickerHelper {
         // .map((file) => File(file.path!))
         .toList();
 
-    if(len> data.length){
+    if (len > data.length) {
       showCustomToast(message: 'Files under 1 Mb can only be uploaded');
     }
 
@@ -44,7 +43,7 @@ class FilePickerHelper {
 
   //   for (var pickedFile in result.files) {
   //     File? compressedFile = await _compressFile(File(pickedFile.path!));
-      
+
   //     if (compressedFile != null) {
   //       validFiles.add(compressedFile);
   //     }
@@ -56,7 +55,7 @@ class FilePickerHelper {
   // // Compress file to under 1 MB
   // Future<File?> _compressFile(File file) async {
   //   final fileSizeInBytes = await file.length();
-    
+
   //   // If file is already under 1 MB, return as is
   //   if (fileSizeInBytes < 1024 * 1024) {
   //     return file;

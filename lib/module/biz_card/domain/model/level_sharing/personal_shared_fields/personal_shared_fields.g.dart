@@ -9,13 +9,13 @@ part of 'personal_shared_fields.dart';
 PersonalSharedFields _$PersonalSharedFieldsFromJson(
         Map<String, dynamic> json) =>
     PersonalSharedFields(
-      name: json['name'] as bool?,
-      email: json['email'] as bool?,
-      phone: json['phone'] as bool?,
-      personalAchievements: json['personal_achievements'] as bool?,
-      personalSocialMedia: json['personal_social_media'] as bool?,
-      dob: json['dob'] as bool?,
-      bloodGroup: json['blood_group'] as bool?,
+      name: json['name'] as bool? ?? false,
+      email: json['email'] as bool? ?? false,
+      phone: json['phone'] as bool? ?? false,
+      personalAchievements: json['personal_achievements'] as bool? ?? false,
+      personalSocialMedia: json['personal_social_media'] as bool? ?? false,
+      dob: json['dob'] as bool? ?? false,
+      bloodGroup: json['blood_group'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$PersonalSharedFieldsToJson(

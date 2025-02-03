@@ -1,6 +1,5 @@
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/outside_or_office_dialog.dart';
-import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
@@ -94,13 +93,12 @@ showClockInOrTrunOnLocationDialog({required BuildContext context}) {
                                   controller.fetchCurrentLocation();
                                 } else {
                                   await controller.clockIn().then((v) {
-                                    print('after login success -> $v');
                                     if (!v) {
-                                      print('inside -> show error dialog');
                                       showOutSideOrOfficeDialog(
                                           context: context);
+                                    } else {
+                                      GoRouter.of(context).pop();
                                     }
-                                    // GoRouter.of(context).pop();
                                   });
                                 }
                               },

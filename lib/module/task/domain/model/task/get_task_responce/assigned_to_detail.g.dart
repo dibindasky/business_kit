@@ -12,12 +12,15 @@ AssignedToDetail _$AssignedToDetailFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String?,
       isAccepted: json['is_accepted'] as String?,
       profilePicture: json['profile_picture'] as String?,
-    )..localId = json['localId'] as int?;
+      id: json['_id'] as String?,
+      localId: json['localId'] as int?,
+    );
 
 Map<String, dynamic> _$AssignedToDetailToJson(AssignedToDetail instance) =>
     <String, dynamic>{
       'localId': instance.localId,
       'user': instance.userId,
+      '_id': instance.id,
       'name': instance.name,
       'is_accepted': instance.isAccepted,
       'profile_picture': instance.profilePicture,

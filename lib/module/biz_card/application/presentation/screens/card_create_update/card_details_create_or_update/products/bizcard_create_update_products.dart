@@ -200,7 +200,8 @@ class _BizcardProductCreateUpdateScreenState
                                                                 'Delete',
                                                             title:
                                                                 'Delete Confirmation',
-                                                                description: 'You want to delete this product image ?',
+                                                            description:
+                                                                'You want to delete this product image ?',
                                                             onTap: () {
                                                               if (widget.product !=
                                                                       null &&

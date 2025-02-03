@@ -43,31 +43,31 @@ class BusinessDetialInitial {
     // return _$BusinessDetialInitialToJson(this);
     final Map<String, dynamic> json = {};
 
-    if (businessName!=null) {
+    if (businessName != null) {
       json['business_name'] = businessName;
     }
-    if (companyName!=null) {
+    if (companyName != null) {
       json['company_name'] = companyName;
     }
-    if (businessEmail!=null) {
+    if (businessEmail != null) {
       json['business_email'] = businessEmail;
     }
-    if (bussinessPhone!=null) {
+    if (bussinessPhone != null) {
       json['business_phone'] = bussinessPhone;
     }
-    if (websiteLink!=null) {
+    if (websiteLink != null) {
       json['business_website'] = websiteLink;
     }
     if (businessDetailsId != null) {
       json['business_details_id'] = businessDetailsId;
     }
-    if (companyStory!=null) { 
+    if (companyStory != null) {
       json['company_story'] = companyStory;
     }
-    if (businessCategory!=null) {
+    if (businessCategory != null) {
       json['business_category'] = businessCategory;
     }
-    if (designation!=null) {
+    if (designation != null) {
       json['designation'] = designation;
     }
 

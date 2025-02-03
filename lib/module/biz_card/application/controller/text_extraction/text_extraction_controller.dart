@@ -38,14 +38,14 @@ class CardTextExtractionController extends GetxController {
       {required TextExtractionModel textExtractionModel,
       required BuildContext context,
       required bool fromVisitingCard}) async {
-        final cardController = Get.find<CardController>();
-         cardController.nameController.clear();
-                            cardController.phoneController.clear();
-                            cardController.emailController.clear();
-                            cardController.companyNameController.clear();
-                            cardController.designationController.clear();
-                            cardController.businessCategeryController.clear();
-                             pickedImageUrl.clear();
+    final cardController = Get.find<CardController>();
+    cardController.nameController.clear();
+    cardController.phoneController.clear();
+    cardController.emailController.clear();
+    cardController.companyNameController.clear();
+    cardController.designationController.clear();
+    cardController.businessCategeryController.clear();
+    pickedImageUrl.clear();
     continueLoading.value = true;
     isLoading.value = true;
 
@@ -119,9 +119,8 @@ class CardTextExtractionController extends GetxController {
             isLoading.value = false;
             GoRouter.of(context).pushNamed(Routes.scanedDataFeilds);
           } else {
-            GoRouter.of(context)
-                .pushNamed(Routes.cardCreationDetailAdding);
-                // .pushReplacementNamed(Routes.cardCreationDetailAdding);
+            GoRouter.of(context).pushNamed(Routes.cardCreationDetailAdding);
+            // .pushReplacementNamed(Routes.cardCreationDetailAdding);
           }
         } catch (e) {
           continueLoading.value = false;

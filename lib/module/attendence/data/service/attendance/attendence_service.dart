@@ -4,13 +4,12 @@ import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
 import 'package:bizkit/core/model/failure/failure.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/break_request_model/break_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
-import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/own_pelt_and_pell_details.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
 import 'package:bizkit/module/task/domain/model/success_responce/success_responce.dart';
 import 'package:bizkit/service/api_service/api_service.dart';
-import 'package:bizkit/utils/constants/constant.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
@@ -35,10 +34,10 @@ class AttendenceService implements AttendenceRepo {
       return Right(model);
     } on DioException catch (e) {
       log('DioException getAttendence $e');
-      return Left(Failure(message: e.message ?? errorMessage));
+      return Left(Failure.fromError(e.response?.data));
     } catch (e) {
       log('catch getAttendence $e');
-      return Left(Failure(message: '$e'));
+      return Left(Failure.fromError());
     }
   }
 
@@ -54,10 +53,10 @@ class AttendenceService implements AttendenceRepo {
       return Right(SuccessResponce.fromJson(response.data));
     } on DioException catch (e) {
       log('DioException clockIn $e');
-      return Left(Failure(message: e.message ?? errorMessage));
+      return Left(Failure.fromError(e.response?.data));
     } catch (e) {
       log('catch clockIn $e');
-      return Left(Failure(message: '$e'));
+      return Left(Failure.fromError());
     }
   }
 
@@ -73,10 +72,29 @@ class AttendenceService implements AttendenceRepo {
       return Right(SuccessResponce.fromJson(response.data));
     } on DioException catch (e) {
       log('DioException clockOut $e');
-      return Left(Failure(message: e.message ?? errorMessage));
+      return Left(Failure.fromError(e.response?.data));
     } catch (e) {
       log('catch clockOut $e');
-      return Left(Failure(message: '$e'));
+      return Left(Failure.fromError());
+    }
+  }
+
+  @override
+  Future<Either<Failure, SuccessResponce>> markBreak(
+      {required BreakRequestModel breakRequestModel}) async {
+    try {
+      final response = await apiService.patch(
+        ApiEndPoints.breakOutOrIn,
+        data: breakRequestModel.toJson(),
+      );
+
+      return Right(SuccessResponce.fromJson(response.data));
+    } on DioException catch (e) {
+      log('DioException clockOut $e');
+      return Left(Failure.fromError(e.response?.data));
+    } catch (e) {
+      log('catch clockOut $e');
+      return Left(Failure.fromError());
     }
   }
 }
