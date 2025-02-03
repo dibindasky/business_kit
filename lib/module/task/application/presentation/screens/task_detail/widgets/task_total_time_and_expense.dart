@@ -186,6 +186,7 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                           : FittedBox(
                                               child: Text(
                                                 NumberFormat.currency(
+                                                        decimalDigits: 0,
                                                         locale: "en_IN",
                                                         symbol: "₹")
                                                     .format(taskController
@@ -296,6 +297,7 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                         Expanded(
                                           child: Text(
                                             NumberFormat.currency(
+                                                    decimalDigits: 0,
                                                     locale: "en_IN",
                                                     symbol: "₹")
                                                 .format(taskController
@@ -391,6 +393,8 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                                               kHeight5,
                                                               Text(
                                                                 NumberFormat.currency(
+                                                                        decimalDigits:
+                                                                            0,
                                                                         locale:
                                                                             "en_IN",
                                                                         symbol:

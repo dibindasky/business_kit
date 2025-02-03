@@ -753,6 +753,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                           builder: (context, value, child) {
                                             return Text(
                                               NumberFormat.currency(
+                                                      decimalDigits: 0,
                                                       locale: "en_IN",
                                                       symbol: "₹")
                                                   .format(value),
