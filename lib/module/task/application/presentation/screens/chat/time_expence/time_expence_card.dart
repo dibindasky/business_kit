@@ -4,7 +4,6 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/widgets
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/message_read_marker.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
 import 'package:bizkit/utils/clipper/chat_clipper.dart';
-import 'package:bizkit/utils/clipper/chat_pol_clipper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';

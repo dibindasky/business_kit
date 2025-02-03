@@ -74,7 +74,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
                                   .displayMedium
                                   ?.copyWith(
                                     fontSize: 15,
-                                    color: kneonDark,
+                                    color: kneon,
                                   ),
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
