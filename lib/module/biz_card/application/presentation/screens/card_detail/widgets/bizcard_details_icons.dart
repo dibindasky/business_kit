@@ -136,13 +136,7 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
                   .bizcardDetail.value.businessDetails!.businessPhone!.length,
               (index) => 'Business'));
         }
-        if ((cardController.bizcardDetail.value.personalDetails != null &&
-                cardController.bizcardDetail.value.personalDetails!.phone !=
-                    null) ||
-            (cardController.bizcardDetail.value.businessDetails != null &&
-                cardController
-                        .bizcardDetail.value.businessDetails!.businessPhone !=
-                    null)) {
+        if (phone.isNotEmpty) {
           showModalBottomSheet(
             context: context,
             enableDrag: true,
@@ -155,6 +149,34 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
               itemsHeading: itemsHead,
             ),
           );
+        }
+        else{
+          showDialog(
+                context: context,
+                builder: (context) => Dialog(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 20, horizontal: 20),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).scaffoldBackgroundColor),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        kHeight10,
+                        Icon(Icons.mobile_off_rounded,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                        kHeight10,
+                        Text(
+                          'There is no phone numbers',
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        kHeight10
+                      ],
+                    ),
+                  ),
+                ),
+              );
         }
 
         break;
@@ -173,7 +195,7 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
               .bizcardDetail.value.businessDetails!.businessEmail!);
           itemsHead.add('Business Email');
         }
-
+      email.isNotEmpty?
         showModalBottomSheet(
           context: context,
           enableDrag: true,
@@ -185,7 +207,32 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
             items: email,
             itemsHeading: itemsHead,
           ),
-        );
+        ):showDialog(
+                context: context,
+                builder: (context) => Dialog(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 20, horizontal: 20),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).scaffoldBackgroundColor),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        kHeight10,
+                        Icon(Icons.email_outlined,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                        kHeight10,
+                        Text(
+                          'There is no email',
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        kHeight10
+                      ],
+                    ),
+                  ),
+                ),
+              );
       case 2:
         showDialog(
           context: context,

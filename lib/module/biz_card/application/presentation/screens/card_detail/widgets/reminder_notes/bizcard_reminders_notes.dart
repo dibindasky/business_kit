@@ -1,6 +1,7 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
+import 'package:bizkit/module/biz_card/domain/model/reminder/reminders_success_responce/reminder.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
@@ -61,7 +62,36 @@ class BizCardRminderNotes extends StatelessWidget {
                     (index) => Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: GestureDetector(
-                        onTap: () {},
+                        onTap: () {
+                          final Reminder reminderData = Reminder(
+                              cardId: cardController.bizcardId.value,
+                              ownerName: cardController
+                                  .bizcardDetail.value.personalDetails?.name,
+                              profilePicture: cardController.bizcardDetail.value
+                                  .personalDetails?.images?.first??cardController.bizcardDetail.value
+                                  .businessDetails?.businessLogo,
+                              reminderId: reminderController
+                                  .historyCardReminders[index].reminderId,
+                              userId: cardController
+                                  .bizcardDetail.value.personalDetails?.id,
+                              reminderDate: reminderController
+                                  .historyCardReminders[index].reminderDate,
+                              description: reminderController
+                                  .historyCardReminders[index].description,
+                              meetingLabel: reminderController
+                                  .historyCardReminders[index].meetingLabel,
+                              occasion: reminderController.historyCardReminders[index].occasion,
+                              venue: reminderController.historyCardReminders[index].venue,
+                              id: reminderController.historyCardReminders[index].reminderId);
+                          reminderController.getCardRemiderHistory(
+                              id: reminderController
+                                      .historyCardReminders[index].reminderId ??
+                                  '',
+                              reminder: reminderData);
+                          GoRouter.of(context).pushNamed(
+                              Routes.reminderDetail,
+                              extra: reminderData);
+                        },
                         child: Card(
                           color: Theme.of(context)
                               .colorScheme

@@ -139,7 +139,7 @@ class _AddParticipentForTaskEditBottomSheetState
               if (accessController.userRole.value == 'employee')
                 Tab(
                   child: Text(
-                    'organization',
+                    'Organization',
                     style: Theme.of(context).textTheme.displaySmall,
                   ),
                 ),
