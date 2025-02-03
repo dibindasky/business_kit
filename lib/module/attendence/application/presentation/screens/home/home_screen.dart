@@ -1,8 +1,11 @@
+import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/widgets/attendence_activity_daily_list.dart';
 import 'package:bizkit/module/attendence/application/presentation/widgets/attendence_appbar.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 import 'widgets/home_middle_section.dart';
 
@@ -14,7 +17,11 @@ class AttendenceHomeScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
-          onRefresh: () async {},
+          onRefresh: () async {
+            await Get.find<PeltAndPellController>().fetchPeltAndPellDetails();
+            await Get.find<AttendenceController>()
+                .fetchTodaysAttendanceHistory();
+          },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
             child: ListView(
@@ -32,4 +39,3 @@ class AttendenceHomeScreen extends StatelessWidget {
     );
   }
 }
-

@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:bizkit/module/attendence/application/controller/home/home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -9,9 +8,7 @@ import '../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../utils/constants/constant.dart';
 import '../../../../../../../../utils/widgets/event_button.dart';
 
-showClockOutSuccessDialog(
-    {required BuildContext context,
-    required AttendenceHomeConroller attendenceHomeConroller}) {
+showClockOutSuccessDialog({required BuildContext context}) {
   return showDialog(
     context: context,
     builder: (context) {
@@ -56,7 +53,6 @@ showClockOutSuccessDialog(
                           textColr: kwhite,
                           color: const LinearGradient(colors: [kblack, kblack]),
                           onTap: () {
-                            attendenceHomeConroller.clockinOrClockout();
                             GoRouter.of(context).pop();
                           },
                           width: 300.w,

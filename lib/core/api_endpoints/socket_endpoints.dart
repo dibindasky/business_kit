@@ -20,6 +20,7 @@ class SocketEndpoints {
   // [ AWS base url for chat  ]
   // static const taskChat = 'ws://3.111.38.64/ws/task/{task_id}/';
   // static const messageCount = 'ws://3.111.38.64/ws/messages/tasks/';
+  // static const taskDetail = 'ws://3.111.38.64/ws/task_detail/{task_id}/';
   // static const bizcardNotification = 'ws://3.111.38.64/ws/messages/bizcards/';
 
   // ----------------------------------------------------------------------------
