@@ -1,5 +1,7 @@
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/activity_container_widget.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/break_in_confirmation_dialog.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/break.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
@@ -72,7 +74,6 @@ class ActivityListDayWise extends StatelessWidget {
                   final clockOut =
                       controller.attendence.value.attendance?.logoutTime !=
                           null;
-                  print(listLength);
                   if (listLength == 0) {
                     return Align(
                         alignment: Alignment.topCenter,
@@ -83,48 +84,69 @@ class ActivityListDayWise extends StatelessWidget {
                     child: ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
+                      separatorBuilder: (context, index) => kHeight5,
+                      itemCount: listLength + 1,
                       itemBuilder: (context, index) {
                         if (index >= listLength) return adjustHieght(30);
-                        return AttendenceActivityContainerWidget(
+                        Break? breakModel;
+                        bool clockouts =
+                            clockOut && (index == (listLength + 1));
+                        return Obx(() {
+                          if (!(clockouts || index == 0)) {
+                            breakModel = controller.attendence.value.attendance
+                                ?.breaks?[index - 1];
+                          }
+                          return AttendenceActivityContainerWidget(
                             color: lightColr,
                             icon: index == 0
                                 ? Icons.login
-                                : clockOut && (index == (listLength + 1))
+                                : clockouts
                                     ? Icons.logout
                                     : Icons.coffee,
                             title: index == 0
                                 ? 'Clock-In'
-                                : clockOut && (index == (listLength + 1))
+                                : clockouts
                                     ? 'Clock-Out'
-                                    : controller.attendence.value.attendance
-                                            ?.breaks?[index - 1].label ??
-                                        'break',
-                            subTitle:
-                                controller.attendence.value.attendance?.date ??
-                                    'Date',
+                                    : 'Break',
+                            subTitle: index == 0 || clockouts
+                                ? (controller
+                                        .attendence.value.attendance?.date ??
+                                    'Date')
+                                : breakModel?.label ?? 'break',
                             trailingStatus: index == 0
                                 ? 'On time'
-                                : clockOut && (index == (listLength + 1))
+                                : clockouts
                                     ? 'On time'
-                                    : controller.attendence.value.attendance
-                                            ?.breaks?[index - 1].breakInTime ??
-                                        '',
+                                    : breakModel?.breakInTime ?? '',
                             trailingTime: index == 0
                                 ? controller.attendence.value.attendance
                                         ?.loginTime ??
                                     ''
-                                : clockOut && (index == (listLength + 1))
+                                : clockouts
                                     ? controller.attendence.value.attendance
                                             ?.logoutTime ??
                                         ''
-                                    : controller.attendence.value.attendance
-                                            ?.breaks?[index - 1].breakOutTime ??
-                                        'time'
-                            //  '7 : 30',
-                            );
+                                    : breakModel?.breakOutTime ?? 'time',
+                            breaks: breakModel,
+                            // send brekInTap only while a break is active
+                            breakInTap: index == 0 ||
+                                    clockouts ||
+                                    (breakModel?.breakInTime != null)
+                                ? null
+                                : () {
+                                    showBreakInDialog(
+                                        context: context, id: breakModel?.id);
+                                  },
+                            // break loading
+                            breakLoading: (index == 0 || clockouts)
+                                ? false
+                                : (breakModel?.breakOutTime == null &&
+                                    controller.beakOutLoading.value &&
+                                    breakModel?.id ==
+                                        controller.breakInLoadingId.value),
+                          );
+                        });
                       },
-                      separatorBuilder: (context, index) => kHeight5,
-                      itemCount: listLength + 1,
                     ),
                   );
                 },

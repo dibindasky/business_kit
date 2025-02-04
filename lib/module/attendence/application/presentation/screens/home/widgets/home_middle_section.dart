@@ -4,8 +4,11 @@ import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/clocks_widget.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/break_in_confirmation_dialog.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/three_cards.dart';
+import 'package:bizkit/utils/animations/custom_count_down_widget.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -58,21 +61,54 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 // break
-                FadeIn(
-                  animate: true,
-                  child: AttendenceHSThreeCard(
-                    width: 75,
-                    height: 75,
-                    imageUrl: attendenceBreakBtn,
-                    onTap: () {
-                      showBreakDialog(context: context);
-                    },
-                  ),
-                ),
+                Obx(() {
+                  final breaks = attendanceController.isUserOnBreak();
+                  return FadeIn(
+                    animate: true,
+                    child: AttendenceHSThreeCard(
+                        loading: attendanceController.beakOutLoading.value,
+                        width: 75,
+                        height: 75,
+                        imageUrl: attendenceBreakBtn,
+                        onTap: () {
+                          if (attendanceController.isUserClockIn()) {
+                            final breaks = attendanceController.isUserOnBreak();
+                            if (breaks == null) {
+                              showBreakDialog(context: context);
+                            } else {
+                              showBreakInDialog(context: context);
+                            }
+                          }
+                        },
+                        // child: breaks != null
+                        //     ? Container(
+                        //         height: double.infinity,
+                        //         width: double.infinity,
+                        //         decoration: BoxDecoration(
+                        //             gradient: LinearGradient(
+                        //           colors: [
+                        //             kwhite,
+                        //             kwhite,
+                        //             kneonShade2.withOpacity(0.5),
+                        //             kneonShade2.withOpacity(0.5),
+                        //             kneonShade2.withOpacity(0.5)
+                        //           ],
+                        //           begin: Alignment.bottomLeft,
+                        //           end: Alignment.topRight,
+                        //         )),
+                        //         child: CustomCountDownWidget(
+                        //             startTime:
+                        //                 '${breaks.breakOutTime ?? '00:00'}:00'),
+                        //       )
+                        //     : null
+                            ),
+                  );
+                }),
                 // clock in, clock out
                 Obx(
                   () => FadeIn(
                     child: AttendenceHSThreeCard(
+                      loading: attendanceController.clockInLoading.value,
                       width: 110,
                       height: 110,
                       imageUrl: attendanceController

@@ -32,8 +32,14 @@ class AttendenceController extends GetxController {
   /// brek out loading
   RxBool beakOutLoading = false.obs;
 
+  /// break in id for loading
+  RxString breakInLoadingId = ''.obs;
+
   /// break label text controller
   final TextEditingController breakLabelController = TextEditingController();
+
+  /// brak validation form key
+  final formkey = GlobalKey<FormState>();
 
   /// attendence response for a day
   var attendence = AttendenceResponce().obs;
@@ -71,10 +77,10 @@ class AttendenceController extends GetxController {
   bool isUserClockOut() => attendence.value.attendance?.logoutTime != null;
 
   /// is user on break return break id
-  Future<Break?> isUserOnBreak() async {
+  Break? isUserOnBreak() {
     Break? breaks;
     for (var element in attendence.value.attendance?.breaks ?? <Break>[]) {
-      if (element.breakInTime != null) {
+      if (element.breakInTime == null) {
         breaks = element;
         break;
       }
@@ -121,6 +127,7 @@ class AttendenceController extends GetxController {
     result.fold(
       (failure) {
         clockInLoading.value = false;
+        // if(failure.message)
         clockedIn = false;
       },
       (success) {
@@ -173,30 +180,56 @@ class AttendenceController extends GetxController {
   }
 
   /// mark break out
-  Future<void> markBreakOut() async {
+  Future<bool?> markBreakOut(String? modeOfBreak) async {
+    bool? mark;
+    if (modeOfBreak == null) {
+      showCustomToast(message: 'Choose a break type', backgroundColor: kred);
+      return mark;
+    }
+    if (modeOfBreak == 'Other' &&
+        !(formkey.currentState?.validate() ?? false)) {
+      return mark;
+    }
     beakOutLoading.value = true;
     final result = await attendenceService.markBreak(
-        breakRequestModel:
-            BreakRequestModel(label: breakLabelController.text.trim()));
+        breakRequestModel: BreakRequestModel(
+            label: modeOfBreak == 'Other'
+                ? breakLabelController.text.trim()
+                : modeOfBreak));
     result.fold((l) {
       beakOutLoading.value = false;
+      mark = false;
+      showCustomToast(
+          message: l.message ?? 'Failed to mark break, please try again',
+          backgroundColor: kred);
     }, (r) {
+      mark = true;
       fetchTodaysAttendanceHistory(load: false);
       breakLabelController.text = '';
       beakOutLoading.value = false;
+      showCustomToast(
+          message: 'Break marked Successfully', backgroundColor: kgreen);
     });
+    return mark;
   }
 
   /// mark break in
-  Future<void> markBreakIn({required String id}) async {
+  Future<void> markBreakIn({String? id}) async {
     beakOutLoading.value = true;
+    breakInLoadingId.value = id ?? isUserOnBreak()!.id ?? '';
     final result = await attendenceService.markBreak(
-        breakRequestModel: BreakRequestModel(breakId: id));
+        breakRequestModel: BreakRequestModel(breakId: breakInLoadingId.value));
     result.fold((l) {
       beakOutLoading.value = false;
+      showCustomToast(
+          message: l.message ?? 'Failed to mark break-in, please try again',
+          backgroundColor: kred);
     }, (r) {
       fetchTodaysAttendanceHistory(load: false);
       beakOutLoading.value = false;
+      showCustomToast(
+          message: 'Break-In marked Successfully', backgroundColor: kgreen);
     });
+    breakInLoadingId.value = '';
   }
 }

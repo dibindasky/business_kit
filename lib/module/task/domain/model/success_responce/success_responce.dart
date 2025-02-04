@@ -10,7 +10,7 @@ class SuccessResponce {
   SuccessResponce({this.message, this.data});
 
   factory SuccessResponce.fromJson(Map<String, dynamic> json) {
-    return _$SuccessResponceFromJson(json);
+    return _$SuccessResponceFromJson(json)..data = json;
   }
 
   Map<String, dynamic> toJson() => _$SuccessResponceToJson(this);
