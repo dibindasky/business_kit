@@ -1,3 +1,4 @@
+import 'package:bizkit/module/attendence/application/controller/home/home_controller.dart';
 import 'package:bizkit/module/attendence/data/service/attendance/attendence_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
@@ -115,10 +116,10 @@ class AttendenceController extends GetxController {
   }
 
   /// clock in
-  Future<bool> clockIn() async {
+  Future<bool?> clockIn() async {
     clockInLoading.value = true;
 
-    bool clockedIn = false;
+    bool? clockedIn;
 
     final result = await attendenceService.clockIn(
         clockIn: ClockInModel(
@@ -127,12 +128,22 @@ class AttendenceController extends GetxController {
     result.fold(
       (failure) {
         clockInLoading.value = false;
-        // if(failure.message)
-        clockedIn = false;
+        if ((failure.message ?? '').contains('Invalid login location')) {
+          clockedIn = false;
+        }
+
+        showCustomToast(
+            message:
+                failure.message ?? 'Failed to mark Clock-In, please try again',
+            backgroundColor: kred);
       },
       (success) {
         clockInLoading.value = false;
         clockedIn = true;
+        showCustomToast(
+            message: success.message ?? 'Clock-In Successful',
+            backgroundColor: kgreen);
+        fetchTodaysAttendanceHistory();
       },
     );
     return clockedIn;
@@ -151,10 +162,15 @@ class AttendenceController extends GetxController {
       (failure) {
         clockOutLoading.value = false;
         clockout = false;
+        showCustomToast(
+            message:
+                failure.message ?? 'Failed to mark Clock-Out, please try again',
+            backgroundColor: kred);
       },
       (success) {
         clockOutLoading.value = false;
         clockout = true;
+        fetchTodaysAttendanceHistory();
       },
     );
     return clockout;
@@ -175,6 +191,23 @@ class AttendenceController extends GetxController {
       (success) {
         attendence.value = success;
         attendenceLoading.value = false;
+        // change home page buttons positions
+        final controller = Get.find<AttendenceHomeConroller>();
+        if (isUserOnBreak() != null) {
+          if (controller.alignments.first == Alignment.centerLeft) {
+            controller.alignments.value = [
+              Alignment.center,
+              Alignment.centerLeft,
+              Alignment.centerRight
+            ];
+          }
+        } else {
+          controller.alignments.value = [
+            Alignment.centerLeft,
+            Alignment.center,
+            Alignment.centerRight
+          ];
+        }
       },
     );
   }
@@ -232,4 +265,9 @@ class AttendenceController extends GetxController {
     });
     breakInLoadingId.value = '';
   }
+
+  String getWorkingHours(){
+    return '';
+  }
+
 }

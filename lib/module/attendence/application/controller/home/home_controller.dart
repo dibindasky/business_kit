@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AttendenceHomeConroller extends GetxController {
@@ -28,6 +29,20 @@ class AttendenceHomeConroller extends GetxController {
           (currentNotificationIndex.value + 1) % notifications.length;
     });
   }
+
+  void changeAlignment(int index) {
+    final align = alignments[1];
+    alignments[1] = alignments[index];
+    alignments[index] = align;
+  }
+
+  Duration animationDuration = const Duration(milliseconds: 500);
+
+  RxList<Alignment> alignments = <Alignment>[
+    Alignment.centerLeft,
+    Alignment.center,
+    Alignment.centerRight
+  ].obs;
 
   @override
   void onClose() {

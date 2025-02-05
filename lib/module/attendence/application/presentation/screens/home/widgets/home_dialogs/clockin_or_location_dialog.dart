@@ -93,7 +93,7 @@ showClockInOrTrunOnLocationDialog({required BuildContext context}) {
                                   controller.fetchCurrentLocation();
                                 } else {
                                   await controller.clockIn().then((v) {
-                                    if (!v) {
+                                    if (v != null && !v) {
                                       showOutSideOrOfficeDialog(
                                           context: context);
                                     } else {
