@@ -4,8 +4,10 @@ import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/clocks_widget.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/break_in_confirmation_dialog.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/three_cards.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -15,7 +17,6 @@ import 'package:intl/intl.dart';
 import '../../../../../../../utils/constants/colors.dart';
 import '../../../../controller/home/home_controller.dart';
 import 'home_dialogs/break_dialog.dart';
-import 'home_dialogs/clockout_success_dialog.dart';
 import 'home_dialogs/clockin_or_location_dialog.dart';
 import 'home_dialogs/cockout_location_dialoge.dart';
 
@@ -54,55 +55,81 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
             // time updation real time
             const RealTimeTimeDateUpdation(),
             adjustHieght(19.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                // break
-                FadeIn(
-                  animate: true,
-                  child: AttendenceHSThreeCard(
-                    width: 75,
-                    height: 75,
-                    imageUrl: attendenceBreakBtn,
-                    onTap: () {
-                      showBreakDialog(context: context);
-                    },
-                  ),
-                ),
-                // clock in, clock out
-                Obx(
-                  () => FadeIn(
-                    child: AttendenceHSThreeCard(
-                      width: 110,
-                      height: 110,
-                      imageUrl: attendanceController
-                                  .attendence.value.attendance?.loginTime !=
-                              null
-                          ? attendenceClockOutBtn
-                          : attendenceClockInBtn,
+            SizedBox(
+              height: 130.h,
+              child: Stack(
+                alignment: Alignment.center,
+                // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  // break
+                  Obx(() {
+                    final breaks = attendanceController.isUserOnBreak();
+                    return AttendanceMiddleThreeTile(
+                      onTap: () {
+                        if (attendanceController.isUserClockIn()) {
+                          final breaks = attendanceController.isUserOnBreak();
+                          attendanceController.beakOutLoading.value = false;
+                          if (breaks == null) {
+                            showBreakDialog(context: context);
+                          } else {
+                            showBreakInDialog(context: context);
+                          }
+                        }
+                      },
+                      label: attendanceController.isUserOnBreak() != null
+                          ? 'Break In'
+                          : 'Break Out',
+                      icon: 'asset/module/attendance/sand_clock.json',
+                      repeat: breaks != null,
+                      alignment: attendaceHomeController.alignments[0],
+                    );
+                  }),
+                  // clock in, clock out
+                  Obx(
+                    () => AttendanceMiddleThreeTile(
                       onTap: () {
                         if (!attendanceController.isUserClockIn()) {
+                          // clock in
                           showClockInOrTrunOnLocationDialog(context: context);
-                        } else if (attendanceController.isUserClockIn()) {
+                        } else if (attendanceController.isUserClockIn() &&
+                            !attendanceController.isUserClockOut()) {
+                          // clock out
                           showClockOutOrTrunOnLocationDialog(context: context);
+                        } else if (attendanceController.isUserClockIn() &&
+                            attendanceController.isUserClockOut()) {
+                          showCustomToast(
+                              message: 'Todays Attendance Completed',
+                              backgroundColor: kneonDark);
                         } else {
                           // handle next case if necessary
                         }
                       },
+                      label: attendanceController.isUserClockIn() &&
+                              attendanceController.isUserClockOut()
+                          ? ''
+                          : attendanceController.isUserClockIn()
+                              ? 'Clock Out'
+                              : !attendanceController.isUserClockOut()
+                                  ? 'Clock In'
+                                  : '',
+                      icon: attendenceClockBtn,
+                      image: true,
+                      // icon: 'asset/module/attendance/clock_in.json',
+                      repeat: true,
+                      alignment: attendaceHomeController.alignments[1],
                     ),
                   ),
-                ),
-                // early leave or login
-                FadeIn(
-                  animate: true,
-                  child: AttendenceHSThreeCard(
-                    width: 75,
-                    height: 75,
-                    imageUrl: attendenceLeaveBtn,
-                    onTap: () {},
+                  // early leave or login
+                  Obx(
+                    () => AttendanceMiddleThreeTile(
+                      onTap: () {},
+                      icon: 'asset/module/attendance/exit_lotte.json',
+                      repeat: false,
+                      alignment: attendaceHomeController.alignments[2],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             Obx(() => attendanceController.locationFetchingLoading.value
                 ? Row(
@@ -173,7 +200,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                 }),
                 ClocksContainerWidget(
                   imageUrl: countDownClockImg,
-                  text1: attendanceController.isUserClockIn()
+                  text1: !attendanceController.isUserClockIn()
                       ? '00h 00m'
                       : '09h 23m',
                   text2: 'Working Hrs',

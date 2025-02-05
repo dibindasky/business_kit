@@ -1,3 +1,4 @@
+import 'package:bizkit/module/attendence/application/controller/home/home_controller.dart';
 import 'package:bizkit/module/attendence/data/service/attendance/attendence_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
@@ -32,8 +33,14 @@ class AttendenceController extends GetxController {
   /// brek out loading
   RxBool beakOutLoading = false.obs;
 
+  /// break in id for loading
+  RxString breakInLoadingId = ''.obs;
+
   /// break label text controller
   final TextEditingController breakLabelController = TextEditingController();
+
+  /// brak validation form key
+  final formkey = GlobalKey<FormState>();
 
   /// attendence response for a day
   var attendence = AttendenceResponce().obs;
@@ -71,10 +78,10 @@ class AttendenceController extends GetxController {
   bool isUserClockOut() => attendence.value.attendance?.logoutTime != null;
 
   /// is user on break return break id
-  Future<Break?> isUserOnBreak() async {
+  Break? isUserOnBreak() {
     Break? breaks;
     for (var element in attendence.value.attendance?.breaks ?? <Break>[]) {
-      if (element.breakInTime != null) {
+      if (element.breakInTime == null) {
         breaks = element;
         break;
       }
@@ -109,10 +116,10 @@ class AttendenceController extends GetxController {
   }
 
   /// clock in
-  Future<bool> clockIn() async {
+  Future<bool?> clockIn() async {
     clockInLoading.value = true;
 
-    bool clockedIn = false;
+    bool? clockedIn;
 
     final result = await attendenceService.clockIn(
         clockIn: ClockInModel(
@@ -121,11 +128,22 @@ class AttendenceController extends GetxController {
     result.fold(
       (failure) {
         clockInLoading.value = false;
-        clockedIn = false;
+        if ((failure.message ?? '').contains('Invalid login location')) {
+          clockedIn = false;
+        }
+
+        showCustomToast(
+            message:
+                failure.message ?? 'Failed to mark Clock-In, please try again',
+            backgroundColor: kred);
       },
       (success) {
         clockInLoading.value = false;
         clockedIn = true;
+        showCustomToast(
+            message: success.message ?? 'Clock-In Successful',
+            backgroundColor: kgreen);
+        fetchTodaysAttendanceHistory();
       },
     );
     return clockedIn;
@@ -144,10 +162,15 @@ class AttendenceController extends GetxController {
       (failure) {
         clockOutLoading.value = false;
         clockout = false;
+        showCustomToast(
+            message:
+                failure.message ?? 'Failed to mark Clock-Out, please try again',
+            backgroundColor: kred);
       },
       (success) {
         clockOutLoading.value = false;
         clockout = true;
+        fetchTodaysAttendanceHistory();
       },
     );
     return clockout;
@@ -168,35 +191,83 @@ class AttendenceController extends GetxController {
       (success) {
         attendence.value = success;
         attendenceLoading.value = false;
+        // change home page buttons positions
+        final controller = Get.find<AttendenceHomeConroller>();
+        if (isUserOnBreak() != null) {
+          if (controller.alignments.first == Alignment.centerLeft) {
+            controller.alignments.value = [
+              Alignment.center,
+              Alignment.centerLeft,
+              Alignment.centerRight
+            ];
+          }
+        } else {
+          controller.alignments.value = [
+            Alignment.centerLeft,
+            Alignment.center,
+            Alignment.centerRight
+          ];
+        }
       },
     );
   }
 
   /// mark break out
-  Future<void> markBreakOut() async {
+  Future<bool?> markBreakOut(String? modeOfBreak) async {
+    bool? mark;
+    if (modeOfBreak == null) {
+      showCustomToast(message: 'Choose a break type', backgroundColor: kred);
+      return mark;
+    }
+    if (modeOfBreak == 'Other' &&
+        !(formkey.currentState?.validate() ?? false)) {
+      return mark;
+    }
     beakOutLoading.value = true;
     final result = await attendenceService.markBreak(
-        breakRequestModel:
-            BreakRequestModel(label: breakLabelController.text.trim()));
+        breakRequestModel: BreakRequestModel(
+            label: modeOfBreak == 'Other'
+                ? breakLabelController.text.trim()
+                : modeOfBreak));
     result.fold((l) {
       beakOutLoading.value = false;
+      mark = false;
+      showCustomToast(
+          message: l.message ?? 'Failed to mark break, please try again',
+          backgroundColor: kred);
     }, (r) {
+      mark = true;
       fetchTodaysAttendanceHistory(load: false);
       breakLabelController.text = '';
       beakOutLoading.value = false;
+      showCustomToast(
+          message: 'Break marked Successfully', backgroundColor: kgreen);
     });
+    return mark;
   }
 
   /// mark break in
-  Future<void> markBreakIn({required String id}) async {
+  Future<void> markBreakIn({String? id}) async {
     beakOutLoading.value = true;
+    breakInLoadingId.value = id ?? isUserOnBreak()!.id ?? '';
     final result = await attendenceService.markBreak(
-        breakRequestModel: BreakRequestModel(breakId: id));
+        breakRequestModel: BreakRequestModel(breakId: breakInLoadingId.value));
     result.fold((l) {
       beakOutLoading.value = false;
+      showCustomToast(
+          message: l.message ?? 'Failed to mark break-in, please try again',
+          backgroundColor: kred);
     }, (r) {
       fetchTodaysAttendanceHistory(load: false);
       beakOutLoading.value = false;
+      showCustomToast(
+          message: 'Break-In marked Successfully', backgroundColor: kgreen);
     });
+    breakInLoadingId.value = '';
   }
+
+  String getWorkingHours(){
+    return '';
+  }
+
 }

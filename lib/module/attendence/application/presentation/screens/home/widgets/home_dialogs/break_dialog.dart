@@ -1,7 +1,9 @@
-import 'dart:ui';
-
+import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
+import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../utils/constants/constant.dart';
@@ -16,6 +18,8 @@ class ShowBreakDialog extends StatefulWidget {
 
 class ShowBreakDialogSate extends State<ShowBreakDialog> {
   String? _selectedModeOfWork;
+  final FocusNode _focusNode = FocusNode();
+  final controller = Get.find<AttendenceController>();
 
   @override
   Widget build(BuildContext context) {
@@ -51,10 +55,8 @@ class ShowBreakDialogSate extends State<ShowBreakDialog> {
         borderRadius: BorderRadius.circular(20),
       ),
       content: SizedBox(
-        width: 320.w,
-        height: 250.h,
         child: Column(
-          mainAxisSize: MainAxisSize.max,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Stack(
               children: [
@@ -95,9 +97,9 @@ class ShowBreakDialogSate extends State<ShowBreakDialog> {
                               ),
                             ),
                             items: <String>[
-                              'Coffee break at 10:00 AM.',
-                              'Lunch break is from 1:00 PM',
-                              'Coffee break at 4:00 PM.',
+                              'Coffee break',
+                              'Lunch break',
+                              'Casual break',
                               'Other'
                             ].map<DropdownMenuItem<String>>((String value) {
                               return DropdownMenuItem<String>(
@@ -112,10 +114,14 @@ class ShowBreakDialogSate extends State<ShowBreakDialog> {
                             onChanged: (String? value) {
                               setState(() {
                                 _selectedModeOfWork = value;
-
                                 Future.delayed(
                                   const Duration(seconds: 1),
-                                  () {},
+                                  () {
+                                    if (value == 'Other') {
+                                      FocusScope.of(context)
+                                          .requestFocus(_focusNode);
+                                    }
+                                  },
                                 );
                               });
                             },
@@ -123,18 +129,39 @@ class ShowBreakDialogSate extends State<ShowBreakDialog> {
                         ),
                       ),
                     ),
-                    adjustHieght(16.h),
-                    EventButton(
-                      color: const LinearGradient(
-                        colors: [kblack, kblack],
+                    if (_selectedModeOfWork == 'Other')
+                      Form(
+                        key: controller.formkey,
+                        child: CustomTextFormField(
+                          controller: controller.breakLabelController,
+                          labelText: 'What king of break?',
+                          validate: Validate.notNull,
+                        ),
                       ),
-                      text: 'Apply',
-                      textColr: kwhite,
-                      onTap: () {
-                        Navigator.of(context).pop();
-                      },
-                      width: 300.w,
-                    ),
+                    adjustHieght(16.h),
+                    if (_selectedModeOfWork != null)
+                      Obx(() => EventButton(
+                            color: const LinearGradient(
+                              colors: [kblack, kblack],
+                            ),
+                            text: controller.beakOutLoading.value
+                                ? 'Processing...'
+                                : 'Apply',
+                            textColr: kwhite,
+                            onTap: () async {
+                              if (controller.beakOutLoading.value) return;
+                              await controller
+                                  .markBreakOut(_selectedModeOfWork)
+                                  .then((v) {
+                                if (v == null) {
+                                  return;
+                                } else if (v) {
+                                  GoRouter.of(context).pop();
+                                }
+                              });
+                            },
+                            width: 300.w,
+                          )),
                   ],
                 ),
               ],

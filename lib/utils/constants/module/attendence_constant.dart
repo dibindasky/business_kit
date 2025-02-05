@@ -15,6 +15,8 @@ const String attendenceOnboardingSecondImg =
     'asset/images/attendence onboarding/attendence_onboard 2.png';
 
 // => Home Screen
+const String attendenceClockBtn =
+    'asset/images/attendence module/home screen btns/clockIn_btns.png';
 const String attendenceClockInBtn =
     'asset/images/attendence module/home screen btns/clockIn_btn.png';
 const String attendenceBreakBtn =

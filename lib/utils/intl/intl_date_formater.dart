@@ -15,12 +15,13 @@ class DateTimeFormater {
     return utcDateTime.toIso8601String();
   }
 
+  /// will return HH:MM local from HH:MM utc
   static String? convertHHMMutcToLocal(String? utcTimeString) {
     try {
-      if (utcTimeString == null) return null;
+      if (utcTimeString?.isEmpty ?? true) return null;
 
       // Parse the UTC time string into a DateTime object
-      DateTime utcTime = DateFormat("HH:mm").parse(utcTimeString);
+      DateTime utcTime = DateFormat("HH:mm").parse(utcTimeString!);
 
       // Explicitly set the time zone to UTC
       DateTime utcTimeWithZone = DateTime.utc(
