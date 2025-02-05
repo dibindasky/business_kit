@@ -100,7 +100,17 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                     id: 'businessPhoneNumber',
                     builder: (controller) => ImageOrTextPreviewUnderWidget(
                           removeItem: (index) {
-                            businessController.deleteBusinessPhoneNumber(index);
+                            showCustomConfirmationDialogue(
+                              context: context,
+                              onTap: () {
+                                businessController
+                                    .deleteBusinessPhoneNumber(index);
+                              },
+                              buttonText: 'Delete',
+                              title: 'Delete Confirmation',
+                              description:
+                                  'Are you sure you want to delete this Business number ?',
+                            );
                           },
                           listString: businessController.businessPhoneNumbers,
                           child: AutocompleteTextField(
@@ -168,8 +178,10 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                   removeItem: (index) {
                     showCustomConfirmationDialogue(
                       context: context,
-                      title: 'Are you sure you want to delete ?',
-                      buttonText: 'Delete',
+                       buttonText: 'Delete',
+                              title: 'Delete Confirmation',
+                              description:
+                                  'Are you sure you want to delete this business achievement ?',
                       onTap: () {
                         businessController.achievementDeleting(
                             fromInner: false, index: index, context: context);
@@ -206,8 +218,10 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                     removeItem: (index) {
                       showCustomConfirmationDialogue(
                         context: context,
-                        title: 'Are you sure you want to delete ?',
-                        buttonText: 'Delete',
+                       buttonText: 'Delete',
+                              title: 'Delete Confirmation',
+                              description:
+                                  'Are you sure you want to delete this social media link ?',
                         onTap: () {
                           businessController.socialMediaDelete(
                               fromInner: false, index: index, context: context);
@@ -234,8 +248,10 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                   removeItem: (index) {
                     showCustomConfirmationDialogue(
                       context: context,
-                      title: 'Are you sure want to delete?',
                       buttonText: 'Delete',
+                              title: 'Delete Confirmation',
+                              description:
+                                  'Are you sure you want to delete this branch office ?',
                       onTap: () {
                         businessController.branchDelete(
                             frominner: false, index: index, context: context);

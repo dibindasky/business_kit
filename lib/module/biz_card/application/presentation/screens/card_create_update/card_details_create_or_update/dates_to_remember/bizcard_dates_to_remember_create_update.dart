@@ -126,7 +126,8 @@ class _BizcardDatesToRememberCreateUpdateScreenState
                     textCapitalization: TextCapitalization.sentences,
                     maxlegth: 250,
                     maxLines: 6,
-                    labelText: 'Enter Message (Max: 500 characters)',
+                    labelText: 'Enter Message',
+                    hintText:'(Max: 500 characters)', 
                     controller:
                         personalController.personalDatesToReminderMessage,
                   ),
@@ -230,8 +231,8 @@ class _BizcardDatesToRememberCreateUpdateScreenState
                                         onTap: () {
                                           showCustomConfirmationDialogue(
                                               context: context,
-                                              title:
-                                                  'Are you sure want to delete this Date to Reminder?',
+                                              description: 'Are you sure you want to delete this Date to Reminder?',
+                                              title:'Delete Confirmation',
                                               buttonText: 'Delete',
                                               onTap: () {
                                                 personalController
@@ -242,13 +243,13 @@ class _BizcardDatesToRememberCreateUpdateScreenState
                                         },
                                         child: ClipRRect(
                                           borderRadius:
-                                              BorderRadius.circular(10),
+                                              BorderRadius.circular(20),
                                           child: ColoredBox(
-                                            color: neonShade,
+                                            color: kblack,
                                             child: Padding(
                                               padding: const EdgeInsets.all(5),
                                               child:
-                                                  Icon(Icons.close, size: 12.w),
+                                                  Icon(Icons.close, size: 12.w,color: kwhite,),
                                             ),
                                           ),
                                         ),

@@ -11,7 +11,7 @@ class PopupBackButton extends StatelessWidget {
       children: [
         Padding(
           padding:
-              const EdgeInsets.only(left: 20, top: 15, bottom: 15, right: 15),
+              const EdgeInsets.only(left: 20, top: 15, bottom: 15, right: 10),
           child: InkWell(
             onTap: onTap ?? () => GoRouter.of(context).pop(),
             child: CircleAvatar(
