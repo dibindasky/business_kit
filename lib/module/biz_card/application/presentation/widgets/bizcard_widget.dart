@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:typed_data';
-
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/level_sharing/level_sharing_controller.dart';
@@ -18,8 +17,19 @@ import 'package:go_router/go_router.dart';
 import 'package:flip_card/flip_card.dart';
 import 'package:flip_card/flip_card_controller.dart';
 
-class BizcardWidget extends StatelessWidget {
-  BizcardWidget({
+class BizcardWidget extends StatefulWidget {
+  final String? personImage;
+  final String? qrScanner;
+  final String? name;
+  final String? bizcardId;
+  final String? designation;
+  final VoidCallback? onTap;
+  final double width, height;
+  final bool createCard;
+  final int? completeLevel;
+  final bool? isDefault;
+
+  const BizcardWidget({
     super.key,
     this.designation,
     this.name,
@@ -32,33 +42,44 @@ class BizcardWidget extends StatelessWidget {
     this.completeLevel,
     this.isDefault,
     this.createCard = false,
-  }) : _flipCardController = FlipCardController();
+  });
 
-  final String? personImage;
-  final String? qrScanner;
-  final String? name;
-  final String? bizcardId;
-  final String? designation;
-  final VoidCallback? onTap;
-  final double width, height;
-  final bool createCard;
-  final FlipCardController _flipCardController;
-  final int? completeLevel;
-  final bool? isDefault;
+  @override
+  State<BizcardWidget> createState() => _BizcardWidgetState();
+}
 
-  final levelSharingController = Get.find<LevelSharingController>();
-  final accessController = Get.find<AccessController>();
-  final internetConnectinController = Get.find<InternetConnectionController>();
+class _BizcardWidgetState extends State<BizcardWidget> {
+  late final FlipCardController _flipCardController;
+  late final LevelSharingController levelSharingController;
+  late final AccessController accessController;
+  late final InternetConnectionController internetConnectinController;
+  Uint8List? _decodedQrImage;
+  Image? _qrImage;
 
-  Uint8List? get decodedQrImage {
-    if (qrScanner == null || qrScanner!.isEmpty) {
-      return null; // Return null if the base64 string is invalid
-    }
-    try {
-      return base64Decode(qrScanner!); // Decode the valid base64 string
-    } catch (e) {
-      debugPrint('Invalid base64 string: $e');
-      return null;
+  @override
+  void initState() {
+    super.initState();
+    _flipCardController = FlipCardController();
+    levelSharingController = Get.find<LevelSharingController>();
+    accessController = Get.find<AccessController>();
+    internetConnectinController = Get.find<InternetConnectionController>();
+    _initializeQrImage();
+  }
+
+  void _initializeQrImage() {
+    if (widget.qrScanner != null && widget.qrScanner!.isNotEmpty) {
+      try {
+        _decodedQrImage = base64Decode(widget.qrScanner!);
+        if (_decodedQrImage != null) {
+          _qrImage = Image.memory(
+            _decodedQrImage!,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+          );
+        }
+      } catch (e) {
+        debugPrint('Invalid base64 string: $e');
+      }
     }
   }
 
@@ -78,10 +99,10 @@ class BizcardWidget extends StatelessWidget {
 
   Widget _buildFrontCard(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: widget.onTap,
       child: Container(
-        width: width,
-        height: height,
+        width: widget.width,
+        height: widget.height,
         decoration: BoxDecoration(
           borderRadius: kBorderRadius25,
           image: const DecorationImage(
@@ -109,13 +130,13 @@ class BizcardWidget extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
             Row(
-              mainAxisAlignment: isDefault == true
+              mainAxisAlignment: widget.isDefault == true
                   ? MainAxisAlignment.spaceAround
-                  : createCard == true
+                  : widget.createCard == true
                       ? MainAxisAlignment.center
                       : MainAxisAlignment.spaceAround,
               children: [
-                if (isDefault == true)
+                if (widget.isDefault == true)
                   ClipRRect(
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
                     child: SizedBox(
@@ -138,12 +159,12 @@ class BizcardWidget extends StatelessWidget {
                           )),
                     ),
                   ),
-                if (isDefault == false) kWidth10,
+                if (widget.isDefault == false) kWidth10,
                 Text(
                   'Business Card',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                createCard
+                widget.createCard
                     ? kempty
                     : GestureDetector(
                         onTap: () {
@@ -153,13 +174,13 @@ class BizcardWidget extends StatelessWidget {
                               Routes.levelSharingSettings,
                               extra: {
                                 "isCommonLevelSharing": false,
-                                "bizcardId": bizcardId,
+                                "bizcardId": widget.bizcardId,
                               },
                             );
                             levelSharingController.fetchIndividualSharedFields(
                                 queryParameter:
                                     IndividualSharedFieldsQueryParamsModel(
-                                        bizcardId: bizcardId ?? ""));
+                                        bizcardId: widget.bizcardId ?? ""));
                           } else {
                             showCustomToast(
                               message:
@@ -178,12 +199,12 @@ class BizcardWidget extends StatelessWidget {
             adjustHieght(18.h),
             Stack(
               children: [
-                if (!createCard)
+                if (!widget.createCard)
                   SizedBox(
                     width: 80.w,
                     height: 80.w,
                     child: CircularProgressIndicator(
-                      value: (completeLevel ?? 100) / 100,
+                      value: (widget.completeLevel ?? 100) / 100,
                       strokeWidth: 5,
                       backgroundColor: kdarkOffWhite,
                       valueColor: AlwaysStoppedAnimation<Color>(
@@ -196,8 +217,8 @@ class BizcardWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border:
-                        createCard ? Border.all(color: kneon, width: 2) : null,
-                    image: createCard || (personImage?.isNotEmpty ?? false)
+                        widget.createCard ? Border.all(color: kneon, width: 2) : null,
+                    image: widget.createCard || (widget.personImage?.isNotEmpty ?? false)
                         ? const DecorationImage(
                             image: AssetImage(bizcardBgImage),
                             fit: BoxFit.cover,
@@ -207,11 +228,11 @@ class BizcardWidget extends StatelessWidget {
                             fit: BoxFit.cover,
                           ),
                   ),
-                  child: createCard
+                  child: widget.createCard
                       ? const Icon(Icons.add, color: kwhite)
-                      : (personImage?.isNotEmpty ?? false)
+                      : (widget.personImage?.isNotEmpty ?? false)
                           ? NetworkImageWithLoader(
-                              personImage!,
+                              widget.personImage!,
                               radius: 100,
                               errorWidget: const Icon(
                                 Icons.person,
@@ -223,7 +244,7 @@ class BizcardWidget extends StatelessWidget {
                 ),
               ],
             ),
-            createCard
+            widget.createCard
                 ? Column(
                     children: [
                       kHeight10,
@@ -244,11 +265,11 @@ class BizcardWidget extends StatelessWidget {
                 : Column(
                     children: [
                       adjustHieght(5.h),
-                      if (completeLevel == 100)
+                      if (widget.completeLevel == 100)
                         kempty
                       else
                         Text(
-                          '${completeLevel ?? 0}%',
+                          '${widget.completeLevel ?? 0}%',
                           style: Theme.of(context)
                               .textTheme
                               .bodySmall
@@ -256,13 +277,13 @@ class BizcardWidget extends StatelessWidget {
                         ),
                       adjustHieght(2.h),
                       Text(
-                        name ?? '',
+                        widget.name ?? '',
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                       adjustHieght(4.h),
                       Text(
                         textAlign: TextAlign.center,
-                        designation ?? '',
+                        widget.designation ?? '',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       adjustHieght(10.h),
@@ -270,15 +291,11 @@ class BizcardWidget extends StatelessWidget {
                         onTap: () {
                           _flipCardController.toggleCard();
                         },
-                        child: decodedQrImage == null
+                        child: _qrImage == null
                             ? null
-                            : FadeInImage(
-                                placeholder: const AssetImage(bizcardBgImage),
+                            : SizedBox(
                                 height: 40.h,
-                                fit: BoxFit.cover,
-                                placeholderFit: BoxFit.cover,
-                                fadeInDuration: const Duration(seconds: 1),
-                                image: MemoryImage(decodedQrImage!),
+                                child: _qrImage,
                               ),
                       )
                     ],
@@ -295,8 +312,8 @@ class BizcardWidget extends StatelessWidget {
         _flipCardController.toggleCard();
       },
       child: Container(
-        width: width,
-        height: height,
+        width: widget.width,
+        height: widget.height,
         decoration: BoxDecoration(
           borderRadius: kBorderRadius25,
           color: kwhite,
@@ -316,18 +333,18 @@ class BizcardWidget extends StatelessWidget {
           ],
         ),
         child: Center(
-          child: decodedQrImage == null
+          child: _qrImage == null
               ? Text(
                   'QR Code Not Available',
                   style: Theme.of(context).textTheme.bodyMedium,
                 )
               : Container(
-                  width: width * 0.8,
-                  height: width * 0.8,
+                  width: widget.width * 0.8,
+                  height: widget.width * 0.8,
                   decoration: BoxDecoration(
                     borderRadius: kBorderRadius25,
                     image: DecorationImage(
-                      image: MemoryImage(decodedQrImage!),
+                      image: _qrImage!.image,
                       fit: BoxFit.cover,
                     ),
                   ),

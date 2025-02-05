@@ -13,6 +13,7 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/image_croper.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
+import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:flutter/material.dart';
@@ -197,8 +198,17 @@ class _CardUpdateLogoStoryDetailsState
                                           right: 5,
                                           child: GestureDetector(
                                               onTap: () {
-                                                businessController.logoImage
-                                                    .value = ImageCard();
+                                                showCustomConfirmationDialogue(
+                                                  context: context,
+                                                  buttonText: 'Delete',
+                                                  title: 'Delete Confirmation',
+                                                  description:
+                                                      'Are you sure you want to delete this logo image ?',
+                                                  onTap: () {
+                                                    businessController.logoImage
+                                                        .value = ImageCard();
+                                                  },
+                                                );
                                               },
                                               child: const CircleAvatar(
                                                 child: Icon(Icons.delete),

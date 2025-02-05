@@ -139,7 +139,7 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: widget.reactions.map((emoji) {
+                        children: [...widget.reactions.map((emoji) {
                           return InkWell(
                             onTap: () {
                               widget.onReactionSelected(emoji);
@@ -156,7 +156,11 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
                               ),
                             ),
                           );
-                        }).toList(),
+                        }).toList(),InkWell(
+                          onTap: () {
+                            
+                          },
+                          child:const Icon(Icons.add))] 
                       ),
                     ),
                   ),

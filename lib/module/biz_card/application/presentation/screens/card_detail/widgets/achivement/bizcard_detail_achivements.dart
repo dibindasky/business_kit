@@ -5,6 +5,7 @@ import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
+import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -49,29 +50,10 @@ class _BizCardDeatailAchivementsState extends State<BizCardDeatailAchivements>
     return Scaffold(
       body: SafeArea(
         child: Column(
-          children: [
-            kHeight5,
+          children: [      
             Row(
               children: [
-                kWidth20,
-                GestureDetector(
-                  onTap: () {
-                    GoRouter.of(context).pop();
-                  },
-                  child: CircleAvatar(
-                    backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                    child: Icon(
-                      Icons.arrow_back_ios_new,
-                      size: 15.sp,
-                      color: Theme.of(context).scaffoldBackgroundColor,
-                    ),
-                  ),
-                ),
-                kWidth10,
-                Expanded(
-                  child: Text('Achievements',
-                      style: Theme.of(context).textTheme.displayMedium),
-                ),
+                const Expanded(child: PopupBackButton(title:'Achievements' ,)),
                 Container(
                   padding: const EdgeInsets.only(left: 10, right: 12),
                   height: 35,
@@ -92,7 +74,6 @@ class _BizCardDeatailAchivementsState extends State<BizCardDeatailAchivements>
                 kWidth20
               ],
             ),
-            kHeight5,
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -106,7 +87,7 @@ class _BizCardDeatailAchivementsState extends State<BizCardDeatailAchivements>
 
                   return Column(
                     children: [
-                      kHeight20,
+                      kHeight10,
                       Padding(
                         padding: const EdgeInsets.all(2.0),
                         child: Container(

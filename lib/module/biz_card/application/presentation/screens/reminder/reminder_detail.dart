@@ -8,6 +8,7 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -22,34 +23,34 @@ class BizcardReminderDetailScreen extends StatelessWidget {
     final connectionsController = Get.find<ConnectionsController>();
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      GoRouter.of(context).pop(context);
-                    },
-                    child: CircleAvatar(
-                      backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 18.sp,
-                        color: Theme.of(context).colorScheme.onTertiary,
-                      ),
-                    ),
-                  ),
-                  adjustWidth(20.w),
-                  Text(
-                    reminderController.reminderDetail.value.meetingLabel ?? '',
-                    style: Theme.of(context).textTheme.displayMedium,
-                  )
-                ],
-              ),
-              adjustHieght(20.h),
-              Card(
+        child: Column(
+          children: [
+            PopupBackButton(title:reminderController.reminderDetail.value.meetingLabel ?? '',), 
+            // Row(
+            //   children: [
+            //     GestureDetector(
+            //       onTap: () {
+            //         GoRouter.of(context).pop(context);
+            //       },
+            //       child: CircleAvatar(
+            //         backgroundColor: Theme.of(context).colorScheme.onPrimary,
+            //         child: Icon(
+            //           Icons.arrow_back_ios_new,
+            //           size: 18.sp,
+            //           color: Theme.of(context).colorScheme.onTertiary,
+            //         ),
+            //       ),
+            //     ),
+            //     adjustWidth(20.w),
+            //     Text(
+            //       reminderController.reminderDetail.value.meetingLabel ?? '',
+            //       style: Theme.of(context).textTheme.displayMedium,
+            //     )
+            //   ],
+            // ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Card(
                 child: Container(
                   height: 230..h,
                   width: double.infinity,
@@ -134,8 +135,11 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                       )),
                 ),
               ),
-              adjustHieght(10.h),
-              Row(
+            ),
+            adjustHieght(10.h),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: Row(
                 children: [
                   kWidth10,
                   buildButton(
@@ -172,26 +176,20 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                           extra: {
                             'reminder': reminderController.reminderDetail.value
                           });
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) =>
-                      //         BizcardReminderCreateUpdateScreen(
-                      //             reminder:
-                      //                 reminderController.reminderDetail.value),
-                      //   ),
-                      // );
                     },
                   ),
                   kWidth10,
                 ],
               ),
-              adjustHieght(20.h),
-              Expanded(
+            ),
+            adjustHieght(10.h),
+            Expanded(
+                child: Padding(
+                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: HistoryCardsReminders(
-                      reminderController: reminderController))
-            ],
-          ),
+                      reminderController: reminderController),
+                ))
+          ],
         ),
       ),
     );
