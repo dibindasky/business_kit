@@ -224,14 +224,15 @@ class _ReceivedCardDetailScreenState extends State<ReceivedCardDetailScreen> {
                             height: khieght,
                             child: Column(
                               children: [
-                                adjustHieght(20),
+                                adjustHieght(10),
                                 Obx(() {
                                   if (visitingCardController.selfie.isEmpty) {
-                                    return const SizedBox(
+                                    return  Container(
+                                      decoration: BoxDecoration(border: Border.all(),borderRadius: BorderRadius.circular(20)),
                                         height: 200,
                                         width: double.infinity,
                                         child: Center(
-                                            child: Text('No Images Added')));
+                                            child: Text('No Received Card Images',style: Theme.of(context).textTheme.titleSmall)));
                                   }
                                   // image carosal view
                                   return SizedBox(

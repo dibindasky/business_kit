@@ -176,53 +176,60 @@ class ConnectionsTab extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.displaySmall,
                             ),
-                            trailing: SizedBox(
-                              // color: Colors.amber,
-                              width: 40,
-                              child: PopupMenuButton(
-                                enabled: internetConnectinController
-                                    .isConnectedToInternet.value,
-                                itemBuilder: (context) {
-                                  return [
-                                    PopupMenuItem(
-                                      onTap: () {
-                                        showConfirmationDialog(
-                                          title: 'Unfollow Confirmation',
-                                          context,
-                                          actionButton: 'Unfollow',
-                                          heading:
-                                              'Are you sure want to unfollow?',
-                                          onPressed: () {
-                                            connectionsController.unfollowRequest(
-                                                toUserId: connectionsController
-                                                    .connectionsSearchList[
-                                                        index]
-                                                    .toUser,
-                                                context: context,
-                                                unfollowRequest:
-                                                    UnfollowConnectionModel(
-                                                        connectionId:
-                                                            connectionsController
-                                                                .connectionsSearchList[
-                                                                    index]
-                                                                .cards!
-                                                                .first
-                                                                .connectionId));
+                            trailing: Obx(() => SizedBox(
+                                  // color: Colors.amber,
+                                  width: 40,
+                                  child: connectionsController
+                                          .unFollowLoadingList
+                                          .contains(connectionsController
+                                              .connectionsSearchList[index]
+                                              .toUser)
+                                      ? CircularProgressIndicator()
+                                      : PopupMenuButton(
+                                          enabled: internetConnectinController
+                                              .isConnectedToInternet.value,
+                                          itemBuilder: (context) {
+                                            return [
+                                              PopupMenuItem(
+                                                onTap: () {
+                                                  showConfirmationDialog(
+                                                    title:
+                                                        'Unfollow Confirmation',
+                                                    context,
+                                                    actionButton: 'Unfollow',
+                                                    heading:
+                                                        'Are you sure want to unfollow?',
+                                                    onPressed: () {
+                                                      connectionsController.unfollowRequest(
+                                                          toUserId:
+                                                              connectionsController
+                                                                  .connectionsSearchList[
+                                                                      index]
+                                                                  .toUser,
+                                                          context: context,
+                                                          unfollowRequest: UnfollowConnectionModel(
+                                                              connectionId:
+                                                                  connectionsController
+                                                                      .connectionsSearchList[
+                                                                          index]
+                                                                      .cards!
+                                                                      .first
+                                                                      .connectionId));
+                                                    },
+                                                  );
+                                                },
+                                                child: Text(
+                                                  'Unfollow',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall
+                                                      ?.copyWith(color: kred),
+                                                ),
+                                              )
+                                            ];
                                           },
-                                        );
-                                      },
-                                      child: Text(
-                                        'Unfollow',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(color: kred),
-                                      ),
-                                    )
-                                  ];
-                                },
-                              ),
-                            ),
+                                        ),
+                                )) ,
                           ),
                         );
                       },
