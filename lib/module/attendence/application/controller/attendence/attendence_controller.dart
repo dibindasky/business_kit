@@ -267,6 +267,7 @@ class AttendenceController extends GetxController {
   }
 
   String getWorkingHours(){
+    
     return '';
   }
 

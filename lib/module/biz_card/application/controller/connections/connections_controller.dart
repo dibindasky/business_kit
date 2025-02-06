@@ -64,6 +64,9 @@ class ConnectionsController extends GetxController {
   RxBool fetchMyconnectionLoadMore = false.obs;
   RxBool myConnectionsLoading = false.obs;
 
+  /// connection loading list ids
+  // RxList<String> connectionFollowUnfollowIds = [].obs;
+
   RxBool cancelConnectionRequestLoading = false.obs;
   RxBool followbackRequestLoading = false.obs;
   RxBool cardLoading = false.obs;
@@ -713,6 +716,7 @@ class ConnectionsController extends GetxController {
       },
       (success) async {
         connectionsSearchList.removeWhere((value) => value.toUser == toUserId);
+        myConnections.removeWhere((value) => value.toUser == toUserId);
         myConnectionsLoading.value = false;
         await myConnectionLocalService.deleteMyconnectionFromlocal(
             currentUserId: await SecureStorage.getUserId() ?? '',
@@ -724,10 +728,10 @@ class ConnectionsController extends GetxController {
         //   }
         // }
 
+        // ignore: use_build_context_synchronously
         showSnackbar(context,
             message: 'Unfollow successfully', backgroundColor: neonShade);
-        // fetchMyConnections(true);
-        myConnections.clear();
+        fetchMyConnections(true);
         searchConnections();
       },
     );
@@ -798,8 +802,8 @@ class ConnectionsController extends GetxController {
       cardLoading.value = true;
       reminderController.reminderHistoryCardLoading.value = true;
       reminderController.historyCardReminders.value = [];
+      cardController.bizcardDetail.value = CardDetailModel();
     }
-    cardController.bizcardDetail.value = CardDetailModel();
     final data = await connectionService.getConnectionCard(cardId: cardId);
     data.fold(
       (l) => null,
@@ -816,8 +820,10 @@ class ConnectionsController extends GetxController {
   }
 
   /// patch for connection detail filling
-  void addOrUpdateConnectionDetails(BuildContext context,
-      {required ConnectionDetail connectionDtail}) async {
+  void addOrUpdateConnectionDetails(
+    BuildContext context, {
+    required ConnectionDetail connectionDtail,
+  }) async {
     connectionDetailLoading.value = true;
     final result = await connectionService.addOrUpdateConnectionDetails(
         connectionDetail: connectionDtail);
@@ -826,6 +832,10 @@ class ConnectionsController extends GetxController {
       showSnackbar(context, message: l.message ?? errorMessage);
     }, (r) {
       final controller = Get.find<CardController>();
+      getConnectionCardDetail(
+          cardId: controller.bizcardDetail.value.bizcardId ?? "",
+          uid: controller.toUserId,
+          refresh: false);
       //  controller.bizcardDetail.value = controller.bizcardDetail.value.copyWith(selfie: r.data['image']);
       GoRouter.of(context).pop();
       GoRouter.of(context).pop();
@@ -860,16 +870,21 @@ class ConnectionsController extends GetxController {
     final result =
         await connectionService.checkConnecitonExists(userID: userID);
     result.fold((l) => loadingContact.value = '', (r) {
+      // if user call for another card while one is loading abourt the first one
+      // onluy last call will be active
+      if (loadingContact.value != userID) return;
+
+      List<ConnectionCheckResponseModel> result =
+          r.data as List<ConnectionCheckResponseModel>;
       List<ConnectionCheckResponseModel> connected = [], requested = [];
-      if (r.isNotEmpty) {
-        for (var e in r) {
+      if (result.isNotEmpty) {
+        for (var e in result) {
           if (e.connectionId != null && e.status == 'accepted') {
             connected.add(e);
           } else if (e.connectionId != null && e.status == null) {
             requested.add(e);
           }
         }
-        loadingContact.value = '';
         if (connected.isNotEmpty) {
           GoRouter.of(context).pushNamed(Routes.cardView,
               pathParameters: {'cardId': connected.first.toCard ?? ''});
@@ -877,7 +892,50 @@ class ConnectionsController extends GetxController {
           getConnectionCardDetail(
               cardId: connected.first.toCard ?? '', uid: userID);
         } else if (requested.isNotEmpty) {
-          Get.dialog(Container(
+          showDialog(
+            context: context,
+            builder: (context) => Container(
+              margin: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                  borderRadius: kBorderRadius10,
+                  border: Border.all(color: kneonShade)),
+              child:
+                  const Text('Your request is still not accepeted by the user'),
+            ),
+          );
+        }
+      } else if (r.message != null) {
+        loadingContact.value = '';
+        showDialog(
+          context: context,
+          builder: (context) => Container(
+            margin: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+                borderRadius: kBorderRadius10,
+                border: Border.all(color: kneonShade)),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('Request Connection'),
+                kHeight10,
+                EventButton(
+                    text: 'Request',
+                    onTap: () {
+                      sendConnectionRequest(
+                          connectionRequest:
+                              SendConnectionRequest(toUser: userID),
+                          context: context);
+                    })
+              ],
+            ),
+          ),
+        );
+      } else if (result.isEmpty) {
+        showDialog(
+          context: context,
+          builder: (context) => Container(
             margin: const EdgeInsets.all(10),
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
@@ -885,32 +943,8 @@ class ConnectionsController extends GetxController {
                 border: Border.all(color: kneonShade)),
             child:
                 const Text('Your request is still not accepeted by the user'),
-          ));
-        }
-      } else {
-        loadingContact.value = '';
-        Get.dialog(Container(
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-              borderRadius: kBorderRadius10,
-              border: Border.all(color: kneonShade)),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('Request Connection'),
-              kHeight10,
-              EventButton(
-                  text: 'Request',
-                  onTap: () {
-                    sendConnectionRequest(
-                        connectionRequest:
-                            SendConnectionRequest(toUser: userID),
-                        context: context);
-                  })
-            ],
           ),
-        ));
+        );
       }
       loadingContact.value = '';
     });
@@ -933,10 +967,10 @@ class ConnectionsController extends GetxController {
   /// get shared card list
   void getSharedCardList({bool isRefresh = false}) async {
     if (!isRefresh && sharedCards.isNotEmpty) {
-      filteredSharedCards.assignAll(sharedCards);
-      return;
+      filteredSharedCards.value = sharedCards;
+    } else {
+      sharedCardLoading.value = true;
     }
-    sharedCardLoading.value = true;
     final result = await connectionService.getMySharedCards();
     result.fold((l) {
       filteredSharedCards.value = [];
@@ -964,6 +998,10 @@ class ConnectionsController extends GetxController {
       sharedCardLoadingId.value = '';
       showSnackbar(context,
           message: 'Succesfully ${accept ? 'accepted' : 'rejected'} request');
+      if (accept) {
+        Get.find<ConnectionsController>().searchConnections();
+        Get.find<ConnectionsController>().fetchMyConnections(false);
+      }
     });
   }
 }

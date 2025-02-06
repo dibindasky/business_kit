@@ -66,7 +66,8 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                     final breaks = attendanceController.isUserOnBreak();
                     return AttendanceMiddleThreeTile(
                       onTap: () {
-                        if (attendanceController.isUserClockIn()) {
+                        if (attendanceController.isUserClockIn() &&
+                            !attendanceController.isUserClockOut()) {
                           final breaks = attendanceController.isUserOnBreak();
                           attendanceController.beakOutLoading.value = false;
                           if (breaks == null) {
@@ -74,6 +75,12 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                           } else {
                             showBreakInDialog(context: context);
                           }
+                        } else {
+                          showCustomToast(
+                              message: attendanceController.isUserClockOut()
+                                  ? 'Day Finished'
+                                  : 'Clock-In fist',
+                              backgroundColor: kneonDark);
                         }
                       },
                       label: attendanceController.isUserOnBreak() != null
@@ -98,7 +105,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                         } else if (attendanceController.isUserClockIn() &&
                             attendanceController.isUserClockOut()) {
                           showCustomToast(
-                              message: 'Todays Attendance Completed',
+                              message: 'Day Finished',
                               backgroundColor: kneonDark);
                         } else {
                           // handle next case if necessary
@@ -106,7 +113,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                       },
                       label: attendanceController.isUserClockIn() &&
                               attendanceController.isUserClockOut()
-                          ? ''
+                          ? 'Day Finished'
                           : attendanceController.isUserClockIn()
                               ? 'Clock Out'
                               : !attendanceController.isUserClockOut()

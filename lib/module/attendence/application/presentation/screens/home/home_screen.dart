@@ -29,9 +29,9 @@ class AttendenceHomeScreen extends StatelessWidget {
               children: [
                 const AttendenceAppBar(),
                 adjustHieght(18.h),
-                IconButton(onPressed: (){
-                  Navigator.of(context).push(MaterialPageRoute(builder: (context)=>ClockTimeDynamic())); 
-                }, icon: Icon(Icons.abc)),
+                // IconButton(onPressed: (){
+                //   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>ClockTimeDynamic())); 
+                // }, icon: Icon(Icons.abc)),
                 const AttendenceHomeMiddleSection(),
                 adjustHieght(29.h),
                 const ActivityListDayWise()

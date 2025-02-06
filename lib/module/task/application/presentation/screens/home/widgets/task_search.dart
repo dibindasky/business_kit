@@ -61,6 +61,7 @@ class TaskSearchScreen extends StatelessWidget {
                 tag: 'taskSearch',
                 child: TaskTextField(
                   showBorder: true,
+                  autofocus: true,
                   controller: taskController.taskSearchController,
                   fillColor: knill,
                   onChanged: (value) {
