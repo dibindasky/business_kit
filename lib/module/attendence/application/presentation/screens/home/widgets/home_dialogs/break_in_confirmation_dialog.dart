@@ -80,7 +80,9 @@ class ShowBreakInDialogSate extends State<ShowBreakInDialog> {
                           textColr: kwhite,
                           onTap: () async {
                             if (controller.beakOutLoading.value) return;
-                            await controller.markBreakIn(id: widget.id).then((v){
+                            await controller
+                                .markBreakIn(id: widget.id)
+                                .then((v) {
                               GoRouter.of(context).pop();
                             });
                           },

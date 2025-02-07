@@ -26,11 +26,12 @@ class BizcardDetailBankingAndPersonalDetail extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-               PopupBackButton(title: isFromBankScreen ? 'Bank Details' : 'Personal Details',),
+              PopupBackButton(
+                title: isFromBankScreen ? 'Bank Details' : 'Personal Details',
+              ),
               Padding(
-                 padding: const EdgeInsets.symmetric(horizontal: 15),
+                padding: const EdgeInsets.symmetric(horizontal: 15),
                 child: Column(children: [
-                
                   /// Old widget for the CutomBackButton
                   // Row(
                   //   children: [
@@ -53,7 +54,7 @@ class BizcardDetailBankingAndPersonalDetail extends StatelessWidget {
                   //         style: Theme.of(context).textTheme.displayMedium)
                   //   ],
                   // ),
-                 
+
                   ...!isFromBankScreen
                       ? [
                           GetBuilder<CardController>(builder: (context) {
@@ -104,8 +105,9 @@ class BizcardDetailBankingAndPersonalDetail extends StatelessWidget {
                                 children: [
                                   Image.asset(emptyNodata2, height: 400.h),
                                   Text('Personal details empty',
-                                      style:
-                                          Theme.of(context).textTheme.displaySmall)
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall)
                                 ],
                               );
                             }
@@ -136,7 +138,8 @@ class BizcardDetailBankingAndPersonalDetail extends StatelessWidget {
                               return kempty;
                             }
                             return CardBankingPersonalTiles(
-                                first: 'IFSC', second: bankDetails?.ifscCode ?? '');
+                                first: 'IFSC',
+                                second: bankDetails?.ifscCode ?? '');
                           }),
                           GetBuilder<CardController>(builder: (contet) {
                             if (bankDetails?.upi == null) {
@@ -166,8 +169,9 @@ class BizcardDetailBankingAndPersonalDetail extends StatelessWidget {
                                 children: [
                                   Image.asset(emptyNodata2, height: 400.h),
                                   Text('Banking details empty',
-                                      style:
-                                          Theme.of(context).textTheme.displaySmall)
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall)
                                 ],
                               );
                             }

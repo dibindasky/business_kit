@@ -262,16 +262,16 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                             listString: personalController.personalPhoneNumbers,
                             removeItem: (index) {
                               showCustomConfirmationDialogue(
-                                  context: context,
-                                  
-                                  onTap: () {
-                                    personalController
-                                        .deletePersonalPhoneNumber(index);
-                                  },
-                                  buttonText: 'Delete',
-                                  title: 'Delete Confirmation',
-                                  description:
-                                      'Are you sure you want to delete this phone number ?',);
+                                context: context,
+                                onTap: () {
+                                  personalController
+                                      .deletePersonalPhoneNumber(index);
+                                },
+                                buttonText: 'Delete',
+                                title: 'Delete Confirmation',
+                                description:
+                                    'Are you sure you want to delete this phone number ?',
+                              );
                             },
                             child: AutocompleteTextField(
                               validate: Validate.phone,
@@ -422,9 +422,9 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       showCustomConfirmationDialogue(
                           context: context,
                           buttonText: 'Delete',
-                                  title: 'Delete Confirmation',
-                                  description:
-                                      'Are you sure you want to delete personal achievement ?',
+                          title: 'Delete Confirmation',
+                          description:
+                              'Are you sure you want to delete personal achievement ?',
                           onTap: () {
                             PersonalAchieventDeletionModel
                                 personalAchievementDeletion =
@@ -479,9 +479,9 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                         showCustomConfirmationDialogue(
                             context: context,
                             buttonText: 'Delete',
-                                  title: 'Delete Confirmation',
-                                  description:
-                                      'Are you sure you want to delete this social media link ?',
+                            title: 'Delete Confirmation',
+                            description:
+                                'Are you sure you want to delete this social media link ?',
                             onTap: () {
                               Get.find<PersonalDetailsController>()
                                   .personalSocialMediaDelete(index,
@@ -511,9 +511,9 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       showCustomConfirmationDialogue(
                           context: context,
                           buttonText: 'Delete',
-                                  title: 'Delete Confirmation',
-                                  description:
-                                      'Are you sure you want to delete this date?',
+                          title: 'Delete Confirmation',
+                          description:
+                              'Are you sure you want to delete this date?',
                           onTap: () {
                             personalController.personalDatesToReminderDelete(
                                 fromInner: false, index, context: context);

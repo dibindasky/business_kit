@@ -9,12 +9,16 @@ class ContainerTextFieldDummy extends StatelessWidget {
       required this.text,
       this.suffixIcon,
       this.onTap,
+      this.backgroundColor,
+      this.iconColor,
       this.borderColor});
 
   final String text;
   final IconData? suffixIcon;
   final VoidCallback? onTap;
   final Color? borderColor;
+  final Color? iconColor;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +26,7 @@ class ContainerTextFieldDummy extends StatelessWidget {
       onTap: onTap,
       child: Card(
         elevation: 0,
+        color: backgroundColor,
         child: Container(
           padding: EdgeInsets.only(left: 10.w, right: 12.w),
           height: 40.h,
@@ -44,7 +49,7 @@ class ContainerTextFieldDummy extends StatelessWidget {
               suffixIcon != null
                   ? Icon(
                       suffixIcon!,
-                      // color: kneon,
+                      color: iconColor,
                     )
                   : kempty,
             ],

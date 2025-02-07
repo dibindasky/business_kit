@@ -4,6 +4,7 @@ import 'package:bizkit/module/attendence/domain/model/attendence/attendence_resp
 import 'package:bizkit/module/attendence/domain/model/attendence/break_request_model/break_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/early_late_log_request/early_late_log_request.dart';
 import 'package:bizkit/module/task/domain/model/success_responce/success_responce.dart';
 import 'package:dartz/dartz.dart';
 
@@ -23,4 +24,8 @@ abstract class AttendenceRepo {
   // mark unmark breaks
   Future<Either<Failure, SuccessResponce>> markBreak(
       {required BreakRequestModel breakRequestModel});
+
+  // request early or late login request
+  Future<Either<Failure, SuccessResponce>> earlyLateLogRequest(
+      {required EarlyLateLogRequest earlyLateLog});
 }

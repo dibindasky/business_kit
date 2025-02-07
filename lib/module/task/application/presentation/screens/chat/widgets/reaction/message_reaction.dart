@@ -137,9 +137,8 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(25),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [...widget.reactions.map((emoji) {
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        ...widget.reactions.map((emoji) {
                           return InkWell(
                             onTap: () {
                               widget.onReactionSelected(emoji);
@@ -156,12 +155,9 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
                               ),
                             ),
                           );
-                        }).toList(),InkWell(
-                          onTap: () {
-                            
-                          },
-                          child:const Icon(Icons.add))] 
-                      ),
+                        }).toList(),
+                        InkWell(onTap: () {}, child: const Icon(Icons.add))
+                      ]),
                     ),
                   ),
                 ),

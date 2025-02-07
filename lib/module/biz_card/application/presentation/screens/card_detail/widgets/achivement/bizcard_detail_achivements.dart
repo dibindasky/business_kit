@@ -50,10 +50,13 @@ class _BizCardDeatailAchivementsState extends State<BizCardDeatailAchivements>
     return Scaffold(
       body: SafeArea(
         child: Column(
-          children: [      
+          children: [
             Row(
               children: [
-                const Expanded(child: PopupBackButton(title:'Achievements' ,)),
+                const Expanded(
+                    child: PopupBackButton(
+                  title: 'Achievements',
+                )),
                 Container(
                   padding: const EdgeInsets.only(left: 10, right: 12),
                   height: 35,

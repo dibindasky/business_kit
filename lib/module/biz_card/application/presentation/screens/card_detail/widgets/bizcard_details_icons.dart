@@ -149,34 +149,33 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
               itemsHeading: itemsHead,
             ),
           );
-        }
-        else{
+        } else {
           showDialog(
-                context: context,
-                builder: (context) => Dialog(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 20, horizontal: 20),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: Theme.of(context).scaffoldBackgroundColor),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        kHeight10,
-                        Icon(Icons.mobile_off_rounded,
-                            color: Theme.of(context).colorScheme.onPrimary),
-                        kHeight10,
-                        Text(
-                          'There is no phone numbers',
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ),
-                        kHeight10
-                      ],
+            context: context,
+            builder: (context) => Dialog(
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Theme.of(context).scaffoldBackgroundColor),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    kHeight10,
+                    Icon(Icons.mobile_off_rounded,
+                        color: Theme.of(context).colorScheme.onPrimary),
+                    kHeight10,
+                    Text(
+                      'There is no phone numbers',
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
-                  ),
+                    kHeight10
+                  ],
                 ),
-              );
+              ),
+            ),
+          );
         }
 
         break;
@@ -195,19 +194,20 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
               .bizcardDetail.value.businessDetails!.businessEmail!);
           itemsHead.add('Business Email');
         }
-      email.isNotEmpty?
-        showModalBottomSheet(
-          context: context,
-          enableDrag: true,
-          isDismissible: true,
-          showDragHandle: true,
-          builder: (context) => PreviewScreenRowIconsModelSheet(
-            fromPreview: false,
-            image: gifPhone,
-            items: email,
-            itemsHeading: itemsHead,
-          ),
-        ):showDialog(
+        email.isNotEmpty
+            ? showModalBottomSheet(
+                context: context,
+                enableDrag: true,
+                isDismissible: true,
+                showDragHandle: true,
+                builder: (context) => PreviewScreenRowIconsModelSheet(
+                  fromPreview: false,
+                  image: gifPhone,
+                  items: email,
+                  itemsHeading: itemsHead,
+                ),
+              )
+            : showDialog(
                 context: context,
                 builder: (context) => Dialog(
                   child: Container(

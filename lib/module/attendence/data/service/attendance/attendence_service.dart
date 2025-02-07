@@ -7,6 +7,7 @@ import 'package:bizkit/module/attendence/domain/model/attendence/attendence_resp
 import 'package:bizkit/module/attendence/domain/model/attendence/break_request_model/break_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/early_late_log_request/early_late_log_request.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
 import 'package:bizkit/module/task/domain/model/success_responce/success_responce.dart';
 import 'package:bizkit/service/api_service/api_service.dart';
@@ -97,4 +98,25 @@ class AttendenceService implements AttendenceRepo {
       return Left(Failure.fromError());
     }
   }
+
+  @override
+  Future<Either<Failure, SuccessResponce>> earlyLateLogRequest(
+      {required EarlyLateLogRequest earlyLateLog}) async {
+    try {
+      final response = await apiService.post(
+        ApiEndPoints.breakOutOrIn,
+        data: earlyLateLog.toJson(),
+      );
+
+      return Right(SuccessResponce.fromJson(response.data));
+    } on DioException catch (e) {
+      log('DioException clockOut $e');
+      return Left(Failure.fromError(e.response?.data));
+    } catch (e) {
+      log('catch clockOut $e');
+      return Left(Failure.fromError());
+    }
+  }
+
+  // TODO:: get early or late login or logout requests
 }

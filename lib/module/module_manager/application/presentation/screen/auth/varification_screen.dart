@@ -14,13 +14,15 @@ class VarificationScreen extends StatefulWidget {
   State<VarificationScreen> createState() => _VarificationScreenState();
 }
 
-class _VarificationScreenState extends State<VarificationScreen> with SingleTickerProviderStateMixin {
+class _VarificationScreenState extends State<VarificationScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
   void navigateToNextScreen() {
-    if (!_controller.isCompleted) {  // Check if animation hasn't completed yet
-      _controller.stop();  // Stop the animation
+    if (!_controller.isCompleted) {
+      // Check if animation hasn't completed yet
+      _controller.stop(); // Stop the animation
       final authController = Get.find<AuthenticationController>();
       authController.chooseModule(context);
       showCustomToast(
@@ -34,7 +36,7 @@ class _VarificationScreenState extends State<VarificationScreen> with SingleTick
   @override
   void initState() {
     super.initState();
-    
+
     _controller = AnimationController(
       duration: const Duration(seconds: 4),
       vsync: this,
@@ -43,17 +45,18 @@ class _VarificationScreenState extends State<VarificationScreen> with SingleTick
     _animation = Tween<double>(begin: 0, end: 1).animate(CurvedAnimation(
       parent: _controller,
       curve: Curves.linear,
-    ))..addStatusListener((status) {
-      if (status == AnimationStatus.completed) {
-        final authController = Get.find<AuthenticationController>();
-        authController.chooseModule(context);
-        showCustomToast(
-          message: widget.islogin
-              ? 'User Logged In Successfully'
-              : 'User Registered Successfully',
-        );
-      }
-    });
+    ))
+      ..addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          final authController = Get.find<AuthenticationController>();
+          authController.chooseModule(context);
+          showCustomToast(
+            message: widget.islogin
+                ? 'User Logged In Successfully'
+                : 'User Registered Successfully',
+          );
+        }
+      });
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _controller.forward();
@@ -98,29 +101,28 @@ class _VarificationScreenState extends State<VarificationScreen> with SingleTick
       child: Column(
         children: [
           Expanded(
-            child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SizedBox(
-                      height: 200,
-                      width: 200,
-                      child: Image.asset(
-                          'asset/module/module_manager/Layer 1 2.png')),
-                  kHeight30,
-                  Text(
-                    'Verification complete',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(fontSize: 23),
-                  ),
-                  kHeight10,
-                  Text('Your Phone number has been verified',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(fontSize: 12)),
-                ]),
+            child:
+                Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              SizedBox(
+                  height: 200,
+                  width: 200,
+                  child:
+                      Image.asset('asset/module/module_manager/Layer 1 2.png')),
+              kHeight30,
+              Text(
+                'Verification complete',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(fontSize: 23),
+              ),
+              kHeight10,
+              Text('Your Phone number has been verified',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(fontSize: 12)),
+            ]),
           ),
           Padding(
             padding: const EdgeInsets.all(20),
@@ -155,9 +157,9 @@ class _VarificationScreenState extends State<VarificationScreen> with SingleTick
                       children: [
                         Container(
                           height: 50,
-                          width: MediaQuery.of(context).size.width * _animation.value,
+                          width: MediaQuery.of(context).size.width *
+                              _animation.value,
                           decoration: BoxDecoration(
-                            
                             borderRadius: BorderRadius.circular(30),
                             color: kneon,
                           ),
@@ -165,9 +167,14 @@ class _VarificationScreenState extends State<VarificationScreen> with SingleTick
                         Center(
                           child: Text(
                             'Continue (${(4 * (1 - _animation.value)).toStringAsFixed(0)}s)',
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              color: _animation.value > 0.5 ? Colors.black : Colors.black,
-                            ),
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  color: _animation.value > 0.5
+                                      ? Colors.black
+                                      : Colors.black,
+                                ),
                           ),
                         ),
                       ],
@@ -182,4 +189,4 @@ class _VarificationScreenState extends State<VarificationScreen> with SingleTick
       ),
     ));
   }
-} 
+}
