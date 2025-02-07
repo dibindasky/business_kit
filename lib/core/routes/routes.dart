@@ -110,7 +110,6 @@ class Routes {
   static const String attendenceNavbar = '/attendence_navbar';
   static const String attendenceHome = '/attendence_home';
   static const String attendenceOnboaring = '/attendence_onboaring';
-  static const String attendencNotification = '/attendenc_notification';
   static const String attendenceTimeSheet = '/attendence_timesheet';
   static const String attendenceSelection = '/attendence_selection';
   static const String attendenceLeaves = '/attendence_leaves';
@@ -145,4 +144,6 @@ class Routes {
       '/attendence_employee_attendance_last_month_card';
   static const attendenceEmployeeAttendanceTodayCard =
       '/attendence_employee_attendance_today_card';
+
+    static const String attendanceNotification = '/attendance_notification';    
 }
