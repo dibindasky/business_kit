@@ -216,9 +216,11 @@ class _BizcardWidgetState extends State<BizcardWidget> {
                   height: 80.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border:
-                        widget.createCard ? Border.all(color: kneon, width: 2) : null,
-                    image: widget.createCard || (widget.personImage?.isNotEmpty ?? false)
+                    border: widget.createCard
+                        ? Border.all(color: kneon, width: 2)
+                        : null,
+                    image: widget.createCard ||
+                            (widget.personImage?.isNotEmpty ?? false)
                         ? const DecorationImage(
                             image: AssetImage(bizcardBgImage),
                             fit: BoxFit.cover,

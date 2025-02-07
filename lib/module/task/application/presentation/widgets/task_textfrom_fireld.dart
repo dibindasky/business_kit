@@ -21,6 +21,7 @@ class TaskTextField extends StatelessWidget {
       this.maxLength,
       this.validator,
       this.enabled = true,
+      this.autofocus = false,
       this.onTap,
       this.onSubmitted,
       this.textImputAction})
@@ -44,11 +45,13 @@ class TaskTextField extends StatelessWidget {
   final void Function()? onTap;
   final String? Function(String?)? validator;
   final bool? enabled;
+  final bool autofocus;
   final TextInputAction? textImputAction;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      autofocus: autofocus,
       onFieldSubmitted: onSubmitted,
       textInputAction: textImputAction,
       showCursor: true,

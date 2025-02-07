@@ -79,7 +79,8 @@ class LoadingOrbitAnimation extends StatelessWidget {
 }
 
 class LoadingBallRotateChaseAnimation extends StatelessWidget {
-  const LoadingBallRotateChaseAnimation({super.key, this.width = 0.2, this.colors});
+  const LoadingBallRotateChaseAnimation(
+      {super.key, this.width = 0.2, this.colors});
 
   final double? width;
   final List<Color>? colors;
@@ -98,7 +99,8 @@ class LoadingBallRotateChaseAnimation extends StatelessWidget {
 }
 
 class LoadingLineSpinFadeLoaderAnimation extends StatelessWidget {
-  const LoadingLineSpinFadeLoaderAnimation({super.key, this.width = 0.2, this.colors});
+  const LoadingLineSpinFadeLoaderAnimation(
+      {super.key, this.width = 0.2, this.colors});
 
   final double? width;
   final List<Color>? colors;

@@ -43,7 +43,9 @@ class _BizcardProductDetailScreenState
       body: SafeArea(
         child: Column(
           children: [
-            PopupBackButton(title:widget.product?.title ?? '' ,),
+            PopupBackButton(
+              title: widget.product?.title ?? '',
+            ),
             // Row(
             //   children: [
             //     GestureDetector(
@@ -115,8 +117,7 @@ class _BizcardProductDetailScreenState
               },
               onLongPress: () {
                 copyToClipboard(
-                    context: context,
-                    text: widget.product?.productLink ?? '');
+                    context: context, text: widget.product?.productLink ?? '');
               },
               child: Text(
                 widget.product?.productLink ?? '',

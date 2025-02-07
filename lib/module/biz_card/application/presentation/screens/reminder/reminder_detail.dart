@@ -25,7 +25,9 @@ class BizcardReminderDetailScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            PopupBackButton(title:reminderController.reminderDetail.value.meetingLabel ?? '',), 
+            PopupBackButton(
+              title: reminderController.reminderDetail.value.meetingLabel ?? '',
+            ),
             // Row(
             //   children: [
             //     GestureDetector(
@@ -185,10 +187,10 @@ class BizcardReminderDetailScreen extends StatelessWidget {
             adjustHieght(10.h),
             Expanded(
                 child: Padding(
-                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: HistoryCardsReminders(
-                      reminderController: reminderController),
-                ))
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child:
+                  HistoryCardsReminders(reminderController: reminderController),
+            ))
           ],
         ),
       ),

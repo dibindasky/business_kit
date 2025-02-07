@@ -51,6 +51,32 @@ class AttendenceController extends GetxController {
   /// current location for marking attendance and logout
   RxString currentLocation = ''.obs;
 
+  /// early logout login dropdown items
+  List<String> logInoutRequests = <String>['Early Logout', 'Late Login'];
+
+  /// selected request status
+  RxString selectedRequestString = 'Early Logout'.obs;
+
+  /// early logout login date
+  RxString earlyLoginLogoutDate = ''.obs;
+
+  /// early logout login time
+  RxString earlyLoginLogoutTime = ''.obs;
+
+  /// early logout login reason controller
+  final TextEditingController earlyLoginLogoutReasonController =
+      TextEditingController();
+
+  /// early logout login reason controller
+  final TextEditingController earlyLoginLogoutDateController =
+      TextEditingController();
+
+  /// reason for eraly or late validation form key
+  final reasonFormkey = GlobalKey<FormState>();
+
+  /// show error for early or late log requests
+  RxBool errorEarlylog = false.obs;
+
   @override
   onInit() {
     super.onInit();
@@ -191,6 +217,7 @@ class AttendenceController extends GetxController {
       (success) {
         attendence.value = success;
         attendenceLoading.value = false;
+        earlyLoginLogoutDate.value = success.date ?? '';
         // change home page buttons positions
         final controller = Get.find<AttendenceHomeConroller>();
         if (isUserOnBreak() != null) {
@@ -266,8 +293,27 @@ class AttendenceController extends GetxController {
     breakInLoadingId.value = '';
   }
 
-  String getWorkingHours(){
+  /// get the working hours
+  // TODO:: returen the total working hours by calculating the login and logout time/
+  // TODO:: if user not logged out calculate the time form login to current time
+  // TODO:: if user not logged in return '00h 00m'
+  String getWorkingHours() {
     return '';
   }
 
+  /// change the dropdown selection for late login and early logout
+  void changeRequestSelection(String value) {
+    selectedRequestString.value = value;
+  }
+
+  /// change the dropdown selection for late login and early logout
+  void requestEarlyLateLog() {
+    if (earlyLoginLogoutTime.isEmpty || earlyLoginLogoutDate.isEmpty) {
+      errorEarlylog.value = true;
+    }
+    if (reasonFormkey.currentState?.validate() ?? false) {
+      errorEarlylog.value = false;
+      // TODO : api impl and loader managing
+    }
+  }
 }

@@ -271,8 +271,8 @@ class ConnectionsService implements ConnectionsRepo {
   }
 
   @override
-  Future<Either<Failure, List<ConnectionCheckResponseModel>>>
-      checkConnecitonExists({required String userID}) async {
+  Future<Either<Failure, SuccessResponseModel>> checkConnecitonExists(
+      {required String userID}) async {
     try {
       log('checkConnecitonExists data => $userID');
       final responce = await apiService.post(
@@ -280,10 +280,16 @@ class ConnectionsService implements ConnectionsRepo {
         data: {"user_id": userID},
       );
       log('checkConnecitonExists ==> success ');
-      return Right((responce.data['result'] as List<dynamic>)
-          .map((e) =>
-              ConnectionCheckResponseModel.fromJson(e as Map<String, dynamic>))
-          .toList());
+      List<ConnectionCheckResponseModel> list = [];
+      final result = (responce.data as Map<String, dynamic>?);
+      if (result?.containsKey('result') ?? false) {
+        list = (responce.data['result'] as List<dynamic>)
+            .map((e) => ConnectionCheckResponseModel.fromJson(
+                e as Map<String, dynamic>))
+            .toList();
+      }
+      return Right(SuccessResponseModel(
+          data: list, message: result?['message'] as String?));
     } on DioException catch (e) {
       log('checkConnecitonExists DioException ${e.response?.data['error']} $e');
       return Left(Failure(

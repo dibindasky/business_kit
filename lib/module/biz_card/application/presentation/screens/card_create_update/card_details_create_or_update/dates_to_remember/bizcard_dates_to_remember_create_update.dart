@@ -127,7 +127,7 @@ class _BizcardDatesToRememberCreateUpdateScreenState
                     maxlegth: 250,
                     maxLines: 6,
                     labelText: 'Enter Message',
-                    hintText:'(Max: 500 characters)', 
+                    hintText: '(Max: 500 characters)',
                     controller:
                         personalController.personalDatesToReminderMessage,
                   ),
@@ -231,8 +231,9 @@ class _BizcardDatesToRememberCreateUpdateScreenState
                                         onTap: () {
                                           showCustomConfirmationDialogue(
                                               context: context,
-                                              description: 'Are you sure you want to delete this Date to Reminder?',
-                                              title:'Delete Confirmation',
+                                              description:
+                                                  'Are you sure you want to delete this Date to Reminder?',
+                                              title: 'Delete Confirmation',
                                               buttonText: 'Delete',
                                               onTap: () {
                                                 personalController
@@ -248,8 +249,11 @@ class _BizcardDatesToRememberCreateUpdateScreenState
                                             color: kblack,
                                             child: Padding(
                                               padding: const EdgeInsets.all(5),
-                                              child:
-                                                  Icon(Icons.close, size: 12.w,color: kwhite,),
+                                              child: Icon(
+                                                Icons.close,
+                                                size: 12.w,
+                                                color: kwhite,
+                                              ),
                                             ),
                                           ),
                                         ),

@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/module_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -9,6 +10,7 @@ import 'package:get/get.dart';
 class ScreenModuleSelector extends StatelessWidget {
   ScreenModuleSelector({super.key});
 
+  /// modules list
   final List<_ListItemData> listItems = [
     _ListItemData(
         color: neonShadeGradientTopToBottom,
@@ -26,14 +28,15 @@ class ScreenModuleSelector extends StatelessWidget {
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.task),
-    _ListItemData(
-        color: blackShadeGradient,
-        height: 100.h,
-        imageUrl: flutterIcon,
-        title: 'Attendance',
-        subtitle:
-            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-        module: Module.attendance),
+    if (!Get.find<AccessController>().isUser())
+      _ListItemData(
+          color: blackShadeGradient,
+          height: 100.h,
+          imageUrl: flutterIcon,
+          title: 'Attendance',
+          subtitle:
+              'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+          module: Module.attendance),
   ];
 
   @override
@@ -93,6 +96,7 @@ class ListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<ModuleController>();
+    // old ui
     // return GestureDetector(
     //   onTap: () {
     //     controller.chooseModule(context, module: item.module);
@@ -135,6 +139,8 @@ class ListItem extends StatelessWidget {
       onTap: () {
         controller.chooseModule(context, module: item.module);
       },
+
+      // old ui
       // child: Container(
       //   width: (MediaQuery.of(context).size.width) / 3.h,
       //   height: item.height,

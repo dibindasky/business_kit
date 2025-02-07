@@ -70,8 +70,8 @@ abstract class ConnectionsRepo {
       {required ConnectionDetail connectionDetail});
 
   /// check wether a connection exist with the given user id
-  Future<Either<Failure, List<ConnectionCheckResponseModel>>>
-      checkConnecitonExists({required String userID});
+  Future<Either<Failure, SuccessResponseModel>> checkConnecitonExists(
+      {required String userID});
 
   /// get all the shared cards of user
   Future<Either<Failure, SharedCardsResponseModel>> getMySharedCards();

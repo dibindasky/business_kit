@@ -68,18 +68,18 @@ class BizCardRminderNotes extends StatelessWidget {
                               ownerName: cardController
                                   .bizcardDetail.value.personalDetails?.name,
                               profilePicture: cardController.bizcardDetail.value
-                                  .personalDetails?.images?.first??cardController.bizcardDetail.value
-                                  .businessDetails?.businessLogo,
+                                      .personalDetails?.images?.first ??
+                                  cardController.bizcardDetail.value
+                                      .businessDetails?.businessLogo,
                               reminderId: reminderController
                                   .historyCardReminders[index].reminderId,
                               userId: cardController
                                   .bizcardDetail.value.personalDetails?.id,
                               reminderDate: reminderController
                                   .historyCardReminders[index].reminderDate,
-                              description: reminderController
-                                  .historyCardReminders[index].description,
-                              meetingLabel: reminderController
-                                  .historyCardReminders[index].meetingLabel,
+                              description:
+                                  reminderController.historyCardReminders[index].description,
+                              meetingLabel: reminderController.historyCardReminders[index].meetingLabel,
                               occasion: reminderController.historyCardReminders[index].occasion,
                               venue: reminderController.historyCardReminders[index].venue,
                               id: reminderController.historyCardReminders[index].reminderId);
@@ -88,8 +88,7 @@ class BizCardRminderNotes extends StatelessWidget {
                                       .historyCardReminders[index].reminderId ??
                                   '',
                               reminder: reminderData);
-                          GoRouter.of(context).pushNamed(
-                              Routes.reminderDetail,
+                          GoRouter.of(context).pushNamed(Routes.reminderDetail,
                               extra: reminderData);
                         },
                         child: Card(

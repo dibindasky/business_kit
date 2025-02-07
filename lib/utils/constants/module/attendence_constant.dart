@@ -25,6 +25,9 @@ const String attendenceLeaveBtn =
     'asset/images/attendence module/home screen btns/leave_btn.png';
 const String attendenceClockOutBtn =
     'asset/images/attendence module/home screen btns/clockout_btn.png';
+const String exitLottieAnimation = 'asset/module/attendance/exit_lotte.json';
+const String sandClockLottieAnimation =
+    'asset/module/attendance/sand_clock.json';
 
 // =>  Home screen Dialogs
 const String clockInLocationDialogimg =

@@ -178,10 +178,10 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                   removeItem: (index) {
                     showCustomConfirmationDialogue(
                       context: context,
-                       buttonText: 'Delete',
-                              title: 'Delete Confirmation',
-                              description:
-                                  'Are you sure you want to delete this business achievement ?',
+                      buttonText: 'Delete',
+                      title: 'Delete Confirmation',
+                      description:
+                          'Are you sure you want to delete this business achievement ?',
                       onTap: () {
                         businessController.achievementDeleting(
                             fromInner: false, index: index, context: context);
@@ -218,10 +218,10 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                     removeItem: (index) {
                       showCustomConfirmationDialogue(
                         context: context,
-                       buttonText: 'Delete',
-                              title: 'Delete Confirmation',
-                              description:
-                                  'Are you sure you want to delete this social media link ?',
+                        buttonText: 'Delete',
+                        title: 'Delete Confirmation',
+                        description:
+                            'Are you sure you want to delete this social media link ?',
                         onTap: () {
                           businessController.socialMediaDelete(
                               fromInner: false, index: index, context: context);
@@ -249,9 +249,9 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                     showCustomConfirmationDialogue(
                       context: context,
                       buttonText: 'Delete',
-                              title: 'Delete Confirmation',
-                              description:
-                                  'Are you sure you want to delete this branch office ?',
+                      title: 'Delete Confirmation',
+                      description:
+                          'Are you sure you want to delete this branch office ?',
                       onTap: () {
                         businessController.branchDelete(
                             frominner: false, index: index, context: context);

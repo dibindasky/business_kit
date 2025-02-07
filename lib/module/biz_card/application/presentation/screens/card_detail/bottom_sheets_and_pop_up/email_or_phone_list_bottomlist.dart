@@ -40,7 +40,7 @@ class _PreviewScreenRowIconsModelSheetState
       ),
       child: SizedBox(
         height: 270,
-        child: widget.items?.length==0
+        child: widget.items?.length == 0
             ? Center(
                 child: Text('Nothing to show',
                     style: Theme.of(context).textTheme.titleMedium))
