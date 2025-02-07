@@ -11,6 +11,7 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
+import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -77,346 +78,392 @@ class _BizcardReminderCreateUpdateScreenState
     final reminderController = Get.find<ReminderController>();
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Row(
+        child: Column(
+          children: [
+            PopupBackButton(
+              title: 'Reminders',
+              onTap: () {
+                reminderController.meetingLabelController.clear();
+                reminderController.venueController.clear();
+                reminderController.occasionController.clear();
+                reminderController.messageController.clear();
+                GoRouter.of(context).pop(context);
+              },
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 20,right: 20,top: 5),
+              child: SingleChildScrollView(
+                child: Column(
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        reminderController.meetingLabelController.clear();
-                        reminderController.venueController.clear();
-                        reminderController.occasionController.clear();
-                        reminderController.messageController.clear();
-                        GoRouter.of(context).pop(context);
-                      },
-                      child: CircleAvatar(
-                        backgroundColor:
-                            Theme.of(context).colorScheme.onPrimary,
-                        child: Icon(
-                          Icons.arrow_back_ios_new,
-                          size: 18.sp,
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
-                      ),
-                    ),
-                    adjustWidth(20.w),
-                    Text(
-                      'Reminders',
-                      style: Theme.of(context).textTheme.displayMedium,
-                    )
-                  ],
-                ),
-                adjustHieght(20.h),
-                Form(
-                  key: reminderKey,
-                  child: Column(
-                    children: [
-                      CustomTextFormField(
-                        validate: Validate.notNull,
-                        suffixIcon: const Icon(
-                          Icons.edit_outlined,
-                        ),
-
-                        labelText: 'Write Meeting Label',
-                        onTapOutside: () => FocusScope.of(context).unfocus(),
-                        textCapitalization: TextCapitalization.sentences,
-                        maxlegth: 100,
-                        controller: reminderController.meetingLabelController,
-                        //controller: context.read<ReminderBloc>().labelController,
-                        inputType: TextInputType.text,
-                      ),
-                      CustomTextFormField(
-                          validate: Validate.notNull,
-                          suffixIcon: const Icon(
-                            Icons.edit_outlined,
-                          ),
-                          labelText: 'Venue',
-                          onTapOutside: () => FocusScope.of(context).unfocus(),
-                          controller: reminderController.venueController,
-                          textCapitalization: TextCapitalization.sentences,
-                          maxlegth: 100,
-                          //controller: context.read<ReminderBloc>().venueController,
-                          inputType: TextInputType.text),
-                      CustomTextFormField(
-                        validate: Validate.notNull,
-                        suffixIcon: const Icon(
-                          Icons.edit_outlined,
-                        ),
-                        labelText: 'Occasion',
-                        onTapOutside: () => FocusScope.of(context).unfocus(),
-                        controller: reminderController.occasionController,
-                        textCapitalization: TextCapitalization.sentences,
-                        maxlegth: 100,
-                        //controller: context.read<ReminderBloc>().occationController,
-                        inputType: TextInputType.text,
-                      ),
-                      Container(
-                        padding: const EdgeInsets.only(top: 5),
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(7),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Message',
-                              style: Theme.of(context).textTheme.displaySmall,
+                    ///this is old widget for the backbutton now using custom created widget.
+                    // Row(
+                    //   children: [
+                    //     GestureDetector(
+                    //       onTap: () {
+                    //         reminderController.meetingLabelController.clear();
+                    //         reminderController.venueController.clear();
+                    //         reminderController.occasionController.clear();
+                    //         reminderController.messageController.clear();
+                    //         GoRouter.of(context).pop(context);
+                    //       },
+                    //       child: CircleAvatar(
+                    //         backgroundColor:
+                    //             Theme.of(context).colorScheme.onPrimary,
+                    //         child: Icon(
+                    //           Icons.arrow_back_ios_new,
+                    //           size: 18.sp,
+                    //           color: Theme.of(context).colorScheme.onTertiary,
+                    //         ),
+                    //       ),
+                    //     ),
+                    //     adjustWidth(20.w),
+                    //     Text(
+                    //       'Reminders',
+                    //       style: Theme.of(context).textTheme.displayMedium,
+                    //     )
+                    //   ],
+                    // ),
+                    // adjustHieght(20.h),
+                    Form(
+                      key: reminderKey,
+                      child: Column(
+                        children: [
+                          CustomTextFormField(
+                            validate: Validate.notNull,
+                            suffixIcon: const Icon(
+                              Icons.edit_outlined,
                             ),
-                            kHeight5,
-                            CustomTextFormField(
+
+                            labelText: 'Write Meeting Label',
+                            onTapOutside: () =>
+                                FocusScope.of(context).unfocus(),
+                            textCapitalization: TextCapitalization.sentences,
+                            maxlegth: 100,
+                            controller:
+                                reminderController.meetingLabelController,
+                            //controller: context.read<ReminderBloc>().labelController,
+                            inputType: TextInputType.text,
+                          ),
+                          CustomTextFormField(
+                              validate: Validate.notNull,
+                              suffixIcon: const Icon(
+                                Icons.edit_outlined,
+                              ),
+                              labelText: 'Venue',
                               onTapOutside: () =>
                                   FocusScope.of(context).unfocus(),
-                              controller: reminderController.messageController,
-                              // controller:
-                              //     context.read<ReminderBloc>().messageController,
-                              validate: Validate.notNull,
-                              labelText: 'write here',
+                              controller: reminderController.venueController,
                               textCapitalization: TextCapitalization.sentences,
-                              maxLines: 3,
-                              maxlegth: 150,
+                              maxlegth: 100,
+                              //controller: context.read<ReminderBloc>().venueController,
+                              inputType: TextInputType.text),
+                          CustomTextFormField(
+                            validate: Validate.notNull,
+                            suffixIcon: const Icon(
+                              Icons.edit_outlined,
                             ),
-                          ],
-                        ),
-                      ),
-                      kHeight10,
-                      GestureDetector(
-                        onTap: () {
-                          showModalBottomSheet(
-                            context: context,
-                            isScrollControlled: true,
-                            builder: (BuildContext context) {
-                              return DatePickingBottomSheet(
-                                datePicker: _dateController,
-                                initialDate: date == ''
-                                    ? DateTime.now()
-                                    : DateTime.parse(date),
-                                onPressed: _handleDateSelection,
+                            labelText: 'Occasion',
+                            onTapOutside: () =>
+                                FocusScope.of(context).unfocus(),
+                            controller: reminderController.occasionController,
+                            textCapitalization: TextCapitalization.sentences,
+                            maxlegth: 100,
+                            //controller: context.read<ReminderBloc>().occationController,
+                            inputType: TextInputType.text,
+                          ),
+                          Container(
+                            padding: const EdgeInsets.only(top: 5),
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).scaffoldBackgroundColor,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(7),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Message',
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ),
+                                kHeight5,
+                                CustomTextFormField(
+                                  onTapOutside: () =>
+                                      FocusScope.of(context).unfocus(),
+                                  controller:
+                                      reminderController.messageController,
+                                  // controller:
+                                  //     context.read<ReminderBloc>().messageController,
+                                  validate: Validate.notNull,
+                                  labelText: 'write here',
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
+                                  maxLines: 3,
+                                  maxlegth: 150,
+                                ),
+                              ],
+                            ),
+                          ),
+                          kHeight10,
+                          GestureDetector(
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                builder: (BuildContext context) {
+                                  return DatePickingBottomSheet(
+                                    datePicker: _dateController,
+                                    initialDate: date == ''
+                                        ? DateTime.now()
+                                        : DateTime.parse(date),
+                                    onPressed: _handleDateSelection,
+                                  );
+                                },
                               );
                             },
-                          );
-                        },
-                        child: Card(
-                          elevation: 0,
-                          child: Container(
-                            padding: const EdgeInsets.all(15),
-                            decoration: BoxDecoration(
-                              border: date == '' && showError
-                                  ? Border.all(color: kred)
-                                  : Border.all(color: kGreyNormal),
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(7),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  date == '' ? 'Select the Date' : date,
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
+                            child: Card(
+                              elevation: 0,
+                              child: Container(
+                                padding: const EdgeInsets.all(15),
+                                decoration: BoxDecoration(
+                                  border: date == '' && showError
+                                      ? Border.all(color: kred)
+                                      : Border.all(color: kGreyNormal),
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.circular(7),
+                                  ),
                                 ),
-                                const Icon(
-                                  Icons.calendar_month_outlined,
-                                  color: neonShade,
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      kHeight10,
-                      InkWell(
-                        onTap: () async {
-                          final selectedTime = await showTimePicker(
-                            barrierDismissible: true,
-                            context: context,
-                            initialTime:
-                                time == '' ? TimeOfDay.now() : timeOfDay,
-                          );
-                          if (selectedTime != null) {
-                            setState(() {
-                              time =
-                                  '${'${selectedTime.hour}'.length == 1 ? '0${selectedTime.hour}' : selectedTime.hour}:${'${selectedTime.minute}'.length == 1 ? '0${selectedTime.minute}' : selectedTime.minute}';
-                              timeOfDay = selectedTime;
-                              log('timeOfDay ==> $timeOfDay');
-                            });
-                          }
-                        },
-                        child: Card(
-                          elevation: 0,
-                          child: Container(
-                            padding: const EdgeInsets.all(15),
-                            decoration: BoxDecoration(
-                              border: time == '' && showError
-                                  ? Border.all(color: kred)
-                                  : Border.all(color: kGreyNormal),
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(7),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  time == '' ? 'Choose Time' : time,
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                                const Icon(Icons.alarm_add_sharp,
-                                    color: neonShade)
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      kHeight20,
-                      Obx(() {
-                        if (reminderController.createReminderLoading.value) {
-                          return const Center(
-                              child: CircularProgressIndicator());
-                        }
-                        return Row(
-                          children: [
-                            Expanded(
-                              child: InkWell(
-                                onTap: () => GoRouter.of(context).pop(context),
-                                child: Card(
-                                  elevation: 1,
-                                  child: Container(
-                                    height: kwidth * 0.1,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(color: neonShade),
-                                      borderRadius: const BorderRadius.all(
-                                        Radius.circular(8),
-                                      ),
-                                    ),
-                                    child: Center(
-                                        child: Text(
-                                      'Cancel',
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      date == '' ? 'Select the Date' : date,
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall,
-                                    )),
-                                  ),
+                                    ),
+                                    const Icon(
+                                      Icons.calendar_month_outlined,
+                                      color: neonShade,
+                                    )
+                                  ],
                                 ),
                               ),
                             ),
-                            Expanded(
-                              child: InkWell(
-                                onTap: () {
-                                  if (date == '') {
-                                    setState(() {
-                                      showError = true;
-                                    });
-                                    showCustomToast(
-                                        backgroundColor: kred,
-                                        message: 'Choose date to continue');
-                                  } else if (time == '') {
-                                    setState(() {
-                                      showError = true;
-                                    });
-                                    showCustomToast(
-                                        backgroundColor: kred,
-                                        message: 'Choose time to continue');
-                                  } else {
-                                    setState(() {
-                                      showError = false;
-                                    });
-                                    if (reminderKey.currentState!.validate()) {
-                                      widget.reminder?.id == null
-                                          ? reminderController.createReminder(
-                                              createReminderModel:
-                                                  CreateReminderModel(
-                                                bizcardId: widget.cardId,
-                                                description: reminderController
-                                                    .messageController.text,
-                                                meetingLabel: reminderController
-                                                    .meetingLabelController
-                                                    .text,
-                                                occasion: reminderController
-                                                    .occasionController.text,
-                                                reminderDate: DateTime(
-                                                        reminderdates.year,
-                                                        reminderdates.month,
-                                                        reminderdates.day)
-                                                    .add(Duration(
-                                                        hours: timeOfDay.hour,
-                                                        minutes:
-                                                            timeOfDay.minute))
-                                                    .toUtc()
-                                                    .toString(),
-                                                venue: reminderController
-                                                    .venueController.text,
-                                              ),
-                                              context: context)
-                                          : reminderController.updateReminder(
-                                              updateReminderModel: UpdateReminderModel(
-                                                  bizcardId:
-                                                      widget.cardId ?? '',
-                                                  reminderId:
-                                                      widget.reminder?.id ?? '',
-                                                  description: reminderController
-                                                      .messageController.text,
-                                                  meetingLabel:
-                                                      reminderController
-                                                          .meetingLabelController
-                                                          .text,
-                                                  occasion: reminderController
-                                                      .occasionController.text,
-                                                  reminderDate: DateTimeFormater.convertToUtc(
-                                                          reminderdates.add(Duration(
-                                                              hours: timeOfDay.hour,
-                                                              minutes: timeOfDay.minute)))
-                                                      .toString(),
-                                                  venue: reminderController.venueController.text),
-                                              context: context,
-                                            );
-                                    }
-                                  }
-                                },
-                                child: Card(
-                                  elevation: 1,
-                                  child: Container(
-                                    height: kwidth * 0.1,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(color: neonShade),
-                                      borderRadius: const BorderRadius.all(
-                                        Radius.circular(8),
-                                      ),
+                          ),
+                          kHeight10,
+                          InkWell(
+                            onTap: () async {
+                              final selectedTime = await showTimePicker(
+                                barrierDismissible: true,
+                                context: context,
+                                initialTime:
+                                    time == '' ? TimeOfDay.now() : timeOfDay,
+                              );
+                              if (selectedTime != null) {
+                                setState(() {
+                                  time =
+                                      '${'${selectedTime.hour}'.length == 1 ? '0${selectedTime.hour}' : selectedTime.hour}:${'${selectedTime.minute}'.length == 1 ? '0${selectedTime.minute}' : selectedTime.minute}';
+                                  timeOfDay = selectedTime;
+                                  log('timeOfDay ==> $timeOfDay');
+                                });
+                              }
+                            },
+                            child: Card(
+                              elevation: 0,
+                              child: Container(
+                                padding: const EdgeInsets.all(15),
+                                decoration: BoxDecoration(
+                                  border: time == '' && showError
+                                      ? Border.all(color: kred)
+                                      : Border.all(color: kGreyNormal),
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.circular(7),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      time == '' ? 'Choose Time' : time,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
                                     ),
-                                    padding: const EdgeInsets.all(10),
-                                    child: Center(
-                                      child: FittedBox(
-                                          child: Text(
-                                        widget.reminder?.id == null
-                                            ? 'Save & Notify'
-                                            : 'Update and notify',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
-                                      )),
+                                    const Icon(Icons.alarm_add_sharp,
+                                        color: neonShade)
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          kHeight20,
+                          Obx(() {
+                            if (reminderController
+                                .createReminderLoading.value) {
+                              return const Center(
+                                  child: CircularProgressIndicator());
+                            }
+                            return Row(
+                              children: [
+                                Expanded(
+                                  child: InkWell(
+                                    onTap: () =>
+                                        GoRouter.of(context).pop(context),
+                                    child: Card(
+                                      elevation: 1,
+                                      child: Container(
+                                        height: kwidth * 0.1,
+                                        decoration: BoxDecoration(
+                                          border: Border.all(color: neonShade),
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(8),
+                                          ),
+                                        ),
+                                        child: Center(
+                                            child: Text(
+                                          'Cancel',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        )),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            )
-                          ],
-                        );
-                      }),
-                      adjustHieght(kwidth * 0.10),
-                    ],
-                  ),
+                                Expanded(
+                                  child: InkWell(
+                                    onTap: () {
+                                      if (date == '') {
+                                        setState(() {
+                                          showError = true;
+                                        });
+                                        showCustomToast(
+                                            backgroundColor: kred,
+                                            message: 'Choose date to continue');
+                                      } else if (time == '') {
+                                        setState(() {
+                                          showError = true;
+                                        });
+                                        showCustomToast(
+                                            backgroundColor: kred,
+                                            message: 'Choose time to continue');
+                                      } else {
+                                        setState(() {
+                                          showError = false;
+                                        });
+                                        if (reminderKey.currentState!
+                                            .validate()) {
+                                          widget.reminder?.id == null
+                                              ? reminderController
+                                                  .createReminder(
+                                                      createReminderModel:
+                                                          CreateReminderModel(
+                                                        bizcardId:
+                                                            widget.cardId,
+                                                        description:
+                                                            reminderController
+                                                                .messageController
+                                                                .text,
+                                                        meetingLabel:
+                                                            reminderController
+                                                                .meetingLabelController
+                                                                .text,
+                                                        occasion:
+                                                            reminderController
+                                                                .occasionController
+                                                                .text,
+                                                        reminderDate: DateTime(
+                                                                reminderdates
+                                                                    .year,
+                                                                reminderdates
+                                                                    .month,
+                                                                reminderdates
+                                                                    .day)
+                                                            .add(Duration(
+                                                                hours: timeOfDay
+                                                                    .hour,
+                                                                minutes:
+                                                                    timeOfDay
+                                                                        .minute))
+                                                            .toUtc()
+                                                            .toString(),
+                                                        venue:
+                                                            reminderController
+                                                                .venueController
+                                                                .text,
+                                                      ),
+                                                      context: context)
+                                              : reminderController
+                                                  .updateReminder(
+                                                  updateReminderModel: UpdateReminderModel(
+                                                      bizcardId:
+                                                          widget.cardId ?? '',
+                                                      reminderId:
+                                                          widget.reminder?.id ??
+                                                              '',
+                                                      description: reminderController
+                                                          .messageController
+                                                          .text,
+                                                      meetingLabel: reminderController
+                                                          .meetingLabelController
+                                                          .text,
+                                                      occasion: reminderController
+                                                          .occasionController
+                                                          .text,
+                                                      reminderDate: DateTimeFormater.convertToUtc(
+                                                              reminderdates.add(Duration(
+                                                                  hours: timeOfDay.hour,
+                                                                  minutes: timeOfDay.minute)))
+                                                          .toString(),
+                                                      venue: reminderController.venueController.text),
+                                                  context: context,
+                                                );
+                                        }
+                                      }
+                                    },
+                                    child: Card(
+                                      elevation: 1,
+                                      child: Container(
+                                        height: kwidth * 0.1,
+                                        decoration: BoxDecoration(
+                                          border: Border.all(color: neonShade),
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(8),
+                                          ),
+                                        ),
+                                        padding: const EdgeInsets.all(10),
+                                        child: Center(
+                                          child: FittedBox(
+                                              child: Text(
+                                            widget.reminder?.id == null
+                                                ? 'Save & Notify'
+                                                : 'Update and notify',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          )),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              ],
+                            );
+                          }),
+                          adjustHieght(kwidth * 0.10),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

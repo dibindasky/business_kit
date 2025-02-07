@@ -1,7 +1,7 @@
 import 'package:bizkit/module/biz_card/application/controller/notifications/bizcard_notification_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -48,129 +48,117 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
         GoRouter.of(context).pop();
       },
       child: Scaffold(
-        appBar: AppBar(
-          leading: Padding(
-            padding: const EdgeInsets.all(7.0),
-            child: GestureDetector(
-              onTap: () {
-                clearNotifications(notificationController);
-                GoRouter.of(context).pop(context);
-              },
-              child: CircleAvatar(
-                backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                child: Icon(
-                  Icons.arrow_back_ios_new,
-                  size: 18.sp,
-                  color: Theme.of(context).colorScheme.onTertiary,
+        body: SafeArea(
+          child: Column(
+            children: [
+              PopupBackButton(onTap: () {
+                  clearNotifications(notificationController);
+                  GoRouter.of(context).pop(context);
+              }, title: 'Notifications',),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      notificationController.bizcardNotifications.isEmpty
+                          ? Column(
+                              children: [
+                                SizedBox(child: Image.asset(emptyNodata2)),
+                                Text(
+                                  'No notifications available\n at the moment',
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                  textAlign: TextAlign.center,
+                                )
+                              ],
+                            )
+                          : Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 20.w),
+                              child: Obx(
+                                () {
+                                  return ListView.separated(
+                                    physics: NeverScrollableScrollPhysics(),
+                                    controller: scrollController,
+                                    shrinkWrap: true,
+                                    separatorBuilder: (context, index) {
+                                      return adjustHieght(10);
+                                    },
+                                    itemCount: notificationController
+                                        .bizcardNotifications.length,
+                                    itemBuilder: (context, index) {
+                                      return Dismissible(
+                                        key: Key(notificationController
+                                                .bizcardNotifications[index].id ??
+                                            ''),
+                                        onDismissed: (direction) {
+                                          notificationController.clearNotification([
+                                            notificationController
+                                                    .bizcardNotifications[index].id ??
+                                                ''
+                                          ]);
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10),
+                                          decoration: BoxDecoration(
+                                              color: kwhite,
+                                              borderRadius:
+                                                  BorderRadius.circular(10)),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              adjustHieght(20),
+                                              Row(
+                                                children: [
+                                                  const CircleAvatar(
+                                                    backgroundColor: kblue,
+                                                    radius: 8,
+                                                  ),
+                                                  adjustWidth(10),
+                                                  Expanded(
+                                                    child: Text(
+                                                      notificationController
+                                                              .bizcardNotifications[
+                                                                  index]
+                                                              .title ??
+                                                          "",
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall
+                                                          ?.copyWith(fontSize: 13),
+                                                      maxLines: 2,
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              adjustHieght(10),
+                                              Text(
+                                                notificationController
+                                                        .bizcardNotifications[index]
+                                                        .message ??
+                                                    "",
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall
+                                                    ?.copyWith(fontSize: 12),
+                                              ),
+                                              adjustHieght(7.h),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ),
-          backgroundColor: knill,
-          surfaceTintColor: knill,
-          title: Text(
-            'Notifications',
-            style: Theme.of(context).textTheme.displayMedium,
+            ],
           ),
         ),
-        body: notificationController.bizcardNotifications.isEmpty
-            ? Column(
-                children: [
-                  SizedBox(child: Image.asset(emptyNodata2)),
-                  Text(
-                    'No notifications available\n at the moment',
-                    style: Theme.of(context).textTheme.titleSmall,
-                    textAlign: TextAlign.center,
-                  )
-                ],
-              )
-            : Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Obx(
-                  () {
-                    return Column(
-                      children: [
-                        Expanded(
-                          child: ListView.separated(
-                            controller: scrollController,
-                            shrinkWrap: true,
-                            separatorBuilder: (context, index) {
-                              return adjustHieght(10);
-                            },
-                            itemCount: notificationController
-                                .bizcardNotifications.length,
-                            itemBuilder: (context, index) {
-                              return Dismissible(
-                                key: Key(notificationController
-                                        .bizcardNotifications[index].id ??
-                                    ''),
-                                onDismissed: (direction) {
-                                  notificationController.clearNotification([
-                                    notificationController
-                                            .bizcardNotifications[index].id ??
-                                        ''
-                                  ]);
-                                },
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 10),
-                                  decoration: BoxDecoration(
-                                      color: kwhite,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      adjustHieght(20),
-                                      Row(
-                                        children: [
-                                          const CircleAvatar(
-                                            backgroundColor: kblue,
-                                            radius: 8,
-                                          ),
-                                          adjustWidth(10),
-                                          Expanded(
-                                            child: Text(
-                                              notificationController
-                                                      .bizcardNotifications[
-                                                          index]
-                                                      .title ??
-                                                  "",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall
-                                                  ?.copyWith(fontSize: 13),
-                                              maxLines: 2,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      adjustHieght(10),
-                                      Text(
-                                        notificationController
-                                                .bizcardNotifications[index]
-                                                .message ??
-                                            "",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(fontSize: 12),
-                                      ),
-                                      adjustHieght(7.h),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                        adjustHieght(20.h),
-                      ],
-                    );
-                  },
-                ),
-              ),
         floatingActionButton:
             notificationController.bizcardNotifications.isNotEmpty
                 ? FloatingActionButton(

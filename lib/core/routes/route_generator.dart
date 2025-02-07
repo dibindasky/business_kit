@@ -23,6 +23,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/time_sheet_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/home_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/navbar/navbar.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/notification_screen/notification_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/onboarding/onboarding_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_and_connection_tab.dart/add_connection/add_connection_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_and_connection_tab.dart/pending_connections/pending_connections_screen.dart';
@@ -1310,6 +1311,18 @@ class GoRouterConfig {
         );
       },
     ),
+
+     GoRoute(
+      name: Routes.attendanceNotification,
+      path: Routes.attendanceNotification,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child:const AttendanceNotificationScreen(),
+        );
+      },
+    ),
+
   ];
 
   static _errorScreen() {

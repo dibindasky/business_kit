@@ -15,6 +15,8 @@ class SocketEndpoints {
       'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
   static const bizcardNotification =
       'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/bizcards/';
+  static const attendanceNotification =
+      'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/attendance/';
 
   // ----------------------------------------------------------------------------
   // [ AWS base url for chat  ]
@@ -22,6 +24,7 @@ class SocketEndpoints {
   // static const messageCount = 'ws://3.111.38.64/ws/messages/tasks/';
   // static const taskDetail = 'ws://3.111.38.64/ws/task_detail/{task_id}/';
   // static const bizcardNotification = 'ws://3.111.38.64/ws/messages/bizcards/';
+  // static const attendanceNotification = 'ws://3.111.38.64/ws/messages/attendance/';
 
   // ----------------------------------------------------------------------------
   // [ beta launch AWS base url for chat  ]
@@ -29,4 +32,5 @@ class SocketEndpoints {
   // static const messageCount = 'wss://bizkit.club/ws/messages/tasks/';
   // static const taskDetail = 'wss://bizkit.club/ws/task_detail/{task_id}/';
   // static const bizcardNotification = 'wss://bizkit.club/ws/messages/bizcards/';
+  // static const attendanceNotification = 'wss://bizkit.club/ws/messages/attendance/';
 }
