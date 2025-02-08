@@ -79,7 +79,10 @@ class _AttendanceMiddleThreeTileState extends State<AttendanceMiddleThreeTile> {
               children: [
                 Expanded(
                   child: widget.image
-                      ? Image.asset(widget.icon)
+                      ? Image.asset(
+                          widget.icon,
+                          width: 65.w,
+                        )
                       : Lottie.asset(widget.icon,
                           repeat: widget.repeat,
                           fit: BoxFit.contain,

@@ -145,5 +145,5 @@ class Routes {
   static const attendenceEmployeeAttendanceTodayCard =
       '/attendence_employee_attendance_today_card';
 
-    static const String attendanceNotification = '/attendance_notification';    
+  static const String attendanceNotification = '/attendance_notification';
 }

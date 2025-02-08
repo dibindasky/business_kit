@@ -151,9 +151,15 @@ class ApiEndPoints {
   // -------------------------------------------------------------------------------------
 
   /// [ ATTENDENCE MODULE ]
-  ///
+
   static const String attendence = '/organization/get-attendance/';
   static const String clockInOrOut = '/attendance/mark-attendance/';
   static const String breakOutOrIn = '/attendance/mark-breaks/';
+
+  // [ PELL & PELT SECTION  ]
   static const String pellAndPeltDetails = '/attendance/get-pell-pelt-details/';
+
+  // [ LEAVE SECTION  ]
+  static const leave = '/attendance/manage-leave-requests/';
+  static const leaveStatus = '/attendance/get-leave-status/';
 }

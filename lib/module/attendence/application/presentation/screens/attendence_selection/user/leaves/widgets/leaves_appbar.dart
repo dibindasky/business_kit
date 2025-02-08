@@ -18,8 +18,7 @@ class AttendenceLeavesAppbar extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () {
-                GoRouter.of(context)
-                    .pushNamed(Routes.attendenceSelectionManagementSide);
+                GoRouter.of(context).pop(context);
               },
               child: CircleAvatar(
                 backgroundColor: Theme.of(context).colorScheme.onPrimary,

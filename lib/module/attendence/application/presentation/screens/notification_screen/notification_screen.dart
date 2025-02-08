@@ -12,11 +12,13 @@ class AttendanceNotificationScreen extends StatefulWidget {
   const AttendanceNotificationScreen({super.key});
 
   @override
-  State<AttendanceNotificationScreen> createState() => _AttendanceNotificationScreenState();
+  State<AttendanceNotificationScreen> createState() =>
+      _AttendanceNotificationScreenState();
 }
 
-class _AttendanceNotificationScreenState extends State<AttendanceNotificationScreen> {
-    late ScrollController scrollController = ScrollController();
+class _AttendanceNotificationScreenState
+    extends State<AttendanceNotificationScreen> {
+  late ScrollController scrollController = ScrollController();
 
   @override
   void initState() {
@@ -39,7 +41,7 @@ class _AttendanceNotificationScreenState extends State<AttendanceNotificationScr
     //     .add(const NotificationEvent.getNotification(isLoad: false));
   }
 
- @override
+  @override
   Widget build(BuildContext context) {
     final notificationController = Get.find<AttendanceNotificationController>();
     return PopScope(
@@ -51,10 +53,13 @@ class _AttendanceNotificationScreenState extends State<AttendanceNotificationScr
         body: SafeArea(
           child: Column(
             children: [
-              PopupBackButton(onTap: () {
+              PopupBackButton(
+                onTap: () {
                   clearNotifications(notificationController);
                   GoRouter.of(context).pop(context);
-              }, title: 'Notifications',),
+                },
+                title: 'Notifications',
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -86,12 +91,16 @@ class _AttendanceNotificationScreenState extends State<AttendanceNotificationScr
                                     itemBuilder: (context, index) {
                                       return Dismissible(
                                         key: Key(notificationController
-                                                .attendanceNotifications[index].id ??
+                                                .attendanceNotifications[index]
+                                                .id ??
                                             ''),
                                         onDismissed: (direction) {
-                                          notificationController.clearNotification([
+                                          notificationController
+                                              .clearNotification([
                                             notificationController
-                                                    .attendanceNotifications[index].id ??
+                                                    .attendanceNotifications[
+                                                        index]
+                                                    .id ??
                                                 ''
                                           ]);
                                         },
@@ -124,9 +133,11 @@ class _AttendanceNotificationScreenState extends State<AttendanceNotificationScr
                                                       style: Theme.of(context)
                                                           .textTheme
                                                           .displaySmall
-                                                          ?.copyWith(fontSize: 13),
+                                                          ?.copyWith(
+                                                              fontSize: 13),
                                                       maxLines: 2,
-                                                      overflow: TextOverflow.ellipsis,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
                                                     ),
                                                   ),
                                                 ],
@@ -134,7 +145,8 @@ class _AttendanceNotificationScreenState extends State<AttendanceNotificationScr
                                               adjustHieght(10),
                                               Text(
                                                 notificationController
-                                                        .attendanceNotifications[index]
+                                                        .attendanceNotifications[
+                                                            index]
                                                         .message ??
                                                     "",
                                                 style: Theme.of(context)
@@ -177,7 +189,8 @@ class _AttendanceNotificationScreenState extends State<AttendanceNotificationScr
 
   void clearNotifications(
       AttendanceNotificationController notificationController) {
-    final bizcardNotificationIds = notificationController.attendanceNotifications
+    final bizcardNotificationIds = notificationController
+        .attendanceNotifications
         .map((notification) => notification.id)
         .toList();
 

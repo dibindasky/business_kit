@@ -1,5 +1,7 @@
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_status_container.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AttendenceLeavesGridView extends StatelessWidget {
   final List<String> titles;
@@ -9,6 +11,7 @@ class AttendenceLeavesGridView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final leaveController = Get.find<LeaveController>();
     return GridView.builder(
       shrinkWrap: true,
       itemCount: 4,

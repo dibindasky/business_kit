@@ -35,7 +35,8 @@ class AttendanceNotificationController extends GetxController {
       final accessToken = token.accessToken ?? '';
 
       attendanceNotifications.value = [];
-      webSocketService = WebSocketService(SocketEndpoints.attendanceNotification);
+      webSocketService =
+          WebSocketService(SocketEndpoints.attendanceNotification);
 
       webSocketService.connect(
         headers: {'Authorization': 'Bearer $accessToken'},
