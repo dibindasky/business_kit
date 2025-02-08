@@ -56,6 +56,8 @@ class PeltAndPellController extends GetxController {
             toDaysPellAndPelt.value = element;
           }
         }
+        peltAndPellDetailsList.removeWhere((e)=>e.id==toDaysPellAndPelt.value.id);
+        peltAndPellDetailsList.insert(0,toDaysPellAndPelt.value);
         peltAndPellLoading.value = false;
       },
     );
