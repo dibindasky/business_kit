@@ -1,8 +1,9 @@
+import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:get/get.dart';
 import 'widgets/pelt_and_pell_appbar.dart';
 import 'widgets/pelt_and_pell_card.dart';
 
@@ -11,6 +12,7 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final peltAndPellController = Get.find<PeltAndPellController>();
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -28,9 +30,12 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 30),
                     child: ListView.separated(
                         itemBuilder: (context, index) =>
-                            const AttendencePeltAndPellCard(),
+                            AttendencePeltAndPellCard(
+                                peltAndPellDetails: peltAndPellController
+                                    .peltAndPellDetailsList[index]
+                                    ),
                         separatorBuilder: (context, index) => kHeight5,
-                        itemCount: 10),
+                        itemCount: peltAndPellController.peltAndPellDetailsList.length),
                   ),
                 ),
               ],
