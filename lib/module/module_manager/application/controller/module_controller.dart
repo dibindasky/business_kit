@@ -138,7 +138,7 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => AttendenceHomeConroller());
     Get.lazyPut(() => PeltAndPellController());
     Get.lazyPut(() => AttendenceController());
-    Get.lazyPut(()=>AttendanceNotificationController());
+    Get.lazyPut(() => AttendanceNotificationController());
   }
 
 // [--------------------------------delete controlleres------------------------]

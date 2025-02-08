@@ -2,11 +2,13 @@ import 'dart:developer';
 
 import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
 import 'package:bizkit/core/model/failure/failure.dart';
+import 'package:bizkit/core/model/page_query/page_query.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/break_request_model/break_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/early_late_log_get_response_model/early_late_log_get_response_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/early_late_log_request/early_late_log_request.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
 import 'package:bizkit/module/task/domain/model/success_responce/success_responce.dart';
@@ -91,10 +93,10 @@ class AttendenceService implements AttendenceRepo {
 
       return Right(SuccessResponce.fromJson(response.data));
     } on DioException catch (e) {
-      log('DioException clockOut $e');
+      log('DioException markBreak $e');
       return Left(Failure.fromError(e.response?.data));
     } catch (e) {
-      log('catch clockOut $e');
+      log('catch markBreak $e');
       return Left(Failure.fromError());
     }
   }
@@ -104,19 +106,36 @@ class AttendenceService implements AttendenceRepo {
       {required EarlyLateLogRequest earlyLateLog}) async {
     try {
       final response = await apiService.post(
-        ApiEndPoints.breakOutOrIn,
+        ApiEndPoints.earlyLateLogRequest,
         data: earlyLateLog.toJson(),
       );
 
       return Right(SuccessResponce.fromJson(response.data));
     } on DioException catch (e) {
-      log('DioException clockOut $e');
+      log('DioException earlyLateLogRequest $e');
       return Left(Failure.fromError(e.response?.data));
     } catch (e) {
-      log('catch clockOut $e');
+      log('catch earlyLateLogRequest $e');
       return Left(Failure.fromError());
     }
   }
 
-  // TODO:: get early or late login or logout requests
+  @override
+  Future<Either<Failure, EarlyLateLogGetResponseModel>> getEarlyLateLogRequests(
+      {required PageQuery page}) async {
+    try {
+      final response = await apiService.get(
+        ApiEndPoints.earlyLateLogRequest,
+        queryParameters: page.toJson(),
+      );
+
+      return Right(EarlyLateLogGetResponseModel.fromJson(response.data));
+    } on DioException catch (e) {
+      log('DioException getEarlyLateLogRequests $e');
+      return Left(Failure.fromError(e.response?.data));
+    } catch (e) {
+      log('catch getEarlyLateLogRequests $e');
+      return Left(Failure.fromError());
+    }
+  }
 }

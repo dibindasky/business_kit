@@ -156,4 +156,5 @@ class ApiEndPoints {
   static const String clockInOrOut = '/attendance/mark-attendance/';
   static const String breakOutOrIn = '/attendance/mark-breaks/';
   static const String pellAndPeltDetails = '/attendance/get-pell-pelt-details/';
+  static const String earlyLateLogRequest = '/attendance/late-login-early-logout/';
 }
