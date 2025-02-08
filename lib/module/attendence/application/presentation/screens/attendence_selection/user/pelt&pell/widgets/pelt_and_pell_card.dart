@@ -1,4 +1,6 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/pell_and_pelt_details.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
@@ -8,7 +10,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class AttendencePeltAndPellCard extends StatelessWidget {
-  const AttendencePeltAndPellCard({super.key});
+  const AttendencePeltAndPellCard(
+      {super.key, required this.peltAndPellDetails});
+  final PeltAndPellDetails peltAndPellDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +29,7 @@ class AttendencePeltAndPellCard extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Text('Your PELT will be changed in 2 days.',
+              Text('Your Pell And Pelt',
                   style: Theme.of(context).textTheme.displaySmall),
               Row(
                 children: [
@@ -45,7 +49,7 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 5),
                         child: Text(
-                          'Olivia Williams',
+                          'Olivia Williams  (Name)',
                           style: Theme.of(context)
                               .textTheme
                               .displayMedium
@@ -60,7 +64,7 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                             borderRadius: kBorderRadius25, color: kblack),
                         child: Center(
                           child: Text(
-                            'UXUI Designer',
+                            'UXUI Designer  (Designation)',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodySmall
@@ -83,13 +87,22 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                           'LOCATION',
                           style: Theme.of(context).textTheme.displaySmall,
                         ),
-                        Text(
-                          'Bangalore',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displayMedium
-                              ?.copyWith(fontSize: 12.sp),
-                        ),
+                        FutureBuilder(
+                          future: Get.find<PeltAndPellController>()
+                              .getCityFromLatLng(peltAndPellDetails
+                                      .availablePellAndPelt
+                                      ?.locationCoordinates ??
+                                  []),
+                          builder: (context, snapshot) {
+                            return Text(
+                              snapshot.data ?? '',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displayMedium
+                                  ?.copyWith(fontSize: 12.sp),
+                            );
+                          },
+                        )
                       ],
                     ),
                     Column(
@@ -97,7 +110,7 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                         Text('LOGIN TIME',
                             style: Theme.of(context).textTheme.displaySmall),
                         Text(
-                          '9:00 to 6:00',
+                          peltAndPellDetails.availablePellAndPelt?.loginTime??'',
                           style: Theme.of(context)
                               .textTheme
                               .displayMedium

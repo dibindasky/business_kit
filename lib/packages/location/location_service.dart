@@ -75,4 +75,18 @@ class LocationService {
       return null;
     }
   }
+
+  Future<String?> getCityFromLatLng(double latitude, double longitude) async {
+    try {
+      List<Placemark> placemarks =
+          await placemarkFromCoordinates(latitude, longitude);
+      Placemark place = placemarks[0];
+      String? address = place.street ?? place.locality;
+      log('Address $address');
+
+      return address;
+    } catch (e) {
+      return null;
+    }
+  }
 }

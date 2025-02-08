@@ -158,6 +158,7 @@ class ApiEndPoints {
 
   // [ PELL & PELT SECTION  ]
   static const String pellAndPeltDetails = '/attendance/get-pell-pelt-details/';
+  static const String pellAndPeltRequest = 'attendance/pell-pelt-change-requests/';
 
 
   // [ LEAVE SECTION  ]
