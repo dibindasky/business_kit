@@ -5,6 +5,7 @@ import 'dart:developer';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/home/home_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/navabar/navabar_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/notifications/attendance_notification.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
@@ -138,7 +139,8 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => AttendenceHomeConroller());
     Get.lazyPut(() => PeltAndPellController());
     Get.lazyPut(() => AttendenceController());
-    Get.lazyPut(()=>AttendanceNotificationController());
+    Get.lazyPut(() => AttendanceNotificationController());
+    Get.lazyPut(() => LeaveController());
   }
 
 // [--------------------------------delete controlleres------------------------]
@@ -245,6 +247,9 @@ class ModuleController extends GetxController {
     }
     if (Get.isRegistered<AttendanceNotificationController>()) {
       await Get.delete<AttendanceNotificationController>();
+    }
+    if (Get.isRegistered<LeaveController>()) {
+      await Get.delete<LeaveController>();
     }
   }
 }

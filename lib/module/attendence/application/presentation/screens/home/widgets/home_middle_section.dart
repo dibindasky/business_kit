@@ -159,7 +159,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                   )
                 : Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       adjustWidth(30),
                       const Icon(
@@ -212,9 +212,8 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                       decoration: true);
                 }),
                 ClocksContainerWidget(
-                    text1: !attendanceController.isUserClockIn()
-                        ? '00h 00m'
-                        : '09h 23m',
+                    text1:
+                        '${attendanceController.workingHours.value.splitMapJoin(':', onMatch: (p0) => 'h:')}m',
                     useText: false,
                     text2: 'Working Hrs',
                     loading: attendanceController.attendenceLoading.value ||

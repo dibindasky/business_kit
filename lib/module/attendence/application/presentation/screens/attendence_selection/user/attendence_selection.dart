@@ -1,5 +1,6 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/widgets/attendence_appbar.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,7 @@ class AttendenceSelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final LeaveController leaveController = Get.find<LeaveController>();
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -31,6 +33,7 @@ class AttendenceSelection extends StatelessWidget {
                     GoRouter.of(context).pushNamed(Routes.attendenceTimeSheet);
                   },
                   () {
+                    leaveController.getLeaveStatus();
                     GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
                   },
                   () {

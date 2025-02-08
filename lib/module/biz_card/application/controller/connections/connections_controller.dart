@@ -700,13 +700,13 @@ class ConnectionsController extends GetxController {
     );
   }
 
-RxList<String>unFollowLoadingList=<String>[].obs;
+  RxList<String> unFollowLoadingList = <String>[].obs;
   // Unfollow a connection
   void unfollowRequest({
     required UnfollowConnectionModel unfollowRequest,
     required BuildContext context,
     required String? toUserId,
-    bool fromDetail=false,
+    bool fromDetail = false,
   }) async {
     // myConnectionsLoading.value = true;
     unFollowLoadingList.add(toUserId!);
@@ -719,7 +719,7 @@ RxList<String>unFollowLoadingList=<String>[].obs;
         showSnackbar(context, message: errorMessage, backgroundColor: kred);
       },
       (success) async {
-         unFollowLoadingList.remove(toUserId);
+        unFollowLoadingList.remove(toUserId);
         connectionsSearchList.removeWhere((value) => value.toUser == toUserId);
         myConnections.removeWhere((value) => value.toUser == toUserId);
         myConnectionsLoading.value = false;
@@ -727,9 +727,9 @@ RxList<String>unFollowLoadingList=<String>[].obs;
         await myConnectionLocalService.deleteMyconnectionFromlocal(
             currentUserId: await SecureStorage.getUserId() ?? '',
             colToUser: toUserId ?? '');
-           if(fromDetail){
-             GoRouter.of(context).pop();
-           }
+        if (fromDetail) {
+          GoRouter.of(context).pop();
+        }
         // for(var data in connectionsSearchList){
         //   if(data.toUser==toUserId){
         //     data.
