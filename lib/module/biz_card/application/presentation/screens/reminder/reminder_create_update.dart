@@ -91,7 +91,7 @@ class _BizcardReminderCreateUpdateScreenState
               },
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 20,right: 20,top: 5),
+              padding: const EdgeInsets.only(left: 20, right: 20, top: 5),
               child: SingleChildScrollView(
                 child: Column(
                   children: [

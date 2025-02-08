@@ -51,10 +51,13 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
         body: SafeArea(
           child: Column(
             children: [
-              PopupBackButton(onTap: () {
+              PopupBackButton(
+                onTap: () {
                   clearNotifications(notificationController);
                   GoRouter.of(context).pop(context);
-              }, title: 'Notifications',),
+                },
+                title: 'Notifications',
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -86,12 +89,15 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
                                     itemBuilder: (context, index) {
                                       return Dismissible(
                                         key: Key(notificationController
-                                                .bizcardNotifications[index].id ??
+                                                .bizcardNotifications[index]
+                                                .id ??
                                             ''),
                                         onDismissed: (direction) {
-                                          notificationController.clearNotification([
+                                          notificationController
+                                              .clearNotification([
                                             notificationController
-                                                    .bizcardNotifications[index].id ??
+                                                    .bizcardNotifications[index]
+                                                    .id ??
                                                 ''
                                           ]);
                                         },
@@ -124,9 +130,11 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
                                                       style: Theme.of(context)
                                                           .textTheme
                                                           .displaySmall
-                                                          ?.copyWith(fontSize: 13),
+                                                          ?.copyWith(
+                                                              fontSize: 13),
                                                       maxLines: 2,
-                                                      overflow: TextOverflow.ellipsis,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
                                                     ),
                                                   ),
                                                 ],
@@ -134,7 +142,8 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
                                               adjustHieght(10),
                                               Text(
                                                 notificationController
-                                                        .bizcardNotifications[index]
+                                                        .bizcardNotifications[
+                                                            index]
                                                         .message ??
                                                     "",
                                                 style: Theme.of(context)

@@ -229,7 +229,7 @@ class ConnectionsTab extends StatelessWidget {
                                             ];
                                           },
                                         ),
-                                )) ,
+                                )),
                           ),
                         );
                       },

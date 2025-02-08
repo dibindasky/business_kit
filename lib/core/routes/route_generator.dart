@@ -1312,17 +1312,16 @@ class GoRouterConfig {
       },
     ),
 
-     GoRoute(
+    GoRoute(
       name: Routes.attendanceNotification,
       path: Routes.attendanceNotification,
       pageBuilder: (context, state) {
         return FadeTransitionPage(
           key: state.pageKey,
-          child:const AttendanceNotificationScreen(),
+          child: const AttendanceNotificationScreen(),
         );
       },
     ),
-
   ];
 
   static _errorScreen() {

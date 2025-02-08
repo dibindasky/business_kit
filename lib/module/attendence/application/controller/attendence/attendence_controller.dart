@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bizkit/module/attendence/application/controller/home/home_controller.dart';
 import 'package:bizkit/module/attendence/data/service/attendance/attendence_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
@@ -6,6 +8,7 @@ import 'package:bizkit/module/attendence/domain/model/attendence/attendence_resp
 import 'package:bizkit/module/attendence/domain/model/attendence/break_request_model/break_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/early_late_log_request/early_late_log_request.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
 import 'package:bizkit/packages/location/location_service.dart';
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
@@ -14,6 +17,7 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class AttendenceController extends GetxController {
   final AttendenceRepo attendenceService = AttendenceService();
@@ -77,11 +81,25 @@ class AttendenceController extends GetxController {
   /// show error for early or late log requests
   RxBool errorEarlylog = false.obs;
 
+  /// loading for early or late log request
+  RxBool earlylogLoading = false.obs;
+
+  /// current working hour
+  RxString workingHours = '00:00'.obs;
+
   @override
   onInit() {
     super.onInit();
     fetchCurrentLocation();
     fetchTodaysAttendanceHistory();
+    _calculateWorkingHours();
+  }
+
+  /// calculate working hours
+  void _calculateWorkingHours() {
+    Timer.periodic(const Duration(minutes: 1), (_) {
+      getWorkingHours();
+    });
   }
 
   /// fetch todays attendaence for inatial view
@@ -235,6 +253,7 @@ class AttendenceController extends GetxController {
             Alignment.centerRight
           ];
         }
+        getWorkingHours();
       },
     );
   }
@@ -294,11 +313,26 @@ class AttendenceController extends GetxController {
   }
 
   /// get the working hours
-  // TODO:: returen the total working hours by calculating the login and logout time/
-  // TODO:: if user not logged out calculate the time form login to current time
-  // TODO:: if user not logged in return '00h 00m'
   String getWorkingHours() {
-    return '';
+    workingHours.value = '00:00';
+    final attendance = attendence.value.attendance;
+    if (isUserClockIn() && isUserClockOut()) {
+      final diff = DateTimeFormater.calculateDateDifferenceHHMM(
+          getDateTimeFromDateAndTimeString(
+              attendance?.date ?? '', attendance?.loginTime ?? '')!,
+          getDateTimeFromDateAndTimeString(
+              attendance?.date ?? '', attendance?.logoutTime ?? '')!);
+      workingHours.value = diff;
+    } else if (isUserClockIn() && !isUserClockOut()) {
+      final diff = DateTimeFormater.calculateDateDifferenceHHMM(
+          getDateTimeFromDateAndTimeString(
+              attendance?.date ?? '', attendance?.loginTime ?? '')!,
+          DateTime.now());
+      workingHours.value = diff;
+    } else {
+      workingHours.value = '00:00';
+    }
+    return workingHours.value;
   }
 
   /// change the dropdown selection for late login and early logout
@@ -306,14 +340,68 @@ class AttendenceController extends GetxController {
     selectedRequestString.value = value;
   }
 
+  /// return [DateTime] form [date] "YYYY-MM-DD" and [time] "HH:MM"
+  DateTime? getDateTimeFromDateAndTimeString(String date, String time) {
+    try {
+      final dateParts = date.split('-');
+      final timeParts = time.split(':');
+      if (dateParts.length != 3 || timeParts.length != 2) {
+        return null;
+      }
+
+      final year = int.tryParse(dateParts[0]);
+      final month = int.tryParse(dateParts[1]);
+      final day = int.tryParse(dateParts[2]);
+      final hour = int.tryParse(timeParts[0]);
+      final minute = int.tryParse(timeParts[1]);
+
+      if ([year, month, day, hour, minute].contains(null)) {
+        return null;
+      }
+      return DateTime(year!, month!, day!, hour!, minute!);
+    } catch (e) {
+      return null;
+    }
+  }
+
   /// change the dropdown selection for late login and early logout
-  void requestEarlyLateLog() {
+  Future<void> requestEarlyLateLog(BuildContext context) async {
+    if (earlylogLoading.value) return;
     if (earlyLoginLogoutTime.isEmpty || earlyLoginLogoutDate.isEmpty) {
       errorEarlylog.value = true;
     }
     if (reasonFormkey.currentState?.validate() ?? false) {
+      if (errorEarlylog.value) return;
+      earlylogLoading.value = true;
       errorEarlylog.value = false;
-      // TODO : api impl and loader managing
+      final utcTime = DateTimeFormater.convertLocalToHHMMutc(
+          getDateTimeFromDateAndTimeString(
+              earlyLoginLogoutDate.value, earlyLoginLogoutTime.value));
+      final loginReq = selectedRequestString.value == logInoutRequests.first;
+      print(logInoutRequests.first);
+      print(selectedRequestString.value);
+      final result = await attendenceService.earlyLateLogRequest(
+        earlyLateLog: EarlyLateLogRequest(
+          date: earlyLoginLogoutDate.value,
+          reason: earlyLoginLogoutReasonController.text.trim(),
+          loginTime: !loginReq ? utcTime : null,
+          logoutTime: loginReq ? utcTime : null,
+        ),
+      );
+      result.fold((l) {
+        showCustomToast(
+            message: l.message ?? 'Failed to request please try again',
+            backgroundColor: kred);
+      }, (r) {
+        showCustomToast(
+            message: r.message ?? 'Request submitted successfully',
+            backgroundColor: kgreen);
+        GoRouter.of(context).pop();
+        earlyLoginLogoutReasonController.clear();
+        earlyLoginLogoutDate.value = '';
+        earlyLoginLogoutTime.value = '';
+      });
+      earlylogLoading.value = false;
     }
   }
 }

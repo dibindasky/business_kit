@@ -316,7 +316,7 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                 context,
                                                 onPressed: () {
                                                   connectionsController.unfollowRequest(
-                                                    fromDetail: true,
+                                                      fromDetail: true,
                                                       toUserId: cardController
                                                           .toUserId,
                                                       context: context,
