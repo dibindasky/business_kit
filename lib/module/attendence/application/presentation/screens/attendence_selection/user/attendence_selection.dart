@@ -1,8 +1,10 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/widgets/attendence_appbar.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../../../utils/constants/constant.dart';
@@ -13,6 +15,7 @@ class AttendenceSelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final LeaveController leaveController = Get.find<LeaveController>();
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -29,6 +32,7 @@ class AttendenceSelection extends StatelessWidget {
                     GoRouter.of(context).pushNamed(Routes.attendenceTimeSheet);
                   },
                   () {
+                    leaveController.getLeaveStatus();
                     GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
                   },
                   () {

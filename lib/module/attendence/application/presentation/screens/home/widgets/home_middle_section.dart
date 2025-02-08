@@ -159,7 +159,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                   )
                 : Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       adjustWidth(30),
                       const Icon(
