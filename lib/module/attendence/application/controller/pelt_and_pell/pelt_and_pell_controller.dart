@@ -1,6 +1,7 @@
 import 'package:bizkit/module/attendence/data/service/pell_and_pelt/pell_and_pelt_service.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/pell_and_pelt_details.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/pell_and_pelt_repo.dart';
+import 'package:bizkit/packages/location/location_service.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:get/get.dart';
 
@@ -62,5 +63,13 @@ class PeltAndPellController extends GetxController {
         peltAndPellLoading.value = false;
       },
     );
+  }
+
+  Future<String?> getLoginLocationFroCordinates(
+      List<double>? cordinates) async {
+    if (cordinates == null || cordinates.length != 2) return null;
+    final locationService = LocationService();
+    return await locationService.getAddressFromLatLng(
+        cordinates[0], cordinates[1]);
   }
 }

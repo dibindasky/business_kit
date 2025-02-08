@@ -3,7 +3,6 @@ import 'package:bizkit/module/task/application/presentation/screens/create_task/
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/date_bottom_sheet.dart';
-import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
@@ -86,8 +85,10 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
                   Obx(() => Expanded(
                         flex: 3,
                         child: ContainerTextFieldDummy(
-                          borderColor:
-                              controller.errorEarlylog.value ? kred : kgrey,
+                          borderColor: (controller.errorEarlylog.value &&
+                                  controller.earlyLoginLogoutDate.value.isEmpty)
+                              ? kred
+                              : kgrey,
                           backgroundColor: knill,
                           suffixIcon: Iconsax.calendar,
                           iconColor: Theme.of(context).primaryColor,
@@ -120,36 +121,41 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
                   adjustWidth(3),
                   Expanded(
                     flex: 2,
-                    child: Obx(() => ContainerTextFieldDummy(
-                          borderColor:
-                              controller.errorEarlylog.value ? kred : kgrey,
-                          backgroundColor: knill,
-                          suffixIcon: Iconsax.clock,
-                          iconColor: Theme.of(context).primaryColor,
-                          text: controller.earlyLoginLogoutTime.value.isEmpty
-                              ? 'Time'
-                              : controller.earlyLoginLogoutTime.value,
-                          onTap: () async {
-                            final List<int> time = controller
-                                .earlyLoginLogoutTime.value
-                                .split(':')
-                                .map((e) => int.parse(e))
-                                .toList();
-                            final selectedTime = await showTimePicker(
-                              barrierDismissible: true,
-                              context: context,
-                              initialTime:
-                                  controller.earlyLoginLogoutTime.value.isEmpty
-                                      ? TimeOfDay.now()
-                                      : TimeOfDay(
-                                          hour: time.first, minute: time.last),
-                            );
-                            if (selectedTime != null) {
-                              controller.earlyLoginLogoutTime.value =
-                                  '${selectedTime.hour}:${selectedTime.minute}';
-                            }
-                          },
-                        )),
+                    child: Obx(
+                      () => ContainerTextFieldDummy(
+                        borderColor: (controller.errorEarlylog.value &&
+                                controller.earlyLoginLogoutTime.value.isEmpty)
+                            ? kred
+                            : kgrey,
+                        backgroundColor: knill,
+                        suffixIcon: Iconsax.clock,
+                        iconColor: Theme.of(context).primaryColor,
+                        text: controller.earlyLoginLogoutTime.value.isEmpty
+                            ? 'Time'
+                            : controller.earlyLoginLogoutTime.value,
+                        onTap: () async {
+                          List<int> time =
+                              controller.earlyLoginLogoutTime.value.isEmpty
+                                  ? <int>[]
+                                  : controller.earlyLoginLogoutTime.value
+                                      .split(':')
+                                      .map((e) => int.parse(e))
+                                      .toList();
+                          final selectedTime = await showTimePicker(
+                            barrierDismissible: true,
+                            context: context,
+                            initialTime: time.isEmpty
+                                ? TimeOfDay.now()
+                                : TimeOfDay(
+                                    hour: time.first, minute: time.last),
+                          );
+                          if (selectedTime != null) {
+                            controller.earlyLoginLogoutTime.value =
+                                '${selectedTime.hour}:${selectedTime.minute}';
+                          }
+                        },
+                      ),
+                    ),
                   )
                 ],
               ),
@@ -169,22 +175,22 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
               ),
               adjustHieght(10.h),
               Obx(
-                () => controller.clockOutLoading.value
-                    ? const LoadingAnimation()
-                    : EventButton(
-                        text: controller.locationFetchingLoading.value
-                            ? 'Fetching Location...'
-                            : 'Request ${controller.selectedRequestString.value}',
-                        textColr: kwhite,
-                        onTap: controller.requestEarlyLateLog,
-                        width: double.infinity,
-                        color: const LinearGradient(
-                          colors: [
-                            kblack,
-                            kblack,
-                          ],
-                        ),
-                      ),
+                () => EventButton(
+                  text: controller.earlylogLoading.value
+                      ? 'Sending Request...'
+                      : 'Request ${controller.selectedRequestString.value}',
+                  textColr: kwhite,
+                  onTap: (){
+                    controller.requestEarlyLateLog(context);
+                  },
+                  width: double.infinity,
+                  color: const LinearGradient(
+                    colors: [
+                      kblack,
+                      kblack,
+                    ],
+                  ),
+                ),
               ),
             ],
           ),

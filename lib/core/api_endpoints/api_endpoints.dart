@@ -159,7 +159,12 @@ class ApiEndPoints {
   // [ PELL & PELT SECTION  ]
   static const String pellAndPeltDetails = '/attendance/get-pell-pelt-details/';
 
+
   // [ LEAVE SECTION  ]
   static const leave = '/attendance/manage-leave-requests/';
   static const leaveStatus = '/attendance/get-leave-status/';
+  
+  
+  static const String earlyLateLogRequest = '/attendance/late-login-early-logout/';
+
 }

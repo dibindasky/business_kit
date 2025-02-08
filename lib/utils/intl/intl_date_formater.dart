@@ -43,6 +43,21 @@ class DateTimeFormater {
     }
   }
 
+  /// return local time to HH:MM utc format
+  static String? convertLocalToHHMMutc(DateTime? localTime) {
+    try {
+      if (localTime == null) return null;
+
+      // Convert the local time to UTC
+      DateTime utcTime = localTime.toUtc();
+
+      // Format the UTC time as needed
+      return DateFormat("HH:mm").format(utcTime);
+    } catch (e) {
+      return null;
+    }
+  }
+
   // return HH:MM AM/PM bu adding 5 hr 30 min to get indian time
   static String formatTimeAMPM(String? timestamp) {
     if (timestamp == null || timestamp.isEmpty) return '';
@@ -228,6 +243,15 @@ class DateTimeFormater {
       return 'Invalid Date';
     }
   }
+
+/// Returns the difference in format HH:MM
+static String calculateDateDifferenceHHMM(DateTime date1, DateTime date2) {
+  Duration difference = date2.difference(date1);
+  int hours = difference.inHours;
+  int minutes = difference.inMinutes.remainder(60);
+
+  return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}';
+}
 
   static int calculateDifferenceInHours(String date1, String date2) {
     DateTime? parseDate(String date) {
