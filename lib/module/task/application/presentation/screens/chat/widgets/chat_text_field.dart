@@ -171,7 +171,9 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
 
   void onChanged(String value, BuildContext context) async {
     // final taskController = Get.find<CreateTaskController>();
-    Get.find<ChatController>().messageTyping();
+    final controller = Get.find<ChatController>();
+    controller.checkForMensions(value);
+    controller.messageTyping();
     // if (value.isNotEmpty && value[value.length] == '@') {
     //   final RenderBox button = context.findRenderObject() as RenderBox;
     //   // Get the size and position of the button

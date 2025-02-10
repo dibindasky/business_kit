@@ -264,7 +264,6 @@ class ChatController extends GetxController {
       bool fromSend = false}) async {
     /// is the arrived json is a message or operation
     bool isMessage = false;
-    print('decoaded-> $decodedMessage');
     switch (decodedMessage['message_type']) {
       case 'text':
         isMessage = true;
@@ -963,6 +962,9 @@ class ChatController extends GetxController {
         data: {"message_type": "message_read", "message_id": messageId});
   }
 
+  /// mension checking and show mensions
+  void checkForMensions(String value){}
+
   /// message typing..
   void messageTyping() {
     addMessageToChannel(
@@ -995,9 +997,13 @@ class ChatController extends GetxController {
           readBy: [],
           timestamp: _getTimeString(),
         );
-        addMessageToChannel(
-            data: {"message_type": "text", "message": text},
-            message: textMessage.toJson());
+        addMessageToChannel(data: {
+          "message_type": "text", "message": text,
+          // list of mensions, [userid] to show the mensions
+          "mentions": [],
+          // // add message id in replied to for send message as a replay to another message
+          // "replied_to": "message id"
+        }, message: textMessage.toJson());
         controller.clear();
         firstLoad = false;
       } catch (e) {
@@ -1042,7 +1048,6 @@ class ChatController extends GetxController {
 
   /// add vote for pole
   void addVoteforPol({required VotePoll votePoll}) {
-    print('poll vote -> ${votePoll.toJson()}');
     try {
       addMessageToChannel(data: votePoll.toJson());
       controller.clear();

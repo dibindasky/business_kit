@@ -137,27 +137,31 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(25),
                       ),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        ...widget.reactions.map((emoji) {
-                          return InkWell(
-                            onTap: () {
-                              widget.onReactionSelected(emoji);
-                              // _removeOverlay();
-                              chatController.addReaction(
-                                  emoji: emoji, message: widget.message);
-                            },
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 4),
-                              child: Text(
-                                emoji,
-                                style: const TextStyle(fontSize: 24),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ...widget.reactions.map((emoji) {
+                            return InkWell(
+                              onTap: () {
+                                widget.onReactionSelected(emoji);
+                                // _removeOverlay();
+                                chatController.addReaction(
+                                    emoji: emoji, message: widget.message);
+                              },
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 4),
+                                child: Text(
+                                  emoji,
+                                  style: const TextStyle(fontSize: 24),
+                                ),
                               ),
-                            ),
-                          );
-                        }).toList(),
-                        InkWell(onTap: () {}, child: const Icon(Icons.add))
-                      ]),
+                            );
+                          }).toList(),
+                          // add more icons
+                          // InkWell(onTap: () {}, child: const Icon(Icons.add))
+                        ],
+                      ),
                     ),
                   ),
                 ),

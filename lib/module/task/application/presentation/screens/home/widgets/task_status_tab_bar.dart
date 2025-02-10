@@ -17,6 +17,7 @@ class TaskStatusTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const lightRed = Color.fromARGB(255, 255, 127, 127);
     return TabBar(
       controller: tabController,
       isScrollable: true,
@@ -53,7 +54,7 @@ class TaskStatusTabBar extends StatelessWidget {
                 adjustWidth(5.w),
                 CircleAvatar(
                   radius: 9, // Reduced radius
-                  backgroundColor: kred,
+                  backgroundColor: lightRed,
                   child: Obx(() => Text(
                         '${(homeController.progresBarCounts.value.selfToSelf?.all ?? 0) - (homeController.progresBarCounts.value.selfToSelf?.killed ?? 0)}',
                         style: Theme.of(context)
@@ -85,7 +86,7 @@ class TaskStatusTabBar extends StatelessWidget {
                 adjustWidth(5.w),
                 CircleAvatar(
                   radius: 9, // Reduced radius
-                  backgroundColor: kred,
+                  backgroundColor: lightRed,
                   child: Obx(() => Text(
                         '${(homeController.progresBarCounts.value.selfToOthers?.all ?? 0) - (homeController.progresBarCounts.value.selfToOthers?.killed ?? 0)}',
                         style: Theme.of(context)
@@ -117,7 +118,7 @@ class TaskStatusTabBar extends StatelessWidget {
                 adjustWidth(5.w),
                 CircleAvatar(
                   radius: 9, // Reduced radius
-                  backgroundColor: kred,
+                  backgroundColor: lightRed,
                   child: Obx(() => Text(
                         '${(homeController.progresBarCounts.value.othersToSelf?.all ?? 0) - (homeController.progresBarCounts.value.othersToSelf?.killed ?? 0)}',
                         style: Theme.of(context)

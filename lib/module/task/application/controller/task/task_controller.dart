@@ -405,6 +405,9 @@ class CreateTaskController extends GetxController {
 
   bool channelConnected = false;
 
+  /// participants list of task
+  RxList<AssignedToDetail> participants = <AssignedToDetail>[].obs;
+
   void connectChannel({required String taskId}) async {
     print("channel connect ->>>2");
     try {
@@ -432,6 +435,8 @@ class CreateTaskController extends GetxController {
                       (decodedData['task'] as Map<String, dynamic>?) ?? {},
                       uid: token.uid)
                   .copyWith(isOwned: isOwned);
+              // assign participants to the controller
+              participants.value = task.assignedToDetails ?? [];
               if (task.status != singleTask.value.status) {
                 showStatusAnimation.value = false;
                 debouncer.run(() {
@@ -1703,6 +1708,7 @@ class CreateTaskController extends GetxController {
     accessDeninedError.value = false;
     if (singleTask.value.id != singleTaskModel.taskId) {
       singleTask.value = GetTaskResponce();
+      participants.value = [];
     }
     connectChannel(taskId: singleTaskModel.taskId ?? '');
 
@@ -1727,6 +1733,8 @@ class CreateTaskController extends GetxController {
           await checkUserAccess();
           fetchSingleTaskError.value = false;
           isSyncing.value = false; // End syncing indication
+          // assign participants to the controller
+          participants.value = success.assignedToDetails ?? [];
         }
         isLoading.value = false;
 
@@ -1944,7 +1952,7 @@ class CreateTaskController extends GetxController {
   }
 
   // Kill a task
-  void killatask(
+  Future<void> killatask(
       {required KillATaskModel killAtaskModel,
       required BuildContext context}) async {
     isLoading.value = true;
