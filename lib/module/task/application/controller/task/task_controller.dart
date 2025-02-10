@@ -1763,6 +1763,8 @@ class CreateTaskController extends GetxController {
         singleTask.value = success;
         if (success.id != null) {
           isLoading.value = false;
+          // assign participants to the controller
+          participants.value = success.assignedToDetails ?? [];
           checkUserAccess();
         }
       },
