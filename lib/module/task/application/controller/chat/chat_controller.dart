@@ -157,7 +157,17 @@ class ChatController extends GetxController {
   Rx<AssignedToDetail>? userRecording = AssignedToDetail().obs;
   // Define the AppPermissionStatus enum
 
+  /// used to show the message date seperation, where to show the date
   Map<String, DateTopMessage> dateRangeSetter = {};
+
+  /// show mension list for typing message
+  RxList<AssignedToDetail> showMensionList = <AssignedToDetail>[].obs;
+
+  /// last typed message
+  String lastType = '';
+
+  /// last @ index
+  int? lastAtIndex;
 
   /// connect to the channel with task id and handle the messages form the channel
   void connectChannel(BuildContext context, {required String? taskId}) async {
@@ -264,7 +274,6 @@ class ChatController extends GetxController {
       bool fromSend = false}) async {
     /// is the arrived json is a message or operation
     bool isMessage = false;
-    print('decoaded-> $decodedMessage');
     switch (decodedMessage['message_type']) {
       case 'text':
         isMessage = true;
@@ -963,6 +972,41 @@ class ChatController extends GetxController {
         data: {"message_type": "message_read", "message_id": messageId});
   }
 
+  /// mension checking and show mensions
+  void checkForMentions(String value) {
+    int atIndex = value.lastIndexOf('@');
+
+    // Ensure it's a valid @ mention (not preceded by a letter or number)
+    if (atIndex != -1 &&
+        (atIndex == 0 ||
+            !RegExp(r'[a-zA-Z0-9]').hasMatch(value[atIndex - 1]))) {
+      lastAtIndex = atIndex;
+    } else {
+      lastAtIndex = null; // Reset if it's not valid
+      showMensionList.clear();
+      lastType = value;
+      return;
+    }
+
+    // Extract the mention query (text after last @)
+    String mentionQuery = value.substring(lastAtIndex! + 1).toLowerCase();
+
+    // Filter participants based on the mention query
+    if (mentionQuery.isEmpty) {
+      showMensionList.assignAll(
+          Get.find<CreateTaskController>().participants); // Show all users
+    } else {
+      showMensionList.assignAll(
+        Get.find<CreateTaskController>()
+            .participants
+            .where((user) =>
+                (user.name ?? '').toLowerCase().contains(mentionQuery))
+            .toList(),
+      );
+    }
+    lastType = value;
+  }
+
   /// message typing..
   void messageTyping() {
     addMessageToChannel(
@@ -995,10 +1039,15 @@ class ChatController extends GetxController {
           readBy: [],
           timestamp: _getTimeString(),
         );
-        addMessageToChannel(
-            data: {"message_type": "text", "message": text},
-            message: textMessage.toJson());
+        addMessageToChannel(data: {
+          "message_type": "text", "message": text,
+          // list of mensions, [userid] to show the mensions
+          "mentions": mentionedUserIds,
+          // // add message id in replied to for send message as a replay to another message
+          // "replied_to": "message id"
+        }, message: textMessage.toJson());
         controller.clear();
+        mentionedUserIds.value = [];
         firstLoad = false;
       } catch (e) {
         log('Failed to send message: $e');
@@ -1042,7 +1091,6 @@ class ChatController extends GetxController {
 
   /// add vote for pole
   void addVoteforPol({required VotePoll votePoll}) {
-    print('poll vote -> ${votePoll.toJson()}');
     try {
       addMessageToChannel(data: votePoll.toJson());
       controller.clear();

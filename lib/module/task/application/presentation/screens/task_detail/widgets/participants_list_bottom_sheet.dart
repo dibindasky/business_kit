@@ -1,11 +1,15 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
+import 'package:bizkit/module/task/application/presentation/screens/create_task/pop_up/add_paricipant_pop_for_edit_task.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class ParticipantsListBottomSheet extends StatelessWidget {
   const ParticipantsListBottomSheet({super.key});
@@ -37,51 +41,91 @@ class ParticipantsListBottomSheet extends StatelessWidget {
         } else {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: ListView.builder(
-              itemCount:
-                  taskController.singleTask.value.assignedToDetails?.length ??
+            child: Stack(
+              children: [
+                ListView.builder(
+                  itemCount: taskController
+                          .singleTask.value.assignedToDetails?.length ??
                       0,
-              itemBuilder: (context, index) {
-                return Card(
-                  elevation: 0,
-                  // color: kneon.withOpacity(0.1),
-                  child: Container(
-                    margin: const EdgeInsets.only(bottom: 10),
-                    decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                    ),
-                    child: ListTile(
-                      leading: CircleAvatar(
-                        backgroundColor: kblack,
-                        // child: Text(
-                        //   taskController.singleTask.value
-                        //           .assignedToDetails![index].name
-                        //           ?.substring(0, 2)
-                        //           .toUpperCase() ??
-                        //       '',
-                        //   style: Theme.of(context).textTheme.bodyMedium,
-                        // ),
-                        child: NetworkImageWithLoader(
-                          taskController.singleTask.value
-                                  .assignedToDetails?[index].profilePicture ??
-                              "",
-                          radius: 50,
-                          errorWidget: Image.asset(userProfileDummy),
+                  itemBuilder: (context, index) {
+                    return Card(
+                      elevation: 0,
+                      // color: kneon.withOpacity(0.1),
+                      child: Container(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                        ),
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: kblack,
+                            // child: Text(
+                            //   taskController.singleTask.value
+                            //           .assignedToDetails![index].name
+                            //           ?.substring(0, 2)
+                            //           .toUpperCase() ??
+                            //       '',
+                            //   style: Theme.of(context).textTheme.bodyMedium,
+                            // ),
+                            child: NetworkImageWithLoader(
+                              taskController
+                                      .singleTask
+                                      .value
+                                      .assignedToDetails?[index]
+                                      .profilePicture ??
+                                  "",
+                              radius: 50,
+                              errorWidget: Image.asset(userProfileDummy),
+                            ),
+                          ),
+                          title: Text(
+                            taskController.singleTask.value
+                                    .assignedToDetails?[index].name ??
+                                'name',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(fontSize: 14),
+                          ),
                         ),
                       ),
-                      title: Text(
-                        taskController.singleTask.value
-                                .assignedToDetails?[index].name ??
-                            'name',
-                        style: Theme.of(context)
+                    );
+                  },
+                ),
+                Positioned(
+                    bottom: 10.h,
+                    left: 20.w,
+                    right: 20.w,
+                    child: FadeInUp(
+                      animate: true,
+                      child: EventButton(
+                        text: 'Add Paricipants',
+                        onTap: () {
+                          GoRouter.of(context).pop(context);
+                          showModalBottomSheet(
+                            constraints:
+                                BoxConstraints(maxHeight: khieght * 0.8),
+                            enableDrag: true,
+                            isDismissible: true,
+                            isScrollControlled: true,
+                            context: context,
+                            backgroundColor:
+                                Theme.of(context).scaffoldBackgroundColor,
+                            builder: (context) =>
+                                const AddParticipentForTaskEditBottomSheet(),
+                          );
+                        },
+                        textColr: kwhite,
+                        color: neonNewLinearGradient,
+                        borderRadius: 10,
+                        textStyle: Theme.of(context)
                             .textTheme
-                            .displaySmall
-                            ?.copyWith(fontSize: 14),
+                            .bodySmall
+                            ?.copyWith(fontSize: 13.sp),
+                        width: 300.w,
                       ),
-                    ),
-                  ),
-                );
-              },
+                    )),
+              ],
             ),
           );
         }

@@ -313,6 +313,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                         showModalBottomSheet(
                           context: context,
                           enableDrag: true,
+                          constraints: BoxConstraints(maxHeight: khieght * 0.8),
                           isDismissible: true,
                           showDragHandle: true,
                           backgroundColor:
@@ -670,7 +671,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall
-                                              ?.copyWith(fontSize: 14),
+                                              ?.copyWith(fontSize: 13.sp),
                                         ),
                                       ),
                                   ],
@@ -752,14 +753,15 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                           duration: const Duration(seconds: 1),
                                           builder: (context, value, child) {
                                             return Text(
-                                              NumberFormat.currency(
-                                                      decimalDigits: 0,
-                                                      locale: "en_IN",
-                                                      symbol: "₹")
-                                                  .format(value),
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .displaySmall,
+                                                  .displaySmall
+                                                  ?.copyWith(fontSize: 13.sp),
+                                              NumberFormat.currency(
+                                                      locale: "en_IN",
+                                                      symbol: "₹",
+                                                      decimalDigits: 0)
+                                                  .format(value),
                                             );
                                           },
                                         ),

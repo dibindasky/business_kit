@@ -8,8 +8,9 @@ part 'send_requests_responce.g.dart';
 class SendRequestsResponce {
   @JsonKey(name: 'sent_requests')
   List<SentRequest>? sentRequests;
+  int? count;
 
-  SendRequestsResponce({this.sentRequests});
+  SendRequestsResponce({this.sentRequests,this.count});
 
   factory SendRequestsResponce.fromJson(Map<String, dynamic> json) {
     return _$SendRequestsResponceFromJson(json);

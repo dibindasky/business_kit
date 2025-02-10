@@ -160,17 +160,19 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                               ? Obx(() {
                                   return Wrap(
                                     spacing: 10.w,
-                                    runSpacing: 10.h,
+                                    runSpacing: 0.h,
                                     children: [
                                       ...taskController
                                           .participantsForEditQuickTask
                                           .map((participant) => Chip(
-                                                deleteIconColor: kred,
+                                                deleteIconColor: kblack,
                                                 side: const BorderSide(
-                                                    color: neonShade),
+                                                    color: kneon),
                                                 label: Text(
-                                                  participant.name ?? 'name',
-                                                ),
+                                                    participant.name ?? 'name',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displaySmall),
                                                 onDeleted: () {
                                                   log('particpant deleted');
                                                   taskController
@@ -187,10 +189,10 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                                       taskController.userslistNew;
                                   return Wrap(
                                     spacing: 10.w,
-                                    runSpacing: 10.h,
+                                    runSpacing: 0.h,
                                     children: participants
                                         .map((participant) => Chip(
-                                              deleteIconColor: kred,
+                                              deleteIconColor: kblack,
                                               side: const BorderSide(
                                                   color: kneon),
                                               label: Text(
@@ -215,9 +217,14 @@ class QuickTaskCreateUpdateScreen extends StatelessWidget {
                                 : EventButton(
                                     color: neonNewLinearGradient,
                                     width: 300.w,
+                                    borderRadius: 10,
                                     textColr: kwhite,
+                                    textStyle: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(fontSize: 13.sp),
                                     text: edit == true
-                                        ? 'Edit Quick Task'
+                                        ? 'Save Changes'
                                         : 'Create Quick Task',
                                     onTap: () {
                                       if (_formKey.currentState!.validate()) {

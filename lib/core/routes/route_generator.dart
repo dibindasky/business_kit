@@ -982,7 +982,7 @@ class GoRouterConfig {
       pageBuilder: (context, state) {
         final extra = state.extra as Map<String, dynamic>;
 
-        return FadeTransitionPage(
+        return SlideFadePage(
           key: state.pageKey,
           child: ScreenTaskChat(
             active: extra['active'],

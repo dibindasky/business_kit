@@ -142,6 +142,9 @@ class CreateTaskController extends GetxController {
   // List of participants assigned for task editing
   var participantsForEditTask = <AssignedToDetail>[].obs;
 
+  var addParticipantsList = <AssignedToDetail>[].obs;
+  var taskParticipants = <AssignedToDetail>[].obs;
+
   var participantsForEditQuickTask = <QuickTaskAssignedToResponce>[].obs;
 
 // Stores time and expense information related to tasks
@@ -163,6 +166,12 @@ class CreateTaskController extends GetxController {
 
   // List of sent task requests
   RxList<SentRequest> sentRequests = <SentRequest>[].obs;
+
+  /// sent requestt count
+  RxInt sentRequestCount = 0.obs;
+
+  /// received request count
+  RxInt receivedRequestCount = 0.obs;
 
   // List of pinned tasks
   RxList<Task> allPinnedTasks = <Task>[].obs;
@@ -399,6 +408,9 @@ class CreateTaskController extends GetxController {
 
   bool channelConnected = false;
 
+  /// participants list of task
+  RxList<AssignedToDetail> participants = <AssignedToDetail>[].obs;
+
   void connectChannel({required String taskId}) async {
     print("channel connect ->>>2");
     try {
@@ -426,6 +438,8 @@ class CreateTaskController extends GetxController {
                       (decodedData['task'] as Map<String, dynamic>?) ?? {},
                       uid: token.uid)
                   .copyWith(isOwned: isOwned);
+              // assign participants to the controller
+              participants.value = task.assignedToDetails ?? [];
               if (task.status != singleTask.value.status) {
                 showStatusAnimation.value = false;
                 debouncer.run(() {
@@ -668,6 +682,10 @@ class CreateTaskController extends GetxController {
 
   void removeParticipantsForEdit(dynamic participant) {
     participantsForEditTask.remove(participant);
+  }
+
+  void removeParticipants(dynamic participant) {
+    addParticipantsList.remove(participant);
   }
 
   void removeParticipantsForEditQuckTask(dynamic participant) {
@@ -985,8 +1003,9 @@ class CreateTaskController extends GetxController {
         log(failure.message.toString());
       },
       (success) {
-        loadingForSendRequests.value = false;
         sentRequests.assignAll(success.sentRequests ?? []);
+        sentRequestCount.value = success.count ?? 0;
+        loadingForSendRequests.value = false;
       },
     );
   }
@@ -1004,6 +1023,7 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         receivedRequests.assignAll(success.tasks ?? []);
+        receivedRequestCount.value = success.count ?? 0;
         loadingForRecivedRequests.value = false;
       },
     );
@@ -1695,6 +1715,7 @@ class CreateTaskController extends GetxController {
     accessDeninedError.value = false;
     if (singleTask.value.id != singleTaskModel.taskId) {
       singleTask.value = GetTaskResponce();
+      participants.value = [];
     }
     connectChannel(taskId: singleTaskModel.taskId ?? '');
 
@@ -1719,6 +1740,8 @@ class CreateTaskController extends GetxController {
           await checkUserAccess();
           fetchSingleTaskError.value = false;
           isSyncing.value = false; // End syncing indication
+          // assign participants to the controller
+          participants.value = success.assignedToDetails ?? [];
         }
         isLoading.value = false;
 
@@ -1747,6 +1770,8 @@ class CreateTaskController extends GetxController {
         singleTask.value = success;
         if (success.id != null) {
           isLoading.value = false;
+          // assign participants to the controller
+          participants.value = success.assignedToDetails ?? [];
           checkUserAccess();
         }
       },
@@ -1936,7 +1961,7 @@ class CreateTaskController extends GetxController {
   }
 
   // Kill a task
-  void killatask(
+  Future<void> killatask(
       {required KillATaskModel killAtaskModel,
       required BuildContext context}) async {
     isLoading.value = true;

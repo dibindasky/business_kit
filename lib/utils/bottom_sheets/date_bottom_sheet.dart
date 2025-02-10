@@ -1,6 +1,9 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class DatePickingBottomSheet extends StatelessWidget {
   const DatePickingBottomSheet({
@@ -40,7 +43,7 @@ class DatePickingBottomSheet extends StatelessWidget {
                   ),
                   const Icon(
                     Icons.calendar_month_outlined,
-                    color: neonShade,
+                    color: kneon,
                   ),
                 ],
               ),
@@ -75,23 +78,26 @@ class DatePickingBottomSheet extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    OutlinedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: const Text(
-                        'Cancel',
-                      ),
-                    ),
-                    adjustWidth(20),
-                    OutlinedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: const Text(
-                        'Ok',
-                      ),
-                    ),
+                    EventButton(
+                        width: 90.w,
+                        hieght: 40.h,
+                        outlineBorder: true,
+                        text: 'Cancel',
+                        outlineBorderClr: kneon,
+                        textColr: kneon,
+                        onTap: () {
+                          GoRouter.of(context).pop(context);
+                        }),
+                    adjustWidth(10),
+                    EventButton(
+                        width: 90.w,
+                        hieght: 40.h,
+                        showGradiant: false,
+                        text: 'Ok',
+                        textColr: kwhite,
+                        onTap: () {
+                          GoRouter.of(context).pop(context);
+                        }),
                     adjustWidth(20)
                   ],
                 ),

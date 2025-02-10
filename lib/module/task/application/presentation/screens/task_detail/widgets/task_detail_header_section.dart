@@ -1,13 +1,13 @@
 // import 'dart:developer';
 import 'dart:math' as math;
 import 'package:animate_do/animate_do.dart';
-import 'package:bizkit/core/routes/routes.dart';
+// import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
-import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
-import 'package:bizkit/module/task/application/controller/chat/message_count_controller.dart';
+// import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
+// import 'package:bizkit/module/task/application/controller/chat/message_count_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/task_status_dialoge.dart';
-import 'package:bizkit/utils/animations/custom_shrinking_animation.dart';
+// import 'package:bizkit/utils/animations/custom_shrinking_animation.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
@@ -26,7 +26,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final taskController = Get.find<CreateTaskController>();
-    final messageCountController = Get.find<MessageCountController>();
+    // final messageCountController = Get.find<MessageCountController>();
     final internetConnectinController =
         Get.find<InternetConnectionController>();
 
@@ -111,7 +111,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
                                                     angle: angle,
                                                     child: const Icon(
                                                       Icons.sync,
-                                                      color: kneonDark,
+                                                      color: kneon,
                                                       size: 15,
                                                     ),
                                                   );
@@ -134,7 +134,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
                                                     .textTheme
                                                     .displaySmall
                                                     ?.copyWith(
-                                                      color: kneonDark,
+                                                      color: kneon,
                                                     ),
                                               ),
                                             ],
@@ -221,90 +221,90 @@ class TaskDetailHeaderSection extends StatelessWidget {
                       }
                     },
                   ),
-                  adjustWidth(10.w),
-                  Obx(
-                    () => taskController.isLoading.value ||
-                            taskController.singleTask.value.id == null ||
-                            (fromHeirarchy &&
-                                taskController.singleTask.value.isOwned ==
-                                    false)
-                        ? kempty
-                        : Stack(
-                            children: [
-                              Obx(() {
-                                final count = messageCountController
-                                        .unreadCounts[
-                                    taskController.singleTask.value.id ?? ''];
-                                return Badge(
-                                  alignment: Alignment.bottomLeft,
-                                  backgroundColor: kblack,
-                                  isLabelVisible:
-                                      (count != null && count.value != 0),
-                                  label: (count != null && count.value != 0)
-                                      ? Text(count.value.toString() ?? '')
-                                      : kempty,
-                                  child: CircleAvatar(
-                                    backgroundColor: kneon,
-                                    child: IconButton(
-                                      icon: const Icon(
-                                        Iconsax.message,
-                                        size: 20,
-                                      ),
-                                      onPressed: () {
-                                        Get.find<ChatController>()
-                                            .connectChannel(context,
-                                                taskId: taskController
-                                                    .singleTask.value.id);
+                  // adjustWidth(10.w),
+                  // Obx(
+                  //   () => taskController.isLoading.value ||
+                  //           taskController.singleTask.value.id == null ||
+                  //           (fromHeirarchy &&
+                  //               taskController.singleTask.value.isOwned ==
+                  //                   false)
+                  //       ? kempty
+                  //       : Stack(
+                  //           children: [
+                  //             Obx(() {
+                  //               final count = messageCountController
+                  //                       .unreadCounts[
+                  //                   taskController.singleTask.value.id ?? ''];
+                  //               return Badge(
+                  //                 alignment: Alignment.bottomLeft,
+                  //                 backgroundColor: kblack,
+                  //                 isLabelVisible:
+                  //                     (count != null && count.value != 0),
+                  //                 label: (count != null && count.value != 0)
+                  //                     ? Text(count.value.toString() ?? '')
+                  //                     : kempty,
+                  //                 child: CircleAvatar(
+                  //                   backgroundColor: kneon,
+                  //                   child: IconButton(
+                  //                     icon: const Icon(
+                  //                       Iconsax.message,
+                  //                       size: 20,
+                  //                     ),
+                  //                     onPressed: () {
+                  //                       Get.find<ChatController>()
+                  //                           .connectChannel(context,
+                  //                               taskId: taskController
+                  //                                   .singleTask.value.id);
 
-                                        /// pass active task or not as param [(taskController.singleTask.value.isCompleted !=true &&taskController.singleTask.value.isKilled !=true)]
-                                        GoRouter.of(context).push(
-                                          Routes.taskChatScreen,
-                                          extra: {
-                                            'active': taskController.singleTask
-                                                        .value.isCompleted !=
-                                                    true &&
-                                                taskController.singleTask.value
-                                                        .isKilled !=
-                                                    true,
-                                            'taskTitle': taskController
-                                                    .singleTask.value.title ??
-                                                ''
-                                          },
-                                        );
+                  //                       /// pass active task or not as param [(taskController.singleTask.value.isCompleted !=true &&taskController.singleTask.value.isKilled !=true)]
+                  //                       GoRouter.of(context).push(
+                  //                         Routes.taskChatScreen,
+                  //                         extra: {
+                  //                           'active': taskController.singleTask
+                  //                                       .value.isCompleted !=
+                  //                                   true &&
+                  //                               taskController.singleTask.value
+                  //                                       .isKilled !=
+                  //                                   true,
+                  //                           'taskTitle': taskController
+                  //                                   .singleTask.value.title ??
+                  //                               ''
+                  //                         },
+                  //                       );
 
-                                        messageCountController.resetCount(
-                                            id: taskController
-                                                    .singleTask.value.id ??
-                                                '');
-                                      },
-                                    ),
-                                  ),
-                                );
-                              }),
-                              // Obx(() {
-                              //   final count = messageCountController
-                              //           .unreadCounts[
-                              //       taskController.singleTask.value.id ?? ''];
-                              //   if (count == null || count.value == 0) {
-                              //     return kempty;
-                              //   }
-                              //   return Positioned(
-                              //     right: 0,
-                              //     top: 0,
-                              //     child: AnimatedGrowShrinkContainer(
-                              //       animate: true,
-                              //       child: CircleAvatar(
-                              //         radius: 5.w,
-                              //         backgroundColor: Theme.of(context)
-                              //             .colorScheme
-                              //             .onSecondary,
-                              //       ),
-                              //     ),
-                              //   );
-                              // })
-                            ],
-                          ),
-                  ),
+                  //                       messageCountController.resetCount(
+                  //                           id: taskController
+                  //                                   .singleTask.value.id ??
+                  //                               '');
+                  //                     },
+                  //                   ),
+                  //                 ),
+                  //               );
+                  //             }),
+                  //             // Obx(() {
+                  //             //   final count = messageCountController
+                  //             //           .unreadCounts[
+                  //             //       taskController.singleTask.value.id ?? ''];
+                  //             //   if (count == null || count.value == 0) {
+                  //             //     return kempty;
+                  //             //   }
+                  //             //   return Positioned(
+                  //             //     right: 0,
+                  //             //     top: 0,
+                  //             //     child: AnimatedGrowShrinkContainer(
+                  //             //       animate: true,
+                  //             //       child: CircleAvatar(
+                  //             //         radius: 5.w,
+                  //             //         backgroundColor: Theme.of(context)
+                  //             //             .colorScheme
+                  //             //             .onSecondary,
+                  //             //       ),
+                  //             //     ),
+                  //             //   );
+                  //             // })
+                  //           ],
+                  //         ),
+                  // ),
                 ],
               );
             } else {

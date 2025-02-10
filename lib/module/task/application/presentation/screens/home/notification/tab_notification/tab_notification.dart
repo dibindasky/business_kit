@@ -61,23 +61,52 @@ class TaskTabNotification extends StatelessWidget {
                       Radius.circular(23),
                     ),
                   ),
-                  child: TabBar(
-                    dividerHeight: 0,
-                    dividerColor: WidgetStateColor.transparent,
-                    indicatorPadding: const EdgeInsets.all(3),
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    indicator: BoxDecoration(
-                      color: kneon,
-                      borderRadius: kBorderRadius20,
-                    ),
-                    labelStyle: Theme.of(context).textTheme.displaySmall,
-                    labelColor: kwhite,
-                    indicatorColor: knill,
-                    tabs: const [
-                      Tab(text: 'Requests Received'),
-                      Tab(text: 'Requests Sent'),
-                    ],
-                  ),
+                  child: Obx(() => TabBar(
+                        dividerHeight: 0,
+                        dividerColor: WidgetStateColor.transparent,
+                        indicatorPadding: const EdgeInsets.all(3),
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        indicator: BoxDecoration(
+                          color: kneon,
+                          borderRadius: kBorderRadius20,
+                        ),
+                        labelStyle: Theme.of(context).textTheme.displaySmall,
+                        labelColor: kwhite,
+                        indicatorColor: knill,
+                        tabs: [
+                          Tab(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                const Text("Requests Received"),
+                                CircleAvatar(
+                                    radius: 10,
+                                    backgroundColor: kwhite,
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                          "${taskController.receivedRequestCount.value}"),
+                                    )),
+                              ],
+                            ),
+                          ),
+                          Tab(
+                              child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              const Text("Requests Sent"),
+                              CircleAvatar(
+                                  radius: 10,
+                                  backgroundColor: kwhite,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                        "${taskController.sentRequestCount.value}"),
+                                  )),
+                            ],
+                          )),
+                        ],
+                      )),
                 ),
               ),
               Expanded(
