@@ -139,10 +139,10 @@ class UsersLocalService implements UsersLocalRepo {
       log('getUserWithUid success =====> ${users.length}');
       if (users.isEmpty) return Left(Failure());
       TokenModel model = users.first;
-      // final access = await getAccessFromLocalStorage();
-      // access.fold((l) => null, (r) {
-      //   model = model.copyWith(allowedAccesses: r);
-      // });
+      final access = await getAccessFromLocalStorage();
+      access.fold((l) => null, (r) {
+        model = model.copyWith(allowedAccesses: r);
+      });
       return Right(model);
     } catch (e) {
       log('getUserWithUid exception =====> ${e.toString()}');

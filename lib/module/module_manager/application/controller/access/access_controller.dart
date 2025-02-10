@@ -20,7 +20,7 @@ class AccessController extends GetxController {
   Future<void> initUserData() async {
     await getUserRole();
     await getEmployeeId();
-    // await getUserAccess();
+    await getUserAccess();
   }
 
   // is an employee loged in
