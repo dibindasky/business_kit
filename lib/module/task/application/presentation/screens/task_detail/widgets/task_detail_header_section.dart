@@ -111,7 +111,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
                                                     angle: angle,
                                                     child: const Icon(
                                                       Icons.sync,
-                                                      color: kneonDark,
+                                                      color: kneon,
                                                       size: 15,
                                                     ),
                                                   );
@@ -134,7 +134,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
                                                     .textTheme
                                                     .displaySmall
                                                     ?.copyWith(
-                                                      color: kneonDark,
+                                                      color: kneon,
                                                     ),
                                               ),
                                             ],

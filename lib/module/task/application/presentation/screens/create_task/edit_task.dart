@@ -175,7 +175,7 @@ class ScreenEditTask extends StatelessWidget {
                             Obx(() {
                               return Wrap(
                                 spacing: 10.w,
-                                runSpacing: 10.h,
+                                runSpacing: 0.h,
                                 children: [
                                   ...createTaskController
                                       .participantsForEditTask
@@ -184,8 +184,10 @@ class ScreenEditTask extends StatelessWidget {
                                             side: const BorderSide(
                                                 color: neonShade),
                                             label: Text(
-                                              participant.name ?? 'name',
-                                            ),
+                                                participant.name ?? 'name',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall),
                                             onDeleted: () {
                                               log('particpant deleted');
                                               createTaskController
@@ -217,6 +219,11 @@ class ScreenEditTask extends StatelessWidget {
                                   ? const LoadingAnimation()
                                   : EventButton(
                                       textColr: kwhite,
+                                      textStyle: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(fontSize: 13.sp),
+                                      borderRadius: 10,
                                       color: neonNewLinearGradient,
                                       width: 300.w,
                                       text: 'Save Changes',
