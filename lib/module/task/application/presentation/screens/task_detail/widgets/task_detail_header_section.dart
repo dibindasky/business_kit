@@ -221,90 +221,90 @@ class TaskDetailHeaderSection extends StatelessWidget {
                       }
                     },
                   ),
-                  adjustWidth(10.w),
-                  Obx(
-                    () => taskController.isLoading.value ||
-                            taskController.singleTask.value.id == null ||
-                            (fromHeirarchy &&
-                                taskController.singleTask.value.isOwned ==
-                                    false)
-                        ? kempty
-                        : Stack(
-                            children: [
-                              Obx(() {
-                                final count = messageCountController
-                                        .unreadCounts[
-                                    taskController.singleTask.value.id ?? ''];
-                                return Badge(
-                                  alignment: Alignment.bottomLeft,
-                                  backgroundColor: kblack,
-                                  isLabelVisible:
-                                      (count != null && count.value != 0),
-                                  label: (count != null && count.value != 0)
-                                      ? Text(count.value.toString() ?? '')
-                                      : kempty,
-                                  child: CircleAvatar(
-                                    backgroundColor: kneon,
-                                    child: IconButton(
-                                      icon: const Icon(
-                                        Iconsax.message,
-                                        size: 20,
-                                      ),
-                                      onPressed: () {
-                                        Get.find<ChatController>()
-                                            .connectChannel(context,
-                                                taskId: taskController
-                                                    .singleTask.value.id);
+                  // adjustWidth(10.w),
+                  // Obx(
+                  //   () => taskController.isLoading.value ||
+                  //           taskController.singleTask.value.id == null ||
+                  //           (fromHeirarchy &&
+                  //               taskController.singleTask.value.isOwned ==
+                  //                   false)
+                  //       ? kempty
+                  //       : Stack(
+                  //           children: [
+                  //             Obx(() {
+                  //               final count = messageCountController
+                  //                       .unreadCounts[
+                  //                   taskController.singleTask.value.id ?? ''];
+                  //               return Badge(
+                  //                 alignment: Alignment.bottomLeft,
+                  //                 backgroundColor: kblack,
+                  //                 isLabelVisible:
+                  //                     (count != null && count.value != 0),
+                  //                 label: (count != null && count.value != 0)
+                  //                     ? Text(count.value.toString() ?? '')
+                  //                     : kempty,
+                  //                 child: CircleAvatar(
+                  //                   backgroundColor: kneon,
+                  //                   child: IconButton(
+                  //                     icon: const Icon(
+                  //                       Iconsax.message,
+                  //                       size: 20,
+                  //                     ),
+                  //                     onPressed: () {
+                  //                       Get.find<ChatController>()
+                  //                           .connectChannel(context,
+                  //                               taskId: taskController
+                  //                                   .singleTask.value.id);
 
-                                        /// pass active task or not as param [(taskController.singleTask.value.isCompleted !=true &&taskController.singleTask.value.isKilled !=true)]
-                                        GoRouter.of(context).push(
-                                          Routes.taskChatScreen,
-                                          extra: {
-                                            'active': taskController.singleTask
-                                                        .value.isCompleted !=
-                                                    true &&
-                                                taskController.singleTask.value
-                                                        .isKilled !=
-                                                    true,
-                                            'taskTitle': taskController
-                                                    .singleTask.value.title ??
-                                                ''
-                                          },
-                                        );
+                  //                       /// pass active task or not as param [(taskController.singleTask.value.isCompleted !=true &&taskController.singleTask.value.isKilled !=true)]
+                  //                       GoRouter.of(context).push(
+                  //                         Routes.taskChatScreen,
+                  //                         extra: {
+                  //                           'active': taskController.singleTask
+                  //                                       .value.isCompleted !=
+                  //                                   true &&
+                  //                               taskController.singleTask.value
+                  //                                       .isKilled !=
+                  //                                   true,
+                  //                           'taskTitle': taskController
+                  //                                   .singleTask.value.title ??
+                  //                               ''
+                  //                         },
+                  //                       );
 
-                                        messageCountController.resetCount(
-                                            id: taskController
-                                                    .singleTask.value.id ??
-                                                '');
-                                      },
-                                    ),
-                                  ),
-                                );
-                              }),
-                              // Obx(() {
-                              //   final count = messageCountController
-                              //           .unreadCounts[
-                              //       taskController.singleTask.value.id ?? ''];
-                              //   if (count == null || count.value == 0) {
-                              //     return kempty;
-                              //   }
-                              //   return Positioned(
-                              //     right: 0,
-                              //     top: 0,
-                              //     child: AnimatedGrowShrinkContainer(
-                              //       animate: true,
-                              //       child: CircleAvatar(
-                              //         radius: 5.w,
-                              //         backgroundColor: Theme.of(context)
-                              //             .colorScheme
-                              //             .onSecondary,
-                              //       ),
-                              //     ),
-                              //   );
-                              // })
-                            ],
-                          ),
-                  ),
+                  //                       messageCountController.resetCount(
+                  //                           id: taskController
+                  //                                   .singleTask.value.id ??
+                  //                               '');
+                  //                     },
+                  //                   ),
+                  //                 ),
+                  //               );
+                  //             }),
+                  //             // Obx(() {
+                  //             //   final count = messageCountController
+                  //             //           .unreadCounts[
+                  //             //       taskController.singleTask.value.id ?? ''];
+                  //             //   if (count == null || count.value == 0) {
+                  //             //     return kempty;
+                  //             //   }
+                  //             //   return Positioned(
+                  //             //     right: 0,
+                  //             //     top: 0,
+                  //             //     child: AnimatedGrowShrinkContainer(
+                  //             //       animate: true,
+                  //             //       child: CircleAvatar(
+                  //             //         radius: 5.w,
+                  //             //         backgroundColor: Theme.of(context)
+                  //             //             .colorScheme
+                  //             //             .onSecondary,
+                  //             //       ),
+                  //             //     ),
+                  //             //   );
+                  //             // })
+                  //           ],
+                  //         ),
+                  // ),
                 ],
               );
             } else {
