@@ -1,13 +1,13 @@
 // import 'dart:developer';
 import 'dart:math' as math;
 import 'package:animate_do/animate_do.dart';
-import 'package:bizkit/core/routes/routes.dart';
+// import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
-import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
-import 'package:bizkit/module/task/application/controller/chat/message_count_controller.dart';
+// import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
+// import 'package:bizkit/module/task/application/controller/chat/message_count_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/task_status_dialoge.dart';
-import 'package:bizkit/utils/animations/custom_shrinking_animation.dart';
+// import 'package:bizkit/utils/animations/custom_shrinking_animation.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
@@ -26,7 +26,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final taskController = Get.find<CreateTaskController>();
-    final messageCountController = Get.find<MessageCountController>();
+    // final messageCountController = Get.find<MessageCountController>();
     final internetConnectinController =
         Get.find<InternetConnectionController>();
 

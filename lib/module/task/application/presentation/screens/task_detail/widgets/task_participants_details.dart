@@ -313,6 +313,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                         showModalBottomSheet(
                           context: context,
                           enableDrag: true,
+                          constraints: BoxConstraints(maxHeight: khieght * 0.8),
                           isDismissible: true,
                           showDragHandle: true,
                           backgroundColor:
