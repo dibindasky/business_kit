@@ -29,141 +29,149 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
   Widget build(BuildContext context) {
     final controller = Get.find<ChatController>();
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 500),
-      height: 50.h + maxLines * 10.h,
-      width: double.infinity,
-      decoration: const BoxDecoration(
-        // color: klightDarkGrey,
-        border: Border(
-          top: BorderSide(color: kGrayLight, width: 1),
-        ),
-      ),
-      child: Row(
+      duration: const Duration(milliseconds: 300),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
-            onPressed: () {
-              showDialog(
-                  context: context,
-                  builder: (context) => const AttachmentsChatDialog());
-            },
-            icon: const Icon(Icons.add, color: kneon),
-          ),
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.h),
-              child: ClipRRect(
-                borderRadius: kBorderRadius25,
-                child: TextField(
-                  onTap: () {
-                    Timer(const Duration(milliseconds: 200), () {
-                      if (controller.loadedImages.isEmpty) {
-                        controller.chatScrollController.animateTo(
-                          controller
-                              .chatScrollController.position.minScrollExtent,
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.ease,
-                        );
-                      }
-                    });
-                  },
-                  controller: controller.controller,
-                  onChanged: (value) {
-                    onChanged(value, context);
-                  },
-                  textInputAction: TextInputAction.newline,
-                  maxLines: maxLines == 1 ? null : maxLines,
-                  style: textStyle1.copyWith(color: kblack),
-                  decoration: InputDecoration(
-                    focusColor: knill,
-                    focusedBorder: InputBorder.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 0),
-                    hintText: 'Send message ...',
-                    hintStyle: Theme.of(context).textTheme.displaySmall,
-                    filled: true,
-                    enabledBorder: InputBorder.none,
-                    fillColor: kwhite,
-                    border: InputBorder.none,
-                  ),
-                ),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 500),
+            height: 50.h + maxLines * 10.h,
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              // color: klightDarkGrey,
+              border: Border(
+                top: BorderSide(color: kGrayLight, width: 1),
               ),
             ),
-          ),
-          Obx(
-            () => controller.loadedImages.isNotEmpty ||
-                    controller.controller.text != ''
-                ? IconButton(
-                    onPressed: () {
-                      controller.loadedImages.isNotEmpty
-                          // send image if image is selected
-                          ? controller.sendImageBase64()
-                          // send text message
-                          : controller.sendTextMessage();
-                      setState(() {
-                        maxLines = 1;
-                      });
-                    },
-                    icon: const Icon(
-                      Icons.send,
-                      color: kneon,
-                    ),
-                  )
-                : Row(
-                    children: [
-                      GestureDetector(
+            child: Row(
+              children: [
+                IconButton(
+                  onPressed: () {
+                    showDialog(
+                        context: context,
+                        builder: (context) => const AttachmentsChatDialog());
+                  },
+                  icon: const Icon(Icons.add, color: kneon),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10.h),
+                    child: ClipRRect(
+                      borderRadius: kBorderRadius25,
+                      child: TextField(
                         onTap: () {
-                          controller.getImageBase64(camera: true);
+                          Timer(const Duration(milliseconds: 200), () {
+                            if (controller.loadedImages.isEmpty) {
+                              controller.chatScrollController.animateTo(
+                                controller
+                                    .chatScrollController.position.minScrollExtent,
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.ease,
+                              );
+                            }
+                          });
                         },
-                        child: const Padding(
-                          padding: EdgeInsets.only(left: 5),
-                          child: CircleAvatar(
-                            radius: 18,
-                            child: Icon(
-                              Icons.camera_alt_outlined,
-                              size: 19,
-                            ),
-                          ),
+                        controller: controller.controller,
+                        onChanged: (value) {
+                          onChanged(value, context);
+                        },
+                        textInputAction: TextInputAction.newline,
+                        maxLines: maxLines == 1 ? null : maxLines,
+                        style: textStyle1.copyWith(color: kblack),
+                        decoration: InputDecoration(
+                          focusColor: knill,
+                          focusedBorder: InputBorder.none,
+                          contentPadding:
+                              EdgeInsets.symmetric(horizontal: 10.w, vertical: 0),
+                          hintText: 'Send message ...',
+                          hintStyle: Theme.of(context).textTheme.displaySmall,
+                          filled: true,
+                          enabledBorder: InputBorder.none,
+                          fillColor: kwhite,
+                          border: InputBorder.none,
                         ),
                       ),
-                      Obx(() {
-                        return GestureDetector(
-                          onTap: controller.micTap,
-                          onLongPress: controller.micTap,
-                          onLongPressUp: controller.micTap,
-                          child: Padding(
-                            padding: const EdgeInsets.only(right: 5, left: 5),
-                            child: CircleAvatar(
-                              radius: controller.isRecording.value ? 30 : 18,
-                              backgroundColor: controller.isRecording.value
-                                  ? kred.withOpacity(0.2)
-                                  : kneon,
-                              child: Icon(
-                                controller.isRecording.value
-                                    ? Icons.stop_circle_outlined
-                                    : Icons.mic,
-                                size: controller.isRecording.value ? 25 : 18,
-                                color: controller.isRecording.value
-                                    ? kred
-                                    : kblack,
+                    ),
+                  ),
+                ),
+                Obx(
+                  () => controller.loadedImages.isNotEmpty ||
+                          controller.controller.text != ''
+                      ? IconButton(
+                          onPressed: () {
+                            controller.loadedImages.isNotEmpty
+                                // send image if image is selected
+                                ? controller.sendImageBase64()
+                                // send text message
+                                : controller.sendTextMessage();
+                            setState(() {
+                              maxLines = 1;
+                            });
+                          },
+                          icon: const Icon(
+                            Icons.send,
+                            color: kneon,
+                          ),
+                        )
+                      : Row(
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                controller.getImageBase64(camera: true);
+                              },
+                              child: const Padding(
+                                padding: EdgeInsets.only(left: 5),
+                                child: CircleAvatar(
+                                  radius: 18,
+                                  child: Icon(
+                                    Icons.camera_alt_outlined,
+                                    size: 19,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        );
-                      })
-                      // IconButton(
-                      //   onPressed: () {
-
-                      //     // Navigator.push(
-                      //     //     context,
-                      //     //     MaterialPageRoute(
-                      //     //       builder: (context) => AudioRecorderScreen(),
-                      //     //     ));
-                      //   },
-                      //   icon: const Icon(Icons.mic, color: neonShade),
-                      // ),
-                    ],
-                  ),
-          )
+                            Obx(() {
+                              return GestureDetector(
+                                onTap: controller.micTap,
+                                onLongPress: controller.micTap,
+                                onLongPressUp: controller.micTap,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 5, left: 5),
+                                  child: CircleAvatar(
+                                    radius: controller.isRecording.value ? 30 : 18,
+                                    backgroundColor: controller.isRecording.value
+                                        ? kred.withOpacity(0.2)
+                                        : kneon,
+                                    child: Icon(
+                                      controller.isRecording.value
+                                          ? Icons.stop_circle_outlined
+                                          : Icons.mic,
+                                      size: controller.isRecording.value ? 25 : 18,
+                                      color: controller.isRecording.value
+                                          ? kred
+                                          : kblack,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            })
+                            // IconButton(
+                            //   onPressed: () {
+          
+                            //     // Navigator.push(
+                            //     //     context,
+                            //     //     MaterialPageRoute(
+                            //     //       builder: (context) => AudioRecorderScreen(),
+                            //     //     ));
+                            //   },
+                            //   icon: const Icon(Icons.mic, color: neonShade),
+                            // ),
+                          ],
+                        ),
+                )
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -172,7 +180,7 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
   void onChanged(String value, BuildContext context) async {
     // final taskController = Get.find<CreateTaskController>();
     final controller = Get.find<ChatController>();
-    controller.checkForMensions(value);
+    controller.checkForMentions(value);
     controller.messageTyping();
     // if (value.isNotEmpty && value[value.length] == '@') {
     //   final RenderBox button = context.findRenderObject() as RenderBox;
