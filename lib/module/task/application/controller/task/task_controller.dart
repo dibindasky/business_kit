@@ -164,6 +164,12 @@ class CreateTaskController extends GetxController {
   // List of sent task requests
   RxList<SentRequest> sentRequests = <SentRequest>[].obs;
 
+  /// sent requestt count
+  RxInt sentRequestCount = 0.obs;
+
+  /// received request count
+  RxInt receivedRequestCount = 0.obs;
+
   // List of pinned tasks
   RxList<Task> allPinnedTasks = <Task>[].obs;
 
@@ -985,8 +991,9 @@ class CreateTaskController extends GetxController {
         log(failure.message.toString());
       },
       (success) {
-        loadingForSendRequests.value = false;
         sentRequests.assignAll(success.sentRequests ?? []);
+        sentRequestCount.value = success.count ?? 0;
+        loadingForSendRequests.value = false;
       },
     );
   }
@@ -1004,6 +1011,7 @@ class CreateTaskController extends GetxController {
       },
       (success) {
         receivedRequests.assignAll(success.tasks ?? []);
+        receivedRequestCount.value = success.count ?? 0;
         loadingForRecivedRequests.value = false;
       },
     );
