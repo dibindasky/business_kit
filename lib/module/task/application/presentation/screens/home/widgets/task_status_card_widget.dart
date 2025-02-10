@@ -2,10 +2,12 @@ import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/task/application/controller/home_controller/home_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
+import 'package:bizkit/module/task/domain/model/dashboard/get_recent_tasks_responce/recent_tasks/recent_tasks.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
 import 'package:bizkit/utils/clipper/task_status_clipper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/marquee/overflow_marquee_text.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -104,9 +106,10 @@ class TaskStatusCardWidget extends StatelessWidget {
                           child: FadeInRight(
                             animate: true,
                             child: Obx(() {
-                              if (homeController.taskStatusTabIndex.value ==
-                                      0 &&
-                                  homeController.selfieTasks.isEmpty &&
+                              List<RecentTasks> tasksList =
+                                  _getTaskListByTabIndex(homeController);
+
+                              if (tasksList.isEmpty &&
                                   homeController.loadingForRecentTasks.value) {
                                 return ShimmerLoader(
                                   itemCount: 10,
@@ -115,13 +118,10 @@ class TaskStatusCardWidget extends StatelessWidget {
                                   width: 190.w,
                                   seprator: kWidth20,
                                 );
-                              } else if (homeController
-                                          .taskStatusTabIndex.value ==
-                                      0 &&
-                                  homeController.selfieTasks.isEmpty) {
+                              } else if (tasksList.isEmpty) {
                                 return Center(
                                   child: Text(
-                                    'Self tasks not available',
+                                    _getNoTaskMessage(homeController),
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall
@@ -132,62 +132,7 @@ class TaskStatusCardWidget extends StatelessWidget {
                                   ),
                                 );
                               }
-                              if (homeController.taskStatusTabIndex.value ==
-                                      1 &&
-                                  homeController.toOthersTasks.isEmpty &&
-                                  homeController.loadingForRecentTasks.value) {
-                                return ShimmerLoader(
-                                  itemCount: 10,
-                                  scrollDirection: Axis.horizontal,
-                                  height: 60.h,
-                                  width: 190.w,
-                                  seprator: kWidth20,
-                                );
-                              } else if (homeController
-                                          .taskStatusTabIndex.value ==
-                                      1 &&
-                                  homeController.toOthersTasks.isEmpty) {
-                                return Center(
-                                  child: Text(
-                                    'Self to others tasks not available',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall
-                                        ?.copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .onTertiary),
-                                  ),
-                                );
-                              }
-                              if (homeController.taskStatusTabIndex.value ==
-                                      2 &&
-                                  homeController.toMeTasks.isEmpty &&
-                                  homeController.loadingForRecentTasks.value) {
-                                return ShimmerLoader(
-                                  itemCount: 10,
-                                  scrollDirection: Axis.horizontal,
-                                  height: 60.h,
-                                  width: 190.w,
-                                  seprator: kWidth20,
-                                );
-                              } else if (homeController
-                                          .taskStatusTabIndex.value ==
-                                      2 &&
-                                  homeController.toMeTasks.isEmpty) {
-                                return Center(
-                                  child: Text(
-                                    'Other to self tasks not available',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall
-                                        ?.copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .onTertiary),
-                                  ),
-                                );
-                              }
+
                               return ListView.separated(
                                   scrollDirection: Axis.horizontal,
                                   itemBuilder: (context, index) {
@@ -219,29 +164,29 @@ class TaskStatusCardWidget extends StatelessWidget {
                                             .clear();
                                       },
                                       child: Container(
-                                        width: 140.w,
-                                        height: 50.h,
-                                        margin: const EdgeInsets.all(3),
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 10),
-                                        decoration: BoxDecoration(
-                                          color: kwhite.withOpacity(0.2),
-                                          borderRadius: kBorderRadius10,
-                                        ),
-                                        child: Center(
-                                          child: FittedBox(
-                                            fit: BoxFit.scaleDown,
-                                            child: Text(tasks.taskTitle ?? '',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall
-                                                    ?.copyWith(
-                                                        color: Theme.of(context)
-                                                            .colorScheme
-                                                            .onTertiary)),
+                                          width: 140.w,
+                                          height: 50.h,
+                                          margin: const EdgeInsets.all(3),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10),
+                                          decoration: BoxDecoration(
+                                            color: kwhite.withOpacity(0.2),
+                                            borderRadius: kBorderRadius10,
                                           ),
-                                        ),
-                                      ),
+                                          child: Center(
+                                            child: OverflowMarqueeText(
+                                              text: tasks.taskTitle ?? '',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall!
+                                                  .copyWith(
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .onTertiary,
+                                                    fontSize: 13.sp,
+                                                  ),
+                                            ),
+                                          )),
                                     );
                                   },
                                   separatorBuilder: (context, index) =>
@@ -249,16 +194,16 @@ class TaskStatusCardWidget extends StatelessWidget {
                                   itemCount: homeController
                                               .taskStatusTabIndex.value ==
                                           0
-                                      ? homeController.selfieTasks.length > 3
-                                          ? 3
+                                      ? homeController.selfieTasks.length > 7
+                                          ? 7
                                           : homeController.selfieTasks.length
                                       : homeController
                                                   .taskStatusTabIndex.value ==
                                               1
                                           ? homeController
                                                       .toOthersTasks.length >
-                                                  3
-                                              ? 3
+                                                  7
+                                              ? 7
                                               : homeController
                                                   .toOthersTasks.length
                                           : homeController.taskStatusTabIndex
@@ -266,8 +211,8 @@ class TaskStatusCardWidget extends StatelessWidget {
                                                   2
                                               ? homeController
                                                           .toMeTasks.length >
-                                                      3
-                                                  ? 3
+                                                      7
+                                                  ? 7
                                                   : homeController
                                                       .toMeTasks.length
                                               : 0);
@@ -297,5 +242,32 @@ class TaskStatusCardWidget extends StatelessWidget {
         )
       ],
     );
+  }
+
+  List<RecentTasks> _getTaskListByTabIndex(
+      TaskHomeScreenController homeController) {
+    switch (homeController.taskStatusTabIndex.value) {
+      case 0:
+        return homeController.selfieTasks;
+      case 1:
+        return homeController.toOthersTasks;
+      case 2:
+        return homeController.toMeTasks;
+      default:
+        return [];
+    }
+  }
+
+  String _getNoTaskMessage(TaskHomeScreenController homeController) {
+    switch (homeController.taskStatusTabIndex.value) {
+      case 0:
+        return 'Self tasks not available';
+      case 1:
+        return 'Self to others tasks not available';
+      case 2:
+        return 'Other to self tasks not available';
+      default:
+        return 'No tasks available';
+    }
   }
 }

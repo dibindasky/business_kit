@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
@@ -10,6 +11,7 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -47,445 +49,140 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // height: khieght,
-      padding: EdgeInsets.symmetric(horizontal: 15.w),
-      child: Column(
-        children: [
-          kHeight20,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Stack(
+      children: [
+        Container(
+          // height: khieght,
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          child: Column(
             children: [
-              Text('Add Participants',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall
-                      ?.copyWith(fontSize: 14)),
-              GestureDetector(
-                onTap: () {
-                  taskController.searchController.clear();
-                  GoRouter.of(context).pop();
-                },
-                child: const CircleAvatar(
-                  radius: 18,
-                  backgroundColor: kblack,
-                  child: Icon(
-                    Icons.close,
-                    color: kwhite,
-                    size: 17,
-                  ),
-                ),
-              )
-            ],
-          ),
-          kHeight10,
-          TaskTextField(
-            onTapOutside: () => FocusScope.of(context).unfocus(),
-            onChanged: (value) {
-              searchMethod(value);
-            },
-            controller: taskController.searchController,
-            hintText: 'Find your Participant',
-            showBorder: true,
-            fillColor: knill,
-            suffixIcon: taskController.searchController.text.isEmpty
-                ? null
-                : IconButton(
-                    onPressed: () {
+              kHeight20,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Add Participants',
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(fontSize: 14)),
+                  GestureDetector(
+                    onTap: () {
                       taskController.searchController.clear();
-                      searchMethod('');
+                      GoRouter.of(context).pop();
                     },
-                    icon: const Icon(Icons.close),
-                  ),
-          ),
-          adjustHieght(10.h),
-          TabBar(
-            overlayColor: WidgetStateColor.transparent,
-            isScrollable: true,
-            indicatorSize: TabBarIndicatorSize.tab,
-            tabAlignment: TabAlignment.start,
-            dividerColor: kGreyNormal,
-            controller: tabController,
-            indicatorWeight: 2,
-            indicatorColor: Theme.of(context).colorScheme.primary,
-            labelColor: Theme.of(context).colorScheme.onPrimary,
-            onTap: (value) {
-              if (value == 0) {
-                taskController.recentlySearched(searchQuery: '');
-              } else if (value == 1) {
-                taskController.userSearchfilterType.value = 'all';
-                taskController.searchUsers(tabController.index);
-              } else {
-                taskController.userSearchfilterType.value = 'organization';
-                taskController.searchUsers(tabController.index);
-              }
-            },
-            tabs: [
-              Tab(
-                child: Text(
-                  'Frequently used',
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
+                    child: const CircleAvatar(
+                      radius: 18,
+                      backgroundColor: kblack,
+                      child: Icon(
+                        Icons.close,
+                        color: kwhite,
+                        size: 17,
+                      ),
+                    ),
+                  )
+                ],
               ),
-              Tab(
-                child: Text(
-                  ' All ',
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-              ),
-              if (accessController.userRole.value == 'employee')
-                Tab(
-                  child: Text(
-                    'organization',
-                    style: Theme.of(context).textTheme.displaySmall,
-                  ),
-                ),
-            ],
-          ),
-          adjustHieght(20.h),
-          Expanded(
-            child: TabBarView(
-              physics: const NeverScrollableScrollPhysics(),
-              controller: tabController,
-              children: [
-                GetBuilder<CreateTaskController>(
-                  id: 'searchUser',
-                  builder: (controller) {
-                    if (controller.recentlyUserSearchLoading.value) {
-                      return ShimmerLoaderSearchParticipants(
-                          seprator: kHeight5,
-                          itemCount: 5,
-                          height: 50.h,
-                          width: double.infinity);
-                    } else if (controller.recentlySearcheduserslist.isEmpty) {
-                      return Center(
-                          child: Text(
-                        'No participants found.',
-                        style: Theme.of(context).textTheme.displaySmall,
-                      ));
-                    } else {
-                      return ListView.separated(
-                        controller: controller.searchScrollController,
-                        itemCount: controller.recentlySearcheduserslist.length,
-                        separatorBuilder: (context, index) => Divider(
-                          endIndent: 30.w,
-                          indent: 30.w,
-                          height: 0,
-                          color: kgrey,
-                          thickness: 0,
-                        ),
-                        itemBuilder: (context, index) {
-                          final user =
-                              controller.recentlySearcheduserslist[index];
-                          final isAlreadyAdded = controller.userslistNew.any(
-                              (participant) =>
-                                  participant.userId == user.userId);
-
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                backgroundColor: kblack,
-                                // radius: 20,
-                                child: NetworkImageWithLoader(
-                                  user.photo ?? '',
-                                  radius: 50,
-                                  errorWidget: Image.asset(userProfileDummy),
-                                ),
-                              ),
-                              title: Text(
-                                user.name ?? 'No Name',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 13),
-                              ),
-                              subtitle: Text(
-                                maskEmail(user.email ?? ''),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 10),
-                              ),
-                              trailing: GestureDetector(
-                                onTap: () {
-                                  if (isAlreadyAdded) {
-                                    controller.userslistNew.removeWhere(
-                                        (participant) =>
-                                            participant.userId == user.userId);
-
-                                    controller.updateUserInRecentlySearched(
-                                        user: user);
-                                  } else {
-                                    final participant =
-                                        UserSearchSuccessResponce(
-                                      name: user.name,
-                                      userId: user.userId,
-                                      // isAccepted: 'pending',
-                                    );
-
-                                    controller.userslistNew.add(participant);
-                                    controller.addUserToRecentlySearched(
-                                        user: user);
-                                  }
-
-                                  taskController.update(['searchUser']);
-                                  log('Participants  ${taskController.userslistNew.map(
-                                        (element) => element.name,
-                                      ).join(
-                                        ', ',
-                                      )}');
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 15.w, vertical: 5.w),
-                                  decoration: BoxDecoration(
-                                    color: isAlreadyAdded ? null : kneon,
-                                    borderRadius: kBorderRadius5,
-                                    border: Border.all(color: kneonDark),
-                                  ),
-                                  child: isAlreadyAdded
-                                      ? Text(
-                                          'Remove',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(color: kneonDark),
-                                        )
-                                      : Text(
-                                          'Add',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(color: kwhite),
-                                        ),
-                                ),
-                              ),
-                            ),
-                          );
+              kHeight10,
+              TaskTextField(
+                onTapOutside: () => FocusScope.of(context).unfocus(),
+                onChanged: (value) {
+                  searchMethod(value);
+                },
+                controller: taskController.searchController,
+                hintText: 'Find your Participant',
+                showBorder: true,
+                fillColor: knill,
+                suffixIcon: taskController.searchController.text.isEmpty
+                    ? null
+                    : IconButton(
+                        onPressed: () {
+                          taskController.searchController.clear();
+                          searchMethod('');
                         },
-                      );
-                    }
-                  },
-                ),
-                GetBuilder<CreateTaskController>(
-                  id: 'searchUser',
-                  builder: (controller) {
-                    if (controller.searchLoading.value) {
-                      return ShimmerLoaderSearchParticipants(
-                          seprator: kHeight5,
-                          itemCount: 5,
-                          height: 50.h,
-                          width: double.infinity);
-                    } else if (!internetConnectinController
-                            .isConnectedToInternet.value &&
-                        controller.userslist.isEmpty) {
-                      return Column(
-                        children: [
-                          Expanded(
-                            child: SizedBox(
-                              width: 250.w,
-                              child: InternetConnectionLostWidget(
-                                onTap: () {
-                                  taskController.userSearchfilterType.value =
-                                      'all';
-                                  taskController
-                                      .searchUsers(tabController.index);
-                                },
-                              ),
-                            ),
-                          ),
-                        ],
-                      );
-                    } else if (controller.userslist.isEmpty) {
-                      return Center(
-                          child: Text(
-                        'No participants found.',
+                        icon: const Icon(Icons.close),
+                      ),
+              ),
+              adjustHieght(10.h),
+              TabBar(
+                overlayColor: WidgetStateColor.transparent,
+                isScrollable: true,
+                indicatorSize: TabBarIndicatorSize.tab,
+                tabAlignment: TabAlignment.start,
+                dividerColor: kGreyNormal,
+                controller: tabController,
+                indicatorWeight: 2,
+                indicatorColor: Theme.of(context).colorScheme.primary,
+                labelColor: Theme.of(context).colorScheme.onPrimary,
+                onTap: (value) {
+                  if (value == 0) {
+                    taskController.recentlySearched(searchQuery: '');
+                  } else if (value == 1) {
+                    taskController.userSearchfilterType.value = 'all';
+                    taskController.searchUsers(tabController.index);
+                  } else {
+                    taskController.userSearchfilterType.value = 'organization';
+                    taskController.searchUsers(tabController.index);
+                  }
+                },
+                tabs: [
+                  Tab(
+                    child: Text(
+                      'Frequently used',
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
+                  ),
+                  Tab(
+                    child: Text(
+                      ' All ',
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
+                  ),
+                  if (accessController.userRole.value == 'employee')
+                    Tab(
+                      child: Text(
+                        'organization',
                         style: Theme.of(context).textTheme.displaySmall,
-                      ));
-                    } else {
-                      return ListView.separated(
-                        controller: controller.searchScrollController,
-                        itemCount: controller.userslist.length +
-                            (taskController.searchLoadMoreLoading.value
-                                ? 1
-                                : 0),
-                        separatorBuilder: (context, index) => Divider(
-                          endIndent: 30.w,
-                          indent: 30.w,
-                          height: 0,
-                          color: kgrey,
-                          thickness: 0,
-                        ),
-                        itemBuilder: (context, index) {
-                          if (index == taskController.userslist.length &&
-                              taskController.searchLoadMoreLoading.value) {
-                            return ShimmerLoaderSearchParticipants(
-                              seprator: kHeight10,
-                              itemCount: 1,
+                      ),
+                    ),
+                ],
+              ),
+              adjustHieght(20.h),
+              Expanded(
+                child: TabBarView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  controller: tabController,
+                  children: [
+                    GetBuilder<CreateTaskController>(
+                      id: 'searchUser',
+                      builder: (controller) {
+                        if (controller.recentlyUserSearchLoading.value) {
+                          return ShimmerLoaderSearchParticipants(
+                              seprator: kHeight5,
+                              itemCount: 5,
                               height: 50.h,
-                              width: 200.w,
-                            );
-                          } else {
-                            final user = controller.userslist[index];
-                            final isAlreadyAdded = controller.userslistNew.any(
-                                (participant) =>
-                                    participant.userId == user.userId);
-
-                            return Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: ListTile(
-                                leading: CircleAvatar(
-                                  backgroundColor: kblack,
-                                  // radius: 20,
-                                  child: NetworkImageWithLoader(
-                                    user.photo ?? '',
-                                    radius: 50,
-                                    errorWidget: Image.asset(userProfileDummy),
-                                  ),
-                                ),
-                                title: Text(
-                                  user.name ?? 'No Name',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(fontSize: 13),
-                                ),
-                                subtitle: Text(
-                                  maskEmail(user.email ?? ''),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(fontSize: 10),
-                                ),
-                                trailing: GestureDetector(
-                                  onTap: () {
-                                    if (isAlreadyAdded) {
-                                      controller.userslistNew.removeWhere(
-                                          (participant) =>
-                                              participant.userId ==
-                                              user.userId);
-                                      controller.updateUserInRecentlySearched(
-                                          user: user);
-                                    } else {
-                                      final participant =
-                                          UserSearchSuccessResponce(
-                                        name: user.name,
-                                        userId: user.userId,
-                                        // isAccepted: 'pending',
-                                      );
-                                      controller.userslistNew.add(participant);
-                                      controller.addUserToRecentlySearched(
-                                          user: user);
-                                    }
-
-                                    taskController.update(['searchUser']);
-                                    log('Participants  ${taskController.userslistNew.map(
-                                          (element) => element.name,
-                                        ).join(
-                                          ', ',
-                                        )}');
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15.w, vertical: 5.w),
-                                    decoration: BoxDecoration(
-                                      color: isAlreadyAdded ? null : kneon,
-                                      borderRadius: kBorderRadius5,
-                                      border: Border.all(color: kneonDark),
-                                    ),
-                                    child: isAlreadyAdded
-                                        ? Text(
-                                            'Remove',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(color: kneonDark),
-                                          )
-                                        : Text(
-                                            'Add',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(color: kwhite),
-                                          ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          }
-                        },
-                      );
-                    }
-                  },
-                ),
-                if (accessController.userRole.value == 'employee')
-                  GetBuilder<CreateTaskController>(
-                    id: 'searchUser',
-                    builder: (controller) {
-                      if (controller.organizationSearchLoading.value) {
-                        return ShimmerLoaderSearchParticipants(
-                            seprator: kHeight5,
-                            itemCount: 5,
-                            height: 50.h,
-                            width: double.infinity);
-                      } else if (!internetConnectinController
-                              .isConnectedToInternet.value &&
-                          controller.organizationUserslist.isEmpty) {
-                        return Column(
-                          children: [
-                            Expanded(
-                              child: SizedBox(
-                                width: 250.w,
-                                child: InternetConnectionLostWidget(
-                                  onTap: () {
-                                    taskController.userSearchfilterType.value =
-                                        'organization';
-                                    taskController
-                                        .searchUsers(tabController.index);
-                                  },
-                                ),
-                              ),
+                              width: double.infinity);
+                        } else if (controller
+                            .recentlySearcheduserslist.isEmpty) {
+                          return Center(
+                              child: Text(
+                            'No participants found.',
+                            style: Theme.of(context).textTheme.displaySmall,
+                          ));
+                        } else {
+                          return ListView.separated(
+                            controller: controller.searchScrollController,
+                            itemCount:
+                                controller.recentlySearcheduserslist.length,
+                            separatorBuilder: (context, index) => Divider(
+                              endIndent: 30.w,
+                              indent: 30.w,
+                              height: 0,
+                              color: kgrey,
+                              thickness: 0,
                             ),
-                          ],
-                        );
-                      } else if (controller.organizationUserslist.isEmpty) {
-                        return Center(
-                            child: Text(
-                          'No participants found.',
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ));
-                      } else {
-                        return ListView.separated(
-                          controller:
-                              controller.organizationSearchScrollController,
-                          itemCount: controller.organizationUserslist.length +
-                              (taskController
-                                      .organizationSearchLoadMoreLoading.value
-                                  ? 1
-                                  : 0),
-                          separatorBuilder: (context, index) => Divider(
-                            endIndent: 30.w,
-                            indent: 30.w,
-                            height: 0,
-                            color: kgrey,
-                            thickness: 0,
-                          ),
-                          itemBuilder: (context, index) {
-                            if (index ==
-                                    taskController
-                                        .organizationUserslist.length &&
-                                taskController
-                                    .organizationSearchLoadMoreLoading.value) {
-                              return ShimmerLoaderSearchParticipants(
-                                seprator: kHeight10,
-                                itemCount: 1,
-                                height: 50.h,
-                                width: 200.w,
-                              );
-                            } else {
+                            itemBuilder: (context, index) {
                               final user =
-                                  controller.organizationUserslist[index];
+                                  controller.recentlySearcheduserslist[index];
                               final isAlreadyAdded = controller.userslistNew
                                   .any((participant) =>
                                       participant.userId == user.userId);
@@ -524,6 +221,7 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                                             (participant) =>
                                                 participant.userId ==
                                                 user.userId);
+
                                         controller.updateUserInRecentlySearched(
                                             user: user);
                                       } else {
@@ -574,17 +272,371 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
                                   ),
                                 ),
                               );
-                            }
-                          },
-                        );
-                      }
-                    },
-                  ),
-              ],
-            ),
-          )
-        ],
-      ),
+                            },
+                          );
+                        }
+                      },
+                    ),
+                    GetBuilder<CreateTaskController>(
+                      id: 'searchUser',
+                      builder: (controller) {
+                        if (controller.searchLoading.value) {
+                          return ShimmerLoaderSearchParticipants(
+                              seprator: kHeight5,
+                              itemCount: 5,
+                              height: 50.h,
+                              width: double.infinity);
+                        } else if (!internetConnectinController
+                                .isConnectedToInternet.value &&
+                            controller.userslist.isEmpty) {
+                          return Column(
+                            children: [
+                              Expanded(
+                                child: SizedBox(
+                                  width: 250.w,
+                                  child: InternetConnectionLostWidget(
+                                    onTap: () {
+                                      taskController
+                                          .userSearchfilterType.value = 'all';
+                                      taskController
+                                          .searchUsers(tabController.index);
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        } else if (controller.userslist.isEmpty) {
+                          return Center(
+                              child: Text(
+                            'No participants found.',
+                            style: Theme.of(context).textTheme.displaySmall,
+                          ));
+                        } else {
+                          return ListView.separated(
+                            controller: controller.searchScrollController,
+                            itemCount: controller.userslist.length +
+                                (taskController.searchLoadMoreLoading.value
+                                    ? 1
+                                    : 0),
+                            separatorBuilder: (context, index) => Divider(
+                              endIndent: 30.w,
+                              indent: 30.w,
+                              height: 0,
+                              color: kgrey,
+                              thickness: 0,
+                            ),
+                            itemBuilder: (context, index) {
+                              if (index == taskController.userslist.length &&
+                                  taskController.searchLoadMoreLoading.value) {
+                                return ShimmerLoaderSearchParticipants(
+                                  seprator: kHeight10,
+                                  itemCount: 1,
+                                  height: 50.h,
+                                  width: 200.w,
+                                );
+                              } else {
+                                final user = controller.userslist[index];
+                                final isAlreadyAdded = controller.userslistNew
+                                    .any((participant) =>
+                                        participant.userId == user.userId);
+
+                                return Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: ListTile(
+                                    leading: CircleAvatar(
+                                      backgroundColor: kblack,
+                                      // radius: 20,
+                                      child: NetworkImageWithLoader(
+                                        user.photo ?? '',
+                                        radius: 50,
+                                        errorWidget:
+                                            Image.asset(userProfileDummy),
+                                      ),
+                                    ),
+                                    title: Text(
+                                      user.name ?? 'No Name',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(fontSize: 13),
+                                    ),
+                                    subtitle: Text(
+                                      maskEmail(user.email ?? ''),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(fontSize: 10),
+                                    ),
+                                    trailing: GestureDetector(
+                                      onTap: () {
+                                        if (isAlreadyAdded) {
+                                          controller.userslistNew.removeWhere(
+                                              (participant) =>
+                                                  participant.userId ==
+                                                  user.userId);
+                                          controller
+                                              .updateUserInRecentlySearched(
+                                                  user: user);
+                                        } else {
+                                          final participant =
+                                              UserSearchSuccessResponce(
+                                            name: user.name,
+                                            userId: user.userId,
+                                            // isAccepted: 'pending',
+                                          );
+                                          controller.userslistNew
+                                              .add(participant);
+                                          controller.addUserToRecentlySearched(
+                                              user: user);
+                                        }
+
+                                        taskController.update(['searchUser']);
+                                        log('Participants  ${taskController.userslistNew.map(
+                                              (element) => element.name,
+                                            ).join(
+                                              ', ',
+                                            )}');
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 15.w, vertical: 5.w),
+                                        decoration: BoxDecoration(
+                                          color: isAlreadyAdded ? null : kneon,
+                                          borderRadius: kBorderRadius5,
+                                          border: Border.all(color: kneonDark),
+                                        ),
+                                        child: isAlreadyAdded
+                                            ? Text(
+                                                'Remove',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall
+                                                    ?.copyWith(
+                                                        color: kneonDark),
+                                              )
+                                            : Text(
+                                                'Add',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall
+                                                    ?.copyWith(color: kwhite),
+                                              ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }
+                            },
+                          );
+                        }
+                      },
+                    ),
+                    if (accessController.userRole.value == 'employee')
+                      GetBuilder<CreateTaskController>(
+                        id: 'searchUser',
+                        builder: (controller) {
+                          if (controller.organizationSearchLoading.value) {
+                            return ShimmerLoaderSearchParticipants(
+                                seprator: kHeight5,
+                                itemCount: 5,
+                                height: 50.h,
+                                width: double.infinity);
+                          } else if (!internetConnectinController
+                                  .isConnectedToInternet.value &&
+                              controller.organizationUserslist.isEmpty) {
+                            return Column(
+                              children: [
+                                Expanded(
+                                  child: SizedBox(
+                                    width: 250.w,
+                                    child: InternetConnectionLostWidget(
+                                      onTap: () {
+                                        taskController.userSearchfilterType
+                                            .value = 'organization';
+                                        taskController
+                                            .searchUsers(tabController.index);
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else if (controller.organizationUserslist.isEmpty) {
+                            return Center(
+                                child: Text(
+                              'No participants found.',
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ));
+                          } else {
+                            return ListView.separated(
+                              controller:
+                                  controller.organizationSearchScrollController,
+                              itemCount:
+                                  controller.organizationUserslist.length +
+                                      (taskController
+                                              .organizationSearchLoadMoreLoading
+                                              .value
+                                          ? 1
+                                          : 0),
+                              separatorBuilder: (context, index) => Divider(
+                                endIndent: 30.w,
+                                indent: 30.w,
+                                height: 0,
+                                color: kgrey,
+                                thickness: 0,
+                              ),
+                              itemBuilder: (context, index) {
+                                if (index ==
+                                        taskController
+                                            .organizationUserslist.length &&
+                                    taskController
+                                        .organizationSearchLoadMoreLoading
+                                        .value) {
+                                  return ShimmerLoaderSearchParticipants(
+                                    seprator: kHeight10,
+                                    itemCount: 1,
+                                    height: 50.h,
+                                    width: 200.w,
+                                  );
+                                } else {
+                                  final user =
+                                      controller.organizationUserslist[index];
+                                  final isAlreadyAdded = controller.userslistNew
+                                      .any((participant) =>
+                                          participant.userId == user.userId);
+
+                                  return Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: ListTile(
+                                      leading: CircleAvatar(
+                                        backgroundColor: kblack,
+                                        // radius: 20,
+                                        child: NetworkImageWithLoader(
+                                          user.photo ?? '',
+                                          radius: 50,
+                                          errorWidget:
+                                              Image.asset(userProfileDummy),
+                                        ),
+                                      ),
+                                      title: Text(
+                                        user.name ?? 'No Name',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(fontSize: 13),
+                                      ),
+                                      subtitle: Text(
+                                        maskEmail(user.email ?? ''),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(fontSize: 10),
+                                      ),
+                                      trailing: GestureDetector(
+                                        onTap: () {
+                                          if (isAlreadyAdded) {
+                                            controller.userslistNew.removeWhere(
+                                                (participant) =>
+                                                    participant.userId ==
+                                                    user.userId);
+                                            controller
+                                                .updateUserInRecentlySearched(
+                                                    user: user);
+                                          } else {
+                                            final participant =
+                                                UserSearchSuccessResponce(
+                                              name: user.name,
+                                              userId: user.userId,
+                                              // isAccepted: 'pending',
+                                            );
+
+                                            controller.userslistNew
+                                                .add(participant);
+                                            controller
+                                                .addUserToRecentlySearched(
+                                                    user: user);
+                                          }
+
+                                          taskController.update(['searchUser']);
+                                          log('Participants  ${taskController.userslistNew.map(
+                                                (element) => element.name,
+                                              ).join(
+                                                ', ',
+                                              )}');
+                                        },
+                                        child: Container(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 15.w, vertical: 5.w),
+                                          decoration: BoxDecoration(
+                                            color:
+                                                isAlreadyAdded ? null : kneon,
+                                            borderRadius: kBorderRadius5,
+                                            border:
+                                                Border.all(color: kneonDark),
+                                          ),
+                                          child: isAlreadyAdded
+                                              ? Text(
+                                                  'Remove',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall
+                                                      ?.copyWith(
+                                                          color: kneonDark),
+                                                )
+                                              : Text(
+                                                  'Add',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall
+                                                      ?.copyWith(color: kwhite),
+                                                ),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                            );
+                          }
+                        },
+                      ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+        Positioned(
+          bottom: 10.h,
+          left: 20.w,
+          right: 20.w,
+          child: Obx(() {
+            if (taskController.userslistNew.isNotEmpty) {
+              return FadeInUp(
+                animate: true,
+                child: EventButton(
+                  text: 'Done',
+                  onTap: () {
+                    taskController.searchController.clear();
+                    GoRouter.of(context).pop();
+                  },
+                  textColr: kwhite,
+                  color: neonNewLinearGradient,
+                  borderRadius: 10,
+                  textStyle: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(fontSize: 13.sp),
+                  width: 300.w,
+                ),
+              );
+            } else {
+              return kempty;
+            }
+          }),
+        ),
+      ],
     );
   }
 

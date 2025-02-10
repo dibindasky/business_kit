@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/create_task/pop_up/add_participant_pop_up.dart';
@@ -45,11 +46,12 @@ class ScreenAddTask extends StatelessWidget {
       body: SafeArea(
         child: Obx(
           () {
-            final isLoading = controller.taskCreationLoading.value;
+            // final isLoading = controller.taskCreationLoading.value;
             return Stack(
               children: [
                 SingleChildScrollView(
                   controller: controller.scrollController,
+                  padding: EdgeInsets.only(bottom: 80.h),
                   child: Column(
                     children: [
                       PopupBackButton(
@@ -140,19 +142,20 @@ class ScreenAddTask extends StatelessWidget {
                               adjustHieght(10.h),
                               const TaskTypeRadioButtons(),
                               adjustHieght(15.h),
-                              const PriorityRecurringDropDownItems(),
-                              adjustHieght(15.h),
                               controller.createTaskTupe.value ==
                                       TaskType.personal
                                   ? kempty
-                                  : Text('Assign to',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w400,
-                                          )),
+                                  : FadeIn(
+                                      animate: true,
+                                      child: Text('Assign to',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w400,
+                                              )),
+                                    ),
                               controller.createTaskTupe.value ==
                                       TaskType.personal
                                   ? kempty
@@ -160,32 +163,35 @@ class ScreenAddTask extends StatelessWidget {
                               controller.createTaskTupe.value ==
                                       TaskType.personal
                                   ? kempty
-                                  : ContainerTextFieldDummy(
-                                      text: 'Assign to',
-                                      suffixIcon: Icons.arrow_right,
-                                      onTap: () {
-                                        controller.userslist.clear();
-                                        controller.searchController.clear();
-                                        showModalBottomSheet(
-                                          constraints: BoxConstraints(
-                                              maxHeight: khieght * 0.8),
-                                          enableDrag: true,
-                                          isDismissible: true,
-                                          isScrollControlled: true,
-                                          context: context,
-                                          builder: (context) =>
-                                              const AddParticipentBottomSheet(),
-                                        );
-                                      }),
+                                  : FadeIn(
+                                      animate: true,
+                                      child: ContainerTextFieldDummy(
+                                          text: 'Assign to',
+                                          suffixIcon: Icons.arrow_right,
+                                          onTap: () {
+                                            controller.userslist.clear();
+                                            controller.searchController.clear();
+                                            showModalBottomSheet(
+                                              constraints: BoxConstraints(
+                                                  maxHeight: khieght * 0.8),
+                                              enableDrag: true,
+                                              isDismissible: true,
+                                              isScrollControlled: true,
+                                              context: context,
+                                              builder: (context) =>
+                                                  const AddParticipentBottomSheet(),
+                                            );
+                                          }),
+                                    ),
                               controller.createTaskTupe.value ==
                                       TaskType.personal
                                   ? kempty
-                                  : adjustHieght(10.h),
+                                  : adjustHieght(5.h),
                               Obx(() {
                                 final participants = controller.userslistNew;
                                 return Wrap(
                                   spacing: 10.w,
-                                  runSpacing: 10.h,
+                                  runSpacing: 0.h,
                                   children: participants
                                       .map((participant) => Chip(
                                             deleteIconColor: kblack,
@@ -205,6 +211,10 @@ class ScreenAddTask extends StatelessWidget {
                                       .toList(),
                                 );
                               }),
+
+                              adjustHieght(10.h),
+                              const PriorityRecurringDropDownItems(),
+                              adjustHieght(15.h),
                               DeadlineChooserCreateTask(
                                 showTitle: true,
                                 fromCreate: true,
@@ -221,31 +231,32 @@ class ScreenAddTask extends StatelessWidget {
                               adjustHieght(10.h),
                               SubTaskBuilder(),
                               adjustHieght(10.h),
-                              Center(
-                                child: isLoading
-                                    ? const LoadingAnimation()
-                                    : EventButton(
-                                        textColr: kwhite,
-                                        color: neonNewLinearGradient,
-                                        width: 300.w,
-                                        text: edit
-                                            ? 'Save Changes'
-                                            : 'Create Task',
-                                        onTap: () {
-                                          if (internetConnectinController
-                                              .isConnectedToInternet.value) {
-                                            createNewTask(controller, context);
-                                          } else {
-                                            showCustomToast(
-                                              message:
-                                                  'You must be online to create a new task. Please check your internet connection.',
-                                              backgroundColor: kred,
-                                            );
-                                          }
-                                        },
-                                      ),
-                              ),
-                              adjustHieght(50.h),
+                              // Center(
+                              //   child: isLoading
+                              //       ? const LoadingAnimation()
+                              //       : EventButton(
+                              //           textColr: kwhite,
+                              //           color: neonNewLinearGradient,
+                              //           width: 300.w,
+                              //           text: edit
+                              //               ? 'Save Changes'
+                              //               : 'Create Task',
+                              //           onTap: () {
+                              //             if (internetConnectinController
+                              //                 .isConnectedToInternet.value) {
+                              //               createNewTask(controller, context);
+                              //             } else {
+                              //               showCustomToast(
+                              //                 message:
+                              //                     'You must be online to create a new task. Please check your internet connection.',
+                              //                 backgroundColor: kred,
+                              //               );
+                              //             }
+                              //           },
+                              //         ),
+                              // ),
+
+                              // adjustHieght(50.h),
                             ],
                           ),
                         ),
@@ -253,6 +264,43 @@ class ScreenAddTask extends StatelessWidget {
                     ],
                   ),
                 ),
+                Positioned(
+                    bottom: 10.h,
+                    left: 20.w,
+                    right: 20.w,
+                    child: Obx(() {
+                      final isLoading = controller.taskCreationLoading.value;
+                      return Center(
+                        child: isLoading
+                            ? const LoadingAnimation()
+                            : FadeInUp(
+                                animate: true,
+                                child: EventButton(
+                                  textColr: kwhite,
+                                  color: neonNewLinearGradient,
+                                  borderRadius: 10,
+                                  textStyle: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(fontSize: 13.sp),
+                                  width: 300.w,
+                                  text: edit ? 'Save Changes' : 'Create Task',
+                                  onTap: () {
+                                    if (internetConnectinController
+                                        .isConnectedToInternet.value) {
+                                      createNewTask(controller, context);
+                                    } else {
+                                      showCustomToast(
+                                        message:
+                                            'You must be online to create a new task. Please check your internet connection.',
+                                        backgroundColor: kred,
+                                      );
+                                    }
+                                  },
+                                ),
+                              ),
+                      );
+                    })),
               ],
             );
           },
