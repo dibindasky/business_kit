@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
+import 'package:bizkit/module/task/application/presentation/screens/create_task/pop_up/add_paricipant_pop_for_edit_task.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
@@ -8,6 +9,7 @@ import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class ParticipantsListBottomSheet extends StatelessWidget {
   const ParticipantsListBottomSheet({super.key});
@@ -99,7 +101,19 @@ class ParticipantsListBottomSheet extends StatelessWidget {
                       child: EventButton(
                         text: 'Add Paricipants',
                         onTap: () {
-                          // Todo functionality
+                          GoRouter.of(context).pop(context);
+                          showModalBottomSheet(
+                            constraints:
+                                BoxConstraints(maxHeight: khieght * 0.8),
+                            enableDrag: true,
+                            isDismissible: true,
+                            isScrollControlled: true,
+                            context: context,
+                            backgroundColor:
+                                Theme.of(context).scaffoldBackgroundColor,
+                            builder: (context) =>
+                                const AddParticipentForTaskEditBottomSheet(),
+                          );
                         },
                         textColr: kwhite,
                         color: neonNewLinearGradient,
