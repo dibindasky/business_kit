@@ -4,7 +4,10 @@ import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pel
 import 'package:bizkit/module/attendence/domain/repository/service/pell_and_pelt_repo.dart';
 import 'package:bizkit/packages/location/location_service.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class PeltAndPellController extends GetxController {
   final PellAndPeltRepo pellAndPeltService = PellAndPeltService();
@@ -15,6 +18,26 @@ class PeltAndPellController extends GetxController {
   RxList<PeltAndPellDetails> peltAndPellDetailsList =
       <PeltAndPellDetails>[].obs;
   Rx<PeltAndPellDetails> toDaysPellAndPelt = PeltAndPellDetails().obs;
+
+  ///this variable created for geting the reason text from the pell and pelt request page.
+  TextEditingController reasonController = TextEditingController();
+
+  ///this variable created for geting the FromDate from the pell and pelt request page.
+  final TextEditingController fromDateController = TextEditingController();
+
+  ///this varibale created for geting the ToDate from the pell and pelt request page.
+  final TextEditingController toDateController = TextEditingController();
+
+  ///this variable created for geting the login time of pell and pelt request page.
+  RxString loginTimeReq = ''.obs;
+
+  ///this variable created for geting the logout time of pell and pelt request page.
+  RxString logoutTimeReq = ''.obs;
+
+  ///this variable created for geting the pelt option from the pell and pelt request page.
+  RxString peltOptionReq = ''.obs;
+
+  RxBool errorCheckReq=false.obs;
 
   @override
   void onInit() {
@@ -66,20 +89,34 @@ class PeltAndPellController extends GetxController {
     );
   }
 
-  Future<String?> getCityFromLatLng(
-      List<double>? cordinates) async { 
+  Future<String?> getCityFromLatLng(List<double>? cordinates) async {
     if (cordinates == null || cordinates.length != 2) return null;
     final locationService = LocationService();
     return await locationService.getCityFromLatLng(
         cordinates[0], cordinates[1]);
-}
+  }
 
-  Future<void>peltAndPellRequest()async{
-    final result= await pellAndPeltService.peltAndPellRequest(pellAndPeltRequest: PellAndPeltRequest());
-    result.fold((failure){
-
-    }, (success){
-      
+  Future<void> peltAndPellRequest(BuildContext context) async {
+    final logintime =
+        loginTimeReq.value.split(':').map((e) => int.parse(e)).toList();
+    final logouttime =
+        logoutTimeReq.value.split(':').map((e) => int.parse(e)).toList();
+    final result = await pellAndPeltService.peltAndPellRequest(
+        pellAndPeltRequest: PellAndPeltRequest(
+      reason: reasonController.text,
+      workMode: peltOptionReq.value,
+      loginTime: DateTimeFormater.convertLocalToHHMMutc(DateTime.now()
+          .copyWith(hour: logintime.first, minute: logintime.last)),
+      logoutTime: DateTimeFormater.convertLocalToHHMMutc(DateTime.now()
+          .copyWith(hour: logouttime.first, minute: logouttime.last)),
+      fromDate: fromDateController.text,
+      toDate: toDateController.text,
+    ));
+    result.fold((failure) {
+      showCustomToast(message: 'Request submission failed. Please try again.');
+    }, (success) {
+      showCustomToast(message: 'Request submitted successfully!');
+      GoRouter.of(context).pop(context);
     });
   }
 }
