@@ -144,12 +144,14 @@ class GetTaskResponce {
       ..taskType = json['taskType'] as String?
       ..spotlightOn = json['spotlightOn'] as bool?
       ..isPinned = json['isPinned'] as bool?;
-    List<AssignedToDetail> assignedUsers = task.assignedToDetails ?? [];
-    assignedUsers.add(AssignedToDetail(
-        name: task.createdUserDetails?.name ?? '',
-        profilePicture: task.createdUserDetails?.profilePicture ?? '',
-        userId: task.createdBy));
-    return task.copyWith(assignedToDetails: assignedUsers);
+    // not necessary now to add creater with assignes/participants
+    // List<AssignedToDetail> assignedUsers = task.assignedToDetails ?? [];
+    // assignedUsers.add(AssignedToDetail(
+    //     name: task.createdUserDetails?.name ?? '',
+    //     profilePicture: task.createdUserDetails?.profilePicture ?? '',
+    //     userId: task.createdBy));
+    // return task.copyWith(assignedToDetails: assignedUsers);
+    return task;
   }
 
   Map<String, dynamic> toJson() => _$GetTaskResponceToJson(this);
