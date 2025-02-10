@@ -176,68 +176,71 @@ class _TaskHomeScreenState extends State<TaskHomeScreen>
     final taskController = Get.find<CreateTaskController>();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
-      child: SpeedDial(
-        animationCurve: Curves.ease,
-        icon: Iconsax.flash_15,
-        activeIcon: Icons.close,
-        iconTheme: IconThemeData(
-          color: Get.isDarkMode ? kblack : kneon,
+      child: FadeIn(
+        animate: true,
+        child: SpeedDial(
+          animationCurve: Curves.ease,
+          icon: Iconsax.flash_15,
+          activeIcon: Icons.close,
+          iconTheme: IconThemeData(
+            color: Get.isDarkMode ? kblack : kneon,
+          ),
+          switchLabelPosition: currentPosition == ButtonPosition.centerLeft ||
+              currentPosition == ButtonPosition.bottomLeft ||
+              currentPosition == ButtonPosition.topLeft,
+          backgroundColor: Get.isDarkMode ? kneon : kblack,
+          overlayColor: Theme.of(context).colorScheme.onSecondary,
+          overlayOpacity: 0.5,
+          direction: getDialDirection(),
+          elevation: 3,
+          children: [
+            SpeedDialChild(
+              child: const Icon(Iconsax.task, color: kwhite),
+              label: 'All Quick Tasks',
+              labelStyle: Theme.of(context).textTheme.bodySmall,
+              onTap: () {
+                taskController.fetchAllQuickTasks();
+                taskController.fetchCompletedQuickTasks();
+                GoRouter.of(context).pushNamed(
+                  Routes.quickTasksListing,
+                );
+              },
+              backgroundColor: kblack,
+              labelBackgroundColor: Theme.of(context).colorScheme.onSecondary,
+            ),
+            SpeedDialChild(
+              child: const Icon(Iconsax.personalcard, color: kwhite),
+              label: 'Received Requests ',
+              labelStyle: Theme.of(context).textTheme.bodySmall,
+              onTap: () {
+                taskController.fetchQuickTaskRequests();
+                GoRouter.of(context).pushNamed(
+                  Routes.quickTaskReceivedRequests,
+                );
+              },
+              backgroundColor: kblack,
+              labelBackgroundColor: Theme.of(context).colorScheme.onSecondary,
+            ),
+            SpeedDialChild(
+              child: const Icon(Iconsax.additem, color: kwhite),
+              label: 'New Quick Task',
+              labelStyle: Theme.of(context).textTheme.bodySmall,
+              onTap: () {
+                taskController.titleController.clear();
+                taskController.descriptionController.clear();
+                taskController.userslistNew.clear();
+                GoRouter.of(context).pushNamed(
+                  Routes.quickTaskCreateUpdate,
+                  extra: {
+                    'edit': false,
+                  },
+                );
+              },
+              backgroundColor: kblack,
+              labelBackgroundColor: Theme.of(context).colorScheme.onSecondary,
+            ),
+          ],
         ),
-        switchLabelPosition: currentPosition == ButtonPosition.centerLeft ||
-            currentPosition == ButtonPosition.bottomLeft ||
-            currentPosition == ButtonPosition.topLeft,
-        backgroundColor: Get.isDarkMode ? kneon : kblack,
-        overlayColor: Theme.of(context).colorScheme.onSecondary,
-        overlayOpacity: 0.5,
-        direction: getDialDirection(),
-        elevation: 3,
-        children: [
-          SpeedDialChild(
-            child: const Icon(Iconsax.task, color: kwhite),
-            label: 'All Quick Tasks',
-            labelStyle: Theme.of(context).textTheme.bodySmall,
-            onTap: () {
-              taskController.fetchAllQuickTasks();
-              taskController.fetchCompletedQuickTasks();
-              GoRouter.of(context).pushNamed(
-                Routes.quickTasksListing,
-              );
-            },
-            backgroundColor: kblack,
-            labelBackgroundColor: Theme.of(context).colorScheme.onSecondary,
-          ),
-          SpeedDialChild(
-            child: const Icon(Iconsax.personalcard, color: kwhite),
-            label: 'Received Requests ',
-            labelStyle: Theme.of(context).textTheme.bodySmall,
-            onTap: () {
-              taskController.fetchQuickTaskRequests();
-              GoRouter.of(context).pushNamed(
-                Routes.quickTaskReceivedRequests,
-              );
-            },
-            backgroundColor: kblack,
-            labelBackgroundColor: Theme.of(context).colorScheme.onSecondary,
-          ),
-          SpeedDialChild(
-            child: const Icon(Iconsax.additem, color: kwhite),
-            label: 'New Quick Task',
-            labelStyle: Theme.of(context).textTheme.bodySmall,
-            onTap: () {
-              taskController.titleController.clear();
-              taskController.descriptionController.clear();
-              taskController.userslistNew.clear();
-              GoRouter.of(context).pushNamed(
-                Routes.quickTaskCreateUpdate,
-                extra: {
-                  'edit': false,
-                },
-              );
-            },
-            backgroundColor: kblack,
-            labelBackgroundColor: Theme.of(context).colorScheme.onSecondary,
-          ),
-        ],
       ),
     );
   }

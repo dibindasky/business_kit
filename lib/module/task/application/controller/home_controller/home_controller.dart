@@ -148,7 +148,6 @@ class TaskHomeScreenController extends GetxController {
       },
       (success) async {
         toMeTasks.assignAll(success.othersToSelf ?? []);
-
         toOthersTasks.assignAll(success.selfToOthers ?? []);
         selfieTasks.assignAll(success.selfToSelf ?? []);
         loadingForRecentTasks.value = false;
