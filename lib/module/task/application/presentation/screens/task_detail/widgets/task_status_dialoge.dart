@@ -6,6 +6,7 @@ import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/task/application/controller/home_controller/home_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/domain/model/task/completed_task_model/completed_task_model.dart';
+import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
 import 'package:bizkit/module/task/domain/model/task/kill_a_task_model/kill_a_task_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -83,8 +84,6 @@ class TaskStatusChangeDialog extends StatelessWidget {
                       controller.taskFilterByDeadline();
                       homeController.progresBar();
                       controller.getTasksCountWithoutDate();
-
-                      GoRouter.of(context).pop();
                     },
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -215,9 +214,12 @@ class TaskStatusChangeDialog extends StatelessWidget {
                         GoRouter.of(context).pushNamed(Routes.editTask,
                             pathParameters: {"taskId": '$taskId'});
 
-                        controller.participantsForEditTask.assignAll(
+                        List<AssignedToDetail> participants = List.from(
                             controller.singleTask.value.assignedToDetails ??
                                 []);
+                        participants.removeAt(0);
+                        controller.participantsForEditTask
+                            .assignAll(participants);
 
                         controller.tagsForEdit
                             .assignAll(controller.singleTask.value.tags ?? []);
