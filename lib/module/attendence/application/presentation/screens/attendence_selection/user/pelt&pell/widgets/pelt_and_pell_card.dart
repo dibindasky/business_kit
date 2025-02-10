@@ -16,6 +16,7 @@ class AttendencePeltAndPellCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final peltAndPellController=Get.find<PeltAndPellController>();
     return Card(
       elevation: 1,
       child: Container(
@@ -143,6 +144,12 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                     onTap: () {
                       GoRouter.of(context)
                           .pushNamed(Routes.attendencePeltAndPellRequestChange);
+                          peltAndPellController.loginTimeReq.value='';
+                          peltAndPellController.logoutTimeReq.value='';
+                          peltAndPellController.fromDateController.text='';
+                          peltAndPellController.toDateController.text='';
+                          peltAndPellController.peltOptionReq.value='';
+                          peltAndPellController.reasonController.text=''; 
                     },
                   ),
                 ],

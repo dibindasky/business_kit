@@ -1,7 +1,11 @@
+import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/widgets/pelt_and_pell_appbar.dart';
+import 'package:bizkit/utils/bottom_sheets/date_bottom_sheet.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
+import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -9,7 +13,7 @@ import '../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../utils/constants/constant.dart';
 
 class AttendencePPRequestToChangeScreen extends StatefulWidget {
-  AttendencePPRequestToChangeScreen({super.key});
+  const AttendencePPRequestToChangeScreen({super.key});
 
   @override
   State<AttendencePPRequestToChangeScreen> createState() =>
@@ -18,263 +22,454 @@ class AttendencePPRequestToChangeScreen extends StatefulWidget {
 
 class _AttendencePPRequestToChangeScreenState
     extends State<AttendencePPRequestToChangeScreen> {
-  final TextEditingController selectDateTextEditingController =
-      TextEditingController();
+  final peltAndPellController = Get.find<PeltAndPellController>();
+  GlobalKey<FormState> fomrKey = GlobalKey();
+
   String? peltChangeRequest;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const AttendencePeltAndPellAppbar(
-                  title: 'PELT & PELL Request',
-                ),
-                adjustHieght(15.h),
-                Card(
-                  elevation: 0,
-                  child: Container(
-                    width: 320.w,
-                    height: 45.h,
-                    decoration: BoxDecoration(
-                      borderRadius: kBorderRadius5,
-                    ),
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        isExpanded: true,
-                        icon: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: Icon(
-                            Icons.keyboard_arrow_down_rounded,
-                            color: Theme.of(context).colorScheme.onSecondary,
-                          ),
-                        ),
-                        hint: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 17),
-                          child: Text(
-                              peltChangeRequest ?? 'PELT change request',
-                              style: Theme.of(context).textTheme.displaySmall),
-                        ),
-                        items: <String>[
-                          'Option 1',
-                          'Option 2',
-                          'Option 3',
-                          'Option 4',
-                        ].map<DropdownMenuItem<String>>((String value) {
-                          return DropdownMenuItem<String>(
-                            value: value,
-                            child: Text(
-                              value,
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                          );
-                        }).toList(),
-                        onChanged: (String? value) {
-                          setState(() {
-                            peltChangeRequest = value;
-                          });
-                        },
-                      ),
-                    ),
+        child: Column(
+          children: [
+            const PopupBackButton(
+              title: 'PELT & PELL Request',
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 15.0,
                   ),
-                ),
-                adjustHieght(5.h),
-                Card(
-                  elevation: 0,
-                  child: Container(
-                    width: 320.w,
-                    height: 100.h,
-                    decoration: BoxDecoration(
-                      borderRadius: kBorderRadius5,
-                    ),
-                    child: TextField(
-                      expands: true,
-                      maxLines: null,
-                      minLines: null,
-                      style: Theme.of(context).textTheme.displaySmall,
-                      onTapOutside: (event) => FocusScope.of(context).unfocus(),
-                      decoration: InputDecoration(
-                          fillColor: knill,
-                          border: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          hintText: 'Reason',
-                          hintStyle: Theme.of(context).textTheme.displaySmall),
-                    ),
-                  ),
-                ),
-                adjustHieght(5.h),
-                GestureDetector(
-                  onTap: () {
-                    showDatePicker(
-                      context: context,
-                      firstDate: DateTime.now(),
-                      lastDate: DateTime(2025),
-                    );
-                    // showModalBottomSheet(
-                    //   context: context,
-                    //   isScrollControlled: true,
-                    //   builder: (BuildContext context) {
-                    //     return CalendarBottomSheet(
-                    //       datePicker: selectDateTextEditingController,
-                    //       onPressed: (p0) {},
-                    //     );
-                    //   },
-                    // );
-                  },
-                  child: Card(
-                    elevation: 0,
-                    child: Container(
-                      width: 320.w,
-                      height: 50.h,
-                      decoration: BoxDecoration(
-                        borderRadius: kBorderRadius5,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 17),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('Request Date Till',
-                                style:
-                                    Theme.of(context).textTheme.displaySmall),
-                            const Icon(Iconsax.calendar_25),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                adjustHieght(5.h),
-                GestureDetector(
-                  onTap: () {
-                    showTimePicker(
-                        context: context, initialTime: TimeOfDay.now());
-                  },
-                  child: Card(
-                    elevation: 0,
-                    child: Container(
-                      width: 320.w,
-                      height: 50.h,
-                      decoration: BoxDecoration(
-                        borderRadius: kBorderRadius5,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 17),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'PELT',
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                            const Icon(Icons.watch_later_rounded),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                adjustHieght(5.h),
-                GestureDetector(
-                  onTap: () {},
-                  child: Card(
-                    elevation: 0,
-                    child: Container(
-                      width: 320.w,
-                      height: 50.h,
-                      decoration: BoxDecoration(
-                        borderRadius: kBorderRadius5,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 17),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('PELL',
-                                style:
-                                    Theme.of(context).textTheme.displaySmall),
-                            const Icon(Icons.location_on),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                adjustHieght(5.h),
-                Card(
-                  elevation: 0,
-                  child: Container(
-                    width: 320.w,
-                    height: 50.h,
-                    decoration: BoxDecoration(
-                      borderRadius: kBorderRadius5,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Form(
+                    key: fomrKey,
+                    child: Column(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 17),
-                          child: Text(
-                            'Attachments if any',
-                            style: Theme.of(context).textTheme.displaySmall,
+                        Card(
+                          elevation: 0,
+                          child: Container(
+                            width: 320.w,
+                            height: 45.h,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                  color: peltAndPellController
+                                              .peltOptionReq.value.isEmpty &&
+                                          peltAndPellController
+                                              .errorCheckReq.value
+                                      ? kred
+                                      : knill),
+                              borderRadius: kBorderRadius5,
+                            ),
+                            child: DropdownButtonHideUnderline(
+                              child: DropdownButton<String>(
+                                isExpanded: true,
+                                icon: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 15),
+                                  child: Icon(
+                                    Icons.keyboard_arrow_down_rounded,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSecondary,
+                                  ),
+                                ),
+                                hint: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 17),
+                                  child: Text(
+                                      peltChangeRequest ??
+                                          'PELT change request',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall),
+                                ),
+                                items: <String>[
+                                  'WFH',
+                                  'Hybrid',
+                                  'WFO',
+                                ].map<DropdownMenuItem<String>>((String value) {
+                                  return DropdownMenuItem<String>(
+                                    value: value,
+                                    child: Text(
+                                      value,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    ),
+                                  );
+                                }).toList(),
+                                onChanged: (String? value) {
+                                  peltAndPellController.peltOptionReq.value =
+                                      value!;
+                                },
+                              ),
+                            ),
                           ),
                         ),
-                        Container(
-                          decoration: const BoxDecoration(
-                            color: kblack,
-                            borderRadius: BorderRadius.only(
-                              topRight: Radius.circular(10),
-                              bottomRight: Radius.circular(10),
+                        adjustHieght(5.h),
+                        Card(
+                          elevation: 0,
+                          child: Container(
+                            width: 320.w,
+                            height: 100.h,
+                            decoration: BoxDecoration(
+                              borderRadius: kBorderRadius5,
+                            ),
+                            child: TextFormField(
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return 'Reason is required';
+                                }
+                                return null;
+                              },
+                              controller:
+                                  peltAndPellController.reasonController,
+                              expands: true,
+                              maxLines: null,
+                              minLines: null,
+                              style: Theme.of(context).textTheme.displaySmall,
+                              onTapOutside: (event) =>
+                                  FocusScope.of(context).unfocus(),
+                              decoration: InputDecoration(
+                                  fillColor: knill,
+                                  border: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  hintText: 'Reason',
+                                  hintStyle:
+                                      Theme.of(context).textTheme.displaySmall),
                             ),
                           ),
-                          width: 105.w,
-                          height: 50.h,
-                          child: Center(
-                            child: Text(
-                              'Browse',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
+                        ),
+                        adjustHieght(5.h),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 5),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: InkWell(
+                                  onTap: () => showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    builder: (BuildContext context) {
+                                      return DatePickingBottomSheet(
+                                        year: 500,
+                                        last: 500,
+                                        onPressed: (date) {
+                                          setState(() {
+                                            peltAndPellController
+                                                .fromDateController.text = date;
+                                          });
+                                          // Navigator.pop(context);
+                                        },
+                                        datePicker: peltAndPellController
+                                            .fromDateController,
+                                      );
+                                    },
+                                  ),
+                                  child: Container(
+                                    padding: const EdgeInsets.only(
+                                        left: 15, right: 15),
+                                    height: 60,
+                                    // width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      color: kwhite,
+                                      // border: Border.all(color: klightgrey),
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                          color: peltAndPellController
+                                                      .fromDateController
+                                                      .text
+                                                      .isEmpty &&
+                                                  peltAndPellController
+                                                      .errorCheckReq.value
+                                              ? kred
+                                              : knill),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            peltAndPellController
+                                                    .fromDateController
+                                                    .text
+                                                    .isEmpty
+                                                ? 'From Date'
+                                                : peltAndPellController
+                                                    .fromDateController.text,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              kWidth10,
+                              Expanded(
+                                child: InkWell(
+                                  onTap: () => showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    builder: (BuildContext context) {
+                                      return DatePickingBottomSheet(
+                                        year: 500,
+                                        last: 500,
+                                        onPressed: (date) {
+                                          setState(() {
+                                            peltAndPellController
+                                                .toDateController.text = date;
+                                          });
+                                          // Navigator.pop(context);
+                                        },
+                                        datePicker: peltAndPellController
+                                            .toDateController,
+                                      );
+                                    },
+                                  ),
+                                  child: Container(
+                                    padding: const EdgeInsets.only(
+                                        left: 15, right: 15),
+                                    height: 60,
+                                    // width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                          color: peltAndPellController
+                                                      .toDateController
+                                                      .text
+                                                      .isEmpty &&
+                                                  peltAndPellController
+                                                      .errorCheckReq.value
+                                              ? kred
+                                              : knill),
+                                      color: kwhite,
+                                      // border: Border.all(color: klightgrey),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            peltAndPellController
+                                                    .toDateController
+                                                    .text
+                                                    .isEmpty
+                                                ? 'To Date'
+                                                : peltAndPellController
+                                                    .toDateController.text,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
+                        ),
+                        adjustHieght(5.h),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () async {
+                                  TimeOfDay? loginTime = await showTimePicker(
+                                      context: context,
+                                      initialTime: TimeOfDay.now());
+                                  if (loginTime != null) {
+                                    peltAndPellController.loginTimeReq.value =
+                                        "${loginTime.hour}:${loginTime.minute}";
+                                  }
+                                },
+                                child: Card(
+                                  elevation: 0,
+                                  child: Container(
+                                    width: 320.w,
+                                    height: 50.h,
+                                    decoration: BoxDecoration(
+                                      borderRadius: kBorderRadius5,
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 17),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Obx(() => Text(
+                                                peltAndPellController
+                                                        .loginTimeReq
+                                                        .value
+                                                        .isNotEmpty
+                                                    ? peltAndPellController
+                                                        .loginTimeReq.value
+                                                    : 'Login Time',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
+                                              )),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            kWidth5,
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () async {
+                                  TimeOfDay? logoutTime = await showTimePicker(
+                                      context: context,
+                                      initialTime: TimeOfDay.now());
+                                  if (logoutTime != null) {
+                                    peltAndPellController.logoutTimeReq.value =
+                                        "${logoutTime.hour}:${logoutTime.minute}";
+                                  }
+                                },
+                                child: Card(
+                                  elevation: 0,
+                                  child: Container(
+                                    width: 320.w,
+                                    height: 50.h,
+                                    decoration: BoxDecoration(
+                                      borderRadius: kBorderRadius5,
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 17),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Obx(() => Text(
+                                                peltAndPellController
+                                                        .logoutTimeReq
+                                                        .value
+                                                        .isNotEmpty
+                                                    ? peltAndPellController
+                                                        .logoutTimeReq.value
+                                                    : 'Logout Time',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
+                                              )),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        // adjustHieght(5.h),
+                        // GestureDetector(
+                        //   onTap: () {},
+                        //   child: Card(
+                        //     elevation: 0,
+                        //     child: Container(
+                        //       width: 320.w,
+                        //       height: 50.h,
+                        //       decoration: BoxDecoration(
+                        //         borderRadius: kBorderRadius5,
+                        //       ),
+                        //       child: Padding(
+                        //         padding: const EdgeInsets.symmetric(horizontal: 17),
+                        //         child: Row(
+                        //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //           children: [
+                        //             Text('PELL',
+                        //                 style:
+                        //                     Theme.of(context).textTheme.displaySmall),
+                        //             const Icon(Icons.location_on),
+                        //           ],
+                        //         ),
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
+                        // adjustHieght(5.h),
+                        // Card(
+                        //   elevation: 0,
+                        //   child: Container(
+                        //     width: 320.w,
+                        //     height: 50.h,
+                        //     decoration: BoxDecoration(
+                        //       borderRadius: kBorderRadius5,
+                        //     ),
+                        //     child: Row(
+                        //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //       children: [
+                        //         Padding(
+                        //           padding: const EdgeInsets.only(left: 17),
+                        //           child: Text(
+                        //             'Attachments if any',
+                        //             style: Theme.of(context).textTheme.displaySmall,
+                        //           ),
+                        //         ),
+                        //         Container(
+                        //           decoration: const BoxDecoration(
+                        //             color: kblack,
+                        //             borderRadius: BorderRadius.only(
+                        //               topRight: Radius.circular(10),
+                        //               bottomRight: Radius.circular(10),
+                        //             ),
+                        //           ),
+                        //           width: 105.w,
+                        //           height: 50.h,
+                        //           child: Center(
+                        //             child: Text(
+                        //               'Browse',
+                        //               style: Theme.of(context).textTheme.bodySmall,
+                        //             ),
+                        //           ),
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ),
+                        // ),
+                        adjustHieght(35.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            EventButton(
+                              borderRadius: 5,
+                              color: neonNewLinearGradient,
+                              textColr: kneon,
+                              outlineBorder: true,
+                              text: 'Cancel',
+                              outlineBorderClr: kneon,
+                              onTap: () {
+                                GoRouter.of(context).pop(context);
+                              },
+                            ),
+                            EventButton(
+                              borderRadius: 5,
+                              color: neonNewLinearGradient,
+                              textColr: kwhite,
+                              showGradiant: false,
+                              outlineBorder: false,
+                              text: 'Request',
+                              onTap: () {
+                                peltAndPellController
+                                    .peltAndPellRequest(context);
+                              },
+                            ),
+                          ],
                         ),
                       ],
                     ),
                   ),
                 ),
-                adjustHieght(55.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    EventButton(
-                      borderRadius: 5,
-                      color: neonNewLinearGradient,
-                      textColr: kneon,
-                      outlineBorder: true,
-                      text: 'Cancel',
-                      outlineBorderClr: kneon,
-                      onTap: () {
-                        GoRouter.of(context).pop(context);
-                      },
-                    ),
-                    EventButton(
-                      borderRadius: 5,
-                      color: neonNewLinearGradient,
-                      textColr: kwhite,
-                      showGradiant: false,
-                      outlineBorder: false,
-                      text: 'Request',
-                      onTap: () {
-                        GoRouter.of(context).pop(context);
-                      },
-                    ),
-                  ],
-                ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
