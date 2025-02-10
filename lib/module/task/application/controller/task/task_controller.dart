@@ -142,6 +142,9 @@ class CreateTaskController extends GetxController {
   // List of participants assigned for task editing
   var participantsForEditTask = <AssignedToDetail>[].obs;
 
+  var addParticipantsList = <AssignedToDetail>[].obs;
+  var taskParticipants = <AssignedToDetail>[].obs;
+
   var participantsForEditQuickTask = <QuickTaskAssignedToResponce>[].obs;
 
 // Stores time and expense information related to tasks
@@ -679,6 +682,10 @@ class CreateTaskController extends GetxController {
 
   void removeParticipantsForEdit(dynamic participant) {
     participantsForEditTask.remove(participant);
+  }
+
+  void removeParticipants(dynamic participant) {
+    addParticipantsList.remove(participant);
   }
 
   void removeParticipantsForEditQuckTask(dynamic participant) {
