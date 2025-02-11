@@ -23,7 +23,7 @@ class ScreenModuleSelector extends StatelessWidget {
     _ListItemData(
         color: whiteShadeGradient,
         height: 100.h,
-        imageUrl: taskIcon,
+        imageUrl: taskLogo,
         title: 'Task',
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
