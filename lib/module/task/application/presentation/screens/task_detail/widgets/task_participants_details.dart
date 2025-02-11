@@ -5,6 +5,7 @@ import 'package:bizkit/module/module_manager/application/controller/internet_con
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/participants_list_bottom_sheet.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
+import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
 import 'package:bizkit/utils/animations/custom_shrinking_animation.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -310,10 +311,15 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
+                        List<AssignedToDetail> participants = List.from(
+                            taskController.singleTask.value.assignedToDetails ??
+                                []);
+
+                        taskController.taskParticipants.assignAll(participants);
                         showModalBottomSheet(
                           context: context,
                           enableDrag: true,
-                          constraints: BoxConstraints(maxHeight: khieght * 0.8),
+                          constraints: BoxConstraints(maxHeight: khieght * 0.7),
                           isDismissible: true,
                           showDragHandle: true,
                           backgroundColor:

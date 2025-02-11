@@ -54,47 +54,13 @@ class ScreenTaskDetailAttachmentsDetailList extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10),
             dividerColor: kGreyNormal.withOpacity(0.3),
             tabs: const [
-              Tab(text: 'Documents'),
               Tab(text: 'Media'),
+              Tab(text: 'Documents'),
             ],
           ),
         ),
         body: TabBarView(
           children: [
-            // PDFs Section
-            pdfAttachments.isEmpty
-                ? _buildEmptyMessage('No PDFs available', context)
-                : Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 15, vertical: 15),
-                    child: GridView.builder(
-                      itemCount: pdfAttachments.length,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        mainAxisSpacing: 5.w,
-                        crossAxisSpacing: 5.w,
-                      ),
-                      itemBuilder: (context, index) {
-                        final pdf = pdfAttachments[index];
-                        return GestureDetector(
-                          onTap: () {
-                            showPdf(context, pdf);
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: kBorderRadius15,
-                              color: kblack,
-                            ),
-                            child: const Icon(
-                              Icons.picture_as_pdf,
-                              color: kwhite,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-
             // Images Section
             imageAttachments.isEmpty
                 ? _buildEmptyMessage('No Images available', context)
@@ -122,6 +88,38 @@ class ScreenTaskDetailAttachmentsDetailList extends StatelessWidget {
                                 image: NetworkImage(image.attachment ?? ''),
                                 fit: BoxFit.cover,
                               ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ), // PDFs Section
+            pdfAttachments.isEmpty
+                ? _buildEmptyMessage('No PDFs available', context)
+                : Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 15, vertical: 15),
+                    child: GridView.builder(
+                      itemCount: pdfAttachments.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        mainAxisSpacing: 5.w,
+                        crossAxisSpacing: 5.w,
+                      ),
+                      itemBuilder: (context, index) {
+                        final pdf = pdfAttachments[index];
+                        return GestureDetector(
+                          onTap: () {
+                            showPdf(context, pdf);
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: kBorderRadius15,
+                              color: kblack,
+                            ),
+                            child: const Icon(
+                              Icons.picture_as_pdf,
+                              color: kwhite,
                             ),
                           ),
                         );
