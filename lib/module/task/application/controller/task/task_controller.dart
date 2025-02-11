@@ -898,36 +898,64 @@ class CreateTaskController extends GetxController {
     required EditTaskModel taskModel,
     required String taskId,
     required BuildContext context,
+    bool fromTaskDetail = false,
   }) async {
     taskEditLoading.value = true;
-
-    List<TaskAssignedTo> templist = [];
-    for (var i = 0; i < participantsForEditTask.length; i++) {
-      if (!(singleTask.value.assignedToDetails ?? []).any(
-        (element) => element.userId == participantsForEditTask[i].userId,
-      )) {
-        templist.add(TaskAssignedTo(
-            user: participantsForEditTask[i].userId,
-            isAccepted: participantsForEditTask[i].isAccepted));
+    if (fromTaskDetail) {
+      List<TaskAssignedTo> templist = [];
+      for (var i = 0; i < addParticipantsList.length; i++) {
+        if (!(singleTask.value.assignedToDetails ?? []).any(
+          (element) => element.userId == addParticipantsList[i].userId,
+        )) {
+          templist.add(TaskAssignedTo(
+              user: addParticipantsList[i].userId,
+              isAccepted: addParticipantsList[i].isAccepted));
+        }
       }
-    }
-    List<AssignedToDetail> modelList =
-        singleTask.value.assignedToDetails ?? <AssignedToDetail>[];
-    for (int i = 0; i < modelList.length; i++) {
-      if (participantsForEditTask.any((e) => e.userId == modelList[i].userId)) {
-        modelList.removeAt(i--);
+      List<AssignedToDetail> modelList =
+          singleTask.value.assignedToDetails ?? <AssignedToDetail>[];
+      for (int i = 0; i < modelList.length; i++) {
+        if (addParticipantsList.any((e) => e.userId == modelList[i].userId)) {
+          modelList.removeAt(i--);
+        }
       }
+
+      taskModel.assignedTo = templist +
+          modelList
+              .map(
+                (e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted),
+              )
+              .toList();
+    } else {
+      List<TaskAssignedTo> templist = [];
+      for (var i = 0; i < participantsForEditTask.length; i++) {
+        if (!(singleTask.value.assignedToDetails ?? []).any(
+          (element) => element.userId == participantsForEditTask[i].userId,
+        )) {
+          templist.add(TaskAssignedTo(
+              user: participantsForEditTask[i].userId,
+              isAccepted: participantsForEditTask[i].isAccepted));
+        }
+      }
+      List<AssignedToDetail> modelList =
+          singleTask.value.assignedToDetails ?? <AssignedToDetail>[];
+      for (int i = 0; i < modelList.length; i++) {
+        if (participantsForEditTask
+            .any((e) => e.userId == modelList[i].userId)) {
+          modelList.removeAt(i--);
+        }
+      }
+
+      taskModel.assignedTo = templist +
+          modelList
+              .map(
+                (e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted),
+              )
+              .toList();
+
+      taskModel.tags = tagsForEdit;
     }
-
-    taskModel.assignedTo = templist +
-        modelList
-            .map(
-              (e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted),
-            )
-            .toList();
-
-    taskModel.tags = tagsForEdit;
-
+    log('taskModel == > ${taskModel.assignedTo}');
     final result = await taskService.editTask(taskModel: taskModel);
     result.fold(
       (error) {

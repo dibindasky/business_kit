@@ -316,6 +316,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                 []);
 
                         taskController.taskParticipants.assignAll(participants);
+                        taskController.addParticipantsList.clear();
                         showModalBottomSheet(
                           context: context,
                           enableDrag: true,
@@ -324,8 +325,9 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                           showDragHandle: true,
                           backgroundColor:
                               Theme.of(context).scaffoldBackgroundColor,
-                          builder: (context) =>
-                              const ParticipantsListBottomSheet(),
+                          builder: (context) => ParticipantsListBottomSheet(
+                            taskId: taskController.singleTask.value.id ?? '',
+                          ),
                         );
                       },
                       child: SizedBox(
