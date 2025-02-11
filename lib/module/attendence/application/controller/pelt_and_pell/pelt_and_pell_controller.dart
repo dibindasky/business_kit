@@ -37,7 +37,11 @@ class PeltAndPellController extends GetxController {
   ///this variable created for geting the pelt option from the pell and pelt request page.
   RxString peltOptionReq = ''.obs;
 
-  RxBool errorCheckReq=false.obs;
+  ///this boolean value for the validation of pelt and pell request datas.
+  RxBool errorCheckReq = false.obs;
+
+  ///this formKey used for validating the formKeypeltAndPellReq
+  GlobalKey<FormState> fomrKeypeltAndPellReq = GlobalKey<FormState>();
 
   @override
   void onInit() {
@@ -97,26 +101,50 @@ class PeltAndPellController extends GetxController {
   }
 
   Future<void> peltAndPellRequest(BuildContext context) async {
-    final logintime =
-        loginTimeReq.value.split(':').map((e) => int.parse(e)).toList();
-    final logouttime =
-        logoutTimeReq.value.split(':').map((e) => int.parse(e)).toList();
-    final result = await pellAndPeltService.peltAndPellRequest(
-        pellAndPeltRequest: PellAndPeltRequest(
-      reason: reasonController.text,
-      workMode: peltOptionReq.value,
-      loginTime: DateTimeFormater.convertLocalToHHMMutc(DateTime.now()
-          .copyWith(hour: logintime.first, minute: logintime.last)),
-      logoutTime: DateTimeFormater.convertLocalToHHMMutc(DateTime.now()
-          .copyWith(hour: logouttime.first, minute: logouttime.last)),
-      fromDate: fromDateController.text,
-      toDate: toDateController.text,
-    ));
-    result.fold((failure) {
-      showCustomToast(message: 'Request submission failed. Please try again.');
-    }, (success) {
-      showCustomToast(message: 'Request submitted successfully!');
-      GoRouter.of(context).pop(context);
-    });
+    loginTimeReq.isEmpty
+        ? errorCheckReq.value = true
+        : errorCheckReq.value = false;
+    logoutTimeReq.isEmpty
+        ? errorCheckReq.value = true
+        : errorCheckReq.value = false;
+    peltOptionReq.isEmpty
+        ? errorCheckReq.value = true
+        : errorCheckReq.value = false;
+    fromDateController.text.isEmpty
+        ? errorCheckReq.value = true
+        : errorCheckReq.value = false;
+    toDateController.text.isEmpty
+        ? errorCheckReq.value = true
+        : errorCheckReq.value = false;
+    reasonController.text.isEmpty
+        ? errorCheckReq.value = true
+        : errorCheckReq.value = false;
+    if (fomrKeypeltAndPellReq.currentState!.validate()) {
+      if (errorCheckReq.value) {
+        return;
+      }
+      final logintime =
+          loginTimeReq.value.split(':').map((e) => int.parse(e)).toList();
+      final logouttime =
+          logoutTimeReq.value.split(':').map((e) => int.parse(e)).toList();
+      final result = await pellAndPeltService.peltAndPellRequest(
+          pellAndPeltRequest: PellAndPeltRequest(
+        reason: reasonController.text,
+        workMode: peltOptionReq.value,
+        loginTime: DateTimeFormater.convertLocalToHHMMutc(DateTime.now()
+            .copyWith(hour: logintime.first, minute: logintime.last)),
+        logoutTime: DateTimeFormater.convertLocalToHHMMutc(DateTime.now()
+            .copyWith(hour: logouttime.first, minute: logouttime.last)),
+        fromDate: fromDateController.text,
+        toDate: toDateController.text,
+      ));
+      result.fold((failure) {
+        showCustomToast(
+            message: 'Request submission failed. Please try again.');
+      }, (success) {
+        showCustomToast(message: 'Request submitted successfully!');
+        GoRouter.of(context).pop(context);
+      });
+    }
   }
 }

@@ -149,7 +149,8 @@ class AttendencePeltAndPellCard extends StatelessWidget {
                           peltAndPellController.fromDateController.text='';
                           peltAndPellController.toDateController.text='';
                           peltAndPellController.peltOptionReq.value='';
-                          peltAndPellController.reasonController.text=''; 
+                          peltAndPellController.reasonController.text='';
+                          peltAndPellController.errorCheckReq.value=false;
                     },
                   ),
                 ],

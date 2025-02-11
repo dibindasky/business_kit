@@ -11,6 +11,7 @@ class DatePickingBottomSheet extends StatelessWidget {
     required this.datePicker,
     required this.onPressed,
     this.initialDate,
+    this.firstDate,
     this.year = 0,
     this.last = 0,
   });
@@ -20,6 +21,7 @@ class DatePickingBottomSheet extends StatelessWidget {
   final int year;
   final int last;
   final DateTime? initialDate;
+  final DateTime? firstDate;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +55,7 @@ class DatePickingBottomSheet extends StatelessWidget {
               children: [
                 CalendarDatePicker(
                   initialDate: initialDate,
-                  firstDate:
+                  firstDate:firstDate??
                       DateTime.now().subtract(Duration(days: year * 365)),
                   lastDate: last != 0
                       ? DateTime.now().add(

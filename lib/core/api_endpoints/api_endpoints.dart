@@ -166,4 +166,8 @@ class ApiEndPoints {
 
   static const String earlyLateLogRequest =
       '/attendance/late-login-early-logout/';
+
+  // [ REPORT SECTION  ]
+  static const getReportList='/attendance/manage-report/';
+  static const getReportDetail='/attendance/manage-report/';
 }

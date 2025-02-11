@@ -1,5 +1,7 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../utils/constants/constant.dart';
@@ -11,6 +13,7 @@ class GridViewSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reportController=Get.find<ReportController>();
     List<void Function()> myTeamActivitiesOnTaps = [
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMsTeamTimeSheet);
@@ -38,6 +41,8 @@ class GridViewSection extends StatelessWidget {
       },
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceReport);
+        reportController.fetchPendingReportList();
+        reportController.fetchResolvedReportList();
       },
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceCalender);

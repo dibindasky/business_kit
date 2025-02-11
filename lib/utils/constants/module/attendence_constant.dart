@@ -90,6 +90,12 @@ const List<String> titles = [
   'PELT&PELL',
 ];
 
+const List<String> peltAndPellWorkModes = [
+  'WFH',
+  'Hybrid',
+  'WFO',
+];
+
 List<void Function()> onTaps = [
   () {
     Get.toNamed(Routes.attendenceTimeSheet, id: 2);

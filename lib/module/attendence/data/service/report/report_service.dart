@@ -1,0 +1,42 @@
+import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
+import 'package:bizkit/core/model/failure/failure.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
+import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
+import 'package:bizkit/service/api_service/api_service.dart';
+import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
+
+class ReportService implements ReportRepo {
+  final ApiService apiService = ApiService();
+  @override
+  Future<Either<Failure, List<ReportModel>>> fetchReportList(
+      {required String reportType}) async {
+    try {
+      final response = await apiService
+          .get(ApiEndPoints.getReportList, data: {"report_type": reportType});
+      return Right(
+          ((response.data as Map<String, dynamic>)['cases'] as List<dynamic>)
+              .map((e) => ReportModel.fromJson(e as Map<String, dynamic>))
+              .toList());
+    } on DioException catch (e) {
+      return Left(Failure(message: e.toString()));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ReportModel>> fetchReportDetail(
+      {required String caseId}) async {
+    try {
+      final response = await apiService
+          .get(ApiEndPoints.getReportDetail, data: {"case_id": caseId});
+      return Right(ReportModel.fromJson(
+          (response.data as Map<String, dynamic>)['case']));
+    } on DioException catch (e) {
+      return Left(Failure(message: e.toString()));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+}
