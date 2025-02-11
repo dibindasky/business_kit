@@ -34,6 +34,7 @@ import 'package:bizkit/utils/debouncer/debouncer.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/url_launcher/url_launcher_functions.dart';
+import 'package:bizkit/utils/validators/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -163,11 +164,17 @@ class ChatController extends GetxController {
   /// show mension list for typing message
   RxList<AssignedToDetail> showMensionList = <AssignedToDetail>[].obs;
 
+  /// mention map list
+  Map<String, AssignedToDetail> metionsListMap = <String, AssignedToDetail>{};
+
   /// last typed message
   String lastType = '';
 
   /// last @ index
   int? lastAtIndex;
+
+  /// cursor point of contorller
+  int cursorPoint = 0;
 
   /// connect to the channel with task id and handle the messages form the channel
   void connectChannel(BuildContext context, {required String? taskId}) async {
@@ -974,37 +981,46 @@ class ChatController extends GetxController {
 
   /// mension checking and show mensions
   void checkForMentions(String value) {
-    int atIndex = value.lastIndexOf('@');
+    cursorPoint = controller.selection.baseOffset;
+    int atIndex = value.substring(0, cursorPoint).lastIndexOf('@');
 
     // Ensure it's a valid @ mention (not preceded by a letter or number)
-    if (atIndex != -1 &&
-        (atIndex == 0 ||
-            !RegExp(r'[a-zA-Z0-9]').hasMatch(value[atIndex - 1]))) {
+    if (atIndex != -1 && (atIndex == 0 || !isCharOrNum(value[atIndex - 1]))) {
       lastAtIndex = atIndex;
     } else {
       lastAtIndex = null; // Reset if it's not valid
-      showMensionList.clear();
+      showMensionList.value = [];
       lastType = value;
       return;
     }
 
+    int nextChar =
+        value.substring(atIndex).lastIndexOf(RegExp(r'[^a-zA-Z0-9]'));
+    if (nextChar == -1) nextChar = value.length;
+
     // Extract the mention query (text after last @)
-    String mentionQuery = value.substring(lastAtIndex! + 1).toLowerCase();
+    String mentionQuery =
+        value.substring(lastAtIndex! + 1, nextChar).toLowerCase();
 
     // Filter participants based on the mention query
     if (mentionQuery.isEmpty) {
-      showMensionList.assignAll(
-          Get.find<CreateTaskController>().participants); // Show all users
+      showMensionList.value =
+          Get.find<CreateTaskController>().participants; // Show all users
     } else {
-      showMensionList.assignAll(
-        Get.find<CreateTaskController>()
-            .participants
-            .where((user) =>
-                (user.name ?? '').toLowerCase().contains(mentionQuery))
-            .toList(),
-      );
+      showMensionList.value = Get.find<CreateTaskController>()
+          .participants
+          .where(
+              (user) => (user.name ?? '').toLowerCase().contains(mentionQuery))
+          .toList();
     }
     lastType = value;
+  }
+
+  /// mark mentions
+  void markMention(AssignedToDetail user) {
+    String value = controller.text;
+
+    showMensionList.value = [];
   }
 
   /// message typing..

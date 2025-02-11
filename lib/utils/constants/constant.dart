@@ -138,6 +138,8 @@ TextStyle fontPopinsRegular = fontPopins.copyWith(fontWeight: FontWeight.w400);
 TextStyle fontPopinsMedium = fontPopins.copyWith(fontWeight: FontWeight.w500);
 TextStyle fontPopinsThin = fontPopins.copyWith(fontWeight: FontWeight.w100);
 
+const String taskIcon = 'asset/module/task/bizkit-task-logo.png';
+
 const String mapMarker = 'asset/images/map marker.png';
 const String taskOnbaordfirst = 'asset/images/task_onboard/task onboard 1.png';
 const String taskOnbaordSecond =
