@@ -74,22 +74,96 @@ class ScreenTaskChat extends StatelessWidget {
 
                             // adjustHieght(5.h),
                             Expanded(
-                              child: Obx(
-                                () {
-                                  return chatController.loadedImages.isNotEmpty
-                                      ? const PreviewContainer()
-                                      : ChatListView(active: active);
-                                  // :Stack(
-                                  //     children: [
-                                  //       ChatListView(active: active),
-                                  //       const UserJoinedOrLeft(),
-                                  //     ],
-                                  //   );
-                                },
+                              child: Stack(
+                                children: [
+                                  Column(
+                                    children: [
+                                      Expanded(
+                                        child: Obx(
+                                          () {
+                                            return chatController
+                                                    .loadedImages.isNotEmpty
+                                                ? const PreviewContainer()
+                                                : ChatListView(active: active);
+                                            // for users join and left pop up messages...
+                                            // :Stack(
+                                            //     children: [
+                                            //       ChatListView(active: active),
+                                            //       const UserJoinedOrLeft(),
+                                            //     ],
+                                            //   );
+                                          },
+                                        ),
+                                      ),
+                                      // adjustHieght(5.h),
+                                      const VoicePreviewChat(),
+                                    ],
+                                  ),
+                                  Align(
+                                    alignment: Alignment.bottomCenter,
+                                    child: Obx(() => AnimatedContainer(
+                                          margin: const EdgeInsets.symmetric(
+                                              horizontal: 20),
+                                              padding: const EdgeInsets.symmetric(vertical: 10),
+                                          height: chatController
+                                                  .showMensionList.isEmpty
+                                              ? 0
+                                              : null,
+                                          duration:
+                                              const Duration(milliseconds: 500),
+                                          decoration: BoxDecoration(
+                                              borderRadius: kBorderRadius10,
+                                              color: kwhite),
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: List.generate(
+                                              chatController
+                                                  .showMensionList.length,
+                                              (index) {
+                                                final user = chatController
+                                                    .showMensionList[index];
+                                                return GestureDetector(
+                                                  onTap: (){
+                                                    chatController.markMention(user);
+                                                  },
+                                                  child: Container(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                            vertical: 5,
+                                                            horizontal: 20),
+                                                    margin: const EdgeInsets.symmetric(
+                                                        horizontal: 20),
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        if (index != 0)
+                                                          const Divider(
+                                                            thickness: 0.3,
+                                                          ),
+                                                        Align(
+                                                          alignment: Alignment
+                                                              .centerLeft,
+                                                          child: Text(
+                                                              user.name ?? "",
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .displaySmall),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        )),
+                                  ),
+                                ],
                               ),
                             ),
-                            // adjustHieght(5.h),
-                            const VoicePreviewChat(),
                             active ? const ChatTextfieldContainer() : kempty,
                           ],
                         ),

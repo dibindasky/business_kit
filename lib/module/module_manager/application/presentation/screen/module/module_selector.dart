@@ -15,7 +15,7 @@ class ScreenModuleSelector extends StatelessWidget {
     _ListItemData(
         color: neonShadeGradientTopToBottom,
         height: 100.h,
-        imageUrl: image,
+        // imageUrl: image,
         title: 'Biz Card',
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
@@ -23,7 +23,7 @@ class ScreenModuleSelector extends StatelessWidget {
     _ListItemData(
         color: whiteShadeGradient,
         height: 100.h,
-        imageUrl: flutterIcon,
+        imageUrl: taskIcon,
         title: 'Task',
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
@@ -32,7 +32,7 @@ class ScreenModuleSelector extends StatelessWidget {
       _ListItemData(
           color: blackShadeGradient,
           height: 100.h,
-          imageUrl: flutterIcon,
+          // imageUrl: image,
           title: 'Attendance',
           subtitle:
               'We believe development must be an enjoyable, creative experience to be truly fulfilling',
@@ -73,7 +73,7 @@ class ScreenModuleSelector extends StatelessWidget {
 class _ListItemData {
   final Gradient color;
   final double height;
-  final String imageUrl;
+  final String? imageUrl;
   final String title;
   final String subtitle;
   final Module module;
@@ -81,7 +81,7 @@ class _ListItemData {
   _ListItemData({
     required this.color,
     required this.height,
-    required this.imageUrl,
+    this.imageUrl,
     required this.title,
     required this.subtitle,
     required this.module,
@@ -188,13 +188,16 @@ class ListItem extends StatelessWidget {
             child: Center(
               child: ListTile(
                 leading: Container(
-                  width: 55.0,
-                  height: 50.0,
+                  width: 50.0.h,
+                  height: 50.0.h,
+                  padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    shape: BoxShape.circle,
+                    borderRadius: kBorderRadius10,
                     color: kblack.withOpacity(0.2),
                   ),
-                  child: const Icon(Icons.logo_dev, color: Colors.white),
+                  child: item.imageUrl != null
+                      ? Image.asset(item.imageUrl!)
+                      : const Icon(Icons.logo_dev, color: Colors.white),
                 ),
                 // leading: Image.network(item.imageUrl, height: 40.h),
                 title: Text(
