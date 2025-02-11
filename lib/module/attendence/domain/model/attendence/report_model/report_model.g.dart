@@ -1,0 +1,28 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'report_model.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ReportModel _$ReportModelFromJson(Map<String, dynamic> json) => ReportModel(
+      id: json['_id'] as String?,
+      departmentId: json['department_id'] as String?,
+      reportAbout: json['report_about'] as String?,
+      status: json['status'] as String?,
+      conversations: (json['conversations'] as List<dynamic>?)
+          ?.map((e) => Conversation.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      reportedAt: json['reported_at'] as String?,
+    );
+
+Map<String, dynamic> _$ReportModelToJson(ReportModel instance) =>
+    <String, dynamic>{
+      '_id': instance.id,
+      'department_id': instance.departmentId,
+      'report_about': instance.reportAbout,
+      'status': instance.status,
+      'conversations': instance.conversations,
+      'reported_at': instance.reportedAt,
+    };

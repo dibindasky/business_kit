@@ -1,0 +1,82 @@
+import 'package:bizkit/module/attendence/data/service/report/report_service.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
+import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:get/get.dart';
+
+class ReportController extends GetxController {
+  final ReportRepo reportService = ReportService();
+
+  ///this varibale for list of resolved report data.
+  RxList<ReportModel> resolvedreportList = <ReportModel>[].obs;
+
+  ///this varibale for list of pending report data.
+  RxList<ReportModel> pendingreportList = <ReportModel>[].obs;
+
+  ///this varibale for detailed report data.
+  Rx<ReportModel> reportDetail = ReportModel().obs;
+
+  ///for loading the fetch pending report
+  RxBool pendingReportLoading = false.obs;
+
+  ///for loading the fetch resolved report
+  RxBool resolvedeportLoading = false.obs;
+
+  ///this boolean variable created for fetch entire detail Loaing include the conversation data.
+  RxBool fetchDetailLoading = false.obs;
+
+  ///this boolean variable created for loading only to the conversation not for the entire data.
+  RxBool fetchConversationLoading = false.obs;
+
+  ///function created for fetch the pending report list of datas.
+  Future<void> fetchPendingReportList({bool refresh = false}) async {
+    pendingReportLoading.value = true;
+    final result = await reportService.fetchReportList(reportType: 'pending');
+    result.fold((failed) {
+      showCustomToast(message: 'failed to fetch reort detail');
+    }, (success) {
+      pendingreportList.value = success;
+    });
+    pendingReportLoading.value = false;
+  }
+
+  ///function created for fetch resolved report list of datas.
+  Future<void> fetchResolvedReportList({bool refresh = false}) async {
+    resolvedeportLoading.value = true;
+    final result = await reportService.fetchReportList(reportType: 'resolved');
+    result.fold((failed) {
+      showCustomToast(message: 'failed to fetch reort detail');
+    }, (success) {
+      resolvedreportList.value = success;
+    });
+    resolvedeportLoading.value = false;
+  }
+
+  ///function created for fetch the report detail data.
+  Future<void> fetchReportDetail(
+      {required String caseId,
+      ReportModel? model,
+      bool refresh = false}) async {
+    if (model != null) {
+      reportDetail.value = model;
+      fetchConversationLoading.value = true;
+    } else {
+      reportDetail.value = ReportModel();
+      fetchConversationLoading.value = true;
+      fetchDetailLoading.value = true;
+    }
+    if (refresh) {
+      fetchConversationLoading.value = true;
+      fetchDetailLoading.value = true;
+    }
+    final result = await reportService.fetchReportDetail(caseId: ' ');
+    result.fold((failed) {
+      showCustomToast(message: 'failed to fetch detailed report');
+    }, (success) {
+      showCustomToast(message: 'successfully fetch the detialed report');
+      reportDetail.value = success;
+    });
+    fetchConversationLoading.value = false;
+    fetchDetailLoading.value = false;
+  }
+}

@@ -1,6 +1,7 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/widgets/pelt_and_pell_appbar.dart';
 import 'package:bizkit/utils/bottom_sheets/date_bottom_sheet.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
@@ -23,9 +24,7 @@ class AttendencePPRequestToChangeScreen extends StatefulWidget {
 class _AttendencePPRequestToChangeScreenState
     extends State<AttendencePPRequestToChangeScreen> {
   final peltAndPellController = Get.find<PeltAndPellController>();
-  GlobalKey<FormState> fomrKey = GlobalKey();
 
-  String? peltChangeRequest;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,71 +41,90 @@ class _AttendencePPRequestToChangeScreenState
                     horizontal: 15.0,
                   ),
                   child: Form(
-                    key: fomrKey,
+                    key: peltAndPellController.fomrKeypeltAndPellReq,
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Card(
-                          elevation: 0,
-                          child: Container(
-                            width: 320.w,
-                            height: 45.h,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                  color: peltAndPellController
-                                              .peltOptionReq.value.isEmpty &&
-                                          peltAndPellController
-                                              .errorCheckReq.value
-                                      ? kred
-                                      : knill),
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: DropdownButtonHideUnderline(
-                              child: DropdownButton<String>(
-                                isExpanded: true,
-                                icon: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15),
-                                  child: Icon(
-                                    Icons.keyboard_arrow_down_rounded,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onSecondary,
-                                  ),
-                                ),
-                                hint: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 17),
-                                  child: Text(
-                                      peltChangeRequest ??
-                                          'PELT change request',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall),
-                                ),
-                                items: <String>[
-                                  'WFH',
-                                  'Hybrid',
-                                  'WFO',
-                                ].map<DropdownMenuItem<String>>((String value) {
-                                  return DropdownMenuItem<String>(
-                                    value: value,
-                                    child: Text(
-                                      value,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                    ),
-                                  );
-                                }).toList(),
-                                onChanged: (String? value) {
-                                  peltAndPellController.peltOptionReq.value =
-                                      value!;
-                                },
-                              ),
-                            ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8,),
+                          child: Text(
+                            'Work Mode',
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
                           ),
                         ),
+                        Card(
+                          elevation: 0,
+                          child: Obx(() => Container(
+                                width: 320.w,
+                                height: 45.h,
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                      color: peltAndPellController.peltOptionReq
+                                                  .value.isEmpty &&
+                                              peltAndPellController
+                                                  .errorCheckReq.value
+                                          ? kred
+                                          : knill),
+                                  borderRadius: kBorderRadius15,
+                                ),
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton<String>(
+                                    isExpanded: true,
+                                    icon: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 15),
+                                      child: Icon(
+                                        Icons.keyboard_arrow_down_rounded,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSecondary,
+                                      ),
+                                    ),
+                                    hint: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 17),
+                                      child: Text(
+                                          peltAndPellController
+                                                  .peltOptionReq.value.isEmpty
+                                              ? 'PELT change request'
+                                              : peltAndPellController
+                                                  .peltOptionReq.value,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall),
+                                    ),
+                                    items: peltAndPellWorkModes
+                                        .map<DropdownMenuItem<String>>(
+                                            (String value) {
+                                      return DropdownMenuItem<String>(
+                                        value: value,
+                                        child: Text(
+                                          value,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                      );
+                                    }).toList(),
+                                    onChanged: (String? value) {
+                                      peltAndPellController
+                                          .peltOptionReq.value = value!;
+                                    },
+                                  ),
+                                ),
+                              )),
+                        ),
                         adjustHieght(5.h),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8,),
+                          child: Text(
+                            'Reason',
+                            style: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall
+                                        ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                        ),
                         Card(
                           elevation: 0,
                           child: Container(
@@ -141,7 +159,31 @@ class _AttendencePPRequestToChangeScreenState
                             ),
                           ),
                         ),
-                        adjustHieght(5.h),
+                        adjustHieght(15.h),
+                        Row(
+                          children: [
+                            Expanded(
+                                child: Padding(
+                              padding: const EdgeInsets.only(left: 8.0,bottom: 5),
+                              child: Text('From Date',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.bold)),
+                            )),
+                            Expanded(
+                                child: Padding(
+                              padding: const EdgeInsets.only(left: 8.0,bottom: 5),
+                              child: Text(
+                                'To Date',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                            ))
+                          ],
+                        ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 5),
                           child: Row(
@@ -153,7 +195,7 @@ class _AttendencePPRequestToChangeScreenState
                                     isScrollControlled: true,
                                     builder: (BuildContext context) {
                                       return DatePickingBottomSheet(
-                                        year: 500,
+                                        year: 0,
                                         last: 500,
                                         onPressed: (date) {
                                           setState(() {
@@ -167,44 +209,46 @@ class _AttendencePPRequestToChangeScreenState
                                       );
                                     },
                                   ),
-                                  child: Container(
-                                    padding: const EdgeInsets.only(
-                                        left: 15, right: 15),
-                                    height: 60,
-                                    // width: double.infinity,
-                                    decoration: BoxDecoration(
-                                      color: kwhite,
-                                      // border: Border.all(color: klightgrey),
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                          color: peltAndPellController
-                                                      .fromDateController
-                                                      .text
-                                                      .isEmpty &&
-                                                  peltAndPellController
-                                                      .errorCheckReq.value
-                                              ? kred
-                                              : knill),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            peltAndPellController
-                                                    .fromDateController
-                                                    .text
-                                                    .isEmpty
-                                                ? 'From Date'
-                                                : peltAndPellController
-                                                    .fromDateController.text,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall,
-                                          ),
+                                  child: Obx(() => Container(
+                                        padding: const EdgeInsets.only(
+                                            left: 15, right: 15),
+                                        height: 60,
+                                        // width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: kwhite,
+                                          // border: Border.all(color: klightgrey),
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                          border: Border.all(
+                                              color: peltAndPellController
+                                                          .fromDateController
+                                                          .text
+                                                          .isEmpty &&
+                                                      peltAndPellController
+                                                          .errorCheckReq.value
+                                                  ? kred
+                                                  : knill),
                                         ),
-                                      ],
-                                    ),
-                                  ),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                peltAndPellController
+                                                        .fromDateController
+                                                        .text
+                                                        .isEmpty
+                                                    ? 'From Date'
+                                                    : peltAndPellController
+                                                        .fromDateController
+                                                        .text,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      )),
                                 ),
                               ),
                               kWidth10,
@@ -215,7 +259,15 @@ class _AttendencePPRequestToChangeScreenState
                                     isScrollControlled: true,
                                     builder: (BuildContext context) {
                                       return DatePickingBottomSheet(
-                                        year: 500,
+                                        year: 0,
+                                        firstDate: peltAndPellController
+                                                .fromDateController.text.isEmpty
+                                            ? null
+                                            : DateTimeFormater
+                                                .convertStringToDateTime(
+                                                    peltAndPellController
+                                                        .fromDateController
+                                                        .text),
                                         last: 500,
                                         onPressed: (date) {
                                           setState(() {
@@ -229,50 +281,75 @@ class _AttendencePPRequestToChangeScreenState
                                       );
                                     },
                                   ),
-                                  child: Container(
-                                    padding: const EdgeInsets.only(
-                                        left: 15, right: 15),
-                                    height: 60,
-                                    // width: double.infinity,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: peltAndPellController
-                                                      .toDateController
-                                                      .text
-                                                      .isEmpty &&
-                                                  peltAndPellController
-                                                      .errorCheckReq.value
-                                              ? kred
-                                              : knill),
-                                      color: kwhite,
-                                      // border: Border.all(color: klightgrey),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            peltAndPellController
-                                                    .toDateController
-                                                    .text
-                                                    .isEmpty
-                                                ? 'To Date'
-                                                : peltAndPellController
-                                                    .toDateController.text,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall,
-                                          ),
+                                  child: Obx(() => Container(
+                                        padding: const EdgeInsets.only(
+                                            left: 15, right: 15),
+                                        height: 60,
+                                        // width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                              color: peltAndPellController
+                                                          .toDateController
+                                                          .text
+                                                          .isEmpty &&
+                                                      peltAndPellController
+                                                          .errorCheckReq.value
+                                                  ? kred
+                                                  : knill),
+                                          color: kwhite,
+                                          // border: Border.all(color: klightgrey),
+                                          borderRadius:
+                                              BorderRadius.circular(12),
                                         ),
-                                      ],
-                                    ),
-                                  ),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                peltAndPellController
+                                                        .toDateController
+                                                        .text
+                                                        .isEmpty
+                                                    ? 'To Date'
+                                                    : peltAndPellController
+                                                        .toDateController.text,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      )),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        adjustHieght(5.h),
+                        adjustHieght(15.h),
+                        Row(
+                          children:[
+                            Expanded(
+                                child: Padding(
+                              padding: const EdgeInsets.only(left: 8.0,bottom: 3),
+                              child: Text('Login Time',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.bold)),
+                            )),
+                            Expanded(
+                                child: Padding(
+                              padding: const EdgeInsets.only(left: 8.0,bottom: 5),
+                              child: Text(
+                                'Logout Time',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                            ))
+                          ],
+                        ),
                         Row(
                           children: [
                             Expanded(
@@ -288,35 +365,43 @@ class _AttendencePPRequestToChangeScreenState
                                 },
                                 child: Card(
                                   elevation: 0,
-                                  child: Container(
-                                    width: 320.w,
-                                    height: 50.h,
-                                    decoration: BoxDecoration(
-                                      borderRadius: kBorderRadius5,
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 17),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Obx(() => Text(
-                                                peltAndPellController
-                                                        .loginTimeReq
-                                                        .value
-                                                        .isNotEmpty
-                                                    ? peltAndPellController
-                                                        .loginTimeReq.value
-                                                    : 'Login Time',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall,
-                                              )),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                  child: Obx(() => Container(
+                                        width: 320.w,
+                                        height: 50.h,
+                                        decoration: BoxDecoration(
+                                          borderRadius: kBorderRadius15,
+                                          border: Border.all(
+                                              color: peltAndPellController
+                                                          .loginTimeReq
+                                                          .isEmpty &&
+                                                      peltAndPellController
+                                                          .errorCheckReq.value
+                                                  ? kred
+                                                  : knill),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 17),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Obx(() => Text(
+                                                    peltAndPellController
+                                                            .loginTimeReq
+                                                            .value
+                                                            .isNotEmpty
+                                                        ? peltAndPellController
+                                                            .loginTimeReq.value
+                                                        : 'Login Time',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displaySmall,
+                                                  )),
+                                            ],
+                                          ),
+                                        ),
+                                      )),
                                 ),
                               ),
                             ),
@@ -334,106 +419,48 @@ class _AttendencePPRequestToChangeScreenState
                                 },
                                 child: Card(
                                   elevation: 0,
-                                  child: Container(
-                                    width: 320.w,
-                                    height: 50.h,
-                                    decoration: BoxDecoration(
-                                      borderRadius: kBorderRadius5,
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 17),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Obx(() => Text(
-                                                peltAndPellController
-                                                        .logoutTimeReq
-                                                        .value
-                                                        .isNotEmpty
-                                                    ? peltAndPellController
-                                                        .logoutTimeReq.value
-                                                    : 'Logout Time',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall,
-                                              )),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                  child: Obx(() => Container(
+                                        width: 320.w,
+                                        height: 50.h,
+                                        decoration: BoxDecoration(
+                                          borderRadius: kBorderRadius15,
+                                          border: Border.all(
+                                              color: peltAndPellController
+                                                          .logoutTimeReq
+                                                          .isEmpty &&
+                                                      peltAndPellController
+                                                          .errorCheckReq.value
+                                                  ? kred
+                                                  : knill),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 17),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Obx(() => Text(
+                                                    peltAndPellController
+                                                            .logoutTimeReq
+                                                            .value
+                                                            .isNotEmpty
+                                                        ? peltAndPellController
+                                                            .logoutTimeReq.value
+                                                        : 'Logout Time',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displaySmall,
+                                                  )),
+                                            ],
+                                          ),
+                                        ),
+                                      )),
                                 ),
                               ),
                             ),
                           ],
                         ),
-                        // adjustHieght(5.h),
-                        // GestureDetector(
-                        //   onTap: () {},
-                        //   child: Card(
-                        //     elevation: 0,
-                        //     child: Container(
-                        //       width: 320.w,
-                        //       height: 50.h,
-                        //       decoration: BoxDecoration(
-                        //         borderRadius: kBorderRadius5,
-                        //       ),
-                        //       child: Padding(
-                        //         padding: const EdgeInsets.symmetric(horizontal: 17),
-                        //         child: Row(
-                        //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //           children: [
-                        //             Text('PELL',
-                        //                 style:
-                        //                     Theme.of(context).textTheme.displaySmall),
-                        //             const Icon(Icons.location_on),
-                        //           ],
-                        //         ),
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ),
-                        // adjustHieght(5.h),
-                        // Card(
-                        //   elevation: 0,
-                        //   child: Container(
-                        //     width: 320.w,
-                        //     height: 50.h,
-                        //     decoration: BoxDecoration(
-                        //       borderRadius: kBorderRadius5,
-                        //     ),
-                        //     child: Row(
-                        //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //       children: [
-                        //         Padding(
-                        //           padding: const EdgeInsets.only(left: 17),
-                        //           child: Text(
-                        //             'Attachments if any',
-                        //             style: Theme.of(context).textTheme.displaySmall,
-                        //           ),
-                        //         ),
-                        //         Container(
-                        //           decoration: const BoxDecoration(
-                        //             color: kblack,
-                        //             borderRadius: BorderRadius.only(
-                        //               topRight: Radius.circular(10),
-                        //               bottomRight: Radius.circular(10),
-                        //             ),
-                        //           ),
-                        //           width: 105.w,
-                        //           height: 50.h,
-                        //           child: Center(
-                        //             child: Text(
-                        //               'Browse',
-                        //               style: Theme.of(context).textTheme.bodySmall,
-                        //             ),
-                        //           ),
-                        //         ),
-                        //       ],
-                        //     ),
-                        //   ),
-                        // ),
                         adjustHieght(35.h),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,

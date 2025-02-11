@@ -244,14 +244,14 @@ class DateTimeFormater {
     }
   }
 
-/// Returns the difference in format HH:MM
-static String calculateDateDifferenceHHMM(DateTime date1, DateTime date2) {
-  Duration difference = date2.difference(date1);
-  int hours = difference.inHours;
-  int minutes = difference.inMinutes.remainder(60);
+  /// Returns the difference in format HH:MM
+  static String calculateDateDifferenceHHMM(DateTime date1, DateTime date2) {
+    Duration difference = date2.difference(date1);
+    int hours = difference.inHours;
+    int minutes = difference.inMinutes.remainder(60);
 
-  return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}';
-}
+    return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}';
+  }
 
   static int calculateDifferenceInHours(String date1, String date2) {
     DateTime? parseDate(String date) {
@@ -553,5 +553,22 @@ static String calculateDateDifferenceHHMM(DateTime date1, DateTime date2) {
 
     return today.isAfter(start.subtract(const Duration(days: 1))) &&
         today.isBefore(end.add(const Duration(days: 1)));
+  }
+
+  ///convert 2001-09-22 to DateTime
+  static DateTime? convertStringToDateTime(String value) {
+    try {
+      if (value.isEmpty) {
+        return null;
+      }
+      final list = value.split('-').map((e) => int.parse(e)).toList();
+      if(list.length!=3){
+        return null;
+      }
+      return DateTime(list.first, list[1], list.last);
+    } catch (e) {
+      return null;
+    }
+    return null;
   }
 }

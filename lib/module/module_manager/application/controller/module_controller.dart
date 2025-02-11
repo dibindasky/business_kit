@@ -9,6 +9,7 @@ import 'package:bizkit/module/attendence/application/controller/leave/leave_cont
 import 'package:bizkit/module/attendence/application/controller/navabar/navabar_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/notifications/attendance_notification.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendance_notification/attendance_notification.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendance.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/business_details.dart';
@@ -141,6 +142,7 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => AttendenceController());
     Get.lazyPut(() => AttendanceNotificationController());
     Get.lazyPut(() => LeaveController());
+    Get.lazyPut(() => ReportController());
   }
 
 // [--------------------------------delete controlleres------------------------]
@@ -250,6 +252,9 @@ class ModuleController extends GetxController {
     }
     if (Get.isRegistered<LeaveController>()) {
       await Get.delete<LeaveController>();
+    }
+    if (Get.isRegistered<ReportController>()) {
+      await Get.delete<ReportController>();
     }
   }
 }
