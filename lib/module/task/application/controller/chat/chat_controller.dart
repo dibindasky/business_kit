@@ -982,30 +982,46 @@ class ChatController extends GetxController {
   /// mension checking and show mensions
   void checkForMentions(String value) {
     cursorPoint = controller.selection.baseOffset;
-    int atIndex = value.substring(0, cursorPoint).lastIndexOf('@');
+    print('cursorPoint => $cursorPoint');
 
-    // Ensure it's a valid @ mention (not preceded by a letter or number)
-    if (atIndex != -1 && (atIndex == 0 || !isCharOrNum(value[atIndex - 1]))) {
+    if (cursorPoint == -1 || value.isEmpty) {
+      showMensionList.value = [];
+      return;
+    }
+
+    String textBeforeCursor = value.substring(0, cursorPoint);
+    int atIndex = textBeforeCursor.lastIndexOf('@');
+
+    print('atIndex => $atIndex');
+
+    // Ensure @ is not preceded by a letter or number
+    if (atIndex != -1 &&
+        (atIndex == 0 || !isCharOrNum(textBeforeCursor[atIndex - 1]))) {
       lastAtIndex = atIndex;
     } else {
-      lastAtIndex = null; // Reset if it's not valid
+      lastAtIndex = null;
       showMensionList.value = [];
       lastType = value;
       return;
     }
 
-    int nextChar =
-        value.substring(atIndex).lastIndexOf(RegExp(r'[^a-zA-Z0-9]'));
-    if (nextChar == -1) nextChar = value.length;
+    print('lastAtIndex => $lastAtIndex');
 
-    // Extract the mention query (text after last @)
-    String mentionQuery =
-        value.substring(lastAtIndex! + 1, nextChar).toLowerCase();
+    // Find the endpoint of the mention
+    int nextCharIndex =
+        textBeforeCursor.indexOf(RegExp(r'[^a-zA-Z0-9]'), atIndex + 1);
+    if (nextCharIndex == -1 || nextCharIndex < atIndex) {
+      nextCharIndex = textBeforeCursor.length;
+    }
 
-    // Filter participants based on the mention query
+    // Extract the mention query safely
+    String mentionQuery = (atIndex + 1 < textBeforeCursor.length)
+        ? textBeforeCursor.substring(atIndex + 1, cursorPoint).toLowerCase()
+        : '';
+
+    // Show list based on query
     if (mentionQuery.isEmpty) {
-      showMensionList.value =
-          Get.find<CreateTaskController>().participants; // Show all users
+      showMensionList.value = Get.find<CreateTaskController>().participants;
     } else {
       showMensionList.value = Get.find<CreateTaskController>()
           .participants
@@ -1013,12 +1029,14 @@ class ChatController extends GetxController {
               (user) => (user.name ?? '').toLowerCase().contains(mentionQuery))
           .toList();
     }
+
     lastType = value;
   }
 
   /// mark mentions
   void markMention(AssignedToDetail user) {
     String value = controller.text;
+    
 
     showMensionList.value = [];
   }
