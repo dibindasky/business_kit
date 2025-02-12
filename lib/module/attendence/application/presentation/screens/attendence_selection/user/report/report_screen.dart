@@ -21,10 +21,11 @@ class AttendenceReportScreen extends StatelessWidget {
         body: SafeArea(
       child: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 0), 
-          child: reportController.pendingreportList.isEmpty||reportController.resolvedreportList.isEmpty? 
-          Center(child: Text('No data',style: Theme.of(context).textTheme.titleMedium,)):
-           Column(
+          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 0),
+          child:
+              //  reportController.pendingreportList.isEmpty||reportController.resolvedreportList.isEmpty?
+              // Center(child: Text('No data',style: Theme.of(context).textTheme.titleMedium,)):
+              Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const AttendenceReportAppbar(
@@ -42,81 +43,39 @@ class AttendenceReportScreen extends StatelessWidget {
               ),
               adjustHieght(15.h),
               SizedBox(
-              height: 400,
+                height: 110.h,
                 child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: reportController.resolvedreportList.length + 1,
                     itemBuilder: (context, index) {
-                      if(index==0){
+                      if (index == 0) {
                         return GestureDetector(
-                              onTap: () {
-                                GoRouter.of(context).pushNamed(
-                                    Routes.attendenceCreateNewReport);
-                              },
-                              child: const ReportCard(
-                                title1: '',
-                                color: kblack,
-                                title2: 'New Report',
-                                icon: null,
-                                textColor: kblack,
-                              ),
-                            );
+                          onTap: () {
+                            GoRouter.of(context)
+                                .pushNamed(Routes.attendenceCreateNewReport);
+                                reportController.fetchDepartmentReport();
+                          },
+                          child: const ReportCard(
+                            title1: '',
+                            color: kblack,
+                            title2: 'New Report',
+                            icon: null,
+                            textColor: kblack,
+                          ),
+                        );
                       }
                       final pendingReport =
-                          reportController.pendingreportList[index-1];
-                      return  ReportCard(
-                              color: kgreen.withOpacity(0.2),
-                              title1: pendingReport.reportAbout ??
-                                  'Questions about',
-                              title2: 'How to Invest',
-                              icon: Icons.settings,
-                              iconColor: kgreen,
-                              textColor: kblack,
-                            );
+                          reportController.pendingreportList[index - 1];
+                      return ReportCard(
+                        color: kgreen.withOpacity(0.2),
+                        title1: pendingReport.reportAbout ?? 'Questions about',
+                        title2: 'How to Invest',
+                        icon: Icons.settings,
+                        iconColor: kgreen,
+                        textColor: kblack,
+                      );
                     }),
               ),
-              // SingleChildScrollView(
-              //   scrollDirection: Axis.horizontal,
-              //   child: FadeIn(
-              //     animate: true,
-              //     child: Row(
-              //       children: [
-              //         GestureDetector(
-              //           onTap: () {
-              //             GoRouter.of(context)
-              //                 .pushNamed(Routes.attendenceCreateNewReport);
-              //           },
-              //           child: const ReportCard(
-              //             title1: '',
-              //             color: kblack,
-              //             title2: 'New Report',
-              //             icon: null,
-              //             textColor: kblack,
-              //           ),
-              //         ),
-              //         adjustWidth(10.w),
-              //         ReportCard(
-              //           color: kgreen.withOpacity(0.2),
-              //           title1: 'Questions about',
-              //           title2: 'How to Invest',
-              //           icon: Icons.settings,
-              //           iconColor: kgreen,
-              //           textColor: kblack,
-              //         ),
-              //         adjustWidth(10.w),
-              //         ReportCard(
-              //           textColor: kblack,
-              //           color: kred.withOpacity(0.2),
-              //           title2: 'Payments',
-              //           title1: 'Questions about',
-              //           icon: Icons.payment,
-              //           iconColor: kred,
-              //         ),
-              //         adjustWidth(10.w),
-              //       ],
-              //     ),
-              //   ),
-              // ),
               adjustHieght(20.h),
               Text('Report History',
                   style: Theme.of(context)
@@ -124,64 +83,71 @@ class AttendenceReportScreen extends StatelessWidget {
                       .displaySmall
                       ?.copyWith(fontSize: 14.sp)),
               adjustHieght(15.h),
-              Expanded(
-                  
-                  child: ListView.separated(
-                    separatorBuilder: (context, index) => kHeight5,
-                    itemCount: reportController.resolvedreportList.length,
-                    itemBuilder: (context, index) {
-                      final resovledData =
-                          reportController.resolvedreportList[index];
-                      return FadeIn(
-                        animate: true,
-                        child: Card(
-                          elevation: 0,
-                          child: Container(
-                            width: 320.w,
-                            height: 75.h,
-                            decoration:
-                                BoxDecoration(borderRadius: kBorderRadius10),
-                            child: Padding(
-                              padding: const EdgeInsets.all(15.0),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(resovledData.reportAbout ?? '',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall),
-                                  adjustHieght(10.h),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        resovledData.reportedAt ?? '',
+              reportController.pendingreportList.isEmpty
+                  ? Center(
+                      child: Text(
+                      'No data',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ))
+                  : ListView.separated(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      separatorBuilder: (context, index) => kHeight5,
+                      itemCount: reportController.resolvedreportList.length,
+                      itemBuilder: (context, index) {
+                        final resovledData =
+                            reportController.resolvedreportList[index];
+                        return FadeIn(
+                          animate: true,
+                          child: Card(
+                            elevation: 0,
+                            child: Container(
+                              width: 320.w,
+                              height: 75.h,
+                              decoration:
+                                  BoxDecoration(borderRadius: kBorderRadius10),
+                              child: Padding(
+                                padding: const EdgeInsets.all(15.0),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(resovledData.reportAbout ?? '',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .displayMedium
-                                            ?.copyWith(fontSize: 12.sp),
-                                      ),
-                                      Text(
-                                        resovledData.status == "resolved"
-                                            ? 'resolved'
-                                            : 'pending',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displayMedium
-                                            ?.copyWith(
-                                                fontSize: 12.sp, color: kneon),
-                                      ),
-                                    ],
-                                  )
-                                ],
+                                            .displaySmall),
+                                    adjustHieght(10.h),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          resovledData.reportedAt ?? '',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displayMedium
+                                              ?.copyWith(fontSize: 12.sp),
+                                        ),
+                                        Text(
+                                          resovledData.status == "resolved"
+                                              ? 'resolved'
+                                              : 'pending',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displayMedium
+                                              ?.copyWith(
+                                                  fontSize: 12.sp,
+                                                  color: kneon),
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    },
-                  ))
+                        );
+                      },
+                    )
             ],
           ),
         ),
