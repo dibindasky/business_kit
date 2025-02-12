@@ -9,7 +9,7 @@ class AttendenceReportSearchbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 320.w,
+      // width: 320.w,
       // height: 50.h,
       decoration: BoxDecoration(
         borderRadius: kBorderRadius15,

@@ -1,6 +1,9 @@
 import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
 import 'package:bizkit/core/model/failure/failure.dart';
+import 'package:bizkit/core/model/success_response_model/success_response_model.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/create_report/create_report.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
+import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department_report_model.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
 import 'package:bizkit/service/api_service/api_service.dart';
 import 'package:dartz/dartz.dart';
@@ -33,6 +36,38 @@ class ReportService implements ReportRepo {
           .get(ApiEndPoints.getReportDetail, data: {"case_id": caseId});
       return Right(ReportModel.fromJson(
           (response.data as Map<String, dynamic>)['case']));
+    } on DioException catch (e) {
+      return Left(Failure(message: e.toString()));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, SuccessResponseModel>> createReport(
+      {required CreateReport createReport}) async {
+    try {
+      await apiService.post(ApiEndPoints.createReport,
+          data: createReport.toJson());
+      return Right(SuccessResponseModel(data: 'create report successfull'));
+    } on DioException catch (e) {
+      return Left(Failure(message: e.toString()));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+  
+  @override
+  Future<Either<Failure, DepartmentReportModel>> getReportDepartments({String? branchIdIfAdmin})async {
+     try {
+      final response;
+      if(branchIdIfAdmin?.isEmpty??false){
+      response =   await apiService.post(ApiEndPoints.getReportDepartments,
+          data: {"branch_id":branchIdIfAdmin});
+      }else{
+        response= await apiService.post(ApiEndPoints.getReportDepartments);
+      }
+      return Right(DepartmentReportModel.fromJson(response));
     } on DioException catch (e) {
       return Left(Failure(message: e.toString()));
     } catch (e) {

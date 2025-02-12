@@ -170,4 +170,6 @@ class ApiEndPoints {
   // [ REPORT SECTION  ]
   static const getReportList='/attendance/manage-report/';
   static const getReportDetail='/attendance/manage-report/';
+  static const createReport='/attendance/manage-report/';
+  static const getReportDepartments='/attendance/get-list-of-departments/';
 }

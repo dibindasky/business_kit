@@ -1,5 +1,7 @@
 import 'package:bizkit/module/attendence/data/service/report/report_service.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/create_report/create_report.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
+import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department_report_model.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:get/get.dart';
@@ -78,5 +80,39 @@ class ReportController extends GetxController {
     });
     fetchConversationLoading.value = false;
     fetchDetailLoading.value = false;
+  }
+
+  ///create report controller data
+  Rx<CreateReport> createReportController = CreateReport().obs;
+
+  ///create report loading variable
+  RxBool createReportLoading = false.obs;
+
+  ///function created for create report
+  Future<void> createReport() async {
+    createReportLoading.value = true;
+    final result = await reportService.createReport(
+        createReport: createReportController.value);
+    result.fold((failed) {
+      showCustomToast(message: 'failed to create report');
+    }, (success) {
+      showCustomToast(message: 'Report Created Successfully');
+    });
+    createReportLoading.value = false;
+  }
+
+  Rx<DepartmentReportModel> departmentReport = DepartmentReportModel().obs;
+  RxBool departmentReportLoading = false.obs;
+
+  Future<void> fetchDepartmentReport({String? branchIdIfAdmin}) async {
+    departmentReportLoading.value = true;
+    final result = await reportService.getReportDepartments(
+        branchIdIfAdmin: branchIdIfAdmin);
+    result.fold((failed) {
+      showCustomToast(message: 'failed to fetch reort detail');
+    }, (success) {
+      departmentReport.value = success;
+    });
+    departmentReportLoading.value = false;
   }
 }
