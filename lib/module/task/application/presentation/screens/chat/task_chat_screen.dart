@@ -99,68 +99,7 @@ class ScreenTaskChat extends StatelessWidget {
                                       const VoicePreviewChat(),
                                     ],
                                   ),
-                                  Align(
-                                    alignment: Alignment.bottomCenter,
-                                    child: Obx(() => AnimatedContainer(
-                                          margin: const EdgeInsets.symmetric(
-                                              horizontal: 20),
-                                              padding: const EdgeInsets.symmetric(vertical: 10),
-                                          height: chatController
-                                                  .showMensionList.isEmpty
-                                              ? 0
-                                              : null,
-                                          duration:
-                                              const Duration(milliseconds: 500),
-                                          decoration: BoxDecoration(
-                                              borderRadius: kBorderRadius10,
-                                              color: kwhite),
-                                          child: Column(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: List.generate(
-                                              chatController
-                                                  .showMensionList.length,
-                                              (index) {
-                                                final user = chatController
-                                                    .showMensionList[index];
-                                                return GestureDetector(
-                                                  onTap: (){
-                                                    chatController.markMention(user);
-                                                  },
-                                                  child: Container(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                            vertical: 5,
-                                                            horizontal: 20),
-                                                    margin: const EdgeInsets.symmetric(
-                                                        horizontal: 20),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        if (index != 0)
-                                                          const Divider(
-                                                            thickness: 0.3,
-                                                          ),
-                                                        Align(
-                                                          alignment: Alignment
-                                                              .centerLeft,
-                                                          child: Text(
-                                                              user.name ?? "",
-                                                              style: Theme.of(
-                                                                      context)
-                                                                  .textTheme
-                                                                  .displaySmall),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                        )),
-                                  ),
+                                  const MentionListData(),
                                 ],
                               ),
                             ),
@@ -171,6 +110,81 @@ class ScreenTaskChat extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class MentionListData extends StatelessWidget {
+  const MentionListData({
+    super.key,
+  });
+
+
+  @override
+  Widget build(BuildContext context) {
+    final chatController = Get.find<ChatController>();
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: Obx(() => AnimatedContainer(
+            margin: const EdgeInsets.symmetric(
+                horizontal: 20),
+                padding: const EdgeInsets.symmetric(vertical: 10),
+            height: chatController
+                    .showMensionList.isEmpty
+                ? 0
+                : null,
+            duration:
+                const Duration(milliseconds: 500),
+            decoration: BoxDecoration(
+                borderRadius: kBorderRadius10,
+                color: kwhite),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: List.generate(
+                chatController
+                    .showMensionList.length,
+                (index) {
+                  final user = chatController
+                      .showMensionList[index];
+                  return GestureDetector(
+                    onTap: (){
+                      chatController.markMention(user);
+                    },
+                    child: Container(
+                      color: kwhite,
+                      padding: const EdgeInsets
+                          .symmetric(
+                              vertical: 5,
+                              horizontal: 20),
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 20),
+                      child: Column(
+                        crossAxisAlignment:
+                            CrossAxisAlignment
+                                .start,
+                        children: [
+                          if (index != 0)
+                            const Divider(
+                              thickness: 0.3,
+                            ),
+                          Align(
+                            alignment: Alignment
+                                .centerLeft,
+                            child: Text(
+                                user.name ?? "",
+                                style: Theme.of(
+                                        context)
+                                    .textTheme
+                                    .displaySmall),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          )),
     );
   }
 }
