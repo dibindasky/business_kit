@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
@@ -26,24 +25,38 @@ import '../../../domain/repository/service/leave_repo.dart';
 class LeaveController extends GetxController {
   final LeaveRepo leaveService = LeaveService();
 
+  final ScrollController leavesScrollController = ScrollController();
+
   @override
   void onInit() {
     getLeaveStatus();
+    // leavesScrollController.addListener(leaveRequestsScrollListener);
     super.onInit();
   }
 
-  // Loading variables
+  // Loading indicators
   RxBool isSubmittingLeaveRequest = false.obs;
   RxBool isCancellingLeave = false.obs;
   RxBool isFetchingLeaveRequests = false.obs;
+  RxBool isLeaveRequestsLoadMore = false.obs;
   RxBool isFetchingLeaveStatus = false.obs;
 
+// Pagination controls
+  int upcomingLeavePage = 1, pageSize = 10;
+  int pastLeavePage = 1;
+
+  final RxBool upcomingOrPast = false.obs;
+  final RxBool managementSide = false.obs;
+
+  /// Toggle for enabling/disabling date range selection
   RxBool isDateRangeEnabled = false.obs;
 
   RxBool leaveDateError = false.obs;
+  final RxBool leaveTypeError = false.obs;
 
   Rx<PickerDateRange?> selectedRange = Rx<PickerDateRange?>(null);
 
+  /// From and To dates for leave requests
   RxString fromDate = "".obs;
   RxString toDate = "".obs;
 
@@ -61,10 +74,17 @@ class LeaveController extends GetxController {
 
   final GlobalKey<FormState> leaveRequestFormKey = GlobalKey<FormState>();
 
-  // List of selected files for upload (e.g., attachments)
+  /// Selected files for leave request attachments
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
 
-  // Method to handle file selection
+  void leaveRequestsScrollListener() {
+    if (leavesScrollController.position.pixels ==
+        leavesScrollController.position.maxScrollExtent) {
+      getLeaveRequestsLoadMore();
+    }
+  }
+
+  /// **Pick image files under 1MB for attachment**
   void pickFiles() async {
     final result = await FilePickerHelper.pickFilesUnder1MB(FileType.image);
     if (result != null) {
@@ -85,7 +105,7 @@ class LeaveController extends GetxController {
       required BuildContext context}) async {
     isSubmittingLeaveRequest.value = true;
 
-    // Convert selectedFiles to a list of file paths (or handle accordingly)
+    // Convert selected files to Base64 encoding
     leaveRequestModel.attachements = selectedFiles
         .map((file) => base64Encode(File(file.path ?? '').readAsBytesSync()))
         .toList();
@@ -135,13 +155,16 @@ class LeaveController extends GetxController {
   }
 
   Future<void> getLeaveRequests({
-    required LeavesFilterModel leavesFilter,
-    required PaginationQuery paginationQuery,
+    LeavesFilterModel? leavesFilter,
   }) async {
     isFetchingLeaveRequests.value = true;
-
+    upcomingOrPast.value ? upcomingLeavePage = 1 : pastLeavePage = 1;
+    leaveRequests.value = [];
     final result = await leaveService.getLeaveRequests(
-        leavesFilter: leavesFilter, paginationQuery: paginationQuery);
+        leavesFilter: LeavesFilterModel(),
+        paginationQuery: PaginationQuery(
+            page: upcomingOrPast.value ? ++upcomingLeavePage : ++pastLeavePage,
+            pageSize: pageSize));
 
     result.fold(
       (failure) {
@@ -154,9 +177,32 @@ class LeaveController extends GetxController {
     );
   }
 
+  Future<void> getLeaveRequestsLoadMore(
+      {LeavesFilterModel? leavesFilter}) async {
+    if (isLeaveRequestsLoadMore.value = true) {
+      return;
+    }
+    isLeaveRequestsLoadMore.value = true;
+
+    final result = await leaveService.getLeaveRequests(
+        leavesFilter: leavesFilter ?? LeavesFilterModel(),
+        paginationQuery: PaginationQuery(
+            page: upcomingOrPast.value ? ++upcomingLeavePage : ++pastLeavePage,
+            pageSize: pageSize));
+
+    result.fold(
+      (failure) {
+        isLeaveRequestsLoadMore.value = false;
+      },
+      (success) {
+        leaveRequests.addAll(success.requests ?? <Request>[]);
+        isLeaveRequestsLoadMore.value = false;
+      },
+    );
+  }
+
   Future<void> getLeaveStatus() async {
     isFetchingLeaveStatus.value = true;
-
     final result = await leaveService.getLeaveStatus();
 
     result.fold(
@@ -167,15 +213,13 @@ class LeaveController extends GetxController {
         if (success.data != null) {
           final leaveStatsData = success.data as Map<String, dynamic>;
 
-          leaveTypes.value =
-              leaveStatsData.keys.toList(); // Extract leave categories
+          // Extract leave categories
+          leaveTypes.value = leaveStatsData.keys.toList();
 
           for (var element in leaveTypes) {
             leaveStatus[element] =
                 LeaveBalanceModel.fromJson(leaveStatsData[element]);
           }
-
-          log('Leave status updated: $leaveStatus');
         }
         isFetchingLeaveStatus.value = false;
       },

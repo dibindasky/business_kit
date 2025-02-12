@@ -1,9 +1,6 @@
-import 'dart:ffi';
-
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_success_dialog.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_model/leave_request_model.dart';
-import 'package:bizkit/module/task/application/presentation/widgets/task_textfrom_fireld.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/marquee/overflow_marquee_text.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
@@ -75,22 +72,30 @@ class _AttendenceAddNewLeaveScreenState
                   adjustHieght(15.h),
                   Card(
                     elevation: 0,
-                    child: Container(
-                      width: 320.w,
-                      height: 45.h,
-                      decoration: BoxDecoration(
-                        borderRadius: kBorderRadius5,
-                      ),
-                      child: DropdownButtonHideUnderline(
-                        child: Obx(() => DropdownButton<String>(
+                    child: Obx(() => Container(
+                          width: 320.w,
+                          height: 45.h,
+                          decoration: BoxDecoration(
+                            borderRadius: kBorderRadius5,
+                            border: Border.all(
+                              color: leaveController.leaveTypeError.value
+                                  ? kred
+                                  : Colors.transparent,
+                            ),
+                          ),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton<String>(
                               isExpanded: true,
                               icon: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 15),
                                 child: Icon(
                                   Icons.keyboard_arrow_down_rounded,
-                                  color:
-                                      Theme.of(context).colorScheme.onSecondary,
+                                  color: leaveController.leaveTypeError.value
+                                      ? kred
+                                      : Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
                                 ),
                               ),
                               hint: Padding(
@@ -118,12 +123,28 @@ class _AttendenceAddNewLeaveScreenState
                               onChanged: (String? value) {
                                 setState(() {
                                   leaveType = value;
+                                  leaveController.leaveTypeError.value = false;
                                 });
                               },
-                            )),
-                      ),
-                    ),
+                            ),
+                          ),
+                        )),
                   ),
+                  Obx(() => AnimatedOpacity(
+                        duration: const Duration(milliseconds: 300),
+                        opacity:
+                            leaveController.leaveTypeError.value ? 1.0 : 0.0,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10, top: 5),
+                          child: Text(
+                            "Leave type is required",
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(color: kred, fontSize: 11.sp),
+                          ),
+                        ),
+                      )),
                   adjustHieght(10.h),
                   Card(
                     elevation: 0,
@@ -273,33 +294,40 @@ class _AttendenceAddNewLeaveScreenState
                                   .map(
                                     (file) => Stack(
                                       children: [
-                                        SizedBox(
-                                          width: 109.w,
-                                          height: 60.h,
-                                          child: Card(
-                                            elevation: 0,
-                                            margin:
-                                                EdgeInsets.only(right: 10.w),
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.all(12.0),
-                                              child: Column(
-                                                children: [
-                                                  Icon(
-                                                    Iconsax.document_copy5,
-                                                    color: kneon,
-                                                    size: 30.w,
+                                        FadeIn(
+                                          animate: true,
+                                          child: SizedBox(
+                                            width: 109.w,
+                                            height: 60.h,
+                                            child: FadeInRight(
+                                              animate: true,
+                                              child: Card(
+                                                elevation: 0,
+                                                margin: EdgeInsets.only(
+                                                    right: 10.w),
+                                                child: Padding(
+                                                  padding: const EdgeInsets.all(
+                                                      12.0),
+                                                  child: Column(
+                                                    children: [
+                                                      Icon(
+                                                        Iconsax.document_copy5,
+                                                        color: kneon,
+                                                        size: 30.w,
+                                                      ),
+                                                      Text(
+                                                        file.name,
+                                                        maxLines: 1,
+                                                        softWrap: true,
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .displaySmall
+                                                            ?.copyWith(
+                                                                fontSize: 9),
+                                                      ),
+                                                    ],
                                                   ),
-                                                  Text(
-                                                    file.name,
-                                                    maxLines: 1,
-                                                    softWrap: true,
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall
-                                                        ?.copyWith(fontSize: 9),
-                                                  ),
-                                                ],
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -321,13 +349,16 @@ class _AttendenceAddNewLeaveScreenState
                                                 },
                                               );
                                             },
-                                            child: const CircleAvatar(
-                                              backgroundColor: kblack,
-                                              radius: 10,
-                                              child: Icon(
-                                                Icons.close,
-                                                color: kwhite,
-                                                size: 12,
+                                            child: FadeInRight(
+                                              animate: true,
+                                              child: const CircleAvatar(
+                                                backgroundColor: kblack,
+                                                radius: 10,
+                                                child: Icon(
+                                                  Icons.close,
+                                                  color: kwhite,
+                                                  size: 12,
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -393,13 +424,33 @@ class _AttendenceAddNewLeaveScreenState
                                             .textTheme
                                             .displaySmall,
                                       )),
-                                  const Icon(Iconsax.calendar_25),
+                                  Icon(
+                                    Iconsax.calendar_25,
+                                    color: leaveController.leaveDateError.value
+                                        ? kred
+                                        : kblack,
+                                  ),
                                 ],
                               ),
                             ),
                           )),
                     ),
                   ),
+                  Obx(() => AnimatedOpacity(
+                        duration: const Duration(milliseconds: 300),
+                        opacity:
+                            leaveController.leaveDateError.value ? 1.0 : 0.0,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10, top: 5),
+                          child: Text(
+                            "Leave date is required",
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(color: kred, fontSize: 11.sp),
+                          ),
+                        ),
+                      )),
                   adjustHieght(40.h),
                   Obx(
                     () {
@@ -411,9 +462,26 @@ class _AttendenceAddNewLeaveScreenState
                           text: 'Apply Leave',
                           textColr: kwhite,
                           onTap: () {
-                            if (leaveController
-                                .leaveRequestFormKey.currentState!
-                                .validate()) {
+                            // Validate leave type
+                            if (leaveType == null || leaveType!.isEmpty) {
+                              leaveController.leaveTypeError.value = true;
+                            } else {
+                              leaveController.leaveTypeError.value =
+                                  false; // Reset error if valid
+                            } // Validate date selection
+
+                            if (leaveController.fromDate.value.isEmpty) {
+                              leaveController.leaveDateError.value = true;
+                            } else {
+                              leaveController.leaveDateError.value =
+                                  false; // Reset error if valid
+                            }
+
+                            if (!leaveController.leaveTypeError.value &&
+                                leaveController
+                                    .leaveRequestFormKey.currentState!
+                                    .validate() &&
+                                !leaveController.leaveDateError.value) {
                               leaveController.submitLeaveRequest(
                                 context: context,
                                 leaveRequestModel: LeaveRequestModel(
