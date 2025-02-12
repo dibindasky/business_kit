@@ -5,9 +5,10 @@ import 'package:path/path.dart' as path;
 // import 'package:image_compress/image_compress.dart';
 
 class FilePickerHelper {
-  static Future<List<PlatformFile>> pickFilesUnder1MB() async {
+  static Future<List<PlatformFile>> pickFilesUnder1MB(
+      [FileType? fileType]) async {
     final result = await FilePicker.platform.pickFiles(
-      type: FileType.any,
+      type: fileType ?? FileType.any,
       allowMultiple: true,
       withData: true,
       withReadStream: true,

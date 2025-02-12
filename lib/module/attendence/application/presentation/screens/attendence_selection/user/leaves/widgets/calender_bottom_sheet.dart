@@ -1,11 +1,13 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-
-import 'leave_success_dialog.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
+import '../../../../../../controller/leave/leave_controller.dart';
 
 class CalendarBottomSheet extends StatelessWidget {
   const CalendarBottomSheet({
@@ -25,9 +27,10 @@ class CalendarBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final LeaveController leaveController = Get.find<LeaveController>();
+
     return SizedBox(
       width: double.infinity,
-      // height: khieght * 0.7,
       child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -43,7 +46,7 @@ class CalendarBottomSheet extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      GoRouter.of(context).pop(context);
+                      GoRouter.of(context).pop();
                       FocusScope.of(context).unfocus();
                     },
                     child: CircleAvatar(
@@ -58,122 +61,129 @@ class CalendarBottomSheet extends StatelessWidget {
                 ],
               ),
             ),
-            adjustHieght(15),
+            SizedBox(height: 15.h),
             Padding(
               padding: const EdgeInsets.only(left: 15, right: 20),
               child: Card(
                 color: kGrayLight.withOpacity(0.2),
                 elevation: 0,
-                child: Container(
-                  width: 310.w,
-                  height: 65.h,
-                  decoration: BoxDecoration(
-                    borderRadius: kBorderRadius5,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 15, vertical: 10),
-                    child: Text(
-                      'Please note that you can only select an overtime duration of up to 3 consecutive days.',
-                      style:
-                          Theme.of(context).textTheme.displaySmall?.copyWith(),
-                    ),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                  child: Text(
+                    'Please note that you can only select an overtime duration of up to 3 consecutive days.',
+                    style: Theme.of(context).textTheme.displaySmall,
                   ),
                 ),
               ),
             ),
-            adjustHieght(20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    "Date Range",
+                    style: Theme.of(context).textTheme.displaySmall,
+                  ),
+                  Obx(() => Switch(
+                        value: leaveController.isDateRangeEnabled.value,
+                        onChanged: (value) {
+                          leaveController.isDateRangeEnabled.value = value;
+                        },
+                      )),
+                ],
+              ),
+            ),
+            SizedBox(height: 20.h),
+            SizedBox(
+              width: double.infinity,
+              height: 300.h,
+              child: Obx(() {
+                return SfDateRangePicker(
+                  headerStyle: DateRangePickerHeaderStyle(
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  ),
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  showActionButtons: false,
+                  enablePastDates: false,
+                  selectionMode: leaveController.isDateRangeEnabled.value
+                      ? DateRangePickerSelectionMode.range
+                      : DateRangePickerSelectionMode.single,
+                  onSelectionChanged:
+                      (DateRangePickerSelectionChangedArgs args) {
+                    if (args.value is DateTime) {
+                      leaveController.changeFromDate(
+                          DateTimeFormater.dateTimeFormat(args.value));
+                      leaveController.changeToDate("");
+                      leaveController.leaveDateError.value = false;
+                    } else if (args.value is PickerDateRange) {
+                      leaveController.changeFromDate(
+                          DateTimeFormater.dateTimeFormat(
+                              args.value.startDate ?? DateTime.now()));
+                      leaveController.changeToDate(
+                          DateTimeFormater.dateTimeFormat(args.value.endDate ??
+                              args.value.startDate ??
+                              DateTime.now()));
+                      leaveController.leaveDateError.value = false;
+                    }
+                  },
+                  initialDisplayDate: DateTime.now(),
+                );
+              }),
+            ),
             Padding(
               padding: const EdgeInsets.only(left: 15, right: 20),
               child: Column(
                 children: [
-                  Stack(
+                  Obx(() => Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                              leaveController.isDateRangeEnabled.value
+                                  ? 'Start'
+                                  : 'Date',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 15.sp)),
+                          if (leaveController.isDateRangeEnabled.value)
+                            Text('End',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(fontSize: 15.sp)),
+                        ],
+                      )),
+                  SizedBox(height: 5.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      CalendarDatePicker(
-                        initialCalendarMode: DatePickerMode.day,
-                        initialDate: initialDate,
-                        firstDate:
-                            DateTime.now().subtract(Duration(days: year * 365)),
-                        lastDate: last != 0
-                            ? DateTime.now().add(
-                                Duration(days: 365 * last),
-                              )
-                            : year == 0
-                                ? DateTime.now().add(
-                                    const Duration(days: 365 * 100),
-                                  )
-                                : DateTime.now(),
-                        onDateChanged: (date) {
-                          int year = date.year;
-                          String month = date.month.toString().length == 1
-                              ? '0${date.month}'
-                              : date.month.toString();
-                          String day = date.day.toString().length == 1
-                              ? '0${date.day}'
-                              : date.day.toString();
-                          onPressed('$year-$month-$day');
-                        },
-                      ),
+                      Obx(() => Text(leaveController.fromDate.value,
+                          style: Theme.of(context).textTheme.displaySmall)),
+                      Obx(() => leaveController.isDateRangeEnabled.value
+                          ? Text(leaveController.toDate.value,
+                              style: Theme.of(context).textTheme.displaySmall)
+                          : kempty),
                     ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 15, right: 20),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Start',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 15.sp),
-                            ),
-                            Text(
-                              'End',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 15.sp),
-                            ),
-                          ],
-                        ),
-                        adjustHieght(5.h),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              '15 Dec 2023',
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                            Text(
-                              'Choose Date',
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  adjustHieght(20),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 15, right: 20),
-                    child: EventButton(
-                      text: 'Apply Leave',
-                      textColr: kwhite,
-                      onTap: () {
-                        GoRouter.of(context).pop();
-                        showLeaveSuccessDialog(context: context);
-                      },
-                      width: 320.w,
-                      color: neonNewLinearGradient,
-                    ),
-                  ),
-                  adjustHieght(20),
                 ],
               ),
             ),
+            SizedBox(height: 20.h),
+            Padding(
+              padding: const EdgeInsets.only(left: 15, right: 20),
+              child: EventButton(
+                text: 'Done',
+                textColr: kwhite,
+                onTap: () {
+                  GoRouter.of(context).pop();
+                },
+                width: 320.w,
+                color: neonNewLinearGradient,
+              ),
+            ),
+            SizedBox(height: 20.h),
           ],
         ),
       ),

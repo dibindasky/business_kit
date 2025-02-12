@@ -13,7 +13,7 @@ class LeaveRequestModel {
   List<String>? customDates;
   @JsonKey(name: 'leave_category')
   String? leaveCategory;
-  String? attachement;
+  List<String>? attachements;
 
   LeaveRequestModel({
     this.fromDate,
@@ -21,12 +21,21 @@ class LeaveRequestModel {
     this.reason,
     this.customDates,
     this.leaveCategory,
-    this.attachement,
+    this.attachements,
   });
 
   factory LeaveRequestModel.fromJson(Map<String, dynamic> json) {
     return _$LeaveRequestModelFromJson(json);
   }
 
-  Map<String, dynamic> toJson() => _$LeaveRequestModelToJson(this);
+  Map<String, dynamic> toJson() {
+    Map<String, dynamic> data = {};
+    if (fromDate != null) data['from_date'] = fromDate;
+    if (toDate != null) data['to_date'] = toDate;
+    if (reason != null) data['reason'] = reason;
+    if (customDates != null) data['custom_dates'] = customDates;
+    if (leaveCategory != null) data['leave_category'] = leaveCategory;
+    if (attachements != null) data['attachements'] = attachements;
+    return data;
+  }
 }
