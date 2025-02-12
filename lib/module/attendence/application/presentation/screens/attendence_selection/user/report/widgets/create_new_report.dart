@@ -1,10 +1,12 @@
 // ignore_for_file: must_be_immutable
 
+import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_success_dialog.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../../utils/widgets/event_button.dart';
@@ -21,6 +23,7 @@ class _AttendenceCreateNewReportScreenState
     extends State<AttendenceCreateNewReportScreen> {
   String? reportType;
   String? departmentType;
+  final reportController=Get.find<ReportController>();
 
   @override
   Widget build(BuildContext context) {
