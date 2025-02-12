@@ -5,9 +5,9 @@ import 'dart:io';
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_success_dialog.dart';
 import 'package:bizkit/module/attendence/data/service/leave/leave_service.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leave_balance_model/leave_balance_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_model/leave_request_model.dart';
-import 'package:bizkit/module/attendence/domain/model/leaves/leave_status_responce/leave_stats.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model/leaves_filter_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
@@ -52,7 +52,8 @@ class LeaveController extends GetxController {
 
   RxList<Request> leaveRequests = <Request>[].obs;
 
-  var leaveStatus = LeaveStats().obs;
+  var leaveStatus = <String, LeaveBalanceModel>{}.obs;
+
   RxList leaveTypes = [].obs;
 
   final mat.TextEditingController leaveReasonController =
@@ -163,10 +164,20 @@ class LeaveController extends GetxController {
         isFetchingLeaveStatus.value = false;
       },
       (success) {
-        isFetchingLeaveStatus.value = false;
+        if (success.data != null) {
+          final leaveStatsData = success.data as Map<String, dynamic>;
 
-        leaveStatus.value = success.leaveStats ?? LeaveStats();
-        leaveTypes.assignAll(leaveStatus.toJson().keys);
+          leaveTypes.value =
+              leaveStatsData.keys.toList(); // Extract leave categories
+
+          for (var element in leaveTypes) {
+            leaveStatus[element] =
+                LeaveBalanceModel.fromJson(leaveStatsData[element]);
+          }
+
+          log('Leave status updated: $leaveStatus');
+        }
+        isFetchingLeaveStatus.value = false;
       },
     );
   }

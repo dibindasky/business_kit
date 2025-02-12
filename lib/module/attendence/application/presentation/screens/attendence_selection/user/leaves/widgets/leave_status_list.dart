@@ -24,22 +24,19 @@ class LeaveStatusList extends StatelessWidget {
         );
       }
 
-      final leaveStats = leaveController.leaveStatus.value;
-      final leaveKeys = leaveController.leaveTypes;
+      // final leaveStats = leaveController.leaveStatus;
 
       return ListView.separated(
         separatorBuilder: (context, index) => kHeight10,
         shrinkWrap: true,
         // physics: const NeverScrollableScrollPhysics(),
-        itemCount: leaveKeys.length,
+        itemCount: leaveController.leaveTypes.length,
         itemBuilder: (context, index) {
-          final key = leaveKeys[index];
+          var leaveBalance =
+              leaveController.leaveStatus[leaveController.leaveTypes[index]];
 
-          final leaveData = leaveStats.toJson()[key];
-          final taken = leaveData?.taken ?? 0;
-          final available = leaveData?.available ?? 0;
-
-          return _buildLeaveCard(key, taken, available, context);
+          return _buildLeaveCard(leaveController.leaveTypes[index],
+              leaveBalance?.taken ?? 0, leaveBalance?.available ?? 0, context);
         },
       );
     });
@@ -83,7 +80,7 @@ class LeaveStatusList extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   TweenAnimationBuilder<int>(
-                    tween: IntTween(begin: 0, end: 0),
+                    tween: IntTween(begin: 0, end: taken),
                     duration: const Duration(seconds: 1),
                     builder: (context, value, child) {
                       return Text(
