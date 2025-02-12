@@ -60,14 +60,14 @@ class ReportService implements ReportRepo {
   @override
   Future<Either<Failure, DepartmentReportModel>> getReportDepartments({String? branchIdIfAdmin})async {
      try {
-      final response;
-      if(branchIdIfAdmin?.isEmpty??false){
-      response =   await apiService.post(ApiEndPoints.getReportDepartments,
+      final Response response;
+      if(branchIdIfAdmin?.isNotEmpty??false){
+      response =   await apiService.get(ApiEndPoints.getReportDepartments,
           data: {"branch_id":branchIdIfAdmin});
       }else{
-        response= await apiService.post(ApiEndPoints.getReportDepartments);
+        response= await apiService.get(ApiEndPoints.getReportDepartments);
       }
-      return Right(DepartmentReportModel.fromJson(response));
+      return Right(DepartmentReportModel.fromJson(response.data));
     } on DioException catch (e) {
       return Left(Failure(message: e.toString()));
     } catch (e) {

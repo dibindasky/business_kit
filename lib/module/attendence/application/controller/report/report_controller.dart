@@ -3,7 +3,9 @@ import 'package:bizkit/module/attendence/domain/model/attendence/create_report/c
 import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
 import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department_report_model.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
+import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
 
 class ReportController extends GetxController {
@@ -103,16 +105,31 @@ class ReportController extends GetxController {
 
   Rx<DepartmentReportModel> departmentReport = DepartmentReportModel().obs;
   RxBool departmentReportLoading = false.obs;
+  RxString? departmentType = 'Department'.obs;
 
   Future<void> fetchDepartmentReport({String? branchIdIfAdmin}) async {
     departmentReportLoading.value = true;
     final result = await reportService.getReportDepartments(
         branchIdIfAdmin: branchIdIfAdmin);
     result.fold((failed) {
-      showCustomToast(message: 'failed to fetch reort detail');
+      showCustomToast(message: 'failed to fetch report detail');
     }, (success) {
       departmentReport.value = success;
+      print("department fetched data   ${departmentReport.value.toJson()}");
     });
     departmentReportLoading.value = false;
   }
+
+
+   // List of selected files for upload (e.g., attachments)
+  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
+
+  // Method to handle file selection
+  void pickFiles() async {
+    final result = await FilePickerHelper.pickFilesUnder1MB();
+    if (result != null) {
+      selectedFiles.addAll(result);
+    }
+  }
+
 }

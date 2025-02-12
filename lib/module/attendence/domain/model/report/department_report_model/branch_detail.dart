@@ -6,12 +6,12 @@ part 'branch_detail.g.dart';
 class BranchDetail {
 	@JsonKey(name: '_id') 
 	String? id;
-	@JsonKey(name: 'branch_location') 
-	dynamic branchLocation;
+	// @JsonKey(name: 'branch_location') 
+	// dynamic branchLocation;
 	@JsonKey(name: 'branch_address') 
 	String? branchAddress;
 
-	BranchDetail({this.id, this.branchLocation, this.branchAddress});
+	BranchDetail({this.id, this.branchAddress});
 
 	factory BranchDetail.fromJson(Map<String, dynamic> json) {
 		return _$BranchDetailFromJson(json);
@@ -26,7 +26,7 @@ class BranchDetail {
 	}) {
 		return BranchDetail(
 			id: id ?? this.id,
-			branchLocation: branchLocation ?? this.branchLocation,
+			// branchLocation: branchLocation ?? this.branchLocation,
 			branchAddress: branchAddress ?? this.branchAddress,
 		);
 	}
