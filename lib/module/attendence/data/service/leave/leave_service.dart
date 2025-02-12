@@ -3,10 +3,10 @@ import 'dart:developer';
 import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
 import 'package:bizkit/core/model/failure/failure.dart';
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
+import 'package:bizkit/core/model/success_response_model/success_response_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_model/leave_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_success_responce/leave_request_success_responce.dart';
-import 'package:bizkit/module/attendence/domain/model/leaves/leave_status_responce/leave_status_responce.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model/leaves_filter_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/leaves_responce.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/leave_repo.dart';
@@ -41,11 +41,13 @@ class LeaveService implements LeaveRepo {
   }
 
   @override
-  Future<Either<Failure, LeaveStatusResponce>> getLeaveStatus() async {
+  Future<Either<Failure, SuccessResponseModel>> getLeaveStatus() async {
     try {
       final response = await apiService.post(ApiEndPoints.leaveStatus);
 
-      return Right(LeaveStatusResponce.fromJson(response.data));
+      final data = response.data as Map<String, dynamic>?;
+      return Right(SuccessResponseModel(
+          data: data?['leave_stats'] as Map<String, dynamic>?));
     } on DioException catch (e) {
       log('DioException getLeaveStatus $e');
       return Left(Failure(message: e.message ?? errorMessage));

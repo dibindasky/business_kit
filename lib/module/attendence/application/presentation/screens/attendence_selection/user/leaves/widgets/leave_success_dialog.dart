@@ -1,9 +1,7 @@
 import 'dart:ui';
 
-import 'package:bizkit/core/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../../utils/constants/colors.dart';
@@ -15,7 +13,7 @@ showLeaveSuccessDialog({required BuildContext context}) {
     context: context,
     builder: (context) {
       return BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+        filter: ImageFilter.blur(sigmaX: 1, sigmaY: 1),
         child: AlertDialog(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(

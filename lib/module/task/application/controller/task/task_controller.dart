@@ -5,7 +5,6 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:bizkit/core/api_endpoints/socket_endpoints.dart';
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
-import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/module/module_manager/data/sqflite/user_history_service.dart';
 import 'package:bizkit/module/task/application/controller/folder/folder_controller.dart';
 import 'package:bizkit/module/task/application/controller/home_controller/home_controller.dart';

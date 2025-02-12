@@ -56,7 +56,7 @@ class ReportService implements ReportRepo {
       return Left(Failure(message: e.toString()));
     }
   }
-  
+
   @override
   Future<Either<Failure, DepartmentReportModel>> getReportDepartments({String? branchIdIfAdmin})async {
      try {
