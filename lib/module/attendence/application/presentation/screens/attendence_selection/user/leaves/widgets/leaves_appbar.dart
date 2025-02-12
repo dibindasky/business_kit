@@ -1,6 +1,8 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -11,6 +13,7 @@ class AttendenceLeavesAppbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final LeaveController leaveController = Get.find<LeaveController>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -38,6 +41,10 @@ class AttendenceLeavesAppbar extends StatelessWidget {
         ),
         GestureDetector(
           onTap: () {
+            leaveController.selectedFiles.clear();
+            leaveController.leaveReasonController.clear();
+            leaveController.fromDate.value = '';
+            leaveController.toDate.value = '';
             GoRouter.of(context).pushNamed(Routes.attendenceAddNewLeave);
           },
           child: Container(

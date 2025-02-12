@@ -57,7 +57,6 @@ showLeaveSuccessDialog({required BuildContext context}) {
                       textColr: kwhite,
                       onTap: () {
                         GoRouter.of(context).pop();
-                        GoRouter.of(context).pop();
                       },
                       width: 300.w,
                     ),

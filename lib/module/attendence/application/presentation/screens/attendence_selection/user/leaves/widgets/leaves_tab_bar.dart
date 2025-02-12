@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
@@ -24,31 +25,36 @@ class LeavesTabBar extends StatelessWidget {
             Radius.circular(23),
           ),
         ),
-        child: TabBar(
-          indicatorPadding: const EdgeInsets.all(3),
-          dividerColor: Colors.transparent,
-          indicatorSize: TabBarIndicatorSize.tab,
-          controller: tabController,
-          indicator: BoxDecoration(
-            // color: kneon,
-            gradient: neonNewLinearGradient,
-            borderRadius: kBorderRadius20,
+        child: FadeIn(
+          animate: true,
+          child: TabBar(
+            indicatorPadding: const EdgeInsets.all(3),
+            dividerColor: Colors.transparent,
+            indicatorSize: TabBarIndicatorSize.tab,
+            controller: tabController,
+            indicator: BoxDecoration(
+              // color: kneon,
+              gradient: neonNewLinearGradient,
+              borderRadius: kBorderRadius20,
+            ),
+            labelStyle: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(fontSize: 13.sp),
+            unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
+            tabs: const [
+              Tab(
+                child: Text(
+                  'Upcoming',
+                ),
+              ),
+              Tab(
+                child: Text(
+                  'Past',
+                ),
+              ),
+            ],
           ),
-          labelStyle:
-              Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.sp),
-          unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
-          tabs: const [
-            Tab(
-              child: Text(
-                'Upcoming',
-              ),
-            ),
-            Tab(
-              child: Text(
-                'Past',
-              ),
-            ),
-          ],
         ),
       ),
     );

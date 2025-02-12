@@ -1,14 +1,25 @@
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_success_dialog.dart';
 import 'package:bizkit/module/attendence/data/service/leave/leave_service.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_model/leave_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_status_responce/leave_stats.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model/leaves_filter_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
+import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart' as mat;
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../domain/repository/service/leave_repo.dart';
 
@@ -27,6 +38,15 @@ class LeaveController extends GetxController {
   RxBool isFetchingLeaveRequests = false.obs;
   RxBool isFetchingLeaveStatus = false.obs;
 
+  RxBool isDateRangeEnabled = false.obs;
+
+  RxBool leaveDateError = false.obs;
+
+  Rx<PickerDateRange?> selectedRange = Rx<PickerDateRange?>(null);
+
+  RxString fromDate = "".obs;
+  RxString toDate = "".obs;
+
   // Leave Request Id
   RxString leaveRequestId = ''.obs;
 
@@ -35,9 +55,47 @@ class LeaveController extends GetxController {
   var leaveStatus = LeaveStats().obs;
   RxList leaveTypes = [].obs;
 
+  final mat.TextEditingController leaveReasonController =
+      mat.TextEditingController();
+
+  final GlobalKey<FormState> leaveRequestFormKey = GlobalKey<FormState>();
+
+  // List of selected files for upload (e.g., attachments)
+  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
+
+  // Method to handle file selection
+  void pickFiles() async {
+    final result = await FilePickerHelper.pickFilesUnder1MB(FileType.image);
+    if (result != null) {
+      selectedFiles.addAll(result);
+    }
+  }
+
+  void changeFromDate(String date) {
+    fromDate.value = date;
+  }
+
+  void changeToDate(String date) {
+    toDate.value = date;
+  }
+
   Future<void> submitLeaveRequest(
-      {required LeaveRequestModel leaveRequestModel}) async {
+      {required LeaveRequestModel leaveRequestModel,
+      required BuildContext context}) async {
     isSubmittingLeaveRequest.value = true;
+
+    // Convert selectedFiles to a list of file paths (or handle accordingly)
+    leaveRequestModel.attachements = selectedFiles
+        .map((file) => base64Encode(File(file.path ?? '').readAsBytesSync()))
+        .toList();
+
+    if (isDateRangeEnabled.value) {
+      leaveRequestModel.fromDate = fromDate.value;
+      leaveRequestModel.toDate = toDate.value;
+    } else {
+      leaveRequestModel.customDates ??= [];
+      leaveRequestModel.customDates!.add(fromDate.value);
+    }
 
     final result =
         await leaveService.leaveRequest(leaveRequestModel: leaveRequestModel);
@@ -50,7 +108,8 @@ class LeaveController extends GetxController {
       (success) {
         isSubmittingLeaveRequest.value = false;
         leaveRequestId.value = success.requestId ?? '';
-        showCustomToast(message: success.message ?? '');
+        GoRouter.of(context).pop();
+        showLeaveSuccessDialog(context: context);
       },
     );
   }
