@@ -165,7 +165,10 @@ class ChatController extends GetxController {
   RxList<AssignedToDetail> showMensionList = <AssignedToDetail>[].obs;
 
   /// mention map list
-  Map<String, AssignedToDetail> metionsListMap = <String, AssignedToDetail>{};
+  Map<String, AssignedToDetail> mentionsMap = <String, AssignedToDetail>{};
+
+  /// mentions users list
+  List<AssignedToDetail?> mentionUsers = [];
 
   /// last typed message
   String lastType = '';
@@ -979,7 +982,7 @@ class ChatController extends GetxController {
         data: {"message_type": "message_read", "message_id": messageId});
   }
 
-  /// mension checking and show mensions
+  /// Mention checking and show mentions
   void checkForMentions(String value) {
     cursorPoint = controller.selection.baseOffset;
     print('cursorPoint => $cursorPoint');
@@ -991,6 +994,26 @@ class ChatController extends GetxController {
 
     String textBeforeCursor = value.substring(0, cursorPoint);
     int atIndex = textBeforeCursor.lastIndexOf('@');
+    int totalAts = value.split('@').length;
+
+    List<String> mensionsSplit = textBeforeCursor.split('@');
+    if (mensionsSplit.length == 1 && textBeforeCursor[0] != '@') {
+      mensionsSplit = [];
+    }
+    if (mentionUsers.isEmpty) {
+      mentionUsers = List.generate(totalAts, (_) => null);
+    } else {
+      int atIndexForUserInsert = -1;
+      String temp = '';
+      for (String e in mensionsSplit) {
+        temp = temp + e;
+        atIndexForUserInsert++;
+        if (temp.length == textBeforeCursor.length) {
+          break;
+        }
+      }
+      if (totalAts == mentionUsers.length) {}
+    }
 
     print('atIndex => $atIndex');
 
@@ -1007,17 +1030,9 @@ class ChatController extends GetxController {
 
     print('lastAtIndex => $lastAtIndex');
 
-    // Find the endpoint of the mention
-    int nextCharIndex =
-        textBeforeCursor.indexOf(RegExp(r'[^a-zA-Z0-9]'), atIndex + 1);
-    if (nextCharIndex == -1 || nextCharIndex < atIndex) {
-      nextCharIndex = textBeforeCursor.length;
-    }
-
     // Extract the mention query safely
-    String mentionQuery = (atIndex + 1 < textBeforeCursor.length)
-        ? textBeforeCursor.substring(atIndex + 1, cursorPoint).toLowerCase()
-        : '';
+    String mentionQuery =
+        textBeforeCursor.substring(atIndex + 1, cursorPoint).toLowerCase();
 
     // Show list based on query
     if (mentionQuery.isEmpty) {
@@ -1033,12 +1048,103 @@ class ChatController extends GetxController {
     lastType = value;
   }
 
-  /// mark mentions
+  /// Mark mentions
   void markMention(AssignedToDetail user) {
     String value = controller.text;
-    
+    cursorPoint = controller.selection.baseOffset;
 
+    if (lastAtIndex == null || lastAtIndex! >= value.length) return;
+
+    // Extract text before and after the mention
+    String beforeMention = value.substring(0, lastAtIndex!);
+    String afterMention = value.substring(cursorPoint);
+
+    // Construct the new text with the selected mention
+    String mentionText = '@${user.name}';
+    String newText = '$beforeMention$mentionText $afterMention';
+
+    // Update the text controller
+    controller.text = newText;
+
+    // Store mention mapping
+    mentionsMap[mentionText] = user;
+
+    _addAtIndexAndValueForMention(newText, '$beforeMention$mentionText', user);
+
+    // Clear the mention list
     showMensionList.value = [];
+    print('mentions ->  ${mentionsMap}');
+    print('mentions List ->  ${mentionUsers}');
+
+    // Move the cursor to the end of the inserted mention
+    controller.selection = TextSelection.collapsed(
+      offset: beforeMention.length + mentionText.length + 1,
+    );
+  }
+
+  void _addAtIndexAndValueForMention(
+      String newText, String beforeMention, AssignedToDetail? user) {
+    if (user == null && newText == beforeMention) return;
+    List<String> mensionsSplit = newText.split('@');
+    if (mensionsSplit.length == 1 && newText[0] != '@') mensionsSplit = [];
+
+    int atIndexForUserInsert = -1;
+    String temp = '';
+    for (String e in mensionsSplit) {
+      temp = temp + e;
+      atIndexForUserInsert++;
+      if (temp.length == beforeMention.length) {
+        break;
+      }
+    }
+    // insert user at the @ index of the mention
+    if (atIndexForUserInsert != -1) {
+      mentionUsers[atIndexForUserInsert] = user;
+    }
+  }
+
+  /// Handle deletion of a mention
+  void handleBackspace(String value) {
+    cursorPoint = controller.selection.baseOffset;
+
+    if (cursorPoint == 0 || value.isEmpty) return;
+
+    // Get text before the cursor
+    String textBeforeCursor = value.substring(0, cursorPoint);
+    String textAfterCursor = value.substring(cursorPoint);
+
+    // Find last mention in textBeforeCursor
+    RegExp mentionPattern = RegExp(r'@\w+');
+    Iterable<RegExpMatch> matches = mentionPattern.allMatches(textBeforeCursor);
+
+    for (RegExpMatch match in matches) {
+      int start = match.start;
+      int end = match.end;
+
+      // If cursor is within a mention, remove the full mention
+      if (cursorPoint > start && cursorPoint <= end) {
+        String mentionToRemove = textBeforeCursor.substring(start, end);
+
+        // Remove mention from text
+        String newText = textBeforeCursor.substring(0, start) + textAfterCursor;
+
+        // Update the controller
+        controller.text = newText;
+        controller.selection = TextSelection.collapsed(offset: start);
+
+        // Remove from mentionsMap
+        mentionsMap.remove(mentionToRemove);
+        return;
+      }
+    }
+  }
+
+  /// Convert mentions to ID before sending data
+  String convertMentionsToIds(String text) {
+    mentionsMap.forEach((mention, user) {
+      text = text.replaceAll(mention, '@${user.id}');
+    });
+    return text;
   }
 
   /// message typing..
