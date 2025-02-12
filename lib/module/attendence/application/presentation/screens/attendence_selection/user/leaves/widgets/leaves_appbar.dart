@@ -45,6 +45,8 @@ class AttendenceLeavesAppbar extends StatelessWidget {
             leaveController.leaveReasonController.clear();
             leaveController.fromDate.value = '';
             leaveController.toDate.value = '';
+            leaveController.leaveTypeError.value = false;
+            leaveController.leaveDateError.value = false;
             GoRouter.of(context).pushNamed(Routes.attendenceAddNewLeave);
           },
           child: Container(
