@@ -1,6 +1,7 @@
 import 'package:bizkit/core/model/failure/failure.dart';
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
 import 'package:bizkit/core/model/success_response_model/success_response_model.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leave_approve_or_reject/leave_approve_or_reject.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_model/leave_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_success_responce/leave_request_success_responce.dart';
@@ -26,4 +27,8 @@ abstract class LeaveRepo {
     required LeavesFilterModel leavesFilter,
     required PaginationQuery paginationQuery,
   });
+
+  /// Leave Approve or Reject
+  Future<Either<Failure, SuccessResponce>> leaveApproveOrReject(
+      {required LeaveApproveOrReject leaveApproveOrReject});
 }

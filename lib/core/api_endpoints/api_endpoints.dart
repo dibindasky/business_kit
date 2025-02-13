@@ -158,7 +158,8 @@ class ApiEndPoints {
 
   // [ PELL & PELT SECTION  ]
   static const String pellAndPeltDetails = '/attendance/get-pell-pelt-details/';
-  static const String pellAndPeltRequest = '/attendance/pell-pelt-change-requests/';
+  static const String pellAndPeltRequest =
+      '/attendance/pell-pelt-change-requests/';
 
   // [ LEAVE SECTION  ]
   static const leave = '/attendance/manage-leave-requests/';
@@ -168,8 +169,8 @@ class ApiEndPoints {
       '/attendance/late-login-early-logout/';
 
   // [ REPORT SECTION  ]
-  static const getReportList='/attendance/manage-report/';
-  static const getReportDetail='/attendance/manage-report/';
-  static const createReport='/attendance/manage-report/';
-  static const getReportDepartments='/attendance/get-list-of-departments/';
+  static const getReportList = '/attendance/manage-report/';
+  static const getReportDetail = '/attendance/manage-report/';
+  static const createReport = '/attendance/manage-report/';
+  static const getReportDepartments = '/attendance/get-list-of-departments/';
 }

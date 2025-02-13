@@ -4,6 +4,7 @@ import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
 import 'package:bizkit/core/model/failure/failure.dart';
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
 import 'package:bizkit/core/model/success_response_model/success_response_model.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leave_approve_or_reject/leave_approve_or_reject.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_model/leave_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_success_responce/leave_request_success_responce.dart';
@@ -24,10 +25,17 @@ class LeaveService implements LeaveRepo {
     required PaginationQuery paginationQuery,
   }) async {
     try {
+      // Merge both models' query parameters
+      final Map<String, dynamic> mergedQueryParams = {
+        ...leavesFilter.toJson(),
+        ...paginationQuery.toJson(),
+      };
+
+      log('Merged Query Parameters ==> $mergedQueryParams');
+
       final response = await apiService.get(
         ApiEndPoints.leave,
-        data: leavesFilter.toJson(),
-        queryParameters: paginationQuery.toJson(),
+        queryParameters: mergedQueryParams,
       );
 
       return Right(LeavesResponce.fromJson(response.data));
@@ -91,6 +99,25 @@ class LeaveService implements LeaveRepo {
       return Left(Failure(message: e.message ?? errorMessage));
     } catch (e) {
       log('catch leaveRequest $e');
+      return Left(Failure(message: '$e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, SuccessResponce>> leaveApproveOrReject(
+      {required LeaveApproveOrReject leaveApproveOrReject}) async {
+    try {
+      final response = await apiService.patch(
+        ApiEndPoints.leave,
+        data: leaveApproveOrReject.toJson(),
+      );
+
+      return Right(SuccessResponce.fromJson(response.data));
+    } on DioException catch (e) {
+      log('DioException leaveApproveOrReject $e');
+      return Left(Failure(message: e.message ?? errorMessage));
+    } catch (e) {
+      log('catch leaveApproveOrReject $e');
       return Left(Failure(message: '$e'));
     }
   }
