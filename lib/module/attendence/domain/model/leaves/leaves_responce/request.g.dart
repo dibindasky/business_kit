@@ -14,11 +14,12 @@ Request _$RequestFromJson(Map<String, dynamic> json) => Request(
       reason: json['reason'] as String?,
       status: json['status'] as String?,
       leaveCategory: json['leave_category'] as String?,
-      createdAt: json['created_at'] == null
-          ? null
-          : DateTime.parse(json['created_at'] as String),
+      createdAt: json['created_at'] as String?,
       fromDate: json['from_date'] as String?,
       toDate: json['to_date'] as String?,
+      customDates: (json['custom_dates'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       name: json['name'] as String?,
       profilePicture: json['profile_picture'] as String?,
     );
@@ -31,9 +32,10 @@ Map<String, dynamic> _$RequestToJson(Request instance) => <String, dynamic>{
       'reason': instance.reason,
       'status': instance.status,
       'leave_category': instance.leaveCategory,
-      'created_at': instance.createdAt?.toIso8601String(),
+      'created_at': instance.createdAt,
       'from_date': instance.fromDate,
       'to_date': instance.toDate,
+      'custom_dates': instance.customDates,
       'name': instance.name,
       'profile_picture': instance.profilePicture,
     };

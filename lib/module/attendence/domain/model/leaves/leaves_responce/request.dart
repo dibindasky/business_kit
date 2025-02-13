@@ -17,10 +17,12 @@ class Request {
   @JsonKey(name: 'leave_category')
   String? leaveCategory;
   @JsonKey(name: 'created_at')
-  DateTime? createdAt;
+  String? createdAt;
   @JsonKey(name: 'from_date')
   String? fromDate;
   @JsonKey(name: 'to_date')
+  @JsonKey(name: 'custom_dates')
+  List<String>? customDates;
   String? toDate;
   String? name;
   @JsonKey(name: 'profile_picture')
@@ -37,6 +39,7 @@ class Request {
     this.createdAt,
     this.fromDate,
     this.toDate,
+    this.customDates,
     this.name,
     this.profilePicture,
   });

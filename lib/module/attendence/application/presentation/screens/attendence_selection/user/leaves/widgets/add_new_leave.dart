@@ -145,7 +145,7 @@ class _AttendenceAddNewLeaveScreenState
                           ),
                         ),
                       )),
-                  adjustHieght(10.h),
+                  adjustHieght(5.h),
                   Card(
                     elevation: 0,
                     child: Container(
@@ -485,6 +485,7 @@ class _AttendenceAddNewLeaveScreenState
                               leaveController.submitLeaveRequest(
                                 context: context,
                                 leaveRequestModel: LeaveRequestModel(
+                                  attachements: [],
                                   leaveCategory: leaveType ?? '',
                                   reason: leaveController
                                       .leaveReasonController.text,
