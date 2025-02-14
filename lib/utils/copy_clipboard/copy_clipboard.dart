@@ -5,7 +5,8 @@ import 'package:flutter/services.dart';
 void copyToClipboard({required String text, required BuildContext context}) {
   Clipboard.setData(ClipboardData(text: text));
   Fluttertoast.showToast(
-    msg: "$text copied to clipboard",
+    msg:
+        "${text.length > 10 ? ('${text.substring(0, 10)}...') : text} copied to clipboard",
     toastLength: Toast.LENGTH_SHORT,
     gravity: ToastGravity.BOTTOM,
     timeInSecForIosWeb: 3,
