@@ -2,6 +2,7 @@ import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pe
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/widgets/pelt_and_pell_appbar.dart';
 import 'package:bizkit/utils/bottom_sheets/date_bottom_sheet.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
@@ -46,10 +47,15 @@ class _AttendencePPRequestToChangeScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(left: 8,),
+                          padding: const EdgeInsets.only(
+                            left: 8,
+                          ),
                           child: Text(
                             'Work Mode',
-                            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                         ),
                         Card(
@@ -116,13 +122,15 @@ class _AttendencePPRequestToChangeScreenState
                         ),
                         adjustHieght(5.h),
                         Padding(
-                          padding: const EdgeInsets.only(left: 8,),
+                          padding: const EdgeInsets.only(
+                            left: 8,
+                          ),
                           child: Text(
                             'Reason',
                             style: Theme.of(context)
-                                        .textTheme
-                                        .titleSmall
-                                        ?.copyWith(fontWeight: FontWeight.bold),
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                         ),
                         Card(
@@ -144,10 +152,11 @@ class _AttendencePPRequestToChangeScreenState
                                   peltAndPellController.reasonController,
                               expands: true,
                               maxLines: null,
-                              minLines: null,
+                              minLines: null, 
+                           maxLength: 250,      
                               style: Theme.of(context).textTheme.displaySmall,
                               onTapOutside: (event) =>
-                                  FocusScope.of(context).unfocus(),
+                                  WidgetsBinding.instance.focusManager.primaryFocus?.unfocus(),
                               decoration: InputDecoration(
                                   fillColor: knill,
                                   border: InputBorder.none,
@@ -164,7 +173,8 @@ class _AttendencePPRequestToChangeScreenState
                           children: [
                             Expanded(
                                 child: Padding(
-                              padding: const EdgeInsets.only(left: 8.0,bottom: 5),
+                              padding:
+                                  const EdgeInsets.only(left: 8.0, bottom: 5),
                               child: Text('From Date',
                                   style: Theme.of(context)
                                       .textTheme
@@ -173,7 +183,8 @@ class _AttendencePPRequestToChangeScreenState
                             )),
                             Expanded(
                                 child: Padding(
-                              padding: const EdgeInsets.only(left: 8.0,bottom: 5),
+                              padding:
+                                  const EdgeInsets.only(left: 8.0, bottom: 5),
                               child: Text(
                                 'To Date',
                                 style: Theme.of(context)
@@ -190,25 +201,28 @@ class _AttendencePPRequestToChangeScreenState
                             children: [
                               Expanded(
                                 child: InkWell(
-                                  onTap: () => showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled: true,
-                                    builder: (BuildContext context) {
-                                      return DatePickingBottomSheet(
-                                        year: 0,
-                                        last: 500,
-                                        onPressed: (date) {
-                                          setState(() {
-                                            peltAndPellController
-                                                .fromDateController.text = date;
-                                          });
-                                          // Navigator.pop(context);
-                                        },
-                                        datePicker: peltAndPellController
-                                            .fromDateController,
-                                      );
-                                    },
-                                  ),
+                                  onTap: () {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      isScrollControlled: true,
+                                      builder: (BuildContext context) {
+                                        return DatePickingBottomSheet(
+                                          year: 0,
+                                          last: 500,
+                                          onPressed: (date) {
+                                            setState(() {
+                                              peltAndPellController
+                                                  .fromDateController
+                                                  .text = date;
+                                            });
+                                            // Navigator.pop(context);
+                                          },
+                                          datePicker: peltAndPellController
+                                              .fromDateController,
+                                        );
+                                      },
+                                    );
+                                  },
                                   child: Obx(() => Container(
                                         padding: const EdgeInsets.only(
                                             left: 15, right: 15),
@@ -327,10 +341,11 @@ class _AttendencePPRequestToChangeScreenState
                         ),
                         adjustHieght(15.h),
                         Row(
-                          children:[
+                          children: [
                             Expanded(
                                 child: Padding(
-                              padding: const EdgeInsets.only(left: 8.0,bottom: 3),
+                              padding:
+                                  const EdgeInsets.only(left: 8.0, bottom: 3),
                               child: Text('Login Time',
                                   style: Theme.of(context)
                                       .textTheme
@@ -339,7 +354,8 @@ class _AttendencePPRequestToChangeScreenState
                             )),
                             Expanded(
                                 child: Padding(
-                              padding: const EdgeInsets.only(left: 8.0,bottom: 5),
+                              padding:
+                                  const EdgeInsets.only(left: 8.0, bottom: 5),
                               child: Text(
                                 'Logout Time',
                                 style: Theme.of(context)
@@ -476,18 +492,21 @@ class _AttendencePPRequestToChangeScreenState
                                 GoRouter.of(context).pop(context);
                               },
                             ),
-                            EventButton(
-                              borderRadius: 5,
-                              color: neonNewLinearGradient,
-                              textColr: kwhite,
-                              showGradiant: false,
-                              outlineBorder: false,
-                              text: 'Request',
-                              onTap: () {
-                                peltAndPellController
-                                    .peltAndPellRequest(context);
-                              },
-                            ),
+                            (peltAndPellController
+                                    .pellAndPeltPendingLoading.value)
+                                ? const LoadingAnimation()
+                                : EventButton(
+                                    borderRadius: 5,
+                                    color: neonNewLinearGradient,
+                                    textColr: kwhite,
+                                    showGradiant: false,
+                                    outlineBorder: false,
+                                    text: 'Request',
+                                    onTap: () {
+                                      peltAndPellController
+                                          .peltAndPellRequest(context);
+                                    },
+                                  ),
                           ],
                         ),
                       ],

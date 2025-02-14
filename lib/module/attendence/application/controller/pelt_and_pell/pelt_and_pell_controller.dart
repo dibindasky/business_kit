@@ -1,6 +1,7 @@
 import 'package:bizkit/module/attendence/data/service/pell_and_pelt/pell_and_pelt_service.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/pell_and_pelt_details.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pending_pell_and_pelt_req/pending_pell_and_pelt_req.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/pell_and_pelt_repo.dart';
 import 'package:bizkit/packages/location/location_service.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
@@ -11,6 +12,7 @@ import 'package:go_router/go_router.dart';
 
 class PeltAndPellController extends GetxController {
   final PellAndPeltRepo pellAndPeltService = PellAndPeltService();
+
   // Loading
   RxBool peltAndPellLoading = false.obs;
 
@@ -46,6 +48,7 @@ class PeltAndPellController extends GetxController {
   @override
   void onInit() {
     fetchPeltAndPellDetails();
+    fetchPendingPellAndPelReq('pending');
     super.onInit();
   }
 
@@ -100,6 +103,8 @@ class PeltAndPellController extends GetxController {
         cordinates[0], cordinates[1]);
   }
 
+  RxBool pellAndPeltReqLoading=false.obs;
+
   Future<void> peltAndPellRequest(BuildContext context) async {
     loginTimeReq.isEmpty
         ? errorCheckReq.value = true
@@ -123,6 +128,7 @@ class PeltAndPellController extends GetxController {
       if (errorCheckReq.value) {
         return;
       }
+      pellAndPeltReqLoading.value=true;
       final logintime =
           loginTimeReq.value.split(':').map((e) => int.parse(e)).toList();
       final logouttime =
@@ -141,10 +147,30 @@ class PeltAndPellController extends GetxController {
       result.fold((failure) {
         showCustomToast(
             message: 'Request submission failed. Please try again.');
-      }, (success) {
+      }, (success)async { 
         showCustomToast(message: 'Request submitted successfully!');
+       await fetchPendingPellAndPelReq('pending');
         GoRouter.of(context).pop(context);
       });
+      pellAndPeltReqLoading.value=false;
     }
+     pellAndPeltReqLoading.value=false;
+  }
+
+  RxBool pellAndPeltPendingLoading = false.obs;
+  List<PendingPellAndPeltReq> pellAndPeltPendingList =
+      <PendingPellAndPeltReq>[].obs;
+
+  Future<void> fetchPendingPellAndPelReq(String pendingOrReject) async {
+    pellAndPeltPendingLoading.value = true;
+    final result = await pellAndPeltService.pellAndPeltPendingReq(
+        pendingOrReject: pendingOrReject);
+    result.fold((failed) {
+      showCustomToast(message: 'failed to fetch pending pell and pelt request');
+    }, (success) {
+      pellAndPeltPendingList = success;
+      print("department fetched data   ${pellAndPeltPendingList.map((e)=>e.toJson())}");
+    });
+    pellAndPeltPendingLoading.value = false;
   }
 }
