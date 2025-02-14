@@ -96,7 +96,8 @@ class ScreenTaskChat extends StatelessWidget {
                                         ),
                                       ),
                                       // adjustHieght(5.h),
-                                      const VoicePreviewChat(),
+                                      if (!chatController.isRecording.value)
+                                        const VoicePreviewChat(),
                                     ],
                                   ),
                                   const MentionListData(),
@@ -119,63 +120,45 @@ class MentionListData extends StatelessWidget {
     super.key,
   });
 
-
   @override
   Widget build(BuildContext context) {
     final chatController = Get.find<ChatController>();
     return Align(
       alignment: Alignment.bottomCenter,
       child: Obx(() => AnimatedContainer(
-            margin: const EdgeInsets.symmetric(
-                horizontal: 20),
-                padding: const EdgeInsets.symmetric(vertical: 10),
-            height: chatController
-                    .showMentionList.isEmpty
-                ? 0
-                : null,
-            duration:
-                const Duration(milliseconds: 500),
-            decoration: BoxDecoration(
-                borderRadius: kBorderRadius10,
-                color: kwhite),
+            margin: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            height: chatController.showMentionList.isEmpty ? 0 : null,
+            duration: const Duration(milliseconds: 500),
+            decoration:
+                BoxDecoration(borderRadius: kBorderRadius10, color: kwhite),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: List.generate(
-                chatController
-                    .showMentionList.length,
+                chatController.showMentionList.length,
                 (index) {
-                  final user = chatController
-                      .showMentionList[index];
+                  final user = chatController.showMentionList[index];
                   return GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       chatController.markMention(user);
                     },
                     child: Container(
                       color: kwhite,
-                      padding: const EdgeInsets
-                          .symmetric(
-                              vertical: 5,
-                              horizontal: 20),
-                      margin: const EdgeInsets.symmetric(
-                          horizontal: 20),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 5, horizontal: 20),
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment
-                                .start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (index != 0)
                             const Divider(
                               thickness: 0.3,
                             ),
                           Align(
-                            alignment: Alignment
-                                .centerLeft,
-                            child: Text(
-                                user.name ?? "",
-                                style: Theme.of(
-                                        context)
-                                    .textTheme
-                                    .displaySmall),
+                            alignment: Alignment.centerLeft,
+                            child: Text(user.name ?? "",
+                                style:
+                                    Theme.of(context).textTheme.displaySmall),
                           ),
                         ],
                       ),
