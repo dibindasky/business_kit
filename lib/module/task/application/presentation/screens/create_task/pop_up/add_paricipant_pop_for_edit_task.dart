@@ -179,94 +179,97 @@ class _AddParticipentForTaskEditBottomSheetState
                           thickness: 0,
                         ),
                         itemBuilder: (context, index) {
-                          final user =
-                              controller.recentlySearcheduserslist[index];
-                          final isAlreadyAdded = controller
-                              .participantsForEditTask
-                              .any((participant) =>
-                                  participant.userId == user.userId);
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                backgroundColor: kblack,
-                                // radius: 20,
-                                child: NetworkImageWithLoader(
-                                  user.photo ?? '',
-                                  radius: 50,
-                                  errorWidget: Image.asset(userProfileDummy),
-                                ),
-                              ),
-                              title: Text(
-                                user.name ?? 'No Name',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 13),
-                              ),
-                              subtitle: Text(
-                                maskEmail(user.email ?? ''),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 10),
-                              ),
-                              trailing: GestureDetector(
-                                onTap: () {
-                                  if (isAlreadyAdded) {
-                                    controller.participantsForEditTask
-                                        .removeWhere((participant) =>
-                                            participant.userId == user.userId);
-                                    controller.updateUserInRecentlySearched(
-                                        user: user);
-                                  } else {
-                                    final participant = AssignedToDetail(
-                                      name: user.name,
-                                      userId: user.userId,
-                                      isAccepted: 'pending',
-                                    );
-
-                                    controller.participantsForEditTask
-                                        .add(participant);
-                                    controller.addUserToRecentlySearched(
-                                        user: user);
-                                  }
-
-                                  taskController.update(['searchUser']);
-                                  log('controller.participants for edit  ${taskController.participantsForEditTask.map(
-                                        (element) => element.name,
-                                      ).join(
-                                        ', ',
-                                      )}');
-                                  log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 15.w, vertical: 5.w),
-                                  decoration: BoxDecoration(
-                                    color: isAlreadyAdded ? null : kneon,
-                                    borderRadius: kBorderRadius5,
-                                    border: Border.all(color: kneonDark),
+                          return Obx(() {
+                            final user =
+                                controller.recentlySearcheduserslist[index];
+                            final isAlreadyAdded = controller
+                                .participantsForEditTask
+                                .any((participant) =>
+                                    participant.userId == user.userId);
+                            return Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: ListTile(
+                                leading: CircleAvatar(
+                                  backgroundColor: kblack,
+                                  // radius: 20,
+                                  child: NetworkImageWithLoader(
+                                    user.photo ?? '',
+                                    radius: 50,
+                                    errorWidget: Image.asset(userProfileDummy),
                                   ),
-                                  child: isAlreadyAdded
-                                      ? Text(
-                                          'Remove',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(color: kneonDark),
-                                        )
-                                      : Text(
-                                          'Add',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(color: kwhite),
-                                        ),
+                                ),
+                                title: Text(
+                                  user.name ?? 'No Name',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 13),
+                                ),
+                                subtitle: Text(
+                                  maskEmail(user.email ?? ''),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 10),
+                                ),
+                                trailing: GestureDetector(
+                                  onTap: () {
+                                    if (isAlreadyAdded) {
+                                      controller.participantsForEditTask
+                                          .removeWhere((participant) =>
+                                              participant.userId ==
+                                              user.userId);
+                                      controller.updateUserInRecentlySearched(
+                                          user: user);
+                                    } else {
+                                      final participant = AssignedToDetail(
+                                        name: user.name,
+                                        userId: user.userId,
+                                        isAccepted: 'pending',
+                                      );
+
+                                      controller.participantsForEditTask
+                                          .add(participant);
+                                      controller.addUserToRecentlySearched(
+                                          user: user);
+                                    }
+
+                                    taskController.update(['searchUser']);
+                                    log('controller.participants for edit  ${taskController.participantsForEditTask.map(
+                                          (element) => element.name,
+                                        ).join(
+                                          ', ',
+                                        )}');
+                                    log('Participants for edit: ${taskController.participantsForEditTask.map((e) => e.userId).join(', ')}');
+                                  },
+                                  child: Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 15.w, vertical: 5.w),
+                                    decoration: BoxDecoration(
+                                      color: isAlreadyAdded ? null : kneon,
+                                      borderRadius: kBorderRadius5,
+                                      border: Border.all(color: kneonDark),
+                                    ),
+                                    child: isAlreadyAdded
+                                        ? Text(
+                                            'Remove',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(color: kneonDark),
+                                          )
+                                        : Text(
+                                            'Add',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(color: kwhite),
+                                          ),
+                                  ),
                                 ),
                               ),
-                            ),
-                          );
+                            );
+                          });
                         },
                       );
                     }
@@ -1393,9 +1396,14 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                         itemBuilder: (context, index) {
                           final user =
                               controller.recentlySearcheduserslist[index];
-                          final isAlreadyAdded = controller.addParticipantsList
+                          final isAddedNotAccepted = controller
+                              .participantsNotAccepetYet
                               .any((participant) =>
                                   participant.userId == user.userId);
+                          final isAlreadyAdded = isAddedNotAccepted ||
+                              controller.addParticipantsList.any(
+                                  (participant) =>
+                                      participant.userId == user.userId);
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: ListTile(
@@ -1424,6 +1432,7 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                               ),
                               trailing: GestureDetector(
                                 onTap: () {
+                                  if (isAddedNotAccepted) return;
                                   if (isAlreadyAdded) {
                                     controller.addParticipantsList.removeWhere(
                                         (participant) =>
@@ -1461,7 +1470,9 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                   ),
                                   child: isAlreadyAdded
                                       ? Text(
-                                          'Remove',
+                                          isAddedNotAccepted
+                                              ? 'Pending'
+                                              : 'Remove',
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall
@@ -1543,7 +1554,11 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                             );
                           } else {
                             final user = controller.userslist[index];
-                            final isAlreadyAdded = controller
+                            final isAddedNotAccepted = controller
+                              .participantsNotAccepetYet
+                              .any((participant) =>
+                                  participant.userId == user.userId);
+                          final isAlreadyAdded = isAddedNotAccepted || controller
                                 .addParticipantsList
                                 .any((participant) =>
                                     participant.userId == user.userId);
@@ -1575,6 +1590,7 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                 ),
                                 trailing: GestureDetector(
                                   onTap: () {
+                                    if(isAddedNotAccepted)return;
                                     if (isAlreadyAdded) {
                                       controller.addParticipantsList
                                           .removeWhere((participant) =>
@@ -1612,7 +1628,7 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                       border: Border.all(color: kneonDark),
                                     ),
                                     child: isAlreadyAdded
-                                        ? Text(
+                                        ? Text(isAddedNotAccepted?'Pending':
                                             'Remove',
                                             style: Theme.of(context)
                                                 .textTheme
@@ -1703,7 +1719,11 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                             } else {
                               final user =
                                   controller.organizationUserslist[index];
-                              final isAlreadyAdded = controller
+                              final isAddedNotAccepted = controller
+                              .participantsNotAccepetYet
+                              .any((participant) =>
+                                  participant.userId == user.userId);
+                          final isAlreadyAdded = isAddedNotAccepted || controller
                                   .addParticipantsList
                                   .any((participant) =>
                                       participant.userId == user.userId);
@@ -1736,6 +1756,7 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                   ),
                                   trailing: GestureDetector(
                                     onTap: () {
+                                      if(isAddedNotAccepted)return;
                                       if (isAlreadyAdded) {
                                         controller.addParticipantsList
                                             .removeWhere((participant) =>
@@ -1773,7 +1794,7 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                         border: Border.all(color: kneonDark),
                                       ),
                                       child: isAlreadyAdded
-                                          ? Text(
+                                          ? Text(isAddedNotAccepted?'Pending':
                                               'Remove',
                                               style: Theme.of(context)
                                                   .textTheme

@@ -410,6 +410,9 @@ class CreateTaskController extends GetxController {
   /// participants list of task
   RxList<AssignedToDetail> participants = <AssignedToDetail>[].obs;
 
+  /// participants not accepted yet
+  RxList<AssignedToDetail> participantsNotAccepetYet = <AssignedToDetail>[].obs;
+
   void connectChannel({required String taskId}) async {
     print("channel connect ->>>2");
     try {
@@ -904,62 +907,57 @@ class CreateTaskController extends GetxController {
   }) async {
     taskEditLoading.value = true;
     if (fromTaskDetail) {
-      List<TaskAssignedTo> templist = [];
-      for (var i = 0; i < addParticipantsList.length; i++) {
-        if (!(singleTask.value.assignedToDetails ?? []).any(
-          (element) => element.userId == addParticipantsList[i].userId,
-        )) {
-          templist.add(TaskAssignedTo(
-              user: addParticipantsList[i].userId,
-              isAccepted: addParticipantsList[i].isAccepted));
-        }
-      }
-      List<AssignedToDetail> modelList =
-          singleTask.value.assignedToDetails ?? <AssignedToDetail>[];
-      for (int i = 0; i < modelList.length; i++) {
-        if (addParticipantsList.any((e) => e.userId == modelList[i].userId)) {
-          modelList.removeAt(i--);
-        }
-      }
-
-      taskModel.assignedTo = templist +
-          modelList
-              .map(
-                (e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted),
-              )
-              .toList();
+      taskModel.assignedTo = addParticipantsList
+          .map(
+            (e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted),
+          )
+          .toList();
     } else {
-      List<TaskAssignedTo> templist = [];
-      for (var i = 0; i < participantsForEditTask.length; i++) {
-        if (!(singleTask.value.assignedToDetails ?? []).any(
-          (element) => element.userId == participantsForEditTask[i].userId,
-        )) {
-          templist.add(TaskAssignedTo(
-              user: participantsForEditTask[i].userId,
-              isAccepted: participantsForEditTask[i].isAccepted));
-        }
-      }
-      List<AssignedToDetail> modelList =
-          singleTask.value.assignedToDetails ?? <AssignedToDetail>[];
-      for (int i = 0; i < modelList.length; i++) {
-        if (participantsForEditTask
-            .any((e) => e.userId == modelList[i].userId)) {
-          modelList.removeAt(i--);
-        }
-      }
+// Get users who were selected but haven't accepted yet
+      List<AssignedToDetail> selectedNotAcceptedUsers = participantsForEditTask
+          .where((selected) => participantsNotAccepetYet
+              .any((notAccepted) => notAccepted.userId == selected.userId))
+          .toList();
 
-      taskModel.assignedTo = templist +
-          modelList
-              .map(
-                (e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted),
-              )
-              .toList();
+// Get previously accepted users who are no longer selected
+      List<AssignedToDetail> removedAcceptedUsers = participants
+          .where((accepted) => !participantsForEditTask
+              .any((selected) => selected.userId == accepted.userId))
+          .toList();
+
+// Get newly added users (users in participantsForEditTask but not in participants or participantsNotAccepetYet)
+      List<AssignedToDetail> newlyAddedUsers = participantsForEditTask
+          .where((selected) =>
+              !participants
+                  .any((accepted) => accepted.userId == selected.userId) &&
+              !participantsNotAccepetYet
+                  .any((notAccepted) => notAccepted.userId == selected.userId))
+          .toList();
+
+// Combine all users and map to TaskAssignedTo
+      taskModel.assignedTo = <AssignedToDetail>[
+        ...selectedNotAcceptedUsers,
+        ...removedAcceptedUsers,
+        ...newlyAddedUsers
+      ]
+          .map((e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted))
+          .toList();
+
+// Get IDs of pending users who are not selected
+      List<String> notSelectedPendingUserIds = participantsNotAccepetYet
+          .where((notAccepted) => !participantsForEditTask
+              .any((selected) => selected.userId == notAccepted.userId))
+          .map((user) => user.userId ?? '')
+          .where((id) => id.isNotEmpty)
+          .toList();
 
       taskModel.tags = tagsForEdit;
+      taskModel.removedUsers = notSelectedPendingUserIds;
     }
-    log('taskModel == > ${taskModel.assignedTo}');
+    log('taskModel =a= > ${taskModel.assignedTo?.map((e) => e.user)}');
+    log('taskModel =r= > ${taskModel.removedUsers}');
     final result = await taskService.editTask(taskModel: taskModel);
-    result.fold(
+    await result.fold(
       (error) {
         taskEditLoading.value = false;
         showCustomToast(
@@ -968,11 +966,11 @@ class CreateTaskController extends GetxController {
         );
         log('${error.error}', name: 'Error from Edit Task');
       },
-      (success) {
-        taskEditLoading.value = false;
+      (success) async {
         log('${success.message}');
         // if(singleTask.value.taskType == '')
         updateTaskDetailRealTime();
+        getNotAcceptedParticipants(taskId);
         showCustomToast(
           message: 'Task edited successfully',
           backgroundColor: Get.isDarkMode ? klightGrey : kblack,
@@ -980,6 +978,7 @@ class CreateTaskController extends GetxController {
         );
         GoRouter.of(context).pop();
         // fetchSingleTask(singleTaskModel: GetSingleTaskModel(taskId: taskId));
+        taskEditLoading.value = false;
       },
     );
   }
@@ -1772,6 +1771,8 @@ class CreateTaskController extends GetxController {
           isSyncing.value = false; // End syncing indication
           // assign participants to the controller
           participants.value = success.assignedToDetails ?? [];
+          getNotAcceptedParticipants(
+              success.id ?? singleTaskModel.taskId ?? '');
         }
         isLoading.value = false;
 
@@ -2729,6 +2730,20 @@ class CreateTaskController extends GetxController {
           break;
         default:
       }
+    });
+  }
+
+  /// get all the participants that not accepted the task yet
+  Future<void> getNotAcceptedParticipants(String taskId) async {
+    if (taskId != singleTask.value.id) return;
+    final result = await taskService.getAssignedParticipants(taskId: taskId);
+    result.fold((l) {
+      participantsNotAccepetYet.value = [];
+    }, (r) {
+      // remove the participants that alredy accepted to avoid future duplication
+      r.removeWhere((e) => participants.any((p) => p.id == e.id));
+      r.removeWhere((e) => e.userId == singleTask.value.createdBy);
+      participantsNotAccepetYet.value = r;
     });
   }
 
