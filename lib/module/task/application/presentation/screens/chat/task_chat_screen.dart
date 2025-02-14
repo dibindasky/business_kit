@@ -9,6 +9,7 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/widgets
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/preview_container_chat.dart';
 import 'package:bizkit/module/task/application/presentation/widgets/no_access_task_error.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/copy_clipboard/copy_clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -403,6 +404,20 @@ class MessageSelectedAppbar extends StatelessWidget {
                       ?.copyWith(fontSize: 15),
                 ),
                 const Spacer(),
+                if (chatController.selectedMessages.isNotEmpty &&
+                    chatController.selectedMessages.first.textMessage != null)
+                  InkWell(
+                      child: const Icon(Icons.copy_sharp),
+                      onTap: () {
+                        copyToClipboard(
+                            text: chatController.selectedMessages.first
+                                    .textMessage?.message ??
+                                '',
+                            context: context);
+                      }),
+                if (chatController.selectedMessages.isNotEmpty &&
+                    chatController.selectedMessages.first.textMessage != null)
+                  adjustWidth(10),
                 GestureDetector(
                     child: const Icon(Icons.delete),
                     onTap: () {

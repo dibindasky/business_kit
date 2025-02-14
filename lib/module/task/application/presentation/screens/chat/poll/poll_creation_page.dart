@@ -238,6 +238,7 @@ class _ScreenPollCreationState extends State<ScreenPollCreation> {
                               builder: (context) =>
                                   SetDurationDialogPolCreation(
                                 durations: durations,
+                                selected: activeUntil ?? 2,
                                 onSelection: (value) {
                                   activeUntil = value;
                                   setState(() {});

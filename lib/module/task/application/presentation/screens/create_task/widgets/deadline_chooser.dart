@@ -47,7 +47,9 @@ class DeadlineChooserCreateTask extends StatelessWidget {
             builder: (BuildContext context) {
               log('date : ${controller.singleTask.value.deadLine}');
               final date = fromCreate
-                  ? []
+                  ? (controller.deadlineDateForTaskCreation.value.isEmpty
+                      ? []
+                      : controller.deadlineDateForTaskCreation.value.split('-'))
                   : controller.singleTask.value.deadLine == ''
                       ? []
                       : controller.singleTask.value.deadLine?.split('-') ?? [];

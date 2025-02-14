@@ -4,8 +4,10 @@ import 'package:bizkit/module/task/application/controller/chat/chat_controller.d
 import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_creation.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -100,7 +102,9 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
               ),
               kHeight5,
               _buildTextField(
-                  label: 'Enter the Amount', controller: expenceController),
+                  label: 'Enter the Amount',
+                  controller: expenceController,
+                  inputFormatters: [NumericInputFormatter()]),
               kHeight20,
               Text(
                 'Description about the spent',
@@ -165,10 +169,12 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
       {required String label,
       int? maxLines,
       bool description = false,
+      List<TextInputFormatter>? inputFormatters,
       required TextEditingController controller}) {
     return TextFormField(
       textCapitalization: TextCapitalization.sentences,
       controller: controller,
+      inputFormatters: inputFormatters,
       keyboardType: description ? null : TextInputType.number,
       style: Theme.of(context).textTheme.displaySmall,
       maxLines: maxLines,

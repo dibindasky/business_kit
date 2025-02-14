@@ -9,10 +9,12 @@ class SetDurationDialogPolCreation extends StatefulWidget {
     super.key,
     required this.onSelection,
     required this.durations,
+    this.selected = 2,
   });
 
   final Function(int value) onSelection;
   final List<String> durations;
+  final int selected;
 
   @override
   State<SetDurationDialogPolCreation> createState() =>
@@ -22,6 +24,12 @@ class SetDurationDialogPolCreation extends StatefulWidget {
 class _SetDurationDialogPolCreationState
     extends State<SetDurationDialogPolCreation> {
   int selection = 1;
+  @override
+  initState() {
+    super.initState();
+    selection = widget.selected;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Dialog(
@@ -55,9 +63,11 @@ class _SetDurationDialogPolCreationState
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                // TextButton(
-                //     onPressed: () {},
-                //     child: Text('CANCEL', style: textThinStyle1)),
+                TextButton(
+                    onPressed: () {
+                      GoRouter.of(context).pop();
+                    },
+                    child: Text('Save', style: textThinStyle1)),
                 TextButton(
                     onPressed: () {
                       GoRouter.of(context).pop();
