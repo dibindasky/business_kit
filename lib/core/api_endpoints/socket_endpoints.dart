@@ -19,16 +19,14 @@ class SocketEndpoints {
   //     'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/attendance/';
 
   // [ Render base url for chat  ]
-  // static const taskChat =
-  //     'ws://bizkit.onrender.com/ws/task/{task_id}/';
-  // static const messageCount =
-  //     'ws://bizkit.onrender.com/ws/messages/tasks/';
-  // static const taskDetail =
-  //     'ws://bizkit.onrender.com/ws/task_detail/{task_id}/';
-  // static const bizcardNotification =
-  //     'ws://bizkit.onrender.com/ws/messages/bizcards/';
-  // static const attendanceNotification =
-  //     'ws://bizkit.onrender.com/ws/messages/attendance/';
+  static const taskChat = 'ws://bizkit.onrender.com/ws/task/{task_id}/';
+  static const messageCount = 'ws://bizkit.onrender.com/ws/messages/tasks/';
+  static const taskDetail =
+      'ws://bizkit.onrender.com/ws/task_detail/{task_id}/';
+  static const bizcardNotification =
+      'ws://bizkit.onrender.com/ws/messages/bizcards/';
+  static const attendanceNotification =
+      'ws://bizkit.onrender.com/ws/messages/attendance/';
 
   // ----------------------------------------------------------------------------
   // [ AWS base url for chat  ]
@@ -40,10 +38,10 @@ class SocketEndpoints {
 
   // ----------------------------------------------------------------------------
   // [ beta launch AWS base url for chat  ]
-  static const taskChat = 'wss://bizkit.club/ws/task/{task_id}/';
-  static const messageCount = 'wss://bizkit.club/ws/messages/tasks/';
-  static const taskDetail = 'wss://bizkit.club/ws/task_detail/{task_id}/';
-  static const bizcardNotification = 'wss://bizkit.club/ws/messages/bizcards/';
-  static const attendanceNotification =
-      'wss://bizkit.club/ws/messages/attendance/';
+  // static const taskChat = 'wss://bizkit.club/ws/task/{task_id}/';
+  // static const messageCount = 'wss://bizkit.club/ws/messages/tasks/';
+  // static const taskDetail = 'wss://bizkit.club/ws/task_detail/{task_id}/';
+  // static const bizcardNotification = 'wss://bizkit.club/ws/messages/bizcards/';
+  // static const attendanceNotification =
+  //     'wss://bizkit.club/ws/messages/attendance/';
 }
