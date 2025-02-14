@@ -5,6 +5,7 @@ import 'package:bizkit/core/model/failure/failure.dart';
 import 'package:bizkit/core/model/success_response_model/success_response_model.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/own_pelt_and_pell_details.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pending_pell_and_pelt_req/pending_pell_and_pelt_req.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/pell_and_pelt_repo.dart';
 import 'package:bizkit/service/api_service/api_service.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -40,6 +41,25 @@ class PellAndPeltService implements PellAndPeltRepo {
       return Left(Failure(message: e.toString()));
     } catch (e) {
       return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<PendingPellAndPeltReq>>> pellAndPeltPendingReq(
+      {required String pendingOrReject}) async {
+    try {
+      final response = await apiService.get(ApiEndPoints.pellAndPeltpendingReq,
+          queryParameters: {"status_type": pendingOrReject});
+      return Right(((response.data as Map<String, dynamic>)['data']
+              as List<dynamic>)
+          .map((e) => PendingPellAndPeltReq.fromJson(e as Map<String, dynamic>))
+          .toList());
+    } on DioException catch (e) {
+      log('DioException pellAndPeltPendingReq $e');
+      return Left(Failure(message: e.message ?? errorMessage));
+    } catch (e) {
+      log('catch pellAndPeltPendingReq $e');
+      return Left(Failure(message: '$e'));
     }
   }
 }

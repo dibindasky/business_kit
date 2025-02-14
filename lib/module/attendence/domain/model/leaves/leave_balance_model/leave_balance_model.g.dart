@@ -8,8 +8,8 @@ part of 'leave_balance_model.dart';
 
 LeaveBalanceModel _$LeaveBalanceModelFromJson(Map<String, dynamic> json) =>
     LeaveBalanceModel(
-      taken: (json['taken'] as num?)?.toInt(),
-      available: (json['available'] as num?)?.toInt(),
+      taken: json['taken'] as int?,
+      available: json['available'] as int?,
     );
 
 Map<String, dynamic> _$LeaveBalanceModelToJson(LeaveBalanceModel instance) =>
