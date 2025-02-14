@@ -14,6 +14,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
     this.errorMessage = 'something went wrong pull to refresh',
     this.image,
     this.showTryAgain = true,
+    this.physics = const AlwaysScrollableScrollPhysics(),
   });
 
   final VoidCallback onRefresh;
@@ -23,6 +24,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
   final bool showTryAgain;
   final String? image;
 
+  final ScrollPhysics physics;
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
@@ -31,6 +33,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
         await Future.delayed(const Duration(milliseconds: 1500));
       },
       child: ListView(
+        physics: physics,
         shrinkWrap: shrinkWrap,
         children: [
           // adjustHieght(0),

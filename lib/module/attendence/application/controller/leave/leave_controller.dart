@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
@@ -79,6 +78,7 @@ class LeaveController extends GetxController {
 
   // Leave Request Id
   RxString leaveRequestId = ''.obs;
+
   RxList<dynamic> leaveApproveLoading = [].obs;
   RxList<dynamic> leaveDeclineLoading = [].obs;
 
@@ -100,6 +100,7 @@ class LeaveController extends GetxController {
   /// Selected files for leave request attachments
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
 
+  /// Scroll listener for upcoming leaves pagination
   void upcomingLeavesScrollListener() {
     if (upcomingLeavesScrollController.position.pixels ==
         upcomingLeavesScrollController.position.maxScrollExtent) {
@@ -107,6 +108,7 @@ class LeaveController extends GetxController {
     }
   }
 
+  /// Scroll listener for past leaves pagination
   void pastLeavesScrollListener() {
     if (pastLeavesScrollController.position.pixels ==
         pastLeavesScrollController.position.maxScrollExtent) {
@@ -114,7 +116,7 @@ class LeaveController extends GetxController {
     }
   }
 
-  /// **Pick image files under 1MB for attachment**
+  /// **Pick image files under 1MB for leave request attachment**
   void pickFiles() async {
     final result = await FilePickerHelper.pickFilesUnder1MB(FileType.image);
     if (result != null) {
@@ -122,14 +124,17 @@ class LeaveController extends GetxController {
     }
   }
 
+  /// Updates the 'From Date' value for leave requests
   void changeFromDate(String date) {
     fromDate.value = date;
   }
 
+  /// Updates the 'To Date' value for leave requests
   void changeToDate(String date) {
     toDate.value = date;
   }
 
+  /// Submits a new leave request
   Future<void> submitLeaveRequest(
       {required LeaveRequestModel leaveRequestModel,
       required BuildContext context}) async {
@@ -168,6 +173,7 @@ class LeaveController extends GetxController {
     );
   }
 
+  /// Cancels an existing leave request
   Future<void> cancelLeaveRequest(
       {required LeaveCancelModel leaveCancelModel}) async {
     isCancellingLeave.value = true;
@@ -187,6 +193,7 @@ class LeaveController extends GetxController {
     );
   }
 
+  /// Approves or rejects a leave request
   Future<void> leaveApproveOrDecline(
       {required LeaveApproveOrReject leaveApproveOrReject}) async {
     if (leaveApproveOrReject.status == 'approved') {
@@ -285,7 +292,6 @@ class LeaveController extends GetxController {
       return;
     }
     isUpcomingLeavesLoadMore.value = true;
-    upcomingLeavePage = 1;
 
     // **Determine Date Range**
     upcomingDateRange();
@@ -378,7 +384,6 @@ class LeaveController extends GetxController {
       return;
     }
     isPastLeavesLoadMore.value = true;
-    pastLeavePage = 1;
 
     // **Determine Date Range**
     pastDateRange();
@@ -406,6 +411,7 @@ class LeaveController extends GetxController {
     );
   }
 
+  /// Fetches the leave balance/status
   Future<void> getLeaveStatus() async {
     isFetchingLeaveStatus.value = true;
     final result = await leaveService.getLeaveStatus();

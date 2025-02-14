@@ -14,56 +14,59 @@ class AttendenceLeavesAppbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final LeaveController leaveController = Get.find<LeaveController>();
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            GestureDetector(
-              onTap: () {
-                GoRouter.of(context).pop(context);
-              },
-              child: CircleAvatar(
-                backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                child: Icon(
-                  Icons.arrow_back_ios_new,
-                  size: 18.sp,
-                  color: Theme.of(context).colorScheme.onTertiary,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  GoRouter.of(context).pop(context);
+                },
+                child: CircleAvatar(
+                  backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                  child: Icon(
+                    Icons.arrow_back_ios_new,
+                    size: 18.sp,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
                 ),
               ),
-            ),
-            adjustWidth(20.w),
-            Text(
-              'Leaves',
-              style: Theme.of(context).textTheme.displayMedium,
-            )
-          ],
-        ),
-        GestureDetector(
-          onTap: () {
-            leaveController.selectedFiles.clear();
-            leaveController.leaveReasonController.clear();
-            leaveController.fromDate.value = '';
-            leaveController.toDate.value = '';
-            leaveController.leaveTypeError.value = false;
-            leaveController.leaveDateError.value = false;
-            GoRouter.of(context).pushNamed(Routes.attendenceAddNewLeave);
-          },
-          child: Container(
-            width: 45.w,
-            height: 45.h,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: klightgrey),
-              color: Theme.of(context).colorScheme.onTertiary,
-            ),
-            child: const Icon(
-              Iconsax.add,
-              size: 22,
-            ),
+              adjustWidth(20.w),
+              Text(
+                'Leaves',
+                style: Theme.of(context).textTheme.displayMedium,
+              )
+            ],
           ),
-        )
-      ],
+          GestureDetector(
+            onTap: () {
+              leaveController.selectedFiles.clear();
+              leaveController.leaveReasonController.clear();
+              leaveController.fromDate.value = '';
+              leaveController.toDate.value = '';
+              leaveController.leaveTypeError.value = false;
+              leaveController.leaveDateError.value = false;
+              GoRouter.of(context).pushNamed(Routes.attendenceAddNewLeave);
+            },
+            child: Container(
+              width: 45.w,
+              height: 45.h,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: klightgrey),
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+              child: const Icon(
+                Iconsax.add,
+                size: 22,
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 }

@@ -189,7 +189,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                     child: Center(
                       child: Text.rich(
                         TextSpan(
-                          text: 'Already have an account? ',
+                          text: 'Already have an account ? ',
                           style: Theme.of(context)
                               .textTheme
                               .titleMedium
@@ -201,7 +201,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                               style: Theme.of(context)
                                   .textTheme
                                   .titleMedium
-                                  ?.copyWith(color: kneonDark),
+                                  ?.copyWith(color: kneon),
                             ),
                           ],
                         ),

@@ -365,7 +365,7 @@ class _ScreenLoginState extends State<ScreenLogin>
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          'Don\'t have an account? ',
+          'Don\'t have an account ? ',
           style: Theme.of(context)
               .textTheme
               .titleMedium
@@ -379,7 +379,7 @@ class _ScreenLoginState extends State<ScreenLogin>
               FocusScope.of(context).unfocus();
             });
           },
-          child: const Text('Sign Up', style: TextStyle(color: kneonDark)),
+          child: const Text('Sign Up', style: TextStyle(color: kneon)),
         ),
       ],
     );

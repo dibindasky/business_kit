@@ -194,14 +194,20 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.loginPage,
       path: Routes.loginPage,
-      builder: (context, state) => const ScreenLogin(),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+            key: state.pageKey, child: const ScreenLogin());
+      },
     ),
 
     // signup page
     GoRoute(
       name: Routes.signUpPage,
       path: Routes.signUpPage,
-      builder: (context, state) => const ScreenSignUp(),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+            key: state.pageKey, child: const ScreenSignUp());
+      },
     ),
 
     // Otp page
@@ -218,7 +224,10 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.moduleSelector,
       path: Routes.moduleSelector,
-      builder: (context, state) => ScreenModuleSelector(),
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+            key: state.pageKey, child: ScreenModuleSelector());
+      },
     ),
 
     // slidable photo gallary
@@ -550,11 +559,14 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.cardSocialMediaCreateUpdate,
       path: Routes.cardSocialMediaCreateUpdate,
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final extra = state.extra as Map<String, dynamic>;
         if (!extra.containsKey('fromBusiness')) return _errorScreen();
-        return BizCardSocialMediaCreateUpdateScreen(
-            fromBusiness: extra['fromBusiness'] as bool);
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: BizCardSocialMediaCreateUpdateScreen(
+              fromBusiness: extra['fromBusiness'] as bool),
+        );
       },
     ),
 
