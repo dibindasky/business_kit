@@ -7,11 +7,10 @@ import 'package:iconsax/iconsax.dart';
 
 class ScrollToTopButton extends StatefulWidget {
   final ScrollController scrollController;
-
-  const ScrollToTopButton({
-    Key? key,
-    required this.scrollController,
-  }) : super(key: key);
+  final bool fromAttendence;
+  const ScrollToTopButton(
+      {Key? key, required this.scrollController, this.fromAttendence = false})
+      : super(key: key);
 
   @override
   _ScrollToTopButtonState createState() => _ScrollToTopButtonState();
@@ -56,7 +55,8 @@ class _ScrollToTopButtonState extends State<ScrollToTopButton> {
   Widget build(BuildContext context) {
     return _isVisible
         ? Padding(
-            padding: const EdgeInsets.only(bottom: 65, right: 10),
+            padding: EdgeInsets.only(
+                bottom: widget.fromAttendence ? 20 : 65, right: 10),
             child: FadeInUp(
               animate: true,
               child: GestureDetector(

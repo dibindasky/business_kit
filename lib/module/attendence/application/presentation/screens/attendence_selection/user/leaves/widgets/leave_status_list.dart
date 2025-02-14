@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,35 +17,51 @@ class LeaveStatusList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       if (leaveController.isFetchingLeaveStatus.value) {
-        return ShimmerLoader(
-          itemCount: 3,
-          height: 80.h,
-          width: double.infinity,
-          seprator: kHeight10,
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          child: ShimmerLoader(
+            itemCount: 3,
+            height: 80.h,
+            width: double.infinity,
+            seprator: kHeight10,
+          ),
+        );
+      } else if (leaveController.leaveTypes.isEmpty) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: ErrorRefreshIndicator(
+              onRefresh: () {
+                leaveController.getLeaveStatus();
+              },
+              errorMessage: "No Leave Status found.",
+              image: emptyNodata2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+            ),
+          ),
+        );
+      } else {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          child: ListView.separated(
+            separatorBuilder: (context, index) => kHeight5,
+            shrinkWrap: true,
+            // physics: const NeverScrollableScrollPhysics(),
+            itemCount: leaveController.leaveTypes.length,
+            itemBuilder: (context, index) {
+              var leaveBalance = leaveController
+                  .leaveStatus[leaveController.leaveTypes[index]];
+
+              return _buildLeaveCard(
+                  leaveController.leaveTypes[index],
+                  leaveBalance?.taken ?? 0,
+                  leaveBalance?.available ?? 0,
+                  context);
+            },
+          ),
         );
       }
-
-      // final leaveStats = leaveController.leaveStatus;
-
-      return SizedBox(
-        height: 320.h,
-        child: ListView.separated(
-          separatorBuilder: (context, index) => kHeight5,
-          shrinkWrap: true,
-          // physics: const NeverScrollableScrollPhysics(),
-          itemCount: leaveController.leaveTypes.length,
-          itemBuilder: (context, index) {
-            var leaveBalance =
-                leaveController.leaveStatus[leaveController.leaveTypes[index]];
-
-            return _buildLeaveCard(
-                leaveController.leaveTypes[index],
-                leaveBalance?.taken ?? 0,
-                leaveBalance?.available ?? 0,
-                context);
-          },
-        ),
-      );
     });
   }
 

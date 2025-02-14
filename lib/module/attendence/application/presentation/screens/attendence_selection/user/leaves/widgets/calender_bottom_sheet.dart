@@ -118,6 +118,7 @@ class CalendarBottomSheet extends StatelessWidget {
                       leaveController.changeToDate("");
                       leaveController.leaveDateError.value = false;
                     } else if (args.value is PickerDateRange) {
+                      PickerDateRange range = args.value;
                       leaveController.changeFromDate(
                           DateTimeFormater.dateTimeFormat(
                               args.value.startDate ?? DateTime.now()));
@@ -126,6 +127,7 @@ class CalendarBottomSheet extends StatelessWidget {
                               args.value.startDate ??
                               DateTime.now()));
                       leaveController.leaveDateError.value = false;
+                      leaveController.selectedRange.value = range;
                     }
                   },
                   initialDisplayDate: DateTime.now(),

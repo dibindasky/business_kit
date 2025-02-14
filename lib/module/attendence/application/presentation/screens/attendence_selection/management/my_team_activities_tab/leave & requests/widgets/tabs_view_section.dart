@@ -30,7 +30,7 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 5),
                 child: ShimmerLoader(
                   itemCount: 5,
-                  height: 140.h,
+                  height: 120.h,
                   width: double.infinity,
                   seprator: kHeight5,
                 ),
@@ -64,7 +64,7 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 5),
                         child: ShimmerLoader(
                           itemCount: 1,
-                          height: 140.h,
+                          height: 120.h,
                           width: double.infinity,
                         ),
                       );
@@ -128,7 +128,7 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 5),
                 child: ShimmerLoader(
                   itemCount: 5,
-                  height: 140.h,
+                  height: 120.h,
                   width: double.infinity,
                   seprator: kHeight5,
                 ),
@@ -162,7 +162,7 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 5),
                         child: ShimmerLoader(
                           itemCount: 1,
-                          height: 140.h,
+                          height: 120.h,
                           width: double.infinity,
                           seprator: kHeight5,
                         ),
