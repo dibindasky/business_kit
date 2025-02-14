@@ -183,7 +183,7 @@ class _ScreenLoginState extends State<ScreenLogin>
                                               color: kneonShade),
                                           child: Center(
                                               child: Text(
-                                            'Send otp',
+                                            'Send OTP',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .titleMedium,

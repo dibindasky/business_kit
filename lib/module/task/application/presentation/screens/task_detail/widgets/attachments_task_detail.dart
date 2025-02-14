@@ -39,14 +39,14 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                     GoRouter.of(context).pushNamed(Routes.taskAttachmetnsList);
                   },
                   child: Text(
-                    'Attachments ',
+                    'Attachments',
                     style: Theme.of(context)
                         .textTheme
                         .displaySmall
                         ?.copyWith(fontSize: 14),
                   ),
                 ),
-
+                
                 const Spacer(),
                 Obx(() => controller.selectedAttachment.value
                     ? GestureDetector(
@@ -117,16 +117,11 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                       children: [
                         Expanded(
                           child: ListView.builder(
-                            itemCount: displayAttachments.length +
-                                (listAttachment.length > maxAttachmentsToShow
-                                    ? 1
-                                    : 0),
+                            itemCount: displayAttachments.length+1,
                             scrollDirection: Axis.horizontal,
                             itemBuilder: (context, index) {
                               // If it's the last item and there are more attachments, show View More
-                              if (index == displayAttachments.length &&
-                                  listAttachment.length >
-                                      maxAttachmentsToShow) {
+                              if (index >= displayAttachments.length) {
                                 return Column(
                                   children: [
                                     GestureDetector(

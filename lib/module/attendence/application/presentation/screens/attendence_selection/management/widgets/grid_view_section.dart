@@ -51,7 +51,6 @@ class GridViewSection extends StatelessWidget {
       },
       () {
         GoRouter.of(context).pushNamed(Routes.attendencePeltAndPell);
-        pellAndPeltController.fetchPendingPellAndPelReq('pending');
       },
     ];
     return Expanded(

@@ -12,6 +12,7 @@ import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/bran
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/debouncer/debouncer.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
@@ -348,7 +349,7 @@ showBranchDialoge(context, String? id, int? index) {
           child: ColoredBox(
             color: kblack,
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20), 
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -357,6 +358,7 @@ showBranchDialoge(context, String? id, int? index) {
                         '${id != null ? 'Update' : 'Enter'} Branch Office Details'),
                     kHeight10,
                     CustomTextFormField(
+                        inputFormatters: [AlphabeticInputFormatter()], 
                         labelText: 'Branch Name',
                         textCapitalization: TextCapitalization.words,
                         controller:
