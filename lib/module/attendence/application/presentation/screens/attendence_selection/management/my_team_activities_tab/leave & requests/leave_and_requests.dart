@@ -3,7 +3,6 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/widgets/search_bar.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/widgets/tabs_section.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/widgets/tabs_view_section.dart';
-import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model/leaves_filter_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -21,25 +20,22 @@ class AttendenceMSLeaveAndRequestsScreen extends StatefulWidget {
 class _AttendenceMSLeaveAndRequestsScreenState
     extends State<AttendenceMSLeaveAndRequestsScreen>
     with TickerProviderStateMixin {
+  final LeaveController leaveController = Get.find<LeaveController>();
+  @override
+  void initState() {
+    leaveController.upcomingOrPast.value = true;
+    leaveController.managementSide.value = true;
+    leaveController.getUpcomingLeaveRequests();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final LeaveController leaveController = Get.find<LeaveController>();
     TabController tabController = TabController(
       length: 2,
       vsync: this,
     );
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      leaveController.upcomingOrPast.value = true;
-      leaveController.managementSide.value = true;
-      leaveController.getUpcomingLeaveRequests(
-        leavesFilter: LeavesFilterModel(
-          viewAll: true,
-          filterBy: 'pending',
-          fromDate: leaveController.filterFromDate.value,
-          toDate: leaveController.filterToDate.value,
-        ),
-      );
-    });
+
     return Scaffold(
       body: SafeArea(
         child: Padding(

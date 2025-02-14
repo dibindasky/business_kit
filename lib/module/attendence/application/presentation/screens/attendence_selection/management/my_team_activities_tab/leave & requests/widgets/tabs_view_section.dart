@@ -38,20 +38,9 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
             } else if (leaveController.upcomingLeveRequests.isEmpty) {
               return ErrorRefreshIndicator(
                 onRefresh: () {
-                  DateTime today = DateTime.now();
                   // Upcoming leaves
                   leaveController.upcomingOrPast.value = true;
-                  leaveController.filterFromDate.value =
-                      "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
-                  leaveController.filterToDate.value = "${today.year}-12-31";
-                  leaveController.getUpcomingLeaveRequests(
-                    leavesFilter: LeavesFilterModel(
-                      viewAll: true,
-                      filterBy: 'pending',
-                      fromDate: leaveController.filterFromDate.value,
-                      toDate: leaveController.filterToDate.value,
-                    ),
-                  );
+                  leaveController.getUpcomingLeaveRequests();
                 },
                 errorMessage: 'No Upcoming Leave Requests',
                 image: emptyNodata2,
@@ -60,24 +49,26 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
             } else {
               return RefreshIndicator(
                 onRefresh: () async {
-                  DateTime today = DateTime.now();
                   // Upcoming leaves
                   leaveController.upcomingOrPast.value = true;
-                  leaveController.filterFromDate.value =
-                      "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
-                  leaveController.filterToDate.value = "${today.year}-12-31";
-                  leaveController.getUpcomingLeaveRequests(
-                    leavesFilter: LeavesFilterModel(
-                      viewAll: true,
-                      filterBy: 'pending',
-                      fromDate: leaveController.filterFromDate.value,
-                      toDate: leaveController.filterToDate.value,
-                    ),
-                  );
+                  leaveController.getUpcomingLeaveRequests();
                 },
                 child: ListView.builder(
-                  itemCount: leaveController.upcomingLeveRequests.length,
+                  controller: leaveController.upcomingLeavesScrollController,
+                  itemCount: leaveController.upcomingLeveRequests.length +
+                      (leaveController.isUpcomingLeavesLoadMore.value ? 1 : 0),
                   itemBuilder: (context, index) {
+                    if (index == leaveController.upcomingLeveRequests.length &&
+                        leaveController.isUpcomingLeavesLoadMore.value) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        child: ShimmerLoader(
+                          itemCount: 1,
+                          height: 140.h,
+                          width: double.infinity,
+                        ),
+                      );
+                    }
                     final upcomingLeaveReq =
                         leaveController.upcomingLeveRequests[index];
                     // Handle null cases for dates
@@ -111,6 +102,7 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                           DateTimeFormater.formatDateOnly(fromDateStr);
                       appliedDays = 1;
                     }
+
                     return FadeInLeft(
                       animate: true,
                       child: UpcomingLeavesCard(
@@ -144,22 +136,9 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
             } else if (leaveController.pastLeaveRequests.isEmpty) {
               return ErrorRefreshIndicator(
                 onRefresh: () {
-                  DateTime today = DateTime.now();
-                  DateTime yesterday = today.subtract(const Duration(days: 1));
-
                   // Past leaves
                   leaveController.upcomingOrPast.value = false;
-                  leaveController.filterFromDate.value = "${today.year}-01-01";
-                  leaveController.filterToDate.value =
-                      "${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}";
-                  leaveController.getPastLeaveRequests(
-                    leavesFilter: LeavesFilterModel(
-                      viewAll: true,
-                      filterBy: 'pending',
-                      fromDate: leaveController.filterFromDate.value,
-                      toDate: leaveController.filterToDate.value,
-                    ),
-                  );
+                  leaveController.getPastLeaveRequests();
                 },
                 errorMessage: 'No Past Leave Requests',
                 image: emptyNodata2,
@@ -168,26 +147,27 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
             } else {
               return RefreshIndicator(
                 onRefresh: () async {
-                  DateTime today = DateTime.now();
-                  DateTime yesterday = today.subtract(const Duration(days: 1));
-
                   // Past leaves
                   leaveController.upcomingOrPast.value = false;
-                  leaveController.filterFromDate.value = "${today.year}-01-01";
-                  leaveController.filterToDate.value =
-                      "${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}";
-                  leaveController.getPastLeaveRequests(
-                    leavesFilter: LeavesFilterModel(
-                      viewAll: true,
-                      filterBy: 'pending',
-                      fromDate: leaveController.filterFromDate.value,
-                      toDate: leaveController.filterToDate.value,
-                    ),
-                  );
+                  leaveController.getPastLeaveRequests();
                 },
                 child: ListView.builder(
-                  itemCount: leaveController.pastLeaveRequests.length,
+                  controller: leaveController.pastLeavesScrollController,
+                  itemCount: leaveController.pastLeaveRequests.length +
+                      (leaveController.isPastLeavesLoadMore.value ? 1 : 0),
                   itemBuilder: (context, inx) {
+                    if (inx == leaveController.pastLeaveRequests.length &&
+                        leaveController.isPastLeavesLoadMore.value) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        child: ShimmerLoader(
+                          itemCount: 1,
+                          height: 140.h,
+                          width: double.infinity,
+                          seprator: kHeight5,
+                        ),
+                      );
+                    }
                     final pastLeaveReq = leaveController.pastLeaveRequests[inx];
                     // Handle null cases for dates
                     String fromDateStr = pastLeaveReq.fromDate ?? '';
