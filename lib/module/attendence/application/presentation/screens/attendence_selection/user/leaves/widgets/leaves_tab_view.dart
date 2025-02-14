@@ -30,19 +30,9 @@ class LeavesTabView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: RefreshIndicator(
               onRefresh: () async {
-                DateTime today = DateTime.now();
                 // Upcoming leaves
                 leaveController.upcomingOrPast.value = true;
-
-                leaveController.filterFromDate.value =
-                    "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
-                leaveController.filterToDate.value = "${today.year}-12-31";
-                leaveController.getUpcomingLeaveRequests(
-                  leavesFilter: LeavesFilterModel(
-                    fromDate: leaveController.filterFromDate.value,
-                    toDate: leaveController.filterToDate.value,
-                  ),
-                );
+                leaveController.getUpcomingLeaveRequests();
               },
               child: Obx(
                 () {
@@ -59,20 +49,9 @@ class LeavesTabView extends StatelessWidget {
                   } else if (leaveController.upcomingLeves.isEmpty) {
                     return ErrorRefreshIndicator(
                       onRefresh: () {
-                        DateTime today = DateTime.now();
                         // Upcoming leaves
                         leaveController.upcomingOrPast.value = true;
-
-                        leaveController.filterFromDate.value =
-                            "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
-                        leaveController.filterToDate.value =
-                            "${today.year}-12-31";
-                        leaveController.getUpcomingLeaveRequests(
-                          leavesFilter: LeavesFilterModel(
-                            fromDate: leaveController.filterFromDate.value,
-                            toDate: leaveController.filterToDate.value,
-                          ),
-                        );
+                        leaveController.getUpcomingLeaveRequests();
                       },
                       errorMessage: 'No Upcoming Leaves',
                       image: emptyNodata2,
@@ -80,10 +59,27 @@ class LeavesTabView extends StatelessWidget {
                     );
                   } else {
                     return ListView.separated(
-                        // controller: leaveController.leavesScrollController,
+                        controller:
+                            leaveController.upcomingLeavesScrollController,
                         separatorBuilder: (context, index) => kHeight5,
-                        itemCount: leaveController.upcomingLeves.length,
+                        itemCount: leaveController.upcomingLeves.length +
+                            (leaveController.isUpcomingLeavesLoadMore.value
+                                ? 1
+                                : 0),
                         itemBuilder: (context, index) {
+                          if (index == leaveController.upcomingLeves.length &&
+                              leaveController.isUpcomingLeavesLoadMore.value) {
+                            return Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10),
+                              child: ShimmerLoader(
+                                itemCount: 1,
+                                height: 90.h,
+                                width: double.infinity,
+                                seprator: kHeight5,
+                              ),
+                            );
+                          }
                           final upcomingLeave =
                               leaveController.upcomingLeves[index];
 
@@ -225,20 +221,9 @@ class LeavesTabView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: RefreshIndicator(
               onRefresh: () async {
-                DateTime today = DateTime.now();
-                DateTime yesterday = today.subtract(const Duration(days: 1));
-
                 // Past leaves
                 leaveController.upcomingOrPast.value = false;
-                leaveController.filterFromDate.value = "${today.year}-01-01";
-                leaveController.filterToDate.value =
-                    "${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}";
-                leaveController.getPastLeaveRequests(
-                  leavesFilter: LeavesFilterModel(
-                    fromDate: leaveController.filterFromDate.value,
-                    toDate: leaveController.filterToDate.value,
-                  ),
-                );
+                leaveController.getPastLeaveRequests();
               },
               child: Obx(
                 () {
@@ -255,22 +240,9 @@ class LeavesTabView extends StatelessWidget {
                   } else if (leaveController.pastLeaves.isEmpty) {
                     return ErrorRefreshIndicator(
                       onRefresh: () {
-                        DateTime today = DateTime.now();
-                        DateTime yesterday =
-                            today.subtract(const Duration(days: 1));
-
                         // Past leaves
                         leaveController.upcomingOrPast.value = false;
-                        leaveController.filterFromDate.value =
-                            "${today.year}-01-01";
-                        leaveController.filterToDate.value =
-                            "${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}";
-                        leaveController.getPastLeaveRequests(
-                          leavesFilter: LeavesFilterModel(
-                            fromDate: leaveController.filterFromDate.value,
-                            toDate: leaveController.filterToDate.value,
-                          ),
-                        );
+                        leaveController.getPastLeaveRequests();
                       },
                       errorMessage: 'No Past Leaves',
                       image: emptyNodata2,
@@ -278,9 +250,23 @@ class LeavesTabView extends StatelessWidget {
                     );
                   } else {
                     return ListView.separated(
+                      controller: leaveController.pastLeavesScrollController,
                       separatorBuilder: (context, index) => kHeight5,
-                      itemCount: leaveController.pastLeaves.length,
+                      itemCount: leaveController.pastLeaves.length +
+                          (leaveController.isPastLeavesLoadMore.value ? 1 : 0),
                       itemBuilder: (context, index) {
+                        if (index == leaveController.pastLeaves.length &&
+                            leaveController.isPastLeavesLoadMore.value) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: ShimmerLoader(
+                              itemCount: 1,
+                              height: 90.h,
+                              width: double.infinity,
+                              seprator: kHeight5,
+                            ),
+                          );
+                        }
                         final pastLeave = leaveController.pastLeaves[index];
                         // Handle null cases for dates
                         String fromDateStr = pastLeave.fromDate ?? '';

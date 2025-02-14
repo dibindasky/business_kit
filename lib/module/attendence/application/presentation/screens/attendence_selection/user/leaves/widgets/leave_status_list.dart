@@ -26,18 +26,24 @@ class LeaveStatusList extends StatelessWidget {
 
       // final leaveStats = leaveController.leaveStatus;
 
-      return ListView.separated(
-        separatorBuilder: (context, index) => kHeight10,
-        shrinkWrap: true,
-        // physics: const NeverScrollableScrollPhysics(),
-        itemCount: leaveController.leaveTypes.length,
-        itemBuilder: (context, index) {
-          var leaveBalance =
-              leaveController.leaveStatus[leaveController.leaveTypes[index]];
+      return SizedBox(
+        height: 320.h,
+        child: ListView.separated(
+          separatorBuilder: (context, index) => kHeight5,
+          shrinkWrap: true,
+          // physics: const NeverScrollableScrollPhysics(),
+          itemCount: leaveController.leaveTypes.length,
+          itemBuilder: (context, index) {
+            var leaveBalance =
+                leaveController.leaveStatus[leaveController.leaveTypes[index]];
 
-          return _buildLeaveCard(leaveController.leaveTypes[index],
-              leaveBalance?.taken ?? 0, leaveBalance?.available ?? 0, context);
-        },
+            return _buildLeaveCard(
+                leaveController.leaveTypes[index],
+                leaveBalance?.taken ?? 0,
+                leaveBalance?.available ?? 0,
+                context);
+          },
+        ),
       );
     });
   }
@@ -47,7 +53,7 @@ class LeaveStatusList extends StatelessWidget {
     final total = taken + available;
     final progress = total > 0 ? taken / total : 0.0;
 
-    return FadeInLeft(
+    return FadeInUp(
       animate: true,
       child: Card(
         child: Container(

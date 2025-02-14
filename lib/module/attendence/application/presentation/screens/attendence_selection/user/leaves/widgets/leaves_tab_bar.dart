@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
-import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model/leaves_filter_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
@@ -46,34 +45,14 @@ class LeavesTabBar extends StatelessWidget {
                 .bodySmall
                 ?.copyWith(fontSize: 13.sp),
             onTap: (index) {
-              DateTime today = DateTime.now();
-              DateTime yesterday = today.subtract(const Duration(days: 1));
-
               if (index == 1) {
                 // Past leaves
                 leaveController.upcomingOrPast.value = false;
-                leaveController.filterFromDate.value = "${today.year}-01-01";
-                leaveController.filterToDate.value =
-                    "${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}";
-                leaveController.getPastLeaveRequests(
-                  leavesFilter: LeavesFilterModel(
-                    fromDate: leaveController.filterFromDate.value,
-                    toDate: leaveController.filterToDate.value,
-                  ),
-                );
+                leaveController.getPastLeaveRequests();
               } else if (index == 0) {
                 // Upcoming leaves
                 leaveController.upcomingOrPast.value = true;
-
-                leaveController.filterFromDate.value =
-                    "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
-                leaveController.filterToDate.value = "${today.year}-12-31";
-                leaveController.getUpcomingLeaveRequests(
-                  leavesFilter: LeavesFilterModel(
-                    fromDate: leaveController.filterFromDate.value,
-                    toDate: leaveController.filterToDate.value,
-                  ),
-                );
+                leaveController.getUpcomingLeaveRequests();
               }
             },
             unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,

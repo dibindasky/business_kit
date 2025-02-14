@@ -27,12 +27,14 @@ import '../../../domain/repository/service/leave_repo.dart';
 class LeaveController extends GetxController {
   final LeaveRepo leaveService = LeaveService();
 
-  final ScrollController leavesScrollController = ScrollController();
+  final ScrollController upcomingLeavesScrollController = ScrollController();
+  final ScrollController pastLeavesScrollController = ScrollController();
 
   @override
   void onInit() {
     getLeaveStatus();
-    // leavesScrollController.addListener(leaveRequestsScrollListener);
+    upcomingLeavesScrollController.addListener(upcomingLeavesScrollListener);
+    pastLeavesScrollController.addListener(pastLeavesScrollListener);
     super.onInit();
   }
 
@@ -43,11 +45,12 @@ class LeaveController extends GetxController {
   RxBool isFetchingUpcomingLeaves = false.obs;
   RxBool isApprove = false.obs;
   RxBool isReject = false.obs;
-  RxBool isLeaveRequestsLoadMore = false.obs;
+  RxBool isUpcomingLeavesLoadMore = false.obs;
+  RxBool isPastLeavesLoadMore = false.obs;
   RxBool isFetchingLeaveStatus = false.obs;
 
 // Pagination controls
-  int upcomingLeavePage = 1, pageSize = 10;
+  int upcomingLeavePage = 1, pageSize = 5;
   int pastLeavePage = 1;
 
   final RxBool upcomingOrPast = true.obs;
@@ -68,6 +71,11 @@ class LeaveController extends GetxController {
   /// From and To dates for leave requests
   RxString filterFromDate = "".obs;
   RxString filterToDate = "".obs;
+
+  RxString filterType = "pending".obs;
+  final RxBool viewAll = true.obs;
+
+  LeavesFilterModel leavesFilterModel = LeavesFilterModel();
 
   // Leave Request Id
   RxString leaveRequestId = ''.obs;
@@ -92,10 +100,17 @@ class LeaveController extends GetxController {
   /// Selected files for leave request attachments
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
 
-  void leaveRequestsScrollListener() {
-    if (leavesScrollController.position.pixels ==
-        leavesScrollController.position.maxScrollExtent) {
-      getLeaveRequestsLoadMore();
+  void upcomingLeavesScrollListener() {
+    if (upcomingLeavesScrollController.position.pixels ==
+        upcomingLeavesScrollController.position.maxScrollExtent) {
+      fetchMoreUpcomingLeaveRequests();
+    }
+  }
+
+  void pastLeavesScrollListener() {
+    if (pastLeavesScrollController.position.pixels ==
+        pastLeavesScrollController.position.maxScrollExtent) {
+      fetchMorePastLeaveRequests();
     }
   }
 
@@ -120,10 +135,13 @@ class LeaveController extends GetxController {
       required BuildContext context}) async {
     isSubmittingLeaveRequest.value = true;
 
-    // Convert selected files to Base64 encoding
-    leaveRequestModel.attachements = selectedFiles
-        .map((file) => base64Encode(File(file.path ?? '').readAsBytesSync()))
-        .toList();
+    // Convert selected files to Base64 encoding or pass an empty list if none
+    leaveRequestModel.attachements = selectedFiles.isNotEmpty
+        ? selectedFiles
+            .map(
+                (file) => base64Encode(File(file.path ?? '').readAsBytesSync()))
+            .toList()
+        : [];
 
     if (isDateRangeEnabled.value) {
       leaveRequestModel.fromDate = fromDate.value;
@@ -200,16 +218,7 @@ class LeaveController extends GetxController {
     );
   }
 
-  /// **Fetch leave requests with dynamic date range**
-  Future<void> getUpcomingLeaveRequests({
-    required LeavesFilterModel leavesFilter,
-  }) async {
-    isFetchingUpcomingLeaves.value = true;
-    upcomingLeavePage = 1;
-    upcomingLeves.value = [];
-    pastLeaves.value = [];
-
-    // **Determine Date Range**
+  void upcomingDateRange() {
     DateTime today = DateTime.now();
     String formattedToday =
         "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
@@ -219,9 +228,37 @@ class LeaveController extends GetxController {
       filterFromDate.value = formattedToday;
       filterToDate.value = "${today.year}-12-31";
     }
+  }
+
+  Future<void> getUpcomingLeaveRequests() async {
+    isFetchingUpcomingLeaves.value = true;
+    upcomingLeavePage = 1;
+
+    if (managementSide.value) {
+      upcomingLeveRequests.value = [];
+    } else {
+      upcomingLeves.value = [];
+    }
+
+    // **Determine Date Range**
+    upcomingDateRange();
+
+    if (!managementSide.value) {
+      leavesFilterModel = LeavesFilterModel(
+        fromDate: filterFromDate.value,
+        toDate: filterToDate.value,
+      );
+    } else {
+      leavesFilterModel = LeavesFilterModel(
+        viewAll: viewAll.value,
+        filterBy: filterType.value,
+        fromDate: filterFromDate.value,
+        toDate: filterToDate.value,
+      );
+    }
 
     final result = await leaveService.getLeaveRequests(
-      leavesFilter: leavesFilter,
+      leavesFilter: leavesFilterModel,
       paginationQuery: PaginationQuery(
         page: upcomingLeavePage,
         pageSize: pageSize,
@@ -236,24 +273,47 @@ class LeaveController extends GetxController {
         isFetchingUpcomingLeaves.value = false;
         if (!managementSide.value) {
           upcomingLeves.assignAll(success.requests ?? <Request>[]);
-          log('upcomingLeves :${upcomingLeves.length} ');
         } else {
           upcomingLeveRequests.assignAll(success.requests ?? <Request>[]);
-          log('upcomingLeveRequests :${upcomingLeves.length} ');
         }
       },
     );
   }
 
-  Future<void> getPastLeaveRequests({
-    required LeavesFilterModel leavesFilter,
-  }) async {
-    isFetchingPastLeaves.value = true;
+  Future<void> fetchMoreUpcomingLeaveRequests() async {
+    if (isUpcomingLeavesLoadMore.value == true) {
+      return;
+    }
+    isUpcomingLeavesLoadMore.value = true;
     upcomingLeavePage = 1;
-    upcomingLeves.value = [];
-    pastLeaves.value = [];
 
     // **Determine Date Range**
+    upcomingDateRange();
+
+    final result = await leaveService.getLeaveRequests(
+      leavesFilter: leavesFilterModel,
+      paginationQuery: PaginationQuery(
+        page: ++upcomingLeavePage,
+        pageSize: pageSize,
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        isUpcomingLeavesLoadMore.value = false;
+      },
+      (success) {
+        isUpcomingLeavesLoadMore.value = false;
+        if (!managementSide.value) {
+          upcomingLeves.addAll(success.requests ?? <Request>[]);
+        } else {
+          upcomingLeveRequests.addAll(success.requests ?? <Request>[]);
+        }
+      },
+    );
+  }
+
+  void pastDateRange() {
     DateTime today = DateTime.now();
 
     if (!upcomingOrPast.value) {
@@ -263,11 +323,37 @@ class LeaveController extends GetxController {
       filterToDate.value =
           "${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}";
     }
+  }
+
+  Future<void> getPastLeaveRequests() async {
+    isFetchingPastLeaves.value = true;
+    pastLeavePage = 1;
+    if (!managementSide.value) {
+      pastLeaves.value = [];
+    } else {
+      pastLeaveRequests.value = [];
+    }
+    // **Determine Date Range**
+    pastDateRange();
+
+    if (!managementSide.value) {
+      leavesFilterModel = LeavesFilterModel(
+        fromDate: filterFromDate.value,
+        toDate: filterToDate.value,
+      );
+    } else {
+      leavesFilterModel = LeavesFilterModel(
+        fromDate: filterFromDate.value,
+        toDate: filterToDate.value,
+        viewAll: viewAll.value,
+        filterBy: filterType.value,
+      );
+    }
 
     final result = await leaveService.getLeaveRequests(
-      leavesFilter: leavesFilter,
+      leavesFilter: leavesFilterModel,
       paginationQuery: PaginationQuery(
-        page: upcomingLeavePage,
+        page: pastLeavePage,
         pageSize: pageSize,
       ),
     );
@@ -280,37 +366,44 @@ class LeaveController extends GetxController {
         isFetchingPastLeaves.value = false;
         if (!managementSide.value) {
           pastLeaves.assignAll(success.requests ?? <Request>[]);
-          log('pastLeaves :${pastLeaves.length} ');
         } else {
           pastLeaveRequests.assignAll(success.requests ?? <Request>[]);
-          log('pastLeaveRequests :${pastLeaveRequests.length} ');
         }
       },
     );
   }
 
-  Future<void> getLeaveRequestsLoadMore(
-      {LeavesFilterModel? leavesFilter}) async {
-    // if (isLeaveRequestsLoadMore.value = true) {
-    //   return;
-    // }
-    // isLeaveRequestsLoadMore.value = true;
+  Future<void> fetchMorePastLeaveRequests() async {
+    if (isPastLeavesLoadMore.value = true) {
+      return;
+    }
+    isPastLeavesLoadMore.value = true;
+    pastLeavePage = 1;
 
-    // final result = await leaveService.getLeaveRequests(
-    //     leavesFilter: leavesFilter ?? LeavesFilterModel(),
-    //     paginationQuery: PaginationQuery(
-    //         page: upcomingOrPast.value ? ++upcomingLeavePage : ++pastLeavePage,
-    //         pageSize: pageSize));
+    // **Determine Date Range**
+    pastDateRange();
 
-    // result.fold(
-    //   (failure) {
-    //     isLeaveRequestsLoadMore.value = false;
-    //   },
-    //   (success) {
-    //     upcomingLeves.addAll(success.requests ?? <Request>[]);
-    //     isLeaveRequestsLoadMore.value = false;
-    //   },
-    // );
+    final result = await leaveService.getLeaveRequests(
+      leavesFilter: leavesFilterModel,
+      paginationQuery: PaginationQuery(
+        page: ++pastLeavePage,
+        pageSize: pageSize,
+      ),
+    );
+
+    result.fold(
+      (failure) {
+        isPastLeavesLoadMore.value = false;
+      },
+      (success) {
+        isPastLeavesLoadMore.value = false;
+        if (!managementSide.value) {
+          pastLeaves.addAll(success.requests ?? <Request>[]);
+        } else {
+          pastLeaveRequests.addAll(success.requests ?? <Request>[]);
+        }
+      },
+    );
   }
 
   Future<void> getLeaveStatus() async {
