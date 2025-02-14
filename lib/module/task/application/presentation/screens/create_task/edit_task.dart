@@ -160,6 +160,7 @@ class ScreenEditTask extends StatelessWidget {
                                 onTap: () {
                                   createTaskController.searchParticipants();
                                   createTaskController.searchController.clear();
+                                  createTaskController.recentlySearched();
                                   showModalBottomSheet(
                                     constraints: BoxConstraints(
                                         maxHeight: khieght * 0.8),
