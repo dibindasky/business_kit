@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
+import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/voice_preview_container.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/attachments_chat_dialog.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -29,22 +30,19 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
   Widget build(BuildContext context) {
     final controller = Get.find<ChatController>();
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 500),
-            height: 50.h + maxLines * 10.h,
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              // color: klightDarkGrey,
-              border: Border(
-                top: BorderSide(color: kGrayLight, width: 1),
-              ),
-            ),
-            child: Row(
-              children: [
+        duration: const Duration(milliseconds: 500),
+        height: 50.h + maxLines * 10.h,
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          // color: klightDarkGrey,
+          border: Border(
+            top: BorderSide(color: kGrayLight, width: 1),
+          ),
+        ),
+        child: Obx(() {
+          return Row(
+            children: [
+              if (!controller.isRecording.value)
                 IconButton(
                   onPressed: () {
                     showDialog(
@@ -53,6 +51,7 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                   },
                   icon: const Icon(Icons.add, color: kneon),
                 ),
+              if (!controller.isRecording.value)
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 10.h),
@@ -63,8 +62,8 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                           Timer(const Duration(milliseconds: 200), () {
                             if (controller.loadedImages.isEmpty) {
                               controller.chatScrollController.animateTo(
-                                controller
-                                    .chatScrollController.position.minScrollExtent,
+                                controller.chatScrollController.position
+                                    .minScrollExtent,
                                 duration: const Duration(milliseconds: 300),
                                 curve: Curves.ease,
                               );
@@ -81,8 +80,8 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                         decoration: InputDecoration(
                           focusColor: knill,
                           focusedBorder: InputBorder.none,
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 10.w, vertical: 0),
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 10.w, vertical: 0),
                           hintText: 'Send message ...',
                           hintStyle: Theme.of(context).textTheme.displaySmall,
                           filled: true,
@@ -94,87 +93,91 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                     ),
                   ),
                 ),
-                Obx(
-                  () => controller.loadedImages.isNotEmpty ||
-                          controller.controller.text != ''
-                      ? IconButton(
-                          onPressed: () {
-                            controller.loadedImages.isNotEmpty
-                                // send image if image is selected
-                                ? controller.sendImageBase64()
-                                // send text message
-                                : controller.sendTextMessage();
-                            setState(() {
-                              maxLines = 1;
-                            });
-                          },
-                          icon: const Icon(
-                            Icons.send,
-                            color: kneon,
-                          ),
-                        )
-                      : Row(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                controller.getImageBase64(camera: true);
-                              },
-                              child: const Padding(
-                                padding: EdgeInsets.only(left: 5),
+              if (controller.isRecording.value)
+                const Expanded(child: VoicePreviewChat()),
+              Obx(
+                () => controller.loadedImages.isNotEmpty ||
+                        controller.controller.text != ''
+                    ? IconButton(
+                        onPressed: () {
+                          controller.loadedImages.isNotEmpty
+                              // send image if image is selected
+                              ? controller.sendImageBase64()
+                              // send text message
+                              : controller.sendTextMessage();
+                          setState(() {
+                            maxLines = 1;
+                          });
+                        },
+                        icon: const Icon(
+                          Icons.send,
+                          color: kneon,
+                        ),
+                      )
+                    : Row(
+                        children: [
+                          Obx(() => controller.isRecording.value
+                              ? kempty
+                              : GestureDetector(
+                                  onTap: () {
+                                    controller.getImageBase64(camera: true);
+                                  },
+                                  child: const Padding(
+                                    padding: EdgeInsets.only(left: 5),
+                                    child: CircleAvatar(
+                                      radius: 18,
+                                      child: Icon(
+                                        Icons.camera_alt_outlined,
+                                        size: 19,
+                                      ),
+                                    ),
+                                  ),
+                                )),
+                          Obx(() {
+                            return GestureDetector(
+                              onTap: controller.micTap,
+                              onLongPress: controller.micTap,
+                              onLongPressUp: controller.micTap,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.only(right: 5, left: 5),
                                 child: CircleAvatar(
-                                  radius: 18,
+                                  radius:
+                                      controller.isRecording.value ? 30 : 18,
+                                  backgroundColor: controller.isRecording.value
+                                      ? kred.withOpacity(0.2)
+                                      : kneon,
                                   child: Icon(
-                                    Icons.camera_alt_outlined,
-                                    size: 19,
+                                    controller.isRecording.value
+                                        ? Icons.stop_circle_outlined
+                                        : Icons.mic,
+                                    size:
+                                        controller.isRecording.value ? 25 : 18,
+                                    color: controller.isRecording.value
+                                        ? kred
+                                        : kblack,
                                   ),
                                 ),
                               ),
-                            ),
-                            Obx(() {
-                              return GestureDetector(
-                                onTap: controller.micTap,
-                                onLongPress: controller.micTap,
-                                onLongPressUp: controller.micTap,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(right: 5, left: 5),
-                                  child: CircleAvatar(
-                                    radius: controller.isRecording.value ? 30 : 18,
-                                    backgroundColor: controller.isRecording.value
-                                        ? kred.withOpacity(0.2)
-                                        : kneon,
-                                    child: Icon(
-                                      controller.isRecording.value
-                                          ? Icons.stop_circle_outlined
-                                          : Icons.mic,
-                                      size: controller.isRecording.value ? 25 : 18,
-                                      color: controller.isRecording.value
-                                          ? kred
-                                          : kblack,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            })
-                            // IconButton(
-                            //   onPressed: () {
-          
-                            //     // Navigator.push(
-                            //     //     context,
-                            //     //     MaterialPageRoute(
-                            //     //       builder: (context) => AudioRecorderScreen(),
-                            //     //     ));
-                            //   },
-                            //   icon: const Icon(Icons.mic, color: neonShade),
-                            // ),
-                          ],
-                        ),
-                )
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
+                            );
+                          })
+                          // IconButton(
+                          //   onPressed: () {
+
+                          //     // Navigator.push(
+                          //     //     context,
+                          //     //     MaterialPageRoute(
+                          //     //       builder: (context) => AudioRecorderScreen(),
+                          //     //     ));
+                          //   },
+                          //   icon: const Icon(Icons.mic, color: neonShade),
+                          // ),
+                        ],
+                      ),
+              )
+            ],
+          );
+        }));
   }
 
   void onChanged(String value, BuildContext context) async {
