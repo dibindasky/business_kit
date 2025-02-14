@@ -80,13 +80,14 @@ class TaskTabNotification extends StatelessWidget {
                               children: [
                                 const Text("Requests Received"),
                                 CircleAvatar(
-                                    radius: 10,
-                                    backgroundColor: kwhite,
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Text(
-                                          "${taskController.receivedRequestCount.value}"),
-                                    )),
+                                  radius: 10,
+                                  backgroundColor: kwhite,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                        "${taskController.receivedRequestCount.value}"),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -96,13 +97,14 @@ class TaskTabNotification extends StatelessWidget {
                             children: [
                               const Text("Requests Sent"),
                               CircleAvatar(
-                                  radius: 10,
-                                  backgroundColor: kwhite,
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                        "${taskController.sentRequestCount.value}"),
-                                  )),
+                                radius: 10,
+                                backgroundColor: kwhite,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                      "${taskController.sentRequestCount.value}"),
+                                ),
+                              ),
                             ],
                           )),
                         ],

@@ -130,7 +130,7 @@ class MentionListData extends StatelessWidget {
                 horizontal: 20),
                 padding: const EdgeInsets.symmetric(vertical: 10),
             height: chatController
-                    .showMensionList.isEmpty
+                    .showMentionList.isEmpty
                 ? 0
                 : null,
             duration:
@@ -142,10 +142,10 @@ class MentionListData extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: List.generate(
                 chatController
-                    .showMensionList.length,
+                    .showMentionList.length,
                 (index) {
                   final user = chatController
-                      .showMensionList[index];
+                      .showMentionList[index];
                   return GestureDetector(
                     onTap: (){
                       chatController.markMention(user);

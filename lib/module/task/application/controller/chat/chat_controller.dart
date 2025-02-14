@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:math' as math;
 
 import 'package:bizkit/core/api_endpoints/socket_endpoints.dart';
 import 'package:bizkit/core/dipendency/di/dipendency_injection.dart';
@@ -162,7 +163,7 @@ class ChatController extends GetxController {
   Map<String, DateTopMessage> dateRangeSetter = {};
 
   /// show mension list for typing message
-  RxList<AssignedToDetail> showMensionList = <AssignedToDetail>[].obs;
+  RxList<AssignedToDetail> showMentionList = <AssignedToDetail>[].obs;
 
   /// mention map list
   Map<String, AssignedToDetail> mentionsMap = <String, AssignedToDetail>{};
@@ -170,14 +171,12 @@ class ChatController extends GetxController {
   /// mentions users list
   List<AssignedToDetail?> mentionUsers = [];
 
-  /// last typed message
-  String lastType = '';
-
   /// last @ index
   int? lastAtIndex;
 
-  /// cursor point of contorller
-  int cursorPoint = 0;
+  List<MentionData> mentionTracker = []; // Tracks mention positions and users
+  String lastTypedText = '';
+  int cursorPosition = 0;
 
   /// connect to the channel with task id and handle the messages form the channel
   void connectChannel(BuildContext context, {required String? taskId}) async {
@@ -284,6 +283,15 @@ class ChatController extends GetxController {
       bool fromSend = false}) async {
     /// is the arrived json is a message or operation
     bool isMessage = false;
+    if (decodedMessage['message'] != null) {
+      decodedMessage['message'] = convertMentionsToNames(
+          (decodedMessage['message'] as String?) ?? '',
+          ((decodedMessage['mentions'] as List<dynamic>?) ?? [])
+              .map((e) => AssignedToDetail.fromJson(e as Map<String, dynamic>))
+              .toList());
+      print('mentions -> ${decodedMessage['mentions']}');
+      print('message ---->   converted  ----> ${decodedMessage['message']}');
+    }
     switch (decodedMessage['message_type']) {
       case 'text':
         isMessage = true;
@@ -982,169 +990,225 @@ class ChatController extends GetxController {
         data: {"message_type": "message_read", "message_id": messageId});
   }
 
-  /// Mention checking and show mentions
+  /// check while user intraction to textfield to  find the mentions
   void checkForMentions(String value) {
-    cursorPoint = controller.selection.baseOffset;
-    print('cursorPoint => $cursorPoint');
+    cursorPosition = controller.selection.baseOffset;
 
-    if (cursorPoint == -1 || value.isEmpty) {
-      showMensionList.value = [];
+    if (cursorPosition == -1 || value.isEmpty) {
+      showMentionList.value = [];
       return;
     }
 
-    String textBeforeCursor = value.substring(0, cursorPoint);
+    // Handle mention removal
+    if (lastTypedText.length > value.length) {
+      _handleMentionDeletion(value);
+    }
+
+    String textBeforeCursor = value.substring(0, cursorPosition);
     int atIndex = textBeforeCursor.lastIndexOf('@');
-    int totalAts = value.split('@').length;
 
-    List<String> mensionsSplit = textBeforeCursor.split('@');
-    if (mensionsSplit.length == 1 && textBeforeCursor[0] != '@') {
-      mensionsSplit = [];
-    }
-    if (mentionUsers.isEmpty) {
-      mentionUsers = List.generate(totalAts, (_) => null);
-    } else {
-      int atIndexForUserInsert = -1;
-      String temp = '';
-      for (String e in mensionsSplit) {
-        temp = temp + e;
-        atIndexForUserInsert++;
-        if (temp.length == textBeforeCursor.length) {
-          break;
-        }
-      }
-      if (totalAts == mentionUsers.length) {}
-    }
+    // Validate @ symbol position
+    bool isValidMentionStart = atIndex != -1 &&
+        (atIndex == 0 || !_isAlphanumeric(textBeforeCursor[atIndex - 1]));
 
-    print('atIndex => $atIndex');
-
-    // Ensure @ is not preceded by a letter or number
-    if (atIndex != -1 &&
-        (atIndex == 0 || !isCharOrNum(textBeforeCursor[atIndex - 1]))) {
+    if (isValidMentionStart) {
       lastAtIndex = atIndex;
+      _updateMentionSuggestions(textBeforeCursor.substring(atIndex + 1));
     } else {
-      lastAtIndex = null;
-      showMensionList.value = [];
-      lastType = value;
-      return;
+      _clearMentionState();
     }
 
-    print('lastAtIndex => $lastAtIndex');
-
-    // Extract the mention query safely
-    String mentionQuery =
-        textBeforeCursor.substring(atIndex + 1, cursorPoint).toLowerCase();
-
-    // Show list based on query
-    if (mentionQuery.isEmpty) {
-      showMensionList.value = Get.find<CreateTaskController>().participants;
-    } else {
-      showMensionList.value = Get.find<CreateTaskController>()
-          .participants
-          .where(
-              (user) => (user.name ?? '').toLowerCase().contains(mentionQuery))
-          .toList();
+    lastTypedText = value;
+    print('mention list');
+    for (int i = 0; i < mentionTracker.length; i++) {
+      print(
+          '\n $i, ${mentionTracker[i].user.name}  id-> ${mentionTracker[i].user.id}');
     }
-
-    lastType = value;
   }
 
-  /// Mark mentions
+  /// mark the mention by user selection
   void markMention(AssignedToDetail user) {
-    String value = controller.text;
-    cursorPoint = controller.selection.baseOffset;
+    if (lastAtIndex == null) return;
 
-    if (lastAtIndex == null || lastAtIndex! >= value.length) return;
-
-    // Extract text before and after the mention
-    String beforeMention = value.substring(0, lastAtIndex!);
-    String afterMention = value.substring(cursorPoint);
-
-    // Construct the new text with the selected mention
+    String currentText = controller.text;
+    String beforeMention = currentText.substring(0, lastAtIndex!);
+    String afterMention = currentText.substring(cursorPosition);
     String mentionText = '@${user.name}';
-    String newText = '$beforeMention$mentionText $afterMention';
 
-    // Update the text controller
+    // Update text and cursor position
+    String newText = '$beforeMention$mentionText $afterMention';
     controller.text = newText;
 
-    // Store mention mapping
-    mentionsMap[mentionText] = user;
+    // Generate unique identifier for this mention instance
+    String mentionId = '${user.id}_${DateTime.now().microsecondsSinceEpoch}';
 
-    _addAtIndexAndValueForMention(newText, '$beforeMention$mentionText', user);
+    // Track mention data with unique identifier
+    mentionTracker.add(MentionData(
+        id: mentionId,
+        start: lastAtIndex!,
+        end: lastAtIndex! + mentionText.length,
+        user: user));
 
-    // Clear the mention list
-    showMensionList.value = [];
-    print('mentions ->  ${mentionsMap}');
-    print('mentions List ->  ${mentionUsers}');
+    // Sort mentionTracker by position for proper tracking
+    mentionTracker.sort((a, b) => a.start.compareTo(b.start));
 
-    // Move the cursor to the end of the inserted mention
+    // Update cursor position and clear suggestion list
     controller.selection = TextSelection.collapsed(
       offset: beforeMention.length + mentionText.length + 1,
     );
+    showMentionList.value = [];
   }
 
-  void _addAtIndexAndValueForMention(
-      String newText, String beforeMention, AssignedToDetail? user) {
-    if (user == null && newText == beforeMention) return;
-    List<String> mensionsSplit = newText.split('@');
-    if (mensionsSplit.length == 1 && newText[0] != '@') mensionsSplit = [];
+  /// while user cler the text that contains mention delete the data form the mention list also
+  void _handleMentionDeletion(String newValue) {
+    // Create a list of mentions to remove
+    List<MentionData> mentionsToRemove = [];
 
-    int atIndexForUserInsert = -1;
-    String temp = '';
-    for (String e in mensionsSplit) {
-      temp = temp + e;
-      atIndexForUserInsert++;
-      if (temp.length == beforeMention.length) {
-        break;
+    for (var mention in mentionTracker) {
+      if (_isMentionDeleted(mention, newValue)) {
+        mentionsToRemove.add(mention);
+      } else {
+        // Update positions for remaining mentions if they come after deleted text
+        int lengthDifference = lastTypedText.length - newValue.length;
+        if (mention.start > cursorPosition) {
+          mention.start -= lengthDifference;
+          mention.end -= lengthDifference;
+        }
       }
     }
-    // insert user at the @ index of the mention
-    if (atIndexForUserInsert != -1) {
-      mentionUsers[atIndexForUserInsert] = user;
-    }
+
+    // Remove the identified mentions
+    mentionTracker.removeWhere((mention) => mentionsToRemove.contains(mention));
+
+    // Update positions of all mentions after deletion
+    _updateMentionPositions();
   }
 
-  /// Handle deletion of a mention
-  void handleBackspace(String value) {
-    cursorPoint = controller.selection.baseOffset;
+  /// update the metions positions in the list to the proper position
+  void _updateMentionPositions() {
+    // Re-calculate positions of all mentions based on current text
+    String text = controller.text;
+    for (var mention in mentionTracker) {
+      String mentionText = '@${mention.user.name}';
+      int searchStart = math.max(0, mention.start - mentionText.length);
+      int searchEnd = math.min(text.length, mention.end + mentionText.length);
 
-    if (cursorPoint == 0 || value.isEmpty) return;
+      String searchSection = text.substring(searchStart, searchEnd);
+      int relativePosition = searchSection.indexOf(mentionText);
 
-    // Get text before the cursor
-    String textBeforeCursor = value.substring(0, cursorPoint);
-    String textAfterCursor = value.substring(cursorPoint);
-
-    // Find last mention in textBeforeCursor
-    RegExp mentionPattern = RegExp(r'@\w+');
-    Iterable<RegExpMatch> matches = mentionPattern.allMatches(textBeforeCursor);
-
-    for (RegExpMatch match in matches) {
-      int start = match.start;
-      int end = match.end;
-
-      // If cursor is within a mention, remove the full mention
-      if (cursorPoint > start && cursorPoint <= end) {
-        String mentionToRemove = textBeforeCursor.substring(start, end);
-
-        // Remove mention from text
-        String newText = textBeforeCursor.substring(0, start) + textAfterCursor;
-
-        // Update the controller
-        controller.text = newText;
-        controller.selection = TextSelection.collapsed(offset: start);
-
-        // Remove from mentionsMap
-        mentionsMap.remove(mentionToRemove);
-        return;
+      if (relativePosition != -1) {
+        mention.start = searchStart + relativePosition;
+        mention.end = mention.start + mentionText.length;
       }
     }
   }
 
-  /// Convert mentions to ID before sending data
-  String convertMentionsToIds(String text) {
-    mentionsMap.forEach((mention, user) {
-      text = text.replaceAll(mention, '@${user.id}');
+  /// check wether the given mention data is cleared by the user or not
+  bool _isMentionDeleted(MentionData mention, String newText) {
+    if (mention.start >= newText.length) return true;
+    if (mention.end > newText.length) return true;
+
+    // Check if the specific mention instance was deleted
+    String mentionText = '@${mention.user.name}';
+    String textAtMention =
+        newText.substring(mention.start, math.min(mention.end, newText.length));
+
+    return textAtMention != mentionText;
+  }
+
+  /// update the mention suggestions list [showMentionList] using the given query
+  void _updateMentionSuggestions(String query) {
+    query = query.toLowerCase();
+    if (query.isEmpty) {
+      showMentionList.value = Get.find<CreateTaskController>().participants;
+    } else {
+      showMentionList.value = Get.find<CreateTaskController>()
+          .participants
+          .where((user) => (user.name ?? '').toLowerCase().contains(query))
+          .toList();
+    }
+  }
+
+  /// clear the menstions
+  void _clearMentionState() {
+    lastAtIndex = null;
+    showMentionList.value = [];
+  }
+
+  /// check wether the char send is a alfabet or numeric value
+  bool _isAlphanumeric(String char) {
+    return RegExp(r'[a-zA-Z0-9]').hasMatch(char);
+  }
+
+  // Get list of mentioned users in order of appearance
+  List<AssignedToDetail> getMentionedUsers() {
+    return mentionTracker.map((mention) => mention.user).toList();
+  }
+
+  /// get formatted message, will retrun the message by replacing the @mention names with the @userId
+  /// also add the userId to the [mentionedUserIds] for message sending
+  String getFormattedMessage() {
+    String message = controller.text.trim();
+
+    // Sort mentions in reverse order to process from end to start
+    // This prevents position shifts while replacing
+    List<MentionData> sortedMentions = [...mentionTracker];
+    sortedMentions.sort((a, b) => b.start.compareTo(a.start));
+
+    // Replace each @name with @id
+    for (var mention in sortedMentions) {
+      String nameText = '@${mention.user.name}';
+      String idText = '@${mention.user.id}';
+      // add user id to send to server
+      mentionedUserIds.add(mention.user.id ?? '');
+
+      // Only replace if the mention still exists at the expected position
+      if (mention.start < message.length &&
+          mention.end <= message.length &&
+          message.substring(mention.start, mention.end) == nameText) {
+        message = message.replaceRange(mention.start, mention.end, idText);
+      }
+    }
+
+    return message;
+  }
+
+  /// Optional: Method to convert message back from IDs to names for display
+  String convertIdsToNames(String message) {
+    // Get all participants for ID lookup
+    final participants = Get.find<CreateTaskController>().participants;
+
+    // Create a map of id to name for quick lookup
+    final idToName = {
+      for (var user in participants) '@${user.id}': '@${user.name}'
+    };
+
+    // Replace all @id with @name
+    idToName.forEach((id, name) {
+      message = message.replaceAll(id, name);
     });
-    return text;
+
+    return message;
+  }
+
+  /// convert the mentions in message to Names to display to user
+  String convertMentionsToNames(
+      String message, List<AssignedToDetail>? mentions) {
+    if (mentions == null || mentions.isEmpty) {
+      return message;
+    }
+    String displayMessage = message;
+    // Create a map for quick user lookup
+    final userMap = {for (var user in mentions) user.id ?? '': user.name ?? ''};
+    // Find and replace all @mentions
+    RegExp mentionRegex = RegExp(r'@([a-zA-Z0-9]+)');
+    displayMessage = displayMessage.replaceAllMapped(mentionRegex, (match) {
+      String userId = match.group(1) ?? '';
+      return userMap.containsKey(userId)
+          ? '@${userMap[userId]}'
+          : match.group(0) ?? '';
+    });
+    return displayMessage;
   }
 
   /// message typing..
@@ -1161,8 +1225,8 @@ class ChatController extends GetxController {
 
   /// send text message
   void sendTextMessage() async {
-    if (controller.text.isNotEmpty) {
-      final text = controller.text.trim();
+    String text = getFormattedMessage();
+    if (text.isNotEmpty) {
       try {
         String localId = getUniqueId();
         // create a model for showing it to the ui before sending it to server
@@ -1171,7 +1235,7 @@ class ChatController extends GetxController {
           currentUid: _uid,
           isLoadMore: false,
           localId: localId,
-          message: text,
+          message: controller.text.trim(),
           messageType: 'text',
           readByAll: false,
           sender: true,
@@ -1182,7 +1246,7 @@ class ChatController extends GetxController {
         addMessageToChannel(data: {
           "message_type": "text", "message": text,
           // list of mensions, [userid] to show the mensions
-          "mentions": mentionedUserIds,
+          "mentions": mentionedUserIds.map((e) => e.toString()).toList(),
           // // add message id in replied to for send message as a replay to another message
           // "replied_to": "message id"
         }, message: textMessage.toJson());
@@ -1309,6 +1373,8 @@ class ChatController extends GetxController {
           file: loadedImages[0].fileImage!,
           module: Module.task);
 
+      String text = getFormattedMessage();
+
       // create a model for showing it to the ui before sending it to server
       var file = FileMessage(
         localId: localId,
@@ -1334,7 +1400,8 @@ class ChatController extends GetxController {
             "file_type": 'image'
           },
         ),
-        "messages": [controller.text.trim()]
+        "messages": [text],
+        "mentions": mentionedUserIds.map((e) => e.toString()).toList(),
       };
       addMessageToChannel(data: data, message: file.toJson());
       controller.clear();
@@ -1805,4 +1872,19 @@ class ChatController extends GetxController {
     );
     recordedAudio.value = '';
   }
+}
+
+// Helper class to track mention positions
+class MentionData {
+  final String id; // Unique identifier for each mention instance
+  int start;
+  int end;
+  final AssignedToDetail user;
+
+  MentionData({
+    required this.id,
+    required this.start,
+    required this.end,
+    required this.user,
+  });
 }

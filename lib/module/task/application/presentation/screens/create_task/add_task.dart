@@ -171,6 +171,7 @@ class ScreenAddTask extends StatelessWidget {
                                           onTap: () {
                                             controller.userslist.clear();
                                             controller.searchController.clear();
+                                            controller.recentlySearched();
                                             showModalBottomSheet(
                                               constraints: BoxConstraints(
                                                   maxHeight: khieght * 0.8),
