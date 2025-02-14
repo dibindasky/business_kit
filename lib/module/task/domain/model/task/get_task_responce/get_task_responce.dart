@@ -151,7 +151,7 @@ class GetTaskResponce {
         AssignedToDetail(
             name: task.createdUserDetails?.name ?? '',
             profilePicture: task.createdUserDetails?.profilePicture ?? '',
-            userId: task.createdBy));
+            userId: task.createdUserDetails?.id ?? ''));
     return task.copyWith(assignedToDetails: assignedUsers);
   }
 
