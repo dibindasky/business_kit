@@ -298,6 +298,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                           ),
                         ),
                       ),
+                      kHeight10, 
                       // personal email
                       AutocompleteTextField(
                         validate: Validate.email,

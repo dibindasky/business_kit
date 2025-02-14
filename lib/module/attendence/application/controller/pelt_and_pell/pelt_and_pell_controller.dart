@@ -147,14 +147,15 @@ class PeltAndPellController extends GetxController {
       result.fold((failure) {
         showCustomToast(
             message: 'Request submission failed. Please try again.');
-      }, (success)async { 
+      }, (success) { 
         showCustomToast(message: 'Request submitted successfully!');
-       await fetchPendingPellAndPelReq('pending');
+         pellAndPeltReqLoading.value=false; 
+         fetchPendingPellAndPelReq('pending');
         GoRouter.of(context).pop(context);
       });
       pellAndPeltReqLoading.value=false;
     }
-     pellAndPeltReqLoading.value=false;
+    
   }
 
   RxBool pellAndPeltPendingLoading = false.obs;
@@ -167,9 +168,10 @@ class PeltAndPellController extends GetxController {
         pendingOrReject: pendingOrReject);
     result.fold((failed) {
       showCustomToast(message: 'failed to fetch pending pell and pelt request');
+      pellAndPeltPendingLoading.value = false;
     }, (success) {
       pellAndPeltPendingList = success;
-      print("department fetched data   ${pellAndPeltPendingList.map((e)=>e.toJson())}");
+      pellAndPeltPendingLoading.value = false;
     });
     pellAndPeltPendingLoading.value = false;
   }

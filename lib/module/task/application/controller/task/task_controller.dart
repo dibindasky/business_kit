@@ -532,7 +532,10 @@ class CreateTaskController extends GetxController {
   }
 
   ///task attachment delete function
-  longPressOrOnTap(String attachment) {
+  longPressOrOnTap(String attachment) async {
+    if (!(singleTask.value.createdBy == await SecureStorage.getUserId())) {
+      return;
+    }
     if (selectedAttachmentsDatas.contains(attachment)) {
       selectedAttachmentsDatas.remove(attachment);
     } else {

@@ -7,21 +7,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'widgets/pelt_and_pell_appbar.dart';
 import 'widgets/pelt_and_pell_card.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 class AttendencePeltAndPellScreen extends StatelessWidget {
   const AttendencePeltAndPellScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final peltAndPellController = Get.find<PeltAndPellController>();
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      peltAndPellController.fetchPeltAndPellDetails();
+      peltAndPellController.fetchPendingPellAndPelReq('pending');
+    });
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const AttendencePeltAndPellAppbar(
                   title: 'PELT & PELL',
@@ -46,12 +48,10 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                           peltAndPellController.pellAndPeltPendingList[index];
 
                       return Container(
-                        
-                        width: 200.w, // Adjust width for better layout
+                        width: 230.w, // Adjust width for better layout
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                         color: kwhite
-                        ),
+                            borderRadius: BorderRadius.circular(12),
+                            color: kwhite),
                         child: Padding(
                           padding: EdgeInsets.all(12.w),
                           child: Column(
@@ -70,11 +70,17 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                                 children: [
                                   Icon(Icons.info, color: kneon, size: 13.w),
                                   SizedBox(width: 6.w),
-                                  Text(
-                                    data.reason ?? '',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
+                                  Expanded(
+                                    child: Text(
+                                      data.reason ?? '',
+                                      maxLines: 2,  // Limits to 2 lines
+                                      overflow: TextOverflow
+                                          .ellipsis, // Adds "..." if text overflows
+                                      softWrap: true,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    ),
                                   )
                                 ],
                               )
@@ -92,6 +98,8 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 30),
                     child: ListView.separated(
+                      physics:const NeverScrollableScrollPhysics(),
+                      shrinkWrap: false,
                         itemBuilder: (context, index) =>
                             AttendencePeltAndPellCard(
                                 peltAndPellDetails: peltAndPellController

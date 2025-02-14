@@ -33,12 +33,12 @@ class ScreenOtpValidation extends StatelessWidget {
                 icon: const Icon(Icons.arrow_back_ios_new, color: kwhite),
               ),
               adjustHieght(80),
-              Text('We just sent an OTP',
+              Text('We have sent an OTP',
                   style: Theme.of(context).textTheme.headlineLarge),
               adjustHieght(20),
 
               Text(
-                  ' Enter the security code we sent to\n ${isEmail ? 'email address' : 'phone number'}',
+                  ' Enter the OTP sent to your\n ${isEmail ? 'email address' : 'phone number'}',
                   style: Theme.of(context).textTheme.titleSmall),
               // const Text(
               //   "email",
@@ -91,7 +91,7 @@ class ScreenOtpValidation extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Dont\'t get the code? ',
+                    'Did\'t receive the code? ',
                     style: Theme.of(context).textTheme.displayMedium,
                   ),
                   const Text(

@@ -24,7 +24,9 @@ class AttendencePPRequestToChangeScreen extends StatefulWidget {
 
 class _AttendencePPRequestToChangeScreenState
     extends State<AttendencePPRequestToChangeScreen> {
-  final peltAndPellController = Get.find<PeltAndPellController>();
+
+   final peltAndPellController = Get.find<PeltAndPellController>();
+
 
   @override
   Widget build(BuildContext context) {
@@ -152,11 +154,12 @@ class _AttendencePPRequestToChangeScreenState
                                   peltAndPellController.reasonController,
                               expands: true,
                               maxLines: null,
-                              minLines: null, 
-                           maxLength: 250,      
+                              minLines: null,
+                              maxLength: 150,
                               style: Theme.of(context).textTheme.displaySmall,
-                              onTapOutside: (event) =>
-                                  WidgetsBinding.instance.focusManager.primaryFocus?.unfocus(),
+                              onTapOutside: (event) => WidgetsBinding
+                                  .instance.focusManager.primaryFocus
+                                  ?.unfocus(),
                               decoration: InputDecoration(
                                   fillColor: knill,
                                   border: InputBorder.none,
@@ -478,37 +481,37 @@ class _AttendencePPRequestToChangeScreenState
                           ],
                         ),
                         adjustHieght(35.h),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            EventButton(
-                              borderRadius: 5,
-                              color: neonNewLinearGradient,
-                              textColr: kneon,
-                              outlineBorder: true,
-                              text: 'Cancel',
-                              outlineBorderClr: kneon,
-                              onTap: () {
-                                GoRouter.of(context).pop(context);
-                              },
-                            ),
-                            (peltAndPellController
-                                    .pellAndPeltPendingLoading.value)
-                                ? const LoadingAnimation()
-                                : EventButton(
-                                    borderRadius: 5,
-                                    color: neonNewLinearGradient,
-                                    textColr: kwhite,
-                                    showGradiant: false,
-                                    outlineBorder: false,
-                                    text: 'Request',
-                                    onTap: () {
-                                      peltAndPellController
-                                          .peltAndPellRequest(context);
-                                    },
-                                  ),
-                          ],
-                        ),
+                        Obx(() => Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                EventButton(
+                                  borderRadius: 5,
+                                  color: neonNewLinearGradient,
+                                  textColr: kneon,
+                                  outlineBorder: true,
+                                  text: 'Cancel',
+                                  outlineBorderClr: kneon,
+                                  onTap: () {
+                                    GoRouter.of(context).pop(context);
+                                  },
+                                ),
+                                (peltAndPellController
+                                        .pellAndPeltReqLoading.value)
+                                    ? const LoadingAnimation()
+                                    : EventButton(
+                                        borderRadius: 5,
+                                        color: neonNewLinearGradient,
+                                        textColr: kwhite,
+                                        showGradiant: false,
+                                        outlineBorder: false,
+                                        text: 'Request',
+                                        onTap: () {
+                                          peltAndPellController 
+                                              .peltAndPellRequest(context);
+                                        },
+                                      ),
+                              ],
+                            )),
                       ],
                     ),
                   ),

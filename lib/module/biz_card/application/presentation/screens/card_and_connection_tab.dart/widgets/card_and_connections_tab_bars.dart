@@ -49,20 +49,20 @@ class CardAndConnectionsTabBar extends StatelessWidget {
           // backgroundColor: kneon,
           // textColor: kblack,
           child: Text(
-            'Connection requests',
+            'Connection Requests',
             style: Theme.of(context).textTheme.displaySmall,
           ),
           // ),
         ),
         Tab(
           child: Text(
-            'Received cards',
+            'Received Cards',
             style: Theme.of(context).textTheme.displaySmall,
           ),
         ),
         Tab(
           child: Text(
-            'Shared cards',
+            'Shared Cards',
             style: Theme.of(context).textTheme.displaySmall,
           ),
         ),

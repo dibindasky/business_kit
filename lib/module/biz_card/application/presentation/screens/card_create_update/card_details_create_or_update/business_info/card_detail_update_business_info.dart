@@ -7,6 +7,7 @@ import 'package:bizkit/module/biz_card/application/presentation/screens/card_cre
 import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/branch_office.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/debouncer/debouncer.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/text_field/auto_fill_text_field.dart';
@@ -151,6 +152,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               // company story
               CustomTextFormField(
                 validate: Validate.none,
+                textCapitalization:TextCapitalization.words,
                 labelText: 'Company Story',
                 maxLines: 5,
                 controller: businessController.companyStoryController,
@@ -339,9 +341,10 @@ showBranchDialoge(context, String? id, int? index) {
                           style: Theme.of(context).textTheme.displayMedium),
                       kHeight10,
                       CustomTextFormField(
-                          labelText: 'Branch name',
+                          labelText: 'Branch Name',
                           validate: Validate.notNull,
                           textCapitalization: TextCapitalization.words,
+                          inputFormatters: [AlphabeticInputFormatter()], 
                           controller:
                               businessController.businessBranchOfficeName),
                       kHeight10,
@@ -355,12 +358,14 @@ showBranchDialoge(context, String? id, int? index) {
                               businessController.businessBranchOfficesAddress),
                       kHeight10,
                       CustomTextFormField(
+                        inputFormatters: [AlphabeticInputFormatter()], 
                           labelText: 'Contact Person',
                           textCapitalization: TextCapitalization.words,
                           controller: businessController
                               .businessBranchOfficesPersonName),
                       kHeight10,
                       CustomTextFormField(
+                        inputFormatters: [NumericInputFormatter()], 
                         validate: Validate.ifValidnumber,
                         maxlegth: 10,
                         inputType: TextInputType.phone,
