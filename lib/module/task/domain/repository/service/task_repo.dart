@@ -25,6 +25,7 @@ import 'package:bizkit/module/task/domain/model/task/filter_by_type_model/filter
 import 'package:bizkit/module/task/domain/model/task/filter_pinned_task_by_type_model/filter_pinned_task_by_type_model.dart';
 import 'package:bizkit/module/task/domain/model/task/filter_pinned_task_by_type_success_responce/filter_pinned_task_by_type_success_responce.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
+import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/get_task_responce.dart';
 import 'package:bizkit/module/task/domain/model/task/kill_a_task_model/kill_a_task_model.dart';
 import 'package:bizkit/module/task/domain/model/task/pinned_task/pinned_a_task_model/pinned_a_task_model.dart';
@@ -171,4 +172,7 @@ abstract class TaskRepo {
 
   Future<Either<ErrorModel, SuccessResponce>> updateNextActionDate(
       {required EditTaskModel updateNextActionDateModel});
+
+  Future<Either<ErrorModel, List<AssignedToDetail>>> getAssignedParticipants(
+      {required String taskId});
 }

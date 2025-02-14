@@ -28,6 +28,7 @@ import 'package:bizkit/module/task/domain/model/task/filter_by_type_model/filter
 import 'package:bizkit/module/task/domain/model/task/filter_pinned_task_by_type_model/filter_pinned_task_by_type_model.dart';
 import 'package:bizkit/module/task/domain/model/task/filter_pinned_task_by_type_success_responce/filter_pinned_task_by_type_success_responce.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
+import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/get_task_responce.dart';
 import 'package:bizkit/module/task/domain/model/task/kill_a_task_model/kill_a_task_model.dart';
 import 'package:bizkit/module/task/domain/model/task/pinned_task/pinned_a_task_model/pinned_a_task_model.dart';
@@ -902,6 +903,31 @@ class TaskService implements TaskRepo {
       return Left(ErrorModel(error: e.message ?? errorMessage));
     } catch (e) {
       log('catch updateNextActionDate $e');
+      return Left(ErrorModel(error: '$e'));
+    }
+  }
+
+  @override
+  Future<Either<ErrorModel, List<AssignedToDetail>>> getAssignedParticipants(
+      {required String taskId}) async {
+    try {
+      final response = await apiService.post(
+        ApiEndPoints.taskPendingParticipants,
+        data: {"task_id": taskId},
+      );
+      log("=> Response getAssignedParticipants  : ");
+      List<AssignedToDetail> assignes = [];
+      assignes = ((((response.data as Map<String, dynamic>?)?['data'] ?? [])
+                  as List<dynamic>?) ??
+              [])
+          .map((e) => AssignedToDetail.fromJson(e as Map<String, dynamic>))
+          .toList();
+      return Right(assignes);
+    } on DioException catch (e) {
+      log('DioException getAssignedParticipants $e');
+      return Left(ErrorModel(error: e.message ?? errorMessage));
+    } catch (e) {
+      log('catch getAssignedParticipants $e');
       return Left(ErrorModel(error: '$e'));
     }
   }

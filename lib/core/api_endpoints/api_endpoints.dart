@@ -147,6 +147,7 @@ class ApiEndPoints {
   static const String quickTask = '/quick-tasks/';
   static const String quickTasksRequests = '/quick-tasks-requests/';
   static const String taskHierarchy = '/monitor-tasks/';
+  static const String taskPendingParticipants = '/pending-participants/';
 
   // -------------------------------------------------------------------------------------
 

@@ -215,11 +215,26 @@ class TaskStatusChangeDialog extends StatelessWidget {
                             pathParameters: {"taskId": '$taskId'});
 
                         List<AssignedToDetail> participants = List.from(
-                            controller.singleTask.value.assignedToDetails ??
-                                []);
-                        participants.removeAt(0);
+                            controller.singleTask.value.assignedToDetails ?? [])
+                          ..removeAt(0);
+
+                        participants
+                            .addAll(controller.participantsNotAccepetYet);
+
+                        final uniqueParticipants =
+                            participants.fold<List<AssignedToDetail>>(
+                          [],
+                          (unique, participant) {
+                            if (!unique
+                                .any((u) => u.userId == participant.userId)) {
+                              unique.add(participant);
+                            }
+                            return unique;
+                          },
+                        );
+
                         controller.participantsForEditTask
-                            .assignAll(participants);
+                            .assignAll(uniqueParticipants);
 
                         controller.tagsForEdit
                             .assignAll(controller.singleTask.value.tags ?? []);
