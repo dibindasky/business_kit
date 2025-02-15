@@ -1396,10 +1396,13 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                         itemBuilder: (context, index) {
                           final user =
                               controller.recentlySearcheduserslist[index];
-                          final isAddedNotAccepted = controller
-                              .participantsNotAccepetYet
-                              .any((participant) =>
+                          final isParticipant = controller.taskParticipants.any(
+                              (participant) =>
                                   participant.userId == user.userId);
+                          final isAddedNotAccepted = isParticipant ||
+                              controller.participantsNotAccepetYet.any(
+                                  (participant) =>
+                                      participant.userId == user.userId);
                           final isAlreadyAdded = isAddedNotAccepted ||
                               controller.addParticipantsList.any(
                                   (participant) =>
@@ -1432,7 +1435,8 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                               ),
                               trailing: GestureDetector(
                                 onTap: () {
-                                  if (isAddedNotAccepted) return;
+                                  if (isAddedNotAccepted || isParticipant)
+                                    return;
                                   if (isAlreadyAdded) {
                                     controller.addParticipantsList.removeWhere(
                                         (participant) =>
@@ -1470,9 +1474,11 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                   ),
                                   child: isAlreadyAdded
                                       ? Text(
-                                          isAddedNotAccepted
-                                              ? 'Pending'
-                                              : 'Remove',
+                                          isParticipant
+                                              ? 'Participant'
+                                              : isAddedNotAccepted
+                                                  ? 'Pending'
+                                                  : 'Remove',
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall
@@ -1554,14 +1560,17 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                             );
                           } else {
                             final user = controller.userslist[index];
-                            final isAddedNotAccepted = controller
-                              .participantsNotAccepetYet
-                              .any((participant) =>
-                                  participant.userId == user.userId);
-                          final isAlreadyAdded = isAddedNotAccepted || controller
-                                .addParticipantsList
+                            final isParticipant = controller.taskParticipants
                                 .any((participant) =>
                                     participant.userId == user.userId);
+                            final isAddedNotAccepted = isParticipant ||
+                                controller.participantsNotAccepetYet.any(
+                                    (participant) =>
+                                        participant.userId == user.userId);
+                            final isAlreadyAdded = isAddedNotAccepted ||
+                                controller.addParticipantsList.any(
+                                    (participant) =>
+                                        participant.userId == user.userId);
                             return Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: ListTile(
@@ -1590,7 +1599,8 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                 ),
                                 trailing: GestureDetector(
                                   onTap: () {
-                                    if(isAddedNotAccepted)return;
+                                    if (isAddedNotAccepted || isParticipant)
+                                      return;
                                     if (isAlreadyAdded) {
                                       controller.addParticipantsList
                                           .removeWhere((participant) =>
@@ -1628,8 +1638,12 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                       border: Border.all(color: kneonDark),
                                     ),
                                     child: isAlreadyAdded
-                                        ? Text(isAddedNotAccepted?'Pending':
-                                            'Remove',
+                                        ? Text(
+                                            isParticipant
+                                                ? 'Participant'
+                                                : isAddedNotAccepted
+                                                    ? 'Pending'
+                                                    : 'Remove',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .displaySmall
@@ -1719,14 +1733,17 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                             } else {
                               final user =
                                   controller.organizationUserslist[index];
-                              final isAddedNotAccepted = controller
-                              .participantsNotAccepetYet
-                              .any((participant) =>
-                                  participant.userId == user.userId);
-                          final isAlreadyAdded = isAddedNotAccepted || controller
-                                  .addParticipantsList
+                              final isParticipant = controller.taskParticipants
                                   .any((participant) =>
                                       participant.userId == user.userId);
+                              final isAddedNotAccepted = isParticipant ||
+                                  controller.participantsNotAccepetYet.any(
+                                      (participant) =>
+                                          participant.userId == user.userId);
+                              final isAlreadyAdded = isAddedNotAccepted ||
+                                  controller.addParticipantsList.any(
+                                      (participant) =>
+                                          participant.userId == user.userId);
                               return Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: ListTile(
@@ -1756,7 +1773,8 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                   ),
                                   trailing: GestureDetector(
                                     onTap: () {
-                                      if(isAddedNotAccepted)return;
+                                      if (isAddedNotAccepted || isParticipant)
+                                        return;
                                       if (isAlreadyAdded) {
                                         controller.addParticipantsList
                                             .removeWhere((participant) =>
@@ -1794,8 +1812,12 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                         border: Border.all(color: kneonDark),
                                       ),
                                       child: isAlreadyAdded
-                                          ? Text(isAddedNotAccepted?'Pending':
-                                              'Remove',
+                                          ? Text(
+                                              isParticipant
+                                                  ? 'Participant'
+                                                  : isAddedNotAccepted
+                                                      ? 'Pending'
+                                                      : 'Remove',
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .displaySmall
@@ -1819,6 +1841,9 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                     },
                   ),
               ])),
+              Obx(() => taskController.addParticipantsList.isNotEmpty
+                  ? adjustHieght(50.h)
+                  : kempty)
             ],
           ),
         ),

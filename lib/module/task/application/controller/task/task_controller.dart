@@ -1557,6 +1557,7 @@ class CreateTaskController extends GetxController {
         log("${success.message}");
         receivedRequests
             .removeWhere((data) => data.taskId == acceptOrReject.taskId);
+        receivedRequestCount.value = receivedRequestCount.value - 1;
 
         isAccept == true
             ? showCustomToast(
@@ -1573,6 +1574,7 @@ class CreateTaskController extends GetxController {
         loadingListReqSend.remove(acceptOrReject.taskId);
         if (isAccept) {
           Get.find<TaskHomeScreenController>().fetchRecentTasks();
+          Get.find<TaskHomeScreenController>().progresBar();
         }
       },
     );
