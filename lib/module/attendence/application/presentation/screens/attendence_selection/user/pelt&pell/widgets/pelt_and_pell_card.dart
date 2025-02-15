@@ -33,31 +33,61 @@ class AttendencePeltAndPellCard extends StatelessWidget {
           padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 12.w),
           child: Row(
             children: [
-              CircleAvatar(
-                radius: 20.r,
-                backgroundColor: kneon.withOpacity(0.2),
-                child: Text(
-                  profileController.name.value.isNotEmpty
-                      ? profileController.name.value
-                          .substring(0, 2)
-                          .toUpperCase()
-                      : '?',
-                  style:
-                      TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold),
-                ),
-              ),
+              SizedBox(height: 30 ),
+              // CircleAvatar(
+              //   radius: 20.r,
+              //   backgroundColor: kneon.withOpacity(0.2),
+              //   child: Text(
+              //     profileController.name.value.isNotEmpty
+              //         ? profileController.name.value
+              //             .substring(0, 2)
+              //             .toUpperCase()
+              //         : '?',
+              //     style:
+              //         TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold),
+              //   ),
+              // ),
               SizedBox(width: 8.w),
               Expanded(
-                child: Text(
-                  profileController.name.value.isNotEmpty
-                      ? profileController.name.value
-                      : 'Unknown User',
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyLarge
-                      ?.copyWith(fontSize: 14.sp),
-                ),
-              ),
+                  child: Row(
+                children: [
+                  Text(
+                    availablePellAndPelt?.loginTime ?? '',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displayMedium
+                        ?.copyWith(fontSize: 12.sp),
+                  ),
+                  Text(
+                    (availablePellAndPelt?.logoutTime?.isNotEmpty ?? false) &&
+                            (availablePellAndPelt?.loginTime?.isNotEmpty ??
+                                false)
+                        ? ' - '
+                        : 'N/A',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displayMedium
+                        ?.copyWith(fontSize: 12.sp),
+                  ),
+                  Text(
+                    availablePellAndPelt?.logoutTime ?? '',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displayMedium
+                        ?.copyWith(fontSize: 12.sp),
+                  ),
+                ],
+              )
+                  //  Text(
+                  //   profileController.name.value.isNotEmpty
+                  //       ? profileController.name.value
+                  //       : 'Unknown User',
+                  //   style: Theme.of(context)
+                  //       .textTheme
+                  //       .bodyLarge
+                  //       ?.copyWith(fontSize: 14.sp),
+                  // ),
+                  ),
               Text(
                 availablePellAndPelt?.shift?.toUpperCase() ?? 'N/A',
                 style: Theme.of(context)
@@ -79,16 +109,16 @@ class AttendencePeltAndPellCard extends StatelessWidget {
               value: availablePellAndPelt?.toDate,
               icon: Icons.date_range,
               context: context),
-          _infoRow(
-              title: 'Login',
-              value: availablePellAndPelt?.loginTime,
-              icon: Icons.login,
-              context: context),
-          _infoRow(
-              title: 'Logout',
-              value: availablePellAndPelt?.logoutTime,
-              icon: Icons.logout,
-              context: context),
+          // _infoRow(
+          //     title: 'Login',
+          //     value: availablePellAndPelt?.loginTime,
+          //     icon: Icons.login,
+          //     context: context),
+          // _infoRow(
+          //     title: 'Logout',
+          //     value: availablePellAndPelt?.logoutTime,
+          //     icon: Icons.logout,
+          //     context: context),
           FutureBuilder(
             future: Get.find<PeltAndPellController>().getCityFromLatLng(
                 availablePellAndPelt?.locationCoordinates ?? []),

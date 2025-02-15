@@ -29,25 +29,26 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                 const AttendencePeltAndPellAppbar(
                   title: 'PELT & PELL',
                 ),
-                kHeight20,
+                kHeight10,
+                peltAndPellController.pellAndPeltPendingList.isNotEmpty?
                 Text(
                   'Pending Request',
                   style: Theme.of(context)
                       .textTheme
                       .displaySmall
                       ?.copyWith(fontSize: 15.sp),
-                ),
-                adjustHieght(8.h),
+                ):const SizedBox(),
+                adjustHieght(peltAndPellController.pellAndPeltPendingList.isNotEmpty? 8.h:0),
+                peltAndPellController.pellAndPeltPendingList.isNotEmpty?
                 SizedBox(
                   height: 180.h,
-                  child: ListView.separated(
+                  child:Obx(()=> ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount:
                         peltAndPellController.pellAndPeltPendingList.length,
                     itemBuilder: (context, index) {
                       final data =
                           peltAndPellController.pellAndPeltPendingList[index];
-
                       return Card(
                         elevation: 0,
                         child: Container(
@@ -110,14 +111,23 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                       );
                     },
                     separatorBuilder: (context, index) => SizedBox(width: 10.w),
-                  ),
-                ),
+                  )),
+                ):const SizedBox(),
                 adjustHieght(10.h),
+                Text(
+                  'Available Request',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 15.sp),
+                ),
+                adjustHieght(8.h), 
                 SizedBox(
                   height: khieght * .9,
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 30),
                     child: ListView.separated(
+                      physics:const NeverScrollableScrollPhysics(),
                         shrinkWrap: false,
                         itemBuilder: (context, index) =>
                             AttendencePeltAndPellCard(
