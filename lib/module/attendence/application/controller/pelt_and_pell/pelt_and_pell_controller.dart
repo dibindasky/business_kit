@@ -159,7 +159,7 @@ class PeltAndPellController extends GetxController {
   }
 
   RxBool pellAndPeltPendingLoading = false.obs;
-  List<PendingPellAndPeltReq> pellAndPeltPendingList =
+  RxList<PendingPellAndPeltReq> pellAndPeltPendingList =
       <PendingPellAndPeltReq>[].obs;
 
   Future<void> fetchPendingPellAndPelReq(String pendingOrReject) async {
@@ -170,7 +170,7 @@ class PeltAndPellController extends GetxController {
       showCustomToast(message: 'failed to fetch pending pell and pelt request');
       pellAndPeltPendingLoading.value = false;
     }, (success) {
-      pellAndPeltPendingList = success;
+      pellAndPeltPendingList.value = success;
       pellAndPeltPendingLoading.value = false;
     });
     pellAndPeltPendingLoading.value = false;
