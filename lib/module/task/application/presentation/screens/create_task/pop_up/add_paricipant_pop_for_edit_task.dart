@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/core/model/userSearch/user_search_success_responce/user_search_success_responce.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
@@ -1407,94 +1408,7 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                               controller.addParticipantsList.any(
                                   (participant) =>
                                       participant.userId == user.userId);
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                backgroundColor: kblack,
-                                // radius: 20,
-                                child: NetworkImageWithLoader(
-                                  user.photo ?? '',
-                                  radius: 50,
-                                  errorWidget: Image.asset(userProfileDummy),
-                                ),
-                              ),
-                              title: Text(
-                                user.name ?? 'No Name',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 13),
-                              ),
-                              subtitle: Text(
-                                maskEmail(user.email ?? ''),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 10),
-                              ),
-                              trailing: GestureDetector(
-                                onTap: () {
-                                  if (isAddedNotAccepted || isParticipant)
-                                    return;
-                                  if (isAlreadyAdded) {
-                                    controller.addParticipantsList.removeWhere(
-                                        (participant) =>
-                                            participant.userId == user.userId);
-                                    controller.updateUserInRecentlySearched(
-                                        user: user);
-                                  } else {
-                                    final participant = AssignedToDetail(
-                                      name: user.name,
-                                      userId: user.userId,
-                                      isAccepted: 'pending',
-                                    );
-
-                                    controller.addParticipantsList
-                                        .add(participant);
-                                    controller.addUserToRecentlySearched(
-                                        user: user);
-                                  }
-
-                                  taskController.update(['searchUser']);
-                                  log('controller.participants for edit  ${taskController.addParticipantsList.map(
-                                        (element) => element.name,
-                                      ).join(
-                                        ', ',
-                                      )}');
-                                  log('Participants for edit: ${taskController.addParticipantsList.map((e) => e.userId).join(', ')}');
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 15.w, vertical: 5.w),
-                                  decoration: BoxDecoration(
-                                    color: isAlreadyAdded ? null : kneon,
-                                    borderRadius: kBorderRadius5,
-                                    border: Border.all(color: kneonDark),
-                                  ),
-                                  child: isAlreadyAdded
-                                      ? Text(
-                                          isParticipant
-                                              ? 'Participant'
-                                              : isAddedNotAccepted
-                                                  ? 'Pending'
-                                                  : 'Remove',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(color: kneonDark),
-                                        )
-                                      : Text(
-                                          'Add',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(color: kwhite),
-                                        ),
-                                ),
-                              ),
-                            ),
-                          );
+                          return _serachUserTile(user, context, isAddedNotAccepted, isParticipant, isAlreadyAdded, controller, taskController);
                         },
                       );
                     }
@@ -1599,8 +1513,9 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                 ),
                                 trailing: GestureDetector(
                                   onTap: () {
-                                    if (isAddedNotAccepted || isParticipant)
+                                    if (isAddedNotAccepted || isParticipant) {
                                       return;
+                                    }
                                     if (isAlreadyAdded) {
                                       controller.addParticipantsList
                                           .removeWhere((participant) =>
@@ -1773,8 +1688,9 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
                                   ),
                                   trailing: GestureDetector(
                                     onTap: () {
-                                      if (isAddedNotAccepted || isParticipant)
+                                      if (isAddedNotAccepted || isParticipant) {
                                         return;
+                                      }
                                       if (isAlreadyAdded) {
                                         controller.addParticipantsList
                                             .removeWhere((participant) =>
@@ -1878,5 +1794,97 @@ class _AddParticipentsBottomSheetState extends State<AddParticipentsBottomSheet>
         ),
       ],
     );
+  }
+
+  Padding _serachUserTile(UserSearchSuccessResponce user, BuildContext context, bool isAddedNotAccepted, bool isParticipant, bool isAlreadyAdded, CreateTaskController controller, CreateTaskController taskController) {
+    return Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: ListTile(
+                            leading: CircleAvatar(
+                              backgroundColor: kblack,
+                              // radius: 20,
+                              child: NetworkImageWithLoader(
+                                user.photo ?? '',
+                                radius: 50,
+                                errorWidget: Image.asset(userProfileDummy),
+                              ),
+                            ),
+                            title: Text(
+                              user.name ?? 'No Name',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 13),
+                            ),
+                            subtitle: Text(
+                              maskEmail(user.email ?? ''),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 10),
+                            ),
+                            trailing: GestureDetector(
+                              onTap: () {
+                                if (isAddedNotAccepted || isParticipant) {
+                                  return;
+                                }
+                                if (isAlreadyAdded) {
+                                  controller.addParticipantsList.removeWhere(
+                                      (participant) =>
+                                          participant.userId == user.userId);
+                                  controller.updateUserInRecentlySearched(
+                                      user: user);
+                                } else {
+                                  final participant = AssignedToDetail(
+                                    name: user.name,
+                                    userId: user.userId,
+                                    isAccepted: 'pending',
+                                  );
+
+                                  controller.addParticipantsList
+                                      .add(participant);
+                                  controller.addUserToRecentlySearched(
+                                      user: user);
+                                }
+
+                                taskController.update(['searchUser']);
+                                log('controller.participants for edit  ${taskController.addParticipantsList.map(
+                                      (element) => element.name,
+                                    ).join(
+                                      ', ',
+                                    )}');
+                                log('Participants for edit: ${taskController.addParticipantsList.map((e) => e.userId).join(', ')}');
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 15.w, vertical: 5.w),
+                                decoration: BoxDecoration(
+                                  color: isAlreadyAdded ? null : kneon,
+                                  borderRadius: kBorderRadius5,
+                                  border: Border.all(color: kneonDark),
+                                ),
+                                child: isAlreadyAdded
+                                    ? Text(
+                                        isParticipant
+                                            ? 'Participant'
+                                            : isAddedNotAccepted
+                                                ? 'Pending'
+                                                : 'Remove',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kneonDark),
+                                      )
+                                    : Text(
+                                        'Add',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kwhite),
+                                      ),
+                              ),
+                            ),
+                          ),
+                        );
   }
 }
