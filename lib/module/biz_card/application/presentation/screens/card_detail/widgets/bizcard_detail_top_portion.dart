@@ -198,34 +198,37 @@ class BizcardDetailTopPotion extends StatelessWidget {
                         ],
                       )
                     // back and menu button for others card
-                    : Obx(() => Row(children: [
-                          kWidth10,
-                          GestureDetector(
-                            onTap: () {
-                              GoRouter.of(context).pop();
-                            },
-                            child: CircleAvatar(
-                              backgroundColor:
-                                  Theme.of(context).scaffoldBackgroundColor,
-                              child: Icon(
-                                Icons.arrow_back_ios_new,
-                                size: 15.sp,
-                              ),
-                            ),
+                    : kempty,
+                Obx(() => Row(children: [
+                      kWidth10,
+                      GestureDetector(
+                        onTap: () {
+                          GoRouter.of(context).pop();
+                        },
+                        child: CircleAvatar(
+                          backgroundColor:
+                              Theme.of(context).scaffoldBackgroundColor,
+                          child: Icon(
+                            Icons.arrow_back_ios_new,
+                            size: 15.sp,
                           ),
-                          const Spacer(),
-                          if (!fromPreview)
-                            connectionsController.unFollowLoadingList
-                                    .contains(cardController.toUserId)
-                                ? Padding(
-                                    padding: const EdgeInsets.only(right: 10),
-                                    child: SizedBox(
-                                        width: 20.h,
-                                        height: 20.h,
-                                        child: const CircularProgressIndicator(
-                                          backgroundColor: kwhite,
-                                        )),
-                                  )
+                        ),
+                      ),
+                      const Spacer(),
+                      if (!cardController.isLoading.value && !fromPreview)
+                        connectionsController.unFollowLoadingList
+                                .contains(cardController.toUserId)
+                            ? Padding(
+                                padding: const EdgeInsets.only(right: 10),
+                                child: SizedBox(
+                                    width: 20.h,
+                                    height: 20.h,
+                                    child: const CircularProgressIndicator(
+                                      backgroundColor: kwhite,
+                                    )),
+                              )
+                            : ((cardController.isLoading.value)
+                                ? kempty
                                 : PopupMenuButton<String>(
                                     icon: CircleAvatar(
                                       backgroundColor: Theme.of(context)
@@ -336,9 +339,9 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                       ]);
                                       return items;
                                     },
-                                  ),
-                          kWidth10,
-                        ])),
+                                  )),
+                      kWidth10,
+                    ])),
                 kHeight5,
                 Obx(() {
                   /// while scann and connect if the connection is creating for the first time
