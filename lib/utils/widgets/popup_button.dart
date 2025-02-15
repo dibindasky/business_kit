@@ -27,9 +27,11 @@ class PopupBackButton extends StatelessWidget {
             ),
           ),
         ),
-        Text(
-          title ?? '',
-          style: Theme.of(context).textTheme.displayMedium,
+        Expanded(
+          child: Text(
+            title ?? '',
+            style: Theme.of(context).textTheme.displayMedium,
+          ),
         )
       ],
     );
