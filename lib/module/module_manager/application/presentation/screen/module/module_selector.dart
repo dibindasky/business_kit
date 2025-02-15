@@ -28,15 +28,14 @@ class ScreenModuleSelector extends StatelessWidget {
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.task),
-    if (!Get.find<AccessController>().isUser())
-      _ListItemData(
-          color: blackShadeGradient,
-          height: 100.h,
-          // imageUrl: image,
-          title: 'Attendance',
-          subtitle:
-              'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-          module: Module.attendance),
+    _ListItemData(
+        color: blackShadeGradient,
+        height: 100.h,
+        // imageUrl: image,
+        title: 'Attendance',
+        subtitle:
+            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+        module: Module.attendance),
   ];
 
   @override
@@ -61,6 +60,10 @@ class ScreenModuleSelector extends StatelessWidget {
             itemCount: listItems.length,
             // padding: const EdgeInsets.only(top: 10, bottom: 60),
             itemBuilder: (context, index) {
+              if (index == 2 && Get.find<AccessController>().isUser()) {
+                return kempty;
+              }
+
               return ListItem(item: listItems[index]);
             },
           ),
