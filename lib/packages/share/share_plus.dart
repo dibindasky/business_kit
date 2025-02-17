@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 import 'package:bizkit/module/biz_card/domain/model/received_cards/visiting_card_details_responce/visiting_card_details_responce.dart';
 import 'package:flutter/foundation.dart';
@@ -18,6 +19,16 @@ class SharePlus {
 
     // Share PDF file
     await Share.shareXFiles([XFile(tempFile.path)]);
+  }
+
+  static Future<void> shareFileToOtherApps(String filePath) async {
+    File file = File(filePath);
+
+    if (await file.exists()) {
+      await Share.shareXFiles([XFile(filePath)], text: "");
+    } else {
+      log("File not found: $filePath");
+    }
   }
 
   static Future<void> shareVisitingCardDetails(

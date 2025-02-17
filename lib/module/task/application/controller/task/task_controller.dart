@@ -916,20 +916,24 @@ class CreateTaskController extends GetxController {
             (e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted),
           )
           .toList();
+      print(
+          'users list ->  ${(taskModel.assignedTo ?? <TaskAssignedTo>[]).map((e) => '${e.user} ${e.user == singleTask.value.createdBy}').toList().join('-')}');
+      // taskEditLoading.value = false;
+      // return;
     } else {
-// Get users who were selected but haven't accepted yet
+      // Get users who were selected but haven't accepted yet
       List<AssignedToDetail> selectedNotAcceptedUsers = participantsForEditTask
           .where((selected) => participantsNotAccepetYet
               .any((notAccepted) => notAccepted.userId == selected.userId))
           .toList();
 
-// Get previously accepted users who are no longer selected
+      // Get previously accepted users who are no longer selected
       List<AssignedToDetail> removedAcceptedUsers = participants
           .where((accepted) => !participantsForEditTask
               .any((selected) => selected.userId == accepted.userId))
           .toList();
 
-// Get newly added users (users in participantsForEditTask but not in participants or participantsNotAccepetYet)
+      // Get newly added users (users in participantsForEditTask but not in participants or participantsNotAccepetYet)
       List<AssignedToDetail> newlyAddedUsers = participantsForEditTask
           .where((selected) =>
               !participants
@@ -938,7 +942,7 @@ class CreateTaskController extends GetxController {
                   .any((notAccepted) => notAccepted.userId == selected.userId))
           .toList();
 
-// Combine all users and map to TaskAssignedTo
+      // Combine all users and map to TaskAssignedTo
       taskModel.assignedTo = <AssignedToDetail>[
         ...selectedNotAcceptedUsers,
         ...removedAcceptedUsers,
@@ -947,7 +951,7 @@ class CreateTaskController extends GetxController {
           .map((e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted))
           .toList();
 
-// Get IDs of pending users who are not selected
+      // Get IDs of pending users who are not selected
       List<String> notSelectedPendingUserIds = participantsNotAccepetYet
           .where((notAccepted) => !participantsForEditTask
               .any((selected) => selected.userId == notAccepted.userId))
@@ -2759,6 +2763,7 @@ class CreateTaskController extends GetxController {
     });
   }
 
+  /// clear all
   void clearAllDatas() async {
     tasksSearch.clear();
     allPinnedTasks.clear();

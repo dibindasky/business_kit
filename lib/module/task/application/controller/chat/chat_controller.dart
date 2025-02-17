@@ -283,12 +283,13 @@ class ChatController extends GetxController {
       bool fromSend = false}) async {
     /// is the arrived json is a message or operation
     bool isMessage = false;
+    List<AssignedToDetail>? mentions;
     if (decodedMessage['message'] != null) {
+      mentions = ((decodedMessage['mentions'] as List<dynamic>?) ?? [])
+          .map((e) => AssignedToDetail.fromJson(e as Map<String, dynamic>))
+          .toList();
       decodedMessage['message'] = convertMentionsToNames(
-          (decodedMessage['message'] as String?) ?? '',
-          ((decodedMessage['mentions'] as List<dynamic>?) ?? [])
-              .map((e) => AssignedToDetail.fromJson(e as Map<String, dynamic>))
-              .toList());
+          (decodedMessage['message'] as String?) ?? '', mentions);
       print('mentions -> ${decodedMessage['mentions']}');
       print('message ---->   converted  ----> ${decodedMessage['message']}');
     }
@@ -309,6 +310,8 @@ class ChatController extends GetxController {
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
                 ?.map((e) => Reactions.fromJson(e, uid))
                 .toList(),
+            mentions: mentions,
+            isEdited: (decodedMessage['is_edited'] as bool?) ?? false,
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -365,6 +368,7 @@ class ChatController extends GetxController {
             reactions: (decodedMessage['reactions'] as List<dynamic>?)
                 ?.map((e) => Reactions.fromJson(e, uid))
                 .toList(),
+            mentions: mentions,
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -593,6 +597,8 @@ class ChatController extends GetxController {
         break;
 
       case 'subtask_completion':
+        break;
+
       case 'delete_file':
         if (!((decodedMessage['message_exist'] as bool?) ?? true)) {
           noMessage.value = true;

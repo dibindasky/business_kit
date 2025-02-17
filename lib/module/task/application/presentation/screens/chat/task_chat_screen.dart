@@ -8,8 +8,11 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/widgets
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/chat_text_field.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/preview_widgets/preview_container_chat.dart';
 import 'package:bizkit/module/task/application/presentation/widgets/no_access_task_error.dart';
+import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
+import 'package:bizkit/packages/share/share_plus.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/copy_clipboard/copy_clipboard.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -279,10 +282,21 @@ class MessageSelectedAppbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final show = (chatController.selectedMessages.length == 1 &&
-              chatController.selectedMessages.first.sender == false)
-          ? false
-          : chatController.selectedMessages.isNotEmpty;
+      final show =
+          // (chatController.selectedMessages.length == 1 &&
+          //         chatController.selectedMessages.first.sender == false)
+          //     ? false:
+          chatController.selectedMessages.isNotEmpty;
+      final bool sender = show
+          ? (chatController.selectedMessages.first.sender ?? false)
+          : false;
+      final bool file = show &&
+          chatController.selectedMessages.first.file != null &&
+          (chatController.selectedMessages.first.file?.filePath != null);
+      final mention = show &&
+          (chatController.selectedMessages.first.mentions?.isNotEmpty ?? false);
+      final text =
+          show && chatController.selectedMessages.first.textMessage != null;
       return Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 6.h),
           child: AnimatedCrossFade(
@@ -404,8 +418,30 @@ class MessageSelectedAppbar extends StatelessWidget {
                       ?.copyWith(fontSize: 15),
                 ),
                 const Spacer(),
-                if (chatController.selectedMessages.isNotEmpty &&
-                    chatController.selectedMessages.first.textMessage != null)
+                if (sender && text)
+                  InkWell(onTap: () {}, child: const Icon(Icons.edit)),
+                if (sender && text) adjustWidth(10),
+                if (mention)
+                  InkWell(
+                      onTap: () {
+                        final mentions =
+                            chatController.selectedMessages.first.mentions ??
+                                <AssignedToDetail>[];
+                        showModalBottomSheet(
+                          context: context,
+                          enableDrag: true,
+                          constraints: BoxConstraints(maxHeight: khieght * 0.7),
+                          isDismissible: true,
+                          showDragHandle: true,
+                          backgroundColor:
+                              Theme.of(context).scaffoldBackgroundColor,
+                          builder: (context) =>
+                              MentionsListMessageInfo(mentions: mentions),
+                        );
+                      },
+                      child: const Icon(Icons.people)),
+                if (mention) adjustWidth(10),
+                if (text)
                   InkWell(
                       child: const Icon(Icons.copy_sharp),
                       onTap: () {
@@ -414,17 +450,99 @@ class MessageSelectedAppbar extends StatelessWidget {
                                     .textMessage?.message ??
                                 '',
                             context: context);
+                        chatController.clearSelectedMessages();
                       }),
-                if (chatController.selectedMessages.isNotEmpty &&
-                    chatController.selectedMessages.first.textMessage != null)
-                  adjustWidth(10),
-                GestureDetector(
-                    child: const Icon(Icons.delete),
-                    onTap: () {
-                      chatController.deleteMessage();
-                    })
+                if (text) adjustWidth(10),
+                if (sender)
+                  GestureDetector(
+                      child: const Icon(Icons.delete),
+                      onTap: () {
+                        chatController.deleteMessage();
+                      }),
+                if (sender) adjustWidth(10),
+                if (file)
+                  InkWell(
+                      onTap: () {
+                        SharePlus.shareFileToOtherApps(chatController
+                                .selectedMessages.first.file?.filePath ??
+                            '');
+                      },
+                      child: const Icon(Icons.share)),
+                if (file) adjustWidth(10),
               ]),
               duration: const Duration(milliseconds: 300)));
     });
+  }
+}
+
+class MentionsListMessageInfo extends StatelessWidget {
+  const MentionsListMessageInfo({
+    super.key,
+    required this.mentions,
+  });
+
+  final List<AssignedToDetail> mentions;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Text(
+                'Mentions',
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(fontSize: 14),
+              )
+            ],
+          ),
+          Expanded(
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: mentions.length,
+              itemBuilder: (context, index) {
+                final mention = mentions[index];
+                return Card(
+                  elevation: 0,
+                  child: Container(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(10)),
+                    ),
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: kblack,
+                        child: NetworkImageWithLoader(
+                          mention.profilePicture ?? "",
+                          radius: 50,
+                          errorWidget: Text(
+                            (((mention.name ?? '').length >= 2)
+                                    ? mention.name?.substring(0, 2)
+                                    : (mention.name ?? ''))!
+                                .toUpperCase(),
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ),
+                      ),
+                      title: Text(
+                        mention.name ?? 'name',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 14),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -297,39 +297,43 @@ class ParticipantsListBottomSheet extends StatelessWidget {
                           adjustHieght(70.h),
                         ],
                       ),
-                      Positioned(
-                          bottom: 10.h,
-                          left: 20.w,
-                          right: 20.w,
-                          child: FadeInUp(
-                            animate: true,
-                            child: EventButton(
-                              text: taskController.taskEditLoading.value
-                                  ? 'Loading....'
-                                  : 'Done',
-                              onTap: () {
-                                if (taskController
-                                    .addParticipantsList.isNotEmpty) {
-                                  taskController.editTask(
-                                      fromTaskDetail: true,
-                                      taskModel: EditTaskModel(
-                                        taskId: taskId ?? "",
-                                        assignedTo: [],
-                                      ),
-                                      taskId: taskId ?? '',
-                                      context: context);
-                                }
-                              },
-                              textColr: kwhite,
-                              color: neonNewLinearGradient,
-                              borderRadius: 10,
-                              textStyle: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(fontSize: 13.sp),
-                              width: 300.w,
-                            ),
-                          )),
+                      if (taskController.addParticipantsList.isNotEmpty)
+                        Positioned(
+                            bottom: 10.h,
+                            left: 20.w,
+                            right: 20.w,
+                            child: FadeInUp(
+                              animate: true,
+                              child: EventButton(
+                                text: taskController.taskEditLoading.value
+                                    ? 'Loading....'
+                                    : 'Update',
+                                onTap: () {
+                                  if (taskController.taskEditLoading.value) {
+                                    return;
+                                  }
+                                  if (taskController
+                                      .addParticipantsList.isNotEmpty) {
+                                    taskController.editTask(
+                                        fromTaskDetail: true,
+                                        taskModel: EditTaskModel(
+                                          taskId: taskId ?? "",
+                                          assignedTo: [],
+                                        ),
+                                        taskId: taskId ?? '',
+                                        context: context);
+                                  }
+                                },
+                                textColr: kwhite,
+                                color: neonNewLinearGradient,
+                                borderRadius: 10,
+                                textStyle: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(fontSize: 13.sp),
+                                width: 300.w,
+                              ),
+                            )),
                     ],
                   ),
                 ),
