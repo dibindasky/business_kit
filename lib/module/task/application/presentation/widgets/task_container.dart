@@ -90,7 +90,7 @@ class TaskContainer extends StatelessWidget {
         'No Deadline';
 
 // Define the text color
-    final textColor = isMatched ? kOrange : kblack;
+    final textColor = isMatched ? kblack : kred.withOpacity(0.6);
 
     String? created, deadline, taskId;
     bool? spotlightOn;
