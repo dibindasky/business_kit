@@ -449,7 +449,7 @@ class CreateTaskController extends GetxController {
                 });
               }
               singleTask.value = task;
-              checkUserAccess();
+              checkUserAccess(fromHeriarchySingleTaskView.value);
               taskLocalService
                   .addTaskFullDetailsToLocalStorageIfNotPresentInStorage(
                       taskModel: singleTask.value);
@@ -492,7 +492,11 @@ class CreateTaskController extends GetxController {
     }
   }
 
-  Future<bool> checkUserAccess() async {
+  Future<bool> checkUserAccess([bool fromHeirarchy = false]) async {
+    if (fromHeirarchy) {
+      accessDeninedError.value = false;
+      return true;
+    }
     final uid = await SecureStorage.getUserId();
     if (uid == singleTask.value.createdUserDetails?.id) {
       accessDeninedError.value = false;
@@ -1738,8 +1742,14 @@ class CreateTaskController extends GetxController {
     );
   }
 
+  /// variable will br true if the call is from heirarchy list
+  RxBool fromHeriarchySingleTaskView = false.obs;
+
   // Fetches a single task using the provided model
-  void fetchSingleTask({required GetSingleTaskModel singleTaskModel}) async {
+  void fetchSingleTask(
+      {required GetSingleTaskModel singleTaskModel,
+      bool fromHeirarchy = false}) async {
+    fromHeriarchySingleTaskView.value = fromHeirarchy;
     isLoading.value = true;
     isSyncing.value = false;
     fetchSingleTaskError.value = false;
@@ -1768,7 +1778,7 @@ class CreateTaskController extends GetxController {
         // If the fetched task matches the current task, update the singleTask observable
         if (singleTaskModel.taskId == success.id) {
           singleTask.value = success;
-          await checkUserAccess();
+          await checkUserAccess(fromHeirarchy);
           fetchSingleTaskError.value = false;
           isSyncing.value = false; // End syncing indication
           // assign participants to the controller
@@ -1805,7 +1815,7 @@ class CreateTaskController extends GetxController {
           isLoading.value = false;
           // assign participants to the controller
           participants.value = success.assignedToDetails ?? [];
-          checkUserAccess();
+          checkUserAccess(fromHeriarchySingleTaskView.value);
         }
       },
     );

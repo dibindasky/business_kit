@@ -40,6 +40,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
   @override
   void initState() {
     super.initState();
+    _showHint.value = !widget.fromHeirarchy;
     // Hide hint after 3 seconds
     Future.delayed(const Duration(seconds: 3), () {
       _showHint.value = false;
@@ -52,6 +53,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
     final messageCountController = Get.find<MessageCountController>();
     return GestureDetector(
       onHorizontalDragEnd: (details) {
+        if (widget.fromHeirarchy) return;
         // Detect swipe from right to left
         if (details.primaryVelocity! < -100) {
           _showHint.value = false; // Hide hint after swipe
@@ -83,6 +85,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
             child: RefreshIndicator(
               onRefresh: () async {
                 taskController.fetchSingleTask(
+                    fromHeirarchy: widget.fromHeirarchy,
                     singleTaskModel:
                         GetSingleTaskModel(taskId: widget.taskId ?? ''));
               },
