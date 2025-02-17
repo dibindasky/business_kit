@@ -295,7 +295,7 @@ class TaskContainer extends StatelessWidget {
                                             );
                                           },
                                           child: const Text(
-                                            'Pin the Task',
+                                            'Pin the task',
                                             style: TextStyle(color: kblack),
                                           ),
                                         ),
@@ -321,27 +321,27 @@ class TaskContainer extends StatelessWidget {
                                             style: TextStyle(color: kblack),
                                           ),
                                         ),
-                                      if (typeTask?.isOwned == true ||
-                                          tasksInsideFolder?.isOwned == true ||
-                                          tasksInsideInnerFolder?.isOwned ==
-                                              true)
-                                        PopupMenuItem<String>(
-                                          onTap: () {
-                                            showDialog(
-                                              context: context,
-                                              builder: (context) =>
-                                                  SubTaskCreationCustomDialog(
-                                                afterTaskCreation: true,
-                                                taskId: typeTask?.id ?? '',
-                                              ),
-                                            );
-                                          },
-                                          value: 'Add Sub Task',
-                                          child: const Text(
-                                            'Add Sub Task',
-                                            style: TextStyle(color: kblack),
-                                          ),
-                                        ),
+                                      // if (typeTask?.isOwned == true ||
+                                      //     tasksInsideFolder?.isOwned == true ||
+                                      //     tasksInsideInnerFolder?.isOwned ==
+                                      //         true)
+                                      //   PopupMenuItem<String>(
+                                      //     onTap: () {
+                                      //       showDialog(
+                                      //         context: context,
+                                      //         builder: (context) =>
+                                      //             SubTaskCreationCustomDialog(
+                                      //           afterTaskCreation: true,
+                                      //           taskId: typeTask?.id ?? '',
+                                      //         ),
+                                      //       );
+                                      //     },
+                                      //     value: 'Add Sub Task',
+                                      //     child: const Text(
+                                      //       'Add Sub Task',
+                                      //       style: TextStyle(color: kblack),
+                                      //     ),
+                                      //   ),
                                       if (tabIndex != 1 &&
                                           tabIndex != 2 &&
                                           tabIndex != 3 &&

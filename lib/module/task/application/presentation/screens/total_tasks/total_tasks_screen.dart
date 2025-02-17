@@ -52,17 +52,17 @@ class TotalTasksScreen extends StatelessWidget {
           // All task
           PopupMenuItem(
             child: CustomPopupMenuItem(
-              text: 'All Tasks',
+              text: 'Active Tasks',
               onTap: () {
                 if (fromHeirarachy == true) {
-                  homeController.changeSelectedTaskCategory('All');
+                  homeController.changeSelectedTaskCategory('Active Tasks');
                   hierarchyController.changeFilterTaskType('all');
                   hierarchyController.changeTargetUsers(targetUserId ?? '');
                   hierarchyController.filterTasksByType(
                       targetUserId: targetUserId ?? '');
                   Navigator.of(context).pop();
                 } else {
-                  homeController.changeSelectedTaskCategory('All');
+                  homeController.changeSelectedTaskCategory('Active Tasks');
                   taskController.changeFilterTaskType('all');
                   taskController.filterByType();
                   taskController.filterPinnedTasksByType();
