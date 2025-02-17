@@ -9,6 +9,7 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:go_router/go_router.dart';
 
 class MessageWithReactions extends StatefulWidget {
   final Widget child;
@@ -41,7 +42,8 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
   void _showAllReactions() {
     showModalBottomSheet(
       context: context,
-      isScrollControlled: true, // Allow the sheet to be larger
+      isScrollControlled: true,
+      constraints: BoxConstraints(maxHeight: khieght * 0.5),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -49,7 +51,6 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
         return DefaultTabController(
           length: allReactions.keys.length,
           child: SizedBox(
-            height: MediaQuery.of(context).size.height * 0.5,
             child: Column(
               children: [
                 TabBar(
@@ -87,17 +88,20 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
                                 emoji: emoji,
                                 message: widget.message,
                               );
-                              Navigator.pop(context);
+                              GoRouter.of(context).pop(context);
                             },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: kneon.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                emoji,
-                                style: TextStyle(fontSize: 24.sp),
+                            child: FadeIn(
+                              animate: true,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: kGreyNormal.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  emoji,
+                                  style: TextStyle(fontSize: 24.sp),
+                                ),
                               ),
                             ),
                           );
@@ -276,6 +280,7 @@ class _ChatTaskReactionListState extends State<ChatTaskReactionList> {
                 if (reaction.myReaciton) {
                   setState(() {
                     currentReactions.removeAt(index);
+                    GoRouter.of(context).pop(context);
                   });
                   controller.removeReaction(message: widget.message);
                 }
