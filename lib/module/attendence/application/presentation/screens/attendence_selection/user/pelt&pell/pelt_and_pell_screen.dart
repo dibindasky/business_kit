@@ -30,89 +30,107 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                   title: 'PELT & PELL',
                 ),
                 kHeight10,
-                peltAndPellController.pellAndPeltPendingList.isNotEmpty?
-                Text(
-                  'Pending Request',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall
-                      ?.copyWith(fontSize: 15.sp),
-                ):const SizedBox(),
-                adjustHieght(peltAndPellController.pellAndPeltPendingList.isNotEmpty? 8.h:0),
-                peltAndPellController.pellAndPeltPendingList.isNotEmpty?
-                SizedBox(
-                  height: 180.h,
-                  child:Obx(()=> ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount:
-                        peltAndPellController.pellAndPeltPendingList.length,
-                    itemBuilder: (context, index) {
-                      final data =
-                          peltAndPellController.pellAndPeltPendingList[index];
-                      return Card(
-                        elevation: 0,
-                        child: Container(
-                          width: 280.w, // Adjust width for better layout
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: kwhite),
-                          child: Padding(
-                            padding: EdgeInsets.all(12.w),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                buildInfoRow(Icons.login, "Login",
-                                    data.loginTime ?? '', context),
-                                buildInfoRow(Icons.logout, "Logout",
-                                    data.logoutTime ?? '', context),
-                                buildInfoRow(Icons.date_range, "From Date",
-                                    data.fromDate ?? '', context),
-                                buildInfoRow(Icons.date_range, "To Date",
-                                    data.toDate ?? '', context),
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onTertiary
-                                            .withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: Icon(
-                                        Icons.note,
-                                        size: 14.w,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onTertiary,
+                peltAndPellController.pellAndPeltPendingList.isNotEmpty
+                    ? Text(
+                        'Pending Request',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 15.sp),
+                      )
+                    : const SizedBox(),
+                adjustHieght(
+                    peltAndPellController.pellAndPeltPendingList.isNotEmpty
+                        ? 8.h
+                        : 0),
+                peltAndPellController.pellAndPeltPendingList.isNotEmpty
+                    ? SizedBox(
+                        height: 180.h,
+                        child: Obx(() => ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: peltAndPellController
+                                  .pellAndPeltPendingList.length,
+                              itemBuilder: (context, index) {
+                                final data = peltAndPellController
+                                    .pellAndPeltPendingList[index];
+                                return Card(
+                                  elevation: 0,
+                                  child: Container(
+                                    width:
+                                        280.w, // Adjust width for better layout
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        color: kwhite),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(12.w),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          buildInfoRow(Icons.login, "Login",
+                                              data.loginTime ?? '', context),
+                                          buildInfoRow(Icons.logout, "Logout",
+                                              data.logoutTime ?? '', context),
+                                          buildInfoRow(
+                                              Icons.date_range,
+                                              "From Date",
+                                              data.fromDate ?? '',
+                                              context),
+                                          buildInfoRow(
+                                              Icons.date_range,
+                                              "To Date",
+                                              data.toDate ?? '',
+                                              context),
+                                          Row(
+                                            children: [
+                                              Container(
+                                                padding:
+                                                    const EdgeInsets.all(8),
+                                                decoration: BoxDecoration(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onTertiary
+                                                      .withOpacity(0.1),
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                ),
+                                                child: Icon(
+                                                  Icons.note,
+                                                  size: 14.w,
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onTertiary,
+                                                ),
+                                              ),
+                                              SizedBox(width: 6.w),
+                                              Expanded(
+                                                child: Text(
+                                                  data.reason ?? '',
+                                                  maxLines:
+                                                      1, // Limits to 2 lines
+                                                  overflow: TextOverflow
+                                                      .ellipsis, // Adds "..." if text overflows
+                                                  softWrap: true,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall,
+                                                ),
+                                              )
+                                            ],
+                                          )
+                                        ],
                                       ),
                                     ),
-                                    SizedBox(width: 6.w),
-                                    Expanded(
-                                      child: Text(
-                                        data.reason ?? '',
-                                        maxLines: 1, // Limits to 2 lines
-                                        overflow: TextOverflow
-                                            .ellipsis, // Adds "..." if text overflows
-                                        softWrap: true,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
-                                      ),
-                                    )
-                                  ],
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                    separatorBuilder: (context, index) => SizedBox(width: 10.w),
-                  )),
-                ):const SizedBox(),
+                                  ),
+                                );
+                              },
+                              separatorBuilder: (context, index) =>
+                                  SizedBox(width: 10.w),
+                            )),
+                      )
+                    : const SizedBox(),
                 adjustHieght(10.h),
                 Text(
                   'Available Request',
@@ -121,13 +139,13 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                       .displaySmall
                       ?.copyWith(fontSize: 15.sp),
                 ),
-                adjustHieght(8.h), 
+                adjustHieght(8.h),
                 SizedBox(
                   height: khieght * .9,
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 30),
                     child: ListView.separated(
-                      physics:const NeverScrollableScrollPhysics(),
+                        physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: false,
                         itemBuilder: (context, index) =>
                             AttendencePeltAndPellCard(
