@@ -1,4 +1,4 @@
-import 'package:bizkit/utils/constants/emojies.dart';
+import 'package:bizkit/utils/constants/emoji/emojies.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
@@ -41,9 +41,10 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
 
   void _showAllReactions() {
     showModalBottomSheet(
+      showDragHandle: true,
       context: context,
       isScrollControlled: true,
-      constraints: BoxConstraints(maxHeight: khieght * 0.5),
+      constraints: BoxConstraints(maxHeight: khieght * 0.6),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -138,6 +139,7 @@ class _MessageWithReactionsState extends State<MessageWithReactions> {
       child: GestureDetector(
         onTap: () {
           showModalBottomSheet(
+            showDragHandle: true,
             context: context,
             builder: (context) => ChatTaskReactionList(
                 currentReactions: currentReactions, message: widget.message),
