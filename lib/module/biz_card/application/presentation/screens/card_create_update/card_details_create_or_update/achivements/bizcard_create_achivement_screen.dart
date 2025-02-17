@@ -193,53 +193,58 @@ class _BizCardAchivementCreationAndUpdationState
                                                     index: index);
                                               },
                                             )),
-                                    Positioned(
-                                      bottom: 5,
-                                      right: 5,
-                                      child: InkWell(
-                                          onTap: () {
-                                            cameraAndGalleryPickImage(
-                                                tittle: "Choose image from",
-                                                context: context,
-                                                onPressCam: () async {
-                                                  final img =
-                                                      await ImagePickerClass
-                                                          .getImage(
-                                                              camera: true);
-                                                  if (img != null) {
-                                                    personalController
-                                                        .personalAchivementImage
-                                                        .insert(
-                                                            0,
-                                                            ImageCard(
-                                                                image: img
-                                                                    .base64));
-                                                    setState(() {});
-                                                  }
+                                    personalController.personalAchivementImage.length < 3 
+                                        ? Positioned(
+                                            bottom: 5,
+                                            right: 5,
+                                            child: InkWell(
+                                                onTap: () {
+                                                  cameraAndGalleryPickImage(
+                                                      tittle:
+                                                          "Choose image from",
+                                                      context: context,
+                                                      onPressCam: () async {
+                                                        final img =
+                                                            await ImagePickerClass
+                                                                .getImage(
+                                                                    camera:
+                                                                        true);
+                                                        if (img != null) {
+                                                          personalController
+                                                              .personalAchivementImage
+                                                              .insert(
+                                                                  0,
+                                                                  ImageCard(
+                                                                      image: img
+                                                                          .base64));
+                                                          setState(() {});
+                                                        }
+                                                      },
+                                                      onPressGallery: () async {
+                                                        final img =
+                                                            await ImagePickerClass
+                                                                .getImage(
+                                                                    camera:
+                                                                        false);
+                                                        if (img != null) {
+                                                          personalController
+                                                              .personalAchivementImage
+                                                              .insert(
+                                                                  0,
+                                                                  ImageCard(
+                                                                      image: img
+                                                                          .base64));
+                                                          setState(() {});
+                                                        }
+                                                      });
                                                 },
-                                                onPressGallery: () async {
-                                                  final img =
-                                                      await ImagePickerClass
-                                                          .getImage(
-                                                              camera: false);
-                                                  if (img != null) {
-                                                    personalController
-                                                        .personalAchivementImage
-                                                        .insert(
-                                                            0,
-                                                            ImageCard(
-                                                                image: img
-                                                                    .base64));
-                                                    setState(() {});
-                                                  }
-                                                });
-                                          },
-                                          child: const CircleAvatar(
-                                            radius: 30,
-                                            child: Icon(
-                                                Icons.add_a_photo_outlined),
-                                          )),
-                                    )
+                                                child: const CircleAvatar(
+                                                  radius: 30,
+                                                  child: Icon(Icons
+                                                      .add_a_photo_outlined),
+                                                )),
+                                          )
+                                        : const SizedBox(),
                                   ],
                                 ),
                               ),

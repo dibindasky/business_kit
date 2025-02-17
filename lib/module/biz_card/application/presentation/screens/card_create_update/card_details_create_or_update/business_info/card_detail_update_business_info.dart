@@ -87,7 +87,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               AutocompleteTextField(
                 inputType: TextInputType.emailAddress,
                 label: 'Company Mail',
-                validate: Validate.email,
+                validate: Validate.ifValidEmail,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 doAutoFill: false,
                 controller: businessController.companyEmail,
@@ -126,7 +126,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                                   }
                                 },
                                 child: const Icon(Icons.add)),
-                            maxLength: 10,
+                            maxLength: 11,
                             validate: Validate.mobOrLandline,
                             autoValidateMode:
                                 AutovalidateMode.onUserInteraction,
@@ -154,6 +154,8 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 validate: Validate.none,
                 textCapitalization:TextCapitalization.words,
                 labelText: 'Company Story',
+                maxlegth: 500,
+                hintText: 'Enter my story (Max 500 Characters)',
                 maxLines: 5,
                 controller: businessController.companyStoryController,
               ),

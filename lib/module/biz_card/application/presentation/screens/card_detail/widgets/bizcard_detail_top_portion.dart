@@ -198,8 +198,7 @@ class BizcardDetailTopPotion extends StatelessWidget {
                         ],
                       )
                     // back and menu button for others card
-                    : kempty,
-                Obx(() => Row(children: [
+                    : Obx(() => Row(children: [
                       kWidth10,
                       GestureDetector(
                         onTap: () {
@@ -342,6 +341,7 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                   )),
                       kWidth10,
                     ])),
+                
                 kHeight5,
                 Obx(() {
                   /// while scann and connect if the connection is creating for the first time

@@ -79,7 +79,9 @@ class PersonalDetails {
 
   factory PersonalDetails.fromJson(Map<String, dynamic> json) {
     var data = _$PersonalDetailsFromJson(json);
-    return data.copyWith(personalSocialMedia: data.personalSocialMedia?.reversed.toList()); 
+    return data.copyWith(
+        personalSocialMedia: data.personalSocialMedia?.reversed.toList(),
+        personalAchievements: data.personalAchievements?.reversed.toList());
   }
 
   Map<String, dynamic> toJson() => _$PersonalDetailsToJson(this);
