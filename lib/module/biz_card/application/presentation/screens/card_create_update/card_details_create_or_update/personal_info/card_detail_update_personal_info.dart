@@ -365,12 +365,12 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                 kHeight10,
                 // my story
                 CustomTextFormField(
-                  maxlegth: 1000,
+                  maxlegth: 500,
                   validate: Validate.none,
                   labelText: 'My Story',
                   maxLines: 5,
                   controller: personalController.myStoryController,
-                  hintText: 'Enter description (Max: 1000 characters)',
+                  hintText: 'Enter description (Max: 500 characters)',
                 ),
                 kHeight5,
                 CardDetailEditingButtonContainer(

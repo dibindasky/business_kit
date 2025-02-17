@@ -1,11 +1,14 @@
 import 'dart:io';
 
+import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/biz_card/application/presentation/widgets/image_slidable_list.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/image_preview.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class BizcardLogoStoryViewBottomSheet extends StatefulWidget {
   const BizcardLogoStoryViewBottomSheet(
@@ -130,11 +133,12 @@ class _BizcardLogoStoryViewBottomSheetState
     return Column(
       children: [
         InkWell(
-          // onTap: () => Navigator.push(
-          //     context,
-          //     MaterialPageRoute(
-          //         builder: (context) =>
-          //             ScreenImagePreview(image: networkImage!))),
+          onTap: () => GoRouter.of(context)
+              .pushNamed(Routes.slidablePhotoGallery, extra: {
+            'images': [widget.logoNetworkImage??''],
+            'initial': 0,
+            'memory': false,
+          }),
           child: AspectRatio(
             aspectRatio: 16 / 9,
             child: Container(

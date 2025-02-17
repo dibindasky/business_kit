@@ -104,8 +104,10 @@ class BusinessDetails {
   }
 
   factory BusinessDetails.fromJson(Map<String, dynamic> json) {
-    var data= _$BusinessDetailsFromJson(json);
-    return data.copyWith(businessSocialMedia: data.businessSocialMedia?.reversed.toList());
+    var data = _$BusinessDetailsFromJson(json);
+    return data.copyWith(
+        businessSocialMedia: data.businessSocialMedia?.reversed.toList(),
+        businessAchievements: data.businessAchievements?.reversed.toList());
   }
 
   Map<String, dynamic> toJson() => _$BusinessDetailsToJson(this);

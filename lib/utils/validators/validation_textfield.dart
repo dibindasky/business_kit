@@ -101,12 +101,14 @@ class ValidationTextField {
         break;
 
       case Validate.mobOrLandline:
-        if (isValidPhoneNumber(value!)) {
-          return null;
-        } else if (isValidLandlineNumber(value)) {
-          return null;
-        } else {
-          return 'Enter valid mobile or landline number';
+        if (value != null && value.isNotEmpty) {
+          if (isValidPhoneNumber(value)) {
+            return null;
+          } else if (isValidLandlineNumber(value)) {
+            return null;
+          } else {
+            return 'Enter valid mobile or landline number';
+          }
         }
 
       case Validate.rePassword:
