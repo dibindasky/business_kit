@@ -37,7 +37,7 @@ class RecentTasksSection extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () {
-                homeController.changeSelectedTaskCategory('All');
+                homeController.changeSelectedTaskCategory('Active Tasks');
                 taskController.changeFilterTaskType('all');
                 taskController.filterByType();
                 taskController.filterPinnedTasksByType();
