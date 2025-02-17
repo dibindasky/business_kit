@@ -27,6 +27,7 @@ class Message {
   String? localId;
   List<AssignedToDetail>? mentions;
   String? repliedTo;
+  bool isEdited;
 
   Message({
     this.isIndicator = false,
@@ -48,6 +49,7 @@ class Message {
     this.localId,
     this.mentions,
     this.repliedTo,
+    this.isEdited = false,
   });
 
   // Convert a Message instance to a Map
@@ -67,6 +69,7 @@ class Message {
       'timestamp': timestamp,
       'task_id': taskId,
       'local_id': localId,
+      'is_edited': isEdited,
       'reactions': reactions?.map((e) => e.toJson()).toList(),
       'mentions': mentions?.map((e) => e.toJson()).toList(),
     };
@@ -105,6 +108,7 @@ class Message {
       taskId: json['task_id'] as String?,
       isLoadMore: json['is_load_more'] as bool? ?? false,
       deleted: json['deleted'] as bool? ?? false,
+      isEdited: json['is_edited'] as bool? ?? false,
       mentions: (json['mentions'] as List<dynamic>?)
           ?.map((e) => AssignedToDetail.fromJson((e as Map<String, dynamic>)))
           .toList(),
@@ -163,6 +167,7 @@ class Message {
   static const String colMessageType = 'message_type';
   static const String colTimestamp = 'timestamp';
   static const String colTaskId = 'task_id';
+  static const String colIsEdited = 'is_edited';
   // static const String colTextMessage = 'text_message';
   // static const String colPoll = 'poll';
   // static const String colTimeExpense = 'time_expence';
