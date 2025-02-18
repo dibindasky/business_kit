@@ -77,7 +77,7 @@ class LeaveStatusList extends StatelessWidget {
   }
 
   Widget _buildGridLayout(BuildContext context) {
-    final itemCount = leaveController.leaveTypes.length - 1;
+    final itemCount = leaveController.leaveTypes.length;
     final isOdd = itemCount % 2 != 0;
     final gridItemCount = isOdd ? itemCount - 1 : itemCount;
 
@@ -176,7 +176,7 @@ class LeaveStatusList extends StatelessWidget {
                                   .textTheme
                                   .bodyMedium
                                   ?.copyWith(
-                                    fontSize: isGridCard ? 11.sp : 13.sp,
+                                    fontSize: isGridCard ? 10.sp : 13.sp,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                             );
@@ -186,7 +186,7 @@ class LeaveStatusList extends StatelessWidget {
                           ' | ',
                           style:
                               Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontSize: isGridCard ? 16.sp : 13.sp,
+                                    fontSize: isGridCard ? 11.sp : 13.sp,
                                   ),
                         ),
                         TweenAnimationBuilder<int>(
@@ -220,7 +220,7 @@ class LeaveStatusList extends StatelessWidget {
                           '$value',
                           style:
                               Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontSize: 16.sp,
+                                    fontSize: 14.sp,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                         );
@@ -228,7 +228,9 @@ class LeaveStatusList extends StatelessWidget {
                     ),
                     Text(
                       ' | ',
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontSize: 14.sp,
+                          ),
                     ),
                     TweenAnimationBuilder<int>(
                       tween: IntTween(begin: 0, end: available),
@@ -238,7 +240,7 @@ class LeaveStatusList extends StatelessWidget {
                           '$value',
                           style:
                               Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontSize: 16.sp,
+                                    fontSize: 14.sp,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                         );

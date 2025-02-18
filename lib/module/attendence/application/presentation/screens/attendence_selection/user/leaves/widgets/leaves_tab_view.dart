@@ -1,9 +1,6 @@
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_details_bottom_sheet.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
-import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
-import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
-import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,7 +12,6 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:go_router/go_router.dart';
-import 'package:iconsax/iconsax.dart';
 
 class LeavesTabView extends StatelessWidget {
   const LeavesTabView({super.key, required this.tabController});
@@ -141,6 +137,10 @@ class LeavesTabView extends StatelessWidget {
                             Theme.of(context).scaffoldBackgroundColor,
                         builder: (BuildContext context) {
                           return LeaveDetailsBottomSheet(
+                            customDates: leave.customDates ?? [],
+                            fromDate: leave.fromDate ?? '',
+                            toDate: leave.toDate ?? '',
+                            leaveId: leave.id ?? '',
                             leave: leave,
                             appliedDays: appliedDays,
                             isCustomDates: isCustomDates,
@@ -333,127 +333,127 @@ class LeavesTabView extends StatelessWidget {
     );
   }
 
-  /// Shows a confirmation dialog before canceling a leave
-  void showCancelLeaveDialog(
-      BuildContext context,
-      LeaveController leaveController,
-      String leaveId,
-      String? fromDate,
-      String? toDate,
-      List<String>? customDates) {
-    List<String> allDates = [];
-    List<String> selectedDates = [];
+  // /// Shows a confirmation dialog before canceling a leave
+  // void showCancelLeaveDialog(
+  //     BuildContext context,
+  //     LeaveController leaveController,
+  //     String leaveId,
+  //     String? fromDate,
+  //     String? toDate,
+  //     List<String>? customDates) {
+  //   List<String> allDates = [];
+  //   List<String> selectedDates = [];
 
-    if (fromDate != null && toDate != null) {
-      DateTime start = DateTime.parse(fromDate);
-      DateTime end = DateTime.parse(toDate);
-      allDates = List.generate(
-        end.difference(start).inDays + 1,
-        (index) => DateTimeFormater.formatDateOnly(
-            start.add(Duration(days: index)).toString()),
-      );
-    } else if (customDates != null && customDates.isNotEmpty) {
-      allDates = customDates
-          .map((date) => DateTimeFormater.formatDateOnly(date))
-          .toList();
-    }
+  //   if (fromDate != null && toDate != null) {
+  //     DateTime start = DateTime.parse(fromDate);
+  //     DateTime end = DateTime.parse(toDate);
+  //     allDates = List.generate(
+  //       end.difference(start).inDays + 1,
+  //       (index) => DateTimeFormater.formatDateOnly(
+  //           start.add(Duration(days: index)).toString()),
+  //     );
+  //   } else if (customDates != null && customDates.isNotEmpty) {
+  //     allDates = customDates
+  //         .map((date) => DateTimeFormater.formatDateOnly(date))
+  //         .toList();
+  //   }
 
-    showDialog(
-      context: context,
-      builder: (BuildContext dialogContext) {
-        return StatefulBuilder(
-          builder: (context, setState) {
-            return AlertDialog(
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              title: Text(
-                "Cancel Leave",
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 16.sp),
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text("Select the leave dates you want to cancel",
-                      style: Theme.of(context).textTheme.displaySmall),
-                  SizedBox(
-                    height: 190.h,
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: allDates.length,
-                      itemBuilder: (context, index) {
-                        String date = allDates[index];
-                        bool isSelected = selectedDates.contains(date);
+  //   showDialog(
+  //     context: context,
+  //     builder: (BuildContext dialogContext) {
+  //       return StatefulBuilder(
+  //         builder: (context, setState) {
+  //           return AlertDialog(
+  //             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+  //             title: Text(
+  //               "Cancel Leave",
+  //               style: Theme.of(context)
+  //                   .textTheme
+  //                   .displaySmall
+  //                   ?.copyWith(fontSize: 16.sp),
+  //             ),
+  //             content: Column(
+  //               mainAxisSize: MainAxisSize.min,
+  //               children: [
+  //                 Text("Select the leave dates you want to cancel",
+  //                     style: Theme.of(context).textTheme.displaySmall),
+  //                 SizedBox(
+  //                   height: 190.h,
+  //                   child: ListView.builder(
+  //                     shrinkWrap: true,
+  //                     itemCount: allDates.length,
+  //                     itemBuilder: (context, index) {
+  //                       String date = allDates[index];
+  //                       bool isSelected = selectedDates.contains(date);
 
-                        return Card(
-                          color: kneon.withOpacity(0.1),
-                          elevation: 0,
-                          child: CheckboxListTile(
-                            title: Text(date,
-                                style:
-                                    Theme.of(context).textTheme.displaySmall),
-                            value: isSelected,
-                            onChanged: (bool? value) {
-                              setState(() {
-                                if (value == true) {
-                                  selectedDates.add(date);
-                                } else {
-                                  selectedDates.remove(date);
-                                }
-                              });
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => GoRouter.of(dialogContext).pop(),
-                  child: Text("Cancel",
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
-                          ?.copyWith(fontSize: 13.sp, color: kneon)),
-                ),
-                TextButton(
-                  onPressed: () {
-                    if (selectedDates.isNotEmpty) {
-                      leaveController.cancelLeaveRequest(
-                        leaveCancelModel: LeaveCancelModel(
-                          requestId: leaveId,
-                          cancelledDates: selectedDates,
-                        ),
-                      );
-                      GoRouter.of(dialogContext).pop();
-                    } else {
-                      showCustomToast(
-                          message: "Please select at least one date.",
-                          backgroundColor: kred);
-                    }
-                  },
-                  child: Obx(
-                    () => Text(
-                      leaveController.isCancellingLeave.value
-                          ? 'Loading'
-                          : "Confirm",
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
-                          ?.copyWith(fontSize: 13.sp, color: kneon),
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }
+  //                       return Card(
+  //                         color: kneon.withOpacity(0.1),
+  //                         elevation: 0,
+  //                         child: CheckboxListTile(
+  //                           title: Text(date,
+  //                               style:
+  //                                   Theme.of(context).textTheme.displaySmall),
+  //                           value: isSelected,
+  //                           onChanged: (bool? value) {
+  //                             setState(() {
+  //                               if (value == true) {
+  //                                 selectedDates.add(date);
+  //                               } else {
+  //                                 selectedDates.remove(date);
+  //                               }
+  //                             });
+  //                           },
+  //                         ),
+  //                       );
+  //                     },
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //             actions: [
+  //               TextButton(
+  //                 onPressed: () => GoRouter.of(dialogContext).pop(),
+  //                 child: Text("Cancel",
+  //                     style: Theme.of(context)
+  //                         .textTheme
+  //                         .displaySmall
+  //                         ?.copyWith(fontSize: 13.sp, color: kneon)),
+  //               ),
+  //               TextButton(
+  //                 onPressed: () {
+  //                   if (selectedDates.isNotEmpty) {
+  //                     leaveController.cancelLeaveRequest(
+  //                       leaveCancelModel: LeaveCancelModel(
+  //                         requestId: leaveId,
+  //                         cancelledDates: selectedDates,
+  //                       ),
+  //                     );
+  //                     GoRouter.of(dialogContext).pop();
+  //                   } else {
+  //                     showCustomToast(
+  //                         message: "Please select at least one date.",
+  //                         backgroundColor: kred);
+  //                   }
+  //                 },
+  //                 child: Obx(
+  //                   () => Text(
+  //                     leaveController.isCancellingLeave.value
+  //                         ? 'Loading'
+  //                         : "Confirm",
+  //                     style: Theme.of(context)
+  //                         .textTheme
+  //                         .displaySmall
+  //                         ?.copyWith(fontSize: 13.sp, color: kneon),
+  //                   ),
+  //                 ),
+  //               ),
+  //             ],
+  //           );
+  //         },
+  //       );
+  //     },
+  //   );
+  // }
 
   /// Formats leave date string
   String _formatLeaveDates(leave) {
