@@ -152,7 +152,6 @@ class _ScreenLoginState extends State<ScreenLogin>
                                               final isEmail = isValidEmail(
                                                   emailPhoneController.text);
                                               FocusScope.of(context).unfocus();
-
                                               controller.loginUser(
                                                 context,
                                                 authPostModel: isEmail

@@ -1,6 +1,7 @@
 import 'package:bizkit/module/biz_card/application/controller/card/business_details.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/widgets/skip_or_continue_button.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:flutter/material.dart';
@@ -32,11 +33,13 @@ class CardUpdateBankingDetails extends StatelessWidget {
               CustomTextFormField(
                   labelText: 'Company Banking Name',
                   validate: Validate.notNull,
+                  inputFormatters: [AlphabeticInputFormatter()],
                   textCapitalization: TextCapitalization.sentences,
                   controller: businessController.companyBankingName),
               kHeight10,
               // banking details accound number
               CustomTextFormField(
+                 
                   labelText: 'Account Number',
                   validate: Validate.notNull,
                   maxlegth: 20,
@@ -44,6 +47,7 @@ class CardUpdateBankingDetails extends StatelessWidget {
               kHeight10,
               // banking details accound number
               CustomTextFormField(
+                 autoValidateMode: AutovalidateMode.onUserInteraction ,
                 labelText: 'IFSC',
                 maxlegth: 11,
                 textCapitalization: TextCapitalization.characters,
@@ -54,12 +58,14 @@ class CardUpdateBankingDetails extends StatelessWidget {
               kHeight10,
               // upi details
               CustomTextFormField(
+                 autoValidateMode: AutovalidateMode.onUserInteraction,
                   labelText: 'UPI ID',
                   validate: Validate.upi,
                   controller: businessController.uPIIDController),
               kHeight10,
               // gst number
               CustomTextFormField(
+                 autoValidateMode: AutovalidateMode.onUserInteraction,
                   textCapitalization: TextCapitalization.characters,
                   labelText: 'GST Number',
                   validate: Validate.gst,

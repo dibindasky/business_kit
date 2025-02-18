@@ -98,11 +98,7 @@ class BizCardProductsOrBrands extends StatelessWidget {
                                   : 0),
                           scrollDirection: Axis.horizontal,
                           itemBuilder: (context, index) {
-                            if (index ==
-                                    (cardController.bizcardDetail.value
-                                            .businessDetails?.product?.length ??
-                                        0) &&
-                                myCard) {
+                            if (index == 0 && myCard) {
                               return GestureDetector(
                                 onTap: () {
                                   GoRouter.of(context)
@@ -126,8 +122,21 @@ class BizCardProductsOrBrands extends StatelessWidget {
                                 ),
                               );
                             }
+                            // Shift index for accessing products
+                            final adjustedIndex = myCard ? index - 1 : index;
+
+                            // Ensure index is within bounds
+                            if (adjustedIndex < 0 ||
+                                adjustedIndex >=
+                                    (cardController.bizcardDetail.value
+                                            .businessDetails?.product?.length ??
+                                        0)) {
+                              return const SizedBox(); // Prevents index error
+                            }
+
                             final product = cardController.bizcardDetail.value
-                                .businessDetails!.product![index];
+                                .businessDetails!.product![adjustedIndex];
+
                             return AspectRatio(
                               aspectRatio: 0.9,
                               child: GestureDetector(
