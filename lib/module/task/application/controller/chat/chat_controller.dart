@@ -146,9 +146,6 @@ class ChatController extends GetxController {
   /// online users list in chat
   RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
 
-  /// users to mention in message
-  RxList<String> mentionedUserIds = <String>[].obs;
-
   /// last joined user in chat
   Rx<AssignedToDetail>? joinedUser = AssignedToDetail().obs;
 
@@ -162,21 +159,29 @@ class ChatController extends GetxController {
   /// used to show the message date seperation, where to show the date
   Map<String, DateTopMessage> dateRangeSetter = {};
 
+  /// users to mention in message
+  RxList<String> mentionedUserIds = <String>[].obs;
+
   /// show mension list for typing message
   RxList<AssignedToDetail> showMentionList = <AssignedToDetail>[].obs;
 
   /// mention map list
   Map<String, AssignedToDetail> mentionsMap = <String, AssignedToDetail>{};
 
-  /// mentions users list
-  List<AssignedToDetail?> mentionUsers = [];
-
   /// last @ index
   int? lastAtIndex;
 
-  List<MentionData> mentionTracker = []; // Tracks mention positions and users
+  /// Tracks mention positions and users
+  List<MentionData> mentionTracker = [];
+
+  /// last typed text will reflect on each user interaction
   String lastTypedText = '';
+
+  /// current cursor positon of user
   int cursorPosition = 0;
+
+  /// message for edit
+  Message? editingMessage;
 
   /// connect to the channel with task id and handle the messages form the channel
   void connectChannel(BuildContext context, {required String? taskId}) async {
@@ -284,14 +289,15 @@ class ChatController extends GetxController {
     /// is the arrived json is a message or operation
     bool isMessage = false;
     List<AssignedToDetail>? mentions;
+    String? messageWithMention;
     if (decodedMessage['message'] != null) {
+      messageWithMention = decodedMessage['message'] as String?;
+      decodedMessage['message_with_mention'] = messageWithMention;
       mentions = ((decodedMessage['mentions'] as List<dynamic>?) ?? [])
           .map((e) => AssignedToDetail.fromJson(e as Map<String, dynamic>))
           .toList();
       decodedMessage['message'] = convertMentionsToNames(
           (decodedMessage['message'] as String?) ?? '', mentions);
-      print('mentions -> ${decodedMessage['mentions']}');
-      print('message ---->   converted  ----> ${decodedMessage['message']}');
     }
     switch (decodedMessage['message_type']) {
       case 'text':
@@ -1025,11 +1031,6 @@ class ChatController extends GetxController {
     }
 
     lastTypedText = value;
-    print('mention list');
-    for (int i = 0; i < mentionTracker.length; i++) {
-      print(
-          '\n $i, ${mentionTracker[i].user.name}  id-> ${mentionTracker[i].user.id}');
-    }
   }
 
   /// mark the mention by user selection
@@ -1126,10 +1127,15 @@ class ChatController extends GetxController {
   void _updateMentionSuggestions(String query) {
     query = query.toLowerCase();
     if (query.isEmpty) {
-      showMentionList.value = Get.find<CreateTaskController>().participants;
+      showMentionList.value =
+          Get.find<CreateTaskController>().singleTask.value.assignedToDetails ??
+              [];
     } else {
-      showMentionList.value = Get.find<CreateTaskController>()
-          .participants
+      showMentionList.value = (Get.find<CreateTaskController>()
+                  .singleTask
+                  .value
+                  .assignedToDetails ??
+              [])
           .where((user) => (user.name ?? '').toLowerCase().contains(query))
           .toList();
     }
@@ -1217,6 +1223,69 @@ class ChatController extends GetxController {
     return displayMessage;
   }
 
+  /// clear mentions
+  void clearMentionsAfterEdit() {
+    controller.text = '';
+    editingMessage = null;
+    mentionedUserIds.clear();
+    showMentionList.clear();
+    mentionTracker.clear();
+    mentionsMap.clear();
+    clearSelectedMessages();
+  }
+
+  /// Initialize mentions and text field when starting to edit a message
+  void initializeMessageEdit() {
+    /// first message in selected message will be the one to edit
+    Message message = selectedMessages.first;
+    editingMessage = message;
+    // Clear any existing state
+    mentionTracker.clear();
+    mentionedUserIds.clear();
+
+    // Set the message text in the controller
+    controller.text = message.textMessage?.message ?? '';
+
+    // If the message has mentions, reconstruct the mention tracking
+    if (message.mentions?.isNotEmpty ?? false) {
+      final participants = Get.find<CreateTaskController>().participants;
+      final userMap = {for (var user in participants) user.id: user};
+
+      // Find all @mentions in the text
+      RegExp mentionRegex = RegExp(r'@([a-zA-Z0-9]+)');
+      final matches = mentionRegex
+          .allMatches(message.textMessage?.messageWithMention ?? '');
+
+      for (var match in matches) {
+        final userId = match.group(1);
+        if (userId != null && userMap.containsKey(userId)) {
+          final user = userMap[userId]!;
+          final mentionId =
+              '${user.id}_${DateTime.now().microsecondsSinceEpoch}';
+
+          mentionTracker.add(MentionData(
+            id: mentionId,
+            start: match.start,
+            end: match.end,
+            user: user,
+          ));
+        }
+      }
+
+      // Convert IDs to names in the display text
+      final displayText = convertMentionsToNames(
+        message.textMessage?.message ?? '',
+        message.mentions,
+      );
+      controller.text = displayText;
+
+      // Update cursor position to end of text
+      controller.selection = TextSelection.collapsed(
+        offset: controller.text.length,
+      );
+    }
+  }
+
   /// message typing..
   void messageTyping() {
     addMessageToChannel(
@@ -1263,6 +1332,45 @@ class ChatController extends GetxController {
         log('Failed to send message: $e');
         _error = 'Failed to send message: $e';
       }
+    }
+  }
+
+  /// edit text message
+  /// Edit and send a text message with mentions
+  void editTextMessage() async {
+    String text = getFormattedMessage();
+    try {
+      // Update the message's text content
+      editingMessage?.textMessage?.message = text;
+
+      Map<String, dynamic> map = {
+        "message_type": "edit_message",
+        "message": text,
+        "message_id": editingMessage?.messageId,
+      };
+
+      // Handle mentions
+      if (mentionedUserIds.isNotEmpty) {
+        // Add new mentions
+        map['mentions'] = [
+          ...mentionedUserIds.map((e) => e.toString()).toList(),
+          ...(editingMessage?.mentions?.map((e) => e.id).toList() ?? [])
+        ];
+      } 
+
+      addMessageToChannel(data: map);
+
+      // Clear state after successful edit
+      controller.clear();
+      mentionedUserIds.clear();
+      mentionTracker.clear();
+      editingMessage = null;
+      firstLoad = false;
+      clearSelectedMessages();
+    } catch (e) {
+      log('Failed to edit message: $e');
+      _error = 'Failed to edit message: $e';
+      // You might want to show this error to the user
     }
   }
 

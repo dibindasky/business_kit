@@ -8,6 +8,7 @@ class TextMessage {
   String? messageId;
   String? localId;
   String? message;
+  String? messageWithMention;
   bool sender;
   bool isLoadMore;
   bool readByAll;
@@ -22,6 +23,7 @@ class TextMessage {
     this.timestamp,
     this.messageId,
     this.message,
+    this.messageWithMention,
     this.sender = false,
     this.readBy,
     this.localId,
@@ -39,6 +41,7 @@ class TextMessage {
       'profile_picture': profilePicture,
       'message_id': messageId,
       'message': message,
+      'message_with_mention': messageWithMention,
       'timestamp': timestamp,
       'sender': sender,
       'read_by': readBy,
@@ -51,6 +54,7 @@ class TextMessage {
   // Create a Message instance from a Map
   factory TextMessage.fromJson(Map<String, dynamic> json,
       {String? uid, bool fromLocalDb = false}) {
+    print('mention - > data -> ${json['message_with_mention']}');
     return TextMessage(
       messageType: json['message_type'] as String?,
       localId: json['local_id'] as String?,
@@ -60,6 +64,7 @@ class TextMessage {
       profilePicture: json['profile_picture'] as String?,
       messageId: json['message_id'] as String?,
       message: json['message'] as String?,
+      messageWithMention: json['message_with_mention'] as String?,
       timestamp: json['timestamp'] as String?,
       isLoadMore: fromLocalDb
           ? (json['is_load_more'] as int?) == 1
@@ -87,6 +92,7 @@ class TextMessage {
   static const String colProfilePicture = 'profile_picture';
   static const String colMessageId = 'message_id';
   static const String colMessage = 'message';
+  static const String colMessageWithMention = 'message_with_mention';
   static const String colTimestamp = 'timestamp';
   static const String colSender = 'sender';
   static const String colReadBy = 'read_by';
