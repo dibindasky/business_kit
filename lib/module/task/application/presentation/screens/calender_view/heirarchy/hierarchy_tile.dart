@@ -31,6 +31,7 @@ import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -245,721 +246,765 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
       );
     }
 
-    return PopScope(
-      canPop: false,
-      onPopInvoked: (didPop) {
-        if (!controller.selectedFolderContainer.value) {
-          GoRouter.of(context).pop(context);
-        } else {
-          controller.selectedIndices.clear();
-          controller.selectedInnerFolderIds.clear();
-          controller.selectedFolderContainer.value = false;
-        }
+    return GestureDetector(
+      dragStartBehavior: DragStartBehavior.start,
+      onHorizontalDragEnd: (DragEndDetails details) {
+        _onHorizontalDragEnd(controller, details);
       },
-      child: Scaffold(
-        body: SafeArea(
-          child: Obx(
-            () {
-              return Column(
-                children: [
-                  adjustHieght(10),
-                  controller.selectedFolderContainer.value
-                      ? Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: TaskLongPressAppBarItems(
-                            folderId: folderId ?? '',
-                            mergeInnerFolder: true,
-                          ),
-                        )
-                      : Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10.w),
-                          child: Row(
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  GoRouter.of(context).pop(context);
-                                },
-                                child: CircleAvatar(
-                                  backgroundColor:
-                                      Theme.of(context).colorScheme.onPrimary,
-                                  child: Icon(
-                                    Icons.arrow_back_ios_new,
-                                    size: 18.sp,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onTertiary,
-                                  ),
-                                ),
-                              ),
-                              adjustWidth(20.w),
-                              Text(
-                                folderName ?? '',
-                                style:
-                                    Theme.of(context).textTheme.displayMedium,
-                              ),
-                              const Spacer(),
-                              // CustomCircleAvatar(
-                              //   backgroundColor: kblack,
-                              //   onTap: () {
-                              //     if (internetConnectinController
-                              //         .isConnectedToInternet.value) {
-                              //       showInnerFolderDialog();
-                              //     } else {
-                              //       showSnackbar(
-                              //         context,
-                              //         message:
-                              //             'You must be online to create a new inner folder. Please check your internet connection.',
-                              //         backgroundColor: kred,
-                              //         textColor: kwhite,
-                              //       );
-                              //     }
-                              //   },
-                              //   backgroundColorInner: kneon,
-                              //   child: const Icon(
-                              //     Icons.add,
-                              //     size: 20,
-                              //     color: kneon,
-                              //   ),
-                              // ),
-                              GestureDetector(
-                                onTap: () {
-                                  if (internetConnectinController
-                                      .isConnectedToInternet.value) {
-                                    showInnerFolderDialog();
-                                  } else {
-                                    showCustomToast(
-                                        message:
-                                            'You must be online to create a new inner folder. Please check your internet connection.',
-                                        backgroundColor: kred);
-                                  }
-                                },
-                                child: Container(
-                                  width: 50.w,
-                                  height: 50.h,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: lightGrey.withOpacity(0.6),
-                                        spreadRadius: 0,
-                                        blurRadius: 1,
-                                        offset: const Offset(-1, 2),
-                                      ),
-                                    ],
-                                    border: Border.all(color: klightgrey),
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onTertiary,
-                                  ),
-                                  child: const Icon(
-                                    Iconsax.add_square,
-                                    size: 23,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                  adjustHieght(10),
-                  Obx(
-                    () => controller.selectedFolderContainer.value
-                        ? kempty
-                        : EasyInfiniteDateTimeLine(
-                            timeLineProps: const EasyTimeLineProps(
-                              vPadding: 20,
-                              hPadding: 5,
+      child: PopScope(
+        canPop: false,
+        onPopInvoked: (didPop) {
+          if (!controller.selectedFolderContainer.value) {
+            GoRouter.of(context).pop(context);
+          } else {
+            controller.selectedIndices.clear();
+            controller.selectedInnerFolderIds.clear();
+            controller.selectedFolderContainer.value = false;
+          }
+        },
+        child: Scaffold(
+          body: SafeArea(
+            child: Obx(
+              () {
+                return Column(
+                  children: [
+                    adjustHieght(10),
+                    controller.selectedFolderContainer.value
+                        ? Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: TaskLongPressAppBarItems(
+                              folderId: folderId ?? '',
+                              mergeInnerFolder: true,
                             ),
-                            firstDate: DateTime.now(),
-                            lastDate:
-                                DateTime.now().add(const Duration(days: 31)),
-                            focusDate: controller.selectedDate.value,
-                            showTimelineHeader: false,
-                            itemBuilder: (context, date, isSelected, onTap) {
-                              int taskCount = taskController
-                                      .tasksCounts[
-                                          DateFormat('yyyy-MM-dd').format(date)]
-                                      ?.value ??
-                                  0;
-                              return GestureDetector(
+                          )
+                        : Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10.w),
+                            child: Row(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    GoRouter.of(context).pop(context);
+                                  },
+                                  child: CircleAvatar(
+                                    backgroundColor:
+                                        Theme.of(context).colorScheme.onPrimary,
+                                    child: Icon(
+                                      Icons.arrow_back_ios_new,
+                                      size: 18.sp,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onTertiary,
+                                    ),
+                                  ),
+                                ),
+                                adjustWidth(20.w),
+                                Text(
+                                  folderName ?? '',
+                                  overflow: TextOverflow.ellipsis,
+                                  style:
+                                      Theme.of(context).textTheme.displayMedium,
+                                ),
+                                const Spacer(),
+                                GestureDetector(
+                                  onTap: () {
+                                    if (internetConnectinController
+                                        .isConnectedToInternet.value) {
+                                      showInnerFolderDialog();
+                                    } else {
+                                      showCustomToast(
+                                          message:
+                                              'You must be online to create a new inner folder. Please check your internet connection.',
+                                          backgroundColor: kred);
+                                    }
+                                  },
+                                  child: Container(
+                                    width: 50.w,
+                                    height: 50.h,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: lightGrey.withOpacity(0.3),
+                                          spreadRadius: 0,
+                                          blurRadius: 1,
+                                          offset: const Offset(-1, 2),
+                                        ),
+                                      ],
+                                      border: Border.all(color: klightgrey),
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onTertiary,
+                                    ),
+                                    child: const Icon(
+                                      Iconsax.add_square,
+                                      size: 23,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                    adjustHieght(5),
+                    Obx(
+                      () => controller.selectedFolderContainer.value
+                          ? kempty
+                          : EasyInfiniteDateTimeLine(
+                              timeLineProps: const EasyTimeLineProps(
+                                vPadding: 20,
+                                hPadding: 5,
+                              ),
+                              firstDate: DateTime.now(),
+                              lastDate:
+                                  DateTime.now().add(const Duration(days: 31)),
+                              focusDate: controller.selectedDate.value,
+                              showTimelineHeader: false,
+                              itemBuilder: (context, date, isSelected, onTap) {
+                                int taskCount = taskController
+                                        .tasksCounts[DateFormat('yyyy-MM-dd')
+                                            .format(date)]
+                                        ?.value ??
+                                    0;
+                                return GestureDetector(
+                                  onTap: () {
+                                    onTap();
+                                    controller.selctDate(date);
+                                    controller.deadlineDate.value =
+                                        DateTimeFormater.dateTimeFormat(date);
+                                    controller.filterInnerFolderByDeadline(
+                                        filterInnerFolder:
+                                            FilterInnerFolderModel(
+                                                folderId: folderId ?? '',
+                                                filterDate: controller
+                                                    .deadlineDate.value));
+                                  },
+                                  child: Card(
+                                    elevation: isSelected ? 3 : 1,
+                                    margin: const EdgeInsets.all(1),
+                                    child: AnimatedContainer(
+                                      duration:
+                                          const Duration(milliseconds: 300),
+                                      decoration: BoxDecoration(
+                                        borderRadius: kBorderRadius5,
+                                        color: isSelected
+                                            ? Theme.of(context)
+                                                .colorScheme
+                                                .primary
+                                            : Theme.of(context)
+                                                .colorScheme
+                                                .onTertiary,
+                                      ),
+                                      padding: const EdgeInsets.all(5),
+                                      margin: EdgeInsets.symmetric(
+                                          vertical: isSelected ? 0 : 5.h,
+                                          horizontal: isSelected ? 0 : 3.w),
+                                      height: 70.h,
+                                      width: isSelected ? 90.w : 70.w,
+                                      child: Center(
+                                        child: FittedBox(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Text(
+                                                    DateTimeFormater.getMonth(
+                                                        date.month),
+                                                    style:
+                                                        textThinStyle1.copyWith(
+                                                      fontSize: 13,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: isSelected
+                                                          ? kwhite
+                                                          : kblack,
+                                                    ),
+                                                  ),
+                                                  adjustWidth(5.w),
+                                                  Text(
+                                                    date.day.toString(),
+                                                    style:
+                                                        textHeadStyle1.copyWith(
+                                                      fontSize: 13,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      color: isSelected
+                                                          ? kwhite
+                                                          : kblack,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              adjustHieght(3.h),
+                                              Row(
+                                                children: [
+                                                  Text(
+                                                    DateTimeFormater.getWeekDay(
+                                                        date.weekday),
+                                                    style:
+                                                        textHeadStyle1.copyWith(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: isSelected
+                                                          ? kwhite
+                                                          : kblack,
+                                                    ),
+                                                  ),
+                                                  adjustWidth(2.w),
+                                                  Text(
+                                                    ' ($taskCount)',
+                                                    style:
+                                                        textThinStyle1.copyWith(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w200,
+                                                      color: isSelected
+                                                          ? kwhite
+                                                          : kblack,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                              activeColor: kneon,
+                              onDateChange: (selectedDate) {},
+                            ),
+                    ),
+                    adjustHieght(10),
+                    Obx(() {
+                      return Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: controller.isLoading.value
+                            ? Row(
+                                children: [
+                                  Text('Processing',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall
+                                          ?.copyWith(fontSize: 10)),
+                                  kWidth10,
+                                  const SizedBox(
+                                    width: 12,
+                                    height: 12,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 1,
+                                    ),
+                                  )
+                                ],
+                              )
+                            : const SizedBox(),
+                      );
+                    }),
+                    Obx(
+                      () {
+                        // if (controller.getFoldersLoading.value) {
+                        //   return const Expanded(
+                        //     child: Center(
+                        //       child: CircularProgressIndicator(
+                        //         strokeWidth: 3,
+                        //       ),
+                        //     ),
+                        //   );
+                        // }
+                        if (!internetConnectinController
+                                .isConnectedToInternet.value &&
+                            (controller.filteredInnerFolders.isEmpty &&
+                                controller.tasksInsideFolder.isEmpty)) {
+                          return Expanded(
+                            child: SizedBox(
+                              width: 300.w,
+                              child: InternetConnectionLostWidget(
                                 onTap: () {
-                                  onTap();
-                                  controller.selctDate(date);
-                                  controller.deadlineDate.value =
-                                      DateTimeFormater.dateTimeFormat(date);
-                                  // log('Folder ID - folderFilterByDeadline ====> $folderId');
+                                  controller.fetchTasksInsideFolder(
+                                      taskInsideFolder:
+                                          GetTaskInsideAFolderParamsModel(
+                                    folderId: folderId ?? '',
+                                  ));
+
                                   controller.filterInnerFolderByDeadline(
                                       filterInnerFolder: FilterInnerFolderModel(
                                           folderId: folderId ?? '',
                                           filterDate:
                                               controller.deadlineDate.value));
                                 },
-                                child: Card(
-                                  elevation: isSelected ? 3 : 1,
-                                  margin: const EdgeInsets.all(1),
-                                  child: AnimatedContainer(
-                                    duration: const Duration(milliseconds: 300),
-                                    decoration: BoxDecoration(
-                                      borderRadius: kBorderRadius5,
-                                      color: isSelected
-                                          ? Theme.of(context)
-                                              .colorScheme
-                                              .primary
-                                          : Theme.of(context)
-                                              .colorScheme
-                                              .onTertiary,
-                                    ),
-                                    padding: const EdgeInsets.all(5),
-                                    margin: EdgeInsets.symmetric(
-                                        vertical: isSelected ? 0 : 5.h,
-                                        horizontal: isSelected ? 0 : 3.w),
-                                    height: 70.h,
-                                    width: isSelected ? 90.w : 70.w,
-                                    child: Center(
-                                      child: FittedBox(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                Text(
-                                                  DateTimeFormater.getMonth(
-                                                      date.month),
-                                                  style:
-                                                      textThinStyle1.copyWith(
-                                                    fontSize: 13,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: isSelected
-                                                        ? kwhite
-                                                        : kblack,
-                                                  ),
-                                                ),
-                                                adjustWidth(5.w),
-                                                Text(
-                                                  date.day.toString(),
-                                                  style:
-                                                      textHeadStyle1.copyWith(
-                                                    fontSize: 13,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: isSelected
-                                                        ? kwhite
-                                                        : kblack,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            adjustHieght(3.h),
-                                            Row(
-                                              children: [
-                                                Text(
-                                                  DateTimeFormater.getWeekDay(
-                                                      date.weekday),
-                                                  style:
-                                                      textHeadStyle1.copyWith(
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: isSelected
-                                                        ? kwhite
-                                                        : kblack,
-                                                  ),
-                                                ),
-                                                adjustWidth(2.w),
-                                                Text(
-                                                  ' ($taskCount)',
-                                                  style:
-                                                      textThinStyle1.copyWith(
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.w200,
-                                                    color: isSelected
-                                                        ? kwhite
-                                                        : kblack,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                            activeColor: neonShade,
-                            onDateChange: (selectedDate) {},
-                          ),
-                  ),
-                  adjustHieght(10),
-                  Obx(() {
-                    return Padding(
-                      padding: const EdgeInsets.only(left: 20),
-                      child: controller.isLoading.value
-                          ? Row(
-                              children: [
-                                Text('Processing',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleSmall
-                                        ?.copyWith(fontSize: 10)),
-                                kWidth10,
-                                const SizedBox(
-                                  width: 12,
-                                  height: 12,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 1,
-                                  ),
-                                )
-                              ],
-                            )
-                          : const SizedBox(),
-                    );
-                  }),
-                  Obx(
-                    () {
-                      // if (controller.getFoldersLoading.value) {
-                      //   return const Expanded(
-                      //     child: Center(
-                      //       child: CircularProgressIndicator(
-                      //         strokeWidth: 3,
-                      //       ),
-                      //     ),
-                      //   );
-                      // }
-                      if (!internetConnectinController
-                              .isConnectedToInternet.value &&
-                          (controller.filteredInnerFolders.isEmpty &&
-                              controller.tasksInsideFolder.isEmpty)) {
-                        return Expanded(
-                          child: SizedBox(
-                            width: 300.w,
-                            child: InternetConnectionLostWidget(
-                              onTap: () {
-                                controller.fetchTasksInsideFolder(
-                                    taskInsideFolder:
-                                        GetTaskInsideAFolderParamsModel(
-                                  folderId: folderId ?? '',
-                                ));
-
-                                controller.filterInnerFolderByDeadline(
-                                    filterInnerFolder: FilterInnerFolderModel(
-                                        folderId: folderId ?? '',
-                                        filterDate:
-                                            controller.deadlineDate.value));
-                              },
+                              ),
                             ),
-                          ),
-                        );
-                      } else if (controller.filteredInnerFolders.isEmpty &&
-                          controller.tasksInsideFolder.isEmpty) {
-                        return Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ErrorRefreshIndicator(
-                              image: emptyNodata2,
-                              errorMessage: 'No folders or tasks found!',
-                              onRefresh: () {
-                                controller.fetchTasksInsideFolder(
-                                    taskInsideFolder:
-                                        GetTaskInsideAFolderParamsModel(
-                                  folderId: folderId ?? '',
-                                ));
+                          );
+                        } else if (controller.filteredInnerFolders.isEmpty &&
+                            controller.tasksInsideFolder.isEmpty) {
+                          return Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: ErrorRefreshIndicator(
+                                image: emptyNodata2,
+                                errorMessage: 'No folders or tasks found!',
+                                onRefresh: () {
+                                  controller.fetchTasksInsideFolder(
+                                      taskInsideFolder:
+                                          GetTaskInsideAFolderParamsModel(
+                                    folderId: folderId ?? '',
+                                  ));
 
-                                controller.filterInnerFolderByDeadline(
-                                    filterInnerFolder: FilterInnerFolderModel(
-                                        folderId: folderId ?? '',
-                                        filterDate:
-                                            controller.deadlineDate.value));
-                              },
+                                  controller.filterInnerFolderByDeadline(
+                                      filterInnerFolder: FilterInnerFolderModel(
+                                          folderId: folderId ?? '',
+                                          filterDate:
+                                              controller.deadlineDate.value));
+                                },
+                              ),
                             ),
-                          ),
-                        );
-                      } else {
-                        return Expanded(
-                          child: SingleChildScrollView(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (controller.filteredInnerFolders.isNotEmpty)
-                                  Obx(() => ListView.builder(
-                                        shrinkWrap: true,
-                                        physics:
-                                            const NeverScrollableScrollPhysics(),
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8.0),
-                                        itemCount: controller
-                                            .filteredInnerFolders.length,
-                                        itemBuilder: (context, index) {
-                                          final innerFolder = controller
-                                              .filteredInnerFolders[index];
-                                          return Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                vertical: 2.0),
-                                            child: Obx(() {
-                                              return GestureDetector(
-                                                onLongPress: () {
-                                                  if (controller
-                                                          .filteredInnerFolders
-                                                          .length >
-                                                      1) {
-                                                    controller.longPress(index);
-                                                    controller
-                                                        .toggleInnerFolderSelection(
-                                                      controller
-                                                              .filteredInnerFolders[
-                                                                  index]
-                                                              .innerFolderId ??
-                                                          '',
-                                                    );
-                                                  }
-                                                },
-                                                onTap: () {
-                                                  if (controller
-                                                      .selectedFolderContainer
-                                                      .value) {
-                                                    controller.longPress(index);
-                                                    controller.toggleInnerFolderSelection(
-                                                        controller
-                                                                .filteredInnerFolders[
-                                                                    index]
-                                                                .innerFolderId ??
-                                                            '');
-                                                  } else {
-                                                    GoRouter.of(context).pushNamed(
-                                                        Routes
-                                                            .taskInsideTheInnerFolderScreen,
-                                                        extra: {
-                                                          'innerFolderName':
-                                                              innerFolder
-                                                                      .innerFolderName ??
-                                                                  '',
-                                                          'innerFolderId':
-                                                              innerFolder
-                                                                      .innerFolderId ??
-                                                                  '',
-                                                          'folderId':
-                                                              folderId ?? ''
-                                                        });
-                                                    controller.innerFolders;
-                                                    controller.fetchAllTasksInsideAInnerFolder(
-                                                        InnerFolderTasksGetParamsModel(
-                                                            folderId: folderId,
-                                                            innerFolderId: controller
-                                                                    .filteredInnerFolders[
-                                                                        index]
-                                                                    .innerFolderId ??
-                                                                ''));
-                                                  }
-                                                },
-                                                child: FadeInRight(
-                                                  animate: true,
-                                                  child: ListTile(
-                                                    tileColor: controller
-                                                            .selectedIndices
-                                                            .contains(index)
-                                                        ? kneon.withOpacity(0.1)
-                                                        : knill,
-                                                    leading: controller
-                                                            .selectedIndices
-                                                            .contains(index)
-                                                        ? Stack(
-                                                            children: [
-                                                              SizedBox(
-                                                                width: 50.w,
-                                                                height: 50.h,
-                                                                child: Image.asset(
-                                                                    taskFolderImage),
-                                                              ),
-                                                              const Positioned(
-                                                                top: 13,
-                                                                left: 0,
-                                                                right: 0,
-                                                                child:
-                                                                    CircleAvatar(
-                                                                  backgroundColor:
-                                                                      kneon,
-                                                                  radius: 15,
-                                                                  child: Icon(
-                                                                    Icons.check,
-                                                                    // color: kwhite,
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          )
-                                                        : SizedBox(
-                                                            width: 50.w,
-                                                            height: 50.h,
-                                                            child: Image.asset(
-                                                                taskFolderImage),
-                                                          ),
-                                                    title: SizedBox(
-                                                      width: 100,
-                                                      child: Text(
-                                                        innerFolder
-                                                                .innerFolderName ??
-                                                            '',
-                                                        style: Theme.of(context)
-                                                            .textTheme
-                                                            .displaySmall
-                                                            ?.copyWith(
-                                                                fontSize: 13),
-                                                      ),
-                                                    ),
-                                                    trailing:
-                                                        PopupMenuButton<String>(
-                                                      position:
-                                                          PopupMenuPosition
-                                                              .under,
-                                                      enabled:
-                                                          internetConnectinController
-                                                              .isConnectedToInternet
-                                                              .value,
-                                                      onSelected: (value) {
-                                                        if (value ==
-                                                            'Add New Task to Folder') {
-                                                          taskController
-                                                              .searchTasks();
-                                                          showTaskSelectionBottomSheet(
-                                                            context,
-                                                            folderId ?? '',
-                                                            innerFolder
-                                                                    .innerFolderId ??
-                                                                '',
-                                                            true,
-                                                          );
-                                                        } else if (value ==
-                                                            'Edit Inner Folder Name') {
-                                                          showInnerFolderDialog(
-                                                            initialName: innerFolder
-                                                                .innerFolderName,
-                                                            innerFolderId:
-                                                                innerFolder
-                                                                    .innerFolderId,
-                                                          );
-                                                        }
-                                                      },
-                                                      color: kwhite,
-                                                      icon: const Icon(
-                                                        Icons.more_vert,
-                                                      ),
-                                                      // elevation: 0,
-
-                                                      itemBuilder: (context) {
-                                                        return [
-                                                          const PopupMenuItem<
-                                                              String>(
-                                                            value:
-                                                                'Add New Task to Folder',
-                                                            child: Text(
-                                                              'Add task to folder',
-                                                              style: TextStyle(
-                                                                  color:
-                                                                      kblack),
-                                                            ),
-                                                          ),
-                                                          const PopupMenuItem<
-                                                              String>(
-                                                            value:
-                                                                'Edit Inner Folder Name',
-                                                            child: Text(
-                                                              'Edit inner folder name',
-                                                              style: TextStyle(
-                                                                  color:
-                                                                      kblack),
-                                                            ),
-                                                          ),
-                                                          PopupMenuItem<String>(
-                                                            value:
-                                                                'Delete Inner Folder',
-                                                            child: const Text(
-                                                              'Delete inner folder',
-                                                              style: TextStyle(
-                                                                  color:
-                                                                      kblack),
-                                                            ),
-                                                            onTap: () {
-                                                              showConfirmationDialog(
-                                                                context,
-                                                                heading:
-                                                                    'Are you sure you want to delete this folder ?',
-                                                                title:
-                                                                    'Delete Folder',
-                                                                actionButton:
-                                                                    'Delete',
-                                                                onPressed: () {
-                                                                  controller
-                                                                      .deleteInnerFolder(
-                                                                    folderId:
-                                                                        folderId ??
-                                                                            '',
-                                                                    deleteInnerFolder:
-                                                                        DeleteInnerFolderModel(
-                                                                      folderId:
-                                                                          folderId,
-                                                                      innerFolderId:
-                                                                          controller.filteredInnerFolders[index].innerFolderId ??
-                                                                              '',
-                                                                    ),
-                                                                  );
-                                                                },
-                                                              );
-                                                              // showCustomConfirmationDialogue(
-                                                              //   description:
-                                                              //       'Are you sure you want to delete this folder ?',
-                                                              //   buttonText:
-                                                              //       'Delete',
-                                                              //   context:
-                                                              //       context,
-                                                              //   onTap: () {
-                                                              //     controller
-                                                              //         .deleteInnerFolder(
-                                                              //       folderId:
-                                                              //           folderId ??
-                                                              //               '',
-                                                              //       deleteInnerFolder:
-                                                              //           DeleteInnerFolderModel(
-                                                              //         folderId:
-                                                              //             folderId,
-                                                              //         innerFolderId:
-                                                              //             controller.filteredInnerFolders[index].innerFolderId ??
-                                                              //                 '',
-                                                              //       ),
-                                                              //     );
-
-                                                              //     // controller.filterInnerFolderByDeadline(
-                                                              //     //     filterInnerFolder:
-                                                              //     //         FilterInnerFolderModel(
-                                                              //     //             folderId:
-                                                              //     //                 folderId ??
-                                                              //     //                     '',
-                                                              //     //             filterDate: controller
-                                                              //     //                 .deadlineDate
-                                                              //     //                 .value));
-                                                              //     // controller
-                                                              //     //     .fetchTasksInsideFolder(
-                                                              //     //   taskInsideFolder:
-                                                              //     //       GetTaskInsideAFolderParamsModel(
-                                                              //     //     folderId: folderId,
-                                                              //     //   ),
-                                                              //     // );
-                                                              //   },
-                                                              //   title:
-                                                              //       'Delete Folder',
-                                                              //   buttonColor:
-                                                              //       neonShade,
-                                                              // );
-                                                            },
-                                                          ),
-                                                          // const PopupMenuItem<String>(
-                                                          //   value: 'Merge Folders',
-                                                          //   child: Text(
-                                                          //     'Merge Folders',
-                                                          //     style: TextStyle(color: kblack),
-                                                          //   ),
-                                                          // ),
-                                                        ];
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                              );
-                                            }),
-                                          );
-                                        },
-                                      )),
-                                if (controller.tasksInsideFolder.isNotEmpty)
-                                  controller.selectedFolderContainer.value
-                                      ? kempty
-                                      : Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 10),
-                                          child: Align(
-                                            alignment: Alignment.centerLeft,
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 21),
-                                              child: Text(
-                                                'Tasks',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall
-                                                    ?.copyWith(fontSize: 15),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                controller.selectedFolderContainer.value
-                                    ? kempty
-                                    : Obx(
-                                        () => ListView.builder(
+                          );
+                        } else {
+                          return Expanded(
+                            child: SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (controller
+                                      .filteredInnerFolders.isNotEmpty)
+                                    Obx(() => ListView.builder(
                                           shrinkWrap: true,
                                           physics:
                                               const NeverScrollableScrollPhysics(),
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 10.0),
+                                              horizontal: 8.0),
                                           itemCount: controller
-                                              .tasksInsideFolder.length,
+                                              .filteredInnerFolders.length,
                                           itemBuilder: (context, index) {
-                                            final task = controller
-                                                .tasksInsideFolder[index];
-
-                                            return GestureDetector(
-                                              onTap: () {
-                                                log('Main folder task id => ${controller.tasksInsideFolder[index].taskId}');
-
-                                                taskController.fetchSingleTask(
-                                                    singleTaskModel:
-                                                        GetSingleTaskModel(
-                                                            taskId: controller
-                                                                    .tasksInsideFolder[
-                                                                        index]
-                                                                    .taskId ??
-                                                                ''));
-                                                GoRouter.of(context).pushNamed(
-                                                  Routes.taskDeail,
-                                                  pathParameters: {
-                                                    "taskId": controller
-                                                            .tasksInsideFolder[
-                                                                index]
-                                                            .taskId ??
-                                                        ''
+                                            final innerFolder = controller
+                                                .filteredInnerFolders[index];
+                                            return Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 2.0),
+                                              child: Obx(() {
+                                                return GestureDetector(
+                                                  onLongPress: () {
+                                                    if (controller
+                                                            .filteredInnerFolders
+                                                            .length >
+                                                        1) {
+                                                      controller
+                                                          .longPress(index);
+                                                      controller
+                                                          .toggleInnerFolderSelection(
+                                                        controller
+                                                                .filteredInnerFolders[
+                                                                    index]
+                                                                .innerFolderId ??
+                                                            '',
+                                                      );
+                                                    }
                                                   },
+                                                  onTap: () {
+                                                    if (controller
+                                                        .selectedFolderContainer
+                                                        .value) {
+                                                      controller
+                                                          .longPress(index);
+                                                      controller.toggleInnerFolderSelection(
+                                                          controller
+                                                                  .filteredInnerFolders[
+                                                                      index]
+                                                                  .innerFolderId ??
+                                                              '');
+                                                    } else {
+                                                      GoRouter.of(context)
+                                                          .pushNamed(
+                                                              Routes
+                                                                  .taskInsideTheInnerFolderScreen,
+                                                              extra: {
+                                                            'innerFolderName':
+                                                                innerFolder
+                                                                        .innerFolderName ??
+                                                                    '',
+                                                            'innerFolderId':
+                                                                innerFolder
+                                                                        .innerFolderId ??
+                                                                    '',
+                                                            'folderId':
+                                                                folderId ?? ''
+                                                          });
+                                                      controller.innerFolders;
+                                                      controller.fetchAllTasksInsideAInnerFolder(
+                                                          InnerFolderTasksGetParamsModel(
+                                                              folderId:
+                                                                  folderId,
+                                                              innerFolderId: controller
+                                                                      .filteredInnerFolders[
+                                                                          index]
+                                                                      .innerFolderId ??
+                                                                  ''));
+                                                    }
+                                                  },
+                                                  child: FadeInRight(
+                                                    animate: true,
+                                                    child: ListTile(
+                                                      tileColor: controller
+                                                              .selectedIndices
+                                                              .contains(index)
+                                                          ? kneon
+                                                              .withOpacity(0.1)
+                                                          : knill,
+                                                      leading: controller
+                                                              .selectedIndices
+                                                              .contains(index)
+                                                          ? Stack(
+                                                              children: [
+                                                                SizedBox(
+                                                                  width: 50.w,
+                                                                  height: 50.h,
+                                                                  child: Image
+                                                                      .asset(
+                                                                          taskFolderImage),
+                                                                ),
+                                                                const Positioned(
+                                                                  top: 13,
+                                                                  left: 0,
+                                                                  right: 0,
+                                                                  child:
+                                                                      CircleAvatar(
+                                                                    backgroundColor:
+                                                                        kneon,
+                                                                    radius: 15,
+                                                                    child: Icon(
+                                                                      Icons
+                                                                          .check,
+                                                                      // color: kwhite,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            )
+                                                          : SizedBox(
+                                                              width: 50.w,
+                                                              height: 50.h,
+                                                              child: Image.asset(
+                                                                  taskFolderImage),
+                                                            ),
+                                                      title: SizedBox(
+                                                        width: 100,
+                                                        child: Text(
+                                                          innerFolder
+                                                                  .innerFolderName ??
+                                                              '',
+                                                          style:
+                                                              Theme.of(context)
+                                                                  .textTheme
+                                                                  .displaySmall
+                                                                  ?.copyWith(
+                                                                      fontSize:
+                                                                          13),
+                                                        ),
+                                                      ),
+                                                      trailing: PopupMenuButton<
+                                                          String>(
+                                                        position:
+                                                            PopupMenuPosition
+                                                                .under,
+                                                        enabled:
+                                                            internetConnectinController
+                                                                .isConnectedToInternet
+                                                                .value,
+                                                        onSelected: (value) {
+                                                          if (value ==
+                                                              'Add New Task to Folder') {
+                                                            taskController
+                                                                .searchTasks();
+                                                            showTaskSelectionBottomSheet(
+                                                              context,
+                                                              folderId ?? '',
+                                                              innerFolder
+                                                                      .innerFolderId ??
+                                                                  '',
+                                                              true,
+                                                            );
+                                                          } else if (value ==
+                                                              'Edit Inner Folder Name') {
+                                                            showInnerFolderDialog(
+                                                              initialName:
+                                                                  innerFolder
+                                                                      .innerFolderName,
+                                                              innerFolderId:
+                                                                  innerFolder
+                                                                      .innerFolderId,
+                                                            );
+                                                          }
+                                                        },
+                                                        color: kwhite,
+                                                        icon: const Icon(
+                                                          Icons.more_vert,
+                                                        ),
+                                                        // elevation: 0,
+
+                                                        itemBuilder: (context) {
+                                                          return [
+                                                            const PopupMenuItem<
+                                                                String>(
+                                                              value:
+                                                                  'Add New Task to Folder',
+                                                              child: Text(
+                                                                'Add task to folder',
+                                                                style: TextStyle(
+                                                                    color:
+                                                                        kblack),
+                                                              ),
+                                                            ),
+                                                            const PopupMenuItem<
+                                                                String>(
+                                                              value:
+                                                                  'Edit Inner Folder Name',
+                                                              child: Text(
+                                                                'Edit inner folder name',
+                                                                style: TextStyle(
+                                                                    color:
+                                                                        kblack),
+                                                              ),
+                                                            ),
+                                                            PopupMenuItem<
+                                                                String>(
+                                                              value:
+                                                                  'Delete Inner Folder',
+                                                              child: const Text(
+                                                                'Delete inner folder',
+                                                                style: TextStyle(
+                                                                    color:
+                                                                        kblack),
+                                                              ),
+                                                              onTap: () {
+                                                                showConfirmationDialog(
+                                                                  context,
+                                                                  heading:
+                                                                      'Are you sure you want to delete this folder ?',
+                                                                  title:
+                                                                      'Delete Folder',
+                                                                  actionButton:
+                                                                      'Delete',
+                                                                  onPressed:
+                                                                      () {
+                                                                    controller
+                                                                        .deleteInnerFolder(
+                                                                      folderId:
+                                                                          folderId ??
+                                                                              '',
+                                                                      deleteInnerFolder:
+                                                                          DeleteInnerFolderModel(
+                                                                        folderId:
+                                                                            folderId,
+                                                                        innerFolderId:
+                                                                            controller.filteredInnerFolders[index].innerFolderId ??
+                                                                                '',
+                                                                      ),
+                                                                    );
+                                                                  },
+                                                                );
+                                                                // showCustomConfirmationDialogue(
+                                                                //   description:
+                                                                //       'Are you sure you want to delete this folder ?',
+                                                                //   buttonText:
+                                                                //       'Delete',
+                                                                //   context:
+                                                                //       context,
+                                                                //   onTap: () {
+                                                                //     controller
+                                                                //         .deleteInnerFolder(
+                                                                //       folderId:
+                                                                //           folderId ??
+                                                                //               '',
+                                                                //       deleteInnerFolder:
+                                                                //           DeleteInnerFolderModel(
+                                                                //         folderId:
+                                                                //             folderId,
+                                                                //         innerFolderId:
+                                                                //             controller.filteredInnerFolders[index].innerFolderId ??
+                                                                //                 '',
+                                                                //       ),
+                                                                //     );
+
+                                                                //     // controller.filterInnerFolderByDeadline(
+                                                                //     //     filterInnerFolder:
+                                                                //     //         FilterInnerFolderModel(
+                                                                //     //             folderId:
+                                                                //     //                 folderId ??
+                                                                //     //                     '',
+                                                                //     //             filterDate: controller
+                                                                //     //                 .deadlineDate
+                                                                //     //                 .value));
+                                                                //     // controller
+                                                                //     //     .fetchTasksInsideFolder(
+                                                                //     //   taskInsideFolder:
+                                                                //     //       GetTaskInsideAFolderParamsModel(
+                                                                //     //     folderId: folderId,
+                                                                //     //   ),
+                                                                //     // );
+                                                                //   },
+                                                                //   title:
+                                                                //       'Delete Folder',
+                                                                //   buttonColor:
+                                                                //       neonShade,
+                                                                // );
+                                                              },
+                                                            ),
+                                                            // const PopupMenuItem<String>(
+                                                            //   value: 'Merge Folders',
+                                                            //   child: Text(
+                                                            //     'Merge Folders',
+                                                            //     style: TextStyle(color: kblack),
+                                                            //   ),
+                                                            // ),
+                                                          ];
+                                                        },
+                                                      ),
+                                                    ),
+                                                  ),
                                                 );
-                                              },
-                                              child: FadeInUp(
-                                                animate: true,
-                                                child: TaskContainer(
-                                                  tasksFromFoldrs: true,
-                                                  fromFolders: true,
-                                                  tasksFromInnerFolder: false,
-                                                  fromInnerfolder: false,
-                                                  folderId: folderId,
-                                                  isInnerFolderTask: false,
-                                                  tasksInsideFolder: task,
-                                                  index: index,
-                                                ),
-                                              ),
+                                              }),
                                             );
                                           },
+                                        )),
+                                  if (controller.tasksInsideFolder.isNotEmpty)
+                                    controller.selectedFolderContainer.value
+                                        ? kempty
+                                        : Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                vertical: 10),
+                                            child: Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 21),
+                                                child: Text(
+                                                  'Tasks',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall
+                                                      ?.copyWith(fontSize: 15),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                  controller.selectedFolderContainer.value
+                                      ? kempty
+                                      : Obx(
+                                          () => ListView.builder(
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 10.0),
+                                            itemCount: controller
+                                                .tasksInsideFolder.length,
+                                            itemBuilder: (context, index) {
+                                              final task = controller
+                                                  .tasksInsideFolder[index];
+
+                                              return GestureDetector(
+                                                onTap: () {
+                                                  log('Main folder task id => ${controller.tasksInsideFolder[index].taskId}');
+
+                                                  taskController.fetchSingleTask(
+                                                      singleTaskModel:
+                                                          GetSingleTaskModel(
+                                                              taskId: controller
+                                                                      .tasksInsideFolder[
+                                                                          index]
+                                                                      .taskId ??
+                                                                  ''));
+                                                  GoRouter.of(context)
+                                                      .pushNamed(
+                                                    Routes.taskDeail,
+                                                    pathParameters: {
+                                                      "taskId": controller
+                                                              .tasksInsideFolder[
+                                                                  index]
+                                                              .taskId ??
+                                                          ''
+                                                    },
+                                                  );
+                                                },
+                                                child: FadeInUp(
+                                                  animate: true,
+                                                  child: TaskContainer(
+                                                    tasksFromFoldrs: true,
+                                                    fromFolders: true,
+                                                    tasksFromInnerFolder: false,
+                                                    fromInnerfolder: false,
+                                                    folderId: folderId,
+                                                    isInnerFolderTask: false,
+                                                    tasksInsideFolder: task,
+                                                    index: index,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          ),
                                         ),
-                                      ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        );
-                      }
-                    },
-                  ),
-                  adjustHieght(10),
-                ],
-              );
-            },
+                          );
+                        }
+                      },
+                    ),
+                    adjustHieght(10),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
     );
+  }
+
+  void _onHorizontalDragEnd(
+      TaskFolderController controller, DragEndDetails details) {
+    DateTime currentDate = controller.selectedDate.value;
+    DateTime maxDate = DateTime.now().add(const Duration(days: 31));
+    DateTime minDate = DateTime.now();
+    if (details.velocity.pixelsPerSecond.dx < 0) {
+      // Check if adding a day would exceed the max date
+      DateTime nextDate = currentDate.add(const Duration(days: 1));
+      if (nextDate.isBefore(maxDate) || nextDate.isAtSameMomentAs(maxDate)) {
+        controller.selctDate(nextDate);
+
+        // API Call
+        filterInnerFolders(controller, nextDate);
+      } else {
+        log('Cannot go beyond 31 days from current date');
+      }
+    } else if (details.velocity.pixelsPerSecond.dx > 0) {
+      // Check if current date is after minDate before allowing subtraction
+      if (currentDate.isAfter(minDate)) {
+        DateTime prevDate = currentDate.subtract(const Duration(days: 1));
+        controller.selctDate(prevDate);
+
+        // API Call
+        filterInnerFolders(controller, prevDate);
+      } else {
+        log('Cannot go before ${DateTimeFormater.getDateApi(minDate)}');
+      }
+    }
+  }
+
+  void filterInnerFolders(TaskFolderController controller, DateTime nextDate) {
+    controller.selctDate(nextDate);
+    controller.deadlineDate.value = DateTimeFormater.dateTimeFormat(nextDate);
+
+    controller.filterInnerFolderByDeadline(
+        filterInnerFolder: FilterInnerFolderModel(
+            folderId: folderId ?? '',
+            filterDate: controller.deadlineDate.value));
   }
 }

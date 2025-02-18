@@ -33,7 +33,7 @@ class TaskCalenderViewAppBar extends StatelessWidget {
     return Container(
       padding: EdgeInsets.only(left: 10.h),
       width: double.infinity,
-      height: 80.h,
+      height: 70.h,
       child: Row(
         children: [
           const Icon(Icons.calendar_month, color: kneon),
@@ -91,7 +91,7 @@ class TaskCalenderViewAppBar extends StatelessWidget {
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: lightGrey.withOpacity(0.6),
+                          color: lightGrey.withOpacity(0.3),
                           spreadRadius: 0,
                           blurRadius: 1,
                           offset: const Offset(-1, 2),
@@ -343,9 +343,9 @@ class TaskLongPressAppBarItems extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 80.h,
+      height: 50.h,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Row(
           children: [
             GestureDetector(
