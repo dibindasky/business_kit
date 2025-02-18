@@ -28,6 +28,7 @@ class CustomTextFormField extends StatefulWidget {
   final Validate validate;
   final TextCapitalization textCapitalization;
   final bool enabled;
+  final bool autofocus;
   final double textSize;
   final double? padding;
   final List<TextInputFormatter>? inputFormatters;
@@ -38,6 +39,7 @@ class CustomTextFormField extends StatefulWidget {
       this.autoValidateMode,
       this.inputFormatters,
       this.enabled = true,
+      this.autofocus = false,
       this.prefix,
       this.onSubmitted,
       this.validate = Validate.none,
@@ -93,7 +95,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       padding: EdgeInsets.symmetric(horizontal: widget.padding ?? 0),
       child: TextFormField(
         inputFormatters: widget.inputFormatters,
-        autofocus: false,
+        autofocus: widget.autofocus,
         autovalidateMode: widget.autoValidateMode,
         onTapOutside: (event) {
           if (widget.onTapOutside != null) {

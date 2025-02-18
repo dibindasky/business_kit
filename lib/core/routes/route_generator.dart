@@ -83,6 +83,7 @@ import 'package:bizkit/module/module_manager/application/presentation/screen/pro
 import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/widgets/matcho_meter_connection_screen/matcho_meter_connection_screen.dart';
 import 'package:bizkit/module/task/application/presentation/screens/calender_view/calender_view.dart';
 import 'package:bizkit/module/task/application/presentation/screens/calender_view/folder/inside_the_inner_folder.dart';
+import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/edit_message/edit_message_screen.dart';
 import 'package:bizkit/module/task/application/presentation/screens/create_task/add_task.dart';
 import 'package:bizkit/module/task/application/presentation/screens/generate_report/widgets/reports_view.dart';
 import 'package:bizkit/module/task/application/presentation/screens/generate_report/widgets/search_tasks.dart';
@@ -988,6 +989,19 @@ class GoRouterConfig {
         );
       },
     ),
+
+    // chat edit Screen task
+    GoRoute(
+      name: Routes.taskEditMessgeChat,
+      path: Routes.taskEditMessgeChat,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const ScreenChatMessageEdit(),
+        );
+      },
+    ),
+
     GoRoute(
       name: Routes.taskChatScreen,
       path: Routes.taskChatScreen,

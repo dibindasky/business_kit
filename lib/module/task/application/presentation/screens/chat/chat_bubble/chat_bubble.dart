@@ -14,11 +14,13 @@ import 'package:get/get.dart';
 class ChatBubble extends StatelessWidget {
   final Message message;
   final bool showArrow;
+  final bool fromEdit;
 
   const ChatBubble({
     super.key,
     required this.message,
     this.showArrow = true,
+    this.fromEdit = false,
   });
 
   @override
@@ -80,8 +82,9 @@ class ChatBubble extends StatelessWidget {
                   child: MessageWithReactions(
                     message: this.message,
                     sender: message.sender,
-                    showReactionButton:
-                        selected && (controller.selectedMessages.length == 1),
+                    showReactionButton: fromEdit
+                        ? false
+                        : (selected && (controller.selectedMessages.length == 1)),
                     onReactionSelected: (value) {},
                     child: Padding(
                       padding: EdgeInsets.only(

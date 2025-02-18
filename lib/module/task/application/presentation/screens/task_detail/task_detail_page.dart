@@ -244,7 +244,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
                       isExtended: true,
                       child: const Icon(
                         Iconsax.message,
-                        color: kwhite,
+                        color: kneon,
                         size: 30,
                       ),
                     ),

@@ -166,67 +166,68 @@ class ParticipantsListBottomSheet extends StatelessWidget {
                               );
                             },
                           ),
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount:
-                                taskController.participantsNotAccepetYet.length,
-                            itemBuilder: (context, index) {
-                              return Card(
-                                elevation: 0,
-                                // color: kneon.withOpacity(0.1),
-                                child: Container(
-                                  margin: const EdgeInsets.only(bottom: 10),
-                                  decoration: const BoxDecoration(
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(10)),
-                                  ),
-                                  child: ListTile(
-                                    leading: CircleAvatar(
-                                      backgroundColor: kblack,
-                                      child: NetworkImageWithLoader(
-                                        taskController
-                                                .participantsNotAccepetYet[
-                                                    index]
-                                                .profilePicture ??
-                                            "",
-                                        radius: 50,
-                                        errorWidget: Text(
+                          Obx(() => ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: taskController
+                                    .participantsNotAccepetYet.length,
+                                itemBuilder: (context, index) {
+                                  return Card(
+                                    elevation: 0,
+                                    // color: kneon.withOpacity(0.1),
+                                    child: Container(
+                                      margin: const EdgeInsets.only(bottom: 10),
+                                      decoration: const BoxDecoration(
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(10)),
+                                      ),
+                                      child: ListTile(
+                                        leading: CircleAvatar(
+                                          backgroundColor: kblack,
+                                          child: NetworkImageWithLoader(
+                                            taskController
+                                                    .participantsNotAccepetYet[
+                                                        index]
+                                                    .profilePicture ??
+                                                "",
+                                            radius: 50,
+                                            errorWidget: Text(
+                                              taskController
+                                                      .participantsNotAccepetYet[
+                                                          index]
+                                                      .name
+                                                      ?.substring(0, 2)
+                                                      .toUpperCase() ??
+                                                  '',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium,
+                                            ),
+                                          ),
+                                        ),
+                                        title: Text(
                                           taskController
                                                   .participantsNotAccepetYet[
                                                       index]
-                                                  .name
-                                                  ?.substring(0, 2)
-                                                  .toUpperCase() ??
-                                              '',
+                                                  .name ??
+                                              'name',
                                           style: Theme.of(context)
                                               .textTheme
-                                              .bodyMedium,
+                                              .displaySmall
+                                              ?.copyWith(fontSize: 14),
+                                        ),
+                                        trailing: Text(
+                                          'Pending',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(color: kyellow),
                                         ),
                                       ),
                                     ),
-                                    title: Text(
-                                      taskController
-                                              .participantsNotAccepetYet[index]
-                                              .name ??
-                                          'name',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(fontSize: 14),
-                                    ),
-                                    trailing: Text(
-                                      'Pending',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(color: kyellow),
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
+                                  );
+                                },
+                              )),
                           ListView.builder(
                             shrinkWrap: true,
                             // padding: EdgeInsets.only(bottom: 30.h),
