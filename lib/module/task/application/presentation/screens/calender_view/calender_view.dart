@@ -56,170 +56,163 @@ class ScreenTaskCalenderView extends StatelessWidget {
                   taskCalenderViewController.selectedFolderContainer.value
                       ? kempty
                       : adjustHieght(5.h),
-                  taskCalenderViewController.selectedFolderContainer.value ||
-                          taskCalenderViewController.taskTabChangeIndex.value ==
-                              0
-                      ? kempty
-                      : Obx(
-                          () {
-                            return EasyInfiniteDateTimeLine(
-                              timeLineProps: const EasyTimeLineProps(
-                                vPadding: 20,
-                                hPadding: 5,
-                              ),
-                              firstDate: DateTime.now(),
-                              lastDate:
-                                  DateTime.now().add(const Duration(days: 31)),
-                              focusDate: taskController.selectedDate.value,
-                              showTimelineHeader: false,
-                              itemBuilder: (context, date, isSelected, onTap) {
-                                return Obx(
-                                  () {
-                                    var taskCount = taskController
-                                            .tasksCounts[
-                                                DateFormat('yyyy-MM-dd')
-                                                    .format(date)]
-                                            ?.value ??
-                                        0;
+                  if (taskCalenderViewController
+                          .selectedFolderContainer.value ||
+                      taskCalenderViewController.taskTabChangeIndex.value == 0)
+                    kempty
+                  else
+                    Obx(
+                      () {
+                        return EasyInfiniteDateTimeLine(
+                          timeLineProps: const EasyTimeLineProps(
+                            vPadding: 20,
+                            hPadding: 5,
+                          ),
+                          firstDate: DateTime.now(),
+                          lastDate:
+                              DateTime.now().add(const Duration(days: 31)),
+                          focusDate: taskController.selectedDate.value,
+                          showTimelineHeader: false,
+                          itemBuilder: (context, date, isSelected, onTap) {
+                            return Obx(
+                              () {
+                                var taskCount = taskController
+                                        .tasksCounts[DateFormat('yyyy-MM-dd')
+                                            .format(date)]
+                                        ?.value ??
+                                    0;
 
-                                    return GestureDetector(
-                                      onTap: () {
-                                        onTap();
-                                        taskController.selctDate(date);
+                                return GestureDetector(
+                                  onTap: () {
+                                    onTap();
+                                    taskController.selctDate(date);
 
-                                        if (taskCalenderViewController
-                                                .taskTabChangeIndex.value ==
-                                            1) {
-                                          taskController.deadlineDate.value =
-                                              DateTimeFormater.dateTimeFormat(
-                                                  date);
-                                          taskController.taskFilterByDeadline();
-                                        } else if (taskCalenderViewController
-                                                .taskTabChangeIndex.value ==
-                                            2) {
-                                          folderController.deadlineDate.value =
-                                              DateTimeFormater.dateTimeFormat(
-                                                  date);
+                                    if (taskCalenderViewController
+                                            .taskTabChangeIndex.value ==
+                                        1) {
+                                      taskController.deadlineDate.value =
+                                          DateTimeFormater.dateTimeFormat(date);
+                                      taskController.taskFilterByDeadline();
+                                    } else if (taskCalenderViewController
+                                            .taskTabChangeIndex.value ==
+                                        2) {
+                                      folderController.deadlineDate.value =
+                                          DateTimeFormater.dateTimeFormat(date);
 
-                                          folderController
-                                              .filterFoldersByDeadline(
-                                                  filterFolder:
-                                                      FilterFolderByDeadlineModel(
-                                                          filterDate:
-                                                              folderController
-                                                                  .deadlineDate
-                                                                  .value));
-                                        }
-                                      },
-                                      child: Card(
-                                        elevation: isSelected ? 3 : 1,
-                                        margin: const EdgeInsets.all(1),
-                                        child: AnimatedContainer(
-                                          duration:
-                                              const Duration(milliseconds: 300),
-                                          decoration: BoxDecoration(
-                                            borderRadius: kBorderRadius5,
-                                            color: isSelected
-                                                ? Theme.of(context)
-                                                    .colorScheme
-                                                    .primary
-                                                : Theme.of(context)
-                                                    .colorScheme
-                                                    .onTertiary,
-                                          ),
-                                          padding: const EdgeInsets.all(5),
-                                          margin: EdgeInsets.symmetric(
-                                              vertical: isSelected ? 0 : 5.h,
-                                              horizontal: isSelected ? 0 : 3.w),
-                                          height: 70.h,
-                                          width: isSelected ? 90.w : 70.w,
-                                          child: Center(
-                                            child: FittedBox(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
+                                      folderController.filterFoldersByDeadline(
+                                          filterFolder:
+                                              FilterFolderByDeadlineModel(
+                                                  filterDate: folderController
+                                                      .deadlineDate.value));
+                                    }
+                                  },
+                                  child: Card(
+                                    elevation: isSelected ? 3 : 1,
+                                    margin: const EdgeInsets.all(1),
+                                    child: AnimatedContainer(
+                                      duration:
+                                          const Duration(milliseconds: 300),
+                                      decoration: BoxDecoration(
+                                        borderRadius: kBorderRadius5,
+                                        color: isSelected
+                                            ? Theme.of(context)
+                                                .colorScheme
+                                                .primary
+                                            : Theme.of(context)
+                                                .colorScheme
+                                                .onTertiary,
+                                      ),
+                                      padding: const EdgeInsets.all(5),
+                                      margin: EdgeInsets.symmetric(
+                                          vertical: isSelected ? 0 : 5.h,
+                                          horizontal: isSelected ? 0 : 3.w),
+                                      height: 70.h,
+                                      width: isSelected ? 90.w : 70.w,
+                                      child: Center(
+                                        child: FittedBox(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Row(
                                                 children: [
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        DateTimeFormater
-                                                            .getMonth(
-                                                                date.month),
-                                                        style: textThinStyle1
-                                                            .copyWith(
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          color: isSelected
-                                                              ? kwhite
-                                                              : kblack,
-                                                        ),
-                                                      ),
-                                                      adjustWidth(5.w),
-                                                      Text(
-                                                        date.day.toString(),
-                                                        style: textHeadStyle1
-                                                            .copyWith(
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: isSelected
-                                                              ? kwhite
-                                                              : kblack,
-                                                        ),
-                                                      ),
-                                                    ],
+                                                  Text(
+                                                    DateTimeFormater.getMonth(
+                                                        date.month),
+                                                    style:
+                                                        textThinStyle1.copyWith(
+                                                      fontSize: 13,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: isSelected
+                                                          ? kwhite
+                                                          : kblack,
+                                                    ),
                                                   ),
-                                                  adjustHieght(3.h),
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        DateTimeFormater
-                                                            .getWeekDay(
-                                                                date.weekday),
-                                                        style: textHeadStyle1
-                                                            .copyWith(
-                                                          fontSize: 12,
-                                                          fontWeight:
-                                                              FontWeight.w400,
-                                                          color: isSelected
-                                                              ? kwhite
-                                                              : kblack,
-                                                        ),
-                                                      ),
-                                                      adjustWidth(2.w),
-                                                      Text(
-                                                        ' ($taskCount)',
-                                                        style: textThinStyle1
-                                                            .copyWith(
-                                                          fontSize: 12,
-                                                          fontWeight:
-                                                              FontWeight.w200,
-                                                          color: isSelected
-                                                              ? kwhite
-                                                              : kblack,
-                                                        ),
-                                                      ),
-                                                    ],
+                                                  adjustWidth(5.w),
+                                                  Text(
+                                                    date.day.toString(),
+                                                    style:
+                                                        textHeadStyle1.copyWith(
+                                                      fontSize: 13,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      color: isSelected
+                                                          ? kwhite
+                                                          : kblack,
+                                                    ),
                                                   ),
                                                 ],
                                               ),
-                                            ),
+                                              adjustHieght(3.h),
+                                              Row(
+                                                children: [
+                                                  Text(
+                                                    DateTimeFormater.getWeekDay(
+                                                        date.weekday),
+                                                    style:
+                                                        textHeadStyle1.copyWith(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: isSelected
+                                                          ? kwhite
+                                                          : kblack,
+                                                    ),
+                                                  ),
+                                                  adjustWidth(2.w),
+                                                  Text(
+                                                    ' ($taskCount)',
+                                                    style:
+                                                        textThinStyle1.copyWith(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w200,
+                                                      color: isSelected
+                                                          ? kwhite
+                                                          : kblack,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ),
-                                    );
-                                  },
+                                    ),
+                                  ),
                                 );
                               },
-                              activeColor: kneon,
-                              selectionMode: const SelectionMode.autoCenter(),
-                              onDateChange: (selectedDate) {},
                             );
                           },
-                        ),
+                          activeColor: kneon,
+                          selectionMode: const SelectionMode.autoCenter(),
+                          onDateChange: (selectedDate) {},
+                        );
+                      },
+                    ),
                   Obx(() => Padding(
                         padding: const EdgeInsets.only(left: 20),
                         child: folderController.isLoading.value &&
@@ -286,26 +279,10 @@ class ScreenTaskCalenderView extends StatelessWidget {
       DateTime nextDate = currentDate.add(const Duration(days: 1));
       if (nextDate.isBefore(maxDate) || nextDate.isAtSameMomentAs(maxDate)) {
         taskController.selctDate(nextDate);
-        log('Swiped right: Selected next date ${taskController.selectedDate.value}');
 
         // API Call
         filterByDeadline(taskCalenderViewController, taskController, nextDate,
             folderController);
-
-        // Force timeline to update focus
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (context.mounted) {
-            // Update the timeline's focus date
-            EasyInfiniteDateTimeLine(
-              focusDate: nextDate,
-              firstDate: DateTime.now(),
-              selectionMode: const SelectionMode.autoCenter(),
-              lastDate: maxDate,
-              showTimelineHeader: false,
-              onDateChange: (selectedDate) {},
-            );
-          }
-        });
       } else {
         log('Cannot go beyond 31 days from current date');
       }
@@ -315,26 +292,10 @@ class ScreenTaskCalenderView extends StatelessWidget {
       if (currentDate.isAfter(minDate)) {
         DateTime prevDate = currentDate.subtract(const Duration(days: 1));
         taskController.selctDate(prevDate);
-        log('Swiped left: Selected previous date ${taskController.selectedDate.value}');
 
         // API Call
         filterByDeadline(taskCalenderViewController, taskController, prevDate,
             folderController);
-
-        // Force timeline to update focus
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (context.mounted) {
-            // Update the timeline's focus date
-            EasyInfiniteDateTimeLine(
-              focusDate: prevDate,
-              firstDate: DateTime.now(),
-              lastDate: maxDate,
-              selectionMode: const SelectionMode.autoCenter(),
-              showTimelineHeader: false,
-              onDateChange: (selectedDate) {},
-            );
-          }
-        });
       } else {
         log('Cannot go before ${DateTimeFormater.getDateApi(minDate)}');
       }
