@@ -486,7 +486,7 @@ class _AttendenceAddNewLeaveScreenState
                               leaveController.submitLeaveRequest(
                                 context: context,
                                 leaveRequestModel: LeaveRequestModel(
-                                  attachements: [],
+                                  attachments: [],
                                   leaveCategory: leaveType ?? '',
                                   reason: leaveController
                                       .leaveReasonController.text,

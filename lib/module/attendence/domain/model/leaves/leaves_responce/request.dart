@@ -27,6 +27,7 @@ class Request {
   String? name;
   @JsonKey(name: 'profile_picture')
   String? profilePicture;
+  List<String>? attachments;
 
   Request({
     this.id,
@@ -42,6 +43,7 @@ class Request {
     this.customDates,
     this.name,
     this.profilePicture,
+    this.attachments,
   });
 
   factory Request.fromJson(Map<String, dynamic> json) {

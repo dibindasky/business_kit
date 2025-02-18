@@ -22,6 +22,9 @@ Request _$RequestFromJson(Map<String, dynamic> json) => Request(
           .toList(),
       name: json['name'] as String?,
       profilePicture: json['profile_picture'] as String?,
+      attachments: (json['attachments'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
     );
 
 Map<String, dynamic> _$RequestToJson(Request instance) => <String, dynamic>{
@@ -38,4 +41,5 @@ Map<String, dynamic> _$RequestToJson(Request instance) => <String, dynamic>{
       'custom_dates': instance.customDates,
       'name': instance.name,
       'profile_picture': instance.profilePicture,
+      'attachments': instance.attachments,
     };

@@ -141,7 +141,7 @@ class LeaveController extends GetxController {
     isSubmittingLeaveRequest.value = true;
 
     // Convert selected files to Base64 encoding or pass an empty list if none
-    leaveRequestModel.attachements = selectedFiles.isNotEmpty
+    leaveRequestModel.attachments = selectedFiles.isNotEmpty
         ? selectedFiles
             .map(
                 (file) => base64Encode(File(file.path ?? '').readAsBytesSync()))

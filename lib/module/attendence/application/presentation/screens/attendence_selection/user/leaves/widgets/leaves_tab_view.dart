@@ -132,7 +132,7 @@ class LeavesTabView extends StatelessWidget {
                         isDismissible: true,
                         showDragHandle: true,
                         isScrollControlled: true,
-                        constraints: BoxConstraints(maxHeight: khieght * 0.6),
+                        constraints: BoxConstraints(maxHeight: khieght * 0.8),
                         backgroundColor:
                             Theme.of(context).scaffoldBackgroundColor,
                         builder: (BuildContext context) {
