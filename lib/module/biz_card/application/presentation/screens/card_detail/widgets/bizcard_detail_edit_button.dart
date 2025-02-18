@@ -4,7 +4,6 @@ import 'package:bizkit/module/biz_card/application/controller/card/create_contro
 import 'package:bizkit/module/biz_card/application/controller/card/personal_details.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -17,7 +16,12 @@ class BizcardDetailEditButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cardController = Get.find<CardController>();
-    return Column(
+    double maxWidth = MediaQuery.of(context).size.width - 50; // Adjusting for margins
+    double completionPercentage =
+        (cardController.bizcardDetail.value.completionLevel ?? 10) / 100;
+    double progressWidth = maxWidth * completionPercentage;
+
+    return Obx(()=> Column(
       children: [
         kHeight30,
         GestureDetector(
@@ -33,7 +37,7 @@ class BizcardDetailEditButton extends StatelessWidget {
           },
           child: Stack(
             children: [
-              // background color
+              // Background color
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 25),
                 width: double.infinity,
@@ -46,16 +50,10 @@ class BizcardDetailEditButton extends StatelessWidget {
                       Theme.of(context).colorScheme.secondary.withOpacity(0.2),
                 ),
               ),
-              // persentage color
+              // Percentage progress color
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 25),
-                width: cardController.bizcardDetail.value.completionLevel ==
-                        null
-                    ? double.infinity
-                    : (kwidth *
-                        ((cardController.bizcardDetail.value.completionLevel ??
-                                10) /
-                            100)),
+                width: progressWidth, // Proper width calculation
                 height: 40,
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(
@@ -64,7 +62,7 @@ class BizcardDetailEditButton extends StatelessWidget {
                   color: Theme.of(context).colorScheme.primary,
                 ),
               ),
-              // data
+              // Data display
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 20),
                 width: double.infinity,
@@ -77,11 +75,8 @@ class BizcardDetailEditButton extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    cardController.bizcardDetail.value.completionLevel ==
-                                null ||
-                            cardController
-                                    .bizcardDetail.value.completionLevel ==
-                                100
+                    cardController.bizcardDetail.value.completionLevel == null ||
+                            cardController.bizcardDetail.value.completionLevel == 100
                         ? 'Manage Card'
                         : '${cardController.bizcardDetail.value.completionLevel ?? 10}% Completed',
                     style: Theme.of(context).textTheme.displaySmall,
@@ -91,22 +86,7 @@ class BizcardDetailEditButton extends StatelessWidget {
             ],
           ),
         ),
-        // EventButton(
-        //     text: 'Edit Card',
-        //     onTap: () {
-        //       if (cardController.isLoading.value) {
-        //         return;
-        //       }
-        //       GoRouter.of(context).pushNamed(Routes.cardUpdating);
-        //       Get.find<PersonalDetailsController>()
-        //           .getPersonalDetails(cardController.bizcardDetail.value);
-        //       Get.find<BusinesDetailsController>()
-        //           .getBusinessDetails(cardController.bizcardDetail.value);
-        //     },
-        //     showGradiant: false,
-        //     margin: const EdgeInsets.symmetric(horizontal: 20),
-        //     width: double.infinity),
       ],
-    );
+    ));
   }
 }

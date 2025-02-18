@@ -213,9 +213,7 @@ class ProductBuilder extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             if (index ==
-                (cardController
-                        .bizcardDetail.value.businessDetails?.product?.length ??
-                    0)) {
+                (0)) {
               return GestureDetector(
                 onTap: () {
                   bussinessController.productDataClear();
@@ -234,7 +232,7 @@ class ProductBuilder extends StatelessWidget {
               );
             }
             final product = cardController
-                .bizcardDetail.value.businessDetails?.product?[index];
+                .bizcardDetail.value.businessDetails?.product?[index-1];
             return Stack(
               children: [
                 GestureDetector(
