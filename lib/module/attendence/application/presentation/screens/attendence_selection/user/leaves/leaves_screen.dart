@@ -51,52 +51,54 @@ class _AttendenceLeavesScreeenState extends State<AttendenceLeavesScreeen>
         child: Stack(
           children: [
             RefreshIndicator(
-                child: CustomScrollView(
-                  controller: _scrollController,
-                  slivers: [
-                    /// Leaves AppBar Section
-                    SliverAppBar(
-                      backgroundColor:
-                          Theme.of(context).scaffoldBackgroundColor,
-                      floating: false,
-                      pinned: false,
-                      automaticallyImplyLeading: false,
-                      flexibleSpace: const AttendenceLeavesAppbar(),
-                      expandedHeight: kToolbarHeight,
-                    ),
+              onRefresh: () async {
+                await leaveController.getLeaveStatus();
+              },
+              child: CustomScrollView(
+                controller: _scrollController,
+                slivers: [
+                  /// Leaves AppBar Section
+                  SliverAppBar(
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                    floating: false,
+                    pinned: false,
+                    automaticallyImplyLeading: false,
+                    flexibleSpace: const AttendenceLeavesAppbar(),
+                    expandedHeight: kToolbarHeight,
+                  ),
 
-                    /// Leaves Status List Section
-                    SliverToBoxAdapter(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          adjustHieght(10.h),
-                          LeaveStatusList(),
-                        ],
+                  /// Leaves Status List Section
+                  SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        adjustHieght(10.h),
+                        LeaveStatusList(),
+                      ],
+                    ),
+                  ),
+
+                  /// Leaves TabBar Section
+                  SliverPersistentHeader(
+                    pinned: true,
+                    floating: true,
+                    delegate:
+                        LeavesTabHeaderDelegate(tabController: tabController),
+                  ),
+
+                  /// Leaves TabView Section [ Upcoming and Past Leaves ]
+                  SliverFillRemaining(
+                    hasScrollBody: true,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 15.w),
+                      child: LeavesTabView(
+                        tabController: tabController,
                       ),
                     ),
-
-                    /// Leaves TabBar Section
-                    SliverPersistentHeader(
-                      pinned: true,
-                      floating: true,
-                      delegate:
-                          LeavesTabHeaderDelegate(tabController: tabController),
-                    ),
-
-                    /// Leaves TabView Section [ Upcoming and Past Leaves ]
-                    SliverFillRemaining(
-                      hasScrollBody: true,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 15.w),
-                        child: LeavesTabView(
-                          tabController: tabController,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                onRefresh: () async {}),
+                  ),
+                ],
+              ),
+            ),
             Positioned(
               bottom: 10,
               right: 10,

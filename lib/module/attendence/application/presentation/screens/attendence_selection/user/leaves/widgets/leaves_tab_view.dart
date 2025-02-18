@@ -1,5 +1,9 @@
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_details_bottom_sheet.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,6 +15,7 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
 class LeavesTabView extends StatelessWidget {
   const LeavesTabView({super.key, required this.tabController});
@@ -106,94 +111,99 @@ class LeavesTabView extends StatelessWidget {
                 String displayDate = _formatLeaveDates(leave);
                 int appliedDays = _calculateAppliedDays(leave);
                 bool isCustomDates = leave.customDates?.isNotEmpty ?? false;
+                final Color textClr = leave.status == 'pending'
+                    ? kyellow
+                    : leave.status == 'approved'
+                        ? kgreen
+                        : leave.status == 'rejected'
+                            ? kred
+                            : kblack;
 
+                final IconData? satusIcon = leave.status == 'pending'
+                    ? Icons.timer_outlined
+                    : leave.status == 'approved'
+                        ? Icons.check_circle_outline
+                        : leave.status == 'rejected'
+                            ? Icons.close
+                            : null;
                 return FadeInLeft(
                   animate: true,
-                  child: Card(
-                    elevation: 0,
-                    child: Container(
-                      width: 390.w,
-                      height: 120.h,
-                      decoration: BoxDecoration(borderRadius: kBorderRadius10),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 1),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('Date',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall),
-                                if (isUpcoming)
-                                  _buildPopupMenu(
-                                      leaveController,
-                                      leave.id ?? "",
-                                      context,
-                                      leave.customDates ?? [],
-                                      leave.fromDate ?? '',
-                                      leave.toDate ?? ''),
-                              ],
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  displayDate,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displayMedium
-                                      ?.copyWith(fontSize: 12.sp),
-                                ),
-                                Text(
-                                  '${leave.status?.toUpperCase()}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                          color: isUpcoming ? kyellow : kgreen),
-                                ),
-                              ],
-                            ),
-                            adjustHieght(7.h),
-                            Padding(
-                              padding: const EdgeInsets.only(right: 5),
-                              child: Row(
+                  child: GestureDetector(
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        enableDrag: true,
+                        isDismissible: true,
+                        showDragHandle: true,
+                        isScrollControlled: true,
+                        constraints: BoxConstraints(maxHeight: khieght * 0.6),
+                        backgroundColor:
+                            Theme.of(context).scaffoldBackgroundColor,
+                        builder: (BuildContext context) {
+                          return LeaveDetailsBottomSheet(
+                            leave: leave,
+                            appliedDays: appliedDays,
+                            isCustomDates: isCustomDates,
+                            displayDate: displayDate,
+                            textClr: textClr,
+                          );
+                        },
+                      );
+                    },
+                    child: Card(
+                      elevation: 0,
+                      child: Container(
+                        width: 390.w,
+                        height: 120.h,
+                        decoration:
+                            BoxDecoration(borderRadius: kBorderRadius10),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Apply Days',
+                                  Text('Date',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall),
-                                  Text(
-                                    'Leave Category',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
+                                  // if (isUpcoming)
+                                  //   _buildPopupMenu(
+                                  //       leaveController,
+                                  //       leave.id ?? "",
+                                  //       context,
+                                  //       leave.customDates ?? [],
+                                  //       leave.fromDate ?? '',
+                                  //       leave.toDate ?? ''),
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        satusIcon,
+                                        size: 17,
+                                        color: textClr,
+                                      ),
+                                      Text(
+                                        '${leave.status?.capitalizeFirst}',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: textClr),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
-                            ),
-                            adjustHieght(7.h),
-                            Padding(
-                              padding: const EdgeInsets.only(right: 5),
-                              child: Row(
+                              adjustHieght(7.h),
+                              Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    '$appliedDays ${isCustomDates ? "Day" : "Days"}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium
-                                        ?.copyWith(fontSize: 12.sp),
-                                  ),
-                                  Text(
-                                    '${leave.leaveCategory}',
+                                    displayDate,
                                     style: Theme.of(context)
                                         .textTheme
                                         .displayMedium
@@ -201,8 +211,82 @@ class LeavesTabView extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                            ),
-                          ],
+                              adjustHieght(7.h),
+                              const Divider(
+                                thickness: 1,
+                                color: klightgrey,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(right: 5),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'Leave Type',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            color: kGreyNormal,
+                                          ),
+                                    ),
+                                    Text(
+                                      'Apply Days',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            color: kGreyNormal,
+                                          ),
+                                    ),
+                                    if (leave.status == 'approved')
+                                      Text(
+                                        'Approved By',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(
+                                              color: kGreyNormal,
+                                            ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              adjustHieght(7.h),
+                              Padding(
+                                padding: const EdgeInsets.only(right: 5),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      '${leave.leaveCategory?.capitalizeFirst} Leave',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayMedium
+                                          ?.copyWith(fontSize: 12.sp),
+                                    ),
+                                    Text(
+                                      '$appliedDays ${isCustomDates ? "Day" : "Days"}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayMedium
+                                          ?.copyWith(fontSize: 12.sp),
+                                    ),
+                                    if (leave.status == 'approved')
+                                      Text(
+                                        'Name',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(fontSize: 12.sp),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

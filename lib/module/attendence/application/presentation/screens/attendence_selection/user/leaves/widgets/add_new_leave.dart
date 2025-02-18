@@ -43,6 +43,7 @@ class _AttendenceAddNewLeaveScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       GestureDetector(
                         onTap: () {
@@ -62,7 +63,7 @@ class _AttendenceAddNewLeaveScreenState
                           ),
                         ),
                       ),
-                      adjustWidth(20.w),
+                      adjustWidth(15.w),
                       Text(
                         'Leave Apply',
                         style: Theme.of(context).textTheme.displayMedium,

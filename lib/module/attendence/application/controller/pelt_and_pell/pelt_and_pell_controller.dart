@@ -45,6 +45,9 @@ class PeltAndPellController extends GetxController {
   ///this formKey used for validating the formKeypeltAndPellReq
   GlobalKey<FormState> fomrKeypeltAndPellReq = GlobalKey<FormState>();
 
+  RxBool pellAndPeltPendingLoading = false.obs;
+  RxList<PendingPellAndPeltReq> pellAndPeltPendingList =
+      <PendingPellAndPeltReq>[].obs;
   @override
   void onInit() {
     fetchPeltAndPellDetails();
@@ -103,7 +106,7 @@ class PeltAndPellController extends GetxController {
         cordinates[0], cordinates[1]);
   }
 
-  RxBool pellAndPeltReqLoading=false.obs;
+  RxBool pellAndPeltReqLoading = false.obs;
 
   Future<void> peltAndPellRequest(BuildContext context) async {
     loginTimeReq.isEmpty
@@ -128,7 +131,7 @@ class PeltAndPellController extends GetxController {
       if (errorCheckReq.value) {
         return;
       }
-      pellAndPeltReqLoading.value=true;
+      pellAndPeltReqLoading.value = true;
       final logintime =
           loginTimeReq.value.split(':').map((e) => int.parse(e)).toList();
       final logouttime =
@@ -147,27 +150,22 @@ class PeltAndPellController extends GetxController {
       result.fold((failure) {
         showCustomToast(
             message: 'Request submission failed. Please try again.');
-      }, (success) { 
+      }, (success) {
         showCustomToast(message: 'Request submitted successfully!');
-         pellAndPeltReqLoading.value=false; 
-         fetchPendingPellAndPelReq('pending');
+        pellAndPeltReqLoading.value = false;
+        fetchPendingPellAndPelReq('pending');
         GoRouter.of(context).pop(context);
       });
-      pellAndPeltReqLoading.value=false;
+      pellAndPeltReqLoading.value = false;
     }
-    
   }
-
-  RxBool pellAndPeltPendingLoading = false.obs;
-  RxList<PendingPellAndPeltReq> pellAndPeltPendingList =
-      <PendingPellAndPeltReq>[].obs;
 
   Future<void> fetchPendingPellAndPelReq(String pendingOrReject) async {
     pellAndPeltPendingLoading.value = true;
     final result = await pellAndPeltService.pellAndPeltPendingReq(
         pendingOrReject: pendingOrReject);
     result.fold((failed) {
-      showCustomToast(message: 'failed to fetch pending pell and pelt request');
+      // showCustomToast(message: 'failed to fetch pending pell and pelt request');
       pellAndPeltPendingLoading.value = false;
     }, (success) {
       pellAndPeltPendingList.value = success;

@@ -46,7 +46,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                         attendaceHomeController.currentNotificationIndex.value),
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
                           fontSize: 13.sp,
-                          color: Theme.of(context).colorScheme.surface,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                   ),
                 ),

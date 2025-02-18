@@ -135,7 +135,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
     final internetConnectinController =
         Get.find<InternetConnectionController>();
 
-    final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
     void showInnerFolderDialog({String? initialName, String? innerFolderId}) {
       TextEditingController folderNameController = TextEditingController(
         text: initialName ?? '',
@@ -174,7 +174,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
               ],
             ),
             content: Form(
-              key: _formKey,
+              key: formKey,
               child: TaskTextField(
                 validator: (value) {
                   if (value!.isEmpty) {
@@ -196,7 +196,7 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                   text:
                       innerFolderId == null ? 'Create Folder' : 'Save Changes',
                   onTap: () {
-                    if (_formKey.currentState!.validate()) {
+                    if (formKey.currentState!.validate()) {
                       String innerFolderName = folderNameController.text;
                       if (innerFolderName.isNotEmpty) {
                         if (innerFolderId == null) {
@@ -484,7 +484,8 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                     Obx(() {
                       return Padding(
                         padding: const EdgeInsets.only(left: 20),
-                        child: controller.isLoading.value
+                        child: controller.isLoading.value ||
+                                controller.getFoldersLoading.value
                             ? Row(
                                 children: [
                                   Text('Processing',

@@ -19,11 +19,37 @@ class LeaveStatusList extends StatelessWidget {
       if (leaveController.isFetchingLeaveStatus.value) {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: ShimmerLoader(
-            itemCount: 3,
-            height: 80.h,
-            width: double.infinity,
-            seprator: kHeight10,
+          child: Column(
+            children: [
+              // Grid shimmer (2x2)
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 5.w,
+                  mainAxisSpacing: 0.h,
+                  childAspectRatio: 1.6,
+                ),
+                itemCount: 4, // Show 4 shimmer cards in grid
+                itemBuilder: (context, index) {
+                  return ShimmerLoader(
+                    itemCount: 1,
+                    height: 80.h,
+                    width: double.infinity,
+                    seprator: kHeight10,
+                  );
+                },
+              ),
+
+              // One full-width shimmer at bottom
+              ShimmerLoader(
+                itemCount: 1,
+                height: 60.h,
+                width: double.infinity,
+                seprator: kHeight10,
+              ),
+            ],
           ),
         );
       } else if (leaveController.leaveTypes.isEmpty) {
@@ -44,29 +70,70 @@ class LeaveStatusList extends StatelessWidget {
       } else {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: ListView.separated(
-            separatorBuilder: (context, index) => kHeight5,
-            shrinkWrap: true,
-            // physics: const NeverScrollableScrollPhysics(),
-            itemCount: leaveController.leaveTypes.length,
-            itemBuilder: (context, index) {
-              var leaveBalance = leaveController
-                  .leaveStatus[leaveController.leaveTypes[index]];
-
-              return _buildLeaveCard(
-                  leaveController.leaveTypes[index],
-                  leaveBalance?.taken ?? 0,
-                  leaveBalance?.available ?? 0,
-                  context);
-            },
-          ),
+          child: _buildGridLayout(context),
         );
       }
     });
   }
 
+  Widget _buildGridLayout(BuildContext context) {
+    final itemCount = leaveController.leaveTypes.length - 1;
+    final isOdd = itemCount % 2 != 0;
+    final gridItemCount = isOdd ? itemCount - 1 : itemCount;
+
+    return Column(
+      children: [
+        // Grid View for pairs of cards
+        if (gridItemCount > 0)
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 0.w,
+              mainAxisSpacing: 0.h,
+              childAspectRatio: 1.6,
+            ),
+            itemCount: gridItemCount,
+            itemBuilder: (context, index) {
+              var leaveBalance = leaveController
+                  .leaveStatus[leaveController.leaveTypes[index]];
+              return _buildLeaveCard(
+                leaveController.leaveTypes[index],
+                leaveBalance?.taken ?? 0,
+                leaveBalance?.available ?? 0,
+                context,
+                isGridCard: true,
+              );
+            },
+          ),
+
+        // Last card as list item if odd number of items
+        if (isOdd) ...[
+          SizedBox(height: 2.h),
+          _buildLeaveCard(
+            leaveController.leaveTypes.last,
+            leaveController
+                    .leaveStatus[leaveController.leaveTypes.last]?.taken ??
+                0,
+            leaveController
+                    .leaveStatus[leaveController.leaveTypes.last]?.available ??
+                0,
+            context,
+            isGridCard: false,
+          ),
+        ],
+      ],
+    );
+  }
+
   Widget _buildLeaveCard(
-      String leaveType, int taken, int available, BuildContext context) {
+    String leaveType,
+    int taken,
+    int available,
+    BuildContext context, {
+    required bool isGridCard,
+  }) {
     final total = taken + available;
     final progress = total > 0 ? taken / total : 0.0;
 
@@ -74,68 +141,117 @@ class LeaveStatusList extends StatelessWidget {
       animate: true,
       child: Card(
         child: Container(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.all(isGridCard ? 12.r : 18.r),
           decoration: BoxDecoration(
-              gradient: neonNewLinearGradient, borderRadius: kBorderRadius10),
+            color: kneon,
+            // gradient: neonNewLinearGradient,
+            borderRadius: kBorderRadius10,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    '${leaveType.capitalizeFirst} Leave',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 14.sp,
+                  Expanded(
+                    child: Text(
+                      '${leaveType.capitalizeFirst} Leave',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: isGridCard ? 13.sp : 14.sp,
+                          ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (!isGridCard)
+                    Row(
+                      children: [
+                        TweenAnimationBuilder<int>(
+                          tween: IntTween(begin: 0, end: taken),
+                          duration: const Duration(seconds: 1),
+                          builder: (context, value, child) {
+                            return Text(
+                              '$value',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    fontSize: isGridCard ? 11.sp : 13.sp,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                            );
+                          },
                         ),
-                  ),
-                  const Icon(
-                    Icons.event,
-                    color: kwhite,
-                  )
+                        Text(
+                          ' | ',
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontSize: isGridCard ? 16.sp : 13.sp,
+                                  ),
+                        ),
+                        TweenAnimationBuilder<int>(
+                          tween: IntTween(begin: 0, end: available),
+                          duration: const Duration(seconds: 1),
+                          builder: (context, value, child) {
+                            return Text(
+                              '$value',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    fontSize: isGridCard ? 11.sp : 13.sp,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                            );
+                          },
+                        )
+                      ],
+                    )
                 ],
               ),
-              SizedBox(height: 8.h),
-              Row(
-                children: [
-                  Text(
-                    ' Taken : ',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  TweenAnimationBuilder<int>(
-                    tween: IntTween(begin: 0, end: taken),
-                    duration: const Duration(seconds: 1),
-                    builder: (context, value, child) {
-                      return Text(
-                        '$value',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontSize: 13, overflow: TextOverflow.ellipsis),
-                      );
-                    },
-                  ),
-                  Text(
-                    ' | Available : ',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  TweenAnimationBuilder<int>(
-                    tween: IntTween(begin: 0, end: available),
-                    duration: const Duration(seconds: 1),
-                    builder: (context, value, child) {
-                      return Text(
-                        '$value',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontSize: 13, overflow: TextOverflow.ellipsis),
-                      );
-                    },
-                  )
-                ],
-              ),
+              if (isGridCard)
+                Row(
+                  children: [
+                    TweenAnimationBuilder<int>(
+                      tween: IntTween(begin: 0, end: taken),
+                      duration: const Duration(seconds: 1),
+                      builder: (context, value, child) {
+                        return Text(
+                          '$value',
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontSize: 16.sp,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                        );
+                      },
+                    ),
+                    Text(
+                      ' | ',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    TweenAnimationBuilder<int>(
+                      tween: IntTween(begin: 0, end: available),
+                      duration: const Duration(seconds: 1),
+                      builder: (context, value, child) {
+                        return Text(
+                          '$value',
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontSize: 16.sp,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                        );
+                      },
+                    )
+                  ],
+                ),
               SizedBox(height: 8.h),
               LinearProgressIndicator(
                 value: progress,
-                backgroundColor: kGreyNormal.withOpacity(0.5),
+                backgroundColor: kwhite.withOpacity(0.3),
                 valueColor: const AlwaysStoppedAnimation<Color>(kwhite),
-                minHeight: 5.h,
+                minHeight: isGridCard ? 4.h : 5.h,
                 borderRadius: BorderRadius.circular(2.5.r),
               ),
             ],
