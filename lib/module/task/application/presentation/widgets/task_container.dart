@@ -503,8 +503,10 @@ class TaskContainer extends StatelessWidget {
               //   ),
               // ),
               Obx(() {
-                final count = messageCountController.unreadCounts[taskId];
-                if (count == null || count.value == 0) return kempty;
+                final count = messageCountController.unreadCounts[taskId] ?? 0;
+                final mention =
+                    messageCountController.mentionsCount[taskId] ?? 0;
+                if (count == 0 && mention == 0) return kempty;
                 return Positioned(
                   top: 0,
                   right: 0,
@@ -514,7 +516,7 @@ class TaskContainer extends StatelessWidget {
                     decoration: BoxDecoration(
                         borderRadius: kBorderRadius10, color: kneonShade),
                     child: Text(
-                      '${count.value}',
+                      mention != 0 ? '$mention@' : '$count',
                       style: textThinStyle1.copyWith(color: kblack),
                     ),
                   ),

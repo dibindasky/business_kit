@@ -19,6 +19,7 @@ class MessageCountController extends GetxController {
   String _error = '';
   RxBool viewed = false.obs;
   RxMap<String, RxInt> unreadCounts = <String, RxInt>{}.obs;
+  RxMap<String, RxInt> mentionsCount = <String, RxInt>{}.obs;
   late WebSocketService webSocketService;
 
   RxList<TaskNotification> taskNotification = <TaskNotification>[].obs;
@@ -28,6 +29,7 @@ class MessageCountController extends GetxController {
       final token = await SecureStorage.getToken();
       final accessToken = token.accessToken ?? '';
       unreadCounts = <String, RxInt>{}.obs;
+      mentionsCount = <String, RxInt>{}.obs;
       taskNotification.value = [];
       webSocketService = WebSocketService(SocketEndpoints.messageCount);
       webSocketService.connect(
@@ -59,7 +61,12 @@ class MessageCountController extends GetxController {
           } else if (decodedData.containsKey('unread_counts')) {
             final unread = UnreadCounts.fromJson(decodedData);
             for (var k in (unread.unreadCounts?.keys.toList()) ?? []) {
-              unreadCounts[k] = (unread.unreadCounts?[k] ?? 0).obs;
+              unreadCounts[k] =
+                  ((unread.unreadCounts?[k]?['unread_count'] as int?) ?? 0).obs;
+              mentionsCount[k] =
+                  ((unread.unreadCounts?[k]?['mention_unread_count'] as int?) ??
+                          0)
+                      .obs;
             }
           } else if (decodedData.containsKey('type')) {
             print(decodedData);

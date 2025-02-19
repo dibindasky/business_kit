@@ -1,5 +1,5 @@
 class UnreadCounts {
-  Map<String, int>? unreadCounts;
+  Map<String, Map<String, dynamic>>? unreadCounts;
 
   UnreadCounts({
     this.unreadCounts,
@@ -9,7 +9,7 @@ class UnreadCounts {
   factory UnreadCounts.fromJson(Map<String, dynamic> json) {
     return UnreadCounts(
       unreadCounts: (json['unread_counts'] as Map<String, dynamic>?)?.map(
-        (key, value) => MapEntry(key, value as int),
+        (key, value) => MapEntry(key, value as Map<String, dynamic>),
       ),
     );
   }
