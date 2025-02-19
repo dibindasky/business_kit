@@ -8,6 +8,7 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
@@ -52,23 +53,59 @@ class _ScreenOtpValidationState extends State<ScreenOtpValidation> {
     });
   }
 
-  void handleResend() {
+  void handleResend() async {
+    final controller = Get.find<AuthenticationController>();
+    final profileController = Get.find<ProfileController>();
+
     if (_canResend) {
-      // Reset timer and disable resend button
-      // startTimer();
-
-      // TODO: Add your resend OTP logic here
-
-      if (widget.isEmail) {
-        // Implement email OTP resend
+      if (widget.route != null) {
+        if (widget.route == Routes.editProfile) {
+          // Handle profile edit resend
+          if (widget.isEmail) {
+            await profileController.updateEmail(
+              context,
+              true,
+            );
+          } else {
+            await profileController.updatePhone(
+              context,
+              true,
+            );
+          }
+          startTimer();
+        }
       } else {
-        // Implement phone OTP resend
+        // Handle login/register resend
+        try {
+          if (controller.otpFromRegisterUser.value) {
+            await controller.registerUser(
+              context,
+              authPostModel: controller.registerPostModel.value,
+              isResend: true,
+            );
+          } else {
+            await controller.loginUser(
+              context,
+              authPostModel: controller.registerPostModel.value,
+              emailLogin: widget.isEmail,
+              isResend: true,
+            );
+          }
+
+          startTimer();
+        } catch (e) {
+          showCustomToast(
+            message: 'Failed to resend OTP. Please try again.',
+            backgroundColor: kred,
+          );
+        }
       }
     } else {
       showCustomToast(
-          message:
-              "Please wait for $_currentTime seconds before requesting a new OTP",
-          backgroundColor: kred);
+        message:
+            "Please wait for $_currentTime seconds before requesting a new OTP",
+        backgroundColor: kred,
+      );
     }
   }
 
@@ -90,19 +127,37 @@ class _ScreenOtpValidationState extends State<ScreenOtpValidation> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // IconButton(
-              //   onPressed: () {
-              //     GoRouter.of(context).pop();
-              //   },
-              //   icon: const Icon(Icons.arrow_back_ios_new, color: kwhite),
-              // ),
+              adjustHieght(10.h),
+              GestureDetector(
+                onTap: () => GoRouter.of(context).pop(),
+                child: CircleAvatar(
+                  backgroundColor: Theme.of(context).colorScheme.onSecondary,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 10),
+                    child: Icon(
+                      Icons.arrow_back_ios,
+                      color: Theme.of(context).colorScheme.onTertiary,
+                      size: 19,
+                    ),
+                  ),
+                ),
+              ),
               adjustHieght(80),
               Text('We have sent an OTP',
                   style: Theme.of(context).textTheme.headlineLarge),
               adjustHieght(20),
               Text(
-                  ' Enter the OTP sent to your\n ${widget.isEmail ? 'email address' : 'phone number'}',
+                  ' Enter the OTP sent to your\n ${widget.isEmail ? 'email address' : 'phone number'}.',
                   style: Theme.of(context).textTheme.titleSmall),
+              adjustHieght(5),
+              Flash(
+                animate: true,
+                child: Text('Please note that the OTP will expire in 5 minutes',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(fontSize: 11.sp, color: kGreyNormal)),
+              ),
               adjustHieght(20),
               Pinput(
                 controller: controller.otpController,
@@ -156,7 +211,8 @@ class _ScreenOtpValidationState extends State<ScreenOtpValidation> {
               Obx(() {
                 if (controller.loadingOtpEmail.value ||
                     controller.loadingOtpPhone.value ||
-                    profileController.otpChangingLoading.value) {
+                    profileController.otpChangingLoading.value ||
+                    controller.loadingResendOtp.value) {
                   return const LoadingAnimation();
                 }
                 return kempty;

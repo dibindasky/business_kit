@@ -27,7 +27,7 @@ class ScreenProfileEdit extends StatelessWidget {
             title: 'Edit Profile',
           ),
           Expanded(
-            child: SingleChildScrollView( 
+            child: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
@@ -86,20 +86,25 @@ class ScreenProfileEdit extends StatelessWidget {
                                                         child: Text(
                                                             style: textHeadStyle1
                                                                 .copyWith(
-                                                                    color: kblack,
+                                                                    color:
+                                                                        kblack,
                                                                     fontSize:
                                                                         75.sp),
-                                                            controller.name.value
+                                                            controller
+                                                                        .name
+                                                                        .value
                                                                         .length <=
                                                                     1
                                                                 ? controller
                                                                     .name.value
-                                                                : controller.name
+                                                                : controller
+                                                                    .name
                                                                     .substring(
                                                                         0, 2)
                                                                     .toUpperCase())))),
                                             Align(
-                                                alignment: Alignment.bottomRight,
+                                                alignment:
+                                                    Alignment.bottomRight,
                                                 child: IconButton(
                                                     onPressed: () {
                                                       showModalBottomSheet(
@@ -186,11 +191,13 @@ class ScreenProfileEdit extends StatelessWidget {
                                 onChanaged: (value) {
                                   controller.emailOnChanges(value);
                                 },
-                                suffixIcon: controller.emailChangingLoading.value
+                                suffixIcon: controller
+                                        .emailChangingLoading.value
                                     ? const Padding(
                                         padding: EdgeInsets.only(right: 10),
                                         child: SizedBox(
-                                            width: 50, child: LoadingAnimation()),
+                                            width: 50,
+                                            child: LoadingAnimation()),
                                       )
                                     : controller.checkEmail !=
                                             controller.email.value
@@ -223,18 +230,20 @@ class ScreenProfileEdit extends StatelessWidget {
                                 onChanaged: (value) {
                                   controller.phoneOnChanges(value);
                                 },
-                                suffixIcon: controller.phoneChangingLoading.value
+                                suffixIcon: controller
+                                        .phoneChangingLoading.value
                                     ? const Padding(
                                         padding: EdgeInsets.only(right: 10),
                                         child: SizedBox(
-                                            width: 50, child: LoadingAnimation()),
+                                            width: 50,
+                                            child: LoadingAnimation()),
                                       )
                                     : controller.checkPhone !=
                                             controller.phone.value
                                         ? IconButton(
                                             icon: const Icon(
                                               Icons.check_circle_outline,
-                                              color: neonShade,
+                                              color: kneon,
                                             ),
                                             onPressed: () {
                                               controller.updatePhone(context);

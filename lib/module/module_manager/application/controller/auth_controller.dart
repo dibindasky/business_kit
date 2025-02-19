@@ -32,6 +32,7 @@ class AuthenticationController extends GetxController {
   final TextEditingController otpController = TextEditingController();
 
   RxBool loadingLogin = false.obs;
+  RxBool loadingResendOtp = false.obs;
   RxBool loadingregister = false.obs;
   RxBool loadingOtpEmail = false.obs;
   RxBool loadingOtpPhone = false.obs;
@@ -69,9 +70,15 @@ class AuthenticationController extends GetxController {
   }
 
   /// register user to bizkit
-  void registerUser(BuildContext context,
-      {required AuthPostmodel authPostModel}) async {
+  Future<void> registerUser(
+    BuildContext context, {
+    required AuthPostmodel authPostModel,
+    bool isResend = false,
+  }) async {
     loadingregister.value = true;
+    if (isResend) {
+      loadingResendOtp.value = true;
+    }
     registerPostModel.value = authPostModel;
     final result = await authRepo.registerUser(
         authPostmodel: AuthPostmodel(
@@ -84,14 +91,21 @@ class AuthenticationController extends GetxController {
       );
     }, (r) {
       otpFromRegisterUser.value = true;
-      GoRouter.of(context).pushNamed(Routes.otpPage, extra: {'email': true});
-      showCustomToast(message: r.message ?? 'Otp send to your mail id');
+      if (!isResend) {
+        GoRouter.of(context).pushNamed(Routes.otpPage, extra: {'email': true});
+      }
+
+      showCustomToast(
+          message: r.message ?? 'OTP has been resent to your mail id');
     });
     loadingregister.value = false;
+    if (isResend) {
+      loadingResendOtp.value = false;
+    }
   }
 
   /// verify email otp otp for regestration
-  void verifyOtpEmailRegestration(BuildContext context,
+  Future<void> verifyOtpEmailRegestration(BuildContext context,
       {required String otp}) async {
     loadingOtpEmail.value = true;
     final result = await authRepo.otpVerification(
@@ -137,9 +151,14 @@ class AuthenticationController extends GetxController {
   }
 
   /// login user using email and phone
-  void loginUser(BuildContext context,
-      {required AuthPostmodel authPostModel, required bool emailLogin}) async {
+  Future<void> loginUser(BuildContext context,
+      {required AuthPostmodel authPostModel,
+      required bool emailLogin,
+      bool isResend = false}) async {
     loadingLogin.value = true;
+    if (isResend) {
+      loadingResendOtp.value = true;
+    }
     registerPostModel.value = authPostModel;
     final result = await authRepo.loginUser(authPostmodel: authPostModel);
     result.fold((l) {
@@ -151,18 +170,25 @@ class AuthenticationController extends GetxController {
     }, (r) {
       log('Otp resent successs');
       otpFromRegisterUser.value = false;
-      GoRouter.of(context)
-          .pushNamed(Routes.otpPage, extra: {'email': emailLogin});
+
+      // Navigate only if it's a fresh login, not a resend
+      if (!isResend) {
+        GoRouter.of(context)
+            .pushNamed(Routes.otpPage, extra: {'email': emailLogin});
+      }
       showCustomToast(
         message:
             'Otp send to your registered ${emailLogin ? 'email address' : 'mobile number'}',
       );
     });
     loadingLogin.value = false;
+    if (isResend) {
+      loadingResendOtp.value = false;
+    }
   }
 
   /// verify otp login using email and phone number
-  void verifyOtpLogin(BuildContext context,
+  Future<void> verifyOtpLogin(BuildContext context,
       {required String otp, required bool isEmail}) async {
     loadingOtpPhone.value = true;
     final String deviceId = await DeviceInformation.getDeviceInformation();
