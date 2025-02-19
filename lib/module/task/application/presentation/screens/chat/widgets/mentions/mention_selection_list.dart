@@ -1,6 +1,7 @@
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -34,7 +35,7 @@ class MentionListData extends StatelessWidget {
                     child: Container(
                       color: kwhite,
                       padding: const EdgeInsets.symmetric(
-                          vertical: 5, horizontal: 20),
+                          vertical: 0, horizontal: 20),
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,11 +44,18 @@ class MentionListData extends StatelessWidget {
                             const Divider(
                               thickness: 0.3,
                             ),
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(user.name ?? "",
-                                style:
-                                    Theme.of(context).textTheme.displaySmall),
+                          Row(
+                            children: [
+                              CircleAvatar(
+                                radius: 10,
+                                child: NetworkImageWithLoader(
+                                    user.profilePicture ?? ''),
+                              ),
+                              adjustWidth(10),
+                              Text(user.name ?? "",
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall),
+                            ],
                           ),
                         ],
                       ),

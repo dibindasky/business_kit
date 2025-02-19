@@ -46,4 +46,11 @@ abstract class UsersLocalRepo {
 
   /// delete all locally stored data of current user [ Task Module ]
   Future<Either<Failure, SuccessResponce>> clearTaskLocalStorage();
+
+  /// delete access of curent user
+  Future<Either<Failure, SuccessResponseModel>> deleteAccessForCurrentUser();
+
+  /// add list of [Access] to local db
+  Future<Either<Failure, SuccessResponseModel>> addAccessListToStorage(
+      {required List<Access> accessList});
 }

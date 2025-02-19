@@ -46,6 +46,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
           taskId: taskId,
           sender: (data[i][Message.colSender] as int?) == 1 ? true : false,
           deleted: (data[i][Message.colDeleted] as int?) == 1 ? true : false,
+          isEdited: (data[i][Message.colIsEdited] as int?) == 1 ? true : false,
           timestamp: data[i][Message.colTimestamp] as String?,
           localId: localId,
           textMessage: (type == 'text')
@@ -115,9 +116,10 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${Message.colTaskId},
         ${Message.colMessageType},
         ${Message.colLocalId},
+        ${Message.colIsEdited},
         ${Message.colDeleted}
       ) 
-      VALUES (?,?,?,?,?,?,?)
+      VALUES (?,?,?,?,?,?,?,?)
     ''';
       final localDbId = await localService.rawInsert(query, [
         (message.sender ?? false) ? 1 : 0,
@@ -126,6 +128,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         message.taskId ?? '',
         message.messageType ?? '',
         message.localId ?? '',
+        message.isEdited ? 1 : 0,
         message.deleted ? 1 : 0,
       ]);
 
@@ -169,6 +172,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${Message.colSender} = ?,
         ${Message.colTimestamp} = ?,
         ${Message.colMessageType} = ?,
+        ${Message.colIsEdited} = ?,
         ${Message.colDeleted} = ?
       WHERE
           (${Message.colMessageId} = ? AND ${Message.colMessageId} != '')
@@ -179,6 +183,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         (message.sender ?? false) ? 1 : 0,
         message.timestamp ?? '',
         message.messageType ?? '',
+        message.isEdited ? 1 : 0,
         message.deleted ? 1 : 0,
         message.messageId ?? '',
         message.localId ?? '',
@@ -267,12 +272,13 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
           ${TextMessage.colProfilePicture} ,
           ${TextMessage.colTimestamp} ,
           ${TextMessage.colMessage} ,
+          ${TextMessage.colMessageWithMention} ,
           ${TextMessage.colReadByAll} ,
           ${TextMessage.colReadBy} ,
           ${TextMessage.colMessageType} ,
           ${TextMessage.colLocalId} ,
           ${TextMessage.colMessageId} )
-        VALUES (?,?,?,?,?,?,?,?,?,?,?)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
       ''';
       return await localService.rawInsert(query, [
         textMessage.userId ?? '',
@@ -281,6 +287,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         textMessage.profilePicture ?? '',
         textMessage.timestamp ?? '',
         textMessage.message ?? '',
+        textMessage.messageWithMention ?? '',
         textMessage.readByAll ? 1 : 0,
         textMessage.readBy?.toString() ?? '',
         textMessage.messageType ?? '',
@@ -305,6 +312,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
           ${TextMessage.colProfilePicture} = ? ,
           ${TextMessage.colTimestamp} = ? ,
           ${TextMessage.colMessage} = ? ,
+          ${TextMessage.colMessageWithMention} = ? ,
           ${TextMessage.colReadByAll} = ? ,
           ${TextMessage.colMessageId} = ? ,
           ${TextMessage.colReadBy} = ?
@@ -320,6 +328,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         textMessage.profilePicture ?? '',
         textMessage.timestamp ?? '',
         textMessage.message ?? '',
+        textMessage.messageWithMention ?? '',
         textMessage.readByAll ? 1 : 0,
         textMessage.messageId ?? '',
         textMessage.readBy?.toString() ?? '',
@@ -516,6 +525,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
       INSERT INTO ${TaskSql.taskMessagefile} (
         ${FileMessage.colMessageType},
         ${FileMessage.colMessage},
+        ${FileMessage.colMessageWithMention},
         ${FileMessage.colUserId},
         ${FileMessage.colUsername},
         ${FileMessage.colProfilePicture},
@@ -528,11 +538,12 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
         ${FileMessage.colSender},
         ${FileMessage.colLocalId},
         ${FileMessage.colCurrentUid})
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     ''';
       return await localService.rawInsert(query, [
         fileMessage.messageType ?? '',
         fileMessage.message ?? '',
+        fileMessage.messageWithMention ?? '',
         fileMessage.userId ?? '',
         fileMessage.username ?? '',
         fileMessage.profilePicture ?? '',
@@ -560,6 +571,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
       SET
         ${FileMessage.colMessageType} = ?,
         ${FileMessage.colMessage} = ?,
+        ${FileMessage.colMessageWithMention} = ?,
         ${FileMessage.colUserId} = ?,
         ${FileMessage.colUsername} = ?,
         ${FileMessage.colProfilePicture} = ?,
@@ -578,6 +590,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
       return await localService.rawUpdate(query, [
         fileMessage.messageType ?? '',
         fileMessage.message ?? '',
+        fileMessage.messageWithMention ?? '',
         fileMessage.userId ?? '',
         fileMessage.username ?? '',
         fileMessage.profilePicture ?? '',

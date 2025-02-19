@@ -243,6 +243,7 @@ class TaskSql {
       ${TextMessage.colTimestamp} TEXT ,
       ${TextMessage.colMessageId} TEXT ,
       ${TextMessage.colMessage} TEXT ,
+      ${TextMessage.colMessageWithMention} TEXT ,
       ${TextMessage.colReadByAll} INTEGER,
       ${TextMessage.colMessageType} TEXT,
       ${TextMessage.colReadBy} INTEGER
@@ -276,6 +277,7 @@ class TaskSql {
       ${FileMessage.colLocalId} TEXT,
       ${FileMessage.colMessageType} TEXT,
       ${FileMessage.colMessage} TEXT,
+      ${FileMessage.colMessageWithMention} TEXT,
       ${FileMessage.colUserId} TEXT,
       ${FileMessage.colUsername} TEXT,
       ${FileMessage.colProfilePicture} TEXT,
@@ -414,6 +416,7 @@ class TaskSql {
       ${Message.colTimestamp} TEXT,
       ${Message.colTaskId} TEXT,
       ${Message.colMessageType} TEXT,
+      ${Message.colIsEdited} INTEGER,
       ${Message.colDeleted} INTEGER
     )
   ''';
