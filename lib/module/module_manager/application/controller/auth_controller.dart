@@ -29,6 +29,7 @@ class AuthenticationController extends GetxController {
 
   /// local db sqflite
   UsersLocalRepo usersLocalRepo = UsersLocalService();
+  final TextEditingController otpController = TextEditingController();
 
   RxBool loadingLogin = false.obs;
   RxBool loadingregister = false.obs;
@@ -98,14 +99,15 @@ class AuthenticationController extends GetxController {
             otp: otp,
             deviceId: await DeviceInformation.getDeviceInformation()));
     result.fold((l) {
-      GoRouter.of(context).pop();
+      // GoRouter.of(context).pop();
+      otpController.clear();
       showCustomToast(
         message: l.message ?? errorMessage,
         backgroundColor: kred,
       );
     }, (r) {
       completeLogin(context, r);
-
+      otpController.clear();
       showCustomToast(
         message: 'User Registered Successfully',
       );
@@ -178,12 +180,14 @@ class AuthenticationController extends GetxController {
               });
     result.fold((l) {
       // GoRouter.of(context).pop();
+      otpController.clear();
       showCustomToast(
         message: l.message ?? errorMessage,
         backgroundColor: kred,
       );
     }, (r) {
       completeLogin(context, r);
+      otpController.clear();
       GoRouter.of(context)
           .pushReplacementNamed(Routes.varificationScreen, extra: true);
     });

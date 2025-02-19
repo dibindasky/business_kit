@@ -66,7 +66,7 @@ class _BizcardProductDetailScreenState
             //       widget.product?.title ?? '',
             //       style: Theme.of(context).textTheme.displayMedium,
             //     )
-            //   ],
+            //   ],f
             // ),
             adjustHieght(10.h),
             SizedBox(
