@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bizkit/module/attendence/data/service/report/report_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/create_report/create_report.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
@@ -40,6 +42,9 @@ class ReportController extends GetxController {
       showCustomToast(message: 'failed to fetch reort detail');
     }, (success) {
       pendingreportList.value = success;
+      for(var data in pendingreportList){              
+        log("pending report data ${data.toJson()}");
+      }
     });
     pendingReportLoading.value = false;
   }
@@ -52,6 +57,9 @@ class ReportController extends GetxController {
       showCustomToast(message: 'failed to fetch reort detail');
     }, (success) {
       resolvedreportList.value = success;
+      for(var data in resolvedreportList){              
+        log("resolved report data ${data.toJson()}");
+      }
     });
     resolvedeportLoading.value = false;
   }
@@ -78,6 +86,7 @@ class ReportController extends GetxController {
       showCustomToast(message: 'failed to fetch detailed report');
     }, (success) {
       showCustomToast(message: 'successfully fetch the detialed report');
+       print("report detail fetched data   ${success.toJson()}");
       reportDetail.value = success;
     });
     fetchConversationLoading.value = false;
@@ -112,7 +121,7 @@ class ReportController extends GetxController {
     final result = await reportService.getReportDepartments(
         branchIdIfAdmin: branchIdIfAdmin);
     result.fold((failed) {
-      showCustomToast(message: 'failed to fetch report detail');
+      showCustomToast(message: 'failed to fetch department');
     }, (success) {
       departmentReport.value = success;
       print("department fetched data   ${departmentReport.value.toJson()}");

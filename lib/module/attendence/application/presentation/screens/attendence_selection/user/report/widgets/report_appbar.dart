@@ -1,5 +1,7 @@
+import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../../core/routes/routes.dart';
@@ -11,6 +13,7 @@ class AttendenceReportAppbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reportController = Get.find<ReportController>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -35,6 +38,19 @@ class AttendenceReportAppbar extends StatelessWidget {
               style: Theme.of(context).textTheme.displayMedium,
             )
           ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 100),
+          child: GestureDetector(
+            onTap: () {
+              GoRouter.of(context).pushNamed(Routes.attendenceCreateNewReport);
+              reportController.fetchDepartmentReport();
+            },
+            child: Text(
+              'New Report',
+              style: Theme.of(context).textTheme.displayMedium,
+            ),
+          ),
         ),
         GestureDetector(
           onTap: () {

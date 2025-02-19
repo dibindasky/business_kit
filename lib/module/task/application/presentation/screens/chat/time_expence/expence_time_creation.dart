@@ -173,6 +173,7 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
       required TextEditingController controller}) {
     return TextFormField(
       textCapitalization: TextCapitalization.sentences,
+      
       controller: controller,
       inputFormatters: inputFormatters,
       keyboardType: description ? null : TextInputType.number,
@@ -180,7 +181,7 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
       maxLines: maxLines,
       decoration: InputDecoration(
         hintText: label,
-        hintStyle: Theme.of(context).textTheme.displaySmall,
+        hintStyle: Theme.of(context).textTheme.displaySmall?.copyWith(color: kGreyNormal),
         contentPadding: const EdgeInsets.only(left: 10, top: 7),
         border: InputBorder.none,
       ),

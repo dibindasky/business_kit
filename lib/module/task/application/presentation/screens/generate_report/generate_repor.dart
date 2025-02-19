@@ -177,23 +177,23 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                       color: kGreyNormal,
                     ),
               ),
-              adjustHieght(15.h),
-              TaskTextField(
-                onSubmitted: (value) => FocusScope.of(context).unfocus(),
-                onTapOutside: () => FocusScope.of(context).unfocus(),
-                textImputAction: TextInputAction.done,
-                onChanged: (value) {
-                  taskController.searchTasks();
-                },
-                controller: taskController.taskSearchController,
-                hintText: 'Search with title , des , type etc..',
-                showBorder: true,
-                fillColor: knill,
-                suffixIcon: IconButton(
-                  onPressed: () {},
-                  icon: const Icon(Icons.search),
-                ),
-              ),
+              // adjustHieght(15.h),
+              // TaskTextField(
+              //   onSubmitted: (value) => FocusScope.of(context).unfocus(),
+              //   onTapOutside: () => FocusScope.of(context).unfocus(),
+              //   textImputAction: TextInputAction.done,
+              //   onChanged: (value) {
+              //     taskController.searchTasks();
+              //   },
+              //   controller: taskController.taskSearchController,
+              //   hintText: 'Search with title , des , type etc..',
+              //   showBorder: true,
+              //   fillColor: knill,
+              //   suffixIcon: IconButton(
+              //     onPressed: () {},
+              //     icon: const Icon(Icons.search),
+              //   ),
+              // ),
 
               adjustHieght(10.h),
               Obx(() => _buildCheckboxRow(
