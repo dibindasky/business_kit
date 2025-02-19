@@ -204,8 +204,12 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
                     taskController.singleTask.value.isOwned == false)
             ? kempty
             : Obx(() {
-                final count = messageCountController
-                    .unreadCounts[taskController.singleTask.value.id ?? ''];
+                final count = messageCountController.unreadCounts[
+                        taskController.singleTask.value.id ?? ''] ??
+                    0;
+                final mention = messageCountController.mentionsCount[
+                        taskController.singleTask.value.id ?? ''] ??
+                    0;
                 return FadeInUp(
                   animate: true,
                   child: Badge(
@@ -213,9 +217,9 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
                     backgroundColor: kneon,
                     largeSize: 20,
                     padding: const EdgeInsets.symmetric(horizontal: 5),
-                    isLabelVisible: (count != null && count.value != 0),
-                    label: (count != null && count.value != 0)
-                        ? Text(count.value.toString())
+                    isLabelVisible: count != 0 && mention != 0,
+                    label: (count != 0 && mention != 0)
+                        ? Text(mention!=0?"$mention@": count.toString())
                         : kempty,
                     child: FloatingActionButton(
                       backgroundColor: kblack,
@@ -245,7 +249,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
                       child: const Icon(
                         Iconsax.message,
                         color: kneon,
-                        size: 30,
+                        // size: 30,
                       ),
                     ),
                   ),

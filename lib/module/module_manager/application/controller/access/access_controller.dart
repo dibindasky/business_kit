@@ -38,9 +38,14 @@ class AccessController extends GetxController {
   }
 
   Future<void> getUserAccess() async {
+    accessList.value = [];
     final response = await userLocalService.getAccessFromLocalStorage();
     response.fold((l) => accessList.value = [], (r) {
       accessList.value = r;
     });
+  }
+
+  bool showAttendanceManagementTab() {
+    return false;
   }
 }

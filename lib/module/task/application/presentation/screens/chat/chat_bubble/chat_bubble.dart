@@ -43,6 +43,14 @@ class ChatBubble extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (this.message.isEdited)
+                Text(
+                  'Edited ',
+                  style: textStyle1.copyWith(
+                    color: message.sender ? kgrey : kblack,
+                    fontSize: 8.sp,
+                  ),
+                ),
               Text(
                 DateTimeFormater.formatTimeAMPM(message.timestamp),
                 style: textStyle1.copyWith(
@@ -84,7 +92,8 @@ class ChatBubble extends StatelessWidget {
                     sender: message.sender,
                     showReactionButton: fromEdit
                         ? false
-                        : (selected && (controller.selectedMessages.length == 1)),
+                        : (selected &&
+                            (controller.selectedMessages.length == 1)),
                     onReactionSelected: (value) {},
                     child: Padding(
                       padding: EdgeInsets.only(
