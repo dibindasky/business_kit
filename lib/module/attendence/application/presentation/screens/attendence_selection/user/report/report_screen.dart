@@ -5,6 +5,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_searchbar.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -44,37 +45,36 @@ class AttendenceReportScreen extends StatelessWidget {
               adjustHieght(15.h),
               SizedBox(
                 height: 110.h,
-                child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: reportController.resolvedreportList.length + 1,
-                    itemBuilder: (context, index) {
-                      if (index == 0) {
-                        return GestureDetector(
-                          onTap: () {
-                            GoRouter.of(context)
-                                .pushNamed(Routes.attendenceCreateNewReport);
-                                reportController.fetchDepartmentReport();
-                          },
-                          child: const ReportCard(
-                            title1: '',
-                            color: kblack,
-                            title2: 'New Report',
-                            icon: null,
-                            textColor: kblack,
-                          ),
+                child: Obx(() {
+                  if (reportController.pendingReportLoading.value ||
+                      reportController.pendingreportList.isEmpty) {
+                    return ShimmerLoader(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: 3,
+                      width: 200.w,
+                      height: 90,
+                      seprator: kWidth10,
+                    );
+                  }
+                  return ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: reportController.pendingreportList.length,
+                      itemBuilder: (context, index) {
+                        final pendingReport =
+                            reportController.pendingreportList[index];
+                        return ReportCard(
+                          onTap: () => GoRouter.of(context)
+                              .pushNamed(Routes.attendenceReportHistory),
+                          color: kgreen.withOpacity(0.2),
+                          title1:
+                              pendingReport.reportAbout ?? 'Questions about',
+                          title2: 'How to Invest',
+                          icon: Icons.settings,
+                          iconColor: kgreen,
+                          textColor: kblack,
                         );
-                      }
-                      final pendingReport =
-                          reportController.pendingreportList[index - 1];
-                      return ReportCard(
-                        color: kgreen.withOpacity(0.2),
-                        title1: pendingReport.reportAbout ?? 'Questions about',
-                        title2: 'How to Invest',
-                        icon: Icons.settings,
-                        iconColor: kgreen,
-                        textColor: kblack,
-                      );
-                    }),
+                      });
+                }),
               ),
               adjustHieght(20.h),
               Text('Report History',
@@ -83,12 +83,14 @@ class AttendenceReportScreen extends StatelessWidget {
                       .displaySmall
                       ?.copyWith(fontSize: 14.sp)),
               adjustHieght(15.h),
-              reportController.pendingreportList.isEmpty
-                  ? Center(
-                      child: Text(
-                      'No data',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ))
+              Obx(() => reportController.resolvedreportList.isEmpty ||
+                      reportController.resolvedeportLoading.value
+                  ? ShimmerLoader(
+                      itemCount: 3,
+                      width: 320.w,
+                      height: 75.h,
+                      seprator: kHeight10,
+                    )
                   : ListView.separated(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
@@ -101,53 +103,58 @@ class AttendenceReportScreen extends StatelessWidget {
                           animate: true,
                           child: Card(
                             elevation: 0,
-                            child: Container(
-                              width: 320.w,
-                              height: 75.h,
-                              decoration:
-                                  BoxDecoration(borderRadius: kBorderRadius10),
-                              child: Padding(
-                                padding: const EdgeInsets.all(15.0),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(resovledData.reportAbout ?? '',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall),
-                                    adjustHieght(10.h),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          resovledData.reportedAt ?? '',
+                            child: GestureDetector(
+                              onTap: () {
+                                 GoRouter.of(context).pushNamed(Routes.attendenceReportHistory);
+                              },
+                              child: Container(
+                                width: 320.w,
+                                height: 75.h,
+                                decoration:
+                                    BoxDecoration(borderRadius: kBorderRadius10),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(15.0),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(resovledData.reportAbout ?? '',
                                           style: Theme.of(context)
                                               .textTheme
-                                              .displayMedium
-                                              ?.copyWith(fontSize: 12.sp),
-                                        ),
-                                        Text(
-                                          resovledData.status == "resolved"
-                                              ? 'resolved'
-                                              : 'pending',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displayMedium
-                                              ?.copyWith(
-                                                  fontSize: 12.sp,
-                                                  color: kneon),
-                                        ),
-                                      ],
-                                    )
-                                  ],
+                                              .displaySmall),
+                                      adjustHieght(10.h),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            resovledData.reportedAt ?? '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium
+                                                ?.copyWith(fontSize: 12.sp),
+                                          ),
+                                          Text(
+                                            resovledData.status == "resolved"
+                                                ? 'resolved'
+                                                : 'pending',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium
+                                                ?.copyWith(
+                                                    fontSize: 12.sp,
+                                                    color: kneon),
+                                          ),
+                                        ],
+                                      )
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         );
                       },
-                    )
+                    ))
             ],
           ),
         ),

@@ -7,16 +7,16 @@ class SocketEndpoints {
   // Task Module
 
   // [ Local base url for chat  ]
-  static const taskChat =
-      'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/task/{task_id}/';
-  static const messageCount =
-      'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/tasks/';
-  static const taskDetail =
-      'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
-  static const bizcardNotification =
-      'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/bizcards/';
-  static const attendanceNotification =
-      'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/attendance/';
+    static const taskChat =
+        'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/task/{task_id}/';
+    static const messageCount =
+        'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/tasks/';
+    static const taskDetail =
+        'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
+    static const bizcardNotification =
+        'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/bizcards/';
+    static const attendanceNotification =
+        'wss://9jdcxxr1-10000.inc1.devtunnels.ms/ws/messages/attendance/';
 
   // [ Render base url for chat  ]
   // static const taskChat = 'ws://bizkit.onrender.com/ws/task/{task_id}/';

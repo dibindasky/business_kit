@@ -69,7 +69,21 @@ class _AttendenceCreateNewReportScreenState
                     decoration: BoxDecoration(
                       borderRadius: kBorderRadius5,
                     ),
-                    child:TextFormField()
+                    child: TextField(
+                      onTapOutside: (event) => FocusScope.of(context).unfocus(),
+                      expands: true,
+                      maxLines: null,
+                      minLines: null,
+                      style: Theme.of(context).textTheme.displaySmall,
+                      decoration: InputDecoration(
+                        border: InputBorder.none,
+                        fillColor: knill,
+                        hintText: 'Report About',
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        hintStyle: Theme.of(context).textTheme.displaySmall,
+                      ),
+                    ),
                   ),
                 ),
                 adjustHieght(15.h),
@@ -125,7 +139,7 @@ class _AttendenceCreateNewReportScreenState
                   elevation: 0,
                   child: Container(
                     width: 320.w,
-                    height: 170.h,
+                    height: 100.h,
                     decoration: BoxDecoration(
                       borderRadius: kBorderRadius5,
                     ),

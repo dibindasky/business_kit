@@ -11,11 +11,13 @@ class ReportCard extends StatelessWidget {
   final String? title2;
   final IconData? icon;
   final Color? iconColor;
+  final VoidCallback? onTap;
 
   const ReportCard({
     super.key,
     required this.color,
     required this.title1,
+    this.onTap,
     this.title2,
     this.icon,
     this.iconColor,
@@ -26,56 +28,62 @@ class ReportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return FadeInRight(
       animate: true,
-      child: Container(
-        width: 200.w,
-        height: 90,
-        decoration: BoxDecoration(
-          color: icon != null ? color : knill,
-          border: icon == null ? Border.all() : null,
-          borderRadius: BorderRadius.circular(8.0),
-        ),
-        child: Column(
-          mainAxisAlignment:
-              icon != null ? MainAxisAlignment.end : MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                if (icon != null)
-                  Align(
-                    alignment: Alignment.topLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Icon(
-                        icon,
-                        color: iconColor,
+      child: GestureDetector(
+        onTap:
+          onTap
+        ,
+        child: Container(
+          margin: EdgeInsets.all(5),
+          width: 200.w,
+          height: 90,
+          decoration: BoxDecoration(
+            color: icon != null ? color : knill,
+            border: icon == null ? Border.all() : null,
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          child: Column(
+            mainAxisAlignment:
+                icon != null ? MainAxisAlignment.end : MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  if (icon != null)
+                    Align(
+                      alignment: Alignment.topLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Icon(
+                          icon,
+                          color: iconColor,
+                        ),
                       ),
                     ),
+                  Center(
+                    child: Text(
+                      textAlign: TextAlign.center,
+                      title1,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodySmall
+                          ?.copyWith(color: textColor),
+                    ),
                   ),
-                Center(
-                  child: Text(
-                    textAlign: TextAlign.center,
-                    title1,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(color: textColor),
+                  Center(
+                    child: Text(
+                      title2 ?? '',
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodySmall
+                          ?.copyWith(color: textColor, fontSize: 14.sp),
+                    ),
                   ),
-                ),
-                Center(
-                  child: Text(
-                    title2 ?? '',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(color: textColor, fontSize: 14.sp),
-                  ),
-                ),
-                kHeight20
-              ],
-            ),
-          ],
+                  kHeight20
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
