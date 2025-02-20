@@ -1,13 +1,18 @@
+import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:bizkit/module/attendence/data/service/report/report_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/create_report/create_report.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/create_report/document.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
+import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department.dart';
 import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department_report_model.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ReportController extends GetxController {
@@ -42,7 +47,7 @@ class ReportController extends GetxController {
       showCustomToast(message: 'failed to fetch reort detail');
     }, (success) {
       pendingreportList.value = success;
-      for(var data in pendingreportList){              
+      for (var data in pendingreportList) {
         log("pending report data ${data.toJson()}");
       }
     });
@@ -57,7 +62,7 @@ class ReportController extends GetxController {
       showCustomToast(message: 'failed to fetch reort detail');
     }, (success) {
       resolvedreportList.value = success;
-      for(var data in resolvedreportList){              
+      for (var data in resolvedreportList) {
         log("resolved report data ${data.toJson()}");
       }
     });
@@ -86,7 +91,7 @@ class ReportController extends GetxController {
       showCustomToast(message: 'failed to fetch detailed report');
     }, (success) {
       showCustomToast(message: 'successfully fetch the detialed report');
-       print("report detail fetched data   ${success.toJson()}");
+      print("report detail fetched data   ${success.toJson()}");
       reportDetail.value = success;
     });
     fetchConversationLoading.value = false;
@@ -99,11 +104,30 @@ class ReportController extends GetxController {
   ///create report loading variable
   RxBool createReportLoading = false.obs;
 
+  final reportAboutController = TextEditingController();
+  final reportSolutionController = TextEditingController();
+  Rx<Department> selectedDepartment = Department().obs;
+  final reportDocuments = <Document>[].obs;
+
   ///function created for create report
   Future<void> createReport() async {
     createReportLoading.value = true;
-    final result = await reportService.createReport(
-        createReport: createReportController.value);
+    reportDocuments.value = [];
+    for (int i = 0; i < selectedFiles.length; i++) {
+      reportDocuments.add(Document(
+          document:
+              base64Encode(File(selectedFiles[i].path ?? '').readAsBytesSync()),
+          documentType: selectedFiles[i].path));
+    }
+
+    CreateReport report = CreateReport(
+      departmentId: selectedDepartment.value.id,
+      reportAbout: reportAboutController.text,
+      reportOrSolution: reportSolutionController.text,
+      documents: reportDocuments,
+    );
+
+    final result = await reportService.createReport(createReport: report);
     result.fold((failed) {
       showCustomToast(message: 'failed to create report');
     }, (success) {
@@ -129,16 +153,22 @@ class ReportController extends GetxController {
     departmentReportLoading.value = false;
   }
 
-
-   // List of selected files for upload (e.g., attachments)
+  // List of selected files for upload (e.g., attachments)
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
 
   // Method to handle file selection
   void pickFiles() async {
     final result = await FilePickerHelper.pickFilesUnder1MB();
     if (result != null) {
-      selectedFiles.addAll(result);
+      int j = 0;
+      for (int i = (selectedFiles.length); i < 3; i++) {
+        if (result.length > j) {
+          selectedFiles.add(result[j++]);
+        }
+      }
+      if (selectedFiles.length + result.length > 3) {
+        showCustomToast(message: 'max three files can be uploaded');
+      }
     }
   }
-
 }

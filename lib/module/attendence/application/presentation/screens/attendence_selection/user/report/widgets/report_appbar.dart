@@ -39,37 +39,16 @@ class AttendenceReportAppbar extends StatelessWidget {
             )
           ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(left: 100),
-          child: GestureDetector(
-            onTap: () {
-              GoRouter.of(context).pushNamed(Routes.attendenceCreateNewReport);
-              reportController.fetchDepartmentReport();
-            },
-            child: Text(
-              'New Report',
-              style: Theme.of(context).textTheme.displayMedium,
-            ),
-          ),
-        ),
         GestureDetector(
           onTap: () {
-            GoRouter.of(context).pushNamed(Routes.attendenceReportHistory);
+            GoRouter.of(context).pushNamed(Routes.attendenceCreateNewReport);
+            reportController.fetchDepartmentReport();
           },
-          child: Container(
-            width: 45.w,
-            height: 45.h,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: klightgrey),
-              color: Theme.of(context).colorScheme.onTertiary,
-            ),
-            child: const Icon(
-              Icons.history,
-              size: 25,
-            ),
+          child: Text(
+            'New Report',
+            style: Theme.of(context).textTheme.displayMedium,
           ),
-        )
+        ),
       ],
     );
   }
