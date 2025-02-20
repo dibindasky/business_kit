@@ -50,4 +50,24 @@ class Access {
   static const String colAccess = 'access';
   static const String colPermissions = 'permissions';
   static const String colComesUnder = 'comes_under';
+
+  // access strings
+  static const String employeeManagement = 'employee management';
+  static const String ruleManagement = 'rules management';
+  static const String teamManagement = 'team management';
+  static const String hierarchyManagement = 'hierarchy management';
+  static const String departmentManagement = 'department management';
+  static const String designationManagement = 'designation management';
+  static const String companyDetailsManagement = 'company details management';
+  static const String employeeCardManagement = 'employee card';
+  static const String taskManagement = 'task management';
+  static const String quickTaskManagement = 'quick task management';
+  static const String taskReportManagement = 'task report management';
+  static const String chatManagement = 'chat management';
+  static const String pellAndPeltManagement = 'pell and pelt management';
+  static const String timeManagement = 'time management';
+  static const String holidayManagement = 'holiday management';
+  static const String leaveManagement = 'leave management';
+  static const String reportManagement = 'report management';
+  static const String hierarchyAdminManagement = 'hierarchy management';
 }
