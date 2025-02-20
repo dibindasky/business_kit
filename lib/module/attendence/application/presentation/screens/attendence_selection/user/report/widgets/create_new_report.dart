@@ -35,7 +35,8 @@ class _AttendenceCreateNewReportScreenState
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
@@ -70,6 +71,7 @@ class _AttendenceCreateNewReportScreenState
                       borderRadius: kBorderRadius5,
                     ),
                     child: TextField(
+                      controller: reportController.reportAboutController,
                       onTapOutside: (event) => FocusScope.of(context).unfocus(),
                       expands: true,
                       maxLines: null,
@@ -97,7 +99,7 @@ class _AttendenceCreateNewReportScreenState
                       ),
                       child: Obx(() {
                         return DropdownButtonHideUnderline(
-                          child: DropdownButton<String>(
+                          child: DropdownButton<Department>(
                             isExpanded: true,
                             icon: const Padding(
                               padding: EdgeInsets.symmetric(horizontal: 15),
@@ -107,17 +109,19 @@ class _AttendenceCreateNewReportScreenState
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 17),
                               child: Text(
-                                reportController.departmentType?.value??'Departent',
+                                reportController
+                                        .selectedDepartment.value.department ??
+                                    'Department',
                                 style: Theme.of(context).textTheme.displaySmall,
                               ),
                             ),
-                            items: reportController
+                            items:  
+                            reportController
                                     .departmentReport.value.departments
-                                    ?.map<DropdownMenuItem<String>>(
+                                    ?.map<DropdownMenuItem<Department>>(
                                         (Department dept) {
-                                  return DropdownMenuItem<String>(
-                                    value: dept
-                                        .department, // Extract department name
+                                  return DropdownMenuItem<Department>(
+                                    value: dept, // Extract department name
                                     child: Text(
                                       dept.department ?? '',
                                       style: Theme.of(context)
@@ -127,8 +131,11 @@ class _AttendenceCreateNewReportScreenState
                                   );
                                 }).toList() ??
                                 [],
-                            onChanged: (String? value) {
-                              reportController.departmentType?.value = value??'';
+                            onChanged: (Department? value) {
+                              if (value != null) {
+                                reportController.selectedDepartment.value =
+                                    value;
+                              }
                             },
                           ),
                         );
@@ -144,6 +151,7 @@ class _AttendenceCreateNewReportScreenState
                       borderRadius: kBorderRadius5,
                     ),
                     child: TextField(
+                      controller: reportController.reportSolutionController,
                       onTapOutside: (event) => FocusScope.of(context).unfocus(),
                       expands: true,
                       maxLines: null,
@@ -160,112 +168,82 @@ class _AttendenceCreateNewReportScreenState
                     ),
                   ),
                 ),
-                adjustHieght(15.h), 
-                 Text(
-          'Attachments',
-          style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-              ),
-        ),
-        if (reportController.selectedFiles.isEmpty) adjustHieght(10.h),
-        Obx(
-          () {
-            if (reportController.selectedFiles.isEmpty) {
-              return GestureDetector(
-                  onTap: reportController.pickFiles,
-                  child: Card(
-                    elevation: 0,
-                    child: Container(
-                      width: double.infinity,
-                      height: 120.h,
-                      decoration: BoxDecoration(
-                        borderRadius: kBorderRadius15,
+                adjustHieght(15.h),
+                Text(
+                  'Attachments',
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.file_upload_outlined, color: kneon),
-                          adjustWidth(20.w),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Text(
-                                'Browse File or Upload',
-                                style: Theme.of(context).textTheme.displaySmall,
+                ),
+                if (reportController.selectedFiles.isEmpty) adjustHieght(10.h),
+                Obx(
+                  () {
+                    if (reportController.selectedFiles.isEmpty) {
+                      return GestureDetector(
+                          onTap: reportController.pickFiles,
+                          child: Card(
+                            elevation: 0,
+                            child: Container(
+                              width: double.infinity,
+                              height: 120.h,
+                              decoration: BoxDecoration(
+                                borderRadius: kBorderRadius15,
                               ),
-                              const SizedBox(height: 5),
-                              Text(
-                                'Allowed file types: JPG, PDF\nonly Files under 1 Mb can be uploaded',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(
-                                        color: kGreyNormal, fontSize: 10),
-                                textAlign: TextAlign.center,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.file_upload_outlined,
+                                      color: kneon),
+                                  adjustWidth(20.w),
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'Browse File or Upload',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      ),
+                                      const SizedBox(height: 5),
+                                      Text(
+                                        'Allowed file types: JPG, PDF\nonly Files under 1 Mb can be uploaded',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(
+                                                color: kGreyNormal,
+                                                fontSize: 10),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
+                                  )
+                                ],
                               ),
-                            ],
-                          )
-                        ],
-                      ),
-                    ),
-                  ));
-            } else {
-              return kempty;
-            }
-          },
-        ),
-
-                             Obx(() {
-          if (reportController.selectedFiles.isNotEmpty) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                adjustHieght(10.h),
-                Text('Selected Files:',
-                    style: Theme.of(context).textTheme.displaySmall),
-                adjustHieght(10.h),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(children: [
-                    GestureDetector(
-                      onTap: reportController.pickFiles,
-                      child: SizedBox(
-                        width: 109.w,
-                        height: 60.h,
-                        child: Card(
-                          elevation: 0,
-                          margin: EdgeInsets.only(right: 10.w),
-                          child: Padding(
-                            padding: const EdgeInsets.all(12.0),
-                            child: Column(
-                              children: [
-                                Icon(
-                                  Iconsax.add,
-                                  color: kneon,
-                                  size: 30.w,
-                                ),
-                                Text(
-                                  'Add File',
-                                  maxLines: 1,
-                                  softWrap: true,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(fontSize: 9),
-                                ),
-                              ],
                             ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    ...reportController.selectedFiles
-                        .map(
-                          (file) => Stack(
-                            children: [
-                              SizedBox(
+                          ));
+                    } else {
+                      return kempty;
+                    }
+                  },
+                ),
+                Obx(() {
+                  if (reportController.selectedFiles.isNotEmpty) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        adjustHieght(10.h),
+                        Text('Selected Files:',
+                            style: Theme.of(context).textTheme.displaySmall),
+                        adjustHieght(10.h),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(children: [
+                            GestureDetector(
+                              onTap: reportController.pickFiles,
+                              child: SizedBox(
                                 width: 109.w,
                                 height: 60.h,
                                 child: Card(
@@ -276,12 +254,12 @@ class _AttendenceCreateNewReportScreenState
                                     child: Column(
                                       children: [
                                         Icon(
-                                          Iconsax.document_copy5,
+                                          Iconsax.add,
                                           color: kneon,
                                           size: 30.w,
                                         ),
                                         Text(
-                                          file.name,
+                                          'Add File',
                                           maxLines: 1,
                                           softWrap: true,
                                           style: Theme.of(context)
@@ -294,45 +272,52 @@ class _AttendenceCreateNewReportScreenState
                                   ),
                                 ),
                               ),
-                              // Positioned(
-                              //   right: 15,
-                              //   top: 5,
-                              //   child: GestureDetector(
-                              //     onTap: () {
-                              //       showConfirmationDialog(
-                              //         context,
-                              //         heading:
-                              //             'Are you sure you want to remove',
-                              //         title: 'Remove Confirmation',
-                              //         actionButton: 'Remove',
-                              //         onPressed: () {
-                              //           controller.selectedFiles.remove(file);
-                              //         },
-                              //       );
-                              //     },
-                              //     child: const CircleAvatar(
-                              //       backgroundColor: kblack,
-                              //       radius: 10,
-                              //       child: Icon(
-                              //         Icons.close,
-                              //         color: kwhite,
-                              //         size: 12,
-                              //       ),
-                              //     ),
-                              //   ),
-                              // ),
-                            ],
-                          ),
-                        )
-                        .toList(),
-                  ]),
-                ),
-              ],
-            );
-          } else {
-            return kempty;
-          }
-        }), 
+                            ),
+                            ...reportController.selectedFiles
+                                .map(
+                                  (file) => Stack(
+                                    children: [
+                                      SizedBox(
+                                        width: 109.w,
+                                        height: 60.h,
+                                        child: Card(
+                                          elevation: 0,
+                                          margin: EdgeInsets.only(right: 10.w),
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(12.0),
+                                            child: Column(
+                                              children: [
+                                                Icon(
+                                                  Iconsax.document_copy5,
+                                                  color: kneon,
+                                                  size: 30.w,
+                                                ),
+                                                Text(
+                                                  file.name,
+                                                  maxLines: 1,
+                                                  softWrap: true,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall
+                                                      ?.copyWith(fontSize: 9),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                                .toList(),
+                          ]),
+                        ),
+                      ],
+                    );
+                  } else {
+                    return kempty;
+                  }
+                }),
                 adjustHieght(50.h),
                 Center(
                   child: EventButton(
@@ -341,7 +326,7 @@ class _AttendenceCreateNewReportScreenState
                     text: 'Submit',
                     textColr: kwhite,
                     onTap: () {
-                      showReportSuccessDialog(context: context);
+                      reportController.createReport(); 
                     },
                   ),
                 ),

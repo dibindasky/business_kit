@@ -4,365 +4,109 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class AttendenceReportHistoryScreen extends StatelessWidget {
+class AttendenceReportHistoryScreen extends StatefulWidget {
   const AttendenceReportHistoryScreen({super.key});
+
+  @override
+  _AttendenceReportHistoryScreenState createState() => _AttendenceReportHistoryScreenState();
+}
+
+class _AttendenceReportHistoryScreenState extends State<AttendenceReportHistoryScreen> {
+  final TextEditingController _messageController = TextEditingController();
+  final List<Map<String, String>> messages = [];
+
+  void _sendMessage() {
+    if (_messageController.text.isNotEmpty) {
+      setState(() {
+        messages.add({
+          "sender": "user",
+          "text": _messageController.text,
+          "time": TimeOfDay.now().format(context),
+        });
+        _messageController.clear();
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const AttendenceReportHistoryAppBar(
-                  title: 'Report History',
-                ),
-                adjustHieght(10.h),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.only(
-                        bottom: 10,
-                      ),
-                      child: CircleAvatar(
-                        radius: 17,
-                        backgroundImage: AssetImage(chatSectionPersonDummyImg1),
-                      ),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          children: [
+            const AttendenceReportHistoryAppBar(title: 'Report History'),
+            Expanded(
+              child: ListView.builder(
+                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                itemCount: messages.length,
+                itemBuilder: (context, index) {
+                  final message = messages[index];
+                  final isUser = message["sender"] == "user";
+
+                  return Align(
+                    alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+                    child: Column(
+                      crossAxisAlignment:
+                          isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                       children: [
                         Container(
                           width: 240.w,
-                          height: 70.h,
+                          padding: EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                          margin: EdgeInsets.symmetric(vertical: 5),
                           decoration: BoxDecoration(
-                            color: kneon.withOpacity(0.1),
-                            borderRadius: const BorderRadius.only(
-                                topRight: Radius.circular(24),
-                                topLeft: Radius.circular(24),
-                                bottomRight: Radius.circular(24),
-                                bottomLeft: Radius.circular(4)),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 15, horizontal: 16),
-                            child: Text(
-                              'Hi Kitsbase, Let me know you need help and you can ask us any questions.',
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5),
-                          child: Text(
-                            '08:20 AM',
-                            style: Theme.of(context).textTheme.displaySmall,
-                          ),
-                        )
-                      ],
-                    ),
-                  ],
-                ),
-                adjustHieght(25.h),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Container(
-                        width: 200.w,
-                        height: 70.h,
-                        decoration: const BoxDecoration(
-                          color: klightred,
-                          borderRadius: BorderRadius.only(
-                              topRight: Radius.circular(24),
+                            color: isUser ? klightred : kneon.withOpacity(0.1),
+                            borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(24),
-                              bottomRight: Radius.circular(4),
-                              bottomLeft: Radius.circular(24)),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 15, horizontal: 16),
-                          child: Center(
-                            child: Text(
-                              'How to create a FinX Stock account?',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(color: kred),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 5),
-                        child: Text(
-                          '08:25 AM',
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-                adjustHieght(25.h),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.only(
-                        bottom: 10,
-                      ),
-                      child: Stack(
-                        children: [
-                          CircleAvatar(
-                            radius: 19,
-                            backgroundImage: AssetImage(userProfileDummy),
-                          ),
-                          Positioned(
-                            bottom: 2,
-                            right: 0,
-                            child: CircleAvatar(
-                              radius: 8,
-                              backgroundImage: AssetImage(dummyImg3),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 240.w,
-                          height: 100.h,
-                          decoration: BoxDecoration(
-                            color: kneon.withOpacity(0.1),
-                            borderRadius: const BorderRadius.only(
-                                topRight: Radius.circular(24),
-                                topLeft: Radius.circular(24),
-                                bottomRight: Radius.circular(24),
-                                bottomLeft: Radius.circular(4)),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 20, horizontal: 16),
-                            child: Text(
-                              'Open the FinX Stock app to get started and follow the steps. FinX Stock doesn’t charge a fee to create or maintain your FinX Stock account.',
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5),
-                          child: Text(
-                            '08:29 AM',
-                            style: Theme.of(context).textTheme.displaySmall,
-                          ),
-                        )
-                      ],
-                    ),
-                  ],
-                ),
-                adjustHieght(25.h),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.only(
-                        bottom: 10,
-                      ),
-                      child: CircleAvatar(
-                        radius: 17,
-                        backgroundImage: AssetImage(chatSectionPersonDummyImg1),
-                      ),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 240.w,
-                          height: 70.h,
-                          decoration: BoxDecoration(
-                            color: kneon.withOpacity(0.1),
-                            borderRadius: const BorderRadius.only(
-                                topRight: Radius.circular(24),
-                                topLeft: Radius.circular(24),
-                                bottomRight: Radius.circular(24),
-                                bottomLeft: Radius.circular(4)),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 15, horizontal: 16),
-                            child: Text(
-                              'Hi Kitsbase, Let me know you need help and you can ask us any questions.',
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5),
-                          child: Text(
-                            '08:20 AM',
-                            style: Theme.of(context).textTheme.displaySmall,
-                          ),
-                        )
-                      ],
-                    ),
-                  ],
-                ),
-                adjustHieght(25.h),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Container(
-                        width: 200.w,
-                        height: 70.h,
-                        decoration: const BoxDecoration(
-                          color: klightred,
-                          borderRadius: BorderRadius.only(
                               topRight: Radius.circular(24),
-                              topLeft: Radius.circular(24),
-                              bottomRight: Radius.circular(4),
-                              bottomLeft: Radius.circular(24)),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 15, horizontal: 16),
-                          child: Center(
-                            child: Text(
-                              'How to create a FinX Stock account?',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(color: kred),
+                              bottomRight: isUser ? Radius.circular(4) : Radius.circular(24),
+                              bottomLeft: isUser ? Radius.circular(24) : Radius.circular(4),
                             ),
                           ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 5),
-                        child: Text('08:25 AM',
-                            style: Theme.of(context).textTheme.displaySmall),
-                      )
-                    ],
-                  ),
-                ),
-                adjustHieght(25.h),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.only(
-                        bottom: 10,
-                      ),
-                      child: Stack(
-                        children: [
-                          CircleAvatar(
-                            radius: 19,
-                            backgroundImage: AssetImage(userProfileDummy),
-                          ),
-                          Positioned(
-                            bottom: 2,
-                            right: 0,
-                            child: CircleAvatar(
-                              radius: 8,
-                              backgroundImage: AssetImage(dummyImg3),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 240.w,
-                          height: 100.h,
-                          decoration: BoxDecoration(
-                            color: kneon.withOpacity(0.1),
-                            borderRadius: const BorderRadius.only(
-                                topRight: Radius.circular(24),
-                                topLeft: Radius.circular(24),
-                                bottomRight: Radius.circular(24),
-                                bottomLeft: Radius.circular(4)),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 20, horizontal: 16),
-                            child: Text(
-                              'Open the FinX Stock app to get started and follow the steps. FinX Stock doesn’t charge a fee to create or maintain your FinX Stock account.',
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
+                          child: Text(
+                            message["text"]!,
+                            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                                  color: isUser ? kred : null,
+                                ),
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(top: 5),
+                          padding: EdgeInsets.only(left: isUser ? 0 : 8, right: isUser ? 8 : 0),
                           child: Text(
-                            '08:29 AM',
+                            message["time"]!,
                             style: Theme.of(context).textTheme.displaySmall,
                           ),
-                        )
+                        ),
                       ],
                     ),
-                  ],
-                ),
-                adjustHieght(25.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      width: 120.w,
-                      height: 2.h,
-                      decoration: BoxDecoration(
-                        border: Border(
-                          top: BorderSide(
-                            // width: 2,
-                            color: kgrey.withOpacity(0.3),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Container(
-                      width: 10,
-                      height: 10,
-                      decoration: const BoxDecoration(
-                        color: kneon,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    Text(
-                      'Resolved',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displayMedium
-                          ?.copyWith(color: kneon),
-                    ),
-                    Container(
-                      width: 120.w,
-                      height: 2.h,
-                      decoration: BoxDecoration(
-                        border: Border(
-                          top: BorderSide(
-                            color: kgrey.withOpacity(0.3),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                adjustHieght(35.h),
-              ],
+                  );
+                },
+              ),
             ),
-          ),
+            Padding(
+              padding: EdgeInsets.all(10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      controller: _messageController,
+                      decoration: InputDecoration(
+                        hintText: "Type your message...",
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        filled: true,
+                        fillColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    icon: Icon(Icons.send, color: kneon),
+                    onPressed: _sendMessage,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

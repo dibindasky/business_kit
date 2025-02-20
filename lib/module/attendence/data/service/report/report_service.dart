@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
 import 'package:bizkit/core/model/failure/failure.dart';
 import 'package:bizkit/core/model/success_response_model/success_response_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/create_report/create_report.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/create_report/document.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
 import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department_report_model.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
@@ -47,6 +50,9 @@ class ReportService implements ReportRepo {
   Future<Either<Failure, SuccessResponseModel>> createReport(
       {required CreateReport createReport}) async {
     try {
+      // for(var data in createReport.documents as List<Document>??[]){
+      //   log(data)
+      // }
       await apiService.post(ApiEndPoints.createReport,
           data: createReport.toJson());
       return Right(SuccessResponseModel(data: 'create report successfull'));
