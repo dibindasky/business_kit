@@ -137,12 +137,14 @@ const List<String> myTeamActivitiesImageUrls = [
   leavesImg,
   calendarImg,
   peltAndPellImg,
+  reportImg,
 ];
 const List<String> myTeamActivitiesTitles = [
   'Team Timesheet',
   'Leaves & Requests',
   'Calendar',
-  'PELT&PELL'
+  'PELT&PELL',
+  'Reports'
 ];
 // ================ My Activities Tab GridView - Management Side ================
 
