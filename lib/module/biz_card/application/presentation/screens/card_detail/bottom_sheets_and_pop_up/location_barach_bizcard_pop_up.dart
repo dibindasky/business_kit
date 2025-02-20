@@ -53,21 +53,26 @@ class BizcardDetailLocationListBranchSheet extends StatelessWidget {
                                   ?.branchOffices ==
                               <BranchOffice>[]
                       ? const SizedBox()
-                      : ListView.builder(
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: cardController.bizcardDetail.value
-                                  .businessDetails?.branchOffices?.length ??
-                              0,
-                          shrinkWrap: true,
-                          itemBuilder: (context, index) {
-                            final data = cardController.bizcardDetail.value
-                                .businessDetails?.branchOffices![index];
-                            return AddressTilePopUp(
-                                location: data?.branchLocation ?? '',
-                                address: data?.branchAddress ?? '',
-                                contactPerson: data?.branchContactPerson ?? '',
-                                phone: data?.branchContactNumber ?? '');
-                          },
+                      : Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: ListView.separated(
+                            separatorBuilder: (context, index) => kHeight5,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: cardController.bizcardDetail.value
+                                    .businessDetails?.branchOffices?.length ??
+                                0,
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              final data = cardController.bizcardDetail.value
+                                  .businessDetails?.branchOffices![index];
+                              return AddressTilePopUp(
+                                  location: data?.branchLocation ?? '',
+                                  address: data?.branchAddress ?? '',
+                                  contactPerson:
+                                      data?.branchContactPerson ?? '',
+                                  phone: data?.branchContactNumber ?? '');
+                            },
+                          ),
                         )
                 ],
               ),

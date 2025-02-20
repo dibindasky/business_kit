@@ -10,7 +10,7 @@ class SendRequestsResponce {
   List<SentRequest>? sentRequests;
   int? count;
 
-  SendRequestsResponce({this.sentRequests,this.count});
+  SendRequestsResponce({this.sentRequests, this.count});
 
   factory SendRequestsResponce.fromJson(Map<String, dynamic> json) {
     return _$SendRequestsResponceFromJson(json);

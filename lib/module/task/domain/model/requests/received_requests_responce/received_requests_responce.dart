@@ -9,7 +9,7 @@ class ReceivedRequestsResponce {
   List<ReceivedTask>? tasks;
   int? count;
 
-  ReceivedRequestsResponce({this.tasks,this.count});
+  ReceivedRequestsResponce({this.tasks, this.count});
 
   factory ReceivedRequestsResponce.fromJson(Map<String, dynamic> json) {
     return _$ReceivedRequestsResponceFromJson(json);

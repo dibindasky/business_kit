@@ -199,149 +199,154 @@ class BizcardDetailTopPotion extends StatelessWidget {
                       )
                     // back and menu button for others card
                     : Obx(() => Row(children: [
-                      kWidth10,
-                      GestureDetector(
-                        onTap: () {
-                          GoRouter.of(context).pop();
-                        },
-                        child: CircleAvatar(
-                          backgroundColor:
-                              Theme.of(context).scaffoldBackgroundColor,
-                          child: Icon(
-                            Icons.arrow_back_ios_new,
-                            size: 15.sp,
+                          kWidth10,
+                          GestureDetector(
+                            onTap: () {
+                              GoRouter.of(context).pop();
+                            },
+                            child: CircleAvatar(
+                              backgroundColor:
+                                  Theme.of(context).scaffoldBackgroundColor,
+                              child: Icon(
+                                Icons.arrow_back_ios_new,
+                                size: 15.sp,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      const Spacer(),
-                      if (!cardController.isLoading.value && !fromPreview)
-                        connectionsController.unFollowLoadingList
-                                .contains(cardController.toUserId)
-                            ? Padding(
-                                padding: const EdgeInsets.only(right: 10),
-                                child: SizedBox(
-                                    width: 20.h,
-                                    height: 20.h,
-                                    child: const CircularProgressIndicator(
-                                      backgroundColor: kwhite,
-                                    )),
-                              )
-                            : ((cardController.isLoading.value)
-                                ? kempty
-                                : PopupMenuButton<String>(
-                                    icon: CircleAvatar(
-                                      backgroundColor: Theme.of(context)
-                                          .scaffoldBackgroundColor,
-                                      child: Icon(
-                                        Icons.more_vert,
-                                        size: 18.sp,
-                                      ),
-                                    ),
-                                    onSelected: (value) {},
-                                    itemBuilder: (context) {
-                                      List<PopupMenuEntry<String>> items = [];
-                                      items.addAll([
-                                        PopupMenuItem(
-                                            onTap: () {
-                                              if ((cardController
-                                                          .bizcardDetail
-                                                          .value
-                                                          .notes
-                                                          ?.isEmpty ??
-                                                      false) ||
-                                                  (cardController
-                                                          .bizcardDetail
-                                                          .value
-                                                          .location
-                                                          ?.isEmpty ??
-                                                      false) ||
-                                                  (cardController
-                                                          .bizcardDetail
-                                                          .value
-                                                          .occasion
-                                                          ?.isEmpty ??
-                                                      false) ||
-                                                  (cardController
-                                                          .bizcardDetail
-                                                          .value
-                                                          .selfie
-                                                          ?.isEmpty ??
-                                                      false) ||
-                                                  (cardController
-                                                          .bizcardDetail
-                                                          .value
-                                                          .category
-                                                          ?.isEmpty ??
-                                                      false)) {
-                                                GoRouter.of(context).push(
-                                                    Routes
-                                                        .connectionDetailFilling,
-                                                    extra: cardController
-                                                        .bizcardDetail.value);
-                                              } else {
-                                                GoRouter.of(context).push(
-                                                    Routes.connectionDetail,
-                                                    extra: cardController
-                                                        .bizcardDetail.value);
-                                              }
-                                            },
-                                            value: 'Connection Details',
-                                            child: const Text(
-                                                'Connection Details')),
-                                        PopupMenuItem(
-                                            onTap: () {
-                                              GoRouter.of(context).pushNamed(
-                                                  Routes.reminderCreation,
-                                                  extra: {
-                                                    'cardId': cardController
+                          const Spacer(),
+                          if (!cardController.isLoading.value && !fromPreview)
+                            connectionsController.unFollowLoadingList
+                                    .contains(cardController.toUserId)
+                                ? Padding(
+                                    padding: const EdgeInsets.only(right: 10),
+                                    child: SizedBox(
+                                        width: 20.h,
+                                        height: 20.h,
+                                        child: const CircularProgressIndicator(
+                                          backgroundColor: kwhite,
+                                        )),
+                                  )
+                                : ((cardController.isLoading.value)
+                                    ? kempty
+                                    : PopupMenuButton<String>(
+                                        icon: CircleAvatar(
+                                          backgroundColor: Theme.of(context)
+                                              .scaffoldBackgroundColor,
+                                          child: Icon(
+                                            Icons.more_vert,
+                                            size: 18.sp,
+                                          ),
+                                        ),
+                                        onSelected: (value) {},
+                                        itemBuilder: (context) {
+                                          List<PopupMenuEntry<String>> items =
+                                              [];
+                                          items.addAll([
+                                            PopupMenuItem(
+                                                onTap: () {
+                                                  if ((cardController
+                                                              .bizcardDetail
+                                                              .value
+                                                              .notes
+                                                              ?.isEmpty ??
+                                                          false) ||
+                                                      (cardController
+                                                              .bizcardDetail
+                                                              .value
+                                                              .location
+                                                              ?.isEmpty ??
+                                                          false) ||
+                                                      (cardController
+                                                              .bizcardDetail
+                                                              .value
+                                                              .occasion
+                                                              ?.isEmpty ??
+                                                          false) ||
+                                                      (cardController
+                                                              .bizcardDetail
+                                                              .value
+                                                              .selfie
+                                                              ?.isEmpty ??
+                                                          false) ||
+                                                      (cardController
+                                                              .bizcardDetail
+                                                              .value
+                                                              .category
+                                                              ?.isEmpty ??
+                                                          false)) {
+                                                    GoRouter.of(context).push(
+                                                        Routes
+                                                            .connectionDetailFilling,
+                                                        extra: cardController
                                                             .bizcardDetail
-                                                            .value
-                                                            .bizcardId ??
-                                                        '',
-                                                    'connectionId':
-                                                        cardController
+                                                            .value);
+                                                  } else {
+                                                    GoRouter.of(context).push(
+                                                        Routes.connectionDetail,
+                                                        extra: cardController
+                                                            .bizcardDetail
+                                                            .value);
+                                                  }
+                                                },
+                                                value: 'Connection Details',
+                                                child: const Text(
+                                                    'Connection Details')),
+                                            PopupMenuItem(
+                                                onTap: () {
+                                                  GoRouter.of(context)
+                                                      .pushNamed(
+                                                          Routes
+                                                              .reminderCreation,
+                                                          extra: {
+                                                        'cardId': cardController
+                                                                .bizcardDetail
+                                                                .value
+                                                                .bizcardId ??
+                                                            '',
+                                                        'connectionId': cardController
                                                                 .bizcardDetail
                                                                 .value
                                                                 .connectionId ??
                                                             ''
-                                                  });
-                                            },
-                                            value: 'Add Reminder',
-                                            child: const Text('Add Reminder')),
-                                        PopupMenuItem(
-                                            onTap: () {
-                                              showConfirmationDialog(
-                                                title: 'Unfollow Confirmation',
-                                                actionButton: 'Unfollow',
-                                                heading:
-                                                    'Are you sure you want to unfollow this card?',
-                                                context,
-                                                onPressed: () {
-                                                  connectionsController.unfollowRequest(
-                                                      fromDetail: true,
-                                                      toUserId: cardController
-                                                          .toUserId,
-                                                      context: context,
-                                                      unfollowRequest:
-                                                          UnfollowConnectionModel(
+                                                      });
+                                                },
+                                                value: 'Add Reminder',
+                                                child:
+                                                    const Text('Add Reminder')),
+                                            PopupMenuItem(
+                                                onTap: () {
+                                                  showConfirmationDialog(
+                                                    title:
+                                                        'Unfollow Confirmation',
+                                                    actionButton: 'Unfollow',
+                                                    heading:
+                                                        'Are you sure you want to unfollow this card?',
+                                                    context,
+                                                    onPressed: () {
+                                                      connectionsController.unfollowRequest(
+                                                          fromDetail: true,
+                                                          toUserId:
+                                                              cardController
+                                                                  .toUserId,
+                                                          context: context,
+                                                          unfollowRequest: UnfollowConnectionModel(
                                                               connectionId:
                                                                   cardController
                                                                           .bizcardDetail
                                                                           .value
                                                                           .connectionId ??
                                                                       ''));
+                                                    },
+                                                  );
                                                 },
-                                              );
-                                            },
-                                            value: 'Unfollow',
-                                            child: const Text('Unfollow')),
-                                      ]);
-                                      return items;
-                                    },
-                                  )),
-                      kWidth10,
-                    ])),
-                
+                                                value: 'Unfollow',
+                                                child: const Text('Unfollow')),
+                                          ]);
+                                          return items;
+                                        },
+                                      )),
+                          kWidth10,
+                        ])),
                 kHeight5,
                 Obx(() {
                   /// while scann and connect if the connection is creating for the first time

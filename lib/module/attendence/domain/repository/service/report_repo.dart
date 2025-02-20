@@ -5,9 +5,13 @@ import 'package:bizkit/module/attendence/domain/model/attendence/report_model/re
 import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department_report_model.dart';
 import 'package:dartz/dartz.dart';
 
-abstract class ReportRepo{
-  Future<Either<Failure,List<ReportModel>>>fetchReportList({required String reportType});
-  Future<Either<Failure,ReportModel>>fetchReportDetail({required String caseId});
-  Future<Either<Failure,SuccessResponseModel>>createReport({required CreateReport createReport});
-  Future<Either<Failure,DepartmentReportModel>>getReportDepartments({String?branchIdIfAdmin});
+abstract class ReportRepo {
+  Future<Either<Failure, List<ReportModel>>> fetchReportList(
+      {required String reportType});
+  Future<Either<Failure, ReportModel>> fetchReportDetail(
+      {required String caseId});
+  Future<Either<Failure, SuccessResponseModel>> createReport(
+      {required CreateReport createReport});
+  Future<Either<Failure, DepartmentReportModel>> getReportDepartments(
+      {String? branchIdIfAdmin});
 }

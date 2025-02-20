@@ -120,8 +120,7 @@ class ReportController extends GetxController {
     departmentReportLoading.value = false;
   }
 
-
-   // List of selected files for upload (e.g., attachments)
+  // List of selected files for upload (e.g., attachments)
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
 
   // Method to handle file selection
@@ -131,5 +130,4 @@ class ReportController extends GetxController {
       selectedFiles.addAll(result);
     }
   }
-
 }

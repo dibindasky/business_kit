@@ -32,6 +32,6 @@ abstract class AttendenceRepo {
       {required EarlyLateLogRequest earlyLateLog});
 
   /// get early and late login requests
-        Future<Either<Failure, EarlyLateLogGetResponseModel>> getEarlyLateLogRequests(
+  Future<Either<Failure, EarlyLateLogGetResponseModel>> getEarlyLateLogRequests(
       {required PageQuery page});
 }

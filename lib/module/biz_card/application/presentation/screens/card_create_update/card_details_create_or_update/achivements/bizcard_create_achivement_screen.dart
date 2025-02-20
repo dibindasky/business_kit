@@ -193,7 +193,9 @@ class _BizCardAchivementCreationAndUpdationState
                                                     index: index);
                                               },
                                             )),
-                                    personalController.personalAchivementImage.length < 3 
+                                    personalController.personalAchivementImage
+                                                .length <
+                                            3
                                         ? Positioned(
                                             bottom: 5,
                                             right: 5,

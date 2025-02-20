@@ -14,8 +14,8 @@ class GridViewSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reportController=Get.find<ReportController>();
-    final pellAndPeltController=Get.find<PeltAndPellController>();
+    final reportController = Get.find<ReportController>();
+    final pellAndPeltController = Get.find<PeltAndPellController>();
     List<void Function()> myTeamActivitiesOnTaps = [
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMsTeamTimeSheet);

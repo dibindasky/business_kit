@@ -180,7 +180,7 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
                       ? 'Sending Request...'
                       : 'Request ${controller.selectedRequestString.value}',
                   textColr: kwhite,
-                  onTap: (){
+                  onTap: () {
                     controller.requestEarlyLateLog(context);
                   },
                   width: double.infinity,

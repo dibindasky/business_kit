@@ -190,7 +190,7 @@ class _ScreenOtpValidationState extends State<ScreenOtpValidation> {
               Row(
                 children: [
                   Text(
-                    'Didn\'t receive the code ? ',
+                    'Didn\'t receive the OTP ? ',
                     style: Theme.of(context).textTheme.displayMedium,
                   ),
                   GestureDetector(
@@ -198,7 +198,9 @@ class _ScreenOtpValidationState extends State<ScreenOtpValidation> {
                     child: FadeIn(
                       animate: true,
                       child: Text(
-                        _canResend ? 'Resend' : 'Resend (${_currentTime}s)',
+                        _canResend
+                            ? 'Resend OTP'
+                            : 'Resend OTP (${_currentTime}s)',
                         style: TextStyle(
                           color: _canResend ? kneon : kGreyNormal,
                         ),

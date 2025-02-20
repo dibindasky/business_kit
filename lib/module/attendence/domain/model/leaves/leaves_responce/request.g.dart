@@ -16,10 +16,9 @@ Request _$RequestFromJson(Map<String, dynamic> json) => Request(
       leaveCategory: json['leave_category'] as String?,
       createdAt: json['created_at'] as String?,
       fromDate: json['from_date'] as String?,
-      toDate: json['to_date'] as String?,
-      customDates: (json['custom_dates'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList(),
+      toDate: json['toDate'] as String?,
+      customDates:
+          (json['to_date'] as List<dynamic>?)?.map((e) => e as String).toList(),
       name: json['name'] as String?,
       profilePicture: json['profile_picture'] as String?,
       attachments: (json['attachments'] as List<dynamic>?)
@@ -37,8 +36,8 @@ Map<String, dynamic> _$RequestToJson(Request instance) => <String, dynamic>{
       'leave_category': instance.leaveCategory,
       'created_at': instance.createdAt,
       'from_date': instance.fromDate,
-      'to_date': instance.toDate,
-      'custom_dates': instance.customDates,
+      'to_date': instance.customDates,
+      'toDate': instance.toDate,
       'name': instance.name,
       'profile_picture': instance.profilePicture,
       'attachments': instance.attachments,

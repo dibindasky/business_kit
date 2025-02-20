@@ -53,7 +53,7 @@ class AttendenceReportScreen extends StatelessWidget {
                           onTap: () {
                             GoRouter.of(context)
                                 .pushNamed(Routes.attendenceCreateNewReport);
-                                reportController.fetchDepartmentReport();
+                            reportController.fetchDepartmentReport();
                           },
                           child: const ReportCard(
                             title1: '',

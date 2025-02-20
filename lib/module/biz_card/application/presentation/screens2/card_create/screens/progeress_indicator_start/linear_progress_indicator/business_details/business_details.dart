@@ -349,7 +349,7 @@ showBranchDialoge(context, String? id, int? index) {
           child: ColoredBox(
             color: kblack,
             child: Padding(
-              padding: const EdgeInsets.all(20), 
+              padding: const EdgeInsets.all(20),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -358,7 +358,7 @@ showBranchDialoge(context, String? id, int? index) {
                         '${id != null ? 'Update' : 'Enter'} Branch Office Details'),
                     kHeight10,
                     CustomTextFormField(
-                        inputFormatters: [AlphabeticInputFormatter()], 
+                        inputFormatters: [AlphabeticInputFormatter()],
                         labelText: 'Branch Name',
                         textCapitalization: TextCapitalization.words,
                         controller:
