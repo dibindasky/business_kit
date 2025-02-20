@@ -267,6 +267,7 @@ import 'package:bizkit/module/module_manager/application/controller/auth_control
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
 import 'package:bizkit/core/model/token/refresh_response/refresh_response.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart' as getx;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -505,6 +506,9 @@ class ApiService {
   void clearDataLogout() {
     getx.Get.find<AuthenticationController>().clearDataWhileLogout();
     GoRouterConfig.router.go(Routes.initial);
+    showCustomToast(
+        message:
+            'There might me some changes in your account, Try login again');
   }
 
   Future<Response<dynamic>> _retry(RequestOptions requestOptions) async {
