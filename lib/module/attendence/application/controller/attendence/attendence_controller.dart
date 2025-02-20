@@ -25,6 +25,9 @@ class AttendenceController extends GetxController {
   /// attendence Loading
   RxBool attendenceLoading = false.obs;
 
+  /// timeSheet Loading
+  RxBool timeSheetLoading = false.obs;
+
   /// clock in loading
   RxBool clockInLoading = false.obs;
 
@@ -48,6 +51,9 @@ class AttendenceController extends GetxController {
 
   /// attendence response for a day
   var attendence = AttendenceResponce().obs;
+
+  /// attendence response for a day
+  RxList<AttendenceResponce> attendenceList = <AttendenceResponce>[].obs;
 
   /// location lat and long for marking attendance and logout
   List<double> location = [];
@@ -87,6 +93,9 @@ class AttendenceController extends GetxController {
   /// current working hour
   RxString workingHours = '00:00'.obs;
 
+  /// selected date for time sheet
+  DateTime selectedDate = DateTime.now();
+
   @override
   onInit() {
     super.onInit();
@@ -112,6 +121,63 @@ class AttendenceController extends GetxController {
         toDate: date,
       ),
       load: load,
+    );
+  }
+
+  /// fetch atedndance with the given date range
+  Future<void> fetchAttendence(
+      {required AttendenceModel attendenceModel, bool load = true}) async {
+    attendenceLoading.value = load;
+
+    final result =
+        await attendenceService.getAttendence(attendenceModel: attendenceModel);
+
+    result.fold(
+      (failure) {
+        attendenceLoading.value = false;
+      },
+      (success) {
+        attendence.value = success;
+        attendenceLoading.value = false;
+        earlyLoginLogoutDate.value = success.date ?? '';
+        // change home page buttons positions
+        final controller = Get.find<AttendenceHomeConroller>();
+        if (isUserOnBreak() != null) {
+          if (controller.alignments.first == Alignment.centerLeft) {
+            controller.alignments.value = [
+              Alignment.center,
+              Alignment.centerLeft,
+              Alignment.centerRight
+            ];
+          }
+        } else {
+          controller.alignments.value = [
+            Alignment.centerLeft,
+            Alignment.center,
+            Alignment.centerRight
+          ];
+        }
+        getWorkingHours();
+      },
+    );
+  }
+
+  /// fetch atedndance with the given date range
+  Future<void> fetchTimeSheet(
+      {required AttendenceModel attendenceModel, bool load = true}) async {
+    timeSheetLoading.value = load;
+
+    final result = await attendenceService.getAttendenceList(
+        attendenceModel: attendenceModel);
+
+    result.fold(
+      (failure) {
+        timeSheetLoading.value = false;
+      },
+      (success) {
+        attendenceList.value = success;
+        timeSheetLoading.value = false;
+      },
     );
   }
 
@@ -218,44 +284,6 @@ class AttendenceController extends GetxController {
       },
     );
     return clockout;
-  }
-
-  /// fetch atedndance with the given date range
-  Future<void> fetchAttendence(
-      {required AttendenceModel attendenceModel, bool load = true}) async {
-    attendenceLoading.value = load;
-
-    final result =
-        await attendenceService.getAttendence(attendenceModel: attendenceModel);
-
-    result.fold(
-      (failure) {
-        attendenceLoading.value = false;
-      },
-      (success) {
-        attendence.value = success;
-        attendenceLoading.value = false;
-        earlyLoginLogoutDate.value = success.date ?? '';
-        // change home page buttons positions
-        final controller = Get.find<AttendenceHomeConroller>();
-        if (isUserOnBreak() != null) {
-          if (controller.alignments.first == Alignment.centerLeft) {
-            controller.alignments.value = [
-              Alignment.center,
-              Alignment.centerLeft,
-              Alignment.centerRight
-            ];
-          }
-        } else {
-          controller.alignments.value = [
-            Alignment.centerLeft,
-            Alignment.center,
-            Alignment.centerRight
-          ];
-        }
-        getWorkingHours();
-      },
-    );
   }
 
   /// mark break out

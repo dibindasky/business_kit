@@ -81,7 +81,6 @@ class AccessController extends GetxController {
             }
             break;
           default:
-            log('access not found in attendance management -> ${access.access}');
         }
         if (hasAccess) return hasAccess;
       }
