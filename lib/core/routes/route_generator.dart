@@ -212,13 +212,22 @@ class GoRouterConfig {
 
     // Otp page
     GoRoute(
-        name: Routes.otpPage,
-        path: Routes.otpPage,
-        builder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          return ScreenOtpValidation(
-              isEmail: data['email'] as bool, route: data['route'] as String?);
-        }),
+      name: Routes.otpPage,
+      path: Routes.otpPage,
+      // builder: (context, state) {
+      //   final data = state.extra as Map<String, dynamic>;
+      //   return ScreenOtpValidation(
+      //       isEmail: data['email'] as bool, route: data['route'] as String?);
+      // },
+      pageBuilder: (context, state) {
+        final data = state.extra as Map<String, dynamic>;
+        return FadeTransitionPage(
+            key: state.pageKey,
+            child: ScreenOtpValidation(
+                isEmail: data['email'] as bool,
+                route: data['route'] as String?));
+      },
+    ),
 
     // Module selector
     GoRoute(

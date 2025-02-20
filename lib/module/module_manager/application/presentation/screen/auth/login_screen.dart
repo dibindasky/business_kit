@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
@@ -123,6 +124,7 @@ class _ScreenLoginState extends State<ScreenLogin>
                 height: 450, // Adjust this height as needed
                 child: TabBarView(
                   controller: _tabController,
+                  // physics: NeverScrollableScrollPhysics(),
                   children: [
                     // OTP Login Tab
                     Form(
@@ -132,9 +134,11 @@ class _ScreenLoginState extends State<ScreenLogin>
                           children: [
                             kHeight10,
                             CustomTextFormField(
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               labelText: 'Email or Phone',
                               controller: emailPhoneController,
-                              // validate: Validate.emailOrPhone,
+                              validate: Validate.emailOrPhone,
                               inputType: TextInputType.emailAddress,
                             ),
                             kHeight20,
@@ -207,9 +211,11 @@ class _ScreenLoginState extends State<ScreenLogin>
                           children: [
                             kHeight10,
                             CustomTextFormField(
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               labelText: 'Email or Phone',
                               controller: emailPhonePasswordController,
-                              // validate: Validate.emailOrPhone,
+                              validate: Validate.emailOrPhone,
                               inputType: TextInputType.emailAddress,
                             ),
                             kHeight20,
@@ -236,13 +242,17 @@ class _ScreenLoginState extends State<ScreenLogin>
                               onTap: () => setState(() {
                                 tapOnPassword = true;
                               }),
-                              onTapOutside: () => setState(() {
-                                tapOnPassword = false;
-                              }),
+                              onTapOutside: () => setState(
+                                () {
+                                  tapOnPassword = false;
+                                },
+                              ),
                               labelText: 'Password',
                               controller: passwordController,
                               validate: Validate.password,
                               inputType: TextInputType.visiblePassword,
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               obscureText: true,
                             ),
                             kHeight20,
@@ -379,7 +389,11 @@ class _ScreenLoginState extends State<ScreenLogin>
               FocusScope.of(context).unfocus();
             });
           },
-          child: const Text('Sign Up', style: TextStyle(color: kneon)),
+          child: Text('Sign Up',
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(color: kneon)),
         ),
       ],
     );

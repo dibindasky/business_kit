@@ -9,6 +9,7 @@ import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
@@ -68,6 +69,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                       });
                     },
                     labelText: 'Name',
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
                     onTapOutside: () {
                       FocusScope.of(context).unfocus();
                     },
@@ -77,7 +79,9 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                     textCapitalization: TextCapitalization.words,
                     inputType: TextInputType.text,
                   ),
+                  adjustHieght(10.h),
                   CustomTextFormField(
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
                     onTap: () {
                       setState(() {
                         tapOnPassword = false;
@@ -92,7 +96,9 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                     },
                     inputType: TextInputType.number,
                   ),
+                  adjustHieght(10.h),
                   CustomTextFormField(
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
                     onTap: () {
                       setState(() {
                         tapOnPassword = false;
@@ -128,6 +134,7 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                   ),
                   kHeight10,
                   CustomTextFormField(
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
                     onTap: () {
                       setState(() {
                         tapOnPassword = true;
@@ -153,7 +160,9 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                             : Icons.remove_red_eye_outlined)),
                     controller: passwordController,
                   ),
+                  adjustHieght(10.h),
                   CustomTextFormField(
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
                     obscureText: showPassword != 2,
                     validate: Validate.rePassword,
                     labelText: 'Confirm Password',
@@ -183,8 +192,8 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                   adjustHieght(khieght * .01),
                   InkWell(
                     onTap: () {
-                      FocusScope.of(context).unfocus();
                       GoRouter.of(context).pop();
+                      FocusScope.of(context).unfocus();
                     },
                     child: Center(
                       child: Text.rich(

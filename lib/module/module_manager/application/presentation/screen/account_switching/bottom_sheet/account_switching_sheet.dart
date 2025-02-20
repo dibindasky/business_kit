@@ -57,12 +57,8 @@ class AccountSwitcherBottomSheet extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final data = controller.accounts[index];
                   return Container(
-                    padding: const EdgeInsets.all(8),
+                    padding: const EdgeInsets.all(0),
                     margin: EdgeInsets.only(bottom: 5.h),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).scaffoldBackgroundColor,
-                      borderRadius: kBorderRadius20,
-                    ),
                     child: Card(
                       elevation: 0,
                       child: ListTile(
@@ -100,8 +96,8 @@ class AccountSwitcherBottomSheet extends StatelessWidget {
                                   '',
                           style: Theme.of(context)
                               .textTheme
-                              .titleSmall
-                              ?.copyWith(fontSize: 12, color: kGreyNormal),
+                              .displaySmall
+                              ?.copyWith(fontSize: 11.sp, color: kGreyNormal),
                         ),
                         trailing: Obx(() {
                           return controller.currentUserId.value == data.uid
@@ -131,6 +127,7 @@ class AccountSwitcherBottomSheet extends StatelessWidget {
                     borderRadius: kBorderRadius20,
                   ),
                   child: ListTile(
+                    selectedTileColor: knill,
                     onTap: () {
                       // logout from application with out clalling logout to server
                       // user account will be avilable for account switching
@@ -153,7 +150,7 @@ class AccountSwitcherBottomSheet extends StatelessWidget {
                   ),
                 ),
               ),
-            kHeight50,
+            // kHeight50,
             kHeight10,
           ],
         ),

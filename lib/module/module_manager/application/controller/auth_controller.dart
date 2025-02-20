@@ -163,8 +163,20 @@ class AuthenticationController extends GetxController {
     final result = await authRepo.loginUser(authPostmodel: authPostModel);
     result.fold((l) {
       log('Otp resent failed');
+
+      String errorMsg;
+      if (l.message?.toLowerCase().contains("user not found") ?? false) {
+        errorMsg = "Account not found. Please sign up before logging in.";
+      } else if (l.message?.toLowerCase().contains("bad credentials") ??
+          false) {
+        errorMsg =
+            "Invalid login details. Please check your email/phone and try again.";
+      } else {
+        errorMsg = l.message ?? errorMessage;
+      }
+
       showCustomToast(
-        message: l.message ?? errorMessage,
+        message: errorMsg,
         backgroundColor: kred,
       );
     }, (r) {
@@ -235,6 +247,25 @@ class AuthenticationController extends GetxController {
         await authRepo.loginUsingPassword(authPostmodel: authPostModel);
     data.fold((l) {
       loadingLoginPassword.value = false;
+      // showCustomToast(
+      //   message: errorMessage,
+      //   backgroundColor: kred,
+      // );
+      String errorMsg;
+      if (l.message?.toLowerCase().contains("user not found") ?? false) {
+        errorMsg = "Account not found. Please sign up before logging in.";
+      } else if (l.message?.toLowerCase().contains("bad credentials") ??
+          false) {
+        errorMsg =
+            "Invalid login details. Please check your email/phone and try again.";
+      } else {
+        errorMsg = l.message ?? errorMessage;
+      }
+
+      showCustomToast(
+        message: errorMsg,
+        backgroundColor: kred,
+      );
     }, (r) {
       completeLogin(context, r);
       GoRouter.of(context)
