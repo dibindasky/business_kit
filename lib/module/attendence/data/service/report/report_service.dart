@@ -7,6 +7,7 @@ import 'package:bizkit/module/attendence/domain/model/attendence/create_report/c
 import 'package:bizkit/module/attendence/domain/model/attendence/create_report/document.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
 import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department_report_model.dart';
+import 'package:bizkit/module/attendence/domain/model/report/department_report_model/report_respond/report_respond.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
 import 'package:bizkit/service/api_service/api_service.dart';
 import 'package:dartz/dartz.dart';
@@ -64,16 +65,45 @@ class ReportService implements ReportRepo {
   }
 
   @override
-  Future<Either<Failure, DepartmentReportModel>> getReportDepartments({String? branchIdIfAdmin})async {
-     try {
+  Future<Either<Failure, DepartmentReportModel>> getReportDepartments(
+      {String? branchIdIfAdmin}) async {
+    try {
       final Response response;
-      if(branchIdIfAdmin?.isNotEmpty??false){
-      response =   await apiService.get(ApiEndPoints.getReportDepartments,
-          data: {"branch_id":branchIdIfAdmin});
-      }else{
-        response= await apiService.get(ApiEndPoints.getReportDepartments);
+      if (branchIdIfAdmin?.isNotEmpty ?? false) {
+        response = await apiService.get(ApiEndPoints.getReportDepartments,
+            data: {"branch_id": branchIdIfAdmin});
+      } else {
+        response = await apiService.get(ApiEndPoints.getReportDepartments);
       }
       return Right(DepartmentReportModel.fromJson(response.data));
+    } on DioException catch (e) {
+      return Left(Failure(message: e.toString()));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, SuccessResponseModel>> reportRespond(
+      {required ReportRespond reportRepond}) async {
+    try {
+      await apiService.patch(ApiEndPoints.reportRespond,
+          data: reportRepond.toJson());
+      return Right(SuccessResponseModel(data: 'report respond successfull'));
+    } on DioException catch (e) {
+      return Left(Failure(message: e.toString()));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, SuccessResponseModel>> reportResolve(
+      {required ReportRespond reportResolve}) async {
+    try {
+      await apiService.patch(ApiEndPoints.reportRespond,
+          data: reportResolve.toJson());
+      return Right(SuccessResponseModel(data: 'report respond successfull'));
     } on DioException catch (e) {
       return Left(Failure(message: e.toString()));
     } catch (e) {

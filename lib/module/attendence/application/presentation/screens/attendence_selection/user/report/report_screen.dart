@@ -63,8 +63,10 @@ class AttendenceReportScreen extends StatelessWidget {
                         final pendingReport =
                             reportController.pendingreportList[index];
                         return ReportCard(
-                          onTap: () => GoRouter.of(context)
-                              .pushNamed(Routes.attendenceReportHistory),
+                          onTap: () { GoRouter.of(context)
+                              .pushNamed(Routes.attendenceReportHistory);
+                            reportController.fetchReportDetail(caseId: pendingReport.id??'',model: pendingReport);
+                          },
                           color: kgreen.withOpacity(0.2),
                           title1:
                               pendingReport.reportAbout ?? 'Questions about',
@@ -106,6 +108,7 @@ class AttendenceReportScreen extends StatelessWidget {
                             child: GestureDetector(
                               onTap: () {
                                  GoRouter.of(context).pushNamed(Routes.attendenceReportHistory);
+                                 reportController.fetchReportDetail(caseId: resovledData.id??'',model: resovledData);
                               },
                               child: Container(
                                 width: 320.w,

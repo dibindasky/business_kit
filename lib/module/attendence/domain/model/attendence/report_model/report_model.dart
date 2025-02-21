@@ -7,28 +7,30 @@ part 'report_model.g.dart';
 
 @JsonSerializable()
 class ReportModel {
-	@JsonKey(name: '_id') 
-	String? id;
-	@JsonKey(name: 'department_id') 
-	String? departmentId;
-	@JsonKey(name: 'report_about') 
-	String? reportAbout;
-	String? status;
-	List<Conversation>? conversations;
-	@JsonKey(name: 'reported_at') 
-	String? reportedAt;
+  @JsonKey(name: '_id')
+  String? id;
+  @JsonKey(name: 'department_id')
+  String? departmentId;
+  @JsonKey(name: 'report_about')
+  String? reportAbout;
+  String? status;
+  List<Conversation>? conversations;
+  @JsonKey(name: 'reported_at')
+  String? reportedAt;
+  @JsonKey(name: 'documents')
+  List<String>? document;
 
-	ReportModel({
-		this.id, 
-		this.departmentId, 
-		this.reportAbout, 
-		this.status, 
-		this.conversations, 
-		this.reportedAt, 
-	});
+  ReportModel(
+      {this.id,
+      this.departmentId,
+      this.reportAbout,
+      this.status,
+      this.conversations,
+      this.reportedAt,
+      this.document});
 
-	factory ReportModel.fromJson(Map<String, dynamic> json) {
-		// return _$ReportModelFromJson(json);
+  factory ReportModel.fromJson(Map<String, dynamic> json) {
+    // return _$ReportModelFromJson(json);
     return ReportModel(
       id: json['_id'] as String?,
       departmentId: json['department_id'] as String?,
@@ -37,27 +39,31 @@ class ReportModel {
       conversations: (json['conversations'] as List<dynamic>?)
           ?.map((e) => Conversation.fromJson(e as Map<String, dynamic>))
           .toList(),
-      reportedAt: DateTimeFormater.formatDateOnly((json['reported_at'] as String?)??''),
+      document: (json['documents'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      reportedAt: DateTimeFormater.formatDateOnly(
+          (json['reported_at'] as String?) ?? ''),
     );
-	}
+  }
 
-	Map<String, dynamic> toJson() => _$ReportModelToJson(this);
+  Map<String, dynamic> toJson() => _$ReportModelToJson(this);
 
-	ReportModel copyWith({
-		String? id,
-		String? departmentId,
-		String? reportAbout,
-		String? status,
-		List<Conversation>? conversations,
-		String? reportedAt,
-	}) {
-		return ReportModel(
-			id: id ?? this.id,
-			departmentId: departmentId ?? this.departmentId,
-			reportAbout: reportAbout ?? this.reportAbout,
-			status: status ?? this.status,
-			conversations: conversations ?? this.conversations,
-			reportedAt: reportedAt ?? this.reportedAt,
-		);
-	}
+  ReportModel copyWith(
+      {String? id,
+      String? departmentId,
+      String? reportAbout,
+      String? status,
+      List<Conversation>? conversations,
+      String? reportedAt,
+      List<String>? document}) {
+    return ReportModel(
+        id: id ?? this.id,
+        departmentId: departmentId ?? this.departmentId,
+        reportAbout: reportAbout ?? this.reportAbout,
+        status: status ?? this.status,
+        conversations: conversations ?? this.conversations,
+        reportedAt: reportedAt ?? this.reportedAt,
+        document: document ?? this.document);
+  }
 }

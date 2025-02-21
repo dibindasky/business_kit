@@ -6,6 +6,7 @@ import 'package:bizkit/module/attendence/domain/model/report/department_report_m
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/dailog.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -115,8 +116,7 @@ class _AttendenceCreateNewReportScreenState
                                 style: Theme.of(context).textTheme.displaySmall,
                               ),
                             ),
-                            items:  
-                            reportController
+                            items: reportController
                                     .departmentReport.value.departments
                                     ?.map<DropdownMenuItem<Department>>(
                                         (Department dept) {
@@ -319,17 +319,19 @@ class _AttendenceCreateNewReportScreenState
                   }
                 }),
                 adjustHieght(50.h),
-                Center(
-                  child: EventButton(
-                    width: kwidth * 0.6,
-                    color: neonNewLinearGradient,
-                    text: 'Submit',
-                    textColr: kwhite,
-                    onTap: () {
-                      reportController.createReport(); 
-                    },
-                  ),
-                ),
+                Obx(() => Center(
+                      child: reportController.createReportLoading.value 
+                          ? const LoadingAnimation()
+                          : EventButton(
+                              width: kwidth * 0.6,
+                              color: neonNewLinearGradient,
+                              text: 'Submit',
+                              textColr: kwhite,
+                              onTap: () {
+                                reportController.createReport(context); 
+                              },
+                            ),
+                    )),
               ],
             ),
           ),
