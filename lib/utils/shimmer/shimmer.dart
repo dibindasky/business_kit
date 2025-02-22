@@ -356,3 +356,87 @@ class BizcardShimmer extends StatelessWidget {
     );
   }
 }
+
+
+class ChatShimmerLoader extends StatelessWidget {
+  const ChatShimmerLoader({
+    Key? key,
+    this.itemCount =5,
+    this.baseColor,
+    this.highlightColor,
+  }) : super(key: key);
+
+  final int itemCount;
+  final Color? baseColor;
+  final Color? highlightColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      physics: const BouncingScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: itemCount,
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+      itemBuilder: (context, index) {
+        final bool isReceived = index % 2 == 0;
+        
+        return Shimmer.fromColors(
+          baseColor: baseColor ?? 
+              Theme.of(context).colorScheme.secondary.withOpacity(0.3),
+          highlightColor: 
+              highlightColor ?? Theme.of(context).scaffoldBackgroundColor,
+          child: Align(
+            alignment: isReceived ? Alignment.centerLeft : Alignment.centerRight,
+            child: Container(
+              margin: EdgeInsets.only(
+                top: 5.h,
+                bottom: 5.h,
+                left: isReceived ? 0 : 60.w,
+                right: isReceived ? 60.w : 0,
+              ),
+              decoration: BoxDecoration(
+                color: klightgrey,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(isReceived ? 0 : 20),
+                  bottomRight: Radius.circular(isReceived ? 20 : 0),
+                  topLeft: const Radius.circular(20),
+                  topRight: const Radius.circular(20),
+                ),
+              ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 16.w,
+                  vertical: 12.h,
+                ),
+                child: Column(
+                  crossAxisAlignment: isReceived 
+                      ? CrossAxisAlignment.start 
+                      : CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      width: 150.w,
+                      height: 1.h,
+                      decoration: BoxDecoration(
+                        color: klightgrey,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Container(
+                      width: 80.w,
+                      height: 12.h,
+                      decoration: BoxDecoration(
+                        color: klightgrey,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -26,6 +26,7 @@ class TaskDetailTagsSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+         adjustHieght(5),
             Text(
               'Tags',
               style: Theme.of(context)
@@ -33,7 +34,7 @@ class TaskDetailTagsSection extends StatelessWidget {
                   .displaySmall
                   ?.copyWith(fontSize: 14),
             ),
-            adjustHieght(5.h),
+            adjustHieght(7.h),
             Obx(() {
               if (controller.isLoading.value) {
                 return SizedBox(
@@ -77,6 +78,7 @@ class TaskDetailTagsSection extends StatelessWidget {
                     );
               }
             }),
+                         adjustHieght(10),
           ],
         ),
       ),
