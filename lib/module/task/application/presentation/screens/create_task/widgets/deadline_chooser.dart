@@ -60,9 +60,9 @@ class DeadlineChooserCreateTask extends StatelessWidget {
                   int.parse(date[1]),
                   int.parse(date.last),
                 );
-                if (initial.isBefore(DateTime.now())) {
-                  initial = null;
-                }
+                // if (initial.isBefore(DateTime.now())) {
+                //   initial = null;
+                // }
               }
               return DatePickingBottomSheet(
                 year: 0,
@@ -70,6 +70,10 @@ class DeadlineChooserCreateTask extends StatelessWidget {
                 initialDate: initial,
                 onPressed: onPressed,
                 datePicker: dateController,
+                firstDate: fromCreate
+                    ? null
+                    : DateTime.tryParse(
+                        controller.singleTask.value.createdAt ?? ''),
               );
             },
           ),

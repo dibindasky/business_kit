@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/get_task_responce.dart';
 import 'package:bizkit/module/task/domain/model/task/self_to_others_type_responce/all_action_dates/all_action_dates.dart';
 import 'package:bizkit/module/task/domain/model/task/self_to_others_type_responce/sub_task.dart';
@@ -58,6 +60,40 @@ class Task {
       this.allActionDates});
 
   factory Task.fromJson(Map<String, dynamic> json) => _$TaskFromJson(json);
+
+  factory Task.fromJsonWithCreatorCheck(Map<String, dynamic> json,
+      [String? uid]) {
+    // return _$TaskFromJson(json);
+    var creator = json['created_by'] == null
+        ? null
+        : CreatedBy.fromJson(json['created_by'] as Map<String, dynamic>);
+    log('creator -> ${creator?.userId}  == user => ${uid}');
+    return Task(
+      id: json['task_id'] as String?,
+      taskType: json['task_type'] as String?,
+      isOwned:
+          creator == null ? json['is_owned'] as bool? : (creator.userId == uid),
+      spotlightOn: json['spotlight_on'] as bool?,
+      isPinned: json['is_pinned'] as bool?,
+      createdAt: json['created_at'] as String?,
+      deadLine: json['dead_line'] as String?,
+      description: json['description'] as String?,
+      priorityLevel: json['priority_level'] as String?,
+      subtasks: (json['subtasks'] as List<dynamic>?)
+          ?.map((e) => SubTask.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      title: json['task_title'] as String?,
+      status: json['status'] as String?,
+      createdBy: creator,
+      matchedNextActionDates:
+          (json['matched_next_action_dates'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList(),
+      allActionDates: (json['all_action_dates'] as List<dynamic>?)
+          ?.map((e) => AllActionDates.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+  }
 
   Map<String, dynamic> toJson() => _$TaskToJson(this);
 
