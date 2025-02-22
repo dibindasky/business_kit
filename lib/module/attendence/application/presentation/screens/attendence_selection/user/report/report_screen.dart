@@ -29,12 +29,13 @@ class AttendenceReportScreen extends StatelessWidget {
               Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              adjustHieght(10.h),
               const AttendenceReportAppbar(
                 title: 'Report',
               ),
-              adjustHieght(20.h),
+              adjustHieght(15.h),
               const AttendenceReportSearchbar(),
-              adjustHieght(25.h),
+              adjustHieght(15.h),
               Text(
                 'Raise new report',
                 style: Theme.of(context)
@@ -78,7 +79,7 @@ class AttendenceReportScreen extends StatelessWidget {
                       });
                 }),
               ),
-              adjustHieght(20.h),
+              adjustHieght(15.h),
               Text('Report History',
                   style: Theme.of(context)
                       .textTheme

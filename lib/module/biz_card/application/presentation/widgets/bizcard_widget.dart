@@ -16,6 +16,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flip_card/flip_card.dart';
 import 'package:flip_card/flip_card_controller.dart';
+import 'package:iconsax/iconsax.dart';
 
 class BizcardWidget extends StatefulWidget {
   final String? personImage;
@@ -191,7 +192,7 @@ class _BizcardWidgetState extends State<BizcardWidget> {
                         },
                         child: const CircleAvatar(
                           radius: 15,
-                          backgroundImage: AssetImage(bizcardMoreIcon),
+                          child: Icon(Iconsax.candle_2,size: 17),
                         ),
                       )
               ],

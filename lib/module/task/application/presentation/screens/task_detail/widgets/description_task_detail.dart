@@ -23,6 +23,7 @@ class TaskDetailDescriptionSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            adjustHieght(5),
             Text(
               'Description',
               style: Theme.of(context)
@@ -53,6 +54,7 @@ class TaskDetailDescriptionSection extends StatelessWidget {
                       ),
                     ),
             ),
+             adjustHieght(10),
           ],
         ),
       ),
