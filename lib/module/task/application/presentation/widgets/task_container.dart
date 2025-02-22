@@ -138,7 +138,6 @@ class TaskContainer extends StatelessWidget {
             children: [
               Card(
                 elevation: 1,
-
                 color: !controller.selectedIndices.contains(index)
                     ? Theme.of(context).colorScheme.onTertiary
                     : kwhite.withOpacity(.2),
@@ -492,16 +491,6 @@ class TaskContainer extends StatelessWidget {
                   ),
                 ),
               ),
-              // Positioned(
-              //   top: 35,
-              //   bottom: 35,
-              //   left: 4,
-              //   child: Container(
-              //     color: kgrey.withOpacity(0.4),
-              //     width: 4,
-              //     height: 5,
-              //   ),
-              // ),
               Obx(() {
                 final count = messageCountController.unreadCounts[taskId] ?? 0;
                 final mention =

@@ -791,7 +791,20 @@ class CreateTaskController extends GetxController {
       'jpg',
     ]);
     if (result != null) {
-      selectedFiles.addAll(result);
+      bool error = false;
+      for (var file in result) {
+        if (file.extension != null &&
+            ['pdf', 'jpeg', 'png', 'jpg']
+                .contains(file.extension!.toLowerCase())) {
+          selectedFiles.add(file);
+        } else {
+          error = true;
+        }
+      }
+      if (error) {
+        showCustomToast(
+            message: 'Files of type pdf, jpeg, png, jpg can be used');
+      }
     }
   }
 

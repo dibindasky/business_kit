@@ -110,7 +110,8 @@ class TaskService implements TaskRepo {
         data: filterByType.toJson(),
       );
       log("=> Response filterByType   ");
-      return Right(SelfToOthersTypeResponce.fromJson(response.data));
+      return Right(SelfToOthersTypeResponce.fromJsonWithCreatorCheck(
+          response.data, await SecureStorage.getUserId()));
     } on DioException catch (e) {
       log('DioException filterByType $e');
       return Left(Failure(message: e.message ?? errorMessage));
@@ -202,7 +203,8 @@ class TaskService implements TaskRepo {
       );
 
       log("=> Response filterByDeadline :  ");
-      return Right(FilterByDeadlineResponce.fromJson(response.data));
+      return Right(FilterByDeadlineResponce.fromJsonCheckCreator(
+          response.data, await SecureStorage.getUserId()));
     } on DioException catch (e) {
       log('DioException filterByDeadline $e');
       return Left(Failure(message: e.message ?? errorMessage));
