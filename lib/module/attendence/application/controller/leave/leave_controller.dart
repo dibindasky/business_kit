@@ -118,7 +118,8 @@ class LeaveController extends GetxController {
 
   /// **Pick image files under 1MB for leave request attachment**
   void pickFiles() async {
-    final result = await FilePickerHelper.pickFilesUnder1MB(FileType.image);
+    final result =
+        await FilePickerHelper.pickFilesUnder1MB(fileType: FileType.image);
     if (result != null) {
       selectedFiles.addAll(result);
     }

@@ -104,8 +104,13 @@ class NextActionDateSection extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Next Action Dates',
-                            style: Theme.of(context).textTheme.displaySmall),
+                        Text(
+                          'Next Action Dates',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 14),
+                        ),
                         if ((taskController.singleTask.value.isCompleted !=
                                     true &&
                                 taskController.singleTask.value.isKilled !=

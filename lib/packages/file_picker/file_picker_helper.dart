@@ -6,9 +6,12 @@ import 'package:path/path.dart' as path;
 
 class FilePickerHelper {
   static Future<List<PlatformFile>> pickFilesUnder1MB(
-      [FileType? fileType]) async {
+      {List<String>? allowedExtensions, FileType? fileType}) async {
     final result = await FilePicker.platform.pickFiles(
-      type: fileType ?? FileType.any,
+      allowedExtensions: allowedExtensions,
+      type: allowedExtensions != null
+          ? FileType.custom
+          : fileType ?? FileType.any,
       allowMultiple: true,
       withData: true,
       withReadStream: true,
