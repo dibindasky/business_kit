@@ -530,7 +530,7 @@ class DateTimeFormater {
   /// will return Today,Yesterday, then dates
   static String formatDateForChat(String? time) {
     if (time == null) return '';
-    final timestamp = DateTime.tryParse(time);
+    final timestamp = convertUtcToLocal(time);
     if (timestamp == null) return '';
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);

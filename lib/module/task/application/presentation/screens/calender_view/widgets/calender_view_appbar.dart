@@ -62,7 +62,7 @@ class TaskCalenderViewAppBar extends StatelessWidget {
                   taskController.titleTaskController.clear();
                   final date = DateTime.now().add(const Duration(days: 7));
                   taskController.deadlineDateForTaskCreation.value =
-                      '${date.year}-${date.month}-${date.day}';
+                      '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
                   taskController.descriptionTaskController.clear();
                   taskController.userslistNew.clear();
                   taskController.tags.clear();

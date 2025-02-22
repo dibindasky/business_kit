@@ -784,7 +784,12 @@ class CreateTaskController extends GetxController {
 
   // Method to handle file selection
   void pickFiles() async {
-    final result = await FilePickerHelper.pickFilesUnder1MB();
+    final result = await FilePickerHelper.pickFilesUnder1MB(allowedExtensions: [
+      'pdf',
+      'jpeg',
+      'png',
+      'jpg',
+    ]);
     if (result != null) {
       selectedFiles.addAll(result);
     }
@@ -2757,7 +2762,7 @@ class CreateTaskController extends GetxController {
     if (taskId != singleTask.value.id) return;
     participantsNotAccepetYet.value = [];
     final result = await taskService.getAssignedParticipants(taskId: taskId);
-    result.fold((l) { 
+    result.fold((l) {
       participantsNotAccepetYet.value = [];
     }, (r) {
       // remove the participants that alredy accepted to avoid future duplication

@@ -90,21 +90,28 @@ class SubTaskDetailView extends StatelessWidget {
 
   String? _formatDuration(String? duration) {
     if (duration == null || duration.isEmpty) return null;
-
     try {
-      List<String> parts = duration.split(':');
-      if (parts.length < 3) return duration;
+      List<String> parts = duration.split(', ');
+      int days = 0;
+      String timePart = duration;
 
-      final int hours = int.parse(parts[0]);
-      final int minutes = int.parse(parts[1]);
-      final List<String> secondsAndMillis = parts[2].split('.');
-      final int seconds = int.parse(secondsAndMillis[0]);
+      // Extract days if present
+      if (parts.length == 2) {
+        days = int.parse(parts[0].split(' ')[0]);
+        timePart = parts[1];
+      }
+
+      List<String> timeParts = timePart.split(':');
+      if (timeParts.length < 3) return duration;
+
+      final int hours = int.parse(timeParts[0]);
+      final int minutes = int.parse(timeParts[1]);
 
       StringBuffer result = StringBuffer();
 
-      if (hours > 0) result.write('$hours hours ');
-      if (minutes > 0 || hours > 0) result.write('$minutes minutes ');
-      result.write('$seconds seconds');
+      if (days > 0) result.write('$days days ');
+      result.write('$hours hours ');
+      result.write('$minutes minutes');
 
       return result.toString().trim();
     } catch (e) {

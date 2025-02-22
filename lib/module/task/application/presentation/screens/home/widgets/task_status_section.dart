@@ -67,7 +67,7 @@ class TaskStatusSection extends StatelessWidget {
                   GoRouter.of(context).pushNamed(Routes.addTask);
                   final date = DateTime.now().add(const Duration(days: 7));
                   taskController.deadlineDateForTaskCreation.value =
-                      '${date.year}-${date.month}-${date.day}';
+                      '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
                   taskController.titleTaskController.clear();
                   taskController.descriptionTaskController.clear();
                   taskController.userslistNew.clear();
