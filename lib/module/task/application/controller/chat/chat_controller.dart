@@ -290,6 +290,7 @@ class ChatController extends GetxController {
     bool isMessage = false;
     List<AssignedToDetail>? mentions;
     String? messageWithMention;
+    // if mentions are availale convert all the mentions and create mention list
     if (decodedMessage['message'] != null) {
       messageWithMention = decodedMessage['message'] as String?;
       decodedMessage['message_with_mention'] = messageWithMention;
@@ -663,6 +664,7 @@ class ChatController extends GetxController {
           selectedMessages
               .removeWhere((e) => e.localId == messages[index].localId);
         }
+        setDateRangeSetter();
         break;
 
       case 'reaction_update':
@@ -909,20 +911,24 @@ class ChatController extends GetxController {
     int left = 0;
     int right = messages.length - 1;
     final newMessageTime = DateTime.tryParse(m.timestamp ?? '');
-    if (newMessageTime != null) {
-      final date = DateTimeFormater.getDateByDayMonthYear(m.timestamp ?? '');
-      // '${newMessageTime.day}-${newMessageTime.month}-${newMessageTime.year}';
-      DateTopMessage dateTopper =
-          DateTopMessage(id: m.localId ?? '', time: newMessageTime);
-      if (dateRangeSetter.containsKey(date) &&
-          (dateRangeSetter[date]?.time.isBefore(dateTopper.time) ?? false)) {
-        if (dateRangeSetter[date]?.time.isAfter(dateTopper.time) ?? false) {
-          dateRangeSetter[date] = dateTopper;
-        }
-      } else {
-        dateRangeSetter[date] = dateTopper;
-      }
-    }
+
+    /// comented because [setDateRangeSetter()] added for date selection
+    // find wether the given date time is the first the current date or not
+    // if (newMessageTime != null) {
+    //   final date = DateTimeFormater.getDateByDayMonthYear(m.timestamp ?? '');
+    //   // '${newMessageTime.day}-${newMessageTime.month}-${newMessageTime.year}';
+    //   DateTopMessage dateTopper =
+    //       DateTopMessage(id: m.localId ?? '', time: newMessageTime);
+    //   if (dateRangeSetter.containsKey(date) &&
+    //       (dateRangeSetter[date]?.time.isBefore(dateTopper.time) ?? false)) {
+    //     if (dateRangeSetter[date]?.time.isAfter(dateTopper.time) ?? false) {
+    //       dateRangeSetter[date] = dateTopper;
+    //     }
+    //   }
+    //    else {
+    //     dateRangeSetter[date] = dateTopper;
+    //   }
+    // }
     // using binary search to find the position of message in chat
     while (left <= right) {
       int mid = left + (right - left) ~/ 2;
@@ -933,23 +939,40 @@ class ChatController extends GetxController {
         right = mid - 1;
       }
     }
-    // // Check if a date indicator is needed
-    // if (left == 0 ||
-    //     !_isSameDay(newMessageTime!,
-    //         DateTime.tryParse(messages[left - 1].timestamp ?? '')!)) {
-    //   // Insert a date indicator before the new message
-    //   messages.insert(
-    //       left,
-    //       Message(
-    //           timestamp: DateTime(newMessageTime!.year, newMessageTime.month,
-    //                   newMessageTime.day)
-    //               .toString(),
-    //           content: _formatDateIndicator(newMessageTime),
-    //           isIndicator: true));
-    //   left++; // Adjust the index for the new message
-    // }
     messages.insert(left, m);
+    setDateRangeSetter();
     update(['chat']);
+  }
+
+  void setDateRangeSetter() {
+    try {
+      print('setDateRangeSetter 1');
+      dateRangeSetter.clear();
+
+      for (var m in messages) {
+        final newMessageTime = DateTime.tryParse(m.timestamp ?? '');
+        if (newMessageTime != null) {
+          final date =
+              DateTimeFormater.getDateByDayMonthYear(m.timestamp ?? '');
+          DateTopMessage dateTopper =
+              DateTopMessage(id: m.localId ?? '', time: newMessageTime);
+
+          if (dateRangeSetter.containsKey(date)) {
+            if ((dateRangeSetter[date]?.time.isAfter(dateTopper.time) ??
+                false)) {
+              dateRangeSetter[date] = dateTopper;
+            } else {
+              print('not there-> date not before');
+            }
+          } else {
+            dateRangeSetter[date] = dateTopper;
+          }
+        }
+      }
+      update(['chat']);
+    } catch (e) {
+      print('setDateRangeSetter => $e');
+    }
   }
 
   /// get deleted messages id
@@ -1356,7 +1379,7 @@ class ChatController extends GetxController {
           ...mentionedUserIds.map((e) => e.toString()).toList(),
           ...(editingMessage?.mentions?.map((e) => e.id).toList() ?? [])
         ];
-      } 
+      }
 
       addMessageToChannel(data: map);
 
@@ -1622,6 +1645,7 @@ class ChatController extends GetxController {
           doAnimate: false,
           fromSend: true);
     }
+    setDateRangeSetter();
     clearSelectedMessages();
   }
 

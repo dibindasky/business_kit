@@ -9,6 +9,7 @@ import 'package:bizkit/module/task/domain/model/folders/filter_folder_by_deadlin
 import 'package:bizkit/module/task/domain/model/folders/filter_folders_by_deadlin_success_responce/filter_folders_by_deadlin_success_responce.dart';
 import 'package:bizkit/module/task/domain/model/folders/folder_model/folder_model.dart';
 import 'package:bizkit/module/task/domain/model/folders/folder_success_responce/folder_success_responce.dart';
+import 'package:bizkit/module/task/domain/model/folders/folder_task_search_query/folder_task_search_query.dart';
 import 'package:bizkit/module/task/domain/model/folders/get_task_inside_a_folder_params_model/get_task_inside_a_folder_params_model.dart';
 import 'package:bizkit/module/task/domain/model/folders/get_tasks_inside_folder_success_responce/get_tasks_inside_folder_success_responce.dart';
 import 'package:bizkit/module/task/domain/model/folders/inner_folder/create_folder_inside_a_folder/create_folder_inside_a_folder.dart';
@@ -24,6 +25,7 @@ import 'package:bizkit/module/task/domain/model/folders/merge_folder_model/merge
 import 'package:bizkit/module/task/domain/model/folders/merge_folder_success_responce/merge_folder_success_responce.dart';
 import 'package:bizkit/module/task/domain/model/folders/task_add_to_folder_model/task_add_to_folder_model.dart';
 import 'package:bizkit/module/task/domain/model/success_responce/success_responce.dart';
+import 'package:bizkit/module/task/domain/model/task/task_search_responce/task_search_responce.dart';
 import 'package:bizkit/module/task/domain/repository/service/folder_repo.dart';
 import 'package:bizkit/service/api_service/api_service.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -330,6 +332,26 @@ class FolderService implements FolderRepo {
       return Left(Failure(message: e.message ?? errorMessage));
     } catch (e) {
       log('catch mergeInnerFolders $e');
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, TaskSearchResponce>> taskSearch(
+      {required FolderTaskSearchQuery folderTaskSearchQuery}) async {
+    try {
+      // log('taskSearch TO JSON ===== > ${taskSearchItem.toJson()}');
+      final response = await apiService.post(
+        ApiEndPoints.taskTestFolderTaskSearch,
+        data: folderTaskSearchQuery.toJson(),
+      );
+      log('=> Response taskSearch : ');
+      return Right(TaskSearchResponce.fromJson(response.data));
+    } on DioException catch (e) {
+      log('DioException taskSearch $e');
+      return Left(Failure(message: e.message ?? errorMessage));
+    } catch (e) {
+      log('catch taskSearch $e');
       return Left(Failure(message: e.toString()));
     }
   }

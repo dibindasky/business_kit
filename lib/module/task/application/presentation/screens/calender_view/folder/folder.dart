@@ -99,7 +99,7 @@ class TaskFolderSection extends StatelessWidget {
             enabled: internetConnectinController.isConnectedToInternet.value,
             onSelected: (value) {
               if (value == 'Add Task to Folder') {
-                taskcontroller.searchTasks();
+                folderController.searchTasks(true, folderId);
                 showTaskSelectionBottomSheet(context, folderId, '', false);
               } else if (value == 'Edit folder name') {
                 showCreateFolderDialog(context,
@@ -190,16 +190,12 @@ class TaskFolderSection extends StatelessWidget {
 // ====================================================================================================================================
 
 void showTaskSelectionBottomSheet(
-  BuildContext context,
-  String folderId,
-  String? innerFoldrId,
-  bool? isFromInner,
-) {
-  final taskController = Get.find<CreateTaskController>();
+    BuildContext context, String folderId, String? innerFoldrId,
+    [bool isFromInner = false]) {
   final folderController = Get.find<TaskFolderController>();
   final internetConnectinController = Get.find<InternetConnectionController>();
-  taskController.selectedTasks.clear();
-  taskController.taskSearchController.clear();
+  folderController.selectedTasks.clear();
+  folderController.taskSearchController.clear();
   showModalBottomSheet(
     enableDrag: true,
     context: context,
@@ -248,9 +244,10 @@ void showTaskSelectionBottomSheet(
               padding: const EdgeInsets.all(8.0),
               child: TaskTextField(
                 onChanged: (value) {
-                  taskController.searchTasks();
+                  folderController.searchTasks(
+                      !isFromInner, isFromInner ? (innerFoldrId!) : folderId);
                 },
-                controller: taskController.taskSearchController,
+                controller: folderController.taskSearchController,
                 hintText: 'Search Tasks',
                 showBorder: true,
                 fillColor: textFieldFillColr,
@@ -264,7 +261,7 @@ void showTaskSelectionBottomSheet(
             Expanded(
               child: Obx(
                 () {
-                  if (taskController.taskSearchLoading.value) {
+                  if (folderController.taskSearchLoading.value) {
                     return Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: ShimmerLoader(
@@ -278,17 +275,18 @@ void showTaskSelectionBottomSheet(
                     );
                   } else if (!internetConnectinController
                           .isConnectedToInternet.value &&
-                      taskController.tasksSearch.isEmpty) {
+                      folderController.tasksSearch.isEmpty) {
                     return SizedBox(
                         width: 300.w,
                         height: 90.h,
                         child: InternetConnectionLostWidget(
                           showImage: false,
                           onTap: () {
-                            taskController.searchTasks();
+                            folderController.searchTasks(!isFromInner,
+                                isFromInner ? (innerFoldrId!) : folderId);
                           },
                         ));
-                  } else if (taskController.tasksSearch.isEmpty) {
+                  } else if (folderController.tasksSearch.isEmpty) {
                     return ErrorRefreshIndicator(
                       image: emptyNodata2,
                       errorMessage: 'No Tasks',
@@ -296,14 +294,14 @@ void showTaskSelectionBottomSheet(
                     );
                   } else {
                     return ListView.builder(
-                      controller: taskController.taskSearchScrollController,
-                      itemCount: taskController.tasksSearch.length +
-                          (taskController.taskSearchLoadMoreLoading.value
+                      controller: folderController.taskSearchScrollController,
+                      itemCount: folderController.tasksSearch.length +
+                          (folderController.taskSearchLoadMoreLoading.value
                               ? 1
                               : 0),
                       itemBuilder: (context, index) {
-                        if (index == taskController.tasksSearch.length &&
-                            taskController.taskSearchLoadMoreLoading.value) {
+                        if (index == folderController.tasksSearch.length &&
+                            folderController.taskSearchLoadMoreLoading.value) {
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: ShimmerLoader(
@@ -323,12 +321,14 @@ void showTaskSelectionBottomSheet(
                               elevation: 1,
                               child: ListTile(
                                 title: Text(
-                                  taskController.tasksSearch[index].title ?? '',
+                                  folderController.tasksSearch[index].title ??
+                                      '',
                                   style:
                                       Theme.of(context).textTheme.displaySmall,
                                 ),
                                 subtitle: Text(
-                                  taskController.tasksSearch[index].deadLine ??
+                                  folderController
+                                          .tasksSearch[index].deadLine ??
                                       '',
                                   style: Theme.of(context)
                                       .textTheme
@@ -342,16 +342,18 @@ void showTaskSelectionBottomSheet(
                                   () => Checkbox(
                                     checkColor: kblack,
                                     activeColor: kneon,
-                                    value: taskController.selectedTasks
-                                        .contains(
-                                            taskController.tasksSearch[index]),
+                                    value: folderController.selectedTasks
+                                        .contains(folderController
+                                            .tasksSearch[index]),
                                     onChanged: (bool? value) {
                                       if (value == true) {
-                                        taskController.selectedTasks.add(
-                                            taskController.tasksSearch[index]);
+                                        folderController.selectedTasks.add(
+                                            folderController
+                                                .tasksSearch[index]);
                                       } else {
-                                        taskController.selectedTasks.remove(
-                                            taskController.tasksSearch[index]);
+                                        folderController.selectedTasks.remove(
+                                            folderController
+                                                .tasksSearch[index]);
                                       }
                                     },
                                   ),
@@ -370,8 +372,9 @@ void showTaskSelectionBottomSheet(
               width: 320.w,
               onTap: () async {
                 if (isFromInner == true) {
-                  if (taskController.selectedTasks.isNotEmpty) {
-                    List<String> selectedTaskIds = taskController.selectedTasks
+                  if (folderController.selectedTasks.isNotEmpty) {
+                    List<String> selectedTaskIds = folderController
+                        .selectedTasks
                         .map((task) => task.id!)
                         .toList();
                     TaskAddOrDeleteInnerFolderModel
@@ -400,8 +403,9 @@ void showTaskSelectionBottomSheet(
                         backgroundColor: kred);
                   }
                 } else {
-                  if (taskController.selectedTasks.isNotEmpty) {
-                    List<String> selectedTaskIds = taskController.selectedTasks
+                  if (folderController.selectedTasks.isNotEmpty) {
+                    List<String> selectedTaskIds = folderController
+                        .selectedTasks
                         .map((task) => task.id!)
                         .toList();
 
