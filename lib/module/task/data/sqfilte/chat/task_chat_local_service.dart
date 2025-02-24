@@ -28,7 +28,7 @@ class TaskChatLocalService implements TaskChatLocalServiceRepo {
     try {
       const String query = '''
             SELECT * FROM ${TaskSql.taskMessages} 
-            WHERE ${Message.colTaskId} = ? 
+            WHERE ${Message.colTaskId} = ? AND ${Message.colDeleted} = 0
             ORDER BY ${Message.colTimestamp} DESC 
             LIMIT ? OFFSET ?
           ''';

@@ -719,8 +719,11 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                       onSelected: (value) {
                                                         if (value ==
                                                             'Add New Task to Folder') {
-                                                          taskController
-                                                              .searchTasks();
+                                                          controller.searchTasks(
+                                                              false,
+                                                              innerFolder
+                                                                      .innerFolderId ??
+                                                                  '');
                                                           showTaskSelectionBottomSheet(
                                                             context,
                                                             folderId ?? '',
