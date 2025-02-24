@@ -8,7 +8,8 @@ class ReportCard extends StatelessWidget {
   final Color color;
   final Color textColor;
   final String title1;
-  final String? title2;
+  final String? status;
+  final String? date;
   final IconData? icon;
   final Color? iconColor;
   final VoidCallback? onTap;
@@ -18,7 +19,8 @@ class ReportCard extends StatelessWidget {
     required this.color,
     required this.title1,
     this.onTap,
-    this.title2,
+    this.status,
+    this.date,
     this.icon,
     this.iconColor,
     required this.textColor,
@@ -29,11 +31,9 @@ class ReportCard extends StatelessWidget {
     return FadeInRight(
       animate: true,
       child: GestureDetector(
-        onTap:
-          onTap
-        ,
+        onTap: onTap,
         child: Container(
-          margin: EdgeInsets.all(5),
+          margin: const EdgeInsets.all(5),
           width: 200.w,
           height: 90,
           decoration: BoxDecoration(
@@ -42,14 +42,22 @@ class ReportCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.0),
           ),
           child: Column(
-            mainAxisAlignment:
-                icon != null ? MainAxisAlignment.end : MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  if (icon != null)
+              Center(
+                child: Text(
+                  textAlign: TextAlign.start,
+                  title1,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(color: textColor),
+                ),
+              ),
+              if (icon != null)
+                Row(
+                  children: [
                     Align(
                       alignment: Alignment.topLeft,
                       child: Padding(
@@ -60,28 +68,24 @@ class ReportCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                  Center(
-                    child: Text(
-                      textAlign: TextAlign.center,
-                      title1,
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: textColor),
-                    ),
-                  ),
-                  Center(
-                    child: Text(
-                      title2 ?? '',
+                    kWidth20,
+                    Text(
+                      status ?? '',
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall
                           ?.copyWith(color: textColor, fontSize: 14.sp),
                     ),
-                  ),
-                  kHeight20
-                ],
+                  ],
+                ),
+              Text(
+                date ?? "",
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(color: kGreyDark),
               ),
+              kHeight20
             ],
           ),
         ),

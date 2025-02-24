@@ -38,7 +38,8 @@ class AttendenceReportAppbar extends StatelessWidget {
               style: Theme.of(context).textTheme.displayMedium,
             )
           ],
-        ),
+        ),  
+        !reportController.fromAdmin?
         GestureDetector(
           onTap: () {
             GoRouter.of(context).pushNamed(Routes.attendenceCreateNewReport);
@@ -48,7 +49,7 @@ class AttendenceReportAppbar extends StatelessWidget {
             'New Report',
             style: Theme.of(context).textTheme.displayMedium,
           ),
-        ),
+        ):const SizedBox(),
       ],
     );
   }
