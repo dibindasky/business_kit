@@ -37,6 +37,9 @@ class GridViewSection extends StatelessWidget {
       // report managemet
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceReport);
+         reportController.fromTab(true);
+        reportController.fetchPendingReportList();
+        reportController.fetchResolvedReportList();
       },
     ];
 
@@ -56,6 +59,7 @@ class GridViewSection extends StatelessWidget {
       // reports
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceReport);
+        reportController.fromTab(false);
         reportController.fetchPendingReportList();
         reportController.fetchResolvedReportList();
       },

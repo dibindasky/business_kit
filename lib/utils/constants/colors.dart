@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const Color koffWhite = Color.fromARGB(255, 245, 247, 250);
 const Color kblack = Colors.black;
-const Color kGreyDark = Color.fromARGB(255, 19, 19, 20);
+const Color kGreyDark = Color.fromARGB(255, 56, 56, 57);
 const Color kneon = Color.fromARGB(255, 60, 189, 189);
 const Color kneonDark = Color.fromARGB(255, 44, 143, 138);
 const Color kblue = Colors.blue;

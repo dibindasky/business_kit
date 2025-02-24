@@ -47,14 +47,18 @@ class AttendenceReportScreen extends StatelessWidget {
               SizedBox(
                 height: 110.h,
                 child: Obx(() {
-                  if (reportController.pendingReportLoading.value ||
-                      reportController.pendingreportList.isEmpty) {
+                  if (reportController.pendingReportLoading.value) {
                     return ShimmerLoader(
                       scrollDirection: Axis.horizontal,
                       itemCount: 3,
                       width: 200.w,
                       height: 90,
                       seprator: kWidth10,
+                    );
+                  } else if (reportController.pendingreportList.isEmpty) {
+                    return Center(
+                      child: Text('No Resolved Reports',
+                          style: Theme.of(context).textTheme.titleMedium),
                     );
                   }
                   return ListView.builder(
@@ -64,16 +68,20 @@ class AttendenceReportScreen extends StatelessWidget {
                         final pendingReport =
                             reportController.pendingreportList[index];
                         return ReportCard(
-                          onTap: () { GoRouter.of(context)
-                              .pushNamed(Routes.attendenceReportHistory);
-                            reportController.fetchReportDetail(caseId: pendingReport.id??'',model: pendingReport);
+                          onTap: () {
+                            GoRouter.of(context)
+                                .pushNamed(Routes.attendenceReportHistory);
+                            reportController.fetchReportDetail(
+                                caseId: pendingReport.id ?? '',
+                                model: pendingReport);
                           },
                           color: kgreen.withOpacity(0.2),
                           title1:
                               pendingReport.reportAbout ?? 'Questions about',
-                          title2: 'How to Invest',
-                          icon: Icons.settings,
-                          iconColor: kgreen,
+                          status: pendingReport.status ?? 'How to Invest',
+                          date: pendingReport.reportedAt,
+                          icon: Icons.warning_amber,
+                          iconColor: kDarkRed,
                           textColor: kblack,
                         );
                       });
@@ -86,79 +94,89 @@ class AttendenceReportScreen extends StatelessWidget {
                       .displaySmall
                       ?.copyWith(fontSize: 14.sp)),
               adjustHieght(15.h),
-              Obx(() => reportController.resolvedreportList.isEmpty ||
-                      reportController.resolvedeportLoading.value
-                  ? ShimmerLoader(
-                      itemCount: 3,
-                      width: 320.w,
-                      height: 75.h,
-                      seprator: kHeight10,
-                    )
-                  : ListView.separated(
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      separatorBuilder: (context, index) => kHeight5,
-                      itemCount: reportController.resolvedreportList.length,
-                      itemBuilder: (context, index) {
-                        final resovledData =
-                            reportController.resolvedreportList[index];
-                        return FadeIn(
-                          animate: true,
-                          child: Card(
-                            elevation: 0,
-                            child: GestureDetector(
-                              onTap: () {
-                                 GoRouter.of(context).pushNamed(Routes.attendenceReportHistory);
-                                 reportController.fetchReportDetail(caseId: resovledData.id??'',model: resovledData);
-                              },
-                              child: Container(
-                                width: 320.w,
-                                height: 75.h,
-                                decoration:
-                                    BoxDecoration(borderRadius: kBorderRadius10),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(15.0),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
+              Obx(() {
+                if (reportController.resolvedeportLoading.value) {
+                  return ShimmerLoader(
+                    itemCount: 3,
+                    width: 320.w,
+                    height: 75.h,
+                    seprator: kHeight10,
+                  );
+                } else if ( reportController.resolvedreportList.isEmpty) {
+                  return Center(
+                    child: Text('No Pending Reports',
+                        style: Theme.of(context).textTheme.titleMedium),
+                  );
+                }
+                return ListView.separated(
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  separatorBuilder: (context, index) => kHeight5,
+                  itemCount: reportController.resolvedreportList.length,
+                  itemBuilder: (context, index) {
+                    final resovledData =
+                        reportController.resolvedreportList[index];
+                    return FadeIn(
+                      animate: true,
+                      child: Card(
+                        elevation: 0,
+                        child: GestureDetector(
+                          onTap: () {
+                            GoRouter.of(context)
+                                .pushNamed(Routes.attendenceReportHistory);
+                            reportController.fetchReportDetail(
+                                caseId: resovledData.id ?? '',
+                                model: resovledData);
+                          },
+                          child: Container(
+                            width: double.infinity.w,
+                            height: 65.h,
+                            decoration:
+                                BoxDecoration(borderRadius: kBorderRadius10),
+                            child: Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(resovledData.reportAbout ?? '',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayMedium?.copyWith(fontWeight: FontWeight.w200)),
+                                  adjustHieght(10.h),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(resovledData.reportAbout ?? '',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall),
-                                      adjustHieght(10.h),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            resovledData.reportedAt ?? '',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displayMedium
-                                                ?.copyWith(fontSize: 12.sp),
-                                          ),
-                                          Text(
-                                            resovledData.status == "resolved"
-                                                ? 'resolved'
-                                                : 'pending',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displayMedium
-                                                ?.copyWith(
-                                                    fontSize: 12.sp,
-                                                    color: kneon),
-                                          ),
-                                        ],
-                                      )
+                                      Text(
+                                        resovledData.reportedAt ?? '',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall?.copyWith(color: kGreyDark)
+                                            ,
+                                      ),
+                                      Text(
+                                        resovledData.status == "resolved"
+                                            ? 'resolved'
+                                            : 'pending',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(
+                                                fontSize: 12.sp, color: kneon),
+                                      ),
                                     ],
-                                  ),
-                                ),
+                                  )
+                                ],
                               ),
                             ),
                           ),
-                        );
-                      },
-                    ))
+                        ),
+                      ),
+                    );
+                  },
+                );
+              })
             ],
           ),
         ),
