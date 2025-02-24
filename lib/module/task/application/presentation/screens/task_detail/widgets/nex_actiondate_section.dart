@@ -40,48 +40,7 @@ class NextActionDateSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ((taskController.singleTask.value.nextActionDate?.isEmpty ??
-            //             true) &&
-            //         (taskController.singleTask.value.isOwned ?? false))
-            //     ? Padding(
-            //         padding: const EdgeInsets.all(8.0),
-            //         child: GestureDetector(
-            //           onTap: () {
-            //             if ((taskController.singleTask.value.isOwned ??
-            //                 false)) {
-            //               showDialog(
-            //                 context: context,
-            //                 builder: (BuildContext context) {
-            //                   return NADCreateAndUpdateDialog(
-            //                     taskId: taskId ?? '',
-            //                     taskController: taskController,
-            //                   );
-            //                 },
-            //               );
-            //             }
-            //           },
-            //           child: Container(
-            //             padding: const EdgeInsets.all(10.0),
-            //             decoration: BoxDecoration(
-            //               border: Border.all(color: kneon),
-            //               borderRadius: kBorderRadius10,
-            //             ),
-            //             child: Row(
-            //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //               children: [
-            //                 Text(
-            //                   'Add Next Action Date',
-            //                   style: Theme.of(context).textTheme.displaySmall,
-            //                 ),
-            //                 if ((taskController.singleTask.value.isOwned ??
-            //                     false))
-            //                   const Icon(Icons.add)
-            //               ],
-            //             ),
-            //           ),
-            //         ),
-            //       )
-            //     :
+            adjustHieght(5.h),
             Obx(() {
               final nextActionDate =
                   taskController.singleTask.value.nextActionDate;
@@ -100,7 +59,7 @@ class NextActionDateSection extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    adjustHieght(5.h),
+                    
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -116,8 +75,7 @@ class NextActionDateSection extends StatelessWidget {
                                 taskController.singleTask.value.isKilled !=
                                     true) &&
                             taskController.singleTask.value.isOwned == true)
-                          IconButton(
-                            onPressed: () {
+                            GestureDetector(onTap: () {
                               if (internetConnectinController
                                   .isConnectedToInternet.value) {
                                 showDialog(
@@ -136,12 +94,11 @@ class NextActionDateSection extends StatelessWidget {
                                   backgroundColor: kred,
                                 );
                               }
-                            },
-                            icon: const Icon(Icons.add),
-                          )
+                            }, child: const Icon(Icons.add)),
+                          
                       ],
                     ),
-                    adjustHieght(10.h),
+                    
                     Center(
                       child: Text('No Next action date available',
                           style: Theme.of(context)
@@ -165,29 +122,28 @@ class NextActionDateSection extends StatelessWidget {
                                 .displaySmall
                                 ?.copyWith(fontSize: 14)),
                         if (taskController.singleTask.value.isOwned == true)
-                          IconButton(
-                            onPressed: () {
-                              if (internetConnectinController
-                                  .isConnectedToInternet.value) {
-                                showDialog(
-                                  context: context,
-                                  builder: (BuildContext context) {
-                                    return NADCreateAndUpdateDialog(
-                                      taskId: taskId ?? '',
-                                      taskController: taskController,
-                                    );
-                                  },
-                                );
-                              } else {
-                                showCustomToast(
-                                  message:
-                                      'You must be online to create a next action date. Please check your internet connection.',
-                                  backgroundColor: kred,
-                                );
-                              }
-                            },
-                            icon: const Icon(Icons.add),
-                          )
+                          GestureDetector(
+                              onTap: () {
+                                if (internetConnectinController
+                                    .isConnectedToInternet.value) {
+                                  showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return NADCreateAndUpdateDialog(
+                                        taskId: taskId ?? '',
+                                        taskController: taskController,
+                                      ); 
+                                    },
+                                  );
+                                } else {
+                                  showCustomToast(
+                                    message:
+                                        'You must be online to create a next action date. Please check your internet connection.',
+                                    backgroundColor: kred,
+                                  );
+                                }
+                              },
+                              child: Icon(Icons.add))
                       ],
                     ),
                     adjustHieght(5.h),
@@ -340,7 +296,7 @@ class NextActionDateSection extends StatelessWidget {
                         );
                       }),
                     ),
-                    adjustHieght(3.h),
+                    adjustHieght(10.h),
                   ],
                 );
               }

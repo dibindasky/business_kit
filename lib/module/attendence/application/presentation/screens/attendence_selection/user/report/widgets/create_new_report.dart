@@ -2,7 +2,7 @@
 
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_success_dialog.dart';
-import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/dailog.dart';
@@ -62,16 +62,17 @@ class _AttendenceCreateNewReportScreenState
                     ),
                   ],
                 ),
-                adjustHieght(25.h),
+                adjustHieght(15.h),
                 Card(
                   elevation: 0,
                   child: Container(
-                    width: 320.w,
+                    width: double.infinity,
                     height: 45.h,
                     decoration: BoxDecoration(
                       borderRadius: kBorderRadius5,
                     ),
-                    child: TextField(
+                    child: TextFormField(
+                       textAlignVertical: TextAlignVertical.center,
                       controller: reportController.reportAboutController,
                       onTapOutside: (event) => FocusScope.of(context).unfocus(),
                       expands: true,
@@ -79,6 +80,7 @@ class _AttendenceCreateNewReportScreenState
                       minLines: null,
                       style: Theme.of(context).textTheme.displaySmall,
                       decoration: InputDecoration(
+                        contentPadding: EdgeInsets.symmetric(horizontal: 17),
                         border: InputBorder.none,
                         fillColor: knill,
                         hintText: 'Report About',
@@ -158,6 +160,7 @@ class _AttendenceCreateNewReportScreenState
                       minLines: null,
                       style: Theme.of(context).textTheme.displaySmall,
                       decoration: InputDecoration(
+                        contentPadding: EdgeInsets.symmetric(horizontal: 17,vertical: 20),
                         border: InputBorder.none,
                         fillColor: knill,
                         hintText: 'Write here',

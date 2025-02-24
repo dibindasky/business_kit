@@ -18,6 +18,9 @@ ReportModel _$ReportModelFromJson(Map<String, dynamic> json) => ReportModel(
       document: (json['documents'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      designation: json['designation'] as String?,
+      department: json['department'] as String?,
+      name: json['name'] as String?,
     );
 
 Map<String, dynamic> _$ReportModelToJson(ReportModel instance) =>
@@ -29,4 +32,7 @@ Map<String, dynamic> _$ReportModelToJson(ReportModel instance) =>
       'conversations': instance.conversations,
       'reported_at': instance.reportedAt,
       'documents': instance.document,
+      'designation': instance.designation,
+      'department': instance.department,
+      'name': instance.name,
     };

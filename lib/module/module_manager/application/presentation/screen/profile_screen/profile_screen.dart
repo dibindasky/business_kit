@@ -140,7 +140,7 @@ class ProfileScreen extends StatelessWidget {
               ProfileTiles(
                 showBtn: false,
                 heading: 'Privacy and Security',
-                subtitle: 'Level, Security Prefrences',
+                subtitle: 'Level, Security Preferences',
                 onTap: () {},
               ),
               Obx(() => ProfileTiles(
