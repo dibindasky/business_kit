@@ -182,30 +182,34 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Obx(() {
-                  final dataNotEmpty = attendanceController
-                          .attendence.value.attendance?.loginTime !=
-                      null;
+                  final dataNotEmpty = false;
+                  // attendanceController
+                  //         .attendence.value.attendance?.loginTime !=
+                  //     null;
                   return ClocksContainerWidget(
                     color: dataNotEmpty ? kblack : kGreyNormal,
-                    text1: attendanceController
-                            .attendence.value.attendance?.loginTime ??
-                        peltAndPellController.toDaysPellAndPelt.value
-                            .availablePellAndPelt?.loginTime ??
+                    text1: 
+                    // attendanceController
+                    //         .attendence.value.attendance?.loginTime ??
+                    //     peltAndPellController.toDaysPellAndPelt.value
+                    //         .availablePellAndPelt?.loginTime ??
                         "00:00",
                     text2: 'Clock-In',
                     loading: attendanceController.attendenceLoading.value,
                   );
                 }),
                 Obx(() {
-                  final dataNotEmpty = attendanceController
-                          .attendence.value.attendance?.logoutTime !=
-                      null;
+                  final dataNotEmpty = true;
+                  //  attendanceController
+                  //         .attendence.value.attendance?.logoutTime !=
+                  //     null;
                   return ClocksContainerWidget(
                       color: dataNotEmpty ? kblack : kGreyNormal,
-                      text1: attendanceController
-                              .attendence.value.attendance?.logoutTime ??
-                          peltAndPellController.toDaysPellAndPelt.value
-                              .availablePellAndPelt?.logoutTime ??
+                      text1: 
+                      // attendanceController
+                      //         .attendence.value.attendance?.logoutTime ??
+                      //     peltAndPellController.toDaysPellAndPelt.value
+                      //         .availablePellAndPelt?.logoutTime ??
                           '00:00',
                       text2: 'Clock-Out',
                       loading: attendanceController.attendenceLoading.value,
