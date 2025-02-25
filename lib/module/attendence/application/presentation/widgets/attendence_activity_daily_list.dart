@@ -56,19 +56,22 @@ class ActivityListDayWise extends StatelessWidget {
                 }
                 final breaksLength =
                     controller.attendence.value.attendance?.breaks?.length ?? 0;
-                final listLength = breaksLength +
-                    ((controller.attendence.value.attendance?.loginTime
-                                ?.isNotEmpty ??
-                            false)
-                        ? 1
-                        : 0) +
-                    ((controller.attendence.value.attendance?.logoutTime
-                                ?.isNotEmpty ??
-                            false)
-                        ? 1
-                        : 0);
-                final clockOut =
-                    controller.attendence.value.attendance?.logoutTime != null;
+                final listLength = 0
+                // breaksLength +
+                //     ((controller.attendence.value.attendance?.loginTime
+                //                 ?.isNotEmpty ??
+                //             false)
+                //         ? 1
+                //         : 0)
+                        //  +
+                    // ((controller.attendence.value.attendance?.logoutTime
+                    //             ?.isNotEmpty ??
+                    //         false)
+                    //     ? 1
+                    //     : 0)
+                        ;
+                final clockOut =true;
+                    // controller.attendence.value.attendance?.logoutTime != null;
                 if (listLength == 0) {
                   return Align(
                       alignment: Alignment.topCenter,
@@ -113,15 +116,16 @@ class ActivityListDayWise extends StatelessWidget {
                               : clockouts
                                   ? 'On time'
                                   : breakModel?.breakInTime ?? '',
-                          trailingTime: index == 0
-                              ? controller
-                                      .attendence.value.attendance?.loginTime ??
-                                  ''
-                              : clockouts
-                                  ? controller.attendence.value.attendance
-                                          ?.logoutTime ??
-                                      ''
-                                  : breakModel?.breakOutTime ?? 'time',
+                          trailingTime: '',
+                          // index == 0
+                          //     ? controller
+                          //             .attendence.value.attendance?.loginTime ??
+                              //     ''
+                              // : clockouts
+                              //     ? controller.attendence.value.attendance
+                              //             ?.logoutTime ??
+                              //         ''
+                              //     : breakModel?.breakOutTime ?? 'time',
                           breaks: breakModel,
                           // send brekInTap only while a break is active
                           breakInTap: index == 0 ||

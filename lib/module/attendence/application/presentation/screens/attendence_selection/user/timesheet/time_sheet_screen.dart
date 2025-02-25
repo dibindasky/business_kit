@@ -384,14 +384,16 @@ class ActivityListDayWiseTimeSheet extends StatelessWidget {
           () {
             final breaksLength =
                 attendance.value.attendance?.breaks?.length ?? 0;
-            final listLength = breaksLength +
-                ((attendance.value.attendance?.loginTime?.isNotEmpty ?? false)
-                    ? 1
-                    : 0) +
-                ((attendance.value.attendance?.logoutTime?.isNotEmpty ?? false)
-                    ? 1
-                    : 0);
-            final clockOut = attendance.value.attendance?.logoutTime != null;
+            final listLength = 0;
+            //  breaksLength +
+            //     ((attendance.value.attendance?.loginTime?.isNotEmpty ?? false)
+            //         ? 1
+            //         : 0) +
+            //     ((attendance.value.attendance?.logoutTime?.isNotEmpty ?? false)
+            //         ? 1
+            //         : 0);
+            final clockOut =false;
+            //  attendance.value.attendance?.logoutTime != null;
             if (listLength == 0) {
               return Align(
                   alignment: Alignment.topCenter,
@@ -436,11 +438,13 @@ class ActivityListDayWiseTimeSheet extends StatelessWidget {
                             : clockouts
                                 ? 'On time'
                                 : breakModel?.breakInTime ?? '',
-                        trailingTime: index == 0
-                            ? attendance.value.attendance?.loginTime ?? ''
-                            : clockouts
-                                ? attendance.value.attendance?.logoutTime ?? ''
-                                : breakModel?.breakOutTime ?? 'time',
+                        trailingTime:
+                        //  index == 0
+                        //     ? attendance.value.attendance?.loginTime ?? ''
+                        //     : clockouts
+                        //         ? attendance.value.attendance?.logoutTime ?? ''
+                        //         : breakModel?.breakOutTime ?? 
+                                'time',
                         breaks: breakModel,
                         // send brekInTap only while a break is active
                         breakInTap: index == 0 ||

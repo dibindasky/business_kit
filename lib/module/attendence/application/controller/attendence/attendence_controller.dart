@@ -247,10 +247,12 @@ class AttendenceController extends GetxController {
   }
 
   /// is user clocked in return true
-  bool isUserClockIn() => attendence.value.attendance?.loginTime != null;
+  bool isUserClockIn() =>  true;
+  // attendence.value.attendance?.loginTime != null;
 
   /// is user clocked out return true
-  bool isUserClockOut() => attendence.value.attendance?.logoutTime != null;
+  bool isUserClockOut() => true;
+  // attendence.value.attendance?.logoutTime != null;
 
   /// is user on break return break id
   Break? isUserOnBreak() {
@@ -410,18 +412,18 @@ class AttendenceController extends GetxController {
     workingHours.value = '00:00';
     final attendance = attendence.value.attendance;
     if (isUserClockIn() && isUserClockOut()) {
-      final diff = DateTimeFormater.calculateDateDifferenceHHMM(
-          getDateTimeFromDateAndTimeString(
-              attendance?.date ?? '', attendance?.loginTime ?? '')!,
-          getDateTimeFromDateAndTimeString(
-              attendance?.date ?? '', attendance?.logoutTime ?? '')!);
-      workingHours.value = diff;
-    } else if (isUserClockIn() && !isUserClockOut()) {
-      final diff = DateTimeFormater.calculateDateDifferenceHHMM(
-          getDateTimeFromDateAndTimeString(
-              attendance?.date ?? '', attendance?.loginTime ?? '')!,
-          DateTime.now());
-      workingHours.value = diff;
+    //   final diff = DateTimeFormater.calculateDateDifferenceHHMM(
+    //       getDateTimeFromDateAndTimeString(
+    //           attendance?.date ?? '', attendance?.loginTime ?? '')!,
+    //       getDateTimeFromDateAndTimeString(
+    //           attendance?.date ?? '', attendance?.logoutTime ?? '')!);
+    //   workingHours.value = diff;
+    // } else if (isUserClockIn() && !isUserClockOut()) {
+    //   final diff = DateTimeFormater.calculateDateDifferenceHHMM(
+    //       getDateTimeFromDateAndTimeString(
+    //           attendance?.date ?? '', attendance?.loginTime ?? '')!,
+    //       DateTime.now());
+    //   workingHours.value = diff;
     } else {
       workingHours.value = '00:00';
     }
