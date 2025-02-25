@@ -290,6 +290,7 @@ class ChatController extends GetxController {
     bool isMessage = false;
     List<AssignedToDetail>? mentions;
     String? messageWithMention;
+    List<List<int>> mentionIndexes = [];
     // if mentions are availale convert all the mentions and create mention list
     if (decodedMessage['message'] != null) {
       messageWithMention = decodedMessage['message'] as String?;
@@ -298,7 +299,10 @@ class ChatController extends GetxController {
           .map((e) => AssignedToDetail.fromJson(e as Map<String, dynamic>))
           .toList();
       decodedMessage['message'] = convertMentionsToNames(
-          (decodedMessage['message'] as String?) ?? '', mentions);
+          (decodedMessage['message'] as String?) ?? '',
+          mentions,
+          mentionIndexes);
+      print('mention index -> $mentionIndexes');
     }
     switch (decodedMessage['message_type']) {
       case 'text':
@@ -318,6 +322,7 @@ class ChatController extends GetxController {
                 ?.map((e) => Reactions.fromJson(e, uid))
                 .toList(),
             mentions: mentions,
+            mentionIndexes: mentionIndexes,
             isEdited: (decodedMessage['is_edited'] as bool?) ?? false,
             timestamp: m.timestamp);
         if (fromSend) {
@@ -911,24 +916,6 @@ class ChatController extends GetxController {
     int left = 0;
     int right = messages.length - 1;
     final newMessageTime = DateTime.tryParse(m.timestamp ?? '');
-
-    /// comented because [setDateRangeSetter()] added for date selection
-    // find wether the given date time is the first the current date or not
-    // if (newMessageTime != null) {
-    //   final date = DateTimeFormater.getDateByDayMonthYear(m.timestamp ?? '');
-    //   // '${newMessageTime.day}-${newMessageTime.month}-${newMessageTime.year}';
-    //   DateTopMessage dateTopper =
-    //       DateTopMessage(id: m.localId ?? '', time: newMessageTime);
-    //   if (dateRangeSetter.containsKey(date) &&
-    //       (dateRangeSetter[date]?.time.isBefore(dateTopper.time) ?? false)) {
-    //     if (dateRangeSetter[date]?.time.isAfter(dateTopper.time) ?? false) {
-    //       dateRangeSetter[date] = dateTopper;
-    //     }
-    //   }
-    //    else {
-    //     dateRangeSetter[date] = dateTopper;
-    //   }
-    // }
     // using binary search to find the position of message in chat
     while (left <= right) {
       int mid = left + (right - left) ~/ 2;
@@ -944,12 +931,13 @@ class ChatController extends GetxController {
     update(['chat']);
   }
 
+  /// set the date top indicator for chat messages
+  /// create a map [dateRangeSetter] with date and message local id
   void setDateRangeSetter() {
     try {
-      print('setDateRangeSetter 1');
       dateRangeSetter.clear();
-
       for (var m in messages) {
+        if (m.deleted) continue;
         final newMessageTime = DateTime.tryParse(m.timestamp ?? '');
         if (newMessageTime != null) {
           final date =
@@ -962,16 +950,16 @@ class ChatController extends GetxController {
                 false)) {
               dateRangeSetter[date] = dateTopper;
             } else {
-              print('not there-> date not before');
+              log('not there-> date not before');
             }
           } else {
             dateRangeSetter[date] = dateTopper;
           }
         }
       }
-      update(['chat']);
+      // update(['chat']);
     } catch (e) {
-      print('setDateRangeSetter => $e');
+      log('setDateRangeSetter => $e');
     }
   }
 
@@ -1226,23 +1214,58 @@ class ChatController extends GetxController {
     return message;
   }
 
-  /// convert the mentions in message to Names to display to user
-  String convertMentionsToNames(
-      String message, List<AssignedToDetail>? mentions) {
+  /// Convert the mentions in message to Names to display to user
+  /// Also track the start and end indices of each mention in the transformed text
+  String convertMentionsToNames(String message,
+      List<AssignedToDetail>? mentions, List<List<int>> mentionIndexes) {
     if (mentions == null || mentions.isEmpty) {
       return message;
     }
+
     String displayMessage = message;
     // Create a map for quick user lookup
     final userMap = {for (var user in mentions) user.id ?? '': user.name ?? ''};
-    // Find and replace all @mentions
+
+    // We'll process matches one by one to track position shifts
     RegExp mentionRegex = RegExp(r'@([a-zA-Z0-9]+)');
-    displayMessage = displayMessage.replaceAllMapped(mentionRegex, (match) {
-      String userId = match.group(1) ?? '';
-      return userMap.containsKey(userId)
-          ? '@${userMap[userId]}'
-          : match.group(0) ?? '';
-    });
+
+    // Clear existing indices since we'll recalculate them
+    mentionIndexes.clear();
+
+    // Track offset changes as we replace text
+    int offset = 0;
+
+    // Find all matches first so we can process them in order
+    final matches = mentionRegex.allMatches(message).toList();
+
+    for (final match in matches) {
+      final userId = match.group(1) ?? '';
+      final originalText = match.group(0) ?? ''; // The full @userId
+
+      if (userMap.containsKey(userId)) {
+        final userName = userMap[userId] ?? '';
+        final replacementText = '@$userName';
+
+        // Calculate the current position with offset adjustment
+        final startIndex = match.start + offset;
+
+        // Replace just this occurrence at the calculated position
+        final beforeReplacement = displayMessage.substring(0, startIndex);
+        final afterReplacement =
+            displayMessage.substring(startIndex + originalText.length);
+        displayMessage = beforeReplacement + replacementText + afterReplacement;
+
+        // Calculate end index
+        final endIndex = startIndex + replacementText.length;
+
+        // Add to our tracking list
+        mentionIndexes.add([startIndex, endIndex]);
+
+        // Update offset for future replacements
+        offset += (replacementText.length - originalText.length);
+      }
+    }
+
     return displayMessage;
   }
 
@@ -1297,9 +1320,7 @@ class ChatController extends GetxController {
 
       // Convert IDs to names in the display text
       final displayText = convertMentionsToNames(
-        message.textMessage?.message ?? '',
-        message.mentions,
-      );
+          message.textMessage?.message ?? '', message.mentions, []);
       controller.text = displayText;
 
       // Update cursor position to end of text
