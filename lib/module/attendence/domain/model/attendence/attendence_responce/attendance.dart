@@ -1,3 +1,5 @@
+import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendance_record.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/marked_by.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -13,15 +15,9 @@ class Attendance {
   String? userId;
   @JsonKey(name: 'employee_id')
   String? employeeId;
-  @JsonKey(name: 'logout_time')
-  String? logoutTime;
-  @JsonKey(name: 'login_time')
-  String? loginTime;
-  @JsonKey(name: 'logout_location')
-  List<double>? logoutLocation;
-  @JsonKey(name: 'login_location')
-  List<double>? loginLocation;
   String? date;
+  @JsonKey(name: 'clock_in_out_logs')
+  List<AttendanceRecord>? attendaceRecord;
   @JsonKey(name: 'expected_login_time')
   String? expectedLoginTime;
   @JsonKey(name: 'expected_logout_time')
@@ -36,16 +32,23 @@ class Attendance {
   String? branchId;
   @JsonKey(name: 'late_login_request_id')
   String? lateLoginRequestId;
+  @JsonKey(name: 'early_logout_request_id')
+  String? earlyLogoutRequestId;
   List<Break>? breaks;
+  @JsonKey(name: 'late_login_accepted_by')
+  MarkedBy? lateLoginAcceptedBy;
+  @JsonKey(name: 'late_login_rejected_by')
+  MarkedBy? lateLoginRejectedBy;
+  @JsonKey(name: 'early_logout_accepted_by')
+  MarkedBy? earlyLogoutAcceptedBy;
+  @JsonKey(name: 'early_logout_rejected_by')
+  MarkedBy? earlyLogoutRejectedBy;
 
   Attendance({
     this.id,
     this.userId,
     this.employeeId,
-    this.loginTime,
-    this.logoutTime,
-    this.loginLocation,
-    this.logoutLocation,
+    this.attendaceRecord,
     this.date,
     this.expectedLoginTime,
     this.expectedLogoutTime,
@@ -55,6 +58,11 @@ class Attendance {
     this.branchId,
     this.lateLoginRequestId,
     this.breaks,
+    this.earlyLogoutAcceptedBy,
+    this.earlyLogoutRejectedBy,
+    this.earlyLogoutRequestId,
+    this.lateLoginAcceptedBy,
+    this.lateLoginRejectedBy,
   });
 
   factory Attendance.fromJson(Map<String, dynamic> json) {
@@ -66,15 +74,8 @@ class Attendance {
       id: json['_id'] as String?,
       userId: json['user_id'] as String?,
       employeeId: json['employee_id'] as String?,
-      logoutTime: DateTimeFormater.convertHHMMutcToLocal(
-          json['logout_time'] as String?),
-      loginTime:
-          DateTimeFormater.convertHHMMutcToLocal(json['login_time'] as String?),
-      loginLocation: (json['login_location'] as List<dynamic>?)
-          ?.map((e) => double.tryParse(e.toString()) ?? 00.00)
-          .toList(),
-      logoutLocation: (json['logout_location'] as List<dynamic>?)
-          ?.map((e) => double.tryParse(e.toString()) ?? 00.00)
+      attendaceRecord: (json['clock_in_out_logs'] as List<dynamic>?)
+          ?.map((e) => AttendanceRecord.fromJson(e as Map<String, dynamic>))
           .toList(),
       date: json['date'] as String?,
       expectedLogoutTime: DateTimeFormater.convertHHMMutcToLocal(

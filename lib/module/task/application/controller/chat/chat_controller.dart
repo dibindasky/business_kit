@@ -381,6 +381,7 @@ class ChatController extends GetxController {
                 ?.map((e) => Reactions.fromJson(e, uid))
                 .toList(),
             mentions: mentions,
+            mentionIndexes: mentionIndexes,
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
