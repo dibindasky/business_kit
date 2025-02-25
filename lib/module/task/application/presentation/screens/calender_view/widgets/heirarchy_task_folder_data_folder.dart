@@ -179,18 +179,6 @@ class HeirarchyTaskFolderDataRow extends StatelessWidget {
                         );
                       } else {
                         log('Folder ID ----===> ${taskFolderController.filteredFoldersByDeadline[index].folderId ?? ''}');
-
-                        GoRouter.of(context)
-                            .pushNamed(Routes.heirarchyUserDetail, extra: {
-                          "folderId": taskFolderController
-                                  .filteredFoldersByDeadline[index].folderId ??
-                              '',
-                          "folderName": taskFolderController
-                                  .filteredFoldersByDeadline[index]
-                                  .folderName ??
-                              ''
-                        });
-
                         taskFolderController.fetchTasksInsideFolder(
                             taskInsideFolder: GetTaskInsideAFolderParamsModel(
                           folderId: taskFolderController
@@ -206,6 +194,17 @@ class HeirarchyTaskFolderDataRow extends StatelessWidget {
                                     '',
                                 filterDate:
                                     taskFolderController.deadlineDate.value));
+
+                        GoRouter.of(context)
+                            .pushNamed(Routes.heirarchyUserDetail, extra: {
+                          "folderId": taskFolderController
+                                  .filteredFoldersByDeadline[index].folderId ??
+                              '',
+                          "folderName": taskFolderController
+                                  .filteredFoldersByDeadline[index]
+                                  .folderName ??
+                              ''
+                        });
                       }
                     },
                     child: FadeIn(

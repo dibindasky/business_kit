@@ -28,6 +28,7 @@ class Message {
   List<AssignedToDetail>? mentions;
   String? repliedTo;
   bool isEdited;
+  List<List<int>> mentionIndexes;
 
   Message({
     this.isIndicator = false,
@@ -50,6 +51,7 @@ class Message {
     this.mentions,
     this.repliedTo,
     this.isEdited = false,
+    this.mentionIndexes = const [],
   });
 
   // Convert a Message instance to a Map
