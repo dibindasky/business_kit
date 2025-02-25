@@ -36,12 +36,15 @@ class AttendenceReportScreen extends StatelessWidget {
               adjustHieght(15.h),
               const AttendenceReportSearchbar(),
               adjustHieght(15.h),
-              Text(
-                'Raise new report',
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 14.sp),
+              Padding(
+                padding: const EdgeInsets.only(left: 5),
+                child: Text(
+                  'Raise new report',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 14.sp),
+                ),
               ),
               adjustHieght(15.h),
               SizedBox(
@@ -57,7 +60,7 @@ class AttendenceReportScreen extends StatelessWidget {
                     );
                   } else if (reportController.pendingreportList.isEmpty) {
                     return Center(
-                      child: Text('No Resolved Reports',
+                      child: Text('No Pending Reports',
                           style: Theme.of(context).textTheme.titleMedium),
                     );
                   }
@@ -79,8 +82,10 @@ class AttendenceReportScreen extends StatelessWidget {
                           title1:
                               pendingReport.reportAbout ?? 'Questions about',
                           status: pendingReport.status ?? 'How to Invest',
+                          department: pendingReport.department ?? '',
+                          name: pendingReport.name ?? '',
                           date: pendingReport.reportedAt,
-                          icon: Icons.warning_amber,
+                          icon: Icons.priority_high,
                           iconColor: kDarkRed,
                           textColor: kblack,
                         );
@@ -88,11 +93,14 @@ class AttendenceReportScreen extends StatelessWidget {
                 }),
               ),
               adjustHieght(15.h),
-              Text('Report History',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall
-                      ?.copyWith(fontSize: 14.sp)),
+              Padding(
+                padding: const EdgeInsets.only(left: 5),
+                child: Text('Report History',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(fontSize: 14.sp)),
+              ),
               adjustHieght(15.h),
               Obx(() {
                 if (reportController.resolvedeportLoading.value) {
@@ -102,9 +110,9 @@ class AttendenceReportScreen extends StatelessWidget {
                     height: 75.h,
                     seprator: kHeight10,
                   );
-                } else if ( reportController.resolvedreportList.isEmpty) {
+                } else if (reportController.resolvedreportList.isEmpty) {
                   return Center(
-                    child: Text('No Pending Reports',
+                    child: Text('No Resolved Reports',
                         style: Theme.of(context).textTheme.titleMedium),
                   );
                 }
@@ -130,7 +138,7 @@ class AttendenceReportScreen extends StatelessWidget {
                           },
                           child: Container(
                             width: double.infinity.w,
-                            height: 65.h,
+                            height: 100.h,
                             decoration:
                                 BoxDecoration(borderRadius: kBorderRadius10),
                             child: Padding(
@@ -142,8 +150,29 @@ class AttendenceReportScreen extends StatelessWidget {
                                   Text(resovledData.reportAbout ?? '',
                                       style: Theme.of(context)
                                           .textTheme
-                                          .displayMedium?.copyWith(fontWeight: FontWeight.w200)),
-                                  adjustHieght(10.h),
+                                          .displayMedium
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w200)),
+                                  adjustHieght(5.h),
+                                  (resovledData.name != null)
+                                      ? Text(resovledData.name ?? '',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displayMedium
+                                              ?.copyWith(
+                                                  fontWeight: FontWeight.w200))
+                                      : const SizedBox(),
+                                  (resovledData.name != null)
+                                      ? adjustHieght(5.h)
+                                      : const SizedBox(),
+                                  Text(
+                                    resovledData.department ?? '',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(color: kGreyDark),
+                                  ),
+                                  adjustHieght(5.h),
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -152,8 +181,8 @@ class AttendenceReportScreen extends StatelessWidget {
                                         resovledData.reportedAt ?? '',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .displaySmall?.copyWith(color: kGreyDark)
-                                            ,
+                                            .displaySmall
+                                            ?.copyWith(color: kGreyDark),
                                       ),
                                       Text(
                                         resovledData.status == "resolved"

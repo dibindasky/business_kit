@@ -255,49 +255,52 @@ class _AttendenceReportHistoryScreenState
                       ),
                     ),
                   )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        width: 120.w,
-                        height: 2.h,
-                        decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                              // width: 2,
-                              color: kgrey.withOpacity(0.3),
+                : Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          width: 120.w,
+                          height: 2.h,
+                          decoration: BoxDecoration(
+                            border: Border(
+                              top: BorderSide(
+                                // width: 2,
+                                color: kgrey.withOpacity(0.3),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      Container(
-                        width: 10,
-                        height: 10,
-                        decoration: const BoxDecoration(
-                          color: kneon,
-                          shape: BoxShape.circle,
+                        Container(
+                          width: 10,
+                          height: 10,
+                          decoration: const BoxDecoration(
+                            color: kneon,
+                            shape: BoxShape.circle,
+                          ),
                         ),
-                      ),
-                      Text(
-                        'Resolved',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displayMedium
-                            ?.copyWith(color: kneon),
-                      ),
-                      Container(
-                        width: 120.w,
-                        height: 2.h,
-                        decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                              color: kgrey.withOpacity(0.3),
+                        Text(
+                          'Resolved',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(color: kneon),
+                        ),
+                        Container(
+                          width: 120.w,
+                          height: 2.h,
+                          decoration: BoxDecoration(
+                            border: Border(
+                              top: BorderSide(
+                                color: kgrey.withOpacity(0.3),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  )),
+                      ],
+                    ),
+                )),
           ],
         ),
       ),

@@ -10,6 +10,8 @@ class ReportCard extends StatelessWidget {
   final String title1;
   final String? status;
   final String? date;
+  final String? name;
+  final String? department;
   final IconData? icon;
   final Color? iconColor;
   final VoidCallback? onTap;
@@ -21,6 +23,8 @@ class ReportCard extends StatelessWidget {
     this.onTap,
     this.status,
     this.date,
+    this.name,
+    this.department,
     this.icon,
     this.iconColor,
     required this.textColor,
@@ -33,59 +37,95 @@ class ReportCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          margin: const EdgeInsets.all(5),
-          width: 200.w,
-          height: 90,
+          margin: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(10),
+          width: 220.w,
           decoration: BoxDecoration(
             color: icon != null ? color : knill,
-            border: icon == null ? Border.all() : null,
-            borderRadius: BorderRadius.circular(8.0),
+            border: icon == null ? Border.all(color: kGreyDark) : null,
+            borderRadius: BorderRadius.circular(12.0),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 4,
+                spreadRadius: 1,
+              ),
+            ],
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(
+              Padding(
+                padding: const EdgeInsets.only(left:  5),
                 child: Text(
-                  textAlign: TextAlign.start,
                   title1,
                   style: Theme.of(context)
                       .textTheme
                       .titleMedium
-                      ?.copyWith(color: textColor),
+                      ?.copyWith(color: textColor, fontWeight: FontWeight.bold),
                 ),
               ),
-              if (icon != null)
-                Row(
-                  children: [
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 10),
-                        child: Icon(
-                          icon,
-                          color: iconColor,
-                        ),
+              if (name != null && name!.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4,left: 5),
+                  child: Text(
+                    name!,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(color: textColor),
+                  ),
+                ),
+              if (department != null && department!.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4,left: 5),
+                  child: Text(
+                    department!,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: kGreyDark),
+                  ),
+                ),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (date != null && date!.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4,left: 5),
+                      child: Text(
+                        date!,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: kGreyDark ),
                       ),
                     ),
-                    kWidth20,
-                    Text(
-                      status ?? '',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: textColor, fontSize: 14.sp),
+                  if (icon != null || status != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4,),
+                      child: Row(
+                        children: [
+                          if (status != null)
+                            Text(
+                              status!,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(color: kDarkRed),
+                            ),    
+                          if (icon != null)
+                            Icon(
+                              icon,
+                              color: iconColor,
+                              size: 12,
+                            ),
+                          if (icon != null && status != null) kWidth5,
+                        ],
+                      ),
                     ),
-                  ],
-                ),
-              Text(
-                date ?? "",
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(color: kGreyDark),
+                ],
               ),
-              kHeight20
             ],
           ),
         ),

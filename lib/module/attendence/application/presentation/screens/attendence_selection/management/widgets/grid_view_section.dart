@@ -1,6 +1,7 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,6 +18,7 @@ class GridViewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final reportController = Get.find<ReportController>();
     final pellAndPeltController = Get.find<PeltAndPellController>();
+    final rulesController = Get.find<RulesController>();
     List<void Function()> myTeamActivitiesOnTaps = [
       // team timesheet
       () {
@@ -37,7 +39,7 @@ class GridViewSection extends StatelessWidget {
       // report managemet
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceReport);
-         reportController.fromTab(true);
+        reportController.fromTab(true);
         reportController.fetchPendingReportList();
         reportController.fetchResolvedReportList();
       },
@@ -55,6 +57,7 @@ class GridViewSection extends StatelessWidget {
       // rules
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceRules);
+        rulesController.fetchRules();
       },
       // reports
       () {

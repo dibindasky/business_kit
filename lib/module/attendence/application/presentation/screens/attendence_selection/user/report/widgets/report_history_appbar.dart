@@ -20,7 +20,6 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
         Row(
           children: [
             adjustWidth(10),
-            
             GestureDetector(
               onTap: () {
                 GoRouter.of(context).pop(context);
@@ -41,6 +40,7 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
             ),
           ],
         ),
+        !reportController.fromAdmin?
         PopupMenuButton(
             itemBuilder: (context) => [
                   PopupMenuItem(
@@ -56,7 +56,7 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
                   //   value: 2,
                   //   child: Text(reportController.reportDetail.value.status == 'pending'?'Pending':'Resolved'),
                   // ),
-                ])
+                ]):const SizedBox()
       ],
     );
   }
