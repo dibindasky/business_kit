@@ -295,6 +295,7 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                           children: [
                                             Expanded(
                                               child: Text(
+                                                overflow: TextOverflow.fade,
                                                 'Created at : ${DateTimeFormater.formatTimeAMPMDate(quickTask.createdAt)}',
                                                 style: Theme.of(context)
                                                     .textTheme
@@ -302,17 +303,21 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                                     ?.copyWith(fontSize: 9),
                                               ),
                                             ),
-                                            Align(
-                                              alignment: AlignmentDirectional
-                                                  .bottomEnd,
-                                              child: Text(
-                                                quickTask.isOwned == true
-                                                    ? 'Created by you'
-                                                    : 'Assigned by ${quickTask.createdBy?.name ?? 'Unknown'}',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall
-                                                    ?.copyWith(fontSize: 9),
+                                            Expanded(
+                                              child: Align(
+                                                alignment:
+                                                    Alignment.bottomRight,
+                                                child: Text(
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  quickTask.isOwned == true
+                                                      ? 'Created by you'
+                                                      : 'Assigned by ${quickTask.createdBy?.name ?? 'Unknown'}',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall
+                                                      ?.copyWith(fontSize: 9),
+                                                ),
                                               ),
                                             ),
                                           ],

@@ -834,9 +834,9 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                                   } else {
                                     final participant =
                                         QuickTaskAssignedToResponce(
-                                      name: user.name,
-                                      userId: user.userId,
-                                    );
+                                            name: user.name,
+                                            userId: user.userId,
+                                            status: 'pending');
 
                                     controller.participantsForEditQuickTask
                                         .add(participant);
@@ -986,9 +986,9 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                                     } else {
                                       final participant =
                                           QuickTaskAssignedToResponce(
-                                        name: user.name,
-                                        userId: user.userId,
-                                      );
+                                              name: user.name,
+                                              userId: user.userId,
+                                              status: 'pending');
 
                                       controller.participantsForEditQuickTask
                                           .add(participant);
@@ -1147,9 +1147,9 @@ class _AddParticipentForQuickTaskEditBottomSheetState
                                       } else {
                                         final participant =
                                             QuickTaskAssignedToResponce(
-                                          name: user.name,
-                                          userId: user.userId,
-                                        );
+                                                name: user.name,
+                                                userId: user.userId,
+                                                status: 'pending');
 
                                         controller.participantsForEditQuickTask
                                             .add(participant);

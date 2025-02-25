@@ -6,6 +6,7 @@ import 'package:bizkit/module/biz_card/domain/model/cards/image_card/image_card.
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
@@ -191,7 +192,7 @@ class _BizcardProductCreateUpdateScreenState
                                                         BorderRadius.circular(
                                                             10),
                                                     child: ColoredBox(
-                                                      color: neonShade,
+                                                      color: kneon,
                                                       child: IconButton(
                                                         onPressed: () {
                                                           showCustomConfirmationDialogue(
@@ -209,8 +210,7 @@ class _BizcardProductCreateUpdateScreenState
                                                                           .productImages
                                                                           .length ==
                                                                       1) {
-                                                                showSnackbar(
-                                                                    context,
+                                                                showCustomToast(
                                                                     message:
                                                                         'Atleast one product image should be there',
                                                                     backgroundColor:
@@ -254,8 +254,10 @@ class _BizcardProductCreateUpdateScreenState
                             onTap: () =>
                                 chooseImageProduct(context, businessController),
                             child: const CircleAvatar(
-                              backgroundColor: neonShade,
-                              child: Icon(Icons.add),
+                              backgroundColor: kneon,
+                              child: Icon(
+                                Icons.add,
+                              ),
                             ),
                           ),
                         )
@@ -330,7 +332,7 @@ class _BizcardProductCreateUpdateScreenState
                                           .businessProductDescription
                                           .text
                                           .isEmpty) {
-                                    showSnackbar(context,
+                                    showCustomToast(
                                         message: businessController
                                                 .productImages.isEmpty
                                             ? 'Add atleast one Product Image'
@@ -340,7 +342,6 @@ class _BizcardProductCreateUpdateScreenState
                                                     .isEmpty
                                                 ? 'Add Product Title'
                                                 : 'Add Product Description',
-                                        textColor: kwhite,
                                         backgroundColor: kred);
                                     return;
                                   }

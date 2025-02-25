@@ -127,7 +127,10 @@ class CurrentLocationFetchingDialog extends StatelessWidget {
                         ?.copyWith(fontSize: 14),
                   ),
                   kHeight10,
-                  const Center(child: CircularProgressIndicator())
+                  const Center(
+                      child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                  ))
                 ]
               : [
                   Container(
@@ -215,7 +218,7 @@ class AttachmentTile extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(iconData, color: neonShade),
+                Icon(iconData, color: kneon),
                 kWidth10,
                 Text(text, style: textStyle1)
               ],

@@ -119,22 +119,28 @@ class _BizcardProductDetailScreenState
                 copyToClipboard(
                     context: context, text: widget.product?.productLink ?? '');
               },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Text(
+                  widget.product?.productLink ?? '',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 10.sp, color: kblue),
+                ),
+              ),
+            ),
+            adjustHieght(15.h),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Text(
-                widget.product?.productLink ?? '',
+                widget.product?.description ?? '',
                 style: Theme.of(context)
                     .textTheme
                     .displaySmall
-                    ?.copyWith(fontSize: 10.sp, color: kblue),
+                    ?.copyWith(fontSize: 12.sp),
+                textAlign: TextAlign.center,
               ),
-            ),
-            adjustHieght(10.h),
-            Text(
-              widget.product?.description ?? '',
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 12),
-              textAlign: TextAlign.center,
             )
           ],
         ),
