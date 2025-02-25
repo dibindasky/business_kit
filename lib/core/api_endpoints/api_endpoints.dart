@@ -183,4 +183,7 @@ class ApiEndPoints {
   static const organizationReportList='/organization/manage-reports/';
   static const organizationReportDetail='/organization/manage-reports/';
   static const organizationReportRespond='/organization/manage-reports/';
+
+  //[ Rules ]
+  static const getRules='/attendance/organization/manage-rules/';
 }
