@@ -20,9 +20,9 @@ class Request {
   String? createdAt;
   @JsonKey(name: 'from_date')
   String? fromDate;
-  @JsonKey(name: 'to_date')
   @JsonKey(name: 'custom_dates')
   List<String>? customDates;
+  @JsonKey(name: 'to_date')
   String? toDate;
   String? name;
   @JsonKey(name: 'profile_picture')

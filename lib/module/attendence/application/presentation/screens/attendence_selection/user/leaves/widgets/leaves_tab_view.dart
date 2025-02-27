@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_details_bottom_sheet.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
@@ -122,6 +125,7 @@ class LeavesTabView extends StatelessWidget {
                         : leave.status == 'rejected'
                             ? Icons.close
                             : null;
+
                 return FadeInLeft(
                   animate: true,
                   child: GestureDetector(
@@ -132,7 +136,7 @@ class LeavesTabView extends StatelessWidget {
                         isDismissible: true,
                         showDragHandle: true,
                         isScrollControlled: true,
-                        constraints: BoxConstraints(maxHeight: khieght * 0.8),
+                        constraints: BoxConstraints(maxHeight: khieght * 0.9),
                         backgroundColor:
                             Theme.of(context).scaffoldBackgroundColor,
                         builder: (BuildContext context) {
@@ -167,7 +171,10 @@ class LeavesTabView extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Date',
+                                  Text(
+                                      leave.customDates?.length == 1
+                                          ? 'Date'
+                                          : 'Dates',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall),
@@ -202,12 +209,16 @@ class LeavesTabView extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    displayDate,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium
-                                        ?.copyWith(fontSize: 12.sp),
+                                  Expanded(
+                                    child: Text(
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
+                                      displayDate,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayMedium
+                                          ?.copyWith(fontSize: 12.sp),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -268,7 +279,7 @@ class LeavesTabView extends StatelessWidget {
                                           ?.copyWith(fontSize: 12.sp),
                                     ),
                                     Text(
-                                      '$appliedDays ${isCustomDates ? "Day" : "Days"}',
+                                      '$appliedDays ${leave.customDates?.length == 1 ? "Day" : "Days"}',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displayMedium
@@ -334,7 +345,8 @@ class LeavesTabView extends StatelessWidget {
   }
 
   /// Formats leave date string
-  String _formatLeaveDates(leave) {
+  /// Formats leave date string
+  String _formatLeaveDates(Request leave) {
     String fromDateStr = leave.fromDate ?? '';
     String toDateStr = leave.toDate ?? '';
     List<String> customDates = leave.customDates ?? [];
@@ -343,7 +355,10 @@ class LeavesTabView extends StatelessWidget {
       if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
         return "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
       } else if (customDates.isNotEmpty) {
-        return DateTimeFormater.formatDateOnly(customDates.join(", "));
+        // Correctly format each date before joining
+        return customDates
+            .map((date) => DateTimeFormater.formatDateOnly(date))
+            .join(", ");
       } else if (fromDateStr.isNotEmpty) {
         return DateTimeFormater.formatDateOnly(fromDateStr);
       }
@@ -356,26 +371,16 @@ class LeavesTabView extends StatelessWidget {
   }
 
   /// Calculates applied days
-  int _calculateAppliedDays(leave) {
-    try {
-      if (leave.fromDate != null && leave.toDate != null) {
-        DateTime? fromDate, toDate;
-
-        try {
-          fromDate = DateTime.parse(leave.fromDate!);
-          toDate = DateTime.parse(leave.toDate!);
-        } catch (e) {
-          debugPrint("Error parsing date: $e");
-          return 1; // Return a default value instead of crashing
-        }
-
-        return toDate.difference(fromDate).inDays + 1;
-      } else if (leave.customDates != null) {
-        return leave.customDates.length;
-      }
-    } catch (e) {
-      debugPrint("Error calculating applied days: $e");
+  /// Calculates applied days
+  int _calculateAppliedDays(Request leave) {
+    if (leave.fromDate != null && leave.toDate != null) {
+      return DateTime.parse(leave.toDate ?? "")
+              .difference(DateTime.parse(leave.fromDate ?? ""))
+              .inDays +
+          1;
+    } else if (leave.customDates != null) {
+      return leave.customDates?.length ?? 0;
     }
-    return 1; // Default to 1 day if data is invalid
+    return 1;
   }
 }

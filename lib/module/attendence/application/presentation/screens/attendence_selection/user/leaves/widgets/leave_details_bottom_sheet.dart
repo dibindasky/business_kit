@@ -2,6 +2,8 @@ import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
+import 'package:bizkit/utils/animations/custom_expansion_view_more_less_buttons.dart';
+import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
@@ -68,7 +70,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   adjustWidth(5.w),
                   Expanded(
                     child: Text(
-                      " ${leave.name ?? ''} on ${leave.leaveCategory} Leave |  $appliedDays ${isCustomDates ? "Day" : "Days"}",
+                      " ${leave.name ?? ''} on ${leave.leaveCategory} Leave |  $appliedDays ${customDates.length == 1 ? "Day" : "Days"}",
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context)
                           .textTheme
@@ -89,17 +91,84 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                 '${leave.leaveCategory?.capitalizeFirst} Leave',
                 context,
               ),
-              buildInfoRow(
-                Icons.calendar_month,
-                'From',
-                displayDate,
-                context,
-                maxLines: 2,
-              ),
+              if (customDates.length == 1 ||
+                  fromDate.isNotEmpty ||
+                  toDate.isNotEmpty)
+                buildInfoRow(
+                  Icons.calendar_month,
+                  'From',
+                  displayDate,
+                  context,
+                  maxLines: 2,
+                ),
+              if (customDates.length > 1) adjustHieght(4.h),
+              if (customDates.length > 1)
+                CustomExpansionTileWidget(
+                  child: Padding(
+                    padding: const EdgeInsets.all(0.0),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(9),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .primary
+                                .withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            Icons.calendar_month,
+                            size: 14.w,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
+                        adjustWidth(10.w),
+                        Text(
+                          'Applied Dates',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(color: kGreyNormal),
+                        ),
+                        const Spacer(),
+                        const Icon(Icons.arrow_drop_down_outlined),
+                      ],
+                    ),
+                  ),
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(0.0),
+                      child: ExpandableViewMoreViewLessContainer(
+                        collapsedHeight: 80.h,
+                        buttonColor: kblack,
+                        buttonTextStyle:
+                            Theme.of(context).textTheme.displaySmall,
+                        child: Wrap(
+                          spacing: 6.0,
+                          runSpacing: 0.0,
+                          children: customDates.map((date) {
+                            return Chip(
+                              label: Text(date,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 11.sp)),
+                              side: BorderSide.none,
+                              backgroundColor: kneon.withOpacity(0.2),
+                              elevation: 2,
+                            );
+                          }).toList(),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              if (customDates.length > 1) adjustHieght(4.h),
               buildInfoRow(
                 Icons.timelapse_outlined,
                 'Duration',
-                '$appliedDays ${isCustomDates ? "Day" : "Days"}',
+                '$appliedDays ${customDates.length == 1 ? "Day" : "Days"}',
                 context,
               ),
               buildInfoRow(
