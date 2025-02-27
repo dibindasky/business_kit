@@ -53,6 +53,15 @@ class _AttendenceLeavesScreeenState extends State<AttendenceLeavesScreeen>
             RefreshIndicator(
               onRefresh: () async {
                 await leaveController.getLeaveStatus();
+                if (tabController.index == 1) {
+                  // Past leaves
+                  leaveController.upcomingOrPast.value = false;
+                  await leaveController.getPastLeaveRequests();
+                } else if (tabController.index == 0) {
+                  // Upcoming leaves
+                  leaveController.upcomingOrPast.value = true;
+                  await leaveController.getUpcomingLeaveRequests();
+                }
               },
               child: CustomScrollView(
                 controller: _scrollController,

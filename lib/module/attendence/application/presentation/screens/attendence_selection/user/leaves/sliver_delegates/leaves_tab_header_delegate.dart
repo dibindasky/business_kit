@@ -11,7 +11,7 @@ class LeavesTabHeaderDelegate extends SliverPersistentHeaderDelegate {
     return Container(
       height: maxExtent,
       color: Theme.of(context).scaffoldBackgroundColor,
-      padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
+      padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
       child: LeavesTabBar(
         tabController: tabController,
       ),

@@ -139,7 +139,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   ),
                   children: [
                     Padding(
-                      padding: const EdgeInsets.all(0.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
                       child: ExpandableViewMoreViewLessContainer(
                         collapsedHeight: 80.h,
                         buttonColor: kblack,
