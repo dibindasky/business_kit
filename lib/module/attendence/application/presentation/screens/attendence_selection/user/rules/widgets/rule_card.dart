@@ -14,13 +14,14 @@ class RuleList extends StatelessWidget {
     final rulesController = Get.find<RulesController>();
 
     return ListView.builder(
-      itemCount: rulesController.rule.value.rules?[categoryIndex].rules?.length ?? 0,
+      itemCount:
+          rulesController.rule.value.rules?[categoryIndex].rules?.length ?? 0,
       itemBuilder: (context, index) {
         return FadeIn(
           animate: true,
           child: Card(
             elevation: 0,
-            margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -35,7 +36,9 @@ class RuleList extends StatelessWidget {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    rulesController.rule.value.rules?[categoryIndex].rules?[index] ?? '',
+                    rulesController
+                            .rule.value.rules?[categoryIndex].rules?[index] ??
+                        '',
                     style: Theme.of(context).textTheme.displaySmall,
                   ),
                 ],

@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/module_manager/domain/model/auth/auth_postmodel/auth_postmodel.dart';
@@ -183,8 +184,12 @@ class _ScreenSignUpState extends State<ScreenSignUp>
                   adjustHieght(khieght * .01),
                   InkWell(
                     onTap: () {
-                      FocusScope.of(context).unfocus();
-                      GoRouter.of(context).pop();
+                      // FocusScope.of(context).unfocus();
+                      GoRouter.of(context)
+                          .pushNamed(Routes.loginPage)
+                          .then((onValue) {
+                        FocusScope.of(context).unfocus();
+                      });
                     },
                     child: Center(
                       child: Text.rich(

@@ -159,7 +159,7 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
       child: Obx(
         () => SizedBox(
           width: double.infinity,
-          height: khieght * 0.6,
+          height: khieght * 0.5,
           child: ListView(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             children: [

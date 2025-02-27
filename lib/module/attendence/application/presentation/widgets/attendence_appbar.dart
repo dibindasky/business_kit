@@ -23,20 +23,34 @@ class AttendenceAppBar extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        GestureDetector(
-          onTap: () => accountSwitchingBottomSheet(context),
-          child: Row(
-            children: [
-              Text(
-                "Hello, ${authController.userName.value}",
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 15.5),
-              ),
-              const Icon(Icons.arrow_drop_down)
-            ],
-          ),
+        Expanded(
+          child: Column(
+                 crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+               Obx(
+                  () => GestureDetector(
+                    onTap: () => accountSwitchingBottomSheet(context),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            "Hello, ${authController.userName.value}",
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(fontSize: 16),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const Icon(Icons.arrow_drop_down)
+                      ],
+                    ),
+                  ),
+                ), 
+              
+              ],
+            ),
         ),
         GestureDetector(
           onTap: () {

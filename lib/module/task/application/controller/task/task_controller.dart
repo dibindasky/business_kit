@@ -796,7 +796,7 @@ class CreateTaskController extends GetxController {
         if (file.extension != null &&
             ['pdf', 'jpeg', 'png', 'jpg']
                 .contains(file.extension!.toLowerCase())) {
-          selectedFiles.add(file);
+          selectedFiles.insert(0,file);
         } else {
           error = true;
         }

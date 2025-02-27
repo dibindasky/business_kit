@@ -13,49 +13,58 @@ class AttendenceRulesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rulesController = Get.find<RulesController>();
-    return DefaultTabController(
+    return  Obx(() {
+      final rules = rulesController.rule.value.rules ?? [];
+      return DefaultTabController(
       length: rulesController.rule.value.rules?.length ?? 0,
       child: Scaffold(
         body: SafeArea(
-          child: Column(
-            children: [
-              const PopupBackButton(
-                title: 'Rules',
-              ),
-              Theme(
-                data: Theme.of(context).copyWith(
-                  tabBarTheme: const TabBarTheme(
-                    indicatorSize: TabBarIndicatorSize.label,
-                    indicatorColor: Colors.transparent,
-                    labelPadding: EdgeInsets.only(right: 20),
-                    dividerColor:
-                        Colors.transparent, // This removes the divider line
-                  ),
-                ),
-                child: TabBar(
-                  isScrollable: true,
-                  padding: EdgeInsets.symmetric(horizontal:  10),
-                  tabs: List.generate(
-                    rulesController.rule.value.rules?.length ?? 0,
-                    (index) => Tab(
-                        text:
-                            rulesController.rule.value.rules?[index].category ??
-                                ''),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: TabBarView(
-                  children: List.generate(
-                    rulesController.rule.value.rules?.length ?? 0,
-                    (index) => RuleList(categoryIndex: index),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+              child: rules.isEmpty && rulesController.ruleLoading.value &&
+                      rulesController.ruleLoading.value
+                  ? const Center(child: CircularProgressIndicator())
+                  : Column(
+                      children: [
+                        const PopupBackButton(
+                          title: 'Rules',
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Theme(
+                            data: Theme.of(context).copyWith(
+                              tabBarTheme: const TabBarTheme(
+                                indicatorSize: TabBarIndicatorSize.label,
+                                indicatorColor: Colors.transparent,
+                                labelPadding: EdgeInsets.only(right: 20),
+                                dividerColor: Colors
+                                    .transparent, // This removes the divider line
+                              ),
+                            ),
+                            child:  TabBar(
+                                  isScrollable: true,
+                                  tabAlignment: TabAlignment.start,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
+                                  tabs: List.generate(
+                                   rules.length,
+                                    (index) => Tab(
+                                        text:  rules[index].category ?? ''),
+                                  ),
+                                ),
+                          ),
+                        ),
+                        Expanded(
+                          child: TabBarView(
+                            children: List.generate(
+                              rules.length,
+                              (index) => RuleList(categoryIndex: index),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
       ),
     );
+    });
   }
 }

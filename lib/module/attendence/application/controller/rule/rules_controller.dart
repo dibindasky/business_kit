@@ -10,13 +10,16 @@ class RulesController extends GetxController{
   ///created for get the rules data.
   Rx<Rules>rule = Rules().obs;
 
+  RxBool ruleLoading=false.obs;
+
   fetchRules()async{
+    ruleLoading.value=true;
    final result= await rulesService.getRules();
    result.fold((left){
     showCustomToast(message:'failed to fetch the rules');
    }, (right){
     rule.value=right;
    });
+   ruleLoading.value=false;
   }
-
 }
