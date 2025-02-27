@@ -333,153 +333,49 @@ class LeavesTabView extends StatelessWidget {
     );
   }
 
-  // /// Shows a confirmation dialog before canceling a leave
-  // void showCancelLeaveDialog(
-  //     BuildContext context,
-  //     LeaveController leaveController,
-  //     String leaveId,
-  //     String? fromDate,
-  //     String? toDate,
-  //     List<String>? customDates) {
-  //   List<String> allDates = [];
-  //   List<String> selectedDates = [];
-
-  //   if (fromDate != null && toDate != null) {
-  //     DateTime start = DateTime.parse(fromDate);
-  //     DateTime end = DateTime.parse(toDate);
-  //     allDates = List.generate(
-  //       end.difference(start).inDays + 1,
-  //       (index) => DateTimeFormater.formatDateOnly(
-  //           start.add(Duration(days: index)).toString()),
-  //     );
-  //   } else if (customDates != null && customDates.isNotEmpty) {
-  //     allDates = customDates
-  //         .map((date) => DateTimeFormater.formatDateOnly(date))
-  //         .toList();
-  //   }
-
-  //   showDialog(
-  //     context: context,
-  //     builder: (BuildContext dialogContext) {
-  //       return StatefulBuilder(
-  //         builder: (context, setState) {
-  //           return AlertDialog(
-  //             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-  //             title: Text(
-  //               "Cancel Leave",
-  //               style: Theme.of(context)
-  //                   .textTheme
-  //                   .displaySmall
-  //                   ?.copyWith(fontSize: 16.sp),
-  //             ),
-  //             content: Column(
-  //               mainAxisSize: MainAxisSize.min,
-  //               children: [
-  //                 Text("Select the leave dates you want to cancel",
-  //                     style: Theme.of(context).textTheme.displaySmall),
-  //                 SizedBox(
-  //                   height: 190.h,
-  //                   child: ListView.builder(
-  //                     shrinkWrap: true,
-  //                     itemCount: allDates.length,
-  //                     itemBuilder: (context, index) {
-  //                       String date = allDates[index];
-  //                       bool isSelected = selectedDates.contains(date);
-
-  //                       return Card(
-  //                         color: kneon.withOpacity(0.1),
-  //                         elevation: 0,
-  //                         child: CheckboxListTile(
-  //                           title: Text(date,
-  //                               style:
-  //                                   Theme.of(context).textTheme.displaySmall),
-  //                           value: isSelected,
-  //                           onChanged: (bool? value) {
-  //                             setState(() {
-  //                               if (value == true) {
-  //                                 selectedDates.add(date);
-  //                               } else {
-  //                                 selectedDates.remove(date);
-  //                               }
-  //                             });
-  //                           },
-  //                         ),
-  //                       );
-  //                     },
-  //                   ),
-  //                 ),
-  //               ],
-  //             ),
-  //             actions: [
-  //               TextButton(
-  //                 onPressed: () => GoRouter.of(dialogContext).pop(),
-  //                 child: Text("Cancel",
-  //                     style: Theme.of(context)
-  //                         .textTheme
-  //                         .displaySmall
-  //                         ?.copyWith(fontSize: 13.sp, color: kneon)),
-  //               ),
-  //               TextButton(
-  //                 onPressed: () {
-  //                   if (selectedDates.isNotEmpty) {
-  //                     leaveController.cancelLeaveRequest(
-  //                       leaveCancelModel: LeaveCancelModel(
-  //                         requestId: leaveId,
-  //                         cancelledDates: selectedDates,
-  //                       ),
-  //                     );
-  //                     GoRouter.of(dialogContext).pop();
-  //                   } else {
-  //                     showCustomToast(
-  //                         message: "Please select at least one date.",
-  //                         backgroundColor: kred);
-  //                   }
-  //                 },
-  //                 child: Obx(
-  //                   () => Text(
-  //                     leaveController.isCancellingLeave.value
-  //                         ? 'Loading'
-  //                         : "Confirm",
-  //                     style: Theme.of(context)
-  //                         .textTheme
-  //                         .displaySmall
-  //                         ?.copyWith(fontSize: 13.sp, color: kneon),
-  //                   ),
-  //                 ),
-  //               ),
-  //             ],
-  //           );
-  //         },
-  //       );
-  //     },
-  //   );
-  // }
-
   /// Formats leave date string
   String _formatLeaveDates(leave) {
     String fromDateStr = leave.fromDate ?? '';
     String toDateStr = leave.toDate ?? '';
     List<String> customDates = leave.customDates ?? [];
 
-    if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
-      return "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
-    } else if (customDates.isNotEmpty) {
-      return DateTimeFormater.formatDateOnly(customDates.join(", "));
-    } else {
-      return DateTimeFormater.formatDateOnly(fromDateStr);
+    try {
+      if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
+        return "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
+      } else if (customDates.isNotEmpty) {
+        return DateTimeFormater.formatDateOnly(customDates.join(", "));
+      } else if (fromDateStr.isNotEmpty) {
+        return DateTimeFormater.formatDateOnly(fromDateStr);
+      }
+    } catch (e) {
+      debugPrint("Error formatting leave dates: $e");
+      return "Invalid Date";
     }
+
+    return "Invalid Date";
   }
 
   /// Calculates applied days
   int _calculateAppliedDays(leave) {
-    if (leave.fromDate != null && leave.toDate != null) {
-      return DateTime.parse(leave.toDate)
-              .difference(DateTime.parse(leave.fromDate))
-              .inDays +
-          1;
-    } else if (leave.customDates != null) {
-      return leave.customDates.length;
+    try {
+      if (leave.fromDate != null && leave.toDate != null) {
+        DateTime? fromDate, toDate;
+
+        try {
+          fromDate = DateTime.parse(leave.fromDate!);
+          toDate = DateTime.parse(leave.toDate!);
+        } catch (e) {
+          debugPrint("Error parsing date: $e");
+          return 1; // Return a default value instead of crashing
+        }
+
+        return toDate.difference(fromDate).inDays + 1;
+      } else if (leave.customDates != null) {
+        return leave.customDates.length;
+      }
+    } catch (e) {
+      debugPrint("Error calculating applied days: $e");
     }
-    return 1;
+    return 1; // Default to 1 day if data is invalid
   }
 }

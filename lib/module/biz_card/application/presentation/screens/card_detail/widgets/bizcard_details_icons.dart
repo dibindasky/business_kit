@@ -314,7 +314,13 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
           isScrollControlled: true,
           constraints: BoxConstraints(
             maxHeight: khieght * 0.7,
-            minHeight: khieght * 0.5,
+            minHeight: (cardController.bizcardDetail.value.businessDetails
+                        ?.branchOffices?.isEmpty ??
+                    true)
+                ? khieght * 0.2
+                : khieght * 0.5,
+            maxWidth: double.infinity,
+            minWidth: double.infinity,
           ),
           builder: (context) => const BizcardDetailLocationListBranchSheet(),
         );

@@ -195,6 +195,7 @@ class _PollContainerChatState extends State<PollContainerChat> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            if (!sender) adjustHieght(2.h),
                             sender
                                 ? kempty
                                 : Text(
@@ -202,6 +203,7 @@ class _PollContainerChatState extends State<PollContainerChat> {
                                     style: textThinStyle1.copyWith(
                                         fontSize: 8.sp, color: kblack),
                                   ),
+                            if (!sender) adjustHieght(4.h),
                             Container(
                               width: double.infinity,
                               padding: EdgeInsets.symmetric(

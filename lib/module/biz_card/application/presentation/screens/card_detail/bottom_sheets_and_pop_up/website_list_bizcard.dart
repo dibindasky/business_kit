@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
 class BizcardDeatilWebsiteDialoge extends StatelessWidget {
   const BizcardDeatilWebsiteDialoge({
@@ -34,10 +35,9 @@ class BizcardDeatilWebsiteDialoge extends StatelessWidget {
                   cardController
                           .bizcardDetail.value.businessDetails?.websiteLink ??
                       '',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall
-                      ?.copyWith(fontSize: 13.sp),
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontSize: 13.sp,
+                      ),
                 ),
                 kHeight10,
                 FittedBox(
@@ -57,8 +57,8 @@ class BizcardDeatilWebsiteDialoge extends StatelessWidget {
                             (value) => GoRouter.of(context).pop(),
                           );
                         },
-                        icon: Icon(Icons.open_in_browser_outlined,
-                            color: Theme.of(context).colorScheme.surface),
+                        icon: Icon(Iconsax.direct_send,
+                            color: Theme.of(context).colorScheme.onPrimary),
                         label: Text(
                           'View Website',
                           style: Theme.of(context).textTheme.displaySmall,

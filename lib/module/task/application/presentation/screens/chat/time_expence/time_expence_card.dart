@@ -67,6 +67,7 @@ class TimeAndExpenseCard extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            if (!sender) adjustHieght(2.h),
                             sender
                                 ? kempty
                                 : Text(
@@ -77,6 +78,7 @@ class TimeAndExpenseCard extends StatelessWidget {
                                             ? kwhite.withOpacity(0.7)
                                             : kblack),
                                   ),
+                            if (!sender) adjustHieght(4.h),
                             Container(
                               width: double.infinity,
                               padding: EdgeInsets.only(

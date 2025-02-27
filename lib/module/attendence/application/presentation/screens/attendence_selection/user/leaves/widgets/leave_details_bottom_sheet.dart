@@ -52,12 +52,17 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
               Row(
                 children: [
                   CircleAvatar(
+                      backgroundColor: kblack,
                       radius: 25,
                       child: NetworkImageWithLoader(
                         radius: 50,
                         leave.profilePicture ?? '',
                         errorWidget: Text(
                           leave.name?.substring(0, 2).toUpperCase() ?? '',
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(fontSize: 16.sp),
                         ),
                       )),
                   adjustWidth(5.w),
@@ -179,10 +184,9 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                       borderRadius: 5,
                       textColr: kneon,
                       width: 250.w,
-                      text: 'Cancel Leave',
+                      text: 'Cancel Leave Request',
                       onTap: () {
                         GoRouter.of(context).pop(context);
-
                         showCancelLeaveDialog(context, leaveController, leaveId,
                             fromDate, toDate, customDates);
                       }),
@@ -257,7 +261,10 @@ void showCancelLeaveDialog(
   List<String> allDates = [];
   List<String> selectedDates = [];
 
-  if (fromDate != null && toDate != null) {
+  if (fromDate != null &&
+      fromDate.isNotEmpty &&
+      toDate != null &&
+      toDate.isNotEmpty) {
     DateTime start = DateTime.parse(fromDate);
     DateTime end = DateTime.parse(toDate);
     allDates = List.generate(
@@ -279,7 +286,7 @@ void showCancelLeaveDialog(
           return AlertDialog(
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             title: Text(
-              "Cancel Leave",
+              "Cancel Leave Request",
               style: Theme.of(context)
                   .textTheme
                   .displaySmall

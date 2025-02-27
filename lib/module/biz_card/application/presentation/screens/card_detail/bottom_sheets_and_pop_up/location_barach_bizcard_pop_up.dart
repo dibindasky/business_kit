@@ -3,6 +3,7 @@ import 'package:bizkit/module/biz_card/application/presentation/screens/card_det
 import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/branch_office.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class BizcardDetailLocationListBranchSheet extends StatelessWidget {
@@ -45,7 +46,10 @@ class BizcardDetailLocationListBranchSheet extends StatelessWidget {
                           true)
                       ? const SizedBox()
                       : Text('Branch Office Address',
-                          style: Theme.of(context).textTheme.displayMedium),
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 15.sp)),
                   cardController.bizcardDetail.value.businessDetails
                                   ?.branchOffices ==
                               null ||

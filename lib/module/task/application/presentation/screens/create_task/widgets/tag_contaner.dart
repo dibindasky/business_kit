@@ -171,7 +171,7 @@ class _TagsContainerState extends State<TagsContainer> {
                                   ),
                                   onDeleted: () {
                                     controller.removeTag(tag);
-                                    log('Tags =====> ${controller.tags}');
+                                    // log('Tags =====> ${controller.tags}');
                                   },
                                   side: BorderSide.none,
                                   backgroundColor: controller.tagColor[

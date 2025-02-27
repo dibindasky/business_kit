@@ -13,6 +13,7 @@ import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/req
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart' as mat;
@@ -92,6 +93,8 @@ class LeaveController extends GetxController {
 
   RxList leaveTypes = [].obs;
 
+  RxList<DateTime> selectedDates = <DateTime>[].obs; // Store multiple dates
+
   final mat.TextEditingController leaveReasonController =
       mat.TextEditingController();
 
@@ -106,6 +109,10 @@ class LeaveController extends GetxController {
         upcomingLeavesScrollController.position.maxScrollExtent) {
       fetchMoreUpcomingLeaveRequests();
     }
+  }
+
+  void updateSelectedDates(List<DateTime> dates) {
+    selectedDates.value = dates;
   }
 
   /// Scroll listener for past leaves pagination
@@ -152,8 +159,13 @@ class LeaveController extends GetxController {
       leaveRequestModel.fromDate = fromDate.value;
       leaveRequestModel.toDate = toDate.value;
     } else {
-      leaveRequestModel.customDates ??= [];
-      leaveRequestModel.customDates!.add(fromDate.value);
+      leaveRequestModel.customDates = selectedDates.isNotEmpty
+          ? selectedDates
+              .map((date) => DateTimeFormater.dateTimeFormat(date))
+              .toList()
+          : [];
+
+      // leaveRequestModel.customDates!.add(fromDate.value);
     }
 
     final result =

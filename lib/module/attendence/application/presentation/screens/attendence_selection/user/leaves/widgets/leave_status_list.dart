@@ -137,14 +137,13 @@ class LeaveStatusList extends StatelessWidget {
     final total = taken + available;
     final progress = total > 0 ? taken / total : 0.0;
 
-    return FadeInUp(
+    return FadeInDown(
       animate: true,
       child: Card(
         child: Container(
-          padding: EdgeInsets.all(isGridCard ? 12.r : 18.r),
+          padding: EdgeInsets.all(isGridCard ? 12.r : 19.r),
           decoration: BoxDecoration(
             color: kneon,
-            // gradient: neonNewLinearGradient,
             borderRadius: kBorderRadius10,
           ),
           child: Column(
@@ -176,7 +175,7 @@ class LeaveStatusList extends StatelessWidget {
                                   .textTheme
                                   .bodyMedium
                                   ?.copyWith(
-                                    fontSize: isGridCard ? 10.sp : 13.sp,
+                                    fontSize: isGridCard ? 12.sp : 14.sp,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                             );
@@ -199,7 +198,7 @@ class LeaveStatusList extends StatelessWidget {
                                   .textTheme
                                   .bodyMedium
                                   ?.copyWith(
-                                    fontSize: isGridCard ? 11.sp : 13.sp,
+                                    fontSize: isGridCard ? 11.sp : 14.sp,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                             );
