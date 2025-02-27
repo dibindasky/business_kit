@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
@@ -247,18 +248,21 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
               adjustHieght(15.h),
               if (leave.status == 'pending')
                 Center(
-                  child: EventButton(
-                      outlineBorder: true,
-                      outlineBorderClr: kneon,
-                      borderRadius: 5,
-                      textColr: kneon,
-                      width: 250.w,
-                      text: 'Cancel Leave Request',
-                      onTap: () {
-                        GoRouter.of(context).pop(context);
-                        showCancelLeaveDialog(context, leaveController, leaveId,
-                            fromDate, toDate, customDates);
-                      }),
+                  child: FadeInUp(
+                    animate: true,
+                    child: EventButton(
+                        outlineBorder: true,
+                        outlineBorderClr: kred.withOpacity(0.7),
+                        borderRadius: 5,
+                        textColr: kred.withOpacity(0.7),
+                        width: 250.w,
+                        text: 'Cancel Leave Request',
+                        onTap: () {
+                          GoRouter.of(context).pop(context);
+                          showCancelLeaveDialog(context, leaveController,
+                              leaveId, fromDate, toDate, customDates);
+                        }),
+                  ),
                 ),
               adjustHieght(20.h),
             ],

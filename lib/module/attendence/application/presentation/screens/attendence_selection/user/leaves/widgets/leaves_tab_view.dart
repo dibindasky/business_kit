@@ -123,7 +123,7 @@ class LeavesTabView extends StatelessWidget {
                     : leave.status == 'approved'
                         ? Icons.check_circle_outline
                         : leave.status == 'rejected'
-                            ? Icons.close
+                            ? Icons.highlight_remove_outlined
                             : null;
 
                 return FadeInLeft(
@@ -171,10 +171,7 @@ class LeavesTabView extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                      leave.customDates?.length == 1
-                                          ? 'Date'
-                                          : 'Dates',
+                                  Text('Dates',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall),
@@ -228,10 +225,10 @@ class LeavesTabView extends StatelessWidget {
                                 color: klightgrey,
                               ),
                               Padding(
-                                padding: const EdgeInsets.only(right: 5),
+                                padding: const EdgeInsets.only(right: 0),
                                 child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
                                       'Leave Type',
@@ -242,6 +239,7 @@ class LeavesTabView extends StatelessWidget {
                                             color: kGreyNormal,
                                           ),
                                     ),
+                                    const Spacer(),
                                     Text(
                                       'Apply Days',
                                       style: Theme.of(context)
@@ -251,6 +249,8 @@ class LeavesTabView extends StatelessWidget {
                                             color: kGreyNormal,
                                           ),
                                     ),
+                                    if (leave.status == 'approved')
+                                      const Spacer(),
                                     if (leave.status == 'approved')
                                       Text(
                                         'Approved By',
@@ -266,18 +266,19 @@ class LeavesTabView extends StatelessWidget {
                               ),
                               adjustHieght(7.h),
                               Padding(
-                                padding: const EdgeInsets.only(right: 5),
+                                padding: const EdgeInsets.only(right: 0),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      '${leave.leaveCategory?.capitalizeFirst} Leave',
+                                      '${leave.leaveCategory?.capitalizeFirst}',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displayMedium
                                           ?.copyWith(fontSize: 12.sp),
                                     ),
+                                    const Spacer(),
                                     Text(
                                       '$appliedDays ${leave.customDates?.length == 1 ? "Day" : "Days"}',
                                       style: Theme.of(context)
@@ -285,6 +286,8 @@ class LeavesTabView extends StatelessWidget {
                                           .displayMedium
                                           ?.copyWith(fontSize: 12.sp),
                                     ),
+                                    if (leave.status == 'approved')
+                                      const Spacer(),
                                     if (leave.status == 'approved')
                                       Text(
                                         'Name',
