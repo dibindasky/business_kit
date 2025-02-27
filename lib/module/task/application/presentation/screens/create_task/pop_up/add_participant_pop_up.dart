@@ -607,35 +607,35 @@ class _AddParticipentBottomSheetState extends State<AddParticipentBottomSheet>
             ],
           ),
         ),
-        Positioned(
-          bottom: 10.h,
-          left: 20.w,
-          right: 20.w,
-          child: Obx(() {
-            if (taskController.userslistNew.isNotEmpty) {
-              return FadeInUp(
-                animate: true,
-                child: EventButton(
-                  text: 'Done',
-                  onTap: () {
-                    taskController.searchController.clear();
-                    GoRouter.of(context).pop();
-                  },
-                  textColr: kwhite,
-                  color: neonNewLinearGradient,
-                  borderRadius: 10,
-                  textStyle: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(fontSize: 13.sp),
-                  width: 300.w,
-                ),
-              );
-            } else {
-              return kempty;
-            }
-          }),
-        ),
+        // Positioned(
+        //   bottom: 10.h,
+        //   left: 20.w,
+        //   right: 20.w,
+        //   child: Obx(() {
+        //     if (taskController.userslistNew.isNotEmpty) {
+        //       return FadeInUp(
+        //         animate: true,
+        //         child: EventButton(
+        //           text: 'Done',
+        //           onTap: () {
+        //             taskController.searchController.clear();
+        //             GoRouter.of(context).pop();
+        //           },
+        //           textColr: kwhite,
+        //           color: neonNewLinearGradient,
+        //           borderRadius: 10,
+        //           textStyle: Theme.of(context)
+        //               .textTheme
+        //               .bodySmall
+        //               ?.copyWith(fontSize: 13.sp),
+        //           width: 300.w,
+        //         ),
+        //       );
+        //     } else {
+        //       return kempty;
+        //     }
+        //   }),
+        // ),
       ],
     );
   }

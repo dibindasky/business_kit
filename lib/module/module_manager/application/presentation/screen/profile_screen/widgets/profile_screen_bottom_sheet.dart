@@ -2,7 +2,6 @@ import 'package:bizkit/module/module_manager/application/controller/profile_cont
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 
 class ProfileBottomSheet extends StatelessWidget {
   const ProfileBottomSheet({
