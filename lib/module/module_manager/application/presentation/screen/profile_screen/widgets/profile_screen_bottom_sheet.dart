@@ -1,5 +1,8 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:convert';
 import 'dart:io';
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:crop_your_image/crop_your_image.dart';
@@ -122,61 +125,76 @@ class _ProfileBottomSheetState extends State<ProfileBottomSheet> {
   }
 
   void _showCropper(BuildContext context, File imageFile) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => Scaffold(
-          appBar: AppBar(
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            title: Text("Crop Your Profile Image",
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 13.sp)),
-            leading: GestureDetector(
-              onTap: () {
-                GoRouter.of(context).pop();
-              },
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: CircleAvatar(
-                  backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                  child: Icon(
-                    Icons.arrow_back_ios_new,
-                    size: 16.sp,
-                    color: Theme.of(context).scaffoldBackgroundColor,
-                  ),
-                ),
+    GoRouter.of(context).pushNamed(Routes.profileImageCropper, extra: {
+      'cropController': _cropController,
+      'imageFile': imageFile,
+    });
+  }
+}
+
+class ProfileImageCropper extends StatelessWidget {
+  const ProfileImageCropper(
+      {super.key,
+      required CropController cropController,
+      required this.imageFile})
+      : _cropController = cropController;
+
+  final CropController _cropController;
+  final File imageFile;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        title: Text("Crop Your Profile Image",
+            style: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(fontSize: 13.sp)),
+        leading: GestureDetector(
+          onTap: () {
+            GoRouter.of(context).pop();
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CircleAvatar(
+              backgroundColor: Theme.of(context).colorScheme.onPrimary,
+              child: Icon(
+                Icons.arrow_back_ios_new,
+                size: 16.sp,
+                color: Theme.of(context).scaffoldBackgroundColor,
               ),
             ),
-          ),
-          body: SizedBox(
-            width: double.infinity,
-            child: Crop(
-              progressIndicator: const CircularProgressIndicator(
-                strokeWidth: 2,
-              ),
-              maskColor: kblack.withOpacity(0.7),
-              image: File(imageFile.path).readAsBytesSync(),
-              controller: _cropController,
-              aspectRatio: 1 / 1,
-              withCircleUi: false,
-              onCropped: (croppedData) {
-                final croppedImage1 = base64Encode(croppedData);
-
-                Get.find<ProfileController>()
-                    .profileImageEdit(context, croppedImage1);
-
-                // Close the cropping screen
-                GoRouter.of(context).pop();
-                GoRouter.of(context).pop();
-              },
-            ),
-          ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: () => _cropController.crop(),
-            child: const Icon(Icons.check),
           ),
         ),
+      ),
+      body: SizedBox(
+        width: double.infinity,
+        child: Crop(
+          progressIndicator: const CircularProgressIndicator(
+            strokeWidth: 2,
+          ),
+          maskColor: kblack.withOpacity(0.7),
+          image: File(imageFile.path).readAsBytesSync(),
+          controller: _cropController,
+          aspectRatio: 1 / 1,
+          withCircleUi: false,
+          onCropped: (croppedData) {
+            final croppedImage1 = base64Encode(croppedData);
+
+            Get.find<ProfileController>()
+                .profileImageEdit(context, croppedImage1);
+
+            // Close the cropping screen
+            GoRouter.of(context).pop();
+            GoRouter.of(context).pop();
+          },
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _cropController.crop(),
+        child: const Icon(Icons.check),
       ),
     );
   }

@@ -113,6 +113,7 @@ import 'package:bizkit/module/task/application/presentation/screens/task_detail/
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/module_manager/application/presentation/screen/profile_screen/widgets/profile_screen_bottom_sheet.dart';
 import '../../module/task/domain/model/task/get_task_responce/attachment.dart';
 
 class GoRouterConfig {
@@ -161,6 +162,26 @@ class GoRouterConfig {
             key: state.pageKey,
             child: VarificationScreen(
               islogin: data,
+            ));
+      },
+    ),
+
+    GoRoute(
+      name: Routes.profileImageCropper,
+      path: Routes.profileImageCropper,
+      // builder: (context, state) {
+      //   final data = state.extra as bool;
+      //   return VarificationScreen(
+      //     islogin: data,
+      //   );
+      // },
+      pageBuilder: (context, state) {
+        final data = state.extra as Map<String, dynamic>;
+        return FadeTransitionPage(
+            key: state.pageKey,
+            child: ProfileImageCropper(
+              cropController: data['cropController'],
+              imageFile: data['imageFile'],
             ));
       },
     ),
