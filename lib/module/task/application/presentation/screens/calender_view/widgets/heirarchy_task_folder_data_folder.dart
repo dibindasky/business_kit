@@ -16,6 +16,7 @@ import 'package:bizkit/module/task/domain/model/folders/get_task_inside_a_folder
 import 'package:bizkit/module/task/domain/model/folders/inner_folder/filter_inner_folder_modle/filter_inner_folder_modle.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
+import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -36,10 +37,14 @@ class HeirarchyTaskFolderDataRow extends StatelessWidget {
         // heirarchy list
         if (controller.taskTabChangeIndex.value == 0) {
           if (hierarchyController.empolyeesListLoading.value) {
-            return const Expanded(
-              child: Center(
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
+            return Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                child: ShimmerLoader(
+                  itemCount: 7,
+                  height: 70.h,
+                  width: double.infinity,
+                  seprator: kHeight5,
                 ),
               ),
             );

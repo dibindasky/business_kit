@@ -9,7 +9,6 @@ import 'package:bizkit/module/task/application/controller/home_controller/home_c
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/calender_view/folder/folder.dart';
 import 'package:bizkit/module/task/application/presentation/screens/calender_view/widgets/calender_view_appbar.dart';
-import 'package:bizkit/module/task/application/presentation/widgets/circle_avatar.dart';
 import 'package:bizkit/module/task/application/presentation/widgets/task_container.dart';
 import 'package:bizkit/module/task/application/presentation/widgets/task_textfrom_fireld.dart';
 import 'package:bizkit/module/task/domain/model/dashboard/progres_bar_success_responce/counts.dart';
@@ -26,7 +25,6 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
-import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
@@ -66,7 +64,7 @@ class HierarchyListtile extends StatelessWidget {
       onTap: () {
         hierarchyController.filterTasksByType(
             targetUserId: employee.userId ?? '');
-        homeController.changeSelectedTaskCategory('All');
+        homeController.changeSelectedTaskCategory('Active Tasks');
         hierarchyController.changeFilterTaskType('all');
         hierarchyController.filterTasksByType(
             targetUserId: employee.userId ?? '');
@@ -83,24 +81,30 @@ class HierarchyListtile extends StatelessWidget {
             padding: const EdgeInsets.all(5.0),
             child: ListTile(
               leading: CircleAvatar(
-                backgroundColor: kblack,
-                child: employee.profilePicture != null
-                    ? NetworkImageWithLoader(
-                        employee.profilePicture ?? '',
-                        radius: 50,
-                        errorWidget: Image.asset(userProfileDummy),
-                      )
-                    : Image.asset(userProfileDummy),
-              ),
+                  backgroundColor: kblack,
+                  child: NetworkImageWithLoader(
+                    employee.profilePicture ?? '',
+                    radius: 50,
+                    errorWidget: Text(
+                      employee.name?.substring(0, 2).toUpperCase() ?? '',
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(color: kwhite, fontSize: 15.sp),
+                    ),
+                  )),
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    employee.name ?? 'employee name',
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(fontSize: 13),
+                  Expanded(
+                    child: Text(
+                      employee.name ?? 'employee name',
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(fontSize: 13),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   adjustWidth(55),
                   Text(
