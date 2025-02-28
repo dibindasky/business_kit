@@ -19,7 +19,7 @@ class BizCardUsers {
   String? bizcardId;
   @JsonKey(name: 'connection_exist')
   bool? connectionExist;
-
+  @JsonKey(name: 'conection_id')
   String? connectionRequestId;
   bool? checkLoading;
 

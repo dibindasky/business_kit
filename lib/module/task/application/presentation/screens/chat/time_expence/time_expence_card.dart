@@ -10,6 +10,7 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class TimeAndExpenseCard extends StatelessWidget {
   const TimeAndExpenseCard({super.key, required this.message});
@@ -116,12 +117,20 @@ class TimeAndExpenseCard extends StatelessWidget {
                                               ),
                                             ),
                                             Text(
-                                              "₹ ${(message.timeExpenseData?.expense) ?? 0}",
+                                              // "₹ ${(message.timeExpenseData?.expense) ?? 0}",
                                               style: textThinStyle1.copyWith(
                                                   fontSize: 12.sp,
                                                   color: sender
                                                       ? Colors.white
                                                       : kblack),
+                                              NumberFormat.currency(
+                                                      locale: "en_IN",
+                                                      symbol: "₹",
+                                                      decimalDigits: 0)
+                                                  .format(int.parse((message
+                                                          .timeExpenseData
+                                                          ?.expense) ??
+                                                      "0")),
                                             ),
                                           ],
                                         ),

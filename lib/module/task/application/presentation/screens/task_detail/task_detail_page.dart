@@ -219,7 +219,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
                     padding: const EdgeInsets.symmetric(horizontal: 5),
                     isLabelVisible: count != 0 && mention != 0,
                     label: (count != 0 && mention != 0)
-                        ? Text(mention!=0?"$mention@": count.toString())
+                        ? Text(mention != 0 ? "$mention@" : count.toString())
                         : kempty,
                     child: FloatingActionButton(
                       backgroundColor: kblack,
