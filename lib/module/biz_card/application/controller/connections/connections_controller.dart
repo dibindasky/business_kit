@@ -360,12 +360,7 @@ class ConnectionsController extends GetxController {
             searchBizkitUsersLoading.value = false;
           },
           (success) {
-            final filteredUsers = (success.data ?? [])
-                .where((user) => user.connectionExist != true)
-                .toList();
-
-            bizkitUsers.assignAll(filteredUsers);
-
+            bizkitUsers.assignAll(success.data ?? []);
             searchBizkitUsersLoading.value = false;
           },
         );
@@ -395,12 +390,7 @@ class ConnectionsController extends GetxController {
             usersLoadMore.value = false;
           },
           (success) {
-            final filteredUsers = (success.data ?? [])
-                .where((user) => user.connectionExist != true)
-                .toList();
-
-            bizkitUsers.addAll(filteredUsers);
-
+            bizkitUsers.addAll(success.data ?? []);
             usersLoadMore.value = false;
           },
         );

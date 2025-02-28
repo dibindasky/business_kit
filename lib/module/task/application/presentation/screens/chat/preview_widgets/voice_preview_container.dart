@@ -77,25 +77,27 @@ class VoicePreviewChat extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: List.generate(
                                 25,
-                                (index) => AnimatedGrowShrinkContainer(
-                                  animate: true,
-                                  begin: index % 3 == 0
-                                      ? 0
-                                      : index % 3 == 1
-                                          ? 0.3
-                                          : 1,
-                                  end: index % 3 == 0
-                                      ? 1
-                                      : index % 3 == 1
-                                          ? 0.5
-                                          : 0,
-                                  milliseconds: 300,
-                                  child: Container(
-                                    margin:
-                                        EdgeInsets.symmetric(horizontal: 2.h),
-                                    width: 2.h,
-                                    height: 30.h,
-                                    color: kneon,
+                                (index) => Expanded(
+                                  child: AnimatedGrowShrinkContainer(
+                                    animate: true,
+                                    begin: index % 3 == 0
+                                        ? 0
+                                        : index % 3 == 1
+                                            ? 0.3
+                                            : 1,
+                                    end: index % 3 == 0
+                                        ? 1
+                                        : index % 3 == 1
+                                            ? 0.5
+                                            : 0,
+                                    milliseconds: 300,
+                                    child: Container(
+                                      margin:
+                                          EdgeInsets.symmetric(horizontal: 2.h),
+                                      width: 2.h,
+                                      height: 30.h,
+                                      color: kneon,
+                                    ),
                                   ),
                                 ),
                               ),
