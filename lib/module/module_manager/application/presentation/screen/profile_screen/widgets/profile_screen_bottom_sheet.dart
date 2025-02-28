@@ -1,81 +1,71 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
+import 'package:bizkit/utils/constants/colors.dart';
+import 'package:crop_your_image/crop_your_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
-class ProfileBottomSheet extends StatelessWidget {
-  const ProfileBottomSheet({
-    Key? key,
-  }) : super(key: key);
+class ProfileBottomSheet extends StatefulWidget {
+  const ProfileBottomSheet({Key? key}) : super(key: key);
+
+  @override
+  _ProfileBottomSheetState createState() => _ProfileBottomSheetState();
+}
+
+class _ProfileBottomSheetState extends State<ProfileBottomSheet> {
+  final CropController _cropController = CropController();
 
   @override
   Widget build(BuildContext context) {
     final ProfileController controller = Get.find<ProfileController>();
-    return SizedBox(
-      height: 150,
 
-      // decoration: const BoxDecoration(
-      //   color: Colors.white,
-      //   borderRadius: BorderRadius.only(
-      //     topLeft: Radius.circular(20),
-      //     topRight: Radius.circular(20),
-      //   ),
-      // ),
+    return SizedBox(
+      height: 120,
       child: Column(
         children: [
-          // Container(
-          //   height: 4,
-          //   width: 50,
-          //   margin: const EdgeInsets.only(bottom: 20),
-          //   decoration: BoxDecoration(
-          //     color: Colors.grey[300],
-          //     borderRadius: BorderRadius.circular(2),
-          //   ),
-          // ),
-          const Text(
-            'Profile photo',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          // const SizedBox(height: 0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              // Camera Option
               _buildOption(
-                  context: context,
-                  icon: Icons.camera_alt,
-                  label: 'Camera',
-                  color: Colors.blue,
-                  onTap: () {
-                    controller.profileIamgePicking(context, true);
-                    GoRouter.of(context).pop();
-                  }),
-              // Gallery Option
+                context: context,
+                icon: Icons.camera_alt,
+                label: 'Camera',
+                color: kneon,
+                onTap: () async {
+                  final pickedImage =
+                      await pickImage(source: ImageSource.camera);
+                  if (pickedImage != null) {
+                    _showCropper(context, pickedImage);
+                  }
+                },
+              ),
               _buildOption(
-                  context: context,
-                  icon: Icons.photo_library,
-                  label: 'Gallery',
-                  color: Colors.green,
-                  onTap: () {
-                    controller.profileIamgePicking(context, false);
-                    GoRouter.of(context).pop();
-                  }),
+                context: context,
+                icon: Icons.photo_library,
+                label: 'Gallery',
+                color: kneon,
+                onTap: () async {
+                  final pickedImage =
+                      await pickImage(source: ImageSource.gallery);
+                  if (pickedImage != null) {
+                    _showCropper(context, pickedImage);
+                  }
+                },
+              ),
               controller.image.value.isEmpty
-                  ? SizedBox()
-                  :
-                  // Delete Option
-                  _buildOption(
+                  ? const SizedBox()
+                  : _buildOption(
                       context: context,
                       icon: Icons.delete,
                       label: 'Remove',
-                      color: Colors.red,
+                      color: kred,
                       onTap: () {
                         controller.profileImageDelete();
-                        Navigator.pop(context);
+                        GoRouter.of(context).pop();
                       },
                     ),
             ],
@@ -112,12 +102,81 @@ class ProfileBottomSheet extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             label,
-            style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 12,
-            ),
+            style: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(color: kGreyNormal),
           ),
         ],
+      ),
+    );
+  }
+
+  Future<File?> pickImage({ImageSource source = ImageSource.gallery}) async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? pickedFile = await picker.pickImage(source: source);
+    if (pickedFile != null) {
+      return File(pickedFile.path);
+    }
+    return null;
+  }
+
+  void _showCropper(BuildContext context, File imageFile) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => Scaffold(
+          appBar: AppBar(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            title: Text("Crop Your Profile Image",
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(fontSize: 13.sp)),
+            leading: GestureDetector(
+              onTap: () {
+                GoRouter.of(context).pop();
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: CircleAvatar(
+                  backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                  child: Icon(
+                    Icons.arrow_back_ios_new,
+                    size: 16.sp,
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          body: SizedBox(
+            width: double.infinity,
+            child: Crop(
+              progressIndicator: const CircularProgressIndicator(
+                strokeWidth: 2,
+              ),
+              maskColor: kblack.withOpacity(0.7),
+              image: File(imageFile.path).readAsBytesSync(),
+              controller: _cropController,
+              aspectRatio: 1 / 1,
+              withCircleUi: false,
+              onCropped: (croppedData) {
+                final croppedImage1 = base64Encode(croppedData);
+
+                Get.find<ProfileController>()
+                    .profileImageEdit(context, croppedImage1);
+
+                // Close the cropping screen
+                GoRouter.of(context).pop();
+                GoRouter.of(context).pop();
+              },
+            ),
+          ),
+          floatingActionButton: FloatingActionButton(
+            onPressed: () => _cropController.crop(),
+            child: const Icon(Icons.check),
+          ),
+        ),
       ),
     );
   }

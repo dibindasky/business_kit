@@ -52,7 +52,7 @@ class _ProfileImagePreviewState extends State<ProfileImagePreview> {
                       },
                       icon: const Icon(
                         Icons.camera_alt_rounded,
-                        color: neonShade,
+                        color: kneon,
                       )))
               : const SizedBox()
         ],
