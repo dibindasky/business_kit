@@ -115,7 +115,8 @@ class DateContainer extends StatelessWidget {
                         border: Border.all(
                             color: borderColor != null
                                 ? borderColor!
-                                : kGreyNormal)),
+                                : kGreyNormal,
+                            width: 1)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [

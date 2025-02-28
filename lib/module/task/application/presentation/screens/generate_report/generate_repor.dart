@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/task/application/controller/generate_report/generate_report.dart';
 import 'package:bizkit/module/task/application/controller/home_controller/home_controller.dart';
@@ -130,12 +131,13 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
         taskGenerateReportController.reportTaskTypeError.value ||
         taskGenerateReportController.reportCategoryError.value) {
       log('message');
-      showCustomToast(
-          message: 'Please Complete the fields', backgroundColor: kred);
+      // showCustomToast(
+      //     message: 'Please Complete the fields', backgroundColor: kred);
       // Get.snackbar('Failed', 'Please select any of the Fields');
       return;
     } else {
       log('getreport print');
+      controller.selectedTaskIds.clear();
       controller.getReport(
         getReportModel: GetReportModel(
             fromDate: taskGenerateReportController.fromDate.value,
@@ -167,7 +169,7 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                 'Get report for your tasks',
                 style: Theme.of(context).textTheme.displayMedium?.copyWith(
                       fontSize: 18,
-                      color: kneonDark,
+                      color: kneon,
                     ),
               ),
               adjustHieght(8.h),
@@ -239,14 +241,40 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                         ? 'true'
                         : null,
                   )),
-              Obx(() => DateContainer(
-                    borderColor:
-                        taskGenerateReportController.reportDateError.value
-                            ? kDarkRed
-                            : knill,
-                    isFromDate: false,
-                    title: 'Select date range',
-                  )),
+              Obx(() {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Obx(() => DateContainer(
+                          borderColor:
+                              taskGenerateReportController.reportDateError.value
+                                  ? kDarkRed
+                                  : knill,
+                          isFromDate: false,
+                          title: 'Select date range',
+                        )),
+                    SizedBox(height: 5.h),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      transitionBuilder: (child, animation) => FadeInDown(
+                        from: 10,
+                        duration: const Duration(milliseconds: 300),
+                        child: child,
+                      ),
+                      child: taskGenerateReportController.reportDateError.value
+                          ? Text(
+                              'Select the date range you want to get the report',
+                              key: const ValueKey('date_error_message'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleSmall
+                                  ?.copyWith(color: kDarkRed, fontSize: 10),
+                            )
+                          : const SizedBox(),
+                    )
+                  ],
+                );
+              }),
               // GenerateReportDropDownButton(),
               adjustHieght(20.h),
               Center(
@@ -258,6 +286,10 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                       : 'Get Report',
                   onTap: _getReport,
                   textColr: kwhite,
+                  textStyle: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(fontSize: 13.sp),
                 ),
               ),
               adjustHieght(10.h),
@@ -273,30 +305,39 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title,
-            style: Theme.of(context)
-                .textTheme
-                .displaySmall
-                ?.copyWith(fontSize: 12)),
-        SizedBox(
-          height: 5.h,
+        Text(
+          title,
+          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                fontSize: 12,
+              ),
         ),
+        SizedBox(height: 5.h),
         FittedBox(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: checkboxes,
           ),
         ),
-        error != null
-            ? Text('Select any checkbox',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall
-                    ?.copyWith(color: kDarkRed, fontSize: 10))
-            : const SizedBox(),
-        SizedBox(
-          height: 10.h,
-        )
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          transitionBuilder: (child, animation) => FadeInDown(
+            from: 10, // Controls how far it drops in
+            duration: const Duration(milliseconds: 300),
+            child: child,
+          ),
+          child: error != null
+              ? Text(
+                  'Select any checkbox',
+                  key: const ValueKey(
+                      'error_message'), // Ensures smooth animation
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleSmall
+                      ?.copyWith(color: kDarkRed, fontSize: 10),
+                )
+              : const SizedBox(),
+        ),
+        SizedBox(height: 10.h),
       ],
     );
   }
@@ -309,15 +350,15 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
         SizedBox(
           height: 25,
           child: Checkbox(
-            side: const BorderSide(color: kneonDark),
+            side: const BorderSide(color: kneon),
             value: selectedOptions.contains(value),
             onChanged: (newValue) {
               if (newValue != null) {
                 onChanged(value);
               }
             },
-            checkColor: kneonDark,
-            activeColor: kwhite,
+            checkColor: kwhite,
+            activeColor: kneon,
           ),
         ),
         Text(label, style: Theme.of(context).textTheme.displaySmall),

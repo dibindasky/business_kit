@@ -3,10 +3,10 @@ import 'package:bizkit/module/task/domain/model/dashboard/genearate_report_model
 
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
-import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -58,7 +58,7 @@ class ReportsView extends StatelessWidget {
                     if (controller.loadingForGetReports.value) {
                       return const Center(
                         child: CircularProgressIndicator(
-                          strokeWidth: 3,
+                          strokeWidth: 2,
                         ),
                       );
                     } else if (controller.reportTasks.isEmpty) {
@@ -76,6 +76,9 @@ class ReportsView extends StatelessWidget {
                               elevation: 0,
                               child: ListTile(
                                 leading: Checkbox(
+                                  checkColor: kwhite,
+                                  activeColor: kneon,
+                                  side: const BorderSide(color: kneon),
                                   value: controller.selectedTaskIds.contains(
                                       controller.reportTasks[index].taskId),
                                   onChanged: (bool? value) {
@@ -93,11 +96,15 @@ class ReportsView extends StatelessWidget {
                                     }
                                   },
                                 ),
-                                title: Text(
-                                  controller.reportTasks[index].taskTitle ??
-                                      'title',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
+                                title: Expanded(
+                                  child: Text(
+                                    overflow: TextOverflow.ellipsis,
+                                    controller.reportTasks[index].taskTitle ??
+                                        'title',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
                                 ),
                                 subtitle: Text(
                                   (controller.reportTasks[index].deadLine
@@ -139,7 +146,7 @@ class ReportsView extends StatelessWidget {
                 text: 'Confirm to Generate Report',
                 onTap: () {
                   if (controller.selectedTaskIds.isEmpty) {
-                    showSnackbar(context,
+                    showCustomToast(
                         message: 'Please select any tasks',
                         backgroundColor: kred,
                         textColor: kwhite);
@@ -178,17 +185,31 @@ class ReportsView extends StatelessWidget {
                                                   .displaySmall
                                                   ?.copyWith(
                                                       fontSize: 14,
-                                                      color: kneonDark)),
+                                                      color: kneon)),
                                         ),
                                       ),
-                                      IconButton(
-                                        icon: const Icon(Icons.close,
-                                            color: neonShade),
-                                        onPressed: () {
-                                          Navigator.of(context)
-                                              .pop(); // Close the dialog
+                                      // IconButton(
+                                      //   icon: const Icon(Icons.close,
+                                      //       color: neonShade),
+                                      //   onPressed: () {
+                                      //     Navigator.of(context)
+                                      //         .pop(); // Close the dialog
+                                      //   },
+                                      // ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          GoRouter.of(context).pop();
                                         },
-                                      ),
+                                        child: const CircleAvatar(
+                                          radius: 18,
+                                          backgroundColor: kblack,
+                                          child: Icon(
+                                            Icons.close,
+                                            color: kwhite,
+                                            size: 17,
+                                          ),
+                                        ),
+                                      )
                                     ],
                                   ),
                                   adjustHieght(10.h),
@@ -221,12 +242,12 @@ class ReportsView extends StatelessWidget {
                                         controller.selectedFields,
                                         controller.addField,
                                         context),
-                                    _buildCheckbox(
-                                        'Recurrent Task',
-                                        'recurrent_task',
-                                        controller.selectedFields,
-                                        controller.addField,
-                                        context),
+                                    // _buildCheckbox(
+                                    //     'Recurrent Task',
+                                    //     'recurrent_task',
+                                    //     controller.selectedFields,
+                                    //     controller.addField,
+                                    //     context),
                                     Row(
                                       children: [
                                         _buildCheckbox(
@@ -278,7 +299,7 @@ class ReportsView extends StatelessWidget {
                                           .textTheme
                                           .displaySmall
                                           ?.copyWith(
-                                              fontSize: 14, color: neonShade)),
+                                              fontSize: 14, color: kneon)),
                                   adjustHieght(10.h),
                                   Obx(
                                     () => Row(
@@ -315,7 +336,7 @@ class ReportsView extends StatelessWidget {
                                               controller.selectedReportType
                                                       .value ==
                                                   '') {
-                                            showSnackbar(context,
+                                            showCustomToast(
                                                 message:
                                                     'Please select any of the feilds',
                                                 backgroundColor: kred);
@@ -373,15 +394,15 @@ class ReportsView extends StatelessWidget {
       () => Row(
         children: [
           Checkbox(
-            side: const BorderSide(color: neonShade),
+            side: const BorderSide(color: kneon),
             value: selectedOptions.contains(value),
             onChanged: (newValue) {
               if (newValue != null) {
                 onChanged(value);
               }
             },
-            checkColor: neonShade,
-            activeColor: kblack,
+            checkColor: kwhite,
+            activeColor: kneon,
           ),
           Text(label, style: Theme.of(context).textTheme.displaySmall),
         ],
