@@ -134,6 +134,8 @@ class CreateTaskController extends GetxController {
   /// Task type filter string [  Stores selected task TYPE in string format ]
   RxString taskType = ''.obs;
 
+  RxInt swpieHitVisible = 0.obs;
+
   /// Lists to store participants and user search responses
 // List of users available for participant selection
   var userslistNew = <UserSearchSuccessResponce>[].obs;
