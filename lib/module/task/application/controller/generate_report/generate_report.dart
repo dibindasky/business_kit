@@ -8,8 +8,8 @@ class TaskGenerateReportController extends GetxController {
       <String>['Option 1', 'Option 2', 'Option 3'].obs;
   RxString genareteDropDownData = 'Option 1'.obs;
   PickerDateRange? selectedRange;
-  final TextEditingController fromDate = TextEditingController();
-  final TextEditingController toDate = TextEditingController();
+  RxString fromDate = "".obs;
+  RxString toDate = "".obs;
 
   RxBool reportPriorityError = false.obs;
   RxBool reportTaskTypeError = false.obs;
@@ -30,13 +30,13 @@ class TaskGenerateReportController extends GetxController {
   }
 
   void changeFromDate(String selecteDate) {
-    fromDate.text = selecteDate;
+    fromDate.value = selecteDate;
     // log('FromDate => ${fromDate.text}');
     update();
   }
 
   void changeToDate(String selecteDate) {
-    toDate.text = selecteDate;
+    toDate.value = selecteDate;
     // log('ToDate => ${toDate.text}');
     update();
   }

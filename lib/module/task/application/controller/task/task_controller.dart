@@ -407,6 +407,8 @@ class CreateTaskController extends GetxController {
 
   bool channelConnected = false;
 
+  RxBool isSwipeHintVisible = true.obs;
+
   /// participants list of task
   RxList<AssignedToDetail> participants = <AssignedToDetail>[].obs;
 
@@ -414,13 +416,13 @@ class CreateTaskController extends GetxController {
   RxList<AssignedToDetail> participantsNotAccepetYet = <AssignedToDetail>[].obs;
 
   void connectChannel({required String taskId}) async {
-    print("channel connect ->>>2");
+    // print("channel connect ->>>2");
     try {
       if (channelConnected && taskId == singleTask.value.id) return;
       if (channelConnected) {
         disConnectChannel();
       }
-      print("channel connect ->>>");
+      // print("channel connect ->>>");
       final token = await SecureStorage.getToken();
       final accessToken = token.accessToken ?? '';
       webSocketService = WebSocketService(
@@ -431,7 +433,7 @@ class CreateTaskController extends GetxController {
           channelConnected = true;
           final decodedData =
               jsonDecode(data as String) as Map<String, dynamic>;
-          print("task detail page --> ${decodedData}");
+          // print("task detail page --> ${decodedData}");
           switch (decodedData['message_type']) {
             case 'task_update':
               bool? isOwned = singleTask.value.isOwned;

@@ -122,7 +122,7 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
     if (formattedPriorityType.isEmpty) {
       taskGenerateReportController.reportPriorityError.value = true;
     }
-    if (taskGenerateReportController.toDate.value.text.isEmpty) {
+    if (taskGenerateReportController.toDate.value.isEmpty) {
       taskGenerateReportController.reportDateError.value = true;
     }
     if (taskGenerateReportController.reportDateError.value ||
@@ -138,16 +138,16 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
       log('getreport print');
       controller.getReport(
         getReportModel: GetReportModel(
-            fromDate: taskGenerateReportController.fromDate.text,
-            toDate: taskGenerateReportController.toDate.text,
+            fromDate: taskGenerateReportController.fromDate.value,
+            toDate: taskGenerateReportController.toDate.value,
             priorityLevel: formattedPriorityType,
             taskMentionedType: formattedTaskTypes,
             taskType: formattedOptionCategory,
             searchTerm: searchController.text),
       );
-      taskGenerateReportController.fromDate.clear();
-      taskGenerateReportController.toDate.clear();
-      Navigator.of(context).pop();
+      taskGenerateReportController.fromDate.value = '';
+      taskGenerateReportController.toDate.value = '';
+      GoRouter.of(context).pop(context);
       GoRouter.of(context).pushNamed(Routes.reportsview);
     }
   }
