@@ -8,6 +8,7 @@ import 'package:bizkit/utils/bottom_sheets/date_bottom_sheet.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
@@ -78,52 +79,23 @@ class _BizcardReminderCreateUpdateScreenState
     final reminderController = Get.find<ReminderController>();
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            PopupBackButton(
-              title: 'Reminders',
-              onTap: () {
-                reminderController.meetingLabelController.clear();
-                reminderController.venueController.clear();
-                reminderController.occasionController.clear();
-                reminderController.messageController.clear();
-                GoRouter.of(context).pop(context);
-              },
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 20, right: 20, top: 5),
-              child: SingleChildScrollView(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              PopupBackButton(
+                title: 'Reminders',
+                onTap: () {
+                  reminderController.meetingLabelController.clear();
+                  reminderController.venueController.clear();
+                  reminderController.occasionController.clear();
+                  reminderController.messageController.clear();
+                  GoRouter.of(context).pop(context);
+                },
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20, top: 5),
                 child: Column(
                   children: [
-                    ///this is old widget for the backbutton now using custom created widget.
-                    // Row(
-                    //   children: [
-                    //     GestureDetector(
-                    //       onTap: () {
-                    //         reminderController.meetingLabelController.clear();
-                    //         reminderController.venueController.clear();
-                    //         reminderController.occasionController.clear();
-                    //         reminderController.messageController.clear();
-                    //         GoRouter.of(context).pop(context);
-                    //       },
-                    //       child: CircleAvatar(
-                    //         backgroundColor:
-                    //             Theme.of(context).colorScheme.onPrimary,
-                    //         child: Icon(
-                    //           Icons.arrow_back_ios_new,
-                    //           size: 18.sp,
-                    //           color: Theme.of(context).colorScheme.onTertiary,
-                    //         ),
-                    //       ),
-                    //     ),
-                    //     adjustWidth(20.w),
-                    //     Text(
-                    //       'Reminders',
-                    //       style: Theme.of(context).textTheme.displayMedium,
-                    //     )
-                    //   ],
-                    // ),
-                    // adjustHieght(20.h),
                     Form(
                       key: reminderKey,
                       child: Column(
@@ -133,7 +105,7 @@ class _BizcardReminderCreateUpdateScreenState
                             suffixIcon: const Icon(
                               Icons.edit_outlined,
                             ),
-
+                            hintText: 'Meeting label',
                             labelText: 'Write Meeting Label',
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
@@ -144,6 +116,7 @@ class _BizcardReminderCreateUpdateScreenState
                             //controller: context.read<ReminderBloc>().labelController,
                             inputType: TextInputType.text,
                           ),
+                          kHeight5,
                           CustomTextFormField(
                               validate: Validate.notNull,
                               suffixIcon: const Icon(
@@ -155,14 +128,17 @@ class _BizcardReminderCreateUpdateScreenState
                               controller: reminderController.venueController,
                               textCapitalization: TextCapitalization.sentences,
                               maxlegth: 100,
+                              hintText: 'Venue',
                               //controller: context.read<ReminderBloc>().venueController,
                               inputType: TextInputType.text),
+                               kHeight5,
                           CustomTextFormField(
                             validate: Validate.notNull,
                             suffixIcon: const Icon(
                               Icons.edit_outlined,
                             ),
                             labelText: 'Occasion',
+                            hintText: 'Occasion',
                             onTapOutside: () =>
                                 FocusScope.of(context).unfocus(),
                             controller: reminderController.occasionController,
@@ -186,9 +162,9 @@ class _BizcardReminderCreateUpdateScreenState
                                 Text(
                                   'Message',
                                   style:
-                                      Theme.of(context).textTheme.displaySmall,
+                                      Theme.of(context).textTheme.displayMedium,
                                 ),
-                                kHeight5,
+                                kHeight10,
                                 CustomTextFormField(
                                   onTapOutside: () =>
                                       FocusScope.of(context).unfocus(),
@@ -198,6 +174,7 @@ class _BizcardReminderCreateUpdateScreenState
                                   //     context.read<ReminderBloc>().messageController,
                                   validate: Validate.notNull,
                                   labelText: 'write here',
+                                  hintText: 'Message',
                                   textCapitalization:
                                       TextCapitalization.sentences,
                                   maxLines: 3,
@@ -206,7 +183,7 @@ class _BizcardReminderCreateUpdateScreenState
                               ],
                             ),
                           ),
-                          kHeight10,
+                          kHeight5,
                           GestureDetector(
                             onTap: () {
                               showModalBottomSheet(
@@ -223,34 +200,31 @@ class _BizcardReminderCreateUpdateScreenState
                                 },
                               );
                             },
-                            child: Card(
-                              elevation: 0,
-                              child: Container(
-                                padding: const EdgeInsets.all(15),
-                                decoration: BoxDecoration(
-                                  border: date == '' && showError
-                                      ? Border.all(color: kred)
-                                      : Border.all(color: kGreyNormal),
-                                  borderRadius: const BorderRadius.all(
-                                    Radius.circular(7),
+                            child: Container(
+                              padding: const EdgeInsets.all(15),
+                              decoration: BoxDecoration(
+                                border: date == '' && showError
+                                    ? Border.all(color: kred)
+                                    : Border.all(color: kgrey),
+                                borderRadius: const BorderRadius.all(
+                                  Radius.circular(15),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    date == '' ? 'Select the Date' : date,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
                                   ),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      date == '' ? 'Select the Date' : date,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                    ),
-                                    const Icon(
-                                      Icons.calendar_month_outlined,
-                                      color: neonShade,
-                                    )
-                                  ],
-                                ),
+                                  const Icon(
+                                    Icons.calendar_month_outlined,
+                                    color: neonShade,
+                                  )
+                                ],
                               ),
                             ),
                           ),
@@ -272,42 +246,39 @@ class _BizcardReminderCreateUpdateScreenState
                                 });
                               }
                             },
-                            child: Card(
-                              elevation: 0,
-                              child: Container(
-                                padding: const EdgeInsets.all(15),
-                                decoration: BoxDecoration(
-                                  border: time == '' && showError
-                                      ? Border.all(color: kred)
-                                      : Border.all(color: kGreyNormal),
-                                  borderRadius: const BorderRadius.all(
-                                    Radius.circular(7),
+                            child: Container(
+                              padding: const EdgeInsets.all(15),
+                              decoration: BoxDecoration(
+                                border: time == '' && showError
+                                    ? Border.all(color: kred)
+                                    : Border.all(color: kgrey),
+                                borderRadius: const BorderRadius.all(
+                                  Radius.circular(15),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    time == '' ? 'Choose Time' : time,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
                                   ),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      time == '' ? 'Choose Time' : time,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                    ),
-                                    const Icon(Icons.alarm_add_sharp,
-                                        color: neonShade)
-                                  ],
-                                ),
+                                  const Icon(Icons.alarm_add_sharp,
+                                      color: neonShade)
+                                ],
                               ),
                             ),
                           ),
                           kHeight20,
                           Obx(() {
-                            if (reminderController
-                                .createReminderLoading.value) {
-                              return const Center(
-                                  child: CircularProgressIndicator());
-                            }
+                            // if (reminderController
+                            //     .createReminderLoading.value) {
+                            //   return const Center(
+                            //       child: CircularProgressIndicator());
+                            // }
                             return Row(
                               children: [
                                 Expanded(
@@ -335,6 +306,14 @@ class _BizcardReminderCreateUpdateScreenState
                                     ),
                                   ),
                                 ),
+                                kWidth10,
+                               reminderController
+                                .createReminderLoading.value ?
+                               const Expanded(
+                                 child: Center(
+                                    child: SizedBox(height: 30, child: LoadingAnimation( ))),
+                               ):
+                            
                                 Expanded(
                                   child: InkWell(
                                     onTap: () {
@@ -431,6 +410,7 @@ class _BizcardReminderCreateUpdateScreenState
                                       child: Container(
                                         height: kwidth * 0.1,
                                         decoration: BoxDecoration(
+                                          color: kneon,
                                           border: Border.all(color: neonShade),
                                           borderRadius: const BorderRadius.all(
                                             Radius.circular(8),
@@ -445,7 +425,7 @@ class _BizcardReminderCreateUpdateScreenState
                                                 : 'Update and notify',
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .displaySmall,
+                                                .displaySmall?.copyWith(color: kwhite),
                                           )),
                                         ),
                                       ),
@@ -462,8 +442,8 @@ class _BizcardReminderCreateUpdateScreenState
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
