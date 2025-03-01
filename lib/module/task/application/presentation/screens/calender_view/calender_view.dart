@@ -25,6 +25,13 @@ class ScreenTaskCalenderView extends StatelessWidget {
     final taskCalenderViewController = Get.find<TaskCalenderViewController>();
     final calendercontroller = Get.find<TaskCalenderViewController>();
     final taskController = Get.find<CreateTaskController>();
+    WidgetsBinding.instance.addPostFrameCallback(
+      (timeStamp) {
+        taskController.deadlineDate.value =
+            DateTimeFormater.dateTimeFormat(DateTime.now());
+        taskController.taskFilterByDeadline();
+      },
+    );
     return Scaffold(
       body: SafeArea(
         child: Obx(
