@@ -2767,6 +2767,27 @@ class CreateTaskController extends GetxController {
     });
   }
 
+  /// Saves the swipe count to local storage.
+  Future<void> saveSwipeCountToLocal() async {
+    final int currentCount =
+        await LocalStoragePreferenceTask.isSwipeHintVisible();
+
+    if (currentCount < 2) {
+      await LocalStoragePreferenceTask.setSwipeHintVisible(currentCount + 1);
+    }
+
+    if (currentCount + 1 >= 2) {
+      isSwipeHintVisible.value = false;
+    }
+  }
+
+  /// Retrieves the swipe count from local storage and updates visibility.
+  Future<void> getSwipeCountFromLocal() async {
+    final int savedCount =
+        await LocalStoragePreferenceTask.isSwipeHintVisible();
+    isSwipeHintVisible.value = savedCount < 2;
+  }
+
   /// clear all
   void clearAllDatas() async {
     tasksSearch.clear();
