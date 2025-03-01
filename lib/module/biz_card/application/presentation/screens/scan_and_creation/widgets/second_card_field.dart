@@ -330,7 +330,7 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                               return Padding(
                                                 padding:
                                                     const EdgeInsets.symmetric(
-                                                        horizontal: 15,
+                                                        horizontal: 5,
                                                         vertical: 15),
                                                 child: AspectRatio(
                                                   aspectRatio: 1.8 / 1,
@@ -366,8 +366,7 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                                                       .circular(
                                                                           15),
                                                               child: ColoredBox(
-                                                                color:
-                                                                    neonShade,
+                                                                color: kneon,
                                                                 child:
                                                                     IconButton(
                                                                   onPressed:
@@ -432,8 +431,9 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                         },
                                         child: const CircleAvatar(
                                           radius: 30,
-                                          child:
-                                              Icon(Icons.add_a_photo_outlined),
+                                          child: Icon(
+                                            Icons.add_a_photo_outlined,
+                                          ),
                                         ),
                                       )),
                                 )
