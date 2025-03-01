@@ -40,7 +40,7 @@ class CardLastSkipContinueButtons extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
             decoration: BoxDecoration(
-              gradient: neonNewLinearGradient,
+              color: kneon,
               borderRadius: const BorderRadius.all(
                 Radius.circular(5),
               ),

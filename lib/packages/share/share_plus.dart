@@ -60,7 +60,7 @@ class SharePlus {
       await imageFile.writeAsBytes(decodedImage);
 
       // Share both the text and the image
-      await Share.shareFiles([imageFile.path], text: shareText);
+      await Share.shareXFiles([XFile(imageFile.path)], text: shareText);
     } else {
       // Share only the text if there's no image
       await Share.share(shareText);

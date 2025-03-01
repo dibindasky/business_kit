@@ -263,6 +263,7 @@ class _BizcardProductCreateUpdateScreenState
                     ),
                     adjustHieght(khieght * .02),
                     CustomTextFormField(
+                      validate: Validate.notNull,
                       labelText: 'Name',
                       controller: businessController.businessProductName,
                       inputType: TextInputType.name,
@@ -280,6 +281,7 @@ class _BizcardProductCreateUpdateScreenState
                     ),
                     kHeight10,
                     CustomTextFormField(
+                      validate: Validate.notNull,
                       labelText: 'Description',
                       maxLines: 5,
                       controller: businessController.businessProductDescription,
@@ -321,29 +323,12 @@ class _BizcardProductCreateUpdateScreenState
                                   ? 'Add Product'
                                   : 'Update',
                               onTap: () {
-                                if (formKey.currentState!.validate()) {
-                                  if (businessController
-                                          .productImages.isEmpty ||
-                                      businessController
-                                          .businessProductName.text.isEmpty ||
-                                      businessController
-                                          .businessProductDescription
-                                          .text
-                                          .isEmpty) {
-                                    showSnackbar(context,
-                                        message: businessController
-                                                .productImages.isEmpty
-                                            ? 'Add atleast one Product Image'
-                                            : businessController
-                                                    .businessProductName
-                                                    .text
-                                                    .isEmpty
-                                                ? 'Add Product Title'
-                                                : 'Add Product Description',
-                                        textColor: kwhite,
-                                        backgroundColor: kred);
-                                    return;
-                                  }
+                                if(businessController
+                                          .productImages.isEmpty){
+                                            showSnackbar(context,
+                                        message: 'Add atleast one Product Image'); 
+                                          }
+                                if (formKey.currentState!.validate()) {                               
                                   if (widget.product?.id == null) {
                                     businessController.productAdding(context);
                                   } else {
