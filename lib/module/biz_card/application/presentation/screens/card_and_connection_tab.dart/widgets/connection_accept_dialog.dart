@@ -52,15 +52,19 @@ void showConnectionAcceptDialog(
                                 style: Theme.of(mainDialogContext)
                                     .textTheme
                                     .displaySmall
-                                    ?.copyWith(fontSize: 14)),
-                            IconButton(
-                              onPressed: () {
-                                Navigator.of(mainDialogContext).pop();
+                                    ?.copyWith(fontSize: 14.sp)),
+                            GestureDetector(
+                              onTap: () {
+                                GoRouter.of(context).pop();
                               },
-                              icon: const Icon(
-                                Icons.close,
-                                color: kneon,
-                                size: 25,
+                              child: const CircleAvatar(
+                                radius: 16,
+                                backgroundColor: kblack,
+                                child: Icon(
+                                  Icons.close,
+                                  color: kwhite,
+                                  size: 17,
+                                ),
                               ),
                             )
                           ],
@@ -167,7 +171,7 @@ void showConnectionAcceptDialog(
                                   Container(
                                     width: kwidth,
                                     decoration: BoxDecoration(
-                                        border: Border.all(color: kneon),
+                                        border: Border.all(color: kGreyNormal),
                                         borderRadius: kBorderRadius15),
                                     child: Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -400,27 +404,27 @@ void showConnectionAcceptDialog(
                     decoration: const BoxDecoration(color: kwhite),
                     child: Row(
                       children: [
-                        Expanded(
-                          child: InkWell(
-                            onTap: () =>
-                                Navigator.pop(mainDialogContext, false),
-                            child: Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(5)),
-                                border: Border.all(color: kneon),
-                              ),
-                              child: Center(
-                                child: Text('Cancel',
-                                    style: Theme.of(mainDialogContext)
-                                        .textTheme
-                                        .displaySmall),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 20),
+                        // Expanded(
+                        //   child: InkWell(
+                        //     onTap: () =>
+                        //         Navigator.pop(mainDialogContext, false),
+                        //     child: Container(
+                        //       padding: const EdgeInsets.all(10),
+                        //       decoration: BoxDecoration(
+                        //         borderRadius:
+                        //             const BorderRadius.all(Radius.circular(5)),
+                        //         border: Border.all(color: kneon),
+                        //       ),
+                        //       child: Center(
+                        //         child: Text('Cancel',
+                        //             style: Theme.of(mainDialogContext)
+                        //                 .textTheme
+                        //                 .displaySmall),
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
+                        // const SizedBox(width: 20),
                         Expanded(
                           child: InkWell(
                             onTap: () async {

@@ -7,6 +7,7 @@ import 'package:bizkit/module/module_manager/application/controller/internet_con
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:flutter/material.dart';
@@ -185,13 +186,19 @@ class ConnectionsTab extends StatelessWidget {
                             ),
                             trailing: Obx(() => SizedBox(
                                   // color: Colors.amber,
-                                  width: 40,
+                                  width: 50,
                                   child: connectionsController
                                           .unFollowLoadingList
                                           .contains(connectionsController
                                               .connectionsSearchList[index]
                                               .toUser)
-                                      ? CircularProgressIndicator()
+                                      ? const Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 10),
+                                          child: LoadingAnimation(
+                                            width: 20,
+                                          ),
+                                        )
                                       : PopupMenuButton(
                                           enabled: internetConnectinController
                                               .isConnectedToInternet.value,
