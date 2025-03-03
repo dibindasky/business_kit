@@ -91,10 +91,10 @@ class ProfileScreen extends StatelessWidget {
                                   ? Column(
                                       children: [
                                         ShimmerLoaderTile(
-                                          width: 100.w,
-                                          height: 15.h,
+                                          width: 90.w,
+                                          height: 10.h,
                                         ),
-                                        kHeight10
+                                        kHeight5
                                       ],
                                     )
                                   : Text(
@@ -106,7 +106,7 @@ class ProfileScreen extends StatelessWidget {
                                     ),
                               profileController.isLoadingEmail.value
                                   ? ShimmerLoaderTile(
-                                      width: 100.w, height: 12.h)
+                                      width: 150.w, height: 10.h)
                                   : Text(
                                       profileController.email.value,
                                       style: Theme.of(context)

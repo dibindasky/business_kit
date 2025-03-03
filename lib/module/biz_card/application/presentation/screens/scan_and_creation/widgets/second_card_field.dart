@@ -36,6 +36,7 @@ class CardSecondScannedDatas extends StatelessWidget {
         }
       },
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         // appBar: AppBar(
         //   leading: IconButton(
         //     onPressed: () {

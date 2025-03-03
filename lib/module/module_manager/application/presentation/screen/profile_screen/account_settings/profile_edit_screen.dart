@@ -113,7 +113,6 @@ class ScreenProfileEdit extends StatelessWidget {
                                                         builder: (context) =>
                                                             const ProfileBottomSheet(),
                                                       );
-                                                
                                                     },
                                                     icon: const Icon(
                                                       Icons.camera_alt_rounded,
@@ -159,7 +158,7 @@ class ScreenProfileEdit extends StatelessWidget {
                                       : null,
                             );
                     }),
-                    kHeight10,
+                    kHeight5,
                     Obx(() {
                       return Form(
                         key: controller.mailKey,
@@ -198,7 +197,7 @@ class ScreenProfileEdit extends StatelessWidget {
                                         : null),
                       );
                     }),
-                    kHeight10,
+                    kHeight5,
                     Obx(() {
                       return Form(
                         key: controller.phoneKey,
