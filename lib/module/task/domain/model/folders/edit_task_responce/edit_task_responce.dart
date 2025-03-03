@@ -22,6 +22,8 @@ class EditTaskModel {
   List<String>? removedUsers;
   @JsonKey(name: 'updated_message')
   String? updatedMessage;
+  @JsonKey(name: 'added_next_action_dates')
+  List<NextActionDate>? addedNextActionDate;
 
   EditTaskModel(
       {this.title,
@@ -33,7 +35,8 @@ class EditTaskModel {
       this.nextActionDate,
       this.status,
       this.removedUsers,
-      this.updatedMessage});
+      this.updatedMessage,
+      this.addedNextActionDate,});
 
   factory EditTaskModel.fromJson(Map<String, dynamic> json) {
     return _$EditTaskModelFromJson(json);
@@ -57,6 +60,10 @@ class EditTaskModel {
     }
     if (removedUsers != null) data['removed_users'] = removedUsers;
     if (updatedMessage != null) data['updated_message'] = updatedMessage;
+    if (addedNextActionDate != null) {
+      data['added_next_action_dates'] =
+          addedNextActionDate?.map((e) => e.toJson()).toList();
+    }
     return data;
   }
 }

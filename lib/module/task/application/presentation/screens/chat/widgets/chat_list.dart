@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/chat_bubble/chat_bubble.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/current_location/current_location_card.dart';
@@ -76,10 +78,10 @@ class ChatListView extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: length,
                   itemBuilder: (context, index) {
-                    print(
-                        'index => $index => ${chatController.messages[index].toJson()}');
+                    log(
+                        'message - index => $index => ${chatController.messages[index].toJson()}');
                     if (controller.loadMoreLoading.value &&
-                        index == length - 1) {
+                        index >= length - 1) {
                       return Container(
                         height: 15.h,
                         margin: EdgeInsets.symmetric(vertical: 5.h),
