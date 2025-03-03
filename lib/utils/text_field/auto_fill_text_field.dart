@@ -133,7 +133,6 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
               }
             },
             child: TextFormField(
-              
                 inputFormatters: widget.inputFormatters,
                 autovalidateMode: widget.autoValidateMode,
                 // buildCounter: (context, {int currentLength,bool isFocused,int? maxLength}) =>SizedBox.shrink() ,
@@ -212,6 +211,18 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
                     filled: true,
                     hintText: widget.hintText,
                     labelText: widget.label,
+                    // enabledBorder: widget.border ??
+                    //     OutlineInputBorder(
+                    //       borderRadius: kBorderRadius10,
+                    //       borderSide:
+                    //           BorderSide(color: kGreyNormal.withOpacity(0.4)),
+                    //     ),
+                    // disabledBorder: widget.border ??
+                    //     OutlineInputBorder(
+                    //       borderRadius: kBorderRadius10,
+                    //       borderSide:
+                    //           BorderSide(color: kGreyNormal.withOpacity(0.4)),
+                    //     ),
                     border: widget.border),
                 validator: (value) {
                   return ValidationTextField.validateTextField(
@@ -223,8 +234,10 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
           if (isDropdownVisible && filteredAutocompleteItems.isNotEmpty)
             AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              padding:isDropdownVisible && filteredAutocompleteItems.isNotEmpty? const EdgeInsets.only(
-                  left: 10, right: 10, bottom: 10, top: 5):null,
+              padding: isDropdownVisible && filteredAutocompleteItems.isNotEmpty
+                  ? const EdgeInsets.only(
+                      left: 10, right: 10, bottom: 10, top: 5)
+                  : null,
               margin: const EdgeInsets.only(bottom: 5),
               decoration: BoxDecoration(
                   borderRadius: kBorderRadius10,

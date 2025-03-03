@@ -68,38 +68,55 @@ class _BizcardCreateOrUpdateScreenState
             ],
           ),
           kHeight10,
-          TabBar(
-            indicatorPadding: const EdgeInsets.all(5),
-            dividerColor: knill,
-            indicatorSize: TabBarIndicatorSize.tab,
-            tabAlignment: TabAlignment.start,
-            controller: tabController,
-            indicator: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary,
-              borderRadius: kBorderRadius20,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: TabBar(
+              indicatorPadding: const EdgeInsets.all(5),
+              dividerColor: knill,
+              indicatorSize: TabBarIndicatorSize.tab,
+              tabAlignment: TabAlignment.start,
+              overlayColor: WidgetStateProperty.all(knill),
+              controller: tabController,
+              indicator: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary,
+                borderRadius: kBorderRadius20,
+              ),
+              unselectedLabelColor: kGreyNormal,
+              labelStyle: Theme.of(context).textTheme.displaySmall,
+              labelColor: kwhite,
+              isScrollable: true,
+              tabs: [
+                const Tab(
+                    child: Text(
+                  'Personal Info',
+                  // style: Theme.of(context).textTheme.displaySmall,
+                )),
+                if (accessController.userRole.value == 'user')
+                  const Tab(
+                      child: Text(
+                    'Business Info',
+                    // style: Theme.of(context).textTheme.displaySmall,
+                  )),
+                if (accessController.userRole.value == 'user')
+                  const Tab(
+                      child: Text(
+                    'Logo Story',
+                    // style: Theme.of(context).textTheme.displaySmall,
+                  )),
+                if (accessController.userRole.value == 'user')
+                  const Tab(
+                      child: Text(
+                    'Products',
+                    // style: Theme.of(context).textTheme.displaySmall,
+                  )),
+                if (accessController.userRole.value == 'user')
+                  const Tab(
+                      child: Text(
+                    'Commercial Info',
+                    // style: Theme.of(context).textTheme.displaySmall,
+                  )),
+              ],
             ),
-            isScrollable: true,
-            tabs: [
-              Tab(
-                  child: Text('Personal Info',
-                      style: Theme.of(context).textTheme.displaySmall)),
-              if (accessController.userRole.value == 'user')
-                Tab(
-                    child: Text('Business Info',
-                        style: Theme.of(context).textTheme.displaySmall)),
-              if (accessController.userRole.value == 'user')
-                Tab(
-                    child: Text('Logo Story',
-                        style: Theme.of(context).textTheme.displaySmall)),
-              if (accessController.userRole.value == 'user')
-                Tab(
-                    child: Text('Products',
-                        style: Theme.of(context).textTheme.displaySmall)),
-              if (accessController.userRole.value == 'user')
-                Tab(
-                    child: Text('Commercial Info',
-                        style: Theme.of(context).textTheme.displaySmall)),
-            ],
           ),
           kHeight10,
           Obx(
@@ -107,7 +124,7 @@ class _BizcardCreateOrUpdateScreenState
               child: Get.find<CardController>().isLoading.value
                   ? const Center(
                       child: CircularProgressIndicator(
-                      strokeWidth: 3,
+                      strokeWidth: 2,
                     ))
                   : TabBarView(
                       controller: tabController,

@@ -17,113 +17,88 @@ class CardsbasedOnUserConnection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: MediaQuery.of(context).size.width * 0.8,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          adjustHieght(5.h),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('Cards',
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(fontSize: 14.sp)),
-                GestureDetector(
-                  onTap: () {
-                    GoRouter.of(context).pop();
-                  },
-                  child: const CircleAvatar(
-                    radius: 18,
-                    backgroundColor: kblack,
-                    child: Icon(
-                      Icons.close,
-                      color: kwhite,
-                      size: 17,
-                    ),
-                  ),
-                )
-              ],
-            ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        adjustHieght(5.h),
+        Text('Cards',
+            style: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(fontSize: 16.sp)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+          child: Divider(
+            color: kGreyNormal.withOpacity(0.3),
+            thickness: 1,
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: Divider(
-              color: kGreyNormal.withOpacity(0.3),
-              thickness: 1,
-            ),
-          ),
-          ...List.generate(
-            (card?.length ?? 0),
-            (index) => Card(
-              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              elevation: 1,
-              child: ListTile(
-                onTap: () {
-                  final id = card?.map((e) => e.toCard ?? '').toList();
-                  Map<String, String> map = id != null
-                      ? {
-                          'myCard': 'false',
-                          'cardId': id[index],
-                          'fromPreview': 'false'
-                        }
-                      : <String, String>{};
-                  Get.find<ConnectionsController>().getConnectionCardDetail(
-                      uid: card?.first.toUser ?? '',
-                      cardId: id?[index] ?? '',
-                      refresh: true);
+        ),
+        ...List.generate(
+          (card?.length ?? 0),
+          (index) => Card(
+            margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+            elevation: 0,
+            child: ListTile(
+              onTap: () {
+                final id = card?.map((e) => e.toCard ?? '').toList();
+                Map<String, String> map = id != null
+                    ? {
+                        'myCard': 'false',
+                        'cardId': id[index],
+                        'fromPreview': 'false'
+                      }
+                    : <String, String>{};
+                Get.find<ConnectionsController>().getConnectionCardDetail(
+                    uid: card?.first.toUser ?? '',
+                    cardId: id?[index] ?? '',
+                    refresh: true);
 
-                  GoRouter.of(context)
-                      .pushNamed(Routes.cardDetailView, pathParameters: map);
-                  GoRouter.of(context).pop(context);
-                },
-                leading: CircleAvatar(
-                  radius: 18,
-                  backgroundColor: kblack,
-                  child: ClipOval(
-                    child: card?[index].imageUrl != null
-                        ? NetworkImageWithLoader(
-                            card?[index].imageUrl ?? '',
-                            errorWidget: Image.asset(
-                              userProfileDummy,
-                              height: 30,
-                              fit: BoxFit.cover,
-                            ),
-                          )
-                        : const CircleAvatar(
-                            // radius: 33,
-                            backgroundColor: kblack,
-                            child: Image(
-                              image: AssetImage(
-                                userProfileDummy,
-                              ),
-                              height: 30,
-                              fit: BoxFit.cover,
-                            ),
+                GoRouter.of(context)
+                    .pushNamed(Routes.cardDetailView, pathParameters: map);
+                GoRouter.of(context).pop(context);
+              },
+              leading: CircleAvatar(
+                radius: 18,
+                backgroundColor: kblack,
+                child: ClipOval(
+                  child: card?[index].imageUrl != null
+                      ? NetworkImageWithLoader(
+                          card?[index].imageUrl ?? '',
+                          errorWidget: Image.asset(
+                            userProfileDummy,
+                            height: 30,
+                            fit: BoxFit.cover,
                           ),
-                  ),
+                        )
+                      : const CircleAvatar(
+                          // radius: 33,
+                          backgroundColor: kblack,
+                          child: Image(
+                            image: AssetImage(
+                              userProfileDummy,
+                            ),
+                            height: 30,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                 ),
-                title: Text(
-                  card?[index].name ?? '',
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-                subtitle: Text(
-                  card?[index].businessDesignation ?? '',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displayMedium
-                      ?.copyWith(fontSize: 10),
-                ),
+              ),
+              title: Text(
+                card?[index].name ?? '',
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
+              subtitle: Text(
+                card?[index].businessDesignation ?? '',
+                style: Theme.of(context)
+                    .textTheme
+                    .displayMedium
+                    ?.copyWith(fontSize: 10),
               ),
             ),
           ),
-          adjustHieght(10.h),
-        ],
-      ),
+        ),
+        adjustHieght(10.h),
+      ],
     );
   }
 }

@@ -15,14 +15,9 @@ class CardUpdateBankingDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final businessController = Get.find<BusinesDetailsController>();
 
-    return GestureDetector(
-      onTap: () {
-        FocusScopeNode focusScope = FocusScope.of(context);
-        if (!focusScope.hasPrimaryFocus) {
-          focusScope.unfocus();
-        }
-      },
-      child: Padding(
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Form(
           key: bankingCardCreationKey,
@@ -39,7 +34,6 @@ class CardUpdateBankingDetails extends StatelessWidget {
               kHeight10,
               // banking details accound number
               CustomTextFormField(
-                 
                   labelText: 'Account Number',
                   validate: Validate.notNull,
                   maxlegth: 20,
@@ -47,7 +41,7 @@ class CardUpdateBankingDetails extends StatelessWidget {
               kHeight10,
               // banking details accound number
               CustomTextFormField(
-                 autoValidateMode: AutovalidateMode.onUserInteraction ,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
                 labelText: 'IFSC',
                 maxlegth: 11,
                 textCapitalization: TextCapitalization.characters,
@@ -58,14 +52,14 @@ class CardUpdateBankingDetails extends StatelessWidget {
               kHeight10,
               // upi details
               CustomTextFormField(
-                 autoValidateMode: AutovalidateMode.onUserInteraction,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
                   labelText: 'UPI ID',
                   validate: Validate.upi,
                   controller: businessController.uPIIDController),
               kHeight10,
               // gst number
               CustomTextFormField(
-                 autoValidateMode: AutovalidateMode.onUserInteraction,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
                   textCapitalization: TextCapitalization.characters,
                   labelText: 'GST Number',
                   validate: Validate.gst,

@@ -112,20 +112,16 @@ class _BizCardDeatailAchivementsState extends State<BizCardDeatailAchivements>
                               borderRadius: kBorderRadius20,
                             ),
                             labelStyle: Theme.of(context).textTheme.bodySmall,
-                            labelColor: kwhite,
-                            tabs: [
+                            unselectedLabelColor: kGreyNormal,
+                            tabs: const [
                               Tab(
                                 child: Text(
                                   'Personal',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
                                 ),
                               ),
                               Tab(
                                 child: Text(
                                   'Company',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
                                 ),
                               ),
                             ],

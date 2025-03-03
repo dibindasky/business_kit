@@ -62,14 +62,14 @@ class _ScrollToTopButtonState extends State<ScrollToTopButton> {
               child: GestureDetector(
                 onTap: _scrollToTop,
                 child: CircleAvatar(
-                  backgroundColor: kneon,
+                  // backgroundColor: kneon,
                   child: Padding(
-                    padding: const EdgeInsets.all(1.0),
+                    padding: const EdgeInsets.all(0.0),
                     child: CircleAvatar(
                       backgroundColor: kblack,
                       child: Icon(
                         Iconsax.arrow_up_3,
-                        color: kwhite,
+                        color: kneon,
                         size: 20.sp,
                       ),
                     ),

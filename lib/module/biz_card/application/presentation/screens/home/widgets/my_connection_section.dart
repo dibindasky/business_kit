@@ -193,16 +193,18 @@ class MyConnectionSection extends StatelessWidget {
                                 onTap: () {
                                   if ((connection.cards?.length ?? 0) > 1) {
                                     // Show dialog for multiple cards
-                                    showDialog(
+                                    showModalBottomSheet(
                                       context: context,
-                                      builder: (context) => Dialog(
-                                        backgroundColor: Theme.of(context)
-                                            .scaffoldBackgroundColor,
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius: kBorderRadius10),
-                                        child: CardsbasedOnUserConnection(
-                                          card: connection.cards,
-                                        ),
+                                      showDragHandle: true,
+                                      enableDrag: true,
+                                      isDismissible: true,
+                                      isScrollControlled: true,
+                                      constraints: BoxConstraints(
+                                        maxHeight: khieght * 0.5,
+                                      ),
+                                      builder: (context) =>
+                                          CardsbasedOnUserConnection(
+                                        card: connection.cards,
                                       ),
                                     );
                                   } else {
@@ -256,7 +258,8 @@ class MyConnectionSection extends StatelessWidget {
                               child: Center(
                                 child: Text(
                                   connection.username ?? '',
-                                  style: Theme.of(context).textTheme.displaySmall,
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),

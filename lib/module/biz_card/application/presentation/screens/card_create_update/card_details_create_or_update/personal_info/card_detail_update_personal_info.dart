@@ -244,10 +244,12 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       // personal name field
                       AutocompleteTextField(
                         validate: Validate.notNull,
+
                         inputFormatters: [AlphabeticInputFormatter()],
                         label: 'Name',
                         controller: personalController.personalNameController,
                         inputType: TextInputType.text,
+
                         textCapitalization: TextCapitalization.words,
                         // autocompleteItems: ['febin', 'sebin'],
                       ),

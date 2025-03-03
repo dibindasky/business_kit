@@ -13,7 +13,7 @@ class PersonalAndBusinessInfoTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(25.0),
+      padding: const EdgeInsets.all(20.0),
       child: Container(
         decoration: BoxDecoration(
           border: Border.all(
@@ -32,19 +32,20 @@ class PersonalAndBusinessInfoTab extends StatelessWidget {
             color: kneon,
             borderRadius: kBorderRadius20,
           ),
-          labelStyle: textThinStyle1.copyWith(color: kwhite),
+          unselectedLabelColor: kGreyNormal,
+          labelStyle: Theme.of(context).textTheme.displaySmall,
           labelColor: kwhite,
-          tabs: [
+          tabs: const [
             Tab(
               child: Text(
                 'Personal Info',
-                style: Theme.of(context).textTheme.displaySmall,
+                // style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
             Tab(
               child: Text(
                 'Business Info',
-                style: Theme.of(context).textTheme.displaySmall,
+                // style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
           ],
