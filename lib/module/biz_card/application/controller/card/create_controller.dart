@@ -299,6 +299,7 @@ class CardController extends GetxController {
                 ? 'Archived Successfully'
                 : 'Restore Successfully');
         isLoading.value = false;
+        GoRouter.of(context).pop();
       },
     );
   }

@@ -118,7 +118,7 @@ class TaskHomeAppBar extends StatelessWidget {
                       isLabelVisible: notificationController.viewed.value,
                       child: const Icon(
                         Iconsax.notification,
-                        size: 21,
+                        size: 20,
                       ),
                     ),
                   ),

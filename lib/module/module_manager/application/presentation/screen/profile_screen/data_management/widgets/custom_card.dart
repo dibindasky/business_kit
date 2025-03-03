@@ -51,10 +51,10 @@ class CustomCard extends StatelessWidget {
             child: Container(
               width: 60.w,
               height: 60.w,
-              decoration: const BoxDecoration(
+              decoration:  BoxDecoration(
                 shape: BoxShape.circle,
                 image: DecorationImage(
-                  image: AssetImage(dummyPersonImage),
+                  image: AssetImage(iconAccountBottomBar),
                   fit: BoxFit.cover,
                 ),
               ),

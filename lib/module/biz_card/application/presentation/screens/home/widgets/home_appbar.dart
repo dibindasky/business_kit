@@ -18,36 +18,39 @@ class HomeAppBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final authController = Get.find<AuthenticationController>();
     final notificationController = Get.find<BizcardNotificationController>();
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
+    return Padding( 
+      padding: const EdgeInsets.symmetric(horizontal: 25, ),
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Obx(
-                  () => GestureDetector(
-                    onTap: () => accountSwitchingBottomSheet(context),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            "Hello, ${authController.userName.value}",
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(fontSize: 16),
-                            overflow: TextOverflow.ellipsis,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical:  15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Obx(
+                    () => GestureDetector(
+                      onTap: () => accountSwitchingBottomSheet(context),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              "Hello, ${authController.userName.value}",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 16),
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                        ),
-                        const Icon(Icons.arrow_drop_down)
-                      ],
+                          const Icon(Icons.arrow_drop_down)
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           // GestureDetector(
@@ -69,14 +72,14 @@ class HomeAppBarWidget extends StatelessWidget {
               GoRouter.of(context).pushNamed(Routes.notificationPage);
               notificationController.viewed.value = false;
             },
-            child: Container(
-              width: 45.w,
-              height: 45.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: klightgrey),
-                color: Theme.of(context).colorScheme.onTertiary,
-              ),
+            child:Container(
+                width: 45.w,
+                height: 45.h,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: klightgrey),
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
               child: Obx(() => Padding(
                     padding: const EdgeInsets.all(4),
                     child: Badge(
