@@ -796,7 +796,7 @@ class CreateTaskController extends GetxController {
         if (file.extension != null &&
             ['pdf', 'jpeg', 'png', 'jpg']
                 .contains(file.extension!.toLowerCase())) {
-          selectedFiles.insert(0,file);
+          selectedFiles.insert(0, file);
         } else {
           error = true;
         }
@@ -2646,7 +2646,11 @@ class CreateTaskController extends GetxController {
     loadingForNextActionDate.value = true;
 
     var userData = await SecureStorage.getToken();
-
+    var nextAction = NextActionDate(
+      date: nextActionDate.value,
+      description: nexActiondateDescriptionController.text,
+      byWhom: userData.uid,
+    );
     var list = singleTask.value.nextActionDate
             ?.map(
               (nextActionDateDatas) => NextActionDate(
@@ -2658,13 +2662,10 @@ class CreateTaskController extends GetxController {
             .toList() ??
         [];
 
-    list.add(NextActionDate(
-      date: nextActionDate.value,
-      description: nexActiondateDescriptionController.text,
-      byWhom: userData.uid,
-    ));
+    list.add(nextAction);
 
     createNadModel.nextActionDate = list;
+    createNadModel.addedNextActionDate = [nextAction];
     createNadModel.updatedMessage =
         '''New Action Date has been added to '${singleTask.value.title ?? ''}'.''';
 

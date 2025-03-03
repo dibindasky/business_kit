@@ -884,6 +884,7 @@ class ChatController extends GetxController {
             insertMessageToList(mess);
           }
           markMessageAsRead(messageId: m.messageId ?? '');
+          Get.find<CreateTaskController>().updateTaskDetailRealTime();
         } // if any message got seleted need to avoid a duplication
         final selectedIndex =
             selectedMessages.indexWhere((e) => e.localId == mess.localId);
@@ -1469,7 +1470,7 @@ class ChatController extends GetxController {
   }
 
   /// add next action date
-  void addNextActionDateMessage(
+  Future<void> addNextActionDateMessage(
       {required NextActionDate nextActionDate}) async {
     nextActionDate.byWhom = await SecureStorage.getUserId();
     addMessageToChannel(data: {
@@ -1718,6 +1719,7 @@ class ChatController extends GetxController {
   void deleteMessage() async {
     deleteFileFromChat();
     deleteTimeExpense();
+    await deleteNextActionDate();
     deleteOtherMessages();
     for (var mess in selectedMessages) {
       mess.deleted = true;
@@ -1729,6 +1731,30 @@ class ChatController extends GetxController {
     }
     setDateRangeSetter();
     clearSelectedMessages();
+  }
+
+  /// delete next action date
+  deleteNextActionDate() async {
+    final nextActionDates = selectedMessages
+        .where((e) => e.messageType == 'next_action_date')
+        .toList();
+    if (nextActionDates.isEmpty) {
+      return;
+    }
+    final userid = await SecureStorage.getUserId();
+    for (var nextActionDate in nextActionDates) {
+      addMessageToChannel(data: {
+        "message_type": "remove_next_action_date",
+        "message_id": nextActionDate.messageId,
+        "removed_next_action_date": {
+          "id": nextActionDate.nextActionDate?.id,
+          "date": nextActionDate.nextActionDate?.date,
+          "description": nextActionDate.nextActionDate?.description,
+          "by_whom": userid,
+        }
+      });
+    }
+    Get.find<CreateTaskController>().updateTaskDetailRealTime();
   }
 
   /// delete other messages

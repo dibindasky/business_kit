@@ -315,7 +315,6 @@ class NADCreateAndUpdateDialog extends StatelessWidget {
       this.chat = false,
       this.isEdit = false});
 
-
   final bool? isEdit;
   final bool chat;
   final int? index;
@@ -324,7 +323,8 @@ class NADCreateAndUpdateDialog extends StatelessWidget {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    final CreateTaskController taskController = Get.find<CreateTaskController>();
+    final CreateTaskController taskController =
+        Get.find<CreateTaskController>();
     if (isEdit == true) {
       taskController.nexActiondateDescriptionController.text =
           nextActionDate?.description ?? '';
@@ -410,13 +410,17 @@ class NADCreateAndUpdateDialog extends StatelessWidget {
                           return;
                         }
                         if (chat) {
-                          Get.find<ChatController>().addNextActionDateMessage(
-                              nextActionDate: NextActionDate(
-                            date: taskController.nextActionDate.value,
-                            description: taskController
-                                .nexActiondateDescriptionController.text,
-                          ));
-                          GoRouter.of(context).pop();
+                          Get.find<ChatController>()
+                              .addNextActionDateMessage(
+                                  nextActionDate: NextActionDate(
+                                date: taskController.nextActionDate.value,
+                                description: taskController
+                                    .nexActiondateDescriptionController.text,
+                              ))
+                              .then((value) => GoRouter.of(context).pop());
+                          taskController.nexActiondateDescriptionController
+                              .clear();
+                          taskController.nextActionDate.value = '';
                         } else if (isEdit == true) {
                           taskController.editNextActionDate(
                               index: index!, context: context);

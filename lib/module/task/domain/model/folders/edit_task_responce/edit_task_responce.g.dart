@@ -24,6 +24,9 @@ EditTaskModel _$EditTaskModelFromJson(Map<String, dynamic> json) =>
           ?.map((e) => e as String)
           .toList(),
       updatedMessage: json['updated_message'] as String?,
+      addedNextActionDate: (json['added_next_action_dates'] as List<dynamic>?)
+          ?.map((e) => NextActionDate.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$EditTaskModelToJson(EditTaskModel instance) =>
@@ -38,4 +41,5 @@ Map<String, dynamic> _$EditTaskModelToJson(EditTaskModel instance) =>
       'next_action_date': instance.nextActionDate,
       'removed_users': instance.removedUsers,
       'updated_message': instance.updatedMessage,
+      'added_next_action_dates': instance.addedNextActionDate,
     };
