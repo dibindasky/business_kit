@@ -50,6 +50,15 @@ class NextActionDate {
       readByAll: json['read_by_all'] as bool? ?? false,
     );
   }
+
+  factory NextActionDate.fromJsonAdd(Map<String, dynamic> json, {String? uid}) {
+    return NextActionDate(
+      date: json['date'] as String?,
+      description: json['description'] as String?,
+      byWhom: json['by_whom'] as String?,
+      localId: json['local_id'] as String?,
+    );
+  }
   Map<String, dynamic> toJson() {
     return {
       if (date != null && date!.isNotEmpty) 'date': date,
@@ -65,6 +74,16 @@ class NextActionDate {
       if (localId != null && localId!.isNotEmpty) 'local_id': localId,
       if (isLoadMore != null) 'is_load_more': isLoadMore,
       if (readByAll != null) 'read_by_all': readByAll,
+    };
+  }
+
+  Map<String, dynamic> toJsonAdd() {
+    return {
+      if (date != null && date!.isNotEmpty) 'date': date,
+      if (description != null && description!.isNotEmpty)
+        'description': description,
+      if (byWhom != null && byWhom!.isNotEmpty) 'by_whom': byWhom,
+      if (localId != null && localId!.isNotEmpty) 'local_id': localId,
     };
   }
 }
