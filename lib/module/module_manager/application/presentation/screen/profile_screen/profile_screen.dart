@@ -65,10 +65,7 @@ class ProfileScreen extends StatelessWidget {
                                       fit: BoxFit.scaleDown,
                                       child: profileController
                                               .name.value.isEmpty
-                                          ? Icon(
-                                              Icons.person,
-                                              size: 40.sp,
-                                            )
+                                          ? Image.asset(userProfileDummy)
                                           : Text(
                                               style: textHeadStyle1.copyWith(
                                                   color: kblack,
