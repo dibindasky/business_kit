@@ -252,7 +252,7 @@ void showTaskSelectionBottomSheet(
                 controller: taskController.taskSearchController,
                 hintText: 'Search Tasks',
                 showBorder: true,
-                fillColor: textFieldFillColr,
+                fillColor: knill,
                 suffixIcon: IconButton(
                   onPressed: () {},
                   icon: const Icon(Icons.search),
@@ -269,7 +269,7 @@ void showTaskSelectionBottomSheet(
                       child: ShimmerLoader(
                         width: 100.w,
                         seprator: const SizedBox(
-                          height: 13,
+                          height: 5,
                         ),
                         height: 60.h,
                         itemCount: 8,

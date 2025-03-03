@@ -91,10 +91,10 @@ class TaskCalenderViewAppBar extends StatelessWidget {
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: lightGrey.withOpacity(0.3),
+                          color: lightGrey.withOpacity(0.1),
                           spreadRadius: 0,
-                          blurRadius: 1,
-                          offset: const Offset(-1, 2),
+                          blurRadius: 0.3,
+                          offset: const Offset(0, 0),
                         ),
                       ],
                       border: Border.all(color: klightgrey),
