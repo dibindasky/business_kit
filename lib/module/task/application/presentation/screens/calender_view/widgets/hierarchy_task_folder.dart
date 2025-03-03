@@ -1,12 +1,15 @@
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/task/application/controller/caleder_view/calender_view.dart';
+import 'package:bizkit/module/task/application/controller/folder/folder_controller.dart';
 import 'package:bizkit/module/task/application/controller/hierarchy/hierarchy_controller.dart';
+import 'package:bizkit/module/task/domain/model/folders/filter_folder_by_deadline_model/filter_folder_by_deadline_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class HeirarchyTaskFolderRow extends StatelessWidget {
   HeirarchyTaskFolderRow({super.key});
@@ -125,6 +128,12 @@ class HeirarchyTaskFolderRow extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         controller.taskTabchangeIndex(2);
+                        final folderController =
+                            Get.find<TaskFolderController>();
+                        folderController.filterFoldersByDeadline(
+                            filterFolder: FilterFolderByDeadlineModel(
+                                filterDate: DateFormat('yyyy-MM-dd')
+                                    .format(DateTime.now())));
                       },
                       child: Container(
                         decoration: BoxDecoration(

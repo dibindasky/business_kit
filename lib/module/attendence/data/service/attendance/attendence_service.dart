@@ -28,7 +28,8 @@ class AttendenceService implements AttendenceRepo {
         data: attendenceModel.toJson(),
       );
 
-      var data = response.data as List<dynamic>?;
+      var data =
+          (response.data as Map<String, dynamic>?)?['data'] as List<dynamic>?;
       if (data?.isEmpty ?? true) {
         return Left(Failure(message: 'Attendance not fouond for employee'));
       }
@@ -40,6 +41,35 @@ class AttendenceService implements AttendenceRepo {
       return Left(Failure.fromError(e.response?.data));
     } catch (e) {
       log('catch getAttendence $e');
+      return Left(Failure.fromError());
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<AttendenceResponce>>> getAttendenceList(
+      {required AttendenceModel attendenceModel}) async {
+    try {
+      final response = await apiService.post(
+        ApiEndPoints.attendence,
+        data: attendenceModel.toJson(),
+      );
+
+      var data =
+          (response.data as Map<String, dynamic>?)?['data'] as List<dynamic>?;
+      if (data?.isEmpty ?? true) {
+        return Left(Failure(message: 'Attendance not fouond for employee'));
+      }
+      List<AttendenceResponce> models = data
+              ?.map(
+                  (e) => AttendenceResponce.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          <AttendenceResponce>[];
+      return Right(models);
+    } on DioException catch (e) {
+      log('DioException getAttendenceList $e');
+      return Left(Failure.fromError(e.response?.data));
+    } catch (e) {
+      log('catch getAttendenceList $e');
       return Left(Failure.fromError());
     }
   }

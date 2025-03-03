@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
+import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/mentions/mentions_text.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/reaction/message_reaction.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/message_read_marker.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
@@ -14,11 +15,13 @@ import 'package:get/get.dart';
 class ChatBubble extends StatelessWidget {
   final Message message;
   final bool showArrow;
+  final bool fromEdit;
 
   const ChatBubble({
     super.key,
     required this.message,
     this.showArrow = true,
+    this.fromEdit = false,
   });
 
   @override
@@ -32,15 +35,29 @@ class ChatBubble extends StatelessWidget {
         final message = this.message.textMessage!;
         final bool showCol = (message.message ?? '').length > 15;
         List<Widget> data = [
-          Text(
-            message.message ?? '',
-            style: textStyle1.copyWith(color: message.sender ? kwhite : kblack),
+          ColoredMentionsText(
+            message: message.message ?? '',
+            mentionIndices: this.message.mentionIndexes,
+            textStyle:
+                textStyle1.copyWith(color: message.sender ? kwhite : kblack),
           ),
+          // Text(
+          //   message.message ?? '',
+          //   style: textStyle1.copyWith(color: message.sender ? kwhite : kblack),
+          // ),
           showCol ? kempty : adjustWidth(8.w),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (this.message.isEdited)
+                Text(
+                  'Edited ',
+                  style: textStyle1.copyWith(
+                    color: message.sender ? kgrey : kblack,
+                    fontSize: 8.sp,
+                  ),
+                ),
               Text(
                 DateTimeFormater.formatTimeAMPM(message.timestamp),
                 style: textStyle1.copyWith(
@@ -80,8 +97,10 @@ class ChatBubble extends StatelessWidget {
                   child: MessageWithReactions(
                     message: this.message,
                     sender: message.sender,
-                    showReactionButton:
-                        selected && (controller.selectedMessages.length == 1),
+                    showReactionButton: fromEdit
+                        ? false
+                        : (selected &&
+                            (controller.selectedMessages.length == 1)),
                     onReactionSelected: (value) {},
                     child: Padding(
                       padding: EdgeInsets.only(

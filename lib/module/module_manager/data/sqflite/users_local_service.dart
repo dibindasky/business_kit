@@ -54,9 +54,8 @@ class UsersLocalService implements UsersLocalRepo {
         model.employeeId ?? '',
         model.logoutFromDevice ?? 'login'
       ]);
-      for (var data in model.allowedAccesses ?? []) {
-        // await addAccessToLocalStorageIfNotPresentInStorage(access: data);
-      }
+      await deleteAccessForCurrentUser();
+      await addAccessListToStorage(accessList: model.allowedAccesses ?? []);
       return Right(SuccessResponseModel());
     } catch (e) {
       log('addUserToLocalStorage error=====> ${e.toString()}');
@@ -93,9 +92,8 @@ class UsersLocalService implements UsersLocalRepo {
         model.logoutFromDevice ?? 'login',
         model.uid ?? ''
       ]);
-      for (var data in model.allowedAccesses ?? []) {
-        // await addAccessToLocalStorageIfNotPresentInStorage(access: data);
-      }
+      await deleteAccessForCurrentUser();
+      await addAccessListToStorage(accessList: model.allowedAccesses ?? []);
       return Right(SuccessResponseModel());
     } catch (e) {
       log('updateUserInLocalStorage error=====> ${e.toString()}');
@@ -139,10 +137,10 @@ class UsersLocalService implements UsersLocalRepo {
       log('getUserWithUid success =====> ${users.length}');
       if (users.isEmpty) return Left(Failure());
       TokenModel model = users.first;
-      // final access = await getAccessFromLocalStorage();
-      // access.fold((l) => null, (r) {
-      //   model = model.copyWith(allowedAccesses: r);
-      // });
+      final access = await getAccessFromLocalStorage();
+      access.fold((l) => null, (r) {
+        model = model.copyWith(allowedAccesses: r);
+      });
       return Right(model);
     } catch (e) {
       log('getUserWithUid exception =====> ${e.toString()}');
@@ -195,6 +193,20 @@ class UsersLocalService implements UsersLocalRepo {
   }
 
   @override
+  Future<Either<Failure, SuccessResponseModel>> addAccessListToStorage(
+      {required List<Access> accessList}) async {
+    try {
+      for (Access access in accessList) {
+        await addAccessToStorage(access: access);
+      }
+      return Right(SuccessResponseModel());
+    } catch (e) {
+      log('addAccessListToStorage error=====> ${e.toString()}');
+      return Left(Failure());
+    }
+  }
+
+  @override
   Future<Either<Failure, SuccessResponseModel>> addAccessToStorage(
       {required Access access}) async {
     try {
@@ -220,7 +232,7 @@ class UsersLocalService implements UsersLocalRepo {
       ]);
       return Right(SuccessResponseModel());
     } catch (e) {
-      log('addUserToLocalStorage error=====> ${e.toString()}');
+      log('addAccessToStorage error=====> ${e.toString()}');
       return Left(Failure());
     }
   }
@@ -255,7 +267,7 @@ class UsersLocalService implements UsersLocalRepo {
 
       return Right(SuccessResponseModel());
     } catch (e) {
-      log('updateUserInLocalStorage error=====> ${e.toString()}');
+      log('updateAccessToStorage error=====> ${e.toString()}');
       return Left(Failure());
     }
   }
@@ -277,6 +289,23 @@ class UsersLocalService implements UsersLocalRepo {
       return Right(accesses);
     } catch (e) {
       log('getAccessFromLocalStorage exception =====> ${e.toString()}');
+      return Left(Failure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, SuccessResponseModel>>
+      deleteAccessForCurrentUser() async {
+    try {
+      const query = '''
+        DELETE FROM ${Sql.accessTable} 
+        WHERE ${Access.colCurrentUserId} = ?
+        ''';
+      final uid = await SecureStorage.getUserId() ?? '';
+      await localService.rawDelete(query, [uid]);
+      return Right(SuccessResponseModel());
+    } catch (e) {
+      log('deleteAccessForCurrentUser error=====> ${e.toString()}');
       return Left(Failure());
     }
   }

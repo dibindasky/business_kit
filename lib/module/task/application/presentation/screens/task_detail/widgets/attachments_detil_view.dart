@@ -63,7 +63,7 @@ class ScreenTaskDetailAttachmentsDetailList extends StatelessWidget {
           children: [
             // Images Section
             imageAttachments.isEmpty
-                ? _buildEmptyMessage('No Images Available', context)
+                ? _buildEmptyMessage('No Media available', context)
                 : Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 15, vertical: 15),

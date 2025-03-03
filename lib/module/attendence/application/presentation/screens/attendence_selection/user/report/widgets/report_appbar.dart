@@ -1,5 +1,7 @@
+import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../../core/routes/routes.dart';
@@ -11,6 +13,7 @@ class AttendenceReportAppbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reportController = Get.find<ReportController>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -35,25 +38,18 @@ class AttendenceReportAppbar extends StatelessWidget {
               style: Theme.of(context).textTheme.displayMedium,
             )
           ],
-        ),
+        ),  
+        !reportController.fromAdmin?
         GestureDetector(
           onTap: () {
-            GoRouter.of(context).pushNamed(Routes.attendenceReportHistory);
+            GoRouter.of(context).pushNamed(Routes.attendenceCreateNewReport);
+            reportController.fetchDepartmentReport();
           },
-          child: Container(
-            width: 45.w,
-            height: 45.h,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: klightgrey),
-              color: Theme.of(context).colorScheme.onTertiary,
-            ),
-            child: const Icon(
-              Icons.history,
-              size: 25,
-            ),
+          child: Text(
+            'New Report',
+            style: Theme.of(context).textTheme.displayMedium,
           ),
-        )
+        ):const SizedBox(),
       ],
     );
   }

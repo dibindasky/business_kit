@@ -11,8 +11,12 @@ import 'package:bizkit/module/task/domain/model/success_responce/success_responc
 import 'package:dartz/dartz.dart';
 
 abstract class AttendenceRepo {
-  /// get attedndance with date range
+  /// get attedndance of a particular date
   Future<Either<Failure, AttendenceResponce>> getAttendence(
+      {required AttendenceModel attendenceModel});
+
+  /// get attendance for a particular date
+  Future<Either<Failure, List<AttendenceResponce>>> getAttendenceList(
       {required AttendenceModel attendenceModel});
 
   /// clock in user

@@ -27,74 +27,77 @@ class TaskDetailSubtasksSection extends StatelessWidget {
     final internetConnectinController =
         Get.find<InternetConnectionController>();
     return Padding(
-      padding: const EdgeInsets.all(6.0),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Text(
-                'Subtasks',
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 14),
-              ),
-              const Spacer(),
-              Obx(
-                () {
-                  if ((controller.singleTask.value.isCompleted != true &&
-                          controller.singleTask.value.isKilled != true) &&
-                      controller.singleTask.value.isOwned == true) {
-                    return GestureDetector(
-                      onTap: () {
-                        if (internetConnectinController
-                            .isConnectedToInternet.value) {
-                          showDialog(
-                            context: context,
-                            builder: (context) => SubTaskCreationCustomDialog(
-                              taskId: controller.singleTask.value.id,
-                              afterTaskCreation: true,
-                            ),
-                          );
-                        } else {
-                          showCustomToast(
-                            message:
-                                'You must be online to create a new subtask. Please check your internet connection.',
-                            backgroundColor: kred,
-                          );
-                        }
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                            vertical: 7.h, horizontal: 10.w),
-                        decoration: BoxDecoration(
-                            color: kneon, borderRadius: kBorderRadius5),
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.add,
-                              size: 15,
-                              color: kwhite,
-                            ),
-                            adjustWidth(5.w),
-                            Text(
-                              'Add Sub Task',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(color: kwhite),
-                            )
-                          ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Row(
+              children: [
+                Text(
+                  'Subtasks',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontSize: 14),
+                ),
+                const Spacer(),
+                Obx(
+                  () {
+                    if ((controller.singleTask.value.isCompleted != true &&
+                            controller.singleTask.value.isKilled != true) &&
+                        controller.singleTask.value.isOwned == true) {
+                      return GestureDetector(
+                        onTap: () {
+                          if (internetConnectinController
+                              .isConnectedToInternet.value) {
+                            showDialog(
+                              context: context,
+                              builder: (context) => SubTaskCreationCustomDialog(
+                                taskId: controller.singleTask.value.id,
+                                afterTaskCreation: true,
+                              ),
+                            );
+                          } else {
+                            showCustomToast(
+                              message:
+                                  'You must be online to create a new subtask. Please check your internet connection.',
+                              backgroundColor: kred,
+                            );
+                          }
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              vertical: 7.h, horizontal: 10.w),
+                          decoration: BoxDecoration(
+                              color: kneon, borderRadius: kBorderRadius5),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.add,
+                                size: 15,
+                                color: kwhite,
+                              ),
+                              adjustWidth(5.w),
+                              Text(
+                                'Add Sub Task',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(color: kwhite),
+                              )
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  } else {
-                    return kempty;
-                  }
-                },
-              ),
-            ],
+                      );
+                    } else {
+                      return kempty;
+                    }
+                  },
+                ),
+              ],
+            ),
           ),
           adjustHieght(5.h),
           Obx(
@@ -162,6 +165,7 @@ class TaskDetailSubtasksSection extends StatelessWidget {
               }
             },
           ),
+          
         ],
       ),
     );

@@ -3,6 +3,7 @@ import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/file_message/image_messge_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/file_message/pdf_message_card.dart';
+import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/mentions/mentions_text.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/reaction/message_reaction.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/widgets/message_read_marker.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
@@ -125,12 +126,20 @@ class FileMessageCard extends StatelessWidget {
                               adjustHieght(5.h),
                               message.message?.isEmpty ?? true
                                   ? kempty
-                                  : Text(message.message ?? "",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(
-                                              color: sender ? kwhite : kblack)),
+                                  : ColoredMentionsText(
+                                      message: message.message ?? '',
+                                      mentionIndices:
+                                          this.message.mentionIndexes,
+                                      textStyle: textStyle1.copyWith(
+                                          color:
+                                              message.sender ? kwhite : kblack),
+                                    ),
+                              // : Text(message.message ?? "",
+                              //     style: Theme.of(context)
+                              //         .textTheme
+                              //         .displaySmall
+                              //         ?.copyWith(
+                              //             color: sender ? kwhite : kblack)),
                               Align(
                                 alignment: Alignment.bottomRight,
                                 child: Row(

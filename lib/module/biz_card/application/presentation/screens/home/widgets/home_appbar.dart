@@ -19,7 +19,7 @@ class HomeAppBarWidget extends StatelessWidget {
     final authController = Get.find<AuthenticationController>();
     final notificationController = Get.find<BizcardNotificationController>();
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 27, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
       child: Row(
         children: [
           Expanded(

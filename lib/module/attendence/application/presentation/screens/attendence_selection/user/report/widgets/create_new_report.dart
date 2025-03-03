@@ -2,10 +2,11 @@
 
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_success_dialog.dart';
-import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/dailog.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -61,16 +62,34 @@ class _AttendenceCreateNewReportScreenState
                     ),
                   ],
                 ),
-                adjustHieght(25.h),
+                adjustHieght(15.h),
                 Card(
                   elevation: 0,
                   child: Container(
-                      width: 320.w,
-                      height: 45.h,
-                      decoration: BoxDecoration(
-                        borderRadius: kBorderRadius5,
+                    width: double.infinity,
+                    height: 45.h,
+                    decoration: BoxDecoration(
+                      borderRadius: kBorderRadius5,
+                    ),
+                    child: TextFormField(
+                      textAlignVertical: TextAlignVertical.center,
+                      controller: reportController.reportAboutController,
+                      onTapOutside: (event) => FocusScope.of(context).unfocus(),
+                      expands: true,
+                      maxLines: null,
+                      minLines: null,
+                      style: Theme.of(context).textTheme.displaySmall,
+                      decoration: InputDecoration(
+                        contentPadding: EdgeInsets.symmetric(horizontal: 17),
+                        border: InputBorder.none,
+                        fillColor: knill,
+                        hintText: 'Report About',
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        hintStyle: Theme.of(context).textTheme.displaySmall,
                       ),
-                      child: TextFormField()),
+                    ),
+                  ),
                 ),
                 adjustHieght(15.h),
                 Card(
@@ -83,7 +102,7 @@ class _AttendenceCreateNewReportScreenState
                       ),
                       child: Obx(() {
                         return DropdownButtonHideUnderline(
-                          child: DropdownButton<String>(
+                          child: DropdownButton<Department>(
                             isExpanded: true,
                             icon: const Padding(
                               padding: EdgeInsets.symmetric(horizontal: 15),
@@ -93,18 +112,18 @@ class _AttendenceCreateNewReportScreenState
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 17),
                               child: Text(
-                                reportController.departmentType?.value ??
-                                    'Departent',
+                                reportController
+                                        .selectedDepartment.value.department ??
+                                    'Department',
                                 style: Theme.of(context).textTheme.displaySmall,
                               ),
                             ),
                             items: reportController
                                     .departmentReport.value.departments
-                                    ?.map<DropdownMenuItem<String>>(
+                                    ?.map<DropdownMenuItem<Department>>(
                                         (Department dept) {
-                                  return DropdownMenuItem<String>(
-                                    value: dept
-                                        .department, // Extract department name
+                                  return DropdownMenuItem<Department>(
+                                    value: dept, // Extract department name
                                     child: Text(
                                       dept.department ?? '',
                                       style: Theme.of(context)
@@ -114,9 +133,11 @@ class _AttendenceCreateNewReportScreenState
                                   );
                                 }).toList() ??
                                 [],
-                            onChanged: (String? value) {
-                              reportController.departmentType?.value =
-                                  value ?? '';
+                            onChanged: (Department? value) {
+                              if (value != null) {
+                                reportController.selectedDepartment.value =
+                                    value;
+                              }
                             },
                           ),
                         );
@@ -127,17 +148,20 @@ class _AttendenceCreateNewReportScreenState
                   elevation: 0,
                   child: Container(
                     width: 320.w,
-                    height: 170.h,
+                    height: 100.h,
                     decoration: BoxDecoration(
                       borderRadius: kBorderRadius5,
                     ),
                     child: TextField(
+                      controller: reportController.reportSolutionController,
                       onTapOutside: (event) => FocusScope.of(context).unfocus(),
                       expands: true,
                       maxLines: null,
                       minLines: null,
                       style: Theme.of(context).textTheme.displaySmall,
                       decoration: InputDecoration(
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 17, vertical: 20),
                         border: InputBorder.none,
                         fillColor: knill,
                         hintText: 'Write here',
@@ -286,33 +310,6 @@ class _AttendenceCreateNewReportScreenState
                                           ),
                                         ),
                                       ),
-                                      // Positioned(
-                                      //   right: 15,
-                                      //   top: 5,
-                                      //   child: GestureDetector(
-                                      //     onTap: () {
-                                      //       showConfirmationDialog(
-                                      //         context,
-                                      //         heading:
-                                      //             'Are you sure you want to remove',
-                                      //         title: 'Remove Confirmation',
-                                      //         actionButton: 'Remove',
-                                      //         onPressed: () {
-                                      //           controller.selectedFiles.remove(file);
-                                      //         },
-                                      //       );
-                                      //     },
-                                      //     child: const CircleAvatar(
-                                      //       backgroundColor: kblack,
-                                      //       radius: 10,
-                                      //       child: Icon(
-                                      //         Icons.close,
-                                      //         color: kwhite,
-                                      //         size: 12,
-                                      //       ),
-                                      //     ),
-                                      //   ),
-                                      // ),
                                     ],
                                   ),
                                 )
@@ -326,17 +323,19 @@ class _AttendenceCreateNewReportScreenState
                   }
                 }),
                 adjustHieght(50.h),
-                Center(
-                  child: EventButton(
-                    width: kwidth * 0.6,
-                    color: neonNewLinearGradient,
-                    text: 'Submit',
-                    textColr: kwhite,
-                    onTap: () {
-                      showReportSuccessDialog(context: context);
-                    },
-                  ),
-                ),
+                Obx(() => Center(
+                      child: reportController.createReportLoading.value
+                          ? const LoadingAnimation()
+                          : EventButton(
+                              width: kwidth * 0.6,
+                              color: neonNewLinearGradient,
+                              text: 'Submit',
+                              textColr: kwhite,
+                              onTap: () {
+                                reportController.createReport(context);
+                              },
+                            ),
+                    )),
               ],
             ),
           ),

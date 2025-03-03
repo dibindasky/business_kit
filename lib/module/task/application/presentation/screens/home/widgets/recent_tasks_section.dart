@@ -174,13 +174,15 @@ class RecentTasksSection extends StatelessWidget {
                                 adjustHieght(1.h),
                                 Obx(
                                   () {
-                                    if (messageCountController.unreadCounts[
-                                                recnetTask.taskId] ==
-                                            null ||
-                                        messageCountController
-                                                .unreadCounts[recnetTask.taskId]
-                                                ?.value ==
-                                            0) {
+                                    final mention = messageCountController
+                                            .mentionsCount[recnetTask.taskId]
+                                            ?.value ??
+                                        0;
+                                    final message = messageCountController
+                                            .unreadCounts[recnetTask.taskId]
+                                            ?.value ??
+                                        0;
+                                    if (mention == 0 && message == 0) {
                                       return kempty;
                                     } else {
                                       return Padding(
@@ -190,7 +192,9 @@ class RecentTasksSection extends StatelessWidget {
                                           // infinite: true,
                                           animate: true,
                                           child: Text(
-                                              'Unread messages ${messageCountController.unreadCounts[recnetTask.taskId]}',
+                                              mention != 0
+                                                  ? 'mentioned you $mention@'
+                                                  : 'Unread messages $message',
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .displaySmall

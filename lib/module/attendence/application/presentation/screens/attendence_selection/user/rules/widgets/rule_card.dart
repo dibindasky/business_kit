@@ -1,55 +1,52 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
-class RuleCard extends StatelessWidget {
-  final int ruleNumber;
+class RuleList extends StatelessWidget {
+  final int categoryIndex;
 
-  const RuleCard({Key? key, required this.ruleNumber}) : super(key: key);
+  const RuleList({Key? key, required this.categoryIndex}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: FadeIn(
-            animate: true,
-            child: Text(
-              'Rule No.$ruleNumber',
-              style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontSize: 13.sp),
-            ),
-          ),
-        ),
-        FadeIn(
+    final rulesController = Get.find<RulesController>();
+
+    return ListView.builder(
+      itemCount:
+          rulesController.rule.value.rules?[categoryIndex].rules?.length ?? 0,
+      itemBuilder: (context, index) {
+        return FadeIn(
           animate: true,
           child: Card(
             elevation: 0,
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'User interface (UI) is anything a user may interact '
-                    'with to use a digital product or service. This '
-                    'includes everything from screens and '
-                    'touchscreens, keyboards, sounds, and even lights. '
-                    'To understand the evolution of UI, however, it\'s '
-                    'helpful to learn a bit more about its history and '
-                    'how it has evolved into best practices and a '
-                    'profession.',
+                    'Rule No. ${index + 1}',
+                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                          fontSize: 13.sp,
+                        ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    rulesController
+                            .rule.value.rules?[categoryIndex].rules?[index] ??
+                        '',
                     style: Theme.of(context).textTheme.displaySmall,
                   ),
                 ],
               ),
             ),
           ),
-        ),
-      ],
+        );
+      },
     );
   }
 }

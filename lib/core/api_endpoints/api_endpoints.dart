@@ -134,6 +134,8 @@ class ApiEndPoints {
   static const String taskTestProgresBar = '/get-count-of-tasks/';
   static const String taskTestGetTasksCounts = '/get-count-by-date/';
   static const String taskTestFilterFolders = '/filter-folders/';
+  static const String taskTestFolderTaskSearch =
+      '/search-tasks-not-in-folders/';
   static const String taskTestGenerateTaskReport = '/generate-task-report/';
   static const String taskTestProvideTaskReport = '/provide-task-report/';
   static const String taskTestCompletedTasks = '/get-completed-tasks/';
@@ -179,4 +181,12 @@ class ApiEndPoints {
   static const getReportDetail = '/attendance/manage-report/';
   static const createReport = '/attendance/manage-report/';
   static const getReportDepartments = '/attendance/get-list-of-departments/';
+  static const reportRespond = '/attendance/manage-report/';
+
+  static const organizationReportList='/organization/manage-reports/';
+  static const organizationReportDetail='/organization/manage-reports/';
+  static const organizationReportRespond='/organization/manage-reports/';
+
+  //[ Rules ]
+  static const getRules='/attendance/organization/manage-rules/';
 }

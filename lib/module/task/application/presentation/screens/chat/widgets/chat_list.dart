@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/chat_bubble/chat_bubble.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/current_location/current_location_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/file_message/file_message_card.dart';
+import 'package:bizkit/module/task/application/presentation/screens/chat/next_action_date/next_action_date_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/poll/chat_poll_container.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/time_expence/time_expence_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/voice/voice_card.dart';
@@ -75,8 +78,10 @@ class ChatListView extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: length,
                   itemBuilder: (context, index) {
+                    log(
+                        'message - index => $index => ${chatController.messages[index].toJson()}');
                     if (controller.loadMoreLoading.value &&
-                        index == length - 1) {
+                        index >= length - 1) {
                       return Container(
                         height: 15.h,
                         margin: EdgeInsets.symmetric(vertical: 5.h),
@@ -174,6 +179,47 @@ class ChatListView extends StatelessWidget {
                             // voice message
                             if (message.voiceMessage != null) {
                               return VoiceMessageCard(message: message);
+                            }
+                            // next action date
+                            if (message.nextActionDate != null) {
+                              return NextActionDateCard(message: message);
+                              return Container(
+                                width: kwidth * 0.8,
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 5),
+                                padding: const EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                    color: klightGrey,
+                                    borderRadius: kBorderRadius5,
+                                    border:
+                                        Border.all(width: 0.3, color: kgrey)),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Text('Next action date : ',
+                                            style: textThinStyle1.copyWith(
+                                                fontSize: 10.sp,
+                                                color: kblack)),
+                                        Text(message.nextActionDate?.date ?? '',
+                                            style: textThinStyle1.copyWith(
+                                                fontSize: 12.sp,
+                                                color: kblack)),
+                                      ],
+                                    ),
+                                    const Divider(
+                                      thickness: 0.3,
+                                      color: kgrey,
+                                      height: 2,
+                                    ),
+                                    Text(
+                                        message.nextActionDate?.description ??
+                                            '',
+                                        style: textThinStyle1.copyWith(
+                                            fontSize: 9.sp, color: kblack)),
+                                  ],
+                                ),
+                              );
                             }
                             return Text(
                               'Unknown type',

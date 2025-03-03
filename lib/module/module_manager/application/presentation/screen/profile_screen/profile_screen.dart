@@ -82,32 +82,41 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                   kWidth10,
-                  SizedBox(
-                    child: Obx(() => Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            profileController.isLoadingName.value
-                                ? Column(
-                                    children: [
-                                      ShimmerLoaderTile(
-                                        width: 100.w,
-                                        height: 15.h,
-                                      ),
-                                      kHeight10
-                                    ],
-                                  )
-                                : Text(
-                                    profileController.name.value,
-                                    style:
-                                        Theme.of(context).textTheme.titleLarge,
-                                  ),
-                            profileController.isLoadingEmail.value
-                                ? ShimmerLoaderTile(width: 100.w, height: 12.h)
-                                : Text(profileController.email.value,
-                                    style:
-                                        Theme.of(context).textTheme.titleSmall)
-                          ],
-                        )),
+                  Expanded(
+                    child: SizedBox(
+                      child: Obx(() => Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              profileController.isLoadingName.value
+                                  ? Column(
+                                      children: [
+                                        ShimmerLoaderTile(
+                                          width: 100.w,
+                                          height: 15.h,
+                                        ),
+                                        kHeight10
+                                      ],
+                                    )
+                                  : Text(
+                                      profileController.name.value,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                              profileController.isLoadingEmail.value
+                                  ? ShimmerLoaderTile(
+                                      width: 100.w, height: 12.h)
+                                  : Text(
+                                      profileController.email.value,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall,
+                                      overflow: TextOverflow.ellipsis,
+                                    )
+                            ],
+                          )),
+                    ),
                   )
                 ],
               ),
@@ -137,7 +146,7 @@ class ProfileScreen extends StatelessWidget {
               ProfileTiles(
                 showBtn: false,
                 heading: 'Privacy and Security',
-                subtitle: 'Level, Security Prefrences',
+                subtitle: 'Level, Security Preferences',
                 onTap: () {},
               ),
               Obx(() => ProfileTiles(

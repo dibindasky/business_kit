@@ -1,12 +1,23 @@
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:bizkit/module/attendence/data/service/report/report_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/create_report/create_report.dart';
-import 'package:bizkit/module/attendence/domain/model/attendence/report_model/report_model.dart';
-import 'package:bizkit/module/attendence/domain/model/report/department_report_model/department_report_model.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/create_report/document.dart';
+import 'package:bizkit/module/attendence/domain/model/report/admin_side/admin_report_query/admin_report_query.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_model/conversation.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_model/report_model.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department_report_model.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_respond/report_respond.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class ReportController extends GetxController {
   final ReportRepo reportService = ReportService();
@@ -34,50 +45,85 @@ class ReportController extends GetxController {
 
   ///function created for fetch the pending report list of datas.
   Future<void> fetchPendingReportList({bool refresh = false}) async {
+    pendingreportList.value = [];
     pendingReportLoading.value = true;
-    final result = await reportService.fetchReportList(reportType: 'pending');
+    final result = fromAdmin
+        ? await reportService.fetchAdminReportList(
+            adminReportQuery: AdminReportQuery(reportType: 'pending'))
+        : await reportService.fetchReportList(reportType: 'pending');
     result.fold((failed) {
-      showCustomToast(message: 'failed to fetch reort detail');
+      showCustomToast(
+          message:
+              "fetch Pending report List ${'failed to fetch pending reort list'}");
     }, (success) {
       pendingreportList.value = success;
+      for (var data in pendingreportList) {
+        log("pending report data ${data.toJson()}");
+      }
     });
     pendingReportLoading.value = false;
   }
 
+  ///varibale created for checking is this employee or organization
+  bool fromAdmin = false;
+  fromTab(bool value) {
+    fromAdmin = value;
+  }
+
   ///function created for fetch resolved report list of datas.
   Future<void> fetchResolvedReportList({bool refresh = false}) async {
+    resolvedreportList.value = [];
     resolvedeportLoading.value = true;
-    final result = await reportService.fetchReportList(reportType: 'resolved');
+    final result = fromAdmin
+        ? await reportService.fetchAdminReportList(
+            adminReportQuery: AdminReportQuery(reportType: 'resolved'))
+        : await reportService.fetchReportList(reportType: 'resolved');
     result.fold((failed) {
-      showCustomToast(message: 'failed to fetch reort detail');
+      showCustomToast(
+          message:
+              "fetch Resolved Report List ${'failed to fetch reort detail'}");
     }, (success) {
       resolvedreportList.value = success;
+      for (var data in resolvedreportList) {
+        log("resolved report data ${data.toJson()}");
+      }
     });
     resolvedeportLoading.value = false;
   }
+
+  ///created for geting current caseId,it is sending to the report respond function.
+  String caseid = '';
 
   ///function created for fetch the report detail data.
   Future<void> fetchReportDetail(
       {required String caseId,
       ReportModel? model,
       bool refresh = false}) async {
+    caseid = caseId;
     if (model != null) {
       reportDetail.value = model;
-      fetchConversationLoading.value = true;
     } else {
       reportDetail.value = ReportModel();
-      fetchConversationLoading.value = true;
       fetchDetailLoading.value = true;
+    }
+    if (reportDetail.value.conversations?.isEmpty ?? true) {
+      fetchConversationLoading.value = true;
     }
     if (refresh) {
-      fetchConversationLoading.value = true;
       fetchDetailLoading.value = true;
     }
-    final result = await reportService.fetchReportDetail(caseId: ' ');
+    final result = fromAdmin
+        ? await reportService.fetchAdminReportDetail(
+            adminReportQuery: AdminReportQuery(caseId: caseId))
+        : await reportService.fetchReportDetail(caseId: caseId);
     result.fold((failed) {
       showCustomToast(message: 'failed to fetch detailed report');
     }, (success) {
       showCustomToast(message: 'successfully fetch the detialed report');
+      print("report detail fetched data   ${success.toJson()}");
+      for (Conversation data in success.conversations ?? <Conversation>[]) {
+        print(data.toJson());
+      }
       reportDetail.value = success;
     });
     fetchConversationLoading.value = false;
@@ -90,14 +136,34 @@ class ReportController extends GetxController {
   ///create report loading variable
   RxBool createReportLoading = false.obs;
 
+  final reportAboutController = TextEditingController();
+  final reportSolutionController = TextEditingController();
+  Rx<Department> selectedDepartment = Department().obs;
+  final reportDocuments = <Document>[].obs;
+
   ///function created for create report
-  Future<void> createReport() async {
+  Future<void> createReport(BuildContext context) async {
     createReportLoading.value = true;
-    final result = await reportService.createReport(
-        createReport: createReportController.value);
+    reportDocuments.value = [];
+    for (int i = 0; i < selectedFiles.length; i++) {
+      reportDocuments.add(Document(
+          document:
+              base64Encode(File(selectedFiles[i].path ?? '').readAsBytesSync()),
+          documentType: selectedFiles[i].path));
+    }
+
+    CreateReport report = CreateReport(
+      departmentId: selectedDepartment.value.id,
+      reportAbout: reportAboutController.text,
+      reportOrSolution: reportSolutionController.text,
+      documents: reportDocuments,
+    );
+
+    final result = await reportService.createReport(createReport: report);
     result.fold((failed) {
       showCustomToast(message: 'failed to create report');
     }, (success) {
+      GoRouter.of(context).pop();
       showCustomToast(message: 'Report Created Successfully');
     });
     createReportLoading.value = false;
@@ -112,7 +178,7 @@ class ReportController extends GetxController {
     final result = await reportService.getReportDepartments(
         branchIdIfAdmin: branchIdIfAdmin);
     result.fold((failed) {
-      showCustomToast(message: 'failed to fetch report detail');
+      showCustomToast(message: 'failed to fetch department');
     }, (success) {
       departmentReport.value = success;
       print("department fetched data   ${departmentReport.value.toJson()}");
@@ -127,7 +193,55 @@ class ReportController extends GetxController {
   void pickFiles() async {
     final result = await FilePickerHelper.pickFilesUnder1MB();
     if (result != null) {
-      selectedFiles.addAll(result);
+      int j = 0;
+      for (int i = (selectedFiles.length); i < 3; i++) {
+        if (result.length > j) {
+          selectedFiles.add(result[j++]);
+        }
+      }
+      if (selectedFiles.length + result.length > 3) {
+        showCustomToast(message: 'max three files can be uploaded');
+      }
     }
+  }
+
+  TextEditingController reportData = TextEditingController();
+
+  RxBool reportRespondLoading = false.obs;
+
+  ///created for report respond in the report history screen ,like chat message.
+  Future<void> reportRespond() async {
+    reportRespondLoading.value = true;
+    final result = await reportService.reportRespond(
+        reportRepond:
+            ReportRespond(caseId: caseid, reportOrSolution: reportData.text),
+        fromAdmin: fromAdmin);
+    reportData.clear();
+    result.fold((failed) {
+      showCustomToast(message: 'failed to respond report');
+    }, (success) {
+      // showCustomToast(message: 'Report respond send Successfully');
+      fetchReportDetail(caseId: caseid, model: reportDetail.value);
+    });
+    reportRespondLoading.value = false;
+  }
+
+  RxBool reportResolveLoading = false.obs;
+
+  ///function created for marking the report resolve.or re open
+  Future<void> reportResolve({bool reOpen = false}) async {
+    reportResolveLoading.value = true;
+    final result = await reportService.reportRespond(
+        reportRepond: ReportRespond(
+            caseId: caseid,
+            status: reOpen == true ? '' : 'resolved',
+            reOpen: reOpen == true ? true : null));
+    result.fold((failed) {
+      showCustomToast(message: 'failed to resolve report');
+    }, (success) {
+      showCustomToast(message: 'Report resolve send Successfully');
+      fetchReportDetail(caseId: caseid);
+    });
+    reportResolveLoading.value = false;
   }
 }

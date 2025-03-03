@@ -265,6 +265,7 @@ class _BizcardProductCreateUpdateScreenState
                     ),
                     adjustHieght(khieght * .02),
                     CustomTextFormField(
+                      validate: Validate.notNull,
                       labelText: 'Name',
                       controller: businessController.businessProductName,
                       inputType: TextInputType.name,
@@ -282,6 +283,7 @@ class _BizcardProductCreateUpdateScreenState
                     ),
                     kHeight10,
                     CustomTextFormField(
+                      validate: Validate.notNull,
                       labelText: 'Description',
                       maxLines: 5,
                       controller: businessController.businessProductDescription,
@@ -345,6 +347,7 @@ class _BizcardProductCreateUpdateScreenState
                                         backgroundColor: kred);
                                     return;
                                   }
+
                                   if (widget.product?.id == null) {
                                     businessController.productAdding(context);
                                   } else {

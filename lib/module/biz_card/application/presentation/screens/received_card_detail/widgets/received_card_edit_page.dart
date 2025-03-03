@@ -285,7 +285,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                         Obx(() => Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('Selfie image',
+                                Text('Selfie Image',
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleMedium),
@@ -471,7 +471,7 @@ class _CardSecondUpdationState extends State<CardSecondUpdation> {
                                                 height: 50,
                                                 width: 50,
                                                 decoration: BoxDecoration(
-                                                    color: neonShade,
+                                                    color: kneon,
                                                     borderRadius:
                                                         kBorderRadius10),
                                                 child: const Icon(

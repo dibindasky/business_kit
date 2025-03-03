@@ -5,6 +5,7 @@ import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/text/text_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
+import 'package:bizkit/module/task/domain/model/folders/edit_task_responce/next_action_date.dart';
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/assigned_to_detail.dart';
 
 class Message {
@@ -16,6 +17,7 @@ class Message {
   FileMessage? file;
   VoiceMessage? voiceMessage;
   CurrentLocationMessage? currentLocation;
+  NextActionDate? nextActionDate;
   List<Reactions>? reactions;
   bool isLoadMore;
   bool deleted;
@@ -28,6 +30,7 @@ class Message {
   List<AssignedToDetail>? mentions;
   String? repliedTo;
   bool isEdited;
+  List<List<int>> mentionIndexes;
 
   Message({
     this.isIndicator = false,
@@ -38,6 +41,7 @@ class Message {
     this.file,
     this.voiceMessage,
     this.currentLocation,
+    this.nextActionDate,
     this.reactions,
     this.sender,
     this.messageId,
@@ -50,6 +54,7 @@ class Message {
     this.mentions,
     this.repliedTo,
     this.isEdited = false,
+    this.mentionIndexes = const [],
   });
 
   // Convert a Message instance to a Map
@@ -61,6 +66,7 @@ class Message {
       'file': file?.toJson(),
       'current_location': currentLocation?.toJson(),
       'voice': voiceMessage?.toJson(),
+      'added_next_action_date': nextActionDate?.toJson(),
       'sender': sender,
       'message_id': messageId,
       'is_load_more': isLoadMore,
@@ -97,6 +103,10 @@ class Message {
           ? CurrentLocationMessage.fromJson(
               json['current_location'] as Map<String, dynamic>)
           : null,
+      nextActionDate: json['added_next_action_date'] != null
+          ? NextActionDate.fromJson(
+              json['added_next_action_date'] as Map<String, dynamic>)
+          : null,
       reactions: (json['reactions'] as List<dynamic>?)
           ?.map((e) => Reactions.fromJson((e as Map<String, dynamic>)))
           .toList(),
@@ -129,6 +139,8 @@ class Message {
       return currentLocation?.messageId;
     } else if (voiceMessage != null) {
       return voiceMessage?.messageId;
+    } else if (nextActionDate != null) {
+      return nextActionDate?.messageId;
     }
     return null;
   }
@@ -147,6 +159,8 @@ class Message {
       return 'current_location';
     } else if (voiceMessage != null) {
       return 'voice';
+    } else if (nextActionDate != null) {
+      return 'added_next_action_date';
     }
     return null;
   }

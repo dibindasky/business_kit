@@ -11,6 +11,8 @@ NextActionDate _$NextActionDateFromJson(Map<String, dynamic> json) =>
       date: json['date'] as String?,
       description: json['description'] as String?,
       byWhom: json['by_whom'] as String?,
+      id: json['id'] as String?,
+      messageId: json['message_id'] as String?,
     );
 
 Map<String, dynamic> _$NextActionDateToJson(NextActionDate instance) =>
@@ -18,4 +20,6 @@ Map<String, dynamic> _$NextActionDateToJson(NextActionDate instance) =>
       'date': instance.date,
       'description': instance.description,
       'by_whom': instance.byWhom,
+      'id': instance.id,
+      'message_id': instance.messageId,
     };

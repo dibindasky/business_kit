@@ -25,6 +25,9 @@ class AttendenceController extends GetxController {
   /// attendence Loading
   RxBool attendenceLoading = false.obs;
 
+  /// timeSheet Loading
+  RxBool timeSheetLoading = false.obs;
+
   /// clock in loading
   RxBool clockInLoading = false.obs;
 
@@ -49,11 +52,28 @@ class AttendenceController extends GetxController {
   /// attendence response for a day
   var attendence = AttendenceResponce().obs;
 
+  /// attendence response with date as key and [AttendenceResponce] as value
+  RxMap<String, Rx<AttendenceResponce>> attendenceList =
+      <String, Rx<AttendenceResponce>>{}.obs;
+
   /// location lat and long for marking attendance and logout
   List<double> location = [];
 
   /// current location for marking attendance and logout
   RxString currentLocation = ''.obs;
+
+  /// for sorting time sheet
+  List<String> timeSheetSortOptions = <String>[
+    'Last Week',
+    'Last Month',
+    'Last Two Month',
+  ];
+
+  /// selected Time sheet Sort option
+  RxString selectedTimeSheetSortOption = 'Last Week'.obs;
+
+  /// date time sheet loading
+  RxBool timeSheetCalenderLoader = false.obs;
 
   /// early logout login dropdown items
   List<String> logInoutRequests = <String>['Early Logout', 'Late Login'];
@@ -87,6 +107,13 @@ class AttendenceController extends GetxController {
   /// current working hour
   RxString workingHours = '00:00'.obs;
 
+  /// selected date for time sheet
+  Rx<DateTime> selectedDate = DateTime.now().obs;
+
+  /// selected date range for attendance timesheet
+  Rx<DateTime> firstDate = DateTime.now().subtract(const Duration(days: 30)).obs,
+      lastDate = DateTime.now().obs;
+
   @override
   onInit() {
     super.onInit();
@@ -115,11 +142,117 @@ class AttendenceController extends GetxController {
     );
   }
 
+  /// fetch atedndance with the given date range
+  Future<void> fetchAttendence(
+      {required AttendenceModel attendenceModel, bool load = true}) async {
+    attendenceLoading.value = load;
+
+    final result =
+        await attendenceService.getAttendence(attendenceModel: attendenceModel);
+
+    result.fold(
+      (failure) {
+        attendenceLoading.value = false;
+      },
+      (success) {
+        attendence.value = success;
+        attendenceLoading.value = false;
+        earlyLoginLogoutDate.value = success.date ?? '';
+        // change home page buttons positions
+        final controller = Get.find<AttendenceHomeConroller>();
+        if (isUserOnBreak() != null) {
+          if (controller.alignments.first == Alignment.centerLeft) {
+            controller.alignments.value = [
+              Alignment.center,
+              Alignment.centerLeft,
+              Alignment.centerRight
+            ];
+          }
+        } else {
+          controller.alignments.value = [
+            Alignment.centerLeft,
+            Alignment.center,
+            Alignment.centerRight
+          ];
+        }
+        getWorkingHours();
+      },
+    );
+  }
+
+  /// change date selection
+  void handleDateSelection(DateTime date) async {
+    selectedDate.value = date;
+    if (attendenceList[DateTimeFormater.dateTimeFormat(date)] != null) {
+      final sendDate = DateTimeFormater.dateTimeFormat(date);
+      fetchTimeSheet(
+        attendenceModel: AttendenceModel(
+            employeeId: await SecureStorage.getEmpId(),
+            toDate: sendDate,
+            fromDate: sendDate),
+      );
+    }
+  }
+
+  void changeSortSelectionTimeSheet(String? value) async {
+    if (value == null) return;
+    timeSheetCalenderLoader.value = true;
+    Timer(const Duration(milliseconds: 300),(){
+      timeSheetCalenderLoader.value = false;
+    });
+    selectedTimeSheetSortOption.value = value;
+    lastDate.value = DateTime.now();
+    AttendenceModel model = AttendenceModel(
+        employeeId: await SecureStorage.getEmpId(),
+        toDate: DateTimeFormater.dateTimeFormat(lastDate.value));
+    switch (value) {
+      case 'Last Week':
+        firstDate.value = DateTime.now().subtract(const Duration(days: 7));
+        model.fromDate = DateTimeFormater.dateTimeFormat(firstDate.value);
+        fetchTimeSheet(attendenceModel: model);
+        break;
+      case 'Last Month':
+        firstDate.value = DateTime.now().subtract(const Duration(days: 30));
+        model.fromDate = DateTimeFormater.dateTimeFormat(firstDate.value);
+        fetchTimeSheet(attendenceModel: model);
+        break;
+      case 'Last Two Month':
+        firstDate.value = DateTime.now().subtract(const Duration(days: 60));
+        model.fromDate = DateTimeFormater.dateTimeFormat(firstDate.value);
+        fetchTimeSheet(attendenceModel: model);
+        break;
+      default:
+    }
+  }
+
+  /// fetch atedndance with the given date range
+  Future<void> fetchTimeSheet(
+      {required AttendenceModel attendenceModel, bool load = true}) async {
+    timeSheetLoading.value = load;
+
+    final result = await attendenceService.getAttendenceList(
+        attendenceModel: attendenceModel);
+
+    result.fold(
+      (failure) {
+        timeSheetLoading.value = false;
+      },
+      (success) {
+        for (AttendenceResponce data in success) {
+          attendenceList[data.date ?? ''] = data.obs;
+        }
+        timeSheetLoading.value = false;
+      },
+    );
+  }
+
   /// is user clocked in return true
-  bool isUserClockIn() => attendence.value.attendance?.loginTime != null;
+  bool isUserClockIn() =>  true;
+  // attendence.value.attendance?.loginTime != null;
 
   /// is user clocked out return true
-  bool isUserClockOut() => attendence.value.attendance?.logoutTime != null;
+  bool isUserClockOut() => true;
+  // attendence.value.attendance?.logoutTime != null;
 
   /// is user on break return break id
   Break? isUserOnBreak() {
@@ -220,44 +353,6 @@ class AttendenceController extends GetxController {
     return clockout;
   }
 
-  /// fetch atedndance with the given date range
-  Future<void> fetchAttendence(
-      {required AttendenceModel attendenceModel, bool load = true}) async {
-    attendenceLoading.value = load;
-
-    final result =
-        await attendenceService.getAttendence(attendenceModel: attendenceModel);
-
-    result.fold(
-      (failure) {
-        attendenceLoading.value = false;
-      },
-      (success) {
-        attendence.value = success;
-        attendenceLoading.value = false;
-        earlyLoginLogoutDate.value = success.date ?? '';
-        // change home page buttons positions
-        final controller = Get.find<AttendenceHomeConroller>();
-        if (isUserOnBreak() != null) {
-          if (controller.alignments.first == Alignment.centerLeft) {
-            controller.alignments.value = [
-              Alignment.center,
-              Alignment.centerLeft,
-              Alignment.centerRight
-            ];
-          }
-        } else {
-          controller.alignments.value = [
-            Alignment.centerLeft,
-            Alignment.center,
-            Alignment.centerRight
-          ];
-        }
-        getWorkingHours();
-      },
-    );
-  }
-
   /// mark break out
   Future<bool?> markBreakOut(String? modeOfBreak) async {
     bool? mark;
@@ -317,18 +412,18 @@ class AttendenceController extends GetxController {
     workingHours.value = '00:00';
     final attendance = attendence.value.attendance;
     if (isUserClockIn() && isUserClockOut()) {
-      final diff = DateTimeFormater.calculateDateDifferenceHHMM(
-          getDateTimeFromDateAndTimeString(
-              attendance?.date ?? '', attendance?.loginTime ?? '')!,
-          getDateTimeFromDateAndTimeString(
-              attendance?.date ?? '', attendance?.logoutTime ?? '')!);
-      workingHours.value = diff;
-    } else if (isUserClockIn() && !isUserClockOut()) {
-      final diff = DateTimeFormater.calculateDateDifferenceHHMM(
-          getDateTimeFromDateAndTimeString(
-              attendance?.date ?? '', attendance?.loginTime ?? '')!,
-          DateTime.now());
-      workingHours.value = diff;
+    //   final diff = DateTimeFormater.calculateDateDifferenceHHMM(
+    //       getDateTimeFromDateAndTimeString(
+    //           attendance?.date ?? '', attendance?.loginTime ?? '')!,
+    //       getDateTimeFromDateAndTimeString(
+    //           attendance?.date ?? '', attendance?.logoutTime ?? '')!);
+    //   workingHours.value = diff;
+    // } else if (isUserClockIn() && !isUserClockOut()) {
+    //   final diff = DateTimeFormater.calculateDateDifferenceHHMM(
+    //       getDateTimeFromDateAndTimeString(
+    //           attendance?.date ?? '', attendance?.loginTime ?? '')!,
+    //       DateTime.now());
+    //   workingHours.value = diff;
     } else {
       workingHours.value = '00:00';
     }

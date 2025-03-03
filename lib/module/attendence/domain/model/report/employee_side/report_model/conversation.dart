@@ -1,3 +1,4 @@
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'conversation.g.dart';
@@ -8,7 +9,7 @@ class Conversation {
   String? reportedFrom;
   @JsonKey(name: 'report_or_solution')
   String? reportOrSolution;
-  DateTime? time;
+  String? time;
   String? name;
   @JsonKey(name: 'profile_picture')
   String? profilePicture;
@@ -27,7 +28,10 @@ class Conversation {
   });
 
   factory Conversation.fromJson(Map<String, dynamic> json) {
-    return _$ConversationFromJson(json);
+    final data = _$ConversationFromJson(json);
+    final dateString = DateTimeFormater.formatDateTimeDDMMYYYYHHMMSS(
+        DateTime.parse(data.time ?? ''));
+    return data.copyWith(time: dateString.substring(0, dateString.length - 3));
   }
 
   Map<String, dynamic> toJson() => _$ConversationToJson(this);
@@ -35,7 +39,7 @@ class Conversation {
   Conversation copyWith({
     String? reportedFrom,
     String? reportOrSolution,
-    DateTime? time,
+    String? time,
     String? name,
     String? profilePicture,
     String? designation,

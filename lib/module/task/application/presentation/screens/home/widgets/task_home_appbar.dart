@@ -32,86 +32,34 @@ class TaskHomeAppBar extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Obx(
-          () => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 5),
-            child: Column(
+        Expanded(
+          child: Column(
+                 crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                GestureDetector(
-                  onTap: () => accountSwitchingBottomSheet(context),
-                  child: Row(
-                    children: [
-                      Text(
-                        "Hello, ${authController.userName.value}",
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(fontSize: 15.5),
-                      ),
-                      const Icon(Icons.arrow_drop_down)
-                    ],
+               Obx(
+                  () => GestureDetector(
+                    onTap: () => accountSwitchingBottomSheet(context),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            "Hello, ${authController.userName.value}",
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(fontSize: 16),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const Icon(Icons.arrow_drop_down)
+                      ],
+                    ),
                   ),
-                ),
-                // Obx(() => AnimatedContainer(
-                //       duration: const Duration(milliseconds: 300),
-                //       child: homeController
-                //                   .loadingForRecentTasksNetwork.value ||
-                //               homeController
-                //                   .loadingForRecentTasksNetworkError.value
-                //           ? Row(
-                //               children: [
-                //                 Text(
-                //                   homeController
-                //                           .loadingForRecentTasksNetworkError
-                //                           .value
-                //                       ? 'syncing failed'
-                //                       : 'syncing...',
-                //                   style: Theme.of(context)
-                //                       .textTheme
-                //                       .displaySmall
-                //                       ?.copyWith(
-                //                         color: homeController
-                //                                 .loadingForRecentTasksNetworkError
-                //                                 .value
-                //                             ? kred
-                //                             : kneonDark,
-                //                       ),
-                //                 ),
-                //                 TweenAnimationBuilder(
-                //                   tween:
-                //                       Tween<double>(begin: 0, end: 2 * math.pi),
-                //                   duration: const Duration(seconds: 1),
-                //                   builder: (context, double angle, child) {
-                //                     return Transform.rotate(
-                //                       angle: angle,
-                //                       child: Icon(
-                //                         Icons.sync,
-                //                         color: homeController
-                //                                 .loadingForRecentTasksNetworkError
-                //                                 .value
-                //                             ? kred
-                //                             : kneonDark,
-                //                         size: 15,
-                //                       ),
-                //                     );
-                //                   },
-                //                   onEnd: () {
-                //                     // Repeat the animation
-                //                     taskController.isSyncing.value
-                //                         ? Future.delayed(Duration.zero, () {
-                //                             (context as Element)
-                //                                 .markNeedsBuild();
-                //                           })
-                //                         : null;
-                //                   },
-                //                 ),
-                //               ],
-                //             )
-                //           : kempty,
-                //     ))
+                ), 
+              
               ],
             ),
-          ),
         ),
         Row(
           children: [

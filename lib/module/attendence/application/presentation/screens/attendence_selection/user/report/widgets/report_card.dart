@@ -8,15 +8,23 @@ class ReportCard extends StatelessWidget {
   final Color color;
   final Color textColor;
   final String title1;
-  final String? title2;
+  final String? status;
+  final String? date;
+  final String? name;
+  final String? department;
   final IconData? icon;
   final Color? iconColor;
+  final VoidCallback? onTap;
 
   const ReportCard({
     super.key,
     required this.color,
     required this.title1,
-    this.title2,
+    this.onTap,
+    this.status,
+    this.date,
+    this.name,
+    this.department,
     this.icon,
     this.iconColor,
     required this.textColor,
@@ -26,56 +34,100 @@ class ReportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return FadeInRight(
       animate: true,
-      child: Container(
-        width: 200.w,
-        height: 90,
-        decoration: BoxDecoration(
-          color: icon != null ? color : knill,
-          border: icon == null ? Border.all() : null,
-          borderRadius: BorderRadius.circular(8.0),
-        ),
-        child: Column(
-          mainAxisAlignment:
-              icon != null ? MainAxisAlignment.end : MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                if (icon != null)
-                  Align(
-                    alignment: Alignment.topLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Icon(
-                        icon,
-                        color: iconColor,
-                      ),
-                    ),
-                  ),
-                Center(
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          margin: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(10),
+          width: 220.w,
+          decoration: BoxDecoration(
+            color: icon != null ? color : knill,
+            border: icon == null ? Border.all(color: kGreyDark) : null,
+            borderRadius: BorderRadius.circular(12.0),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 4,
+                spreadRadius: 1,
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left:  5),
+                child: Text(
+                  title1,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(color: textColor, fontWeight: FontWeight.bold),
+                ),
+              ),
+              if (name != null && name!.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4,left: 5),
                   child: Text(
-                    textAlign: TextAlign.center,
-                    title1,
+                    name!,
                     style: Theme.of(context)
                         .textTheme
-                        .bodySmall
+                        .bodyMedium
                         ?.copyWith(color: textColor),
                   ),
                 ),
-                Center(
+              if (department != null && department!.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4,left: 5),
                   child: Text(
-                    title2 ?? '',
+                    department!,
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall
-                        ?.copyWith(color: textColor, fontSize: 14.sp),
+                        ?.copyWith(color: kGreyDark),
                   ),
                 ),
-                kHeight20
-              ],
-            ),
-          ],
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (date != null && date!.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4,left: 5),
+                      child: Text(
+                        date!,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: kGreyDark ),
+                      ),
+                    ),
+                  if (icon != null || status != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4,),
+                      child: Row(
+                        children: [
+                          if (status != null)
+                            Text(
+                              status!,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(color: kDarkRed),
+                            ),    
+                          if (icon != null)
+                            Icon(
+                              icon,
+                              color: iconColor,
+                              size: 12,
+                            ),
+                          if (icon != null && status != null) kWidth5,
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

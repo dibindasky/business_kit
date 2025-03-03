@@ -15,7 +15,7 @@ BizCardUsers _$BizCardUsersFromJson(Map<String, dynamic> json) => BizCardUsers(
       companyName: json['company_name'],
       profilePicture: json['profile_picture'] as String?,
       bizcardId: json['bizcard_id'] as String?,
-      connectionRequestId: json['connectionRequestId'] as String?,
+      connectionRequestId: json['conection_id'] as String?,
       checkLoading: json['checkLoading'] as bool? ?? false,
       connectionExist: json['connection_exist'] as bool?,
     );
@@ -31,6 +31,6 @@ Map<String, dynamic> _$BizCardUsersToJson(BizCardUsers instance) =>
       'profile_picture': instance.profilePicture,
       'bizcard_id': instance.bizcardId,
       'connection_exist': instance.connectionExist,
-      'connectionRequestId': instance.connectionRequestId,
+      'conection_id': instance.connectionRequestId,
       'checkLoading': instance.checkLoading,
     };

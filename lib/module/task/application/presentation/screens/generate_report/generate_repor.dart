@@ -161,7 +161,7 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
       child: Obx(
         () => SizedBox(
           width: double.infinity,
-          height: khieght * 0.6,
+          height: khieght * 0.5,
           child: ListView(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             children: [
@@ -179,23 +179,23 @@ class _ScreenTaskReportGeneratorState extends State<ScreenTaskReportGenerator> {
                       color: kGreyNormal,
                     ),
               ),
-              adjustHieght(15.h),
-              TaskTextField(
-                onSubmitted: (value) => FocusScope.of(context).unfocus(),
-                onTapOutside: () => FocusScope.of(context).unfocus(),
-                textImputAction: TextInputAction.done,
-                onChanged: (value) {
-                  taskController.searchTasks();
-                },
-                controller: taskController.taskSearchController,
-                hintText: 'Search with title , des , type etc..',
-                showBorder: true,
-                fillColor: knill,
-                suffixIcon: IconButton(
-                  onPressed: () {},
-                  icon: const Icon(Icons.search),
-                ),
-              ),
+              // adjustHieght(15.h),
+              // TaskTextField(
+              //   onSubmitted: (value) => FocusScope.of(context).unfocus(),
+              //   onTapOutside: () => FocusScope.of(context).unfocus(),
+              //   textImputAction: TextInputAction.done,
+              //   onChanged: (value) {
+              //     taskController.searchTasks();
+              //   },
+              //   controller: taskController.taskSearchController,
+              //   hintText: 'Search with title , des , type etc..',
+              //   showBorder: true,
+              //   fillColor: knill,
+              //   suffixIcon: IconButton(
+              //     onPressed: () {},
+              //     icon: const Icon(Icons.search),
+              //   ),
+              // ),
 
               adjustHieght(10.h),
               Obx(() => _buildCheckboxRow(

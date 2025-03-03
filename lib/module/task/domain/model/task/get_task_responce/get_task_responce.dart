@@ -149,6 +149,7 @@ class GetTaskResponce {
     assignedUsers.insert(
         0,
         AssignedToDetail(
+            id: task.createdUserDetails?.id ?? '',
             name: task.createdUserDetails?.name ?? '',
             profilePicture: task.createdUserDetails?.profilePicture ?? '',
             userId: task.createdUserDetails?.id ?? ''));

@@ -11,8 +11,7 @@ import 'package:bizkit/module/attendence/application/controller/navabar/navabar_
 import 'package:bizkit/module/attendence/application/controller/notifications/attendance_notification.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
-import 'package:bizkit/module/attendence/domain/model/attendence/attendance_notification/attendance_notification.dart';
-import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendance.dart';
+import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/business_details.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/personal_details.dart';
@@ -25,7 +24,6 @@ import 'package:bizkit/module/biz_card/application/controller/prompt/prompt_cont
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/text_extraction/text_extraction_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/received_card/received_card_controller.dart';
-import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/matcho_meter/matcho_meter_screen_controller.dart';
 import 'package:bizkit/module/module_manager/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/module/task/application/controller/caleder_view/calender_view.dart';
@@ -37,9 +35,7 @@ import 'package:bizkit/module/task/application/controller/hierarchy/hierarchy_co
 import 'package:bizkit/module/task/application/controller/home_controller/home_controller.dart';
 import 'package:bizkit/module/task/application/controller/navbar/navbar_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
-import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -51,7 +47,6 @@ class ModuleController extends GetxController {
   /// chooose a module
   Future<void> chooseModule(BuildContext context,
       {required Module? module}) async {
-    final accessController = Get.find<AccessController>();
     log('choose module -----> $module');
     switch (module) {
       case Module.card:
@@ -62,7 +57,8 @@ class ModuleController extends GetxController {
         await initCardControllers();
         context.go(Routes.bizCardNavbar);
         Get.find<NavbarController>().changeBottomBar(1);
-        LocalStoragePreference.setLastUsedModule(getStringFromModule(module)!);
+        await LocalStoragePreference.setLastUsedModule(
+            getStringFromModule(module)!);
         currentModule.value = Module.card;
         break;
       case Module.task:
@@ -73,7 +69,8 @@ class ModuleController extends GetxController {
         await initTaskControllers();
         context.go(Routes.taskNavbar);
         Get.find<TaskNavbarController>().changeBottomIndex(1);
-        LocalStoragePreference.setLastUsedModule(getStringFromModule(module)!);
+        await LocalStoragePreference.setLastUsedModule(
+            getStringFromModule(module)!);
         currentModule.value = Module.task;
         break;
       case Module.attendance:
@@ -81,16 +78,17 @@ class ModuleController extends GetxController {
           Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
           return;
         }
-        if (accessController.isUser()) {
-          showCustomToast(
-              message: 'This account is not part of any business organisation',
-              backgroundColor: kred);
-          return;
-        }
+        // if (accessController.isUser()) {
+        //   showCustomToast(
+        //       message: 'This account is not part of any business organisation',
+        //       backgroundColor: kred);
+        //   return;
+        // }
         await initAttendanceControllers();
         context.go(Routes.attendenceNavbar);
         Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
-        LocalStoragePreference.setLastUsedModule(getStringFromModule(module)!);
+        await LocalStoragePreference.setLastUsedModule(
+            getStringFromModule(module)!);
         currentModule.value = Module.attendance;
         break;
       default:
@@ -145,6 +143,7 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => LeaveController());
     Get.lazyPut(() => ReportController());
     Get.lazyPut(() => HolidayController());
+    Get.lazyPut(() => RulesController());
   }
 
 // [--------------------------------delete controlleres------------------------]
@@ -260,6 +259,9 @@ class ModuleController extends GetxController {
     }
     if (Get.isRegistered<HolidayController>()) {
       await Get.delete<HolidayController>();
+    }
+    if (Get.isRegistered<RulesController>()) {
+      await Get.delete<RulesController>();
     }
   }
 }

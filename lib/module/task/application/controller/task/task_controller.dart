@@ -457,6 +457,7 @@ class CreateTaskController extends GetxController {
               taskLocalService
                   .addTaskFullDetailsToLocalStorageIfNotPresentInStorage(
                       taskModel: singleTask.value);
+              getNotAcceptedParticipants(taskId);
               break;
             default:
           }
@@ -787,9 +788,27 @@ class CreateTaskController extends GetxController {
 
   // Method to handle file selection
   void pickFiles() async {
-    final result = await FilePickerHelper.pickFilesUnder1MB();
+    final result = await FilePickerHelper.pickFilesUnder1MB(allowedExtensions: [
+      'pdf',
+      'jpeg',
+      'png',
+      'jpg',
+    ]);
     if (result != null) {
-      selectedFiles.addAll(result);
+      bool error = false;
+      for (var file in result) {
+        if (file.extension != null &&
+            ['pdf', 'jpeg', 'png', 'jpg']
+                .contains(file.extension!.toLowerCase())) {
+          selectedFiles.insert(0, file);
+        } else {
+          error = true;
+        }
+      }
+      if (error) {
+        showCustomToast(
+            message: 'Files of type pdf, jpeg, png, jpg can be used');
+      }
     }
   }
 
@@ -916,9 +935,7 @@ class CreateTaskController extends GetxController {
     taskEditLoading.value = true;
     if (fromTaskDetail) {
       taskModel.assignedTo = addParticipantsList
-          .map(
-            (e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted),
-          )
+          .map((e) => TaskAssignedTo(user: e.userId, isAccepted: e.isAccepted))
           .toList();
       print(
           'users list ->  ${(taskModel.assignedTo ?? <TaskAssignedTo>[]).map((e) => '${e.user} ${e.user == singleTask.value.createdBy}').toList().join('-')}');
@@ -966,6 +983,10 @@ class CreateTaskController extends GetxController {
       taskModel.tags = tagsForEdit;
       taskModel.removedUsers = notSelectedPendingUserIds;
     }
+    List<TaskAssignedTo> listAssigine =
+        taskModel.assignedTo ?? <TaskAssignedTo>[];
+    listAssigine.removeWhere((e) => e.user == singleTask.value.createdBy);
+    taskModel.assignedTo = listAssigine;
     log('taskModel =a= > ${taskModel.assignedTo?.map((e) => e.user)}');
     log('taskModel =r= > ${taskModel.removedUsers}');
     final result = await taskService.editTask(taskModel: taskModel);
@@ -2629,7 +2650,11 @@ class CreateTaskController extends GetxController {
     loadingForNextActionDate.value = true;
 
     var userData = await SecureStorage.getToken();
-
+    var nextAction = NextActionDate(
+      date: nextActionDate.value,
+      description: nexActiondateDescriptionController.text,
+      byWhom: userData.uid,
+    );
     var list = singleTask.value.nextActionDate
             ?.map(
               (nextActionDateDatas) => NextActionDate(
@@ -2641,13 +2666,10 @@ class CreateTaskController extends GetxController {
             .toList() ??
         [];
 
-    list.add(NextActionDate(
-      date: nextActionDate.value,
-      description: nexActiondateDescriptionController.text,
-      byWhom: userData.uid,
-    ));
+    list.add(nextAction);
 
     createNadModel.nextActionDate = list;
+    createNadModel.addedNextActionDate = [nextAction];
     createNadModel.updatedMessage =
         '''New Action Date has been added to '${singleTask.value.title ?? ''}'.''';
 
@@ -2756,6 +2778,7 @@ class CreateTaskController extends GetxController {
   /// get all the participants that not accepted the task yet
   Future<void> getNotAcceptedParticipants(String taskId) async {
     if (taskId != singleTask.value.id) return;
+    participantsNotAccepetYet.value = [];
     final result = await taskService.getAssignedParticipants(taskId: taskId);
     result.fold((l) {
       participantsNotAccepetYet.value = [];

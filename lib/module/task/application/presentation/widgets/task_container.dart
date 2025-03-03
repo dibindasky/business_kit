@@ -138,7 +138,6 @@ class TaskContainer extends StatelessWidget {
             children: [
               Card(
                 elevation: 1,
-
                 color: !controller.selectedIndices.contains(index)
                     ? Theme.of(context).colorScheme.onTertiary
                     : kwhite.withOpacity(.2),
@@ -372,15 +371,7 @@ class TaskContainer extends StatelessWidget {
                                                                         ?.taskId ??
                                                                     ''
                                                               ]));
-                                                  taskFolderController
-                                                      .fetchAllTasksInsideAInnerFolder(
-                                                          InnerFolderTasksGetParamsModel(
-                                                              folderId:
-                                                                  folderId ??
-                                                                      '',
-                                                              innerFolderId:
-                                                                  innerFolderId ??
-                                                                      ''));
+                                                  
                                                 } else {
                                                   taskFolderController
                                                       .tasksAddToFolder(
@@ -394,14 +385,6 @@ class TaskContainer extends StatelessWidget {
                                                               ''
                                                         ]),
                                                   );
-
-                                                  taskFolderController
-                                                      .fetchTasksInsideFolder(
-                                                          taskInsideFolder:
-                                                              GetTaskInsideAFolderParamsModel(
-                                                                  folderId:
-                                                                      folderId ??
-                                                                          ''));
                                                 }
                                               },
                                               title: 'Remove task',
@@ -492,19 +475,11 @@ class TaskContainer extends StatelessWidget {
                   ),
                 ),
               ),
-              // Positioned(
-              //   top: 35,
-              //   bottom: 35,
-              //   left: 4,
-              //   child: Container(
-              //     color: kgrey.withOpacity(0.4),
-              //     width: 4,
-              //     height: 5,
-              //   ),
-              // ),
               Obx(() {
-                final count = messageCountController.unreadCounts[taskId];
-                if (count == null || count.value == 0) return kempty;
+                final count = messageCountController.unreadCounts[taskId] ?? 0;
+                final mention =
+                    messageCountController.mentionsCount[taskId] ?? 0;
+                if (count == 0 && mention == 0) return kempty;
                 return Positioned(
                   top: 0,
                   right: 0,
@@ -514,7 +489,7 @@ class TaskContainer extends StatelessWidget {
                     decoration: BoxDecoration(
                         borderRadius: kBorderRadius10, color: kneonShade),
                     child: Text(
-                      '${count.value}',
+                      mention != 0 ? '$mention@' : '$count',
                       style: textThinStyle1.copyWith(color: kblack),
                     ),
                   ),

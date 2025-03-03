@@ -8,6 +8,7 @@ import 'package:bizkit/module/task/domain/model/folders/edit_folder_model/edit_f
 import 'package:bizkit/module/task/domain/model/folders/filter_folder_by_deadline_model/filter_folder_by_deadline_model.dart';
 import 'package:bizkit/module/task/domain/model/folders/filter_folders_by_deadlin_success_responce/filtered_folder.dart';
 import 'package:bizkit/module/task/domain/model/folders/folder_model/folder_model.dart';
+import 'package:bizkit/module/task/domain/model/folders/folder_task_search_query/folder_task_search_query.dart';
 import 'package:bizkit/module/task/domain/model/folders/get_task_inside_a_folder_params_model/get_task_inside_a_folder_params_model.dart';
 import 'package:bizkit/module/task/domain/model/folders/get_tasks_inside_folder_success_responce/inner_folder.dart';
 import 'package:bizkit/module/task/domain/model/folders/get_tasks_inside_folder_success_responce/task.dart';
@@ -22,6 +23,7 @@ import 'package:bizkit/module/task/domain/model/folders/inner_folder/merge_inner
 import 'package:bizkit/module/task/domain/model/folders/inner_folder/task_add_or_delete_inner_folder_model/task_add_or_delete_inner_folder_model.dart';
 import 'package:bizkit/module/task/domain/model/folders/merge_folder_model/merge_folder_model.dart';
 import 'package:bizkit/module/task/domain/model/folders/task_add_to_folder_model/task_add_to_folder_model.dart';
+import 'package:bizkit/module/task/domain/model/task/self_to_others_type_responce/task.dart';
 import 'package:bizkit/module/task/domain/model/task/spot_light_task/spot_light_task.dart';
 import 'package:bizkit/module/task/domain/repository/service/folder_repo.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -69,6 +71,22 @@ class TaskFolderController extends GetxController {
 
   final FolderRepo folderService = FolderService();
 
+  RxBool taskSearchLoading = false.obs;
+
+  RxBool taskSearchLoadMoreLoading =
+      false.obs; // Loading state for loading more task search results
+
+  final ScrollController taskSearchScrollController =
+      ScrollController(); // Scroll controller for task search
+
+  int taskSearchPageNumber = 1;
+
+  RxList<Task> tasksSearch = <Task>[].obs;
+
+  RxList<Task> selectedTasks = <Task>[].obs;
+
+  TextEditingController taskSearchController = TextEditingController();
+
   @override
   void onInit() {
     final DateTime todaydate = DateTime.now();
@@ -78,6 +96,8 @@ class TaskFolderController extends GetxController {
     filterFoldersByDeadline(
         filterFolder:
             FilterFolderByDeadlineModel(filterDate: deadlineDate.value));
+    taskSearchScrollController.addListener(tasksSearchScrollListener);
+
     super.onInit();
   }
 
@@ -191,6 +211,70 @@ class TaskFolderController extends GetxController {
     isLoading.value = false;
   }
 
+  bool folder = true;
+  String folderOrInnerFolderId = '';
+
+  void searchTasks(bool folder, String id) async {
+    folderOrInnerFolderId = id;
+    this.folder = folder;
+    taskSearchLoading.value = true;
+    taskSearchPageNumber = 1;
+    tasksSearch.value = [];
+    final result = await folderService.taskSearch(
+        folderTaskSearchQuery: FolderTaskSearchQuery(
+            folderId: folder ? id : null,
+            innerFolderId: folder ? null : id,
+            page: taskSearchPageNumber,
+            pageSize: 20,
+            searchTerm: taskSearchController.text));
+    result.fold(
+      (failure) {
+        taskSearchLoading.value = false;
+        log(failure.message.toString());
+      },
+      (success) {
+        tasksSearch.assignAll(success.data ?? []);
+        taskSearchLoading.value = false;
+      },
+    );
+  }
+
+  void tasksSearchScrollListener() {
+    if (taskSearchScrollController.position.pixels ==
+        taskSearchScrollController.position.maxScrollExtent) {
+      searchTasksLoadMore();
+    }
+  }
+
+  void searchTasksLoadMore() async {
+    if (taskSearchLoadMoreLoading.value == true) {
+      return;
+    }
+    taskSearchLoadMoreLoading.value = true;
+
+    final result = await folderService.taskSearch(
+        folderTaskSearchQuery: FolderTaskSearchQuery(
+            searchTerm: taskSearchController.text,
+            page: ++taskSearchPageNumber,
+            folderId: folder ? folderOrInnerFolderId : null,
+            innerFolderId: folder ? null : folderOrInnerFolderId,
+            pageSize: 20));
+    result.fold(
+      (failure) {
+        taskSearchLoadMoreLoading.value = false;
+        log(failure.message.toString());
+      },
+      (success) {
+        tasksSearch.addAll(success.data!.where(
+          (task) => !tasksSearch.any(
+            (existingTask) => existingTask.id == task.id,
+          ),
+        ));
+        taskSearchLoadMoreLoading.value = false;
+      },
+    );
+  }
+
   void deleteFolder({
     required DeleteFolderModel deleteFolder,
   }) async {
@@ -255,6 +339,10 @@ class TaskFolderController extends GetxController {
                 backgroundColor: Get.isDarkMode ? klightGrey : kblack,
                 textColor: Get.isDarkMode ? kblack : kwhite,
               );
+        if (!addOrDelete) {
+          tasksInsideFolder
+              .removeWhere((e) => e.taskId == taskAddToFolder.tasks?.first);
+        }
         isLoading.value = false;
       },
     );
@@ -466,7 +554,6 @@ class TaskFolderController extends GetxController {
         log(failure.message.toString());
       },
       (success) {
-        isLoading.value = false;
         addOrDelete == true
             ? showCustomToast(
                 message: 'Tasks added successfully',
@@ -478,6 +565,10 @@ class TaskFolderController extends GetxController {
                 backgroundColor: Get.isDarkMode ? klightGrey : kblack,
                 textColor: Get.isDarkMode ? kblack : kwhite,
               );
+        if (!addOrDelete) {
+          tasksInsideInnerFolder.removeWhere(
+              (e) => e.taskId == taskAddOrDelete.innerFolderTasks?.first);
+        }
         isLoading.value = false;
       },
     );

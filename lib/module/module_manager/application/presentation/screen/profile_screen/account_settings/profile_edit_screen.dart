@@ -5,13 +5,11 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
-import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 
 class ScreenProfileEdit extends StatelessWidget {
   const ScreenProfileEdit({super.key});
@@ -115,19 +113,7 @@ class ScreenProfileEdit extends StatelessWidget {
                                                         builder: (context) =>
                                                             const ProfileBottomSheet(),
                                                       );
-                                                      // cameraAndGalleryPickImage(
-                                                      //     context: context,
-                                                      //     onPressCam: () {
-                                                      //       controller
-                                                      //           .profileIamgePicking(
-                                                      //               context, true);
-                                                      //     },
-                                                      //     onPressGallery: () {
-                                                      //       controller
-                                                      //           .profileIamgePicking(
-                                                      //               context, false);
-                                                      //     },
-                                                      //     tittle: 'Pick Image');
+                                                
                                                     },
                                                     icon: const Icon(
                                                       Icons.camera_alt_rounded,

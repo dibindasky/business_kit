@@ -159,7 +159,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 maxLines: 5,
                 controller: businessController.companyStoryController,
               ),
-              kHeight5,
+              kHeight10,
               // Business Achivements
               Obx(
                 () => ImageOrTextPreviewUnderWidget(
@@ -203,7 +203,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                       text: 'Company Achievements'),
                 ),
               ),
-              kHeight10,
+              kHeight20,  
               // social media handles
               Obx(() => ImageOrTextPreviewUnderWidget(
                     onItemTap: (value, index) {
@@ -287,11 +287,8 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                           ?.map((e) => e.branchAddress ?? '')
                           .toList() ??
                       [],
-                  child: const CustomTextFormField(
-                    enabled: false,
-                    labelText: 'Branch Offices',
-                    textCapitalization: TextCapitalization.words,
-                    suffixIcon: Icon(Icons.keyboard_arrow_right_outlined),
+                  child: const CardDetailEditingButtonContainer(
+                    text: 'Branch Offices',
                   ),
                 ),
               ),

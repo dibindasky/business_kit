@@ -144,7 +144,7 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                                                     .withOpacity(0.3))),
                                         child: Center(
                                           child: Text(
-                                            'View More',
+                                            'View All',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .displaySmall

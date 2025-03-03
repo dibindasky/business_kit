@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
+import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/create_task/widgets/deadline_chooser.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/tag_selection_task_detail.dart';
@@ -40,48 +41,7 @@ class NextActionDateSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ((taskController.singleTask.value.nextActionDate?.isEmpty ??
-            //             true) &&
-            //         (taskController.singleTask.value.isOwned ?? false))
-            //     ? Padding(
-            //         padding: const EdgeInsets.all(8.0),
-            //         child: GestureDetector(
-            //           onTap: () {
-            //             if ((taskController.singleTask.value.isOwned ??
-            //                 false)) {
-            //               showDialog(
-            //                 context: context,
-            //                 builder: (BuildContext context) {
-            //                   return NADCreateAndUpdateDialog(
-            //                     taskId: taskId ?? '',
-            //                     taskController: taskController,
-            //                   );
-            //                 },
-            //               );
-            //             }
-            //           },
-            //           child: Container(
-            //             padding: const EdgeInsets.all(10.0),
-            //             decoration: BoxDecoration(
-            //               border: Border.all(color: kneon),
-            //               borderRadius: kBorderRadius10,
-            //             ),
-            //             child: Row(
-            //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //               children: [
-            //                 Text(
-            //                   'Add Next Action Date',
-            //                   style: Theme.of(context).textTheme.displaySmall,
-            //                 ),
-            //                 if ((taskController.singleTask.value.isOwned ??
-            //                     false))
-            //                   const Icon(Icons.add)
-            //               ],
-            //             ),
-            //           ),
-            //         ),
-            //       )
-            //     :
+            adjustHieght(5.h),
             Obx(() {
               final nextActionDate =
                   taskController.singleTask.value.nextActionDate;
@@ -100,43 +60,44 @@ class NextActionDateSection extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    adjustHieght(5.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Next Action Dates',
-                            style: Theme.of(context).textTheme.displaySmall),
+                        Text(
+                          'Next Action Dates',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 14),
+                        ),
                         if ((taskController.singleTask.value.isCompleted !=
                                     true &&
                                 taskController.singleTask.value.isKilled !=
                                     true) &&
                             taskController.singleTask.value.isOwned == true)
-                          IconButton(
-                            onPressed: () {
-                              if (internetConnectinController
-                                  .isConnectedToInternet.value) {
-                                showDialog(
-                                  context: context,
-                                  builder: (BuildContext context) {
-                                    return NADCreateAndUpdateDialog(
-                                      taskId: taskId ?? '',
-                                      taskController: taskController,
-                                    );
-                                  },
-                                );
-                              } else {
-                                showCustomToast(
-                                  message:
-                                      'You must be online to create a next action date. Please check your internet connection.',
-                                  backgroundColor: kred,
-                                );
-                              }
-                            },
-                            icon: const Icon(Icons.add),
-                          )
+                          GestureDetector(
+                              onTap: () {
+                                if (internetConnectinController
+                                    .isConnectedToInternet.value) {
+                                  showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return NADCreateAndUpdateDialog(
+                                        taskId: taskId ?? '',
+                                      );
+                                    },
+                                  );
+                                } else {
+                                  showCustomToast(
+                                    message:
+                                        'You must be online to create a next action date. Please check your internet connection.',
+                                    backgroundColor: kred,
+                                  );
+                                }
+                              },
+                              child: const Icon(Icons.add)),
                       ],
                     ),
-                    adjustHieght(10.h),
                     Center(
                       child: Text('No Next action date available',
                           style: Theme.of(context)
@@ -160,29 +121,27 @@ class NextActionDateSection extends StatelessWidget {
                                 .displaySmall
                                 ?.copyWith(fontSize: 14)),
                         if (taskController.singleTask.value.isOwned == true)
-                          IconButton(
-                            onPressed: () {
-                              if (internetConnectinController
-                                  .isConnectedToInternet.value) {
-                                showDialog(
-                                  context: context,
-                                  builder: (BuildContext context) {
-                                    return NADCreateAndUpdateDialog(
-                                      taskId: taskId ?? '',
-                                      taskController: taskController,
-                                    );
-                                  },
-                                );
-                              } else {
-                                showCustomToast(
-                                  message:
-                                      'You must be online to create a next action date. Please check your internet connection.',
-                                  backgroundColor: kred,
-                                );
-                              }
-                            },
-                            icon: const Icon(Icons.add),
-                          )
+                          GestureDetector(
+                              onTap: () {
+                                if (internetConnectinController
+                                    .isConnectedToInternet.value) {
+                                  showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return NADCreateAndUpdateDialog(
+                                        taskId: taskId ?? '',
+                                      );
+                                    },
+                                  );
+                                } else {
+                                  showCustomToast(
+                                    message:
+                                        'You must be online to create a next action date. Please check your internet connection.',
+                                    backgroundColor: kred,
+                                  );
+                                }
+                              },
+                              child: Icon(Icons.add))
                       ],
                     ),
                     adjustHieght(5.h),
@@ -335,7 +294,7 @@ class NextActionDateSection extends StatelessWidget {
                         );
                       }),
                     ),
-                    adjustHieght(3.h),
+                    adjustHieght(10.h),
                   ],
                 );
               }
@@ -347,25 +306,25 @@ class NextActionDateSection extends StatelessWidget {
   }
 }
 
-// ignore: must_be_immutable
 class NADCreateAndUpdateDialog extends StatelessWidget {
   NADCreateAndUpdateDialog(
       {super.key,
-      required this.taskController,
       this.nextActionDate,
       this.index,
       this.taskId,
+      this.chat = false,
       this.isEdit = false});
 
-  final CreateTaskController taskController;
-
   final bool? isEdit;
+  final bool chat;
   final int? index;
   final String? taskId;
-  NextActionDate? nextActionDate;
+  final NextActionDate? nextActionDate;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
+    final CreateTaskController taskController =
+        Get.find<CreateTaskController>();
     if (isEdit == true) {
       taskController.nexActiondateDescriptionController.text =
           nextActionDate?.description ?? '';
@@ -450,7 +409,19 @@ class NADCreateAndUpdateDialog extends StatelessWidget {
                           taskController.nextActionDateAddedError.value = true;
                           return;
                         }
-                        if (isEdit == true) {
+                        if (chat) {
+                          Get.find<ChatController>()
+                              .addNextActionDateMessage(
+                                  nextActionDate: NextActionDate(
+                                date: taskController.nextActionDate.value,
+                                description: taskController
+                                    .nexActiondateDescriptionController.text,
+                              ))
+                              .then((value) => GoRouter.of(context).pop());
+                          taskController.nexActiondateDescriptionController
+                              .clear();
+                          taskController.nextActionDate.value = '';
+                        } else if (isEdit == true) {
                           taskController.editNextActionDate(
                               index: index!, context: context);
                         } else {

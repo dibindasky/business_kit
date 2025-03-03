@@ -24,28 +24,28 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cardController = Get.find<CardController>();
-    return Column(
-      children: [
-        FittedBox(
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(
-              gifListCardDetail.length,
-              (index) => DetailSharingIconBizcardDetail(
-                  image: gifListCardDetail[index],
-                  onTap: () {
-                    if (!cardController.isLoading.value) {
-                      gifListCardDetailOnTap(context, index);
-                    }
-                  }),
+    return Padding(
+     padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        children: [
+          FittedBox(
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: List.generate(
+                gifListCardDetail.length,
+                (index) => DetailSharingIconBizcardDetail(
+                    image: gifListCardDetail[index],
+                    onTap: () {
+                      if (!cardController.isLoading.value) {
+                        gifListCardDetailOnTap(context, index);
+                      }
+                    }),
+              ),
             ),
           ),
-        ),
-        kHeight20,
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
+          kHeight20,
+          Row(
             mainAxisSize: MainAxisSize.max,
             // mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(
@@ -60,8 +60,8 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
                   }),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
     // return Obx(() {
     //   //  cardController.isLoading.value

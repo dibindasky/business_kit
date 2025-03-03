@@ -298,7 +298,13 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                           ),
                         ),
                       ),
-                      kHeight10,
+
+                      Obx(
+                        () => personalController.personalPhoneNumbers.isNotEmpty
+                            ? kHeight5
+                            : const SizedBox(),
+                      ),
+
                       // personal email
                       AutocompleteTextField(
                         validate: Validate.email,
@@ -335,7 +341,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                     FocusManager.instance.primaryFocus?.unfocus();
                   },
                 ),
-                kHeight10,
+                kHeight5,
                 // date of birth
                 InkWell(
                   onTap: () {
@@ -372,7 +378,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                   controller: personalController.myStoryController,
                   hintText: 'Enter description (Max: 500 characters)',
                 ),
-                kHeight5,
+                kHeight10,
                 CardDetailEditingButtonContainer(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -459,7 +465,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                         text: 'Personal Achievements'),
                   ),
                 ),
-                kHeight20,
+                kHeight15,
                 // social media handles
                 Obx(
                   () => ImageOrTextPreviewUnderWidget(
@@ -498,7 +504,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       child: const CardDetailEditingButtonContainer(
                           text: 'Personal Social Media Handles')),
                 ),
-                kHeight20,
+                kHeight10,
                 // dates to remember
                 Obx(
                   () => ImageOrTextPreviewUnderWidget(
@@ -538,7 +544,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                         text: 'Dates To Remember'),
                   ),
                 ),
-                kHeight20,
+                kHeight10,
                 // continue button
                 Obx(() => personalController.isLoading.value
                     ? const Center(child: LoadingAnimation())

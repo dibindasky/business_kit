@@ -1,6 +1,7 @@
 class FileMessage {
   String? messageType;
   String? message;
+  String? messageWithMention;
   String? userId;
   String? username;
   String? profilePicture;
@@ -18,6 +19,7 @@ class FileMessage {
   FileMessage(
       {this.messageType,
       this.message,
+      this.messageWithMention,
       this.userId,
       this.username,
       this.profilePicture,
@@ -39,6 +41,7 @@ class FileMessage {
       localId: json['local_id'] as String?,
       messageType: json['message_type'] as String?,
       message: json['message'] as String?,
+      messageWithMention: json['message_with_mention'] as String?,
       userId: json['user_id'] as String?,
       username: json['username'] as String?,
       profilePicture: json['profile_picture'] as String?,
@@ -61,6 +64,7 @@ class FileMessage {
     return {
       'message_type': messageType,
       'message': message,
+      'message_with_mention': messageWithMention,
       'user_id': userId,
       'username': username,
       'profile_picture': profilePicture,
@@ -86,6 +90,7 @@ class FileMessage {
   static const String colLocalDbId = 'local_db_id';
   static const String colMessageType = 'message_type';
   static const String colMessage = 'message';
+  static const String colMessageWithMention = 'message_with_mention';
   static const String colUserId = 'user_id';
   static const String colUsername = 'username';
   static const String colProfilePicture = 'profile_picture';

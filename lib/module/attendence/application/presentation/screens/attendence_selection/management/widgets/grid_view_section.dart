@@ -1,6 +1,8 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -16,39 +18,60 @@ class GridViewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final reportController = Get.find<ReportController>();
     final pellAndPeltController = Get.find<PeltAndPellController>();
+    final rulesController = Get.find<RulesController>();
+
     List<void Function()> myTeamActivitiesOnTaps = [
+      // team timesheet
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMsTeamTimeSheet);
       },
+      // leave managemnet
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMSLeaveAndRequests);
       },
+      // calender
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMsCalendar);
       },
+      // pell and pelt
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMsPeltAndPell);
+      },
+      // report managemet
+      () {
+        GoRouter.of(context).pushNamed(Routes.attendenceReport);
+        reportController.fromTab(true);
+        reportController.fetchPendingReportList();
+        reportController.fetchResolvedReportList();
       },
     ];
 
     List<void Function()> myActivitiesOnTaps = [
+      // my attendance time sheet
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceTimeSheet);
       },
+      // leave managemnet
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
       },
+      // rules
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceRules);
+        rulesController.fetchRules();
       },
+      // reports
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceReport);
+        reportController.fromTab(false);
         reportController.fetchPendingReportList();
         reportController.fetchResolvedReportList();
       },
+      // calender holiday and leaves
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceCalender);
       },
+      // pell and pelt
       () {
         GoRouter.of(context).pushNamed(Routes.attendencePeltAndPell);
       },
@@ -63,11 +86,13 @@ class GridViewSection extends StatelessWidget {
             onTaps: myActivitiesOnTaps,
             titles: myActivitiesTitles,
           ),
-          AttendenceSelectionGridView(
-            images: myTeamActivitiesImageUrls,
-            onTaps: myTeamActivitiesOnTaps,
-            titles: myTeamActivitiesTitles,
-          ),
+          // if user have access to management side.. then only show the tab
+          if (Get.find<AccessController>().showAttendanceManagementTab())
+            AttendenceSelectionGridView(
+              images: myTeamActivitiesImageUrls,
+              onTaps: myTeamActivitiesOnTaps,
+              titles: myTeamActivitiesTitles,
+            ),
         ],
       ),
     );

@@ -13,6 +13,7 @@ import 'package:bizkit/module/task/domain/model/chat/file/file_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll_answer.dart';
 import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
+import 'package:bizkit/module/task/domain/model/folders/edit_task_responce/next_action_date.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/create_poll.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
@@ -146,9 +147,6 @@ class ChatController extends GetxController {
   /// online users list in chat
   RxList<AssignedToDetail> chatOnlineUsers = <AssignedToDetail>[].obs;
 
-  /// users to mention in message
-  RxList<String> mentionedUserIds = <String>[].obs;
-
   /// last joined user in chat
   Rx<AssignedToDetail>? joinedUser = AssignedToDetail().obs;
 
@@ -162,21 +160,29 @@ class ChatController extends GetxController {
   /// used to show the message date seperation, where to show the date
   Map<String, DateTopMessage> dateRangeSetter = {};
 
+  /// users to mention in message
+  RxList<String> mentionedUserIds = <String>[].obs;
+
   /// show mension list for typing message
   RxList<AssignedToDetail> showMentionList = <AssignedToDetail>[].obs;
 
   /// mention map list
   Map<String, AssignedToDetail> mentionsMap = <String, AssignedToDetail>{};
 
-  /// mentions users list
-  List<AssignedToDetail?> mentionUsers = [];
-
   /// last @ index
   int? lastAtIndex;
 
-  List<MentionData> mentionTracker = []; // Tracks mention positions and users
+  /// Tracks mention positions and users
+  List<MentionData> mentionTracker = [];
+
+  /// last typed text will reflect on each user interaction
   String lastTypedText = '';
+
+  /// current cursor positon of user
   int cursorPosition = 0;
+
+  /// message for edit
+  Message? editingMessage;
 
   /// connect to the channel with task id and handle the messages form the channel
   void connectChannel(BuildContext context, {required String? taskId}) async {
@@ -284,14 +290,20 @@ class ChatController extends GetxController {
     /// is the arrived json is a message or operation
     bool isMessage = false;
     List<AssignedToDetail>? mentions;
+    String? messageWithMention;
+    List<List<int>> mentionIndexes = [];
+    // if mentions are availale convert all the mentions and create mention list
     if (decodedMessage['message'] != null) {
+      messageWithMention = decodedMessage['message'] as String?;
+      decodedMessage['message_with_mention'] = messageWithMention;
       mentions = ((decodedMessage['mentions'] as List<dynamic>?) ?? [])
           .map((e) => AssignedToDetail.fromJson(e as Map<String, dynamic>))
           .toList();
       decodedMessage['message'] = convertMentionsToNames(
-          (decodedMessage['message'] as String?) ?? '', mentions);
-      print('mentions -> ${decodedMessage['mentions']}');
-      print('message ---->   converted  ----> ${decodedMessage['message']}');
+          (decodedMessage['message'] as String?) ?? '',
+          mentions,
+          mentionIndexes);
+      print('mention index -> $mentionIndexes');
     }
     switch (decodedMessage['message_type']) {
       case 'text':
@@ -311,6 +323,7 @@ class ChatController extends GetxController {
                 ?.map((e) => Reactions.fromJson(e, uid))
                 .toList(),
             mentions: mentions,
+            mentionIndexes: mentionIndexes,
             isEdited: (decodedMessage['is_edited'] as bool?) ?? false,
             timestamp: m.timestamp);
         if (fromSend) {
@@ -369,6 +382,7 @@ class ChatController extends GetxController {
                 ?.map((e) => Reactions.fromJson(e, uid))
                 .toList(),
             mentions: mentions,
+            mentionIndexes: mentionIndexes,
             timestamp: m.timestamp);
         if (fromSend) {
           insertMessageToList(mess);
@@ -596,9 +610,6 @@ class ChatController extends GetxController {
         await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
 
-      case 'subtask_completion':
-        break;
-
       case 'delete_file':
         if (!((decodedMessage['message_exist'] as bool?) ?? true)) {
           noMessage.value = true;
@@ -657,6 +668,7 @@ class ChatController extends GetxController {
           selectedMessages
               .removeWhere((e) => e.localId == messages[index].localId);
         }
+        setDateRangeSetter();
         break;
 
       case 'reaction_update':
@@ -833,6 +845,58 @@ class ChatController extends GetxController {
         }
         break;
 
+      case 'add_next_action_date':
+        isMessage = true;
+        noMessage.value = false;
+        final m = NextActionDate.fromJson(decodedMessage, uid: uid);
+        final mess = Message(
+            localId: decodedMessage['local_id'] as String?,
+            deleted: (decodedMessage['deleted'] as bool?) ?? false,
+            nextActionDate: m,
+            sender: m.sender,
+            messageId: decodedMessage['message_id'] as String?,
+            messageType: m.messageType,
+            taskId: chatTaskId,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e, uid))
+                .toList(),
+            timestamp: m.timestamp);
+        if (fromSend) {
+          insertMessageToList(mess);
+        } else {
+          lastServerMesssage = mess;
+          final index = messages.indexWhere((element) =>
+              ((element.nextActionDate?.localId?.isNotEmpty ?? false) &&
+                  (m.localId?.isNotEmpty ?? false) &&
+                  element.nextActionDate?.localId == m.localId) ||
+              ((element.nextActionDate?.messageId?.isNotEmpty ?? false) &&
+                  (m.messageId?.isNotEmpty ?? false) &&
+                  (element.nextActionDate?.messageId == m.messageId)));
+          if (index != -1) {
+            messages[index] = mess;
+            doAnimate = false;
+            update([messages[index].localId ?? "", 'chat']);
+          } else {
+            if (m.isLoadMore) {
+              loadMoreLoading.value = false;
+              doAnimate = false;
+            }
+            insertMessageToList(mess);
+          }
+          markMessageAsRead(messageId: m.messageId ?? '');
+          Get.find<CreateTaskController>().updateTaskDetailRealTime();
+        } // if any message got seleted need to avoid a duplication
+        final selectedIndex =
+            selectedMessages.indexWhere((e) => e.localId == mess.localId);
+        if (selectedIndex != -1) {
+          selectedMessages[selectedIndex] = mess;
+        }
+        // await taskChatLocalService.insertOrUpdateMessage(message: mess);
+        break;
+
+      case 'subtask_completion':
+        break;
+
       default:
         // Handle unsupported message types if needed
         log('message type not found ${decodedMessage['message_type'] as String?}');
@@ -903,20 +967,6 @@ class ChatController extends GetxController {
     int left = 0;
     int right = messages.length - 1;
     final newMessageTime = DateTime.tryParse(m.timestamp ?? '');
-    if (newMessageTime != null) {
-      final date = DateTimeFormater.getDateByDayMonthYear(m.timestamp ?? '');
-      // '${newMessageTime.day}-${newMessageTime.month}-${newMessageTime.year}';
-      DateTopMessage dateTopper =
-          DateTopMessage(id: m.localId ?? '', time: newMessageTime);
-      if (dateRangeSetter.containsKey(date) &&
-          (dateRangeSetter[date]?.time.isBefore(dateTopper.time) ?? false)) {
-        if (dateRangeSetter[date]?.time.isAfter(dateTopper.time) ?? false) {
-          dateRangeSetter[date] = dateTopper;
-        }
-      } else {
-        dateRangeSetter[date] = dateTopper;
-      }
-    }
     // using binary search to find the position of message in chat
     while (left <= right) {
       int mid = left + (right - left) ~/ 2;
@@ -927,23 +977,41 @@ class ChatController extends GetxController {
         right = mid - 1;
       }
     }
-    // // Check if a date indicator is needed
-    // if (left == 0 ||
-    //     !_isSameDay(newMessageTime!,
-    //         DateTime.tryParse(messages[left - 1].timestamp ?? '')!)) {
-    //   // Insert a date indicator before the new message
-    //   messages.insert(
-    //       left,
-    //       Message(
-    //           timestamp: DateTime(newMessageTime!.year, newMessageTime.month,
-    //                   newMessageTime.day)
-    //               .toString(),
-    //           content: _formatDateIndicator(newMessageTime),
-    //           isIndicator: true));
-    //   left++; // Adjust the index for the new message
-    // }
     messages.insert(left, m);
+    setDateRangeSetter();
     update(['chat']);
+  }
+
+  /// set the date top indicator for chat messages
+  /// create a map [dateRangeSetter] with date and message local id
+  void setDateRangeSetter() {
+    try {
+      dateRangeSetter.clear();
+      for (var m in messages) {
+        if (m.deleted) continue;
+        final newMessageTime = DateTime.tryParse(m.timestamp ?? '');
+        if (newMessageTime != null) {
+          final date =
+              DateTimeFormater.getDateByDayMonthYear(m.timestamp ?? '');
+          DateTopMessage dateTopper =
+              DateTopMessage(id: m.localId ?? '', time: newMessageTime);
+
+          if (dateRangeSetter.containsKey(date)) {
+            if ((dateRangeSetter[date]?.time.isAfter(dateTopper.time) ??
+                false)) {
+              dateRangeSetter[date] = dateTopper;
+            } else {
+              log('not there-> date not before');
+            }
+          } else {
+            dateRangeSetter[date] = dateTopper;
+          }
+        }
+      }
+      // update(['chat']);
+    } catch (e) {
+      log('setDateRangeSetter => $e');
+    }
   }
 
   /// get deleted messages id
@@ -1025,11 +1093,6 @@ class ChatController extends GetxController {
     }
 
     lastTypedText = value;
-    print('mention list');
-    for (int i = 0; i < mentionTracker.length; i++) {
-      print(
-          '\n $i, ${mentionTracker[i].user.name}  id-> ${mentionTracker[i].user.id}');
-    }
   }
 
   /// mark the mention by user selection
@@ -1126,10 +1189,15 @@ class ChatController extends GetxController {
   void _updateMentionSuggestions(String query) {
     query = query.toLowerCase();
     if (query.isEmpty) {
-      showMentionList.value = Get.find<CreateTaskController>().participants;
+      showMentionList.value =
+          Get.find<CreateTaskController>().singleTask.value.assignedToDetails ??
+              [];
     } else {
-      showMentionList.value = Get.find<CreateTaskController>()
-          .participants
+      showMentionList.value = (Get.find<CreateTaskController>()
+                  .singleTask
+                  .value
+                  .assignedToDetails ??
+              [])
           .where((user) => (user.name ?? '').toLowerCase().contains(query))
           .toList();
     }
@@ -1197,24 +1265,120 @@ class ChatController extends GetxController {
     return message;
   }
 
-  /// convert the mentions in message to Names to display to user
-  String convertMentionsToNames(
-      String message, List<AssignedToDetail>? mentions) {
+  /// Convert the mentions in message to Names to display to user
+  /// Also track the start and end indices of each mention in the transformed text
+  String convertMentionsToNames(String message,
+      List<AssignedToDetail>? mentions, List<List<int>> mentionIndexes) {
     if (mentions == null || mentions.isEmpty) {
       return message;
     }
+
     String displayMessage = message;
     // Create a map for quick user lookup
     final userMap = {for (var user in mentions) user.id ?? '': user.name ?? ''};
-    // Find and replace all @mentions
+
+    // We'll process matches one by one to track position shifts
     RegExp mentionRegex = RegExp(r'@([a-zA-Z0-9]+)');
-    displayMessage = displayMessage.replaceAllMapped(mentionRegex, (match) {
-      String userId = match.group(1) ?? '';
-      return userMap.containsKey(userId)
-          ? '@${userMap[userId]}'
-          : match.group(0) ?? '';
-    });
+
+    // Clear existing indices since we'll recalculate them
+    mentionIndexes.clear();
+
+    // Track offset changes as we replace text
+    int offset = 0;
+
+    // Find all matches first so we can process them in order
+    final matches = mentionRegex.allMatches(message).toList();
+
+    for (final match in matches) {
+      final userId = match.group(1) ?? '';
+      final originalText = match.group(0) ?? ''; // The full @userId
+
+      if (userMap.containsKey(userId)) {
+        final userName = userMap[userId] ?? '';
+        final replacementText = '@$userName';
+
+        // Calculate the current position with offset adjustment
+        final startIndex = match.start + offset;
+
+        // Replace just this occurrence at the calculated position
+        final beforeReplacement = displayMessage.substring(0, startIndex);
+        final afterReplacement =
+            displayMessage.substring(startIndex + originalText.length);
+        displayMessage = beforeReplacement + replacementText + afterReplacement;
+
+        // Calculate end index
+        final endIndex = startIndex + replacementText.length;
+
+        // Add to our tracking list
+        mentionIndexes.add([startIndex, endIndex]);
+
+        // Update offset for future replacements
+        offset += (replacementText.length - originalText.length);
+      }
+    }
+
     return displayMessage;
+  }
+
+  /// clear mentions
+  void clearMentionsAfterEdit() {
+    controller.text = '';
+    editingMessage = null;
+    mentionedUserIds.clear();
+    showMentionList.clear();
+    mentionTracker.clear();
+    mentionsMap.clear();
+    clearSelectedMessages();
+  }
+
+  /// Initialize mentions and text field when starting to edit a message
+  void initializeMessageEdit() {
+    /// first message in selected message will be the one to edit
+    Message message = selectedMessages.first;
+    editingMessage = message;
+    // Clear any existing state
+    mentionTracker.clear();
+    mentionedUserIds.clear();
+
+    // Set the message text in the controller
+    controller.text = message.textMessage?.message ?? '';
+
+    // If the message has mentions, reconstruct the mention tracking
+    if (message.mentions?.isNotEmpty ?? false) {
+      final participants = Get.find<CreateTaskController>().participants;
+      final userMap = {for (var user in participants) user.id: user};
+
+      // Find all @mentions in the text
+      RegExp mentionRegex = RegExp(r'@([a-zA-Z0-9]+)');
+      final matches = mentionRegex
+          .allMatches(message.textMessage?.messageWithMention ?? '');
+
+      for (var match in matches) {
+        final userId = match.group(1);
+        if (userId != null && userMap.containsKey(userId)) {
+          final user = userMap[userId]!;
+          final mentionId =
+              '${user.id}_${DateTime.now().microsecondsSinceEpoch}';
+
+          mentionTracker.add(MentionData(
+            id: mentionId,
+            start: match.start,
+            end: match.end,
+            user: user,
+          ));
+        }
+      }
+
+      // Convert IDs to names in the display text
+      final displayText = convertMentionsToNames(
+          message.textMessage?.message ?? '', message.mentions, []);
+      controller.text = displayText;
+
+      // Update cursor position to end of text
+      controller.selection = TextSelection.collapsed(
+        offset: controller.text.length,
+      );
+    }
   }
 
   /// message typing..
@@ -1264,6 +1428,56 @@ class ChatController extends GetxController {
         _error = 'Failed to send message: $e';
       }
     }
+  }
+
+  /// edit text message
+  /// Edit and send a text message with mentions
+  void editTextMessage() async {
+    String text = getFormattedMessage();
+    try {
+      // Update the message's text content
+      editingMessage?.textMessage?.message = text;
+
+      Map<String, dynamic> map = {
+        "message_type": "edit_message",
+        "message": text,
+        "message_id": editingMessage?.messageId,
+      };
+
+      // Handle mentions
+      if (mentionedUserIds.isNotEmpty) {
+        // Add new mentions
+        map['mentions'] = [
+          ...mentionedUserIds.map((e) => e.toString()).toList(),
+          ...(editingMessage?.mentions?.map((e) => e.id).toList() ?? [])
+        ];
+      }
+
+      addMessageToChannel(data: map);
+
+      // Clear state after successful edit
+      controller.clear();
+      mentionedUserIds.clear();
+      mentionTracker.clear();
+      editingMessage = null;
+      firstLoad = false;
+      clearSelectedMessages();
+    } catch (e) {
+      log('Failed to edit message: $e');
+      _error = 'Failed to edit message: $e';
+      // You might want to show this error to the user
+    }
+  }
+
+  /// add next action date
+  Future<void> addNextActionDateMessage(
+      {required NextActionDate nextActionDate}) async {
+    nextActionDate.byWhom = await SecureStorage.getUserId();
+    addMessageToChannel(data: {
+      "message_type": "add_next_action_date",
+      "added_next_action_date": nextActionDate.toJson(),
+      "local_id": getUniqueId()
+    });
   }
 
   /// create poll voting
@@ -1505,6 +1719,7 @@ class ChatController extends GetxController {
   void deleteMessage() async {
     deleteFileFromChat();
     deleteTimeExpense();
+    await deleteNextActionDate();
     deleteOtherMessages();
     for (var mess in selectedMessages) {
       mess.deleted = true;
@@ -1514,7 +1729,32 @@ class ChatController extends GetxController {
           doAnimate: false,
           fromSend: true);
     }
+    setDateRangeSetter();
     clearSelectedMessages();
+  }
+
+  /// delete next action date
+  deleteNextActionDate() async {
+    final nextActionDates = selectedMessages
+        .where((e) => e.messageType == 'next_action_date')
+        .toList();
+    if (nextActionDates.isEmpty) {
+      return;
+    }
+    final userid = await SecureStorage.getUserId();
+    for (var nextActionDate in nextActionDates) {
+      addMessageToChannel(data: {
+        "message_type": "remove_next_action_date",
+        "message_id": nextActionDate.messageId,
+        "removed_next_action_date": {
+          "id": nextActionDate.nextActionDate?.id,
+          "date": nextActionDate.nextActionDate?.date,
+          "description": nextActionDate.nextActionDate?.description,
+          "by_whom": userid,
+        }
+      });
+    }
+    Get.find<CreateTaskController>().updateTaskDetailRealTime();
   }
 
   /// delete other messages

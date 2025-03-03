@@ -251,9 +251,15 @@ class MyConnectionSection extends StatelessWidget {
                                         ),
                                       )),
                             adjustHieght(5.h),
-                            Text(
-                              connection.username ?? '',
-                              style: Theme.of(context).textTheme.displaySmall,
+                            SizedBox(
+                              width: 75,
+                              child: Center(
+                                child: Text(
+                                  connection.username ?? '',
+                                  style: Theme.of(context).textTheme.displaySmall,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
                             ),
                           ],
                         );

@@ -186,19 +186,19 @@ class _BizCardDeatailAchivementsState extends State<BizCardDeatailAchivements>
                             final imageList = achievements[index].images ?? [];
                             return SizedBox(
                               height: 170.h,
-                              width: imageList.length == 1 ? kwidth : 230.w,
+                              width: imageList.length <= 1 ? kwidth : 230.w,
                               child: Stack(
                                 children: [
                                   imageList.isEmpty ||
                                           imageIndex >= imageList.length
                                       ? SizedBox(
                                           height: 170.h,
-                                          width: imageList.length == 1
+                                          width: imageList.length <= 1
                                               ? kwidth
                                               : 230.w,
                                           child: Image.asset(
                                             bizcardBgImage,
-                                            fit: BoxFit.fill,
+                                            fit: BoxFit.cover,
                                           ),
                                         )
                                       : InkWell(

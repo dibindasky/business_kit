@@ -1,6 +1,7 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/time_expence/expence_time_creation.dart';
+import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/nex_actiondate_section.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
@@ -84,6 +85,21 @@ class AttachmentsChatDialog extends StatelessWidget {
                       );
                     },
                     text: 'Current Location'),
+                AttachmentTile(
+                    iconData: Icons.date_range_outlined,
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return NADCreateAndUpdateDialog(
+                            taskId: controller.chatTaskId,
+                            chat: true,
+                          );
+                        },
+                      );
+                    },
+                    text: 'Next Action Date'),
                 // AttachmentTile(
                 //     iconData: Icons.contact_page_outlined,
                 //     onTap: () {},
