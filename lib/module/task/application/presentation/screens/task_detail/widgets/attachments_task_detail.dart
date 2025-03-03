@@ -46,7 +46,7 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                         ?.copyWith(fontSize: 14),
                   ),
                 ),
-                
+
                 const Spacer(),
                 Obx(() => controller.selectedAttachment.value
                     ? GestureDetector(
@@ -117,7 +117,7 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                       children: [
                         Expanded(
                           child: ListView.builder(
-                            itemCount: displayAttachments.length+1,
+                            itemCount: displayAttachments.length + 1,
                             scrollDirection: Axis.horizontal,
                             itemBuilder: (context, index) {
                               // If it's the last item and there are more attachments, show View More

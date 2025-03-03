@@ -72,7 +72,7 @@ class _AttendenceCreateNewReportScreenState
                       borderRadius: kBorderRadius5,
                     ),
                     child: TextFormField(
-                       textAlignVertical: TextAlignVertical.center,
+                      textAlignVertical: TextAlignVertical.center,
                       controller: reportController.reportAboutController,
                       onTapOutside: (event) => FocusScope.of(context).unfocus(),
                       expands: true,
@@ -160,7 +160,8 @@ class _AttendenceCreateNewReportScreenState
                       minLines: null,
                       style: Theme.of(context).textTheme.displaySmall,
                       decoration: InputDecoration(
-                        contentPadding: EdgeInsets.symmetric(horizontal: 17,vertical: 20),
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 17, vertical: 20),
                         border: InputBorder.none,
                         fillColor: knill,
                         hintText: 'Write here',
@@ -323,7 +324,7 @@ class _AttendenceCreateNewReportScreenState
                 }),
                 adjustHieght(50.h),
                 Obx(() => Center(
-                      child: reportController.createReportLoading.value 
+                      child: reportController.createReportLoading.value
                           ? const LoadingAnimation()
                           : EventButton(
                               width: kwidth * 0.6,
@@ -331,7 +332,7 @@ class _AttendenceCreateNewReportScreenState
                               text: 'Submit',
                               textColr: kwhite,
                               onTap: () {
-                                reportController.createReport(context); 
+                                reportController.createReport(context);
                               },
                             ),
                     )),

@@ -134,6 +134,8 @@ class CreateTaskController extends GetxController {
   /// Task type filter string [  Stores selected task TYPE in string format ]
   RxString taskType = ''.obs;
 
+  RxInt swpieHitVisible = 0.obs;
+
   /// Lists to store participants and user search responses
 // List of users available for participant selection
   var userslistNew = <UserSearchSuccessResponce>[].obs;
@@ -407,6 +409,8 @@ class CreateTaskController extends GetxController {
 
   bool channelConnected = false;
 
+  RxBool isSwipeHintVisible = true.obs;
+
   /// participants list of task
   RxList<AssignedToDetail> participants = <AssignedToDetail>[].obs;
 
@@ -414,13 +418,13 @@ class CreateTaskController extends GetxController {
   RxList<AssignedToDetail> participantsNotAccepetYet = <AssignedToDetail>[].obs;
 
   void connectChannel({required String taskId}) async {
-    print("channel connect ->>>2");
+    // print("channel connect ->>>2");
     try {
       if (channelConnected && taskId == singleTask.value.id) return;
       if (channelConnected) {
         disConnectChannel();
       }
-      print("channel connect ->>>");
+      // print("channel connect ->>>");
       final token = await SecureStorage.getToken();
       final accessToken = token.accessToken ?? '';
       webSocketService = WebSocketService(
@@ -431,7 +435,7 @@ class CreateTaskController extends GetxController {
           channelConnected = true;
           final decodedData =
               jsonDecode(data as String) as Map<String, dynamic>;
-          print("task detail page --> ${decodedData}");
+          // print("task detail page --> ${decodedData}");
           switch (decodedData['message_type']) {
             case 'task_update':
               bool? isOwned = singleTask.value.isOwned;
@@ -2786,6 +2790,27 @@ class CreateTaskController extends GetxController {
     });
   }
 
+  /// Saves the swipe count to local storage.
+  Future<void> saveSwipeCountToLocal() async {
+    final int currentCount =
+        await LocalStoragePreferenceTask.isSwipeHintVisible();
+
+    if (currentCount < 2) {
+      await LocalStoragePreferenceTask.setSwipeHintVisible(currentCount + 1);
+    }
+
+    if (currentCount + 1 >= 2) {
+      isSwipeHintVisible.value = false;
+    }
+  }
+
+  /// Retrieves the swipe count from local storage and updates visibility.
+  Future<void> getSwipeCountFromLocal() async {
+    final int savedCount =
+        await LocalStoragePreferenceTask.isSwipeHintVisible();
+    isSwipeHintVisible.value = savedCount < 2;
+  }
+
   /// clear all
   void clearAllDatas() async {
     tasksSearch.clear();
@@ -2799,6 +2824,8 @@ class CreateTaskController extends GetxController {
     deadlineDate.value = '';
     selectedFiles.clear();
     selectedTasks.clear();
+    quickTasks.clear();
+    completedQuickTasks.clear();
     taskExpenseAndTime.clear();
     taskExpenseAndTime.clear();
   }

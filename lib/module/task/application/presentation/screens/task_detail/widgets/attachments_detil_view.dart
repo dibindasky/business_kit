@@ -95,7 +95,7 @@ class ScreenTaskDetailAttachmentsDetailList extends StatelessWidget {
                     ),
                   ), // PDFs Section
             pdfAttachments.isEmpty
-                ? _buildEmptyMessage('No Documents available', context)
+                ? _buildEmptyMessage('No Documents Available', context)
                 : Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 15, vertical: 15),

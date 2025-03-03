@@ -7,17 +7,25 @@ import 'package:bizkit/module/attendence/domain/model/report/employee_side/depar
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_respond/report_respond.dart';
 import 'package:dartz/dartz.dart';
 
-abstract class ReportRepo{
+abstract class ReportRepo {
   ///[ employee side ]
-  Future<Either<Failure,List<ReportModel>>>fetchReportList({required String reportType});
-  Future<Either<Failure,ReportModel>>fetchReportDetail({required String caseId});
-  Future<Either<Failure,SuccessResponseModel>>createReport({required CreateReport createReport});
-  Future<Either<Failure,DepartmentReportModel>>getReportDepartments({String?branchIdIfAdmin});
+  Future<Either<Failure, List<ReportModel>>> fetchReportList(
+      {required String reportType});
+  Future<Either<Failure, ReportModel>> fetchReportDetail(
+      {required String caseId});
+  Future<Either<Failure, SuccessResponseModel>> createReport(
+      {required CreateReport createReport});
+  Future<Either<Failure, DepartmentReportModel>> getReportDepartments(
+      {String? branchIdIfAdmin});
 
-  Future<Either<Failure,SuccessResponseModel>>reportRespond({required ReportRespond reportRepond,bool fromAdmin=false});
-  Future<Either<Failure,SuccessResponseModel>>reportResolve({required ReportRespond reportResolve});
+  Future<Either<Failure, SuccessResponseModel>> reportRespond(
+      {required ReportRespond reportRepond, bool fromAdmin = false});
+  Future<Either<Failure, SuccessResponseModel>> reportResolve(
+      {required ReportRespond reportResolve});
 
   ///[ admin side ]
-  Future<Either<Failure,List<ReportModel>>>fetchAdminReportList({required AdminReportQuery adminReportQuery});
-  Future<Either<Failure,ReportModel>>fetchAdminReportDetail({required AdminReportQuery adminReportQuery});
+  Future<Either<Failure, List<ReportModel>>> fetchAdminReportList(
+      {required AdminReportQuery adminReportQuery});
+  Future<Either<Failure, ReportModel>> fetchAdminReportDetail(
+      {required AdminReportQuery adminReportQuery});
 }

@@ -298,8 +298,13 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Obx(()=> personalController.personalPhoneNumbers.isNotEmpty? kHeight5:const SizedBox(),
-                      ),  
+
+                      Obx(
+                        () => personalController.personalPhoneNumbers.isNotEmpty
+                            ? kHeight5
+                            : const SizedBox(),
+                      ),
+
                       // personal email
                       AutocompleteTextField(
                         validate: Validate.email,

@@ -30,8 +30,8 @@ class SocialMediaAccountsListsBottomSheet extends StatelessWidget {
         child: Column(
           children: [
             TabBar(
-              indicatorColor: Theme.of(context).colorScheme.surface,
-              labelColor: Theme.of(context).colorScheme.surface,
+              indicatorColor: Theme.of(context).colorScheme.primary,
+              labelColor: Theme.of(context).colorScheme.primary,
               dividerColor: knill,
               tabs: const [
                 Text('Personal'),

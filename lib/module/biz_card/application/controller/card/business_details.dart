@@ -149,7 +149,7 @@ class BusinesDetailsController extends GetxController {
     if (businessPhoneNumbers.contains(phone)) {
       showCustomToast(message: 'Phone number alredy exist');
     } else {
-      businessPhoneNumbers.insert(0,phone);
+      businessPhoneNumbers.insert(0, phone);
       companyNumber.text = '';
     }
     update(['businessPhoneNumber']);

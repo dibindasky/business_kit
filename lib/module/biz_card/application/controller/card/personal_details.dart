@@ -228,8 +228,7 @@ class PersonalDetailsController extends GetxController {
     data.fold(
         (l) => showCustomToast(
             message: 'Failed to add achievement, please try again',
-            backgroundColor: kred),
-             (r) {
+            backgroundColor: kred), (r) {
       if (cardController.bizcardDetail.value.bizcardId ==
           personalAchiment.bizcardId) {
         achievementDescription.clear();

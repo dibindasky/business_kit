@@ -174,12 +174,13 @@ class ReceivedCardController extends GetxController {
         cardTextExtractionController.pickedImageUrl.clear();
 
         showCustomToast(message: 'Received card created successfully');
-        navbarController.slectedtabIndex.value = 2;
+
         isLoading.value = false;
         GoRouter.of(context).pop();
         GoRouter.of(context).pop();
         GoRouter.of(context).pop();
         //  context.remo(Routes.bizCardNavbar);
+        navbarController.slectedtabIndex.value = 2;
         tabBarController.tabController.index = 3;
         tabBarController.tabController.animateTo(3);
       },

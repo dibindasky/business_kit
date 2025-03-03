@@ -8,8 +8,9 @@ import 'package:bizkit/module/biz_card/data/service/text_extraction/text_extract
 import 'package:bizkit/module/biz_card/domain/model/text_extraction/text_extraction_model/text_extraction_model.dart';
 import 'package:bizkit/module/biz_card/domain/model/text_extraction/text_extraction_responce/extracted_details.dart';
 import 'package:bizkit/module/biz_card/domain/repository/service/text_extraction/text_extraction_repo.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
-import 'package:bizkit/utils/snackbar/snackbar.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -57,8 +58,9 @@ class CardTextExtractionController extends GetxController {
         continueLoading.value = false;
         isLoading.value = false;
         log('${failure.message}');
-        showSnackbar(context,
-            message: 'failed to decode text from given image');
+        showCustomToast(
+            message: 'Failed to decode text from given image',
+            backgroundColor: kred);
       },
       (success) {
         try {

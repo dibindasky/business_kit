@@ -35,15 +35,15 @@ class ScreenTaskDetailPage extends StatefulWidget {
 }
 
 class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
-  final RxBool _showHint = true.obs;
-
   @override
   void initState() {
     super.initState();
-    _showHint.value = !widget.fromHeirarchy;
+    Get.find<CreateTaskController>().getSwipeCountFromLocal();
+    Get.find<CreateTaskController>().isSwipeHintVisible.value =
+        !widget.fromHeirarchy;
     // Hide hint after 3 seconds
     Future.delayed(const Duration(seconds: 3), () {
-      _showHint.value = false;
+      Get.find<CreateTaskController>().isSwipeHintVisible.value = false;
     });
   }
 
@@ -56,8 +56,8 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
         if (widget.fromHeirarchy) return;
         // Detect swipe from right to left
         if (details.primaryVelocity! < -100) {
-          _showHint.value = false; // Hide hint after swipe
-
+          /// Saves the swipe count to local storage.
+          taskController.saveSwipeCountToLocal();
           if (taskController.singleTask.value.id != null) {
             // Open Chat Section
             Get.find<ChatController>().connectChannel(context,
@@ -156,7 +156,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
                         ),
                       ),
                       Obx(() {
-                        return _showHint.value
+                        return taskController.isSwipeHintVisible.value
                             ? Positioned(
                                 right: 20,
                                 top: 40,

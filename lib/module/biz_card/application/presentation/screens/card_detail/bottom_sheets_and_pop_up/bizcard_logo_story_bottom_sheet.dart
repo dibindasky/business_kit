@@ -135,7 +135,7 @@ class _BizcardLogoStoryViewBottomSheetState
         InkWell(
           onTap: () => GoRouter.of(context)
               .pushNamed(Routes.slidablePhotoGallery, extra: {
-            'images': [widget.logoNetworkImage??''],
+            'images': [widget.logoNetworkImage ?? ''],
             'initial': 0,
             'memory': false,
           }),

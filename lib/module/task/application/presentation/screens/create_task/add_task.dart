@@ -219,7 +219,6 @@ class ScreenAddTask extends StatelessWidget {
                               DeadlineChooserCreateTask(
                                 showTitle: true,
                                 fromCreate: true,
-                                
                                 onPressed: (date) {
                                   controller.deadlineDateForTaskCreation.value =
                                       date;

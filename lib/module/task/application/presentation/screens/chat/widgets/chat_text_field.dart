@@ -46,8 +46,9 @@ class _ChatTextfieldContainerState extends State<ChatTextfieldContainer> {
                 IconButton(
                   onPressed: () {
                     showDialog(
-                        context: context,
-                        builder: (context) => const AttachmentsChatDialog());
+                      context: context,
+                      builder: (context) => const AttachmentsChatDialog(),
+                    );
                   },
                   icon: const Icon(Icons.add, color: kneon),
                 ),

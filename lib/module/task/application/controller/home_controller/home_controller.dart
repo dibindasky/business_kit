@@ -239,6 +239,7 @@ class TaskHomeScreenController extends GetxController {
         selectedFields.clear();
         selectedReportType.value = '';
         selectedTaskIds.clear();
+        selectedFields.add('title');
         update();
 
         pdfAndExcelGenerator(

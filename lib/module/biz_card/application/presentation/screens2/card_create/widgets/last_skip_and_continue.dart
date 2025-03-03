@@ -1,6 +1,5 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CardLastSkipContinueButtons extends StatelessWidget {
   const CardLastSkipContinueButtons(
@@ -39,9 +38,9 @@ class CardLastSkipContinueButtons extends StatelessWidget {
           onTap: onTap,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: kneon,
-              borderRadius: const BorderRadius.all(
+              borderRadius: BorderRadius.all(
                 Radius.circular(5),
               ),
             ),

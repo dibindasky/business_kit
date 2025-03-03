@@ -15,7 +15,6 @@ import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
-import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -250,7 +249,7 @@ void showTaskSelectionBottomSheet(
                 controller: folderController.taskSearchController,
                 hintText: 'Search Tasks',
                 showBorder: true,
-                fillColor: textFieldFillColr,
+                fillColor: knill,
                 suffixIcon: IconButton(
                   onPressed: () {},
                   icon: const Icon(Icons.search),
@@ -267,7 +266,7 @@ void showTaskSelectionBottomSheet(
                       child: ShimmerLoader(
                         width: 100.w,
                         seprator: const SizedBox(
-                          height: 13,
+                          height: 5,
                         ),
                         height: 60.h,
                         itemCount: 8,

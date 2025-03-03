@@ -10,11 +10,13 @@ import 'package:bizkit/module/module_manager/domain/repository/sqflite/users_loc
 import 'package:bizkit/module/task/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:go_router/go_router.dart';
 import 'package:bizkit/module/biz_card/data/local_storage/local_storage_preference.dart';
 
@@ -22,6 +24,7 @@ class ProfileController extends GetxController {
   TextEditingController userPhone = TextEditingController();
   TextEditingController userMail = TextEditingController();
   TextEditingController userName = TextEditingController();
+
   ProfileRepo profileService = ProfileService();
   UsersLocalRepo userLocalRepo = UsersLocalService();
 
@@ -245,27 +248,43 @@ class ProfileController extends GetxController {
     });
   }
 
-  void updateEmail(BuildContext context) async {
+  Future<void> updateEmail(BuildContext context,
+      [bool isResend = false]) async {
     if (mailKey.currentState!.validate()) {
       emailChangingLoading.value = true;
+      if (isResend) {
+        Get.find<AuthenticationController>().loadingResendOtp.value = true;
+      }
       ProfileModel profileModel = ProfileModel(email: email.value);
       final result =
           await profileService.updateEmailOrPhone(profileModel: profileModel);
       result.fold((ifLeft) {
         emailChangingLoading.value = false;
+        if (isResend) {
+          Get.find<AuthenticationController>().loadingResendOtp.value = false;
+        }
         showCustomToast(backgroundColor: kred, message: 'something went wrong');
       }, (ifRight) {
         emailChangingLoading.value = false;
+        if (isResend) {
+          Get.find<AuthenticationController>().loadingResendOtp.value = false;
+        }
         checkEmail = email.value;
-        GoRouter.of(context).pushNamed(Routes.otpPage,
-            extra: {'email': true, 'route': Routes.editProfile});
+        if (!isResend) {
+          GoRouter.of(context).pushNamed(Routes.otpPage,
+              extra: {'email': true, 'route': Routes.editProfile});
+        }
       });
     }
   }
 
-  void updatePhone(BuildContext context) async {
+  Future<void> updatePhone(BuildContext context,
+      [bool isResend = false]) async {
     if (phoneKey.currentState!.validate()) {
       phoneChangingLoading.value = true;
+      if (isResend) {
+        Get.find<AuthenticationController>().loadingResendOtp.value = true;
+      }
       String finalPhone = '+91';
       finalPhone += phone.value;
       ProfileModel profileModel = ProfileModel(phoneNumber: finalPhone);
@@ -274,11 +293,19 @@ class ProfileController extends GetxController {
       result.fold((left) {
         showCustomToast(backgroundColor: kred, message: 'something went wrong');
         phoneChangingLoading.value = false;
+        if (isResend) {
+          Get.find<AuthenticationController>().loadingResendOtp.value = false;
+        }
       }, (right) {
         phoneChangingLoading.value = false;
+        if (isResend) {
+          Get.find<AuthenticationController>().loadingResendOtp.value = false;
+        }
         checkPhone = phone.value;
-        GoRouter.of(context).pushNamed(Routes.otpPage,
-            extra: {'email': false, 'route': Routes.editProfile});
+        if (!isResend) {
+          GoRouter.of(context).pushNamed(Routes.otpPage,
+              extra: {'email': false, 'route': Routes.editProfile});
+        }
       });
     }
   }
@@ -290,9 +317,13 @@ class ProfileController extends GetxController {
         await profileService.emailAndPhoneOtp(profileModel: profileModel);
     result.fold((ifLeft) {
       otpChangingLoading.value = false;
-      showCustomToast(backgroundColor: kred, message: 'something went wrong');
+      Get.find<AuthenticationController>().otpController.clear();
+      showCustomToast(
+          backgroundColor: kred, message: ifLeft.message ?? errorMessage);
     }, (ifRight) {
+      Get.find<AuthenticationController>().otpController.clear();
       showCustomToast(message: 'Successfully updated');
+
       GoRouter.of(context).pop();
       otpChangingLoading.value = false;
     });
@@ -308,10 +339,13 @@ class ProfileController extends GetxController {
     final result =
         await profileService.emailAndPhoneOtp(profileModel: profileModel);
     result.fold((ifLeft) {
-      showCustomToast(backgroundColor: kred, message: 'something went wrong');
+      Get.find<AuthenticationController>().otpController.clear();
+      showCustomToast(
+          backgroundColor: kred, message: ifLeft.message ?? errorMessage);
       otpChangingLoading.value = false;
     }, (ifRight) {
       otpChangingLoading.value = false;
+      Get.find<AuthenticationController>().otpController.clear();
       showCustomToast(message: 'Successfully updated');
       GoRouter.of(context).pop();
     });

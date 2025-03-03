@@ -7,9 +7,11 @@ import 'package:bizkit/module/biz_card/application/presentation/screens/card_det
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_detail/widgets/detail_row_icontext.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_detail/widgets/detail_sharing_icon_image.dart';
 import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/social_media_handle.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 // import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -298,11 +300,29 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
                 },
               );
       case 4:
-        showDialog(
+        // showDialog(
+        //   context: context,
+        //   builder: (context) => const Dialog(
+        //     child: BizcardDetailLocationListBranchSheet(),
+        //   ),
+        // );
+        showModalBottomSheet(
           context: context,
-          builder: (context) => const Dialog(
-            child: BizcardDetailLocationListBranchSheet(),
+          enableDrag: true,
+          isDismissible: true,
+          showDragHandle: true,
+          isScrollControlled: true,
+          constraints: BoxConstraints(
+            maxHeight: khieght * 0.7,
+            minHeight: (cardController.bizcardDetail.value.businessDetails
+                        ?.branchOffices?.isEmpty ??
+                    true)
+                ? khieght * 0.2
+                : khieght * 0.5,
+            maxWidth: double.infinity,
+            minWidth: double.infinity,
           ),
+          builder: (context) => const BizcardDetailLocationListBranchSheet(),
         );
       default:
     }

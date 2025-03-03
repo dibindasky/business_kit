@@ -7,6 +7,7 @@ class Routes {
   static const String slidablePhotoGallery = '/slidable_photo_gallery';
   static const String pdfPreview = '/pdf_preview';
   static const String editProfile = '/edit_profile';
+  static const String profileImageCropper = '/profile_image_cropper';
   static const String connectionsAndNetworking = '/connections_networking';
   static const String machoMeterScreen = '/macho_meter_screen';
   static const String varificationScreen = '/varification_screen';

@@ -24,9 +24,7 @@ class AttendencePPRequestToChangeScreen extends StatefulWidget {
 
 class _AttendencePPRequestToChangeScreenState
     extends State<AttendencePPRequestToChangeScreen> {
-
-   final peltAndPellController = Get.find<PeltAndPellController>();
-
+  final peltAndPellController = Get.find<PeltAndPellController>();
 
   @override
   Widget build(BuildContext context) {
@@ -506,7 +504,7 @@ class _AttendencePPRequestToChangeScreenState
                                         outlineBorder: false,
                                         text: 'Request',
                                         onTap: () {
-                                          peltAndPellController 
+                                          peltAndPellController
                                               .peltAndPellRequest(context);
                                         },
                                       ),

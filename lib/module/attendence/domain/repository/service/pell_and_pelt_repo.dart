@@ -8,6 +8,8 @@ import '../../model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.da
 
 abstract class PellAndPeltRepo {
   Future<Either<Failure, OwnPeltAndPellDetails>> getOwnPeltAndPellDetails();
-  Future<Either<Failure, SuccessResponseModel>> peltAndPellRequest({required PellAndPeltRequest pellAndPeltRequest});
-  Future<Either<Failure,List<PendingPellAndPeltReq>>> pellAndPeltPendingReq({required String pendingOrReject});
+  Future<Either<Failure, SuccessResponseModel>> peltAndPellRequest(
+      {required PellAndPeltRequest pellAndPeltRequest});
+  Future<Either<Failure, List<PendingPellAndPeltReq>>> pellAndPeltPendingReq(
+      {required String pendingOrReject});
 }

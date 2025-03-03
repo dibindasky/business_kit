@@ -484,6 +484,7 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                                       .textTheme
                                                       .displaySmall,
                                                 ),
+                                                adjustHieght(5.h),
                                                 Align(
                                                   alignment: Alignment.topRight,
                                                   child: Text(
@@ -500,7 +501,7 @@ class TaskTotalTimeAndExpenseView extends StatelessWidget {
                                                         .displaySmall
                                                         ?.copyWith(
                                                             color: kGreyNormal,
-                                                            fontSize: 10),
+                                                            fontSize: 9.sp),
                                                   ),
                                                 ),
                                               ],

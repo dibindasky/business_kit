@@ -1,10 +1,13 @@
 import 'dart:convert';
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/biz_card/application/controller/text_extraction/text_extraction_controller.dart';
 import 'package:bizkit/module/biz_card/domain/model/text_extraction/text_extraction_model/text_extraction_model.dart';
+import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
-import 'package:bizkit/utils/snackbar/snackbar.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,6 +23,7 @@ class SelectedCards extends StatefulWidget {
 
 class _SelectedCardsState extends State<SelectedCards> {
   final textExtractionController = Get.find<CardTextExtractionController>();
+  final internetConnectinController = Get.find<InternetConnectionController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -244,9 +248,10 @@ class _SelectedCardsState extends State<SelectedCards> {
                         child: Container(
                           margin: const EdgeInsets.all(40),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 10),
+                              horizontal: 10, vertical: 10),
                           decoration: BoxDecoration(
-                              color: kGrayLight, borderRadius: kBorderRadius10),
+                              color: kGrayLight.withOpacity(0.3),
+                              borderRadius: kBorderRadius10),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -283,29 +288,40 @@ class _SelectedCardsState extends State<SelectedCards> {
                       : Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: EventButton(
-                              text: 'continue',
+                              textColr: kwhite,
+                              text: 'Continue',
                               showGradiant: false,
                               width: double.infinity,
                               onTap: () {
-                                if (textExtractionController
-                                    .pickedImageUrl.isEmpty) {
-                                  showSnackbar(
-                                    context,
-                                    message: 'Select atleast one Image',
+                                if (internetConnectinController
+                                    .isConnectedToInternet.value) {
+                                  if (textExtractionController
+                                      .pickedImageUrl.isEmpty) {
+                                    showCustomToast(
+                                      message:
+                                          'Please select at least one image before extracting text.',
+                                      backgroundColor: kred,
+                                    );
+                                  } else {
+                                    textExtractionController.textExtraction(
+                                        context: context,
+                                        fromVisitingCard: true,
+                                        textExtractionModel:
+                                            TextExtractionModel(
+                                                images: textExtractionController
+                                                    .pickedImageUrl
+                                                    .map((e) => e.base64!)
+                                                    .toList()));
+                                    textExtractionController.isLoading.value =
+                                        false;
+                                  }
+                                } else {
+                                  showCustomToast(
+                                    message:
+                                        'You must be online to extracting. Please check your internet connection.',
                                     backgroundColor: kred,
                                   );
                                 }
-
-                                textExtractionController.textExtraction(
-                                    context: context,
-                                    fromVisitingCard: true,
-                                    textExtractionModel: TextExtractionModel(
-                                        images: textExtractionController
-                                            .pickedImageUrl
-                                            .map((e) => e.base64!)
-                                            .toList()));
-                                textExtractionController.isLoading.value =
-                                    false;
                               }),
                         );
                 }),
@@ -313,20 +329,24 @@ class _SelectedCardsState extends State<SelectedCards> {
                     ? Container(
                         margin: const EdgeInsets.all(40),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 10),
+                            horizontal: 10, vertical: 10),
                         decoration: BoxDecoration(
-                            color: kGrayLight, borderRadius: kBorderRadius10),
+                            color: kGrayLight.withOpacity(0.3),
+                            borderRadius: kBorderRadius10),
                         child: Row(
                           children: [
                             Icon(Icons.card_membership_rounded, size: 35.h),
-                            kWidth10,
+                            kWidth5,
                             Expanded(
-                              child: Text(
-                                '''We will extract the details and fill them into the appropriate fields. Please check this information before creating the card, as the data may vary depending on the image clarity.''',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleSmall
-                                    ?.copyWith(fontSize: 8.h),
+                              child: Flash(
+                                animate: true,
+                                child: Text(
+                                  '''We will extract the details and fill them into the appropriate fields. Please check this information before creating the card, as the data may vary depending on the image clarity.''',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(fontSize: 8.h),
+                                ),
                               ),
                             ),
                           ],

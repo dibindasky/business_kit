@@ -15,7 +15,7 @@ class AttendenceLeavesAppbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final LeaveController leaveController = Get.find<LeaveController>();
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -29,7 +29,7 @@ class AttendenceLeavesAppbar extends StatelessWidget {
                   backgroundColor: Theme.of(context).colorScheme.onPrimary,
                   child: Icon(
                     Icons.arrow_back_ios_new,
-                    size: 18.sp,
+                    size: 19.sp,
                     color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
@@ -45,6 +45,7 @@ class AttendenceLeavesAppbar extends StatelessWidget {
             onTap: () {
               leaveController.selectedFiles.clear();
               leaveController.leaveReasonController.clear();
+              leaveController.selectedDates.clear();
               leaveController.fromDate.value = '';
               leaveController.toDate.value = '';
               leaveController.leaveTypeError.value = false;
@@ -52,8 +53,8 @@ class AttendenceLeavesAppbar extends StatelessWidget {
               GoRouter.of(context).pushNamed(Routes.attendenceAddNewLeave);
             },
             child: Container(
-              width: 45.w,
-              height: 45.h,
+              width: 55.w,
+              height: 55.h,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color: klightgrey),

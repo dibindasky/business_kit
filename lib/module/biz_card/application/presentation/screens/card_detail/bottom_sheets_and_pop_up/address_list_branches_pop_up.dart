@@ -1,8 +1,8 @@
 import 'package:bizkit/utils/constants/colors.dart';
-import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/url_launcher/url_launcher_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:iconsax/iconsax.dart';
 
 class AddressTilePopUp extends StatelessWidget {
   const AddressTilePopUp({
@@ -12,6 +12,7 @@ class AddressTilePopUp extends StatelessWidget {
     this.contactPerson,
     this.location,
   });
+
   final String? location;
   final String? address;
   final String? phone;
@@ -19,70 +20,122 @@ class AddressTilePopUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-          border: Border.all(color: neonShade),
-          borderRadius: BorderRadius.circular(10),
-          color: Theme.of(context).scaffoldBackgroundColor),
-      child: Column(
-        children: [
-          Text(location ?? '',
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 13.sp)),
-          Text(address ?? '',
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 13.sp),
-              maxLines: 10),
-          adjustHieght(10),
-          contactPerson == null || contactPerson == ''
-              ? const SizedBox()
-              : Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text('Name : ${contactPerson ?? ''}',
-                      style: Theme.of(context).textTheme.displaySmall)),
-          phone == null || phone == ''
-              ? kempty
-              : Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text('Contact : ${phone ?? ''}',
-                      style: Theme.of(context).textTheme.displaySmall)),
-          kHeight5,
-          FittedBox(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+    return Card(
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildInfoRow(Iconsax.location, "Location", location, context),
+            _buildInfoRow(Iconsax.home, "Address", address, context,
+                maxLines: 3),
+            if (contactPerson != null && contactPerson!.isNotEmpty)
+              _buildInfoRow(
+                  Iconsax.user, "Contact Person", contactPerson, context),
+            if (phone != null && phone!.isNotEmpty)
+              _buildInfoRow(Iconsax.call, "Phone", phone, context),
+
+            const SizedBox(height: 12),
+
+            /// Action Buttons (Call & View Map)
+            Row(
               children: [
-                phone == null || phone == ''
-                    ? const SizedBox()
-                    : OutlinedButton.icon(
-                        onPressed: () {
-                          LaunchUrl.launchCall(phone: phone ?? "");
-                        },
-                        icon: const Icon(Icons.phone_forwarded_outlined,
-                            color: neonShade),
-                        label: Text('Call',
-                            style: Theme.of(context).textTheme.displaySmall)),
-                const SizedBox(width: 20),
-                address == null || address == ''
-                    ? const SizedBox()
-                    : OutlinedButton.icon(
-                        onPressed: () async {
-                          await LaunchUrl.launchMap(
-                                  address: address ?? '', context: context)
-                              .then((value) => Navigator.pop(context));
-                        },
-                        icon: const Icon(Icons.location_on_outlined,
-                            color: neonShade),
-                        label: Text('View Map',
-                            style: Theme.of(context).textTheme.displaySmall)),
+                if (phone != null && phone!.isNotEmpty)
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        LaunchUrl.launchCall(phone: phone ?? "");
+                      },
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(color: kneon, width: 1),
+                      ),
+                      icon: const Icon(Iconsax.call_calling, color: kneon),
+                      label: Text(
+                        'Call',
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: kneon),
+                      ),
+                    ),
+                  ),
+                if (phone != null && phone!.isNotEmpty)
+                  const SizedBox(width: 10),
+                if (address != null && address!.isNotEmpty)
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      onPressed: () async {
+                        await LaunchUrl.launchMap(
+                                address: address ?? '', context: context)
+                            .then((value) => Navigator.pop(context));
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: kneon,
+                        foregroundColor: Theme.of(context).cardColor,
+                      ),
+                      icon: const Icon(Iconsax.map_1),
+                      label: Text(
+                        'View Map',
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                  ),
               ],
             ),
-          )
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Helper Widget for Building Rows
+  Widget _buildInfoRow(
+      IconData icon, String title, String? value, BuildContext context,
+      {int maxLines = 1}) {
+    if (value == null || value.isEmpty) return const SizedBox();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon,
+                size: 20, color: Theme.of(context).colorScheme.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontSize: 11.sp,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .secondary
+                            .withOpacity(0.4),
+                      ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  maxLines: maxLines,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.displaySmall,
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

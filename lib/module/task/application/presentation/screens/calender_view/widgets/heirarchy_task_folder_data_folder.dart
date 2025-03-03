@@ -37,11 +37,7 @@ class HeirarchyTaskFolderDataRow extends StatelessWidget {
         if (controller.taskTabChangeIndex.value == 0) {
           if (hierarchyController.empolyeesListLoading.value) {
             return const Expanded(
-              child: Center(
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
-                ),
-              ),
+              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
             );
           } else if (!internetConnectinController.isConnectedToInternet.value &&
               hierarchyController.employees.isEmpty) {
@@ -73,7 +69,7 @@ class HeirarchyTaskFolderDataRow extends StatelessWidget {
                   hierarchyController.fetchEmployeesList();
                 },
                 image: emptyNodata2,
-                errorMessage: 'No users found',
+                errorMessage: 'No employees found',
               ),
             );
           } else {

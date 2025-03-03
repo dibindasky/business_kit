@@ -152,7 +152,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               // company story
               CustomTextFormField(
                 validate: Validate.none,
-                textCapitalization:TextCapitalization.words,
+                textCapitalization: TextCapitalization.words,
                 labelText: 'Company Story',
                 maxlegth: 500,
                 hintText: 'Enter my story (Max 500 Characters)',
@@ -343,7 +343,7 @@ showBranchDialoge(context, String? id, int? index) {
                           labelText: 'Branch Name',
                           validate: Validate.notNull,
                           textCapitalization: TextCapitalization.words,
-                          inputFormatters: [AlphabeticInputFormatter()], 
+                          inputFormatters: [AlphabeticInputFormatter()],
                           controller:
                               businessController.businessBranchOfficeName),
                       kHeight10,
@@ -357,14 +357,14 @@ showBranchDialoge(context, String? id, int? index) {
                               businessController.businessBranchOfficesAddress),
                       kHeight10,
                       CustomTextFormField(
-                        inputFormatters: [AlphabeticInputFormatter()], 
+                          inputFormatters: [AlphabeticInputFormatter()],
                           labelText: 'Contact Person',
                           textCapitalization: TextCapitalization.words,
                           controller: businessController
                               .businessBranchOfficesPersonName),
                       kHeight10,
                       CustomTextFormField(
-                        inputFormatters: [NumericInputFormatter()], 
+                        inputFormatters: [NumericInputFormatter()],
                         validate: Validate.ifValidnumber,
                         maxlegth: 10,
                         inputType: TextInputType.phone,

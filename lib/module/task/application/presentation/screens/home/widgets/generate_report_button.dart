@@ -47,8 +47,8 @@ class GenerateReportButton extends StatelessWidget {
                       false;
                   taskGenerateReportController.reportTaskTypeError.value =
                       false;
-                  taskGenerateReportController.toDate.clear();
-                  taskGenerateReportController.fromDate.clear();
+                  taskGenerateReportController.toDate.value = '';
+                  taskGenerateReportController.fromDate.value = '';
                   taskGenerateReportController.selectedRange = null;
                   showModalBottomSheet(
                     context: context,

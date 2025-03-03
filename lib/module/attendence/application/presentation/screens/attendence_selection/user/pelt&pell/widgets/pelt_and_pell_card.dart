@@ -1,5 +1,5 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
-import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
+// import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +17,7 @@ class AttendencePeltAndPellCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final availablePellAndPelt = peltAndPellDetails.availablePellAndPelt;
-    final profileController = Get.find<ProfileController>();
+    // final profileController = Get.find<ProfileController>();
     // if (availablePellAndPelt == null) {
     //   return const SizedBox(); // Hide if data is unavailable
     // }
@@ -28,12 +28,13 @@ class AttendencePeltAndPellCard extends StatelessWidget {
         borderColor: kneon,
         isBorder: true,
         isExpandable: true,
+
         // expansionColor: kneon.withOpacity(0.1),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 12.w),
           child: Row(
             children: [
-              SizedBox(height: 30 ),
+              const SizedBox(height: 35),
               // CircleAvatar(
               //   radius: 20.r,
               //   backgroundColor: kneon.withOpacity(0.2),

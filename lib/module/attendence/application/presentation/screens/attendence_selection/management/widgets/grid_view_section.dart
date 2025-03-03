@@ -19,6 +19,7 @@ class GridViewSection extends StatelessWidget {
     final reportController = Get.find<ReportController>();
     final pellAndPeltController = Get.find<PeltAndPellController>();
     final rulesController = Get.find<RulesController>();
+
     List<void Function()> myTeamActivitiesOnTaps = [
       // team timesheet
       () {

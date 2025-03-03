@@ -12,11 +12,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:iconsax/iconsax.dart';
 
-class TaskSearchScreen extends StatelessWidget {
+class TaskSearchScreen extends StatefulWidget {
   const TaskSearchScreen({super.key});
 
+  @override
+  State<TaskSearchScreen> createState() => _TaskSearchScreenState();
+}
+
+class _TaskSearchScreenState extends State<TaskSearchScreen> {
+  bool showClose = false;
   @override
   Widget build(BuildContext context) {
     final taskController = Get.find<CreateTaskController>();
@@ -66,12 +71,30 @@ class TaskSearchScreen extends StatelessWidget {
                   fillColor: knill,
                   onChanged: (value) {
                     taskController.searchTasks();
+                    setState(() {
+                      showClose =
+                          taskController.taskSearchController.text.isNotEmpty;
+                    });
                   },
                   onTapOutside: () => FocusScope.of(context).unfocus(),
-                  hintText: 'Find your task',
-                  suffixIcon: const Icon(
-                    Iconsax.search_status,
-                  ),
+                  hintText: 'Search for a task...',
+                  suffixIcon: taskController.taskSearchController.text.isEmpty
+                      ? const Icon(
+                          Icons.manage_search_sharp,
+                          size: 25,
+                          weight: 2,
+                        )
+                      : IconButton(
+                          onPressed: () {
+                            taskController.taskSearchController.clear();
+                            taskController.searchTasks();
+                            setState(() {
+                              showClose = taskController
+                                  .taskSearchController.text.isNotEmpty;
+                            });
+                          },
+                          icon: const Icon(Icons.close),
+                        ),
                 ),
               ),
             ),
@@ -99,12 +122,16 @@ class TaskSearchScreen extends StatelessWidget {
                           },
                         ));
                   } else if (taskController.tasksSearch.isEmpty) {
-                    return ErrorRefreshIndicator(
-                      image: emptyNodata2,
-                      errorMessage: 'No Tasks',
-                      onRefresh: () {
-                        taskController.searchTasks();
-                      },
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ErrorRefreshIndicator(
+                        image: emptyNodata2,
+                        errorMessage:
+                            'No tasks found. Try searching with a different keyword.',
+                        onRefresh: () {
+                          taskController.searchTasks();
+                        },
+                      ),
                     );
                   } else {
                     return Padding(

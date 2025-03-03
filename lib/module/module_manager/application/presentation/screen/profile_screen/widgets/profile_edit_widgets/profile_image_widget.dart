@@ -1,6 +1,5 @@
 import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/widgets/profile_screen_bottom_sheet.dart';
 import 'package:bizkit/utils/constants/colors.dart';
-import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -46,13 +45,13 @@ class _ProfileImagePreviewState extends State<ProfileImagePreview> {
                         showModalBottomSheet(
                           showDragHandle: true,
                           context: context,
-                          backgroundColor: Colors.white,
+                          backgroundColor: kwhite,
                           builder: (context) => const ProfileBottomSheet(),
                         );
                       },
                       icon: const Icon(
                         Icons.camera_alt_rounded,
-                        color: neonShade,
+                        color: kneon,
                       )))
               : const SizedBox()
         ],

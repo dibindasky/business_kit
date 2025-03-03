@@ -15,7 +15,7 @@ LeaveRequestModel _$LeaveRequestModelFromJson(Map<String, dynamic> json) =>
           ?.map((e) => e as String)
           .toList(),
       leaveCategory: json['leave_category'] as String?,
-      attachements: (json['attachements'] as List<dynamic>?)
+      attachments: (json['attachments'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
     );
@@ -27,5 +27,5 @@ Map<String, dynamic> _$LeaveRequestModelToJson(LeaveRequestModel instance) =>
       'reason': instance.reason,
       'custom_dates': instance.customDates,
       'leave_category': instance.leaveCategory,
-      'attachements': instance.attachements,
+      'attachments': instance.attachments,
     };

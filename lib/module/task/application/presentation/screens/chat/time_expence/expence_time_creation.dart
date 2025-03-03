@@ -53,11 +53,11 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
                     },
                     child: const CircleAvatar(
                       backgroundColor: kblack,
-                      radius: 13,
+                      radius: 16,
                       child: Icon(
                         Icons.close,
                         color: kwhite,
-                        size: 12,
+                        size: 15,
                       ),
                     ),
                   ),

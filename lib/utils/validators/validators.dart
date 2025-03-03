@@ -85,7 +85,6 @@ bool isValidGst(String input) {
 }
 
 bool isCharOrNum(String input) {
-  final hasRegExp =
-      RegExp(r'[a-zA-Z0-9]');
+  final hasRegExp = RegExp(r'[a-zA-Z0-9]');
   return hasRegExp.hasMatch(input);
 }

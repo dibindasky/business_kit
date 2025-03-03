@@ -46,7 +46,7 @@ class ActiveQuickTasksTab extends StatelessWidget {
                     itemCount: 15,
                     height: 90.h,
                     width: double.infinity,
-                    seprator: kHeight10,
+                    seprator: kHeight5,
                   ),
                 );
               } else if (!internetConnectinController
@@ -60,7 +60,7 @@ class ActiveQuickTasksTab extends StatelessWidget {
               } else if (taskController.quickTasks.isEmpty) {
                 return ErrorRefreshIndicator(
                   image: emptyNodata2,
-                  errorMessage: 'No Quick Tasks',
+                  errorMessage: 'You have no active quick tasks at the moment.',
                   onRefresh: () {
                     taskController.fetchAllQuickTasks();
                   },
@@ -295,6 +295,7 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                           children: [
                                             Expanded(
                                               child: Text(
+                                                overflow: TextOverflow.fade,
                                                 'Created at : ${DateTimeFormater.formatTimeAMPMDate(quickTask.createdAt)}',
                                                 style: Theme.of(context)
                                                     .textTheme
@@ -302,17 +303,21 @@ class ActiveQuickTasksTab extends StatelessWidget {
                                                     ?.copyWith(fontSize: 9),
                                               ),
                                             ),
-                                            Align(
-                                              alignment: AlignmentDirectional
-                                                  .bottomEnd,
-                                              child: Text(
-                                                quickTask.isOwned == true
-                                                    ? 'Created by you'
-                                                    : 'Assigned by ${quickTask.createdBy?.name ?? 'Unknown'}',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall
-                                                    ?.copyWith(fontSize: 9),
+                                            Expanded(
+                                              child: Align(
+                                                alignment:
+                                                    Alignment.bottomRight,
+                                                child: Text(
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  quickTask.isOwned == true
+                                                      ? 'Created by you'
+                                                      : 'Assigned by ${quickTask.createdBy?.name ?? 'Unknown'}',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall
+                                                      ?.copyWith(fontSize: 9),
+                                                ),
                                               ),
                                             ),
                                           ],

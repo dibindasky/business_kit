@@ -55,7 +55,7 @@ class DatePickingBottomSheet extends StatelessWidget {
               children: [
                 CalendarDatePicker(
                   initialDate: initialDate,
-                  firstDate:firstDate??
+                  firstDate: firstDate ??
                       DateTime.now().subtract(Duration(days: year * 365)),
                   lastDate: last != 0
                       ? DateTime.now().add(

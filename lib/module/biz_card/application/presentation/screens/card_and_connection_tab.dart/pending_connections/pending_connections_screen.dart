@@ -66,11 +66,13 @@ class PendingConnectionRequestsScreen extends StatelessWidget {
                           );
                         } else if (!internetConnectinController
                                 .isConnectedToInternet.value &&
-                            connectionController.allSendConnectionRequests.isEmpty) {
+                            connectionController
+                                .allSendConnectionRequests.isEmpty) {
                           return Center(
                             child: InternetConnectionLostWidget(
                               onTap: () {
-                                connectionController.fetchAllSendConnectionRequests();
+                                connectionController
+                                    .fetchAllSendConnectionRequests();
                               },
                             ),
                           );
@@ -78,15 +80,16 @@ class PendingConnectionRequestsScreen extends StatelessWidget {
                             .allSendConnectionRequests.isEmpty) {
                           return ErrorRefreshIndicator(
                             onRefresh: () {
-                              connectionController.fetchAllSendConnectionRequests();
+                              connectionController
+                                  .fetchAllSendConnectionRequests();
                             },
                             errorMessage: 'No send connection requests',
                             image: emptyNodata2,
                           );
                         } else {
                           return GridView.builder(
-                            itemCount:
-                                connectionController.allSendConnectionRequests.length,
+                            itemCount: connectionController
+                                .allSendConnectionRequests.length,
                             shrinkWrap: true,
                             gridDelegate:
                                 const SliverGridDelegateWithFixedCrossAxisCount(

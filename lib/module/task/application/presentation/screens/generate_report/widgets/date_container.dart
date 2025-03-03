@@ -1,4 +1,3 @@
-import 'package:bizkit/core/routes/route_generator.dart';
 import 'package:bizkit/module/task/application/controller/generate_report/generate_report.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -37,6 +36,15 @@ class DateContainer extends StatelessWidget {
                     showDragHandle: true,
                     isScrollControlled: true,
                     builder: (BuildContext context) {
+                      // Parse dates from controller (if available)
+                      DateTime? fromDate;
+                      DateTime? toDate;
+
+                      if (controller.fromDate.value.isNotEmpty &&
+                          controller.toDate.value.isNotEmpty) {
+                        fromDate = DateTime.tryParse(controller.fromDate.value);
+                        toDate = DateTime.tryParse(controller.toDate.value);
+                      }
                       return SizedBox(
                         width: double.infinity,
                         height: khieght * 0.5,
@@ -45,20 +53,31 @@ class DateContainer extends StatelessWidget {
                                 Theme.of(context).scaffoldBackgroundColor,
                             onCancel: () {
                               controllerr.selectedRange = null;
-                              controller.fromDate.text = '';
-                              controller.toDate.text = '';
+                              controller.fromDate.value = '';
+                              controller.toDate.value = '';
                               GoRouter.of(context).pop(context);
                             },
-                            cancelText: 'Cancel',
-                            confirmText: 'Ok',
+                            // cancelText: 'Cancel',
+                            // confirmText: 'Ok',
                             onSubmit: (p0) {
                               GoRouter.of(context).pop(context);
-                              controllerr.selectedRange = null;
+                              // controllerr.selectedRange = null;
                             },
                             showActionButtons: true,
                             toggleDaySelection: true,
+                            extendableRangeSelectionDirection:
+                                ExtendableRangeSelectionDirection.forward,
+                            selectionMode: DateRangePickerSelectionMode.range,
                             headerHeight: 30.h,
+
+                            /// Pass the dynamically selected range
+                            initialSelectedRanges:
+                                (fromDate != null && toDate != null)
+                                    ? [PickerDateRange(fromDate, toDate)]
+                                    : [],
+                            showNavigationArrow: true,
                             headerStyle: DateRangePickerHeaderStyle(
+                              textAlign: TextAlign.center,
                               backgroundColor:
                                   Theme.of(context).scaffoldBackgroundColor,
                             ),
@@ -79,9 +98,6 @@ class DateContainer extends StatelessWidget {
                               }
                             },
                             allowViewNavigation: true,
-                            extendableRangeSelectionDirection:
-                                ExtendableRangeSelectionDirection.forward,
-                            selectionMode: DateRangePickerSelectionMode.range,
                             initialSelectedRange: controllerr.selectedRange),
                       );
                     },
@@ -99,18 +115,19 @@ class DateContainer extends StatelessWidget {
                         border: Border.all(
                             color: borderColor != null
                                 ? borderColor!
-                                : kGreyNormal)),
+                                : kGreyNormal,
+                            width: 1)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: Text(
-                            controllerr.fromDate.text.isNotEmpty &&
-                                    controllerr.toDate.text.isNotEmpty
-                                ? '${controllerr.fromDate.text}  to  ${controllerr.toDate.text}'
-                                : title ?? 'Select Date Range',
-                            style: Theme.of(context).textTheme.displaySmall,
-                          ),
+                          child: Obx(() => Text(
+                                controllerr.fromDate.value != '' &&
+                                        controllerr.toDate.value != ''
+                                    ? '${controllerr.fromDate.value}  to  ${controllerr.toDate.value}'
+                                    : title ?? 'Select Date Range',
+                                style: Theme.of(context).textTheme.displaySmall,
+                              )),
                         ),
                         const Icon(Iconsax.calendar_1, color: kneon),
                       ],

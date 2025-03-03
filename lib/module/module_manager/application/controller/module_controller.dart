@@ -4,6 +4,7 @@ import 'dart:developer';
 
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/home/home_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/navabar/navabar_controller.dart';
@@ -56,7 +57,8 @@ class ModuleController extends GetxController {
         await initCardControllers();
         context.go(Routes.bizCardNavbar);
         Get.find<NavbarController>().changeBottomBar(1);
-        await LocalStoragePreference.setLastUsedModule(getStringFromModule(module)!);
+        await LocalStoragePreference.setLastUsedModule(
+            getStringFromModule(module)!);
         currentModule.value = Module.card;
         break;
       case Module.task:
@@ -67,7 +69,8 @@ class ModuleController extends GetxController {
         await initTaskControllers();
         context.go(Routes.taskNavbar);
         Get.find<TaskNavbarController>().changeBottomIndex(1);
-        await LocalStoragePreference.setLastUsedModule(getStringFromModule(module)!);
+        await LocalStoragePreference.setLastUsedModule(
+            getStringFromModule(module)!);
         currentModule.value = Module.task;
         break;
       case Module.attendance:
@@ -84,7 +87,8 @@ class ModuleController extends GetxController {
         await initAttendanceControllers();
         context.go(Routes.attendenceNavbar);
         Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
-        await LocalStoragePreference.setLastUsedModule(getStringFromModule(module)!);
+        await LocalStoragePreference.setLastUsedModule(
+            getStringFromModule(module)!);
         currentModule.value = Module.attendance;
         break;
       default:
@@ -138,6 +142,7 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => AttendanceNotificationController());
     Get.lazyPut(() => LeaveController());
     Get.lazyPut(() => ReportController());
+    Get.lazyPut(() => HolidayController());
     Get.lazyPut(() => RulesController());
   }
 
@@ -251,6 +256,9 @@ class ModuleController extends GetxController {
     }
     if (Get.isRegistered<ReportController>()) {
       await Get.delete<ReportController>();
+    }
+    if (Get.isRegistered<HolidayController>()) {
+      await Get.delete<HolidayController>();
     }
     if (Get.isRegistered<RulesController>()) {
       await Get.delete<RulesController>();

@@ -1,6 +1,8 @@
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/validators/validation_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:iconsax/iconsax.dart';
 
 import '../constants/constant.dart';
 
@@ -115,7 +117,16 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         controller: widget.controller,
         keyboardType: widget.inputType,
         decoration: InputDecoration(
+          errorMaxLines: 4,
+
           alignLabelWithHint: true,
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: const BorderSide(color: kred, width: 1),
+          ),
+
+          errorStyle:
+              Theme.of(context).textTheme.displaySmall?.copyWith(color: kred),
           counter: const SizedBox.shrink(),
           suffixIcon: widget.obscureText
               ? IconButton(
@@ -124,9 +135,9 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                       showEye = !showEye;
                     });
                   },
-                  icon: Icon(showEye
-                      ? Icons.remove_red_eye_outlined
-                      : Icons.remove_red_eye))
+                  icon: Icon(
+                    showEye ? Iconsax.eye_slash : Iconsax.eye,
+                  ))
               : widget.suffixIcon,
           prefix: widget.prefix,
           // suffixIconColor: klightgrey,

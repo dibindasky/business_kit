@@ -49,12 +49,15 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                 )
               ],
             ),
-            adjustHieght(30.h),
+            adjustHieght(10.h),
             Expanded(
               child: Obx(
                 () {
                   if (taskController.loadingForQuickTaskReceivedReq.value) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const Center(
+                        child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                    ));
                   } else if (!internetConnectinController
                           .isConnectedToInternet.value &&
                       taskController.receivedQuickTasksReqs.isEmpty) {
@@ -66,7 +69,8 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                   } else if (taskController.receivedQuickTasksReqs.isEmpty) {
                     return ErrorRefreshIndicator(
                       image: emptyNodata2,
-                      errorMessage: 'No Recieved Requests',
+                      errorMessage:
+                          'No received requests yet. Check back later!',
                       onRefresh: () {
                         taskController.fetchQuickTaskRequests();
                       },
@@ -79,7 +83,7 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                       child: Obx(() {
                         return ListView.separated(
                           separatorBuilder: (context, index) => const SizedBox(
-                            height: 3,
+                            height: 2,
                           ),
                           itemCount:
                               taskController.receivedQuickTasksReqs.length,
@@ -91,7 +95,6 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                                   padding: EdgeInsets.all(13.0.w),
                                   decoration: BoxDecoration(
                                     // color: klightDarkGrey,
-
                                     borderRadius: BorderRadius.circular(10.0.h),
                                   ),
                                   child: Row(
@@ -122,11 +125,12 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                                                       .description ??
                                                   '',
                                               maxLines: 3,
+                                              overflow: TextOverflow.ellipsis,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .displaySmall
                                                   ?.copyWith(
-                                                      fontSize: 11,
+                                                      fontSize: 11.sp,
                                                       color: kGreyNormal),
                                             ),
                                             adjustHieght(8.h),
@@ -195,16 +199,20 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                                                     ),
                                                   ),
                                                 adjustWidth(8.w),
-                                                Text(
-                                                    taskController
-                                                            .receivedQuickTasksReqs[
-                                                                index]
-                                                            .createdBy
-                                                            ?.name ??
-                                                        '',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall),
+                                                Expanded(
+                                                  child: Text(
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      taskController
+                                                              .receivedQuickTasksReqs[
+                                                                  index]
+                                                              .createdBy
+                                                              ?.name ??
+                                                          '',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall),
+                                                ),
                                                 adjustWidth(16.w),
                                               ],
                                             ),

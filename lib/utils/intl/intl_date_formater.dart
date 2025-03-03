@@ -562,7 +562,7 @@ class DateTimeFormater {
         return null;
       }
       final list = value.split('-').map((e) => int.parse(e)).toList();
-      if(list.length!=3){
+      if (list.length != 3) {
         return null;
       }
       return DateTime(list.first, list[1], list.last);
