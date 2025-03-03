@@ -1588,6 +1588,7 @@ class CreateTaskController extends GetxController {
         log('${error.error}', name: 'Error from acceptOrReject ');
       },
       (success) {
+          loadingListReqSend.remove(acceptOrReject.taskId);
         log("${success.message}");
         receivedRequests
             .removeWhere((data) => data.taskId == acceptOrReject.taskId);
@@ -1605,12 +1606,14 @@ class CreateTaskController extends GetxController {
                 textColor: Get.isDarkMode ? kblack : kwhite,
               );
         // isLoading.value = false;
-        loadingListReqSend.remove(acceptOrReject.taskId);
+      
         if (isAccept) {
           Get.find<TaskHomeScreenController>().fetchRecentTasks();
           Get.find<TaskHomeScreenController>().progresBar();
         }
+        loadingListReqSend.remove(acceptOrReject.taskId);
       },
+      
     );
   }
 

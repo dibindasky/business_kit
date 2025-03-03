@@ -94,7 +94,11 @@ class _BizCardHomeScreenState extends State<BizCardHomeScreen>
                         adjustHieght(30.h),
                         const BizcardsListSection(),
                         const MyConnectionSection(),
-                        SizedBox(height: 100.h,)
+                        reminderController.allReminders.isEmpty
+                            ? SizedBox(
+                                height: 100.h,
+                              )
+                            : const SizedBox()
                       ],
                     ),
                   ),

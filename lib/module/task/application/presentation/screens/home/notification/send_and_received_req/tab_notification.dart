@@ -37,14 +37,14 @@ class TaskTabNotification extends StatelessWidget {
             labelStyle: Theme.of(context).textTheme.displaySmall,
             indicatorColor: knill,
             tabs: const [
-              Tab(text: 'Requests Received'),
+              Tab(text: "Requests Received"),
               Tab(
-                text: 'Requests Sent',
+                text: "Requests Sent",
               ),
             ],
           ),
           title: Text(
-            'Requests',
+            "Requests",
             style: Theme.of(context)
                 .textTheme
                 .displaySmall
