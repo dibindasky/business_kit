@@ -78,7 +78,7 @@ class TaskTabNotification extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: [
-                                const Text("Requests Received"),
+                                const Text('Requests Received'),
                                 CircleAvatar(
                                   radius: 10,
                                   backgroundColor: kwhite,
@@ -95,7 +95,7 @@ class TaskTabNotification extends StatelessWidget {
                               child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
-                              const Text("Requests Sent"),
+                              const Text('Requests Sent'),
                               CircleAvatar(
                                 radius: 10,
                                 backgroundColor: kwhite,

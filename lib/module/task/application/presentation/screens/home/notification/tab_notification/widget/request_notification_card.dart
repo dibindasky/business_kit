@@ -123,6 +123,7 @@ class NotificationRequestCard extends StatelessWidget {
                   ],
                 ),
               ),
+              Obx(()=>
               notificationController.loadingListReqSend.contains(taskId)
                   ? const LoadingAnimation()
                   : Row(
@@ -184,11 +185,11 @@ class NotificationRequestCard extends StatelessWidget {
                           ),
                         ),
                       ],
-                    ),
+                    )),
             ],
           ),
         ),
       ),
-    );
+    ); 
   }
 }

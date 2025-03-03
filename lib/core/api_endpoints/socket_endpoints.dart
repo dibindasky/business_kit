@@ -38,10 +38,10 @@ class SocketEndpoints {
 
   // ----------------------------------------------------------------------------
   // [ beta launch AWS base url for chat  ]
-  // static const taskChat = 'wss://bizkit.club/ws/task/{task_id}/';
-  // static const messageCount = 'wss://bizkit.club/ws/messages/tasks/';
-  // static const taskDetail = 'wss://bizkit.club/ws/task_detail/{task_id}/';
-  // static const bizcardNotification = 'wss://bizkit.club/ws/messages/bizcards/';
-  // static const attendanceNotification =
-  //     'wss://bizkit.club/ws/messages/attendance/';
+//   static const taskChat = 'wss://bizkit.club/ws/task/{task_id}/';
+//   static const messageCount = 'wss://bizkit.club/ws/messages/tasks/';
+//   static const taskDetail = 'wss://bizkit.club/ws/task_detail/{task_id}/';
+//   static const bizcardNotification = 'wss://bizkit.club/ws/messages/bizcards/';
+//   static const attendanceNotification =
+//       'wss://bizkit.club/ws/messages/attendance/';
 }
