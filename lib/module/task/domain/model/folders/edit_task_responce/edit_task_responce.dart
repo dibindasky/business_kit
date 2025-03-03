@@ -23,23 +23,46 @@ class EditTaskModel {
   @JsonKey(name: 'updated_message')
   String? updatedMessage;
   @JsonKey(name: 'added_next_action_dates')
-  List<NextActionDate>? addedNextActionDate;
+  NextActionDate? addedNextActionDate;
 
-  EditTaskModel(
-      {this.title,
-      this.description,
-      this.tags,
-      this.taskId,
-      this.assignedTo,
-      this.deadLine,
-      this.nextActionDate,
-      this.status,
-      this.removedUsers,
-      this.updatedMessage,
-      this.addedNextActionDate,});
+  EditTaskModel({
+    this.title,
+    this.description,
+    this.tags,
+    this.taskId,
+    this.assignedTo,
+    this.deadLine,
+    this.nextActionDate,
+    this.status,
+    this.removedUsers,
+    this.updatedMessage,
+    this.addedNextActionDate,
+  });
 
   factory EditTaskModel.fromJson(Map<String, dynamic> json) {
-    return _$EditTaskModelFromJson(json);
+    // return _$EditTaskModelFromJson(json);
+    return EditTaskModel(
+      title: json['title'] as String?,
+      description: json['description'] as String?,
+      tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      taskId: json['task_id'] as String?,
+      assignedTo: (json['assigned_to'] as List<dynamic>?)
+          ?.map((e) => TaskAssignedTo.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      deadLine: json['dead_line'] as String?,
+      nextActionDate: (json['next_action_date'] as List<dynamic>?)
+          ?.map((e) => NextActionDate.fromJsonAdd(e as Map<String, dynamic>))
+          .toList(),
+      status: json['status'] as String?,
+      removedUsers: (json['removed_users'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      updatedMessage: json['updated_message'] as String?,
+      addedNextActionDate: json['added_next_action_dates'] == null
+          ? null
+          : NextActionDate.fromJsonAdd(
+              json['added_next_action_dates'] as Map<String, dynamic>),
+    );
   }
 
   // Map<String, dynamic> toJson() => _$EditTaskModelToJson(this);
@@ -56,13 +79,12 @@ class EditTaskModel {
     }
     if (nextActionDate != null) {
       data['next_action_date'] =
-          nextActionDate?.map((e) => e.toJson()).toList();
+          nextActionDate?.map((e) => e.toJsonAdd()).toList();
     }
     if (removedUsers != null) data['removed_users'] = removedUsers;
     if (updatedMessage != null) data['updated_message'] = updatedMessage;
     if (addedNextActionDate != null) {
-      data['added_next_action_dates'] =
-          addedNextActionDate?.map((e) => e.toJson()).toList();
+      data['added_next_action_dates'] = addedNextActionDate?.toJsonAdd();
     }
     return data;
   }

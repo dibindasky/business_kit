@@ -70,6 +70,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:uuid/uuid.dart';
 import '../../../domain/model/quick_task/quick_tasks_responce/assigned_to.dart';
 import '../../../domain/model/task/task_model/sub_task.dart';
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/sub_task.dart'
@@ -2644,12 +2645,13 @@ class CreateTaskController extends GetxController {
       {required EditTaskModel createNadModel,
       required BuildContext context}) async {
     loadingForNextActionDate.value = true;
-
+    var localId = const Uuid().v4();
     var userData = await SecureStorage.getToken();
     var nextAction = NextActionDate(
       date: nextActionDate.value,
       description: nexActiondateDescriptionController.text,
       byWhom: userData.uid,
+      localId: localId,
     );
     var list = singleTask.value.nextActionDate
             ?.map(
@@ -2665,7 +2667,7 @@ class CreateTaskController extends GetxController {
     list.add(nextAction);
 
     createNadModel.nextActionDate = list;
-    createNadModel.addedNextActionDate = [nextAction];
+    createNadModel.addedNextActionDate = nextAction;
     createNadModel.updatedMessage =
         '''New Action Date has been added to '${singleTask.value.title ?? ''}'.''';
 
