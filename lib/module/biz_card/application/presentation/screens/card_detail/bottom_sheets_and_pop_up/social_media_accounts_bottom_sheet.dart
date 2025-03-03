@@ -135,8 +135,8 @@ class AccountsListviewBuilder extends StatelessWidget {
                                   backgroundColor: kwhite,
                                   radius: 14,
                                   backgroundImage: AssetImage(
-                                      map[socialMedia[index].label ?? ''] ??
-                                          ''),
+                                      map[socialMedia[index].label ?? socialMediaDummyImage] ??
+                                          socialMediaDummyImage),
                                 ),
                                 adjustWidth(kwidth * .04),
                                 Text(socialMedia[index].label ?? '',
