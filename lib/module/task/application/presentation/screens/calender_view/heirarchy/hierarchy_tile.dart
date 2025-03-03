@@ -107,14 +107,25 @@ class HierarchyListtile extends StatelessWidget {
                     ),
                   ),
                   adjustWidth(55),
-                  Text(
-                    '$totalTasks',
-                    style: Theme.of(context)
-                        .textTheme
-                        .displayMedium
-                        ?.copyWith(color: kOrange, fontSize: 12),
-                    overflow: TextOverflow.ellipsis,
-                  )
+                  TweenAnimationBuilder<int>(
+                    tween: IntTween(begin: 0, end: totalTasks),
+                    duration: const Duration(seconds: 1),
+                    builder: (context, value, child) {
+                      return FadeIn(
+                        animate: true,
+                        child: Text(
+                          '$value',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(
+                                  fontSize: 13,
+                                  color: kOrange,
+                                  overflow: TextOverflow.ellipsis),
+                        ),
+                      );
+                    },
+                  ),
                 ],
               ),
             ),
