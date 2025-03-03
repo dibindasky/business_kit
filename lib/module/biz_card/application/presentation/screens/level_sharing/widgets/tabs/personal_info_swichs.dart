@@ -51,7 +51,11 @@ class _PersonalInfoSwichsState extends State<PersonalInfoSwitchs> {
                     }
                   },
                   textFieldFillColr,
-                  Border.all(color: Theme.of(context).colorScheme.onPrimary),
+                  Border.all(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .secondary
+                          .withOpacity(0.2)),
                 ),
           adjustHieght(20.h),
           // if (widget.isCommonLevelSharing)

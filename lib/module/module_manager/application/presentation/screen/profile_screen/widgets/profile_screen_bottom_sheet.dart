@@ -170,29 +170,32 @@ class ProfileImageCropper extends StatelessWidget {
           ),
         ),
       ),
-      body: AspectRatio(
-        aspectRatio: .6,
-        child: SizedBox(
-          width: double.infinity,
-          child: Crop(
-            progressIndicator: const CircularProgressIndicator(
-              strokeWidth: 2,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: AspectRatio(
+          aspectRatio: .6,
+          child: SizedBox(
+            width: double.infinity,
+            child: Crop(
+              progressIndicator: const CircularProgressIndicator(
+                strokeWidth: 2,
+              ),
+              maskColor: kblack.withOpacity(0.7),
+              image: File(imageFile.path).readAsBytesSync(),
+              controller: _cropController,
+              aspectRatio: 1 / 1,
+              withCircleUi: false,
+              onCropped: (croppedData) {
+                final croppedImage1 = base64Encode(croppedData);
+
+                Get.find<ProfileController>()
+                    .profileImageEdit(context, croppedImage1);
+
+                // Close the cropping screen
+                GoRouter.of(context).pop();
+                GoRouter.of(context).pop();
+              },
             ),
-            maskColor: kblack.withOpacity(0.7),
-            image: File(imageFile.path).readAsBytesSync(),
-            controller: _cropController,
-            aspectRatio: 1 / 1,
-            withCircleUi: false,
-            onCropped: (croppedData) {
-              final croppedImage1 = base64Encode(croppedData);
-
-              Get.find<ProfileController>()
-                  .profileImageEdit(context, croppedImage1);
-
-              // Close the cropping screen
-              GoRouter.of(context).pop();
-              GoRouter.of(context).pop();
-            },
           ),
         ),
       ),

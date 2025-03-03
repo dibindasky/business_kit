@@ -20,7 +20,7 @@ class BizCardProductsOrBrands extends StatelessWidget {
     final cardController = Get.find<CardController>();
     final accessController = Get.find<AccessController>();
     return Padding(
-      padding: const EdgeInsets.only(left: 30),
+      padding: const EdgeInsets.only(left: 30, right: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

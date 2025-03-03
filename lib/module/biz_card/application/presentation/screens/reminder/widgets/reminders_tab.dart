@@ -34,25 +34,26 @@ class RemindersTabs extends StatelessWidget {
             color: kneon,
             borderRadius: kBorderRadius20,
           ),
-          // labelStyle: textThinStyle1.copyWith(color: kwhite),
+          unselectedLabelColor: kGreyNormal,
+          labelStyle: Theme.of(context).textTheme.displaySmall,
           labelColor: kwhite,
-          tabs: [
+          tabs: const [
             Tab(
               child: Text(
                 'History',
-                style: Theme.of(context).textTheme.displaySmall,
+                // style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
             Tab(
               child: Text(
                 'Upcoming',
-                style: Theme.of(context).textTheme.displaySmall,
+                // style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
             Tab(
               child: Text(
                 'All reminders',
-                style: Theme.of(context).textTheme.displaySmall,
+                // style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
           ],

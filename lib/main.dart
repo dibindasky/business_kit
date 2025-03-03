@@ -36,22 +36,24 @@ class MyApp extends StatelessWidget {
       designSize: const Size(360, 690),
       minTextAdapt: true,
       splitScreenMode: true,
-      child: MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          textScaler: TextScaler.noScaling,
-        ),
-        child: GetMaterialApp.router(
-          debugShowMaterialGrid: false,
-          theme: AppThemes.lightTheme(),
-          darkTheme: AppThemes.lightTheme(),
-          initialBinding: AllControllerBinding(),
-          debugShowCheckedModeBanner: false,
-          routeInformationParser: GoRouterConfig.router.routeInformationParser,
-          routeInformationProvider:
-              GoRouterConfig.router.routeInformationProvider,
-          routerDelegate: GoRouterConfig.router.routerDelegate,
-        ),
+      child: GetMaterialApp.router(
+        debugShowMaterialGrid: false,
+        theme: AppThemes.lightTheme(),
+        darkTheme: AppThemes.lightTheme(),
+        initialBinding: AllControllerBinding(),
+        debugShowCheckedModeBanner: false,
+        routeInformationParser: GoRouterConfig.router.routeInformationParser,
+        routeInformationProvider:
+            GoRouterConfig.router.routeInformationProvider,
+        routerDelegate: GoRouterConfig.router.routerDelegate,
       ),
     );
   }
 }
+
+
+
+
+  // data: MediaQuery.of(context).copyWith(
+  //         textScaler: TextScaler.noScaling,
+  //       ),

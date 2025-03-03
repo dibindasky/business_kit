@@ -59,7 +59,7 @@ class _BizCardLevelSharingScreenState extends State<BizCardLevelSharingScreen>
                     : levelSharingController.commonLevelSharingLoading.value) {
                   return const Expanded(
                     child: Center(
-                        child: CircularProgressIndicator(strokeWidth: 3)),
+                        child: CircularProgressIndicator(strokeWidth: 2)),
                   );
                 } else if (accessController.userRole.value == 'user') {
                   return Expanded(
@@ -91,8 +91,13 @@ class _BizCardLevelSharingScreenState extends State<BizCardLevelSharingScreen>
                       applicableToIndividual: levelSharingController
                           .commonLevelSharedFields.value
                           .copyWith(applicableToIndividual: value));
-                }, textFieldFillColr,
-                    Border.all(color: Theme.of(context).colorScheme.onPrimary)),
+                },
+                    textFieldFillColr,
+                    Border.all(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .secondary
+                            .withOpacity(0.2))),
               ),
             adjustHieght(15.h),
             Padding(
@@ -103,8 +108,8 @@ class _BizCardLevelSharingScreenState extends State<BizCardLevelSharingScreen>
                 text: 'Save',
                 textStyle: Theme.of(context)
                     .textTheme
-                    .displaySmall
-                    ?.copyWith(fontSize: 14),
+                    .bodySmall
+                    ?.copyWith(fontSize: 14.sp),
                 onTap: () {
                   if (widget.isCommonLevelSharing) {
                     levelSharingController.updateCommonSharedFields(

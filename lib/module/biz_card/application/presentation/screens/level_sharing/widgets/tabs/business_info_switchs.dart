@@ -55,7 +55,11 @@ class _BusinessInfoSwitchsState extends State<BusinessInfoSwitchs> {
                     }
                   },
                   textFieldFillColr,
-                  Border.all(color: Theme.of(context).colorScheme.onPrimary),
+                  Border.all(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .secondary
+                          .withOpacity(0.2)),
                 ),
           adjustHieght(20.h),
           // business category

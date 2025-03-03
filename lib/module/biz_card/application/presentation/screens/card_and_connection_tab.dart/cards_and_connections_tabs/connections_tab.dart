@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/biz_card/application/controller/connections/connections_controller.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_and_connection_tab.dart/widgets/multiple_cards_list_dialog.dart';
@@ -80,12 +81,18 @@ class ConnectionsTab extends StatelessWidget {
                                   connectionsController.myConnections[index];
                               if ((currentConnection.cards?.length ?? 0) > 1) {
                                 // Show dialog for multiple cards
-                                showDialog(
+                                showModalBottomSheet(
                                   context: context,
-                                  builder: (context) => Dialog(
-                                    child: CardsbasedOnUserConnection(
-                                      card: currentConnection.cards,
-                                    ),
+                                  showDragHandle: true,
+                                  enableDrag: true,
+                                  isDismissible: true,
+                                  isScrollControlled: true,
+                                  constraints: BoxConstraints(
+                                    maxHeight: khieght * 0.5,
+                                  ),
+                                  builder: (context) =>
+                                      CardsbasedOnUserConnection(
+                                    card: currentConnection.cards,
                                   ),
                                 );
                               } else {
@@ -246,14 +253,17 @@ class ConnectionsTab extends StatelessWidget {
       ),
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(bottom: 50),
-        child: FloatingActionButton(
-          shape: const CircleBorder(),
-          onPressed: () {
-            connectionsController.searchBizkitUsers();
-            GoRouter.of(context).pushNamed(Routes.addConnection);
-            connectionsController.searchBizkitUsersController.text = '';
-          },
-          child: const Icon(Icons.add),
+        child: FadeInRight(
+          animate: true,
+          child: FloatingActionButton(
+            shape: const CircleBorder(),
+            onPressed: () {
+              connectionsController.searchBizkitUsers();
+              GoRouter.of(context).pushNamed(Routes.addConnection);
+              connectionsController.searchBizkitUsersController.text = '';
+            },
+            child: const Icon(Icons.add),
+          ),
         ),
       ),
     );
