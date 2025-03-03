@@ -30,19 +30,23 @@ class QuickTasksTabBar extends StatelessWidget {
           color: kneon,
           borderRadius: kBorderRadius20,
         ),
-        labelStyle: textThinStyle1.copyWith(color: kwhite),
+        unselectedLabelStyle: Theme.of(context)
+            .textTheme
+            .displaySmall
+            ?.copyWith(color: kGreyNormal),
+        labelStyle: Theme.of(context).textTheme.bodySmall,
         labelColor: kwhite,
-        tabs: [
+        tabs: const [
           Tab(
             child: Text(
               'Active Tasks ',
-              style: Theme.of(context).textTheme.displaySmall,
+              // style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
           Tab(
             child: Text(
               'Completed Tasks',
-              style: Theme.of(context).textTheme.displaySmall,
+              // style: Theme.of(context).textTheme.displaySmall,
             ),
           ),
         ],

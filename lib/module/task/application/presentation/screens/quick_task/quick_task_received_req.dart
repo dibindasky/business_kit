@@ -69,7 +69,8 @@ class QuickTaskReceivedReqScreen extends StatelessWidget {
                   } else if (taskController.receivedQuickTasksReqs.isEmpty) {
                     return ErrorRefreshIndicator(
                       image: emptyNodata2,
-                      errorMessage: 'No Recieved Requests',
+                      errorMessage:
+                          'No received requests yet. Check back later!',
                       onRefresh: () {
                         taskController.fetchQuickTaskRequests();
                       },

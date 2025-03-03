@@ -2801,6 +2801,8 @@ class CreateTaskController extends GetxController {
     deadlineDate.value = '';
     selectedFiles.clear();
     selectedTasks.clear();
+    quickTasks.clear();
+    completedQuickTasks.clear();
     taskExpenseAndTime.clear();
     taskExpenseAndTime.clear();
   }

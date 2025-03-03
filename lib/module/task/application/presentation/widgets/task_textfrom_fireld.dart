@@ -75,7 +75,10 @@ class TaskTextField extends StatelessWidget {
         counter: const SizedBox.shrink(),
         // contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 5.h),
         hintText: hintText,
-        hintStyle: Theme.of(context).textTheme.displaySmall,
+        hintStyle: Theme.of(context)
+            .textTheme
+            .displaySmall
+            ?.copyWith(color: kGreyNormal),
         labelText: labelText,
         labelStyle: TextStyle(color: textColor),
         filled: true,
@@ -86,7 +89,7 @@ class TaskTextField extends StatelessWidget {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide:
-              showBorder ? const BorderSide(color: neonShade) : BorderSide.none,
+              showBorder ? const BorderSide(color: kneon) : BorderSide.none,
         ),
         suffixIcon: suffixIcon,
         prefixIcon: prefixIcon,

@@ -39,7 +39,7 @@ class CompletedQuickTasksTab extends StatelessWidget {
                     itemCount: 15,
                     height: 90.h,
                     width: double.infinity,
-                    seprator: kHeight10,
+                    seprator: kHeight5,
                   ),
                 );
               } else if (!internetConnectinController
@@ -53,7 +53,8 @@ class CompletedQuickTasksTab extends StatelessWidget {
               } else if (taskController.completedQuickTasks.isEmpty) {
                 return ErrorRefreshIndicator(
                   image: emptyNodata2,
-                  errorMessage: 'No Completed Quick Tasks',
+                  errorMessage:
+                      'You have no completed quick tasks at the moment.',
                   onRefresh: () {
                     taskController.fetchCompletedQuickTasks();
                   },
