@@ -98,10 +98,8 @@ class _CardUpdateLogoStoryDetailsState
                 child: Obx(() => Container(
                       decoration: BoxDecoration(
                           border: Border.all(
-                            color: businessController.logoImage.value != null &&
-                                    businessController.logoImage.value.image !=
-                                        null
-                                ? knill
+                            color: businessController.logoImage.value.image==null&&showLogoError
+                                ? kred
                                 : Theme.of(context).colorScheme.secondary,
                           ),
                           borderRadius: kBorderRadius15),
@@ -327,11 +325,11 @@ class _CardUpdateLogoStoryDetailsState
                           setState(() {
                             showLogoError = true;
                           });
-                          return;
+                        } else {
+                          setState(() {
+                            showLogoError = false;
+                          });
                         }
-                        setState(() {
-                          showLogoError = false;
-                        });
 
                         if (logokey.currentState!.validate()) {
                           businessController.logoAdd(context: context);
