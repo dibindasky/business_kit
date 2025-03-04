@@ -12,8 +12,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ParticipantsListBottomSheet extends StatelessWidget {
-  const ParticipantsListBottomSheet({super.key, this.taskId});
+  const ParticipantsListBottomSheet(
+      {super.key, this.taskId, this.isCompleted = false});
   final String? taskId;
+  final bool isCompleted;
 
   @override
   Widget build(BuildContext context) {
@@ -54,43 +56,44 @@ class ParticipantsListBottomSheet extends StatelessWidget {
                           .displaySmall
                           ?.copyWith(fontSize: 14.sp),
                     ),
-                    FadeInRight(
-                      animate: true,
-                      child: Align(
-                        alignment: Alignment.topRight,
-                        child: EventButton(
-                          text: 'Add Paricipants',
-                          onTap: () {
-                            taskController.searchParticipants();
-                            taskController.searchController.clear();
+                    if (!isCompleted)
+                      FadeInRight(
+                        animate: true,
+                        child: Align(
+                          alignment: Alignment.topRight,
+                          child: EventButton(
+                            text: 'Add Paricipants',
+                            onTap: () {
+                              taskController.searchParticipants();
+                              taskController.searchController.clear();
 
-                            showModalBottomSheet(
-                              constraints:
-                                  BoxConstraints(maxHeight: khieght * 0.8),
-                              enableDrag: true,
-                              isDismissible: true,
-                              isScrollControlled: true,
-                              context: context,
-                              backgroundColor:
-                                  Theme.of(context).scaffoldBackgroundColor,
-                              builder: (context) =>
-                                  const AddParticipentsBottomSheet(),
-                            );
-                          },
-                          textColr: kneon,
-                          outlineBorderClr: kneon,
-                          color: neonNewLinearGradient,
-                          outlineBorder: true,
-                          borderRadius: 10,
-                          hieght: 30,
-                          textStyle: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(fontSize: 12.sp),
-                          width: 120.w,
+                              showModalBottomSheet(
+                                constraints:
+                                    BoxConstraints(maxHeight: khieght * 0.8),
+                                enableDrag: true,
+                                isDismissible: true,
+                                isScrollControlled: true,
+                                context: context,
+                                backgroundColor:
+                                    Theme.of(context).scaffoldBackgroundColor,
+                                builder: (context) =>
+                                    const AddParticipentsBottomSheet(),
+                              );
+                            },
+                            textColr: kneon,
+                            outlineBorderClr: kneon,
+                            color: neonNewLinearGradient,
+                            outlineBorder: true,
+                            borderRadius: 10,
+                            hieght: 30,
+                            textStyle: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(fontSize: 12.sp),
+                            width: 120.w,
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
                 adjustHieght(20.h),

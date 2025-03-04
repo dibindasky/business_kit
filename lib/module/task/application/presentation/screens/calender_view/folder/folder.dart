@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
 class TaskFolderSection extends StatelessWidget {
   TaskFolderSection(
@@ -98,12 +99,7 @@ class TaskFolderSection extends StatelessWidget {
             enabled: internetConnectinController.isConnectedToInternet.value,
             onSelected: (value) {
               if (value == 'Add Task to Folder') {
-                folderController.searchTasks(true, folderId);
-                showTaskSelectionBottomSheet(context, folderId, '', false);
-              } else if (value == 'Edit folder name') {
-                showCreateFolderDialog(context,
-                    folderName: name, folderId: folderId);
-              }
+              } else if (value == 'Edit folder name') {}
             },
             color: kwhite,
             icon: const Icon(
@@ -112,33 +108,28 @@ class TaskFolderSection extends StatelessWidget {
             // elevation: 0,
             itemBuilder: (context) {
               return [
-                // const PopupMenuItem<String>(
-                //   value: 'Collapse Folder',
-                //   child: Text(
-                //     'Collapse Folder',
-                //     style: TextStyle(color: kblack),
-                //   ),
-                // ),
-                const PopupMenuItem<String>(
-                  value: 'Add Task to Folder',
-                  child: Text(
-                    'Add task to folder',
-                    style: TextStyle(color: kblack),
-                  ),
+                _buildPopupMenuItem(
+                  context: context,
+                  'Add task to folder',
+                  Iconsax.task,
+                  onTap: () {
+                    folderController.searchTasks(true, folderId);
+                    showTaskSelectionBottomSheet(context, folderId, '', false);
+                  },
                 ),
-                const PopupMenuItem<String>(
-                  value: 'Edit folder name',
-                  child: Text(
-                    'Edit folder name',
-                    style: TextStyle(color: kblack),
-                  ),
+                _buildPopupMenuItem(
+                  context: context,
+                  'Edit folder',
+                  Iconsax.edit,
+                  onTap: () {
+                    showCreateFolderDialog(context,
+                        folderName: name, folderId: folderId);
+                  },
                 ),
-                PopupMenuItem<String>(
-                  value: 'Delete Folder',
-                  child: const Text(
-                    'Delete folder',
-                    style: TextStyle(color: kblack),
-                  ),
+                _buildPopupMenuItem(
+                  context: context,
+                  'Delete folder',
+                  Iconsax.trash,
                   onTap: () {
                     showConfirmationDialog(
                       context,
@@ -153,21 +144,6 @@ class TaskFolderSection extends StatelessWidget {
                         );
                       },
                     );
-                    // showCustomConfirmationDialogue(
-                    //   description:
-                    //       'Are you sure you want to delete this folder ?',
-                    //   buttonText: 'Delete',
-                    //   buttonColor: kneon,
-                    //   context: context,
-                    //   onTap: () {
-                    //     folderController.deleteFolder(
-                    //       deleteFolder: DeleteFolderModel(
-                    //         folderId: folderId,
-                    //       ),
-                    //     );
-                    //   },
-                    //   title: 'Delete Folder',
-                    // );
                   },
                 ),
                 // const PopupMenuItem<String>(
@@ -181,6 +157,24 @@ class TaskFolderSection extends StatelessWidget {
             },
           ),
         ),
+      ),
+    );
+  }
+
+  PopupMenuItem<String> _buildPopupMenuItem(String title, IconData icon,
+      {required VoidCallback onTap, required BuildContext context}) {
+    return PopupMenuItem<String>(
+      value: title,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: kblack),
+          SizedBox(width: 8.w),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.displaySmall,
+          ),
+        ],
       ),
     );
   }

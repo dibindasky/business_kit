@@ -43,26 +43,45 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                     style: Theme.of(context)
                         .textTheme
                         .displaySmall
-                        ?.copyWith(fontSize: 14),
+                        ?.copyWith(fontSize: 14.sp),
                   ),
                 ),
 
                 const Spacer(),
-                Obx(() => controller.selectedAttachment.value
-                    ? GestureDetector(
-                        onTap: () {
-                          controller.deleteAttachments(context);
-                        },
-                        child: controller.attachmentDeleteLoading.value
-                            ? const SizedBox(
-                                height: 20,
-                                width: 50,
-                                child: LoadingAnimation())
-                            : Text(
-                                'Delete',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ))
-                    : const Text('')),
+                Obx(
+                  () => controller.selectedAttachment.value
+                      ? GestureDetector(
+                          onTap: () {
+                            controller.deleteAttachments(context);
+                          },
+                          child: controller.attachmentDeleteLoading.value
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 50,
+                                  child: LoadingAnimation())
+                              : Text(
+                                  'Delete',
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ))
+                      : GestureDetector(
+                          onTap: () {
+                            GoRouter.of(context).pushNamed(
+                                Routes.taskAttachmetnsList,
+                                extra:
+                                    controller.singleTask.value.attachments ??
+                                        []);
+                          },
+                          child: const CircleAvatar(
+                            radius: 13,
+                            child: Icon(
+                              size: 18,
+                              Icons.arrow_forward,
+                              // color: kneon,
+                            ),
+                          ),
+                        ),
+                )
 
                 // Text(
                 //   ' (Images,Pdf)',
@@ -70,7 +89,7 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                 // ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Obx(
               () {
                 const maxAttachmentsToShow = 5;
@@ -91,7 +110,7 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                   return Center(
                     child: Column(
                       children: [
-                        Text('No Attachments Available',
+                        Text('No attachments found',
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall
@@ -117,50 +136,50 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                       children: [
                         Expanded(
                           child: ListView.builder(
-                            itemCount: displayAttachments.length + 1,
+                            itemCount: displayAttachments.length,
                             scrollDirection: Axis.horizontal,
                             itemBuilder: (context, index) {
                               // If it's the last item and there are more attachments, show View More
-                              if (index >= displayAttachments.length) {
-                                return Column(
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        GoRouter.of(context).pushNamed(
-                                            Routes.taskAttachmetnsList,
-                                            extra: controller.singleTask.value
-                                                    .attachments ??
-                                                []);
-                                      },
-                                      child: Container(
-                                        width: 80.w,
-                                        height: 70.h,
-                                        margin: EdgeInsets.symmetric(
-                                            horizontal: 4.0.w, vertical: 0),
-                                        decoration: BoxDecoration(
-                                            borderRadius: kBorderRadius15,
-                                            border: Border.all(
-                                                color: kGreyNormal
-                                                    .withOpacity(0.3))),
-                                        child: Center(
-                                          child: Text(
-                                            'View All',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(
-                                                    fontSize: 11.sp,
-                                                    color:
-                                                        kGreyNormal.withOpacity(
-                                                      0.6,
-                                                    )),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              } // Normal attachment tiles
+                              // if (index >= displayAttachments.length) {
+                              //   return Column(
+                              //     children: [
+                              //       GestureDetector(
+                              //         onTap: () {
+                              //           GoRouter.of(context).pushNamed(
+                              //               Routes.taskAttachmetnsList,
+                              //               extra: controller.singleTask.value
+                              //                       .attachments ??
+                              //                   []);
+                              //         },
+                              //         child: Container(
+                              //           width: 80.w,
+                              //           height: 70.h,
+                              //           margin: EdgeInsets.symmetric(
+                              //               horizontal: 4.0.w, vertical: 0),
+                              //           decoration: BoxDecoration(
+                              //               borderRadius: kBorderRadius15,
+                              //               border: Border.all(
+                              //                   color: kGreyNormal
+                              //                       .withOpacity(0.3))),
+                              //           child: Center(
+                              //             child: Text(
+                              //               'View All',
+                              //               style: Theme.of(context)
+                              //                   .textTheme
+                              //                   .displaySmall
+                              //                   ?.copyWith(
+                              //                       fontSize: 11.sp,
+                              //                       color:
+                              //                           kGreyNormal.withOpacity(
+                              //                         0.6,
+                              //                       )),
+                              //             ),
+                              //           ),
+                              //         ),
+                              //       ),
+                              //     ],
+                              //   );
+                              // } // Normal attachment tiles
                               final attachment = displayAttachments[index];
                               return GestureDetector(
                                 onTap: () {
@@ -241,6 +260,7 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
               ),
             ),
             body: SfPdfViewer.network(
+              canShowPageLoadingIndicator: true,
               attachment,
               key: _pdfViewerKey,
             ),
@@ -280,14 +300,14 @@ class AttachmentTile extends StatelessWidget {
       children: [
         BlurMaker(
           show: isSelected,
-          sigmaY: 4,
-          sigmaX: 0.5,
+          sigmaY: 2,
+          sigmaX: 0.8,
           borderRadius: kBorderRadius15,
           child: Container(
             width: 80.w,
             height: 80.w,
             decoration:
-                BoxDecoration(borderRadius: kBorderRadius15, color: lightColr),
+                BoxDecoration(borderRadius: kBorderRadius15, color: kneon),
             // padding: EdgeInsets.symmetric(horizontal: 4.0.w, vertical: 4.w),
             margin: EdgeInsets.symmetric(horizontal: 4.0.w),
             child: Column(
@@ -302,9 +322,15 @@ class AttachmentTile extends StatelessWidget {
                           borderRadius: kBorderRadius15,
                           color: kblack,
                         ),
-                        child: const Icon(
-                          Icons.picture_as_pdf,
-                          color: kwhite,
+                        child: AbsorbPointer(
+                          absorbing: true,
+                          child: SfPdfViewer.network(
+                            attachmet,
+                            canShowScrollHead: false,
+                            canShowPaginationDialog: false,
+                            enableDoubleTapZooming: false,
+                            canShowPageLoadingIndicator: false,
+                          ),
                         ),
                       ))
                     : Expanded(
@@ -326,10 +352,10 @@ class AttachmentTile extends StatelessWidget {
         ),
         isSelected
             ? Positioned(
-                left: 20,
-                top: 20,
+                left: 25,
+                top: 25,
                 child: CircleAvatar(
-                  backgroundColor: kGreyNormal.withOpacity(0.6),
+                  backgroundColor: kneon.withOpacity(0.4),
                   child: const Icon(
                     Icons.check,
                     size: 20,

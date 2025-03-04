@@ -6,6 +6,7 @@ import 'package:bizkit/module/biz_card/application/presentation/screens/card_cre
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/widgets/skip_or_continue_button.dart';
 import 'package:bizkit/module/biz_card/domain/model/cards/achievement/personal_achievent_deletion_model/personal_achievent_deletion_model.dart';
 import 'package:bizkit/utils/bottom_sheets/date_bottom_sheet.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
@@ -167,9 +168,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                                 radius: 100,
                                               )
                                             : Image.asset(iconPersonOutline,
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .secondary),
+                                                color: kblack),
                                   )),
                             ),
                             Positioned(
@@ -345,7 +344,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                 ),
                 kHeight5,
                 // date of birth
-                InkWell(
+                GestureDetector(
                   onTap: () {
                     FocusManager.instance.primaryFocus?.unfocus();
                     showModalBottomSheet(

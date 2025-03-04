@@ -54,7 +54,7 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    isEdit ? 'Edit Sub Task' : 'Sub Task',
+                    isEdit ? 'Edit Sub Task' : 'Create Sub Task',
                     style: Theme.of(context)
                         .textTheme
                         .displaySmall
@@ -79,10 +79,12 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               ),
               SizedBox(height: 9.h),
               TaskTextField(
+                fillColor: knill,
                 // onTapOutside: () => FocusScope.of(context).unfocus(),
                 hintText: 'Subtask Title',
                 controller: titleController,
                 maxLength: 50,
+
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Subtask title is required';
@@ -96,13 +98,13 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
               SizedBox(height: 10.h),
               TaskTextField(
                 maxLines: 5,
-                maxLength: 500,
+                maxLength: 500, fillColor: knill,
                 // onTapOutside: () => FocusScope.of(context).unfocus(),
                 textCapitalization: TextCapitalization.sentences,
                 hintText: 'Description',
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Subtask Description is required';
+                    return 'Subtask description is required';
                   }
                   // if (value.length < 5) {
                   //   return 'Subtask description must have at least 4 characters';
@@ -120,7 +122,7 @@ class SubTaskCreationCustomDialog extends StatelessWidget {
                       text: controller.subTaskLoading.value
                           ? 'Loading....'
                           : isEdit
-                              ? 'Edit Sub Task'
+                              ? 'Save Changes'
                               : 'Create Sub Task',
                       onTap: () {
                         if (formKey.currentState?.validate() ?? false) {

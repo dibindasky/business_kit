@@ -26,6 +26,7 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
   final TextEditingController descriptionController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   bool isLoading = false;
+  bool showError = false;
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +117,22 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
                   maxLines: 4,
                   description: true,
                   controller: descriptionController),
-              kHeight30,
+              kHeight10,
+              showError
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.error, color: Colors.red),
+                        kWidth5,
+                        Expanded(
+                          child: Text(
+                              'Add either the time taken or the money spent with description to continue',
+                              style: Theme.of(context).textTheme.displaySmall),
+                        ),
+                      ],
+                    )
+                  : kHeight10,
+              kHeight10,
               isLoading
                   ? const Center(
                       child: CircularProgressIndicator(color: neonShade),
@@ -128,9 +144,13 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
                             (hourController.text == '' &&
                                 minuteController.text == '')) {
                           // show error
+                          setState(() {
+                            showError = true;
+                          });
                         } else if (formKey.currentState!.validate()) {
                           setState(() {
                             isLoading = true;
+                            showError = false;
                           });
                           int hour = int.parse(hourController.text == ''
                               ? '0'
@@ -173,7 +193,6 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
       required TextEditingController controller}) {
     return TextFormField(
       textCapitalization: TextCapitalization.sentences,
-      
       controller: controller,
       inputFormatters: inputFormatters,
       keyboardType: description ? null : TextInputType.number,
@@ -181,7 +200,10 @@ class _TimeExpenceCreationState extends State<TimeExpenceCreation> {
       maxLines: maxLines,
       decoration: InputDecoration(
         hintText: label,
-        hintStyle: Theme.of(context).textTheme.displaySmall?.copyWith(color: kGreyNormal),
+        hintStyle: Theme.of(context)
+            .textTheme
+            .displaySmall
+            ?.copyWith(color: kGreyNormal),
         contentPadding: const EdgeInsets.only(left: 10, top: 7),
         border: InputBorder.none,
       ),

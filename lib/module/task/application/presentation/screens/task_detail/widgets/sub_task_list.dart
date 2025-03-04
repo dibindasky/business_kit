@@ -121,7 +121,7 @@ class TaskDetailSubtasksSection extends StatelessWidget {
                     children: [
                       adjustHieght(20.h),
                       Text(
-                        'No Subtasks available',
+                        'No subtasks added yet.',
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
@@ -166,7 +166,6 @@ class TaskDetailSubtasksSection extends StatelessWidget {
               }
             },
           ),
-          
         ],
       ),
     );
@@ -355,7 +354,7 @@ class SubTaskTileDetailPage extends StatelessWidget {
                 : EdgeInsets.only(bottom: 8.h),
             padding: (isSubTaskCompleted ?? false)
                 ? EdgeInsets.symmetric(vertical: 4.h, horizontal: 10.w)
-                : EdgeInsets.symmetric(vertical: 1.h, horizontal: 10.w),
+                : EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
             decoration: BoxDecoration(
               borderRadius: kBorderRadius10,
             ),

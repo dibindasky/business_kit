@@ -162,7 +162,7 @@ class FolderService implements FolderRepo {
         data: createNewFolderInsideFolder.toJson(),
       );
 
-      log("=> Response Create New Folder Inside A Folder : ");
+      log("=> Response Create New Folder Inside A Folder : ${response.data}");
       return Right(SuccessResponce.fromJson(response.data));
     } on DioException catch (e) {
       log('DioException createNewFolderInsideFolder $e');

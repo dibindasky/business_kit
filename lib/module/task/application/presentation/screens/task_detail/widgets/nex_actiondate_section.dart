@@ -43,7 +43,7 @@ class NextActionDateSection extends StatelessWidget {
             Obx(() {
               final nextActionDate =
                   taskController.singleTask.value.nextActionDate;
-                    final isLoading = taskController.isLoading.value;
+              final isLoading = taskController.isLoading.value;
               if (taskController.isLoading.value) {
                 return SizedBox(
                   height: 30.h,
@@ -97,9 +97,11 @@ class NextActionDateSection extends StatelessWidget {
                               child: const Icon(Icons.add)),
                       ],
                     ),
-                    const SizedBox(height: 10 ,),
+                    const SizedBox(
+                      height: 10,
+                    ),
                     Center(
-                      child: Text('No Next action date available',
+                      child: Text('No next action date available.',
                           style: Theme.of(context)
                               .textTheme
                               .displaySmall
