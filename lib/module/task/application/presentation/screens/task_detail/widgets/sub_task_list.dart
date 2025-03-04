@@ -9,6 +9,7 @@ import 'package:bizkit/module/task/domain/model/task/sub_task/completed_sub_task
 import 'package:bizkit/module/task/domain/model/task/sub_task/delete_sub_task_model/delete_sub_task_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
@@ -390,7 +391,10 @@ class SubTaskTileDetailPage extends StatelessWidget {
                     else
                       isOwned == true
                           ? Obx(
-                              () => PopupMenuButton(
+                              () => taskController.subTaskCompleteListLoading.contains(subTaskId)?const Padding(
+                                padding: EdgeInsets.only(right : 10 ),
+                                child: SizedBox(height: 30,width: 30 , child: LoadingAnimation()),
+                              ):PopupMenuButton(
                                 position: PopupMenuPosition.under,
                                 enabled: internetConnectinController
                                     .isConnectedToInternet.value,

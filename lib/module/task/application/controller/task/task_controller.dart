@@ -1909,6 +1909,7 @@ class CreateTaskController extends GetxController {
     });
   }
 
+
   // Adds a new subtask using the provided model
   void addSubTask(
       {required SubTaskAddModel newsubtask,
@@ -2204,17 +2205,24 @@ class CreateTaskController extends GetxController {
     );
   }
 
+    RxList subTaskCompleteListLoading=[].obs;
+
 // Complete the subtask
   void completedSubTask({
     required CompletedSubTask completedSubTask,
     required BuildContext context,
   }) async {
+            subTaskCompleteListLoading.add(completedSubTask.subTaskId);
     subTaskLoading.value = true;
+        print(completedSubTask.subTaskId);
+    print(completedSubTask.taskId);
+
 
     final result =
         await taskService.completedSubTask(completedSubTask: completedSubTask);
     result.fold(
       (failure) {
+                    subTaskCompleteListLoading.remove(completedSubTask.subTaskId);
         subTaskLoading.value = false;
 
         showCustomToast(
@@ -2224,6 +2232,7 @@ class CreateTaskController extends GetxController {
         log(failure.message.toString());
       },
       (success) {
+                    subTaskCompleteListLoading.remove(completedSubTask.subTaskId);
         log("${success.message}");
         // final index = singleTask.value.subTask?.indexWhere(
         //   (element) => element.id == completedSubTask.subTaskId,

@@ -664,32 +664,42 @@ class BusinesDetailsController extends GetxController {
     );
   }
 
+  GlobalKey<FormState> productFormKey = GlobalKey();
+  RxBool showImageError = false.obs;
+
   void productAdding(BuildContext context) async {
-    productsLoading.value = true;
-    final cardController = Get.find<CardController>();
-    BusinessProductAdding productModel = BusinessProductAdding(
-      bizcardId: cardController.bizcardDetail.value.bizcardId,
-      businessDetailsId:
-          cardController.bizcardDetail.value.businessDetails?.id ?? '',
-      description: businessProductDescription.text,
-      enquiry: productEnquiry.value,
-      title: businessProductName.text,
-      productLink: businessProductLink.text,
-      images: productImages.map((e) => e.image ?? '').toList(),
-    );
-    final data =
-        await businessRepo.businessProductAdding(productModel: productModel);
-    data.fold(
-      (l) => productsLoading.value = false,
-      (r) {
-        productDataClear();
+    showImageError.value = productImages.isEmpty;
+    if (productFormKey.currentState!.validate()) {
+      if (!showImageError.value) {
+        productsLoading.value = true;
+        final cardController = Get.find<CardController>();
+        BusinessProductAdding productModel = BusinessProductAdding(
+          bizcardId: cardController.bizcardDetail.value.bizcardId,
+          businessDetailsId:
+              cardController.bizcardDetail.value.businessDetails?.id ?? '',
+          description: businessProductDescription.text,
+          enquiry: productEnquiry.value,
+          title: businessProductName.text,
+          productLink: businessProductLink.text,
+          images: productImages.map((e) => e.image ?? '').toList(),
+        );
+        final data = await businessRepo.businessProductAdding(
+            productModel: productModel);
+        data.fold(
+          (l) => productsLoading.value = false,
+          (r) {
+            productDataClear();
+            productsLoading.value = false;
+            cardController.cardDetail(
+                cardId: cardController.bizcardDetail.value.bizcardId ?? '');
+            GoRouter.of(context).pop();
+            showCustomToast(message: 'Product Added Successfully');
+          },
+        );
         productsLoading.value = false;
-        cardController.cardDetail(
-            cardId: cardController.bizcardDetail.value.bizcardId ?? '');
-        GoRouter.of(context).pop();
-        showCustomToast(message: 'Product Added Successfully');
-      },
-    );
+      }
+      productsLoading.value = false;
+    }
   }
 
   productDataClear() {
