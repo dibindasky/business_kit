@@ -208,21 +208,31 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
                               )
                             : null),
                     prefixIcon: widget.prefixIcon,
+                    focusedBorder: widget.border ??
+                        OutlineInputBorder(
+                          borderRadius: kBorderRadius10,
+                          borderSide: const BorderSide(color: kneon),
+                        ),
                     filled: true,
                     hintText: widget.hintText,
                     labelText: widget.label,
-                    // enabledBorder: widget.border ??
-                    //     OutlineInputBorder(
-                    //       borderRadius: kBorderRadius10,
-                    //       borderSide:
-                    //           BorderSide(color: kGreyNormal.withOpacity(0.4)),
-                    //     ),
-                    // disabledBorder: widget.border ??
-                    //     OutlineInputBorder(
-                    //       borderRadius: kBorderRadius10,
-                    //       borderSide:
-                    //           BorderSide(color: kGreyNormal.withOpacity(0.4)),
-                    //     ),
+                    errorMaxLines: 3,
+                    errorBorder: OutlineInputBorder(
+                      borderRadius: kBorderRadius10,
+                      borderSide: const BorderSide(color: kred, width: 1),
+                    ),
+                    enabledBorder: widget.border ??
+                        OutlineInputBorder(
+                          borderRadius: kBorderRadius10,
+                          borderSide:
+                              BorderSide(color: kGreyNormal.withOpacity(0.4)),
+                        ),
+                    disabledBorder: widget.border ??
+                        OutlineInputBorder(
+                          borderRadius: kBorderRadius10,
+                          borderSide:
+                              BorderSide(color: kGreyNormal.withOpacity(0.4)),
+                        ),
                     border: widget.border),
                 validator: (value) {
                   return ValidationTextField.validateTextField(

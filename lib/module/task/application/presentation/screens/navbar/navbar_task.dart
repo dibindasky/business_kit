@@ -69,7 +69,7 @@ class _ScreenNavbarTaskModuleState extends State<ScreenNavbarTaskModule> {
                     bottom: 0,
                     child: CustomBottomBar(
                       selectedColor: kneon,
-                      unselectedColor: kGreyDark,
+                      unselectedColor: kblack,
                       onTap: (index) {
                         controller.taskBottomIndex.value = index;
                       },

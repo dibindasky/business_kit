@@ -13,8 +13,12 @@ class CardDetailEditingButtonContainer extends StatelessWidget {
       decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: kBorderRadius15,
-          border: Border.all(color: Theme.of(context).colorScheme.secondary)),
-      padding: const EdgeInsets.only(left: 12, right: 12,),
+          border: Border.all(
+              color: Theme.of(context).colorScheme.secondary.withOpacity(0.2))),
+      padding: const EdgeInsets.only(
+        left: 12,
+        right: 12,
+      ),
       height: 48.0,
       child: child ??
           Row(

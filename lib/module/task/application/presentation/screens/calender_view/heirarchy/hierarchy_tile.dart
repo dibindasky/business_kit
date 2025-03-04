@@ -739,27 +739,8 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                           onSelected: (value) {
                                                             if (value ==
                                                                 'Add New Task to Folder') {
-                                                              taskController
-                                                                  .searchTasks();
-                                                              showTaskSelectionBottomSheet(
-                                                                context,
-                                                                folderId ?? '',
-                                                                innerFolder
-                                                                        .innerFolderId ??
-                                                                    '',
-                                                                true,
-                                                              );
                                                             } else if (value ==
-                                                                'Edit Inner Folder Name') {
-                                                              showInnerFolderDialog(
-                                                                initialName:
-                                                                    innerFolder
-                                                                        .innerFolderName,
-                                                                innerFolderId:
-                                                                    innerFolder
-                                                                        .innerFolderId,
-                                                              );
-                                                            }
+                                                                'Edit Inner Folder Name') {}
                                                           },
                                                           color: kwhite,
                                                           icon: const Icon(
@@ -770,39 +751,48 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                           itemBuilder:
                                                               (context) {
                                                             return [
-                                                              const PopupMenuItem<
-                                                                  String>(
-                                                                value:
-                                                                    'Add New Task to Folder',
-                                                                child: Text(
-                                                                  'Add task to folder',
-                                                                  style: TextStyle(
-                                                                      color:
-                                                                          kblack),
-                                                                ),
+                                                              _buildPopupMenuItem(
+                                                                context:
+                                                                    context,
+                                                                'Add task to folder',
+                                                                Iconsax.task,
+                                                                onTap: () {
+                                                                  taskController
+                                                                      .searchTasks();
+                                                                  showTaskSelectionBottomSheet(
+                                                                    context,
+                                                                    folderId ??
+                                                                        '',
+                                                                    innerFolder
+                                                                            .innerFolderId ??
+                                                                        '',
+                                                                    true,
+                                                                  );
+                                                                },
                                                               ),
-                                                              const PopupMenuItem<
-                                                                  String>(
-                                                                value:
-                                                                    'Edit Inner Folder Name',
-                                                                child: Text(
-                                                                  'Edit inner folder name',
-                                                                  style: TextStyle(
-                                                                      color:
-                                                                          kblack),
-                                                                ),
+
+                                                              _buildPopupMenuItem(
+                                                                context:
+                                                                    context,
+                                                                'Edit Inner Folder',
+                                                                Iconsax.edit,
+                                                                onTap: () {
+                                                                  showInnerFolderDialog(
+                                                                    initialName:
+                                                                        innerFolder
+                                                                            .innerFolderName,
+                                                                    innerFolderId:
+                                                                        innerFolder
+                                                                            .innerFolderId,
+                                                                  );
+                                                                },
                                                               ),
-                                                              PopupMenuItem<
-                                                                  String>(
-                                                                value:
-                                                                    'Delete Inner Folder',
-                                                                child:
-                                                                    const Text(
-                                                                  'Delete inner folder',
-                                                                  style: TextStyle(
-                                                                      color:
-                                                                          kblack),
-                                                                ),
+
+                                                              _buildPopupMenuItem(
+                                                                context:
+                                                                    context,
+                                                                'Delete inner folder',
+                                                                Iconsax.trash,
                                                                 onTap: () {
                                                                   showConfirmationDialog(
                                                                     context,
@@ -829,53 +819,9 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
                                                                       );
                                                                     },
                                                                   );
-                                                                  // showCustomConfirmationDialogue(
-                                                                  //   description:
-                                                                  //       'Are you sure you want to delete this folder ?',
-                                                                  //   buttonText:
-                                                                  //       'Delete',
-                                                                  //   context:
-                                                                  //       context,
-                                                                  //   onTap: () {
-                                                                  //     controller
-                                                                  //         .deleteInnerFolder(
-                                                                  //       folderId:
-                                                                  //           folderId ??
-                                                                  //               '',
-                                                                  //       deleteInnerFolder:
-                                                                  //           DeleteInnerFolderModel(
-                                                                  //         folderId:
-                                                                  //             folderId,
-                                                                  //         innerFolderId:
-                                                                  //             controller.filteredInnerFolders[index].innerFolderId ??
-                                                                  //                 '',
-                                                                  //       ),
-                                                                  //     );
-
-                                                                  //     // controller.filterInnerFolderByDeadline(
-                                                                  //     //     filterInnerFolder:
-                                                                  //     //         FilterInnerFolderModel(
-                                                                  //     //             folderId:
-                                                                  //     //                 folderId ??
-                                                                  //     //                     '',
-                                                                  //     //             filterDate: controller
-                                                                  //     //                 .deadlineDate
-                                                                  //     //                 .value));
-                                                                  //     // controller
-                                                                  //     //     .fetchTasksInsideFolder(
-                                                                  //     //   taskInsideFolder:
-                                                                  //     //       GetTaskInsideAFolderParamsModel(
-                                                                  //     //     folderId: folderId,
-                                                                  //     //   ),
-                                                                  //     // );
-                                                                  //   },
-                                                                  //   title:
-                                                                  //       'Delete Folder',
-                                                                  //   buttonColor:
-                                                                  //       neonShade,
-                                                                  // );
                                                                 },
                                                               ),
+
                                                               // const PopupMenuItem<String>(
                                                               //   value: 'Merge Folders',
                                                               //   child: Text(
@@ -1027,5 +973,23 @@ class ScreenHeirarchyTaskUserDetails extends StatelessWidget {
         filterInnerFolder: FilterInnerFolderModel(
             folderId: folderId ?? '',
             filterDate: controller.deadlineDate.value));
+  }
+
+  PopupMenuItem<String> _buildPopupMenuItem(String title, IconData icon,
+      {required VoidCallback onTap, required BuildContext context}) {
+    return PopupMenuItem<String>(
+      value: title,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: kblack),
+          SizedBox(width: 8.w),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.displaySmall,
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -144,7 +144,7 @@ class TaskContainer extends StatelessWidget {
                     : kwhite.withOpacity(.2),
                 shape: RoundedRectangleBorder(
                   side: BorderSide(
-                    width: 2,
+                    width: 1.5,
                     color: spotlightOn ?? false
                         ? color
                         : controller.selectedIndices.contains(index)

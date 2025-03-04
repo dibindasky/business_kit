@@ -150,20 +150,24 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           // labelStyle: custumText(
           //   colr: widget.clr ?? klightgrey,
           // ),
-          // enabledBorder: OutlineInputBorder(
-          //     borderSide:const BorderSide(color:Colors.black12 , width: 1,), // Border color and width
-          //     borderRadius: BorderRadius.circular(8), // Rounded corners
-          //   ),
+          disabledBorder: OutlineInputBorder(
+            borderRadius: kBorderRadius10,
+            borderSide: BorderSide(color: kGreyNormal.withOpacity(0.4)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: kBorderRadius10,
+            borderSide: BorderSide(color: kGreyNormal.withOpacity(0.4)),
+          ),
           border: widget.showUnderline
               ? UnderlineInputBorder(
                   borderSide: const BorderSide(),
                   borderRadius: BorderRadius.circular(7),
                 )
               : null,
-          // focusedBorder: OutlineInputBorder(
-          //   borderRadius: BorderRadius.circular(8),
-          //   borderSide: const BorderSide(color:Colors.black12 , width: 1,),
-          // ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: kBorderRadius10,
+            borderSide: BorderSide(color: kGreyNormal.withOpacity(0.4)),
+          ),
         ),
         validator: (value) {
           return ValidationTextField.validateTextField(
