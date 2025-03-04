@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class DatePickingBottomSheet extends StatelessWidget {
+class DatePickingBottomSheet extends StatefulWidget {
   const DatePickingBottomSheet({
     super.key,
     required this.datePicker,
@@ -22,6 +22,13 @@ class DatePickingBottomSheet extends StatelessWidget {
   final int last;
   final DateTime? initialDate;
   final DateTime? firstDate;
+
+  @override
+  State<DatePickingBottomSheet> createState() => _DatePickingBottomSheetState();
+}
+
+class _DatePickingBottomSheetState extends State<DatePickingBottomSheet> {
+  String date = '';
 
   @override
   Widget build(BuildContext context) {
@@ -54,14 +61,15 @@ class DatePickingBottomSheet extends StatelessWidget {
             Column(
               children: [
                 CalendarDatePicker(
-                  initialDate: initialDate,
-                  firstDate: firstDate ??
-                      DateTime.now().subtract(Duration(days: year * 365)),
-                  lastDate: last != 0
+                  initialDate: widget.initialDate,
+                  firstDate: widget.firstDate ??
+                      DateTime.now()
+                          .subtract(Duration(days: widget.year * 365)),
+                  lastDate: widget.last != 0
                       ? DateTime.now().add(
-                          Duration(days: 365 * last),
+                          Duration(days: 365 * widget.last),
                         )
-                      : year == 0
+                      : widget.year == 0
                           ? DateTime.now().add(
                               const Duration(days: 365 * 100),
                             )
@@ -74,7 +82,7 @@ class DatePickingBottomSheet extends StatelessWidget {
                     String day = date.day.toString().length == 1
                         ? '0${date.day}'
                         : date.day.toString();
-                    onPressed('$year-$month-$day');
+                    this.date = '$year-$month-$day';
                   },
                 ),
                 Row(
@@ -98,6 +106,7 @@ class DatePickingBottomSheet extends StatelessWidget {
                         text: 'Ok',
                         textColr: kwhite,
                         onTap: () {
+                          widget.onPressed(date);
                           GoRouter.of(context).pop(context);
                         }),
                     adjustWidth(20)
