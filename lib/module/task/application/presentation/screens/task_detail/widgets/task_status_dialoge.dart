@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 
 class TaskStatusChangeDialog extends StatelessWidget {
   const TaskStatusChangeDialog({super.key, this.taskId});
@@ -206,6 +207,7 @@ class TaskStatusChangeDialog extends StatelessWidget {
                   children: [
                     kHeight10,
                     EventButton(
+                      icon: Iconsax.edit,
                       text: 'Edit Task',
                       textColr: kwhite,
                       onTap: () {
@@ -249,6 +251,7 @@ class TaskStatusChangeDialog extends StatelessWidget {
                     ),
                     kHeight10,
                     EventButton(
+                      icon: Iconsax.slash,
                       text: 'Kill Task',
                       textColr: kwhite,
                       onTap: () {
@@ -266,6 +269,7 @@ class TaskStatusChangeDialog extends StatelessWidget {
                     ),
                     kHeight10,
                     EventButton(
+                      icon: Icons.check_circle_outline,
                       text: 'Complete Task',
                       textColr: kwhite,
                       onTap: () {

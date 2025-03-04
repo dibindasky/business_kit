@@ -3,13 +3,13 @@ class ApiEndPoints {
   // static const String baseUrl = 'https://bizkit.onrender.com';
 
   // [ Local base url  ]
-  static const String baseUrl = 'https://sg2nx54h-10000.inc1.devtunnels.ms/';
+  // static const String baseUrl = 'https://sg2nx54h-10000.inc1.devtunnels.ms/';
 
   // [ AWS base url ]
   // static const String baseUrl = 'http://3.111.38.64';
 
   // [ beta launch AWS base url ]
-  // static const String baseUrl = 'https://bizkit.club';
+  static const String baseUrl = 'https://bizkit.club';
 
   // Refesh token
   static const String refreshUrl = '/token/';
@@ -183,10 +183,10 @@ class ApiEndPoints {
   static const getReportDepartments = '/attendance/get-list-of-departments/';
   static const reportRespond = '/attendance/manage-report/';
 
-  static const organizationReportList='/organization/manage-reports/';
-  static const organizationReportDetail='/organization/manage-reports/';
-  static const organizationReportRespond='/organization/manage-reports/';
+  static const organizationReportList = '/organization/manage-reports/';
+  static const organizationReportDetail = '/organization/manage-reports/';
+  static const organizationReportRespond = '/organization/manage-reports/';
 
   //[ Rules ]
-  static const getRules='/attendance/organization/manage-rules/';
+  static const getRules = '/attendance/organization/manage-rules/';
 }

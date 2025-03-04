@@ -257,6 +257,8 @@ class CreateTaskController extends GetxController {
   final TextEditingController nexActiondateDescriptionController =
       TextEditingController();
 
+  RxList<String?> loadingListSubTask = <String?>[].obs;
+
   ///This variable list for loading the task request.
   RxList<String?> loadingListReqSend = <String?>[].obs;
   RxList<String?> loadingListQuickTask = <String?>[].obs;
@@ -303,6 +305,7 @@ class CreateTaskController extends GetxController {
 // Loading states for various UI components
   RxBool isLoading = false.obs; // General loading state
   RxBool subTaskLoading = false.obs;
+  RxBool completeSubTaskLoading = false.obs;
   RxBool deadlineTasksLoadMoreLoading =
       false.obs; // Loading state for loading more deadline tasks
 
@@ -1588,7 +1591,7 @@ class CreateTaskController extends GetxController {
         log('${error.error}', name: 'Error from acceptOrReject ');
       },
       (success) {
-          loadingListReqSend.remove(acceptOrReject.taskId);
+        loadingListReqSend.remove(acceptOrReject.taskId);
         log("${success.message}");
         receivedRequests
             .removeWhere((data) => data.taskId == acceptOrReject.taskId);
@@ -1606,14 +1609,13 @@ class CreateTaskController extends GetxController {
                 textColor: Get.isDarkMode ? kblack : kwhite,
               );
         // isLoading.value = false;
-      
+
         if (isAccept) {
           Get.find<TaskHomeScreenController>().fetchRecentTasks();
           Get.find<TaskHomeScreenController>().progresBar();
         }
         loadingListReqSend.remove(acceptOrReject.taskId);
       },
-      
     );
   }
 
@@ -2209,14 +2211,12 @@ class CreateTaskController extends GetxController {
     required CompletedSubTask completedSubTask,
     required BuildContext context,
   }) async {
-    subTaskLoading.value = true;
+    loadingListSubTask.add((completedSubTask.subTaskId));
 
     final result =
         await taskService.completedSubTask(completedSubTask: completedSubTask);
     result.fold(
       (failure) {
-        subTaskLoading.value = false;
-
         showCustomToast(
           message: errorMessage,
           backgroundColor: kred,
@@ -2246,7 +2246,6 @@ class CreateTaskController extends GetxController {
         //     singleTaskModel:
         //         GetSingleTaskModel(taskId: completedSubTask.taskId));
 
-        subTaskLoading.value = false;
         updateTaskDetailRealTime();
         showCustomToast(
           message: 'Subtask completed successfully',
@@ -2255,6 +2254,7 @@ class CreateTaskController extends GetxController {
         );
       },
     );
+    loadingListSubTask.remove((completedSubTask.subTaskId));
   }
 
 // Fetch task total time and expense

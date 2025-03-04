@@ -26,7 +26,7 @@ class TaskDetailTagsSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-         adjustHieght(5),
+            adjustHieght(5),
             Text(
               'Tags',
               style: Theme.of(context)
@@ -52,7 +52,7 @@ class TaskDetailTagsSection extends StatelessWidget {
               } else if (controller.singleTask.value.tags == null ||
                   controller.singleTask.value.tags!.isEmpty) {
                 return Center(
-                  child: Text('No Tags Available',
+                  child: Text('No tags found',
                       style: Theme.of(context)
                           .textTheme
                           .displaySmall
@@ -78,7 +78,7 @@ class TaskDetailTagsSection extends StatelessWidget {
                     );
               }
             }),
-                         adjustHieght(10),
+            adjustHieght(10),
           ],
         ),
       ),

@@ -5,7 +5,6 @@ import 'package:bizkit/module/module_manager/application/controller/internet_con
 import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
-import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,7 +22,7 @@ class CompletedTasksListView extends StatelessWidget {
         Get.find<InternetConnectionController>();
 
     final taskController = Get.find<CreateTaskController>();
-    log('competed tasks ${taskController.completedTasks.first.toJson()}');
+
     return Obx(
       () {
         if (taskController.filterByTypeLoading.value) {
@@ -81,7 +80,8 @@ class CompletedTasksListView extends StatelessWidget {
                     elevation: 1,
                     margin: const EdgeInsets.symmetric(vertical: 5.0),
                     child: Padding(
-                      padding: const EdgeInsets.all(10.0),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -101,6 +101,8 @@ class CompletedTasksListView extends StatelessWidget {
                                 ),
                               ),
                               adjustWidth(15),
+                              const Icon(Icons.check_circle),
+                              adjustWidth(10),
                             ],
                           ),
                           adjustHieght(5.h),

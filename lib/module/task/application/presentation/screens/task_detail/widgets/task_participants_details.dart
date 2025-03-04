@@ -326,6 +326,9 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                           backgroundColor:
                               Theme.of(context).scaffoldBackgroundColor,
                           builder: (context) => ParticipantsListBottomSheet(
+                            isCompleted:
+                                taskController.singleTask.value.isCompleted ??
+                                    false,
                             taskId: taskController.singleTask.value.id ?? '',
                           ),
                         );
