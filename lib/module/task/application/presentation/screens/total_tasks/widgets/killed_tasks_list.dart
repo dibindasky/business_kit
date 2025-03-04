@@ -68,7 +68,8 @@ class KilledTasksListView extends StatelessWidget {
                     elevation: 1,
                     margin: const EdgeInsets.symmetric(vertical: 5.0),
                     child: Padding(
-                      padding: const EdgeInsets.all(10.0),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -99,12 +100,10 @@ class KilledTasksListView extends StatelessWidget {
                                   onSelected: (value) {},
                                   itemBuilder: (BuildContext context) {
                                     List<PopupMenuItem<String>> items = [
-                                      PopupMenuItem<String>(
-                                        value: 'Restore the task',
-                                        child: const Text(
-                                          'Restore the task',
-                                          style: TextStyle(color: kblack),
-                                        ),
+                                      _buildPopupMenuItem(
+                                        context: context,
+                                        'Restore the task',
+                                        Icons.restore,
                                         onTap: () {
                                           showConfirmationDialog(context,
                                               onPressed: () {
@@ -184,6 +183,24 @@ class KilledTasksListView extends StatelessWidget {
           );
         }
       },
+    );
+  }
+
+  PopupMenuItem<String> _buildPopupMenuItem(String title, IconData icon,
+      {required VoidCallback onTap, required BuildContext context}) {
+    return PopupMenuItem<String>(
+      value: title,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: kblack),
+          SizedBox(width: 8.w),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.displaySmall,
+          ),
+        ],
+      ),
     );
   }
 }

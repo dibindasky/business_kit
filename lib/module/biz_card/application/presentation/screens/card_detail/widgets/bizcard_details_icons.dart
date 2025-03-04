@@ -25,7 +25,7 @@ class BizCardDetailsIconsWidgets extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardController = Get.find<CardController>();
     return Padding(
-     padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         children: [
           FittedBox(

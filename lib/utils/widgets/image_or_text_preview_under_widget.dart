@@ -49,7 +49,7 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: list != null
             ? [
-                InkWell(onTap: ontap, child: child),
+                GestureDetector(onTap: ontap, child: child),
                 list!.isNotEmpty ? adjustHieght(10) : adjustHieght(0),
                 list!.isNotEmpty
                     ? SizedBox(
@@ -134,62 +134,61 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
                 InkWell(onTap: ontap, child: child),
                 // listString!.isNotEmpty ? adjustHieght(0) : adjustHieght(0),
                 listString!.isNotEmpty
-                    ? Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: SizedBox(
-                          height: 50,
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: listString!.length,
-                            itemBuilder: (context, index) {
-                              return SizedBox(
-                                height: 50.w,
-                                child: Stack(
-                                  alignment: AlignmentDirectional.topEnd,
-                                  children: [
-                                    InkWell(
-                                      onTap: () {
-                                        if (onItemTap != null) {
-                                          onItemTap!(listString![index], index);
-                                        }
-                                      },
-                                      child: Container(
-                                        margin: const EdgeInsets.all(8),
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 15, vertical: 8 ),
-                                        decoration: BoxDecoration(
-                                            border: Border.all(color: neonShade),
-                                            borderRadius: const BorderRadius.all(
-                                                Radius.circular(10))),
-                                        child: FittedBox(
-                                          child: Text(
-                                              listString![index].length > 20
-                                                  ? '${listString![index].substring(0, 17)} ...'
-                                                  : listString![index],
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall),
+                    ? SizedBox(
+                        height: 50,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: listString!.length,
+                          itemBuilder: (context, index) {
+                            return SizedBox(
+                              height: 50.w,
+                              child: Stack(
+                                alignment: AlignmentDirectional.topEnd,
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      if (onItemTap != null) {
+                                        onItemTap!(listString![index], index);
+                                      }
+                                    },
+                                    child: Container(
+                                      margin: const EdgeInsets.all(8),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 8),
+                                      decoration: BoxDecoration(
+                                        borderRadius: const BorderRadius.all(
+                                          Radius.circular(10),
                                         ),
+                                        color: kneon.withOpacity(0.1),
+                                      ),
+                                      child: FittedBox(
+                                        child: Text(
+                                            listString![index].length > 20
+                                                ? '${listString![index].substring(0, 17)} ...'
+                                                : listString![index],
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall),
                                       ),
                                     ),
-                                    removeItem == null ||
-                                            deleteItemLoadingIndex == index
-                                        ? const SizedBox()
-                                        : InkWell(
-                                            onTap: () {
-                                              if (removeItem != null) {
-                                                removeItem!(index);
-                                              }
-                                            },
-                                            child: removeIconButton(context),
-                                          ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
+                                  ),
+                                  removeItem == null ||
+                                          deleteItemLoadingIndex == index
+                                      ? const SizedBox()
+                                      : InkWell(
+                                          onTap: () {
+                                            if (removeItem != null) {
+                                              removeItem!(index);
+                                            }
+                                          },
+                                          child: removeIconButton(context),
+                                        ),
+                                ],
+                              ),
+                            );
+                          },
                         ),
-                    )
+                      )
                     : const SizedBox()
               ]);
   }
