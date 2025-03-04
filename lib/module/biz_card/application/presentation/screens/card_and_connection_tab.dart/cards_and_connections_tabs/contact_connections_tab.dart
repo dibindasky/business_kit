@@ -48,11 +48,11 @@ class ContactConnectionsTab extends StatelessWidget {
                 strokeWidth: 3,
               ),
             );
-          } else if (contactController.contactList == null &&
+          } else if (
               contactController.contactList.isEmpty) {
             return GestureDetector(
               onTap: () {
-                contactController.getConnections();
+                contactController.getConnections(true);
               },
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -71,138 +71,143 @@ class ContactConnectionsTab extends StatelessWidget {
             );
           } else if (contactController.contactList != null &&
               contactController.contactList.isNotEmpty) {
-            return AlphabetScrollView(
-              // isAlphabetsFiltered: true,
-              list: contactController.contactList
-                  .map(
-                    (e) => AlphaModel(e.name ?? ""),
-                  )
-                  .toList(),
-              alignment: LetterAlignment.right,
-              itemExtent: 50,
-              unselectedTextStyle:
-                  TextStyle(fontSize: kwidth * .040, color: koffWhite),
-              selectedTextStyle:
-                  TextStyle(fontSize: kwidth * .050, color: koffWhite),
-              overlayWidget: (value) => Stack(
-                alignment: Alignment.center,
-                children: [
-                  const Icon(
-                    Icons.star_border_sharp,
-                    size: 50,
-                    color: neonShade,
-                  ),
-                  Container(
-                    height: 50,
-                    width: 50,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      value,
-                      style: Theme.of(context).textTheme.displayMedium,
-                    ),
-                  ),
-                ],
-              ),
-              itemBuilder: (context, index, _) {
-                final data = contactController.contactList[index];
-                final bool netWorkProtileUrl =
-                    isURLValid(data.profilePicture ?? '');
-                return GestureDetector(
-                  onTap: () {
-                    if (data.userId == null || data.userId == '') {
-                      LaunchUrl.openSMS(
-                          phoneNumber: data.phoneNumber ?? '',
-                          message: inviteToBizkitSMS);
-                    } else {
-                      Get.find<ConnectionsController>()
-                          .checkConnecitonExistsAndCallCardDetail(context,
-                              userID: data.userId!);
-                    }
-                  },
-                  child: ListTile(
-                    leading: (data.profilePicture == null ||
-                            data.profilePicture!.isEmpty)
-                        ? const CircleAvatar(
-                            backgroundColor: kblack,
-                            child: Image(
-                              image: AssetImage(
-                                userProfileDummy,
-                              ),
-                              height: 30,
-                              fit: BoxFit.cover,
-                            ),
-                          )
-                        : netWorkProtileUrl
-                            ? CircleAvatar(
-                                backgroundColor: kblack,
-                                child: NetworkImageWithLoader(
-                                  data.profilePicture ?? '',
-                                  radius: 50,
-                                  errorWidget: Image.asset(
-                                    userProfileDummy,
-                                    height: 30,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              )
-                            : CircleAvatar(
-                                backgroundColor: kblack,
-                                backgroundImage: MemoryImage(
-                                    base64Decode(data.profilePicture ?? '')),
-                              ),
-                    title: Text(
-                      data.name ?? data.phoneNumber ?? '',
-                      style:
-                          Theme.of(context).textTheme.displayMedium?.copyWith(
-                                fontSize: kwidth * .030,
-                                fontWeight: FontWeight.w300,
-                              ),
-                    ),
-                    trailing: data.userId == null || data.userId!.isEmpty
-                        ? Wrap(
-                            children: [
-                              InkWell(
-                                  onTap: () {
-                                    LaunchUrl.openSMS(
-                                        phoneNumber: data.phoneNumber ?? '',
-                                        message: inviteToBizkitSMS);
-                                  },
-                                  child: Text('Invite',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(fontSize: 13))),
-                              adjustWidth(20)
-                            ],
-                          )
-                        : Wrap(
-                            children: [
-                              Obx(() => Get.find<ConnectionsController>()
-                                              .loadingContact
-                                              .value !=
-                                          '' &&
-                                      Get.find<ConnectionsController>()
-                                              .loadingContact
-                                              .value ==
-                                          data.userId
-                                  ? SizedBox(
-                                      width: 50.h,
-                                      child: const LinearProgressIndicator(),
-                                    )
-                                  : kempty)
-                            ],
-                          ),
-                  ),
-                );
+            return RefreshIndicator(
+              onRefresh: () async {
+                await contactController.getConnections(true);
               },
+              child: AlphabetScrollView(
+                // isAlphabetsFiltered: true,
+                list: contactController.contactList
+                    .map(
+                      (e) => AlphaModel(e.name ?? ""),
+                    )
+                    .toList(),
+                alignment: LetterAlignment.right,
+                itemExtent: 50,
+                unselectedTextStyle:
+                    TextStyle(fontSize: kwidth * .040, color: koffWhite),
+                selectedTextStyle:
+                    TextStyle(fontSize: kwidth * .050, color: koffWhite),
+                overlayWidget: (value) => Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    const Icon(
+                      Icons.star_border_sharp,
+                      size: 50,
+                      color: neonShade,
+                    ),
+                    Container(
+                      height: 50,
+                      width: 50,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        value,
+                        style: Theme.of(context).textTheme.displayMedium,
+                      ),
+                    ),
+                  ],
+                ),
+                itemBuilder: (context, index, _) {
+                  final data = contactController.contactList[index];
+                  final bool netWorkProtileUrl =
+                      isURLValid(data.profilePicture ?? '');
+                  return GestureDetector(
+                    onTap: () {
+                      if (data.userId == null || data.userId == '') {
+                        LaunchUrl.openSMS(
+                            phoneNumber: data.phoneNumber ?? '',
+                            message: inviteToBizkitSMS);
+                      } else {
+                        Get.find<ConnectionsController>()
+                            .checkConnecitonExistsAndCallCardDetail(context,
+                                userID: data.userId!);
+                      }
+                    },
+                    child: ListTile(
+                      leading: (data.profilePicture == null ||
+                              data.profilePicture!.isEmpty)
+                          ? const CircleAvatar(
+                              backgroundColor: kblack,
+                              child: Image(
+                                image: AssetImage(
+                                  userProfileDummy,
+                                ),
+                                height: 30,
+                                fit: BoxFit.cover,
+                              ),
+                            )
+                          : netWorkProtileUrl
+                              ? CircleAvatar(
+                                  backgroundColor: kblack,
+                                  child: NetworkImageWithLoader(
+                                    data.profilePicture ?? '',
+                                    radius: 50,
+                                    errorWidget: Image.asset(
+                                      userProfileDummy,
+                                      height: 30,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                )
+                              : CircleAvatar(
+                                  backgroundColor: kblack,
+                                  backgroundImage: MemoryImage(
+                                      base64Decode(data.profilePicture ?? '')),
+                                ),
+                      title: Text(
+                        data.name ?? data.phoneNumber ?? '',
+                        style:
+                            Theme.of(context).textTheme.displayMedium?.copyWith(
+                                  fontSize: kwidth * .030,
+                                  fontWeight: FontWeight.w300,
+                                ),
+                      ),
+                      trailing: data.userId == null || data.userId!.isEmpty
+                          ? Wrap(
+                              children: [
+                                InkWell(
+                                    onTap: () {
+                                      LaunchUrl.openSMS(
+                                          phoneNumber: data.phoneNumber ?? '',
+                                          message: inviteToBizkitSMS);
+                                    },
+                                    child: Text('Invite',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(fontSize: 13))),
+                                adjustWidth(20)
+                              ],
+                            )
+                          : Wrap(
+                              children: [
+                                Obx(() => Get.find<ConnectionsController>()
+                                                .loadingContact
+                                                .value !=
+                                            '' &&
+                                        Get.find<ConnectionsController>()
+                                                .loadingContact
+                                                .value ==
+                                            data.userId
+                                    ? SizedBox(
+                                        width: 50.h,
+                                        child: const LinearProgressIndicator(),
+                                      )
+                                    : kempty)
+                              ],
+                            ),
+                    ),
+                  );
+                },
+              ),
             );
           } else {
             return ErrorRefreshIndicator(
               onRefresh: () {
-                contactController.getConnections();
+                contactController.getConnections(true);
               },
               errorMessage: 'No Contacts',
               image: emptyNodata2,

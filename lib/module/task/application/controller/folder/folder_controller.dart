@@ -153,6 +153,7 @@ class TaskFolderController extends GetxController {
         log('${success.message}');
         isLoading.value = false;
         folderId = success.folderId.toString();
+        // incase folder id is not get return use filterFoldersByDeadline method
         // filterFoldersByDeadline(
         //     filterFolder:
         //         FilterFolderByDeadlineModel(filterDate: deadlineDate.value));
@@ -409,12 +410,14 @@ class TaskFolderController extends GetxController {
       },
       (success) {
         isLoading.value = false;
-        // filterInnerFolderByDeadline(
-        //     filterInnerFolder: FilterInnerFolderModel(
-        //         folderId: folderId, filterDate: deadlineDate.value));
-        filteredInnerFolders.add(FilteredFolder(
-            innerFolderId: createNewFolderInsideFolder.folderId,
-            innerFolderName: createNewFolderInsideFolder.innerFolderName));
+        // TODO: after got inner folder id remove filterInnerFolderByDeadline
+        filterInnerFolderByDeadline(
+            filterInnerFolder: FilterInnerFolderModel(
+                folderId: folderId, filterDate: deadlineDate.value));
+        // TODO: need inner folder id in response while creationg folder
+        // filteredInnerFolders.add(FilteredFolder(
+        //     innerFolderId: ,
+        //     innerFolderName: createNewFolderInsideFolder.innerFolderName));
 
         showCustomToast(
           message: 'Create Inner folder successfully',
