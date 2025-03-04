@@ -2,6 +2,7 @@ import 'package:bizkit/module/task/domain/model/chat/current_location/current_lo
 import 'package:bizkit/module/task/domain/model/chat/file/file_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll.dart';
 import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
+import 'package:bizkit/module/task/domain/model/chat/subtask_completion/subtask_completion_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/text/text_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/time_expence/time_expence_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
@@ -18,6 +19,7 @@ class Message {
   VoiceMessage? voiceMessage;
   CurrentLocationMessage? currentLocation;
   NextActionDate? nextActionDate;
+  SubtaskCompletionInfo? subtaskCompletionInfo;
   List<Reactions>? reactions;
   bool isLoadMore;
   bool deleted;
@@ -42,6 +44,7 @@ class Message {
     this.voiceMessage,
     this.currentLocation,
     this.nextActionDate,
+    this.subtaskCompletionInfo,
     this.reactions,
     this.sender,
     this.messageId,
@@ -67,6 +70,7 @@ class Message {
       'current_location': currentLocation?.toJson(),
       'voice': voiceMessage?.toJson(),
       'added_next_action_date': nextActionDate?.toJson(),
+      'subtask_completion_info': subtaskCompletionInfo?.toJson(),
       'sender': sender,
       'message_id': messageId,
       'is_load_more': isLoadMore,
@@ -106,6 +110,11 @@ class Message {
       nextActionDate: json['added_next_action_date'] != null
           ? NextActionDate.fromJson(
               json['added_next_action_date'] as Map<String, dynamic>)
+          : null,
+      subtaskCompletionInfo: json['subtask_completion_info'] != null
+          ? SubtaskCompletionInfo.fromJson(
+              json['subtask_completion_info'] as Map<String, dynamic>,
+              uid: uid)
           : null,
       reactions: (json['reactions'] as List<dynamic>?)
           ?.map((e) => Reactions.fromJson((e as Map<String, dynamic>)))

@@ -67,7 +67,6 @@ class Task {
     var creator = json['created_by'] == null
         ? null
         : CreatedBy.fromJson(json['created_by'] as Map<String, dynamic>);
-    log('creator -> ${creator?.userId}  == user => ${uid}');
     return Task(
       id: json['task_id'] as String?,
       taskType: json['task_type'] as String?,
