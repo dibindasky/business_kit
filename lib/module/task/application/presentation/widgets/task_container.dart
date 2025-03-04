@@ -28,6 +28,7 @@ import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
 class TaskContainer extends StatelessWidget {
   TaskContainer(
@@ -222,30 +223,80 @@ class TaskContainer extends StatelessWidget {
                                           tasksInsideFolder?.isOwned == true ||
                                           tasksInsideInnerFolder?.isOwned ==
                                               true)
-                                        PopupMenuItem<String>(
-                                          value:
-                                              typeTask?.spotlightOn == true ||
-                                                      tasksInsideInnerFolder
-                                                              ?.spotlightOn ==
-                                                          true ||
-                                                      tasksInsideFolder
-                                                              ?.spotlightOn ==
-                                                          true
-                                                  ? 'Spot Light Off'
-                                                  : 'Spot Light On',
-                                          child: Text(
-                                            typeTask?.spotlightOn == true ||
-                                                    tasksInsideInnerFolder
-                                                            ?.spotlightOn ==
-                                                        true ||
-                                                    tasksInsideFolder
-                                                            ?.spotlightOn ==
-                                                        true
-                                                ? 'Spot Light Off'
-                                                : 'Spot Light On',
-                                            style:
-                                                const TextStyle(color: kblack),
-                                          ),
+                                        // PopupMenuItem<String>(
+                                        //   value:
+                                        //       typeTask?.spotlightOn == true ||
+                                        //               tasksInsideInnerFolder
+                                        //                       ?.spotlightOn ==
+                                        //                   true ||
+                                        //               tasksInsideFolder
+                                        //                       ?.spotlightOn ==
+                                        //                   true
+                                        //           ? 'Spot Light Off'
+                                        //           : 'Spot Light On',
+                                        //   child: Text(
+                                        //     typeTask?.spotlightOn == true ||
+                                        //             tasksInsideInnerFolder
+                                        //                     ?.spotlightOn ==
+                                        //                 true ||
+                                        //             tasksInsideFolder
+                                        //                     ?.spotlightOn ==
+                                        //                 true
+                                        //         ? 'Spot Light Off'
+                                        //         : 'Spot Light On',
+                                        //     style:
+                                        //         const TextStyle(color: kblack),
+                                        //   ),
+                                        //   onTap: () {
+                                        //     taskController.spotLightTask(
+                                        //       spotLightTask: SpotLightTask(
+                                        //         spotLightStatus: tasksFromFoldrs ==
+                                        //                     true &&
+                                        //                 tasksInsideFolder
+                                        //                         ?.spotlightOn ==
+                                        //                     true
+                                        //             ? false
+                                        //             : tasksFromInnerFolder ==
+                                        //                         true &&
+                                        //                     tasksInsideInnerFolder
+                                        //                             ?.spotlightOn ==
+                                        //                         true
+                                        //                 ? false
+                                        //                 : typeTask?.spotlightOn ==
+                                        //                         true
+                                        //                     ? false
+                                        //                     : true,
+                                        //         taskId: tasksFromFoldrs == true
+                                        //             ? tasksInsideFolder?.taskId
+                                        //             : tasksFromInnerFolder ==
+                                        //                     true
+                                        //                 ? tasksInsideInnerFolder
+                                        //                     ?.taskId
+                                        //                 : typeTask?.id,
+                                        //       ),
+                                        //     );
+                                        //   },
+                                        // ),
+                                        _buildPopupMenuItem(
+                                          context: context,
+                                          typeTask?.spotlightOn == true ||
+                                                  tasksInsideInnerFolder
+                                                          ?.spotlightOn ==
+                                                      true ||
+                                                  tasksInsideFolder
+                                                          ?.spotlightOn ==
+                                                      true
+                                              ? 'Spot Light Off'
+                                              : 'Spot Light On',
+                                          typeTask?.spotlightOn == true ||
+                                                  tasksInsideInnerFolder
+                                                          ?.spotlightOn ==
+                                                      true ||
+                                                  tasksInsideFolder
+                                                          ?.spotlightOn ==
+                                                      true
+                                              ? Icons.wb_incandescent_outlined
+                                              : Icons.wb_incandescent_rounded,
                                           onTap: () {
                                             taskController.spotLightTask(
                                               spotLightTask: SpotLightTask(
@@ -276,9 +327,33 @@ class TaskContainer extends StatelessWidget {
                                             );
                                           },
                                         ),
+                                      // if (typeTask?.isPinned == false)
+                                      //   PopupMenuItem<String>(
+                                      //     value: 'Pin the task',
+                                      //     onTap: () {
+                                      //       taskController.pinnedATask(
+                                      //         tasksFromFilterSection:
+                                      //             tasksFromFilterSection ??
+                                      //                 false,
+                                      //         tasksFromTasksList:
+                                      //             tasksFromTasksList ?? false,
+                                      //         context: context,
+                                      //         pinnedATask: PinnedATaskModel(
+                                      //           isPinned: true,
+                                      //           taskId: typeTask?.id ?? '',
+                                      //         ),
+                                      //       );
+                                      //     },
+                                      //     child: const Text(
+                                      //       'Pin the task',
+                                      //       style: TextStyle(color: kblack),
+                                      //     ),
+                                      //   ),
                                       if (typeTask?.isPinned == false)
-                                        PopupMenuItem<String>(
-                                          value: 'Pin the task',
+                                        _buildPopupMenuItem(
+                                          context: context,
+                                          'Pin the task',
+                                          Icons.push_pin,
                                           onTap: () {
                                             taskController.pinnedATask(
                                               tasksFromFilterSection:
@@ -293,14 +368,35 @@ class TaskContainer extends StatelessWidget {
                                               ),
                                             );
                                           },
-                                          child: const Text(
-                                            'Pin the task',
-                                            style: TextStyle(color: kblack),
-                                          ),
                                         ),
+                                      // if (typeTask?.isPinned == true)
+                                      //   PopupMenuItem<String>(
+                                      //     value: 'Unpin the task',
+                                      //     onTap: () {
+                                      //       taskController.unpinATask(
+                                      //         tasksFromFilterSection:
+                                      //             tasksFromFilterSection ??
+                                      //                 false,
+                                      //         tasksFromTasksList:
+                                      //             tasksFromTasksList ?? false,
+                                      //         context: context,
+                                      //         unpinATask: UnpinATaskModel(
+                                      //           taskId: typeTask?.id ?? '',
+                                      //           isPinned: false,
+                                      //         ),
+                                      //       );
+                                      //     },
+                                      //     child: const Text(
+                                      //       'Unpin the task',
+                                      //       style: TextStyle(color: kblack),
+                                      //     ),
+                                      //   ),
+
                                       if (typeTask?.isPinned == true)
-                                        PopupMenuItem<String>(
-                                          value: 'Unpin the task',
+                                        _buildPopupMenuItem(
+                                          context: context,
+                                          'Unpin the task',
+                                          Icons.push_pin_outlined,
                                           onTap: () {
                                             taskController.unpinATask(
                                               tasksFromFilterSection:
@@ -315,10 +411,6 @@ class TaskContainer extends StatelessWidget {
                                               ),
                                             );
                                           },
-                                          child: const Text(
-                                            'Unpin the task',
-                                            style: TextStyle(color: kblack),
-                                          ),
                                         ),
                                       // if (typeTask?.isOwned == true ||
                                       //     tasksInsideFolder?.isOwned == true ||
@@ -341,11 +433,29 @@ class TaskContainer extends StatelessWidget {
                                       //       style: TextStyle(color: kblack),
                                       //     ),
                                       //   ),
+
+                                      // PopupMenuItem<String>(
+                                      //   onTap: () {},
+                                      //   value: 'Remove task',
+                                      //   child: isInnerFolderTask == true
+                                      //       ? const Text(
+                                      //           'Remove Task',
+                                      //           style: TextStyle(color: kblack),
+                                      //         )
+                                      //       : const Text(
+                                      //           'Remove Task ',
+                                      //           style: TextStyle(color: kblack),
+                                      //         ),
+                                      // ),
+
                                       if (tabIndex != 1 &&
                                           tabIndex != 2 &&
                                           tabIndex != 3 &&
                                           fromFolders == true)
-                                        PopupMenuItem<String>(
+                                        _buildPopupMenuItem(
+                                          context: context,
+                                          'Remove Task',
+                                          Iconsax.close_circle,
                                           onTap: () {
                                             showCustomConfirmationDialogue(
                                               description:
@@ -371,7 +481,6 @@ class TaskContainer extends StatelessWidget {
                                                                         ?.taskId ??
                                                                     ''
                                                               ]));
-                                                  
                                                 } else {
                                                   taskFolderController
                                                       .tasksAddToFolder(
@@ -391,18 +500,6 @@ class TaskContainer extends StatelessWidget {
                                               buttonColor: neonShade,
                                             );
                                           },
-                                          value: 'Remove task',
-                                          child: isInnerFolderTask == true
-                                              ? const Text(
-                                                  'Remove Task',
-                                                  style:
-                                                      TextStyle(color: kblack),
-                                                )
-                                              : const Text(
-                                                  'Remove Task ',
-                                                  style:
-                                                      TextStyle(color: kblack),
-                                                ),
                                         ),
                                     ];
 
@@ -498,6 +595,24 @@ class TaskContainer extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  PopupMenuItem<String> _buildPopupMenuItem(String title, IconData icon,
+      {required VoidCallback onTap, required BuildContext context}) {
+    return PopupMenuItem<String>(
+      value: title,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: kblack),
+          SizedBox(width: 8.w),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.displaySmall,
+          ),
+        ],
       ),
     );
   }

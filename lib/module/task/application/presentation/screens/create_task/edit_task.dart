@@ -182,8 +182,8 @@ class ScreenEditTask extends StatelessWidget {
                                       .participantsForEditTask
                                       .map((participant) => Chip(
                                             deleteIconColor: kblack,
-                                            side: const BorderSide(
-                                                color: neonShade),
+                                            side:
+                                                const BorderSide(color: kneon),
                                             label: Text(
                                                 participant.name ?? 'name',
                                                 style: Theme.of(context)

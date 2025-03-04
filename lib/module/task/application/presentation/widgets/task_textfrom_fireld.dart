@@ -82,6 +82,12 @@ class TaskTextField extends StatelessWidget {
         labelText: labelText,
         labelStyle: TextStyle(color: textColor),
         filled: true,
+        errorMaxLines: 3,
+        focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(width: 1, color: kred)),
+        errorStyle:
+            Theme.of(context).textTheme.displaySmall?.copyWith(color: kred),
         errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(width: 1, color: kred)),

@@ -127,7 +127,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
                           children: [
                             TaskDetailHeaderSection(
                                 fromHeirarchy: widget.fromHeirarchy),
-                            adjustHieght(15.h),
+                            adjustHieght(10.h),
                             Obx(
                               () => taskController.accessDeninedError.value &&
                                       !taskController.isLoading.value
@@ -135,6 +135,7 @@ class _ScreenTaskDetailPageState extends State<ScreenTaskDetailPage> {
                                   : Column(
                                       children: [
                                         const TaskDetailUserInfoSection(),
+                                        adjustHieght(5.h),
                                         const TaskDetailDescriptionSection(),
                                         // adjustHieght(5.h),
                                         // const TaskDetailStatusSection(),
