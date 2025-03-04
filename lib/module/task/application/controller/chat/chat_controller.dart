@@ -12,6 +12,7 @@ import 'package:bizkit/module/task/domain/model/chat/date_range_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/file/file_model.dart';
 import 'package:bizkit/module/task/domain/model/chat/poll/poll_answer.dart';
 import 'package:bizkit/module/task/domain/model/chat/reactions_message.dart';
+import 'package:bizkit/module/task/domain/model/chat/subtask_completion/subtask_completion_message.dart';
 import 'package:bizkit/module/task/domain/model/chat/voice/voice_model.dart';
 import 'package:bizkit/module/task/domain/model/folders/edit_task_responce/next_action_date.dart';
 import 'package:bizkit/module/task/domain/model/task/get_single_task_model/get_single_task_model.dart';
@@ -846,6 +847,7 @@ class ChatController extends GetxController {
         break;
 
       case 'add_next_action_date':
+        if (decodedMessage['added_next_action_date'] == null) break;
         isMessage = true;
         noMessage.value = false;
         final m = NextActionDate.fromJson(decodedMessage, uid: uid);
@@ -861,6 +863,7 @@ class ChatController extends GetxController {
                 ?.map((e) => Reactions.fromJson(e, uid))
                 .toList(),
             timestamp: m.timestamp);
+        if (mess.nextActionDate == null) break;
         if (fromSend) {
           insertMessageToList(mess);
         } else {
@@ -895,6 +898,54 @@ class ChatController extends GetxController {
         break;
 
       case 'subtask_completion':
+        if (decodedMessage['subtask_completion_info'] == null) break;
+        isMessage = true;
+        noMessage.value = false;
+        final m = SubtaskCompletionInfo.fromJson(decodedMessage, uid: uid);
+        final mess = Message(
+            localId: decodedMessage['local_id'] as String?,
+            deleted: (decodedMessage['deleted'] as bool?) ?? false,
+            subtaskCompletionInfo: m,
+            sender: m.sender,
+            messageId: decodedMessage['message_id'] as String?,
+            messageType: m.messageType,
+            taskId: chatTaskId,
+            reactions: (decodedMessage['reactions'] as List<dynamic>?)
+                ?.map((e) => Reactions.fromJson(e, uid))
+                .toList(),
+            timestamp: m.timestamp);
+        if (mess.subtaskCompletionInfo == null) break;
+        if (fromSend) {
+          insertMessageToList(mess);
+        } else {
+          lastServerMesssage = mess;
+          final index = messages.indexWhere((element) =>
+              // ((element.subtaskCompletionInfo?.localId?.isNotEmpty ?? false) &&
+              //     (m.localId?.isNotEmpty ?? false) &&
+              //     element.subtaskCompletionInfo?.localId == m.localId) ||
+              ((element.subtaskCompletionInfo?.messageId?.isNotEmpty ??
+                      false) &&
+                  (m.messageId?.isNotEmpty ?? false) &&
+                  (element.subtaskCompletionInfo?.messageId == m.messageId)));
+          if (index != -1) {
+            messages[index] = mess;
+            doAnimate = false;
+            update([messages[index].localId ?? "", 'chat']);
+          } else {
+            if (m.isLoadMore) {
+              loadMoreLoading.value = false;
+              doAnimate = false;
+            }
+            insertMessageToList(mess);
+          }
+          markMessageAsRead(messageId: m.messageId ?? '');
+        } // if any message got seleted need to avoid a duplication
+        final selectedIndex =
+            selectedMessages.indexWhere((e) => e.messageId == mess.messageId);
+        if (selectedIndex != -1) {
+          selectedMessages[selectedIndex] = mess;
+        }
+        // await taskChatLocalService.insertOrUpdateMessage(message: mess);
         break;
 
       default:

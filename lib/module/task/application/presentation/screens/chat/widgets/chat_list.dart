@@ -6,6 +6,7 @@ import 'package:bizkit/module/task/application/presentation/screens/chat/current
 import 'package:bizkit/module/task/application/presentation/screens/chat/file_message/file_message_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/next_action_date/next_action_date_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/poll/chat_poll_container.dart';
+import 'package:bizkit/module/task/application/presentation/screens/chat/sub_task/sub_task_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/time_expence/time_expence_card.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/voice/voice_card.dart';
 import 'package:bizkit/module/task/domain/model/chat/message.dart';
@@ -78,8 +79,8 @@ class ChatListView extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: length,
                   itemBuilder: (context, index) {
-                    log(
-                        'message - index => $index => ${chatController.messages[index].toJson()}');
+                    // log(
+                    //     'message - index => $index => ${chatController.messages[index].toJson()}');
                     if (controller.loadMoreLoading.value &&
                         index >= length - 1) {
                       return Container(
@@ -101,42 +102,54 @@ class ChatListView extends StatelessWidget {
                       return kempty;
                       // return DeletedChatMessageContainer(message: message);
                     }
+                    // avoid un necessary widgets in message
+                    if (message.textMessage == null &&
+                        message.poll == null &&
+                        message.timeExpence == null &&
+                        message.file == null &&
+                        message.currentLocation == null &&
+                        message.voiceMessage == null &&
+                        message.nextActionDate == null &&
+                        message.subtaskCompletionInfo == null) {
+                      return kempty;
+                    }
                     return Column(
                       children: [
                         Visibility(
-                            visible: chatController
-                                    .dateRangeSetter[
-                                        DateTimeFormater.getDateByDayMonthYear(
-                                            message.timestamp ?? '')]
-                                    ?.id ==
-                                message.localId,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Expanded(
-                                  child: Container(height: 0.2, color: kgrey),
+                          visible: chatController
+                                  .dateRangeSetter[
+                                      DateTimeFormater.getDateByDayMonthYear(
+                                          message.timestamp ?? '')]
+                                  ?.id ==
+                              message.localId,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Container(height: 0.2, color: kgrey),
+                              ),
+                              Container(
+                                decoration: BoxDecoration(
+                                    color: klightGrey,
+                                    border: Border.all(width: 0.3),
+                                    borderRadius: kBorderRadius10),
+                                margin: const EdgeInsets.only(
+                                    top: 0, left: 5, right: 5),
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 2, horizontal: 5),
+                                child: Text(
+                                  DateTimeFormater.formatDateForChat(
+                                      message.timestamp),
+                                  style: textThinStyle1.copyWith(
+                                      fontSize: 8.sp, color: kblack),
                                 ),
-                                Container(
-                                  decoration: BoxDecoration(
-                                      color: klightGrey,
-                                      border: Border.all(width: 0.3),
-                                      borderRadius: kBorderRadius10),
-                                  margin: const EdgeInsets.only(
-                                      top: 0, left: 5, right: 5),
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 2, horizontal: 5),
-                                  child: Text(
-                                    DateTimeFormater.formatDateForChat(
-                                        message.timestamp),
-                                    style: textThinStyle1.copyWith(
-                                        fontSize: 8.sp, color: kblack),
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Container(height: 0.2, color: kgrey),
-                                ),
-                              ],
-                            )),
+                              ),
+                              Expanded(
+                                child: Container(height: 0.2, color: kgrey),
+                              ),
+                            ],
+                          ),
+                        ),
                         Builder(
                           builder: (context) {
                             bool showArrow = true;
@@ -183,46 +196,14 @@ class ChatListView extends StatelessWidget {
                             // next action date
                             if (message.nextActionDate != null) {
                               return NextActionDateCard(message: message);
-                              return Container(
-                                width: kwidth * 0.8,
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 5),
-                                padding: const EdgeInsets.all(5),
-                                decoration: BoxDecoration(
-                                    color: klightGrey,
-                                    borderRadius: kBorderRadius5,
-                                    border:
-                                        Border.all(width: 0.3, color: kgrey)),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text('Next action date : ',
-                                            style: textThinStyle1.copyWith(
-                                                fontSize: 10.sp,
-                                                color: kblack)),
-                                        Text(message.nextActionDate?.date ?? '',
-                                            style: textThinStyle1.copyWith(
-                                                fontSize: 12.sp,
-                                                color: kblack)),
-                                      ],
-                                    ),
-                                    const Divider(
-                                      thickness: 0.3,
-                                      color: kgrey,
-                                      height: 2,
-                                    ),
-                                    Text(
-                                        message.nextActionDate?.description ??
-                                            '',
-                                        style: textThinStyle1.copyWith(
-                                            fontSize: 9.sp, color: kblack)),
-                                  ],
-                                ),
-                              );
+                            }
+                            // subtask completion info
+                            if (message.subtaskCompletionInfo != null) {
+                              return SubTaskCompletionInfoCard(
+                                  message: message);
                             }
                             return Text(
-                              'Unknown type',
+                              'Unknown type => ${message.toJson()}',
                               style: Theme.of(context).textTheme.displaySmall,
                             );
                           },
