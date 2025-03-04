@@ -61,6 +61,7 @@ class CardUpdateProductDetails extends StatelessWidget {
                           GoRouter.of(context)
                               .pushNamed(Routes.cardProductsCreateOrUpdate);
                           bussinessController.productDataClear();
+                          bussinessController.showImageError.value=false;
                         },
                         child: DottedBorder(
                           dashPattern: const [4, 4],

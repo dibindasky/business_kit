@@ -52,7 +52,7 @@ class _BizcardProductCreateUpdateScreenState
     super.initState();
   }
 
-  GlobalKey<FormState> formKey = GlobalKey();
+
 
   @override
   void dispose() {
@@ -76,7 +76,7 @@ class _BizcardProductCreateUpdateScreenState
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Form(
-                key: formKey,
+                key: businessController.productFormKey,
                 child: Column(
                   children: [
                     kHeight10,
@@ -111,9 +111,9 @@ class _BizcardProductCreateUpdateScreenState
                             decoration: BoxDecoration(
                                 border: Border.all(
                                     color:
-                                        businessController.productImages.isEmpty
-                                            ? kGreyNormal
-                                            : knill),
+                                        businessController.productImages.isEmpty&&businessController.showImageError.value
+                                            ? kred 
+                                             :businessController.productImages.isEmpty? kgrey:knill),
                                 borderRadius: BorderRadius.circular(20)),
                             height: 200.dm,
                             width: double.infinity,
@@ -325,28 +325,28 @@ class _BizcardProductCreateUpdateScreenState
                                   ? 'Add Product'
                                   : 'Update',
                               onTap: () {
-                                if (formKey.currentState!.validate()) {
-                                  if (businessController
-                                          .productImages.isEmpty ||
-                                      businessController
-                                          .businessProductName.text.isEmpty ||
-                                      businessController
-                                          .businessProductDescription
-                                          .text
-                                          .isEmpty) {
-                                    showCustomToast(
-                                        message: businessController
-                                                .productImages.isEmpty
-                                            ? 'Add atleast one Product Image'
-                                            : businessController
-                                                    .businessProductName
-                                                    .text
-                                                    .isEmpty
-                                                ? 'Add Product Title'
-                                                : 'Add Product Description',
-                                        backgroundColor: kred);
-                                    return;
-                                  }
+                                 {
+                                  // if (businessController
+                                  //         .productImages.isEmpty ||
+                                  //     businessController
+                                  //         .businessProductName.text.isEmpty ||
+                                  //     businessController
+                                  //         .businessProductDescription
+                                  //         .text
+                                  //         .isEmpty) {
+                                  //   showCustomToast(
+                                  //       message: businessController
+                                  //               .productImages.isEmpty
+                                  //           ? 'Add atleast one Product Image'
+                                  //           : businessController
+                                  //                   .businessProductName
+                                  //                   .text
+                                  //                   .isEmpty
+                                  //               ? 'Add Product Title'
+                                  //               : 'Add Product Description',
+                                  //       backgroundColor: kred);
+                                  //   return;
+                                  // }
 
                                   if (widget.product?.id == null) {
                                     businessController.productAdding(context);
