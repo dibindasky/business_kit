@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'package:bizkit/module/biz_card/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/module/biz_card/data/service/contact/contact_service.dart';
 import 'package:bizkit/module/biz_card/data/sqflite/contacts/contact_local_service.dart';
@@ -7,7 +6,7 @@ import 'package:bizkit/module/biz_card/domain/model/contact/get_contact_responce
 import 'package:bizkit/module/biz_card/domain/model/contact/share_card_contact/share_card_contact.dart';
 import 'package:bizkit/module/biz_card/domain/model/contact/share_card_contact/share_card_contact_model.dart';
 import 'package:bizkit/utils/constants/colors.dart';
-import 'package:bizkit/utils/snackbar/snackbar.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'dart:async';
@@ -83,19 +82,33 @@ class ContactsController extends GetxController {
   }
 
   /// check contacts fetching happend before or not and fetch if not else get data form local db
-  Future<void> getConnections() async {
+  Future<void> getConnections([bool refresh = false]) async {
     // LocalStoragePreferenceCard.setContactsFetchedOrNot(false);
     try {
+      if (refresh) {
+        await fetchCheckAndSave(refresh);
+        return;
+      }
       final fetched =
           await LocalStoragePreferenceCard.getContactsFetchedOrNot();
       if (fetched) {
-        // TODO: add daily fetch using time check store last contact updated time and check here for weekly fetch or daily fetch
+        // weekly once fetching contacts
+        final date = await LocalStoragePreferenceCard.getContactsFetchedDate();
+        if (date != null) {
+          final lastFetchedDate = DateTime.parse(date);
+          final currentDate = DateTime.now();
+          final difference = currentDate.difference(lastFetchedDate).inDays;
+          if (difference < 7) {
+            await fetchCheckAndSave(refresh);
+            return;
+          }
+        }
         await getConnectionsFromSqlTable();
       } else {
         if (await LocalStoragePreferenceCard.getContactsFirstFetchedOrNot()) {
           firstLoading.value = true;
         }
-        fetchCheckAndSave();
+        await fetchCheckAndSave(refresh);
       }
     } catch (e) {
       return;
@@ -103,7 +116,10 @@ class ContactsController extends GetxController {
   }
 
   /// fetch contacts and check for connection save it
-  Future<void> fetchCheckAndSave() async {
+  Future<void> fetchCheckAndSave([bool refresh = false]) async {
+    if (refresh) {
+      fetchingLoading.value = true;
+    }
     List<String> phoneNumbers = [];
 
     /// contact list form device
@@ -147,7 +163,9 @@ class ContactsController extends GetxController {
       }
     }
     // LocalStoragePreferenceCard.setContactsFetchedOrNot(true);
-    getConnectionsFromSqlTable();
+    LocalStoragePreferenceCard.setContactsFetchedDate(
+        DateTime.now().toString());
+    await getConnectionsFromSqlTable();
   }
 
   /// get connections from local db
@@ -206,10 +224,8 @@ class ContactsController extends GetxController {
   void shareCardToContacts(BuildContext context,
       {required String cardId}) async {
     if (shareCardContactModel.value.contacts?.isEmpty ?? true) {
-      showSnackbar(context,
-          message: 'Choose atleast one contact',
-          backgroundColor: kred,
-          duration: 1);
+      showCustomToast(
+          message: 'Choose atleast one contact', backgroundColor: kred);
       return;
     }
     cardSharingLoading.value = true;
@@ -218,9 +234,8 @@ class ContactsController extends GetxController {
             shareCardContactModel.value.copyWith(cardId: cardId));
 
     result.fold((l) {
-      showSnackbar(context,
-          message: 'Failed to share Card', backgroundColor: kred);
-    }, (r) => showSnackbar(context, message: 'Card Shared Successfully'));
+      showCustomToast(message: 'Failed to share Card', backgroundColor: kred);
+    }, (r) => showCustomToast(message: 'Card Shared Successfully'));
     cardSharingLoading.value = false;
     shareCardContactModel.value = ShareCardContactModel();
     update(['share_contact']);

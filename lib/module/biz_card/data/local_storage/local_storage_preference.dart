@@ -4,7 +4,18 @@ import 'package:bizkit/service/secure_storage/local_storage.dart';
 class LocalStoragePreferenceCard {
   static String contactsFetch = 'contacts_fetched_and_saved';
   static String contactsFirstFetch = 'contacts_first_time_fetching';
+  static String contactSavedDate = 'contact_saved_date';
   static String storeCardLocaly = 'store_card_data_localy';
+
+  static Future<void> setContactsFetchedDate(String date) async {
+    await LocalStorageService.setString(contactSavedDate, date);
+    log('setContactsFetchedDate ====> $date');
+  }
+
+  static Future<String?> getContactsFetchedDate() async {
+    final data = await LocalStorageService.getString(contactSavedDate);
+    return data;
+  }
 
   static Future<void> setContactsFetchedOrNot(bool fetched) async {
     await LocalStorageService.setBool(contactsFetch, fetched);
