@@ -58,6 +58,7 @@ class BizCardSql {
     ${Card.colConnectedDate} TEXT,
     ${Card.colImageUrl} TEXT,
     ${Card.colConnectedVirQr} TEXT,
+    ${Card.colCompanyName} TEXT,
     ${Card.myConnectionIdReference} INTEGER,
     FOREIGN KEY (${Card.myConnectionIdReference}) REFERENCES $myConnectionTable(${MyConnection.colLocalId}) ON DELETE CASCADE
     )

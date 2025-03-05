@@ -18,8 +18,10 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class BizCardConnectionDetailUpdateScreen extends StatefulWidget {
-  const BizCardConnectionDetailUpdateScreen({super.key, this.cardDetailModel});
+  const BizCardConnectionDetailUpdateScreen(
+      {super.key, this.cardDetailModel, this.fromPopup = true});
 
+  final bool? fromPopup;
   final CardDetailModel? cardDetailModel;
   @override
   State<BizCardConnectionDetailUpdateScreen> createState() =>
@@ -42,6 +44,9 @@ class _BizCardConnectionDetailUpdateScreenState
       occasionController.text = widget.cardDetailModel?.occasion ?? '';
       locationController.text = widget.cardDetailModel?.location ?? '';
       categoryController.text = widget.cardDetailModel?.category ?? '';
+    }
+    if (widget.fromPopup == false) {
+      controller.addSelfieimageToList(cameraOrGallery: true);
     }
     super.initState();
   }

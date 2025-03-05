@@ -19,157 +19,124 @@ class BizCardProductsOrBrands extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardController = Get.find<CardController>();
     final accessController = Get.find<AccessController>();
+    
     return Padding(
       padding: const EdgeInsets.only(left: 30, right: 20),
-      child: Column(
+      child: Column(mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           kHeight20,
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text('Products/Brands',
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(fontWeight: FontWeight.w100)),
+          Text(
+            'Products/Brands',
+            style: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(fontWeight: FontWeight.w100),
           ),
           kHeight5,
-          SizedBox(
-            height: 90.h,
-            child: Obx(
-              () {
-                if (cardController.isLoading.value) {
-                  return ShimmerLoader(
-                      seprator: kWidth10,
-                      scrollDirection: Axis.horizontal,
-                      itemCount: 5,
-                      height: 100.h,
-                      width: 80.h);
-                } else {
-                  return (cardController.bizcardDetail.value.businessDetails
-                              ?.product?.isEmpty ??
-                          true)
-                      ? Row(
-                          mainAxisAlignment: (cardController.bizcardDetail.value
-                                      .businessDetails?.product?.isEmpty ??
-                                  true && myCard)
-                              ? MainAxisAlignment.start
-                              : MainAxisAlignment.center,
-                          children: [
-                            if (accessController.userRole.value == 'user' &&
-                                myCard)
-                              AspectRatio(
-                                aspectRatio: 0.9,
-                                child: GestureDetector(
-                                  onTap: () {
-                                    GoRouter.of(context).pushNamed(
-                                        Routes.cardUpdating,
-                                        extra: 3);
-                                  },
-                                  child: Container(
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 3, vertical: 10),
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: kGreyNormal.withOpacity(0.5)),
-                                      borderRadius: kBorderRadius10,
-                                    ),
-                                    child: Icon(Icons.add,
-                                        color: kGreyNormal.withOpacity(0.5)),
-                                  ),
-                                ),
-                              ),
-                            kWidth10,
-                            Align(
-                              alignment: Alignment.center,
-                              child: Text('Products not available.',
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall),
-                            ),
-                          ],
-                        )
-                      : ListView.separated(
-                          separatorBuilder: (context, index) => kWidth10,
-                          itemCount: (cardController.bizcardDetail.value
-                                      .businessDetails?.product?.length ??
-                                  0) +
-                              ((Get.find<AccessController>().isUser() && myCard)
-                                  ? 1
-                                  : 0),
-                          scrollDirection: Axis.horizontal,
-                          itemBuilder: (context, index) {
-                            if (index == 0 && myCard) {
-                              return GestureDetector(
-                                onTap: () {
-                                  GoRouter.of(context)
-                                      .pushNamed(Routes.cardUpdating, extra: 3);
-                                },
-                                child: AspectRatio(
-                                  aspectRatio: 0.9,
-                                  child: Container(
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 3, vertical: 6),
-                                    decoration: BoxDecoration(
-                                      borderRadius: kBorderRadius10,
-                                      border: Border.all(
-                                          color: kGreyNormal.withOpacity(0.4)),
-                                    ),
-                                    child: const Icon(
-                                      Icons.add,
-                                      color: kGreyNormal,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }
-                            // Shift index for accessing products
-                            final adjustedIndex = myCard ? index - 1 : index;
-
-                            // Ensure index is within bounds
-                            if (adjustedIndex < 0 ||
-                                adjustedIndex >=
-                                    (cardController.bizcardDetail.value
-                                            .businessDetails?.product?.length ??
-                                        0)) {
-                              return const SizedBox(); // Prevents index error
-                            }
-
-                            final product = cardController.bizcardDetail.value
-                                .businessDetails!.product![adjustedIndex];
-
-                            return AspectRatio(
-                              aspectRatio: 0.9,
-                              child: GestureDetector(
-                                onTap: () {
-                                  GoRouter.of(context).pushNamed(
-                                    Routes.cardProductDetail,
-                                    extra: product,
-                                  );
-                                },
-                                child: Container(
-                                  margin:
-                                      const EdgeInsets.symmetric(vertical: 5),
-                                  decoration: BoxDecoration(
-                                    borderRadius: kBorderRadius10,
-                                    border: Border.all(
-                                        color: kGrayLight, width: 0.3),
-                                  ),
-                                  child: NetworkImageWithLoader(
-                                    product.images?.isEmpty ?? true
-                                        ? ''
-                                        : (product.images!.first),
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        );
-                }
-              },
-            ),
-          ),
+          _buildProductList(cardController, accessController, context),
         ],
+      ),
+    );
+  }
+
+  Widget _buildProductList(
+    CardController cardController, 
+    AccessController accessController, 
+    BuildContext context
+  ) {
+    return SizedBox(
+      height: 90.h,
+      child: Obx(() {
+        if (cardController.isLoading.value) {
+          return ShimmerLoader(
+            seprator: kWidth10,
+            scrollDirection: Axis.horizontal,
+            itemCount: 5,
+            height: 100.h,
+            width: 80.h,
+          );
+        }
+      
+        final products = cardController.bizcardDetail.value.businessDetails?.product ?? [];
+      
+        if (products.isEmpty) {
+          return _buildEmptyProductView(context, accessController);
+        }
+      
+        return SizedBox(
+          height: 90.h,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: products.length + (myCard && accessController.isUser() ? 1 : 0),
+            separatorBuilder: (context, index) => kWidth10,
+            itemBuilder: (context, index) {
+              if (myCard && accessController.isUser() && index == 0) {
+                return _buildAddProductButton(context);
+              }
+      
+              final productIndex = myCard && accessController.isUser() ? index - 1 : index;
+              final product = products[productIndex];
+      
+              return _buildProductItem(context, product);
+            },
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _buildEmptyProductView(BuildContext context, AccessController accessController) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        if (accessController.userRole.value == 'user' && myCard)
+          _buildAddProductButton(context),
+        kWidth10,
+        Text(
+          'Products not available.',
+          style: Theme.of(context).textTheme.displaySmall,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAddProductButton(BuildContext context) {
+    return GestureDetector(
+      onTap: () => GoRouter.of(context).pushNamed(Routes.cardUpdating, extra: 3),
+      child: AspectRatio(
+        aspectRatio: 0.9,
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 10),
+          decoration: BoxDecoration(
+            border: Border.all(color: kGreyNormal.withOpacity(0.5)),
+            borderRadius: kBorderRadius10,
+          ),
+          child: Icon(Icons.add, color: kGreyNormal.withOpacity(0.5)),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProductItem(BuildContext context, dynamic product) {
+    return AspectRatio(
+      aspectRatio: 0.9,
+      child: GestureDetector(
+        onTap: () => GoRouter.of(context).pushNamed(
+          Routes.cardProductDetail,
+          extra: product,
+        ),
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 5),
+          decoration: BoxDecoration(
+            borderRadius: kBorderRadius10,
+            border: Border.all(color: kGrayLight, width: 0.3),
+          ),
+          child: NetworkImageWithLoader(
+            product.images?.isEmpty ?? true ? '' : (product.images!.first),
+            fit: BoxFit.cover,
+          ),
+        ),
       ),
     );
   }

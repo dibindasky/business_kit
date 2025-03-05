@@ -374,32 +374,32 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                 CustomTextFormField(
                   maxlegth: 500,
                   validate: Validate.none,
-                  labelText: 'My Story',
+                  labelText: 'About Me',
                   maxLines: 5,
                   controller: personalController.myStoryController,
                   hintText: 'Enter description (Max: 500 characters)',
                 ),
+                // kHeight10,
+                // CardDetailEditingButtonContainer(
+                //   child: Row(
+                //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //     children: [
+                //       Text('Show my story to connections',
+                //           style: Theme.of(context).textTheme.displaySmall),
+                //       Obx(
+                //         () => Switch(
+                //           value:
+                //               personalController.showStoryToConnections.value,
+                //           onChanged: (value) {
+                //             personalController.showStoryToConnections.value =
+                //                 value;
+                //           },
+                //         ),
+                //       ),
+                //     ],
+                //   ),
+                // ),
                 kHeight10,
-                CardDetailEditingButtonContainer(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('Show my story to connections',
-                          style: Theme.of(context).textTheme.displaySmall),
-                      Obx(
-                        () => Switch(
-                          value:
-                              personalController.showStoryToConnections.value,
-                          onChanged: (value) {
-                            personalController.showStoryToConnections.value =
-                                value;
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                kHeight20,
                 // personal achivements (accolades)
                 Obx(
                   () => ImageOrTextPreviewUnderWidget(
@@ -505,7 +505,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       child: const CardDetailEditingButtonContainer(
                           text: 'Personal Social Media Handles')),
                 ),
-                kHeight10,
+                kHeight15,
                 // dates to remember
                 Obx(
                   () => ImageOrTextPreviewUnderWidget(
@@ -545,7 +545,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                         text: 'Dates To Remember'),
                   ),
                 ),
-                kHeight10,
+                kHeight15,
                 // continue button
                 Obx(() => personalController.isLoading.value
                     ? const Center(child: LoadingAnimation())
