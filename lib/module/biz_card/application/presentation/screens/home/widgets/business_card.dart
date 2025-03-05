@@ -170,7 +170,7 @@ class BusinessCard extends StatelessWidget {
                                 Get.find<CardController>()
                                     .changeAutoScroll(false);
                               },
-                              title: const Text('share to Bizkit contacts'),
+                              title: const Text('share to contacts'),
                               leading:
                                   const Icon(Icons.phone_forwarded_rounded),
                             ),

@@ -123,7 +123,7 @@ class ContactConnectionsTab extends StatelessWidget {
                       } else {
                         Get.find<ConnectionsController>()
                             .checkConnecitonExistsAndCallCardDetail(context,
-                                userID: data.userId!);
+                                userID: data.userId!,userName: data.name);
                       }
                     },
                     child: ListTile(

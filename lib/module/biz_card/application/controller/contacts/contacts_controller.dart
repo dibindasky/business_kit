@@ -56,6 +56,7 @@ class ContactsController extends GetxController {
       return;
     }
     searchLoading.value = true;
+    update(['share_contact']);
     if (query.isEmpty) {
       contactList.value = contactFilteredList;
       searchLoading.value = false;
@@ -107,6 +108,7 @@ class ContactsController extends GetxController {
       } else {
         if (await LocalStoragePreferenceCard.getContactsFirstFetchedOrNot()) {
           firstLoading.value = true;
+          update(['share_contact']);
         }
         await fetchCheckAndSave(refresh);
       }
@@ -119,6 +121,7 @@ class ContactsController extends GetxController {
   Future<void> fetchCheckAndSave([bool refresh = false]) async {
     if (refresh) {
       fetchingLoading.value = true;
+      update(['share_contact']);
     }
     List<String> phoneNumbers = [];
 
@@ -199,6 +202,7 @@ class ContactsController extends GetxController {
       return contacts;
     } catch (e) {
       firstLoading.value = false;
+      update(['share_contact']);
       return [];
     }
   }
@@ -216,6 +220,7 @@ class ContactsController extends GetxController {
       return contacts;
     } catch (e) {
       firstLoading.value = false;
+      update(['share_contact']);
       return [];
     }
   }
@@ -229,6 +234,7 @@ class ContactsController extends GetxController {
       return;
     }
     cardSharingLoading.value = true;
+    update(['share_contact']);
     final result = await contactService.shareBizcardToContacts(
         shareCardContactModel:
             shareCardContactModel.value.copyWith(cardId: cardId));
