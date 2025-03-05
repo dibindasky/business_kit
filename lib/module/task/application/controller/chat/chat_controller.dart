@@ -1798,7 +1798,7 @@ class ChatController extends GetxController {
         "message_type": "remove_next_action_date",
         "message_id": nextActionDate.messageId,
         "removed_next_action_date": {
-          "id": nextActionDate.nextActionDate?.id,
+          "local_id": nextActionDate.nextActionDate?.localId,
           "date": nextActionDate.nextActionDate?.date,
           "description": nextActionDate.nextActionDate?.description,
           "by_whom": userid,
