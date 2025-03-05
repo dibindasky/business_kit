@@ -89,7 +89,7 @@ class _CroperState extends State<Croper> {
                             .addCropedLogoImage(base64: croppedImage!);
                         GoRouter.of(context).pop();
                       },
-                      aspectRatio: 16 / 9,
+                      aspectRatio: 1,
                       withCircleUi: false,
                       // initialRectBuilder: (rect, imageRect) => Rect.fromLTRB(
                       //   rect.left + 24,

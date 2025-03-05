@@ -681,6 +681,10 @@ class CreateTaskController extends GetxController {
     }
   }
 
+  String getUniqueId() {
+    return Uuid().v4();
+  }
+
   void selctDate(DateTime value) {
     selectedDate.value = value;
   }
@@ -1911,14 +1915,13 @@ class CreateTaskController extends GetxController {
     });
   }
 
-
   // Adds a new subtask using the provided model
   void addSubTask(
       {required SubTaskAddModel newsubtask,
       required String taskId,
       required BuildContext context}) async {
     subTaskLoading.value = true;
-
+    newsubtask.subTask?.localId = getUniqueId();
     final result = await taskService.addSubTask(newsubtask: newsubtask);
     result.fold(
       (failure) {
@@ -1992,7 +1995,6 @@ class CreateTaskController extends GetxController {
       required String taskId,
       required BuildContext context}) async {
     subTaskLoading.value = true;
-
     final result = await taskService.editSubTask(editsubtask: editsubtask);
     result.fold(
       (failure) {
@@ -2035,6 +2037,7 @@ class CreateTaskController extends GetxController {
   // Adds a subtask to the list before task creation
   void createSubtaskBeforeTaskCreation(
       {required SubTask subTask, required BuildContext context}) async {
+    subTask.localId = getUniqueId();
     subTasks.add(subTask);
     GoRouter.of(context).pop();
   }
@@ -2207,21 +2210,21 @@ class CreateTaskController extends GetxController {
     );
   }
 
-    RxList subTaskCompleteListLoading=[].obs;
+  RxList subTaskCompleteListLoading = [].obs;
 
 // Complete the subtask
   void completedSubTask({
     required CompletedSubTask completedSubTask,
     required BuildContext context,
   }) async {
-            subTaskCompleteListLoading.add(completedSubTask.subTaskId);
+    subTaskCompleteListLoading.add(completedSubTask.subTaskId);
     subTaskLoading.value = true;
 
     final result =
         await taskService.completedSubTask(completedSubTask: completedSubTask);
     result.fold(
       (failure) {
-                    subTaskCompleteListLoading.remove(completedSubTask.subTaskId);
+        subTaskCompleteListLoading.remove(completedSubTask.subTaskId);
         subTaskLoading.value = false;
         showCustomToast(
           message: errorMessage,
@@ -2230,7 +2233,7 @@ class CreateTaskController extends GetxController {
         log(failure.message.toString());
       },
       (success) {
-                    subTaskCompleteListLoading.remove(completedSubTask.subTaskId);
+        subTaskCompleteListLoading.remove(completedSubTask.subTaskId);
         log("${success.message}");
         // final index = singleTask.value.subTask?.indexWhere(
         //   (element) => element.id == completedSubTask.subTaskId,
@@ -2659,7 +2662,7 @@ class CreateTaskController extends GetxController {
       {required EditTaskModel createNadModel,
       required BuildContext context}) async {
     loadingForNextActionDate.value = true;
-    var localId = const Uuid().v4();
+    var localId = getUniqueId();
     var userData = await SecureStorage.getToken();
     var nextAction = NextActionDate(
       date: nextActionDate.value,

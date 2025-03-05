@@ -62,6 +62,8 @@ class BizcardDetailTopPotion extends StatelessWidget {
                   showMyStory: cardController.bizcardDetail.value
                           .personalDetails?.showPersonalStory ??
                       true,
+                  profile: cardController
+                      .bizcardDetail.value.personalDetails?.images?.first,
                 ),
               );
             },

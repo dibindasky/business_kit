@@ -1,10 +1,8 @@
 import 'dart:io';
 
 import 'package:bizkit/core/routes/routes.dart';
-import 'package:bizkit/module/biz_card/application/presentation/widgets/image_slidable_list.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/images/image_preview.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,6 +16,7 @@ class BizcardLogoStoryViewBottomSheet extends StatefulWidget {
       this.logoStory,
       this.compnayStory,
       this.myStory,
+      this.profile,
       this.showMyStory = true});
 
   final File? image;
@@ -26,6 +25,7 @@ class BizcardLogoStoryViewBottomSheet extends StatefulWidget {
   final String? compnayStory;
   final String? myStory;
   final bool showMyStory;
+  final String? profile;
 
   @override
   State<BizcardLogoStoryViewBottomSheet> createState() =>
@@ -79,7 +79,7 @@ class _BizcardLogoStoryViewBottomSheetState
                 if (widget.showMyStory)
                   Tab(
                     child: Text(
-                      'My Story',
+                      'About Me',
                       style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ),
@@ -91,10 +91,11 @@ class _BizcardLogoStoryViewBottomSheetState
                 controller: tabController,
                 children: [
                   logoLogoStory(context),
-                  storyBuilder(
-                      context, 'The Company Story', widget.compnayStory),
+                  storyBuilder(context, 'The Company Story',
+                      widget.compnayStory, 'Company Story not available'),
                   if (widget.showMyStory)
-                    storyBuilder(context, 'My Story', widget.myStory),
+                    storyBuilder(context, 'About Me', widget.myStory,
+                        'About Me not added', widget.profile),
                 ],
               ),
             )
@@ -104,12 +105,40 @@ class _BizcardLogoStoryViewBottomSheetState
     );
   }
 
-  Widget storyBuilder(BuildContext context, String headline, String? story) {
+  Widget storyBuilder(
+      BuildContext context, String headline, String? story, String errorMsg,
+      [String? image]) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (image != null)
+            Align(
+              child: SizedBox(
+                width: kwidth * 0.65,
+                child: InkWell(
+                  onTap: () => GoRouter.of(context)
+                      .pushNamed(Routes.slidablePhotoGallery, extra: {
+                    'images': [image],
+                    'initial': 0,
+                    'memory': false,
+                  }),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: Container(
+                      height: 150.h,
+                      decoration: BoxDecoration(
+                          border: Border.all(width: 0.3),
+                          borderRadius: kBorderRadius10),
+                      width: double.infinity,
+                      child: NetworkImageWithLoader(image, radius: 10),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          adjustHieght(khieght * .02),
           Text(
             headline,
             style: Theme.of(context).textTheme.displayMedium,
@@ -118,7 +147,7 @@ class _BizcardLogoStoryViewBottomSheetState
           Expanded(
             child: SingleChildScrollView(
               child: Text(
-                story ?? '',
+                (story?.isNotEmpty ?? false) ? story! : errorMsg,
                 style: Theme.of(context).textTheme.displaySmall,
               ),
             ),
@@ -132,23 +161,26 @@ class _BizcardLogoStoryViewBottomSheetState
   Widget logoLogoStory(BuildContext context) {
     return Column(
       children: [
-        InkWell(
-          onTap: () => GoRouter.of(context)
-              .pushNamed(Routes.slidablePhotoGallery, extra: {
-            'images': [widget.logoNetworkImage ?? ''],
-            'initial': 0,
-            'memory': false,
-          }),
-          child: AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Container(
-              height: 150.h,
-              decoration: BoxDecoration(
-                  border: Border.all(width: 0.3),
-                  borderRadius: kBorderRadius10),
-              width: double.infinity,
-              child: NetworkImageWithLoader(widget.logoNetworkImage ?? '',
-                  radius: 10),
+        SizedBox(
+          width: kwidth * 0.65,
+          child: InkWell(
+            onTap: () => GoRouter.of(context)
+                .pushNamed(Routes.slidablePhotoGallery, extra: {
+              'images': [widget.logoNetworkImage ?? ''],
+              'initial': 0,
+              'memory': false,
+            }),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Container(
+                height: 150.h,
+                decoration: BoxDecoration(
+                    border: Border.all(width: 0.3),
+                    borderRadius: kBorderRadius10),
+                width: double.infinity,
+                child: NetworkImageWithLoader(widget.logoNetworkImage ?? '',
+                    radius: 10),
+              ),
             ),
           ),
         ),
