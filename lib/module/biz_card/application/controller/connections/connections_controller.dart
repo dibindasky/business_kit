@@ -27,6 +27,7 @@ import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/debouncer/debouncer.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
 import 'package:bizkit/utils/snackbar/snackbar.dart';
@@ -863,7 +864,7 @@ class ConnectionsController extends GetxController {
 
   /// check connection exists if exist then call for card
   void checkConnecitonExistsAndCallCardDetail(BuildContext context,
-      {required String userID}) async {
+      {required String userID, String? userName}) async {
     loadingContact.value = userID;
     final result =
         await connectionService.checkConnecitonExists(userID: userID);
@@ -879,7 +880,7 @@ class ConnectionsController extends GetxController {
         for (var e in result) {
           if (e.connectionId != null && e.status == 'accepted') {
             connected.add(e);
-          } else if (e.connectionId != null && e.status == null) {
+          } else if (e.connectionId != null) {
             requested.add(e);
           }
         }
@@ -890,58 +891,34 @@ class ConnectionsController extends GetxController {
           getConnectionCardDetail(
               cardId: connected.first.toCard ?? '', uid: userID);
         } else if (requested.isNotEmpty) {
-          showDialog(
-            context: context,
-            builder: (context) => Container(
-              margin: const EdgeInsets.all(10),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                  borderRadius: kBorderRadius10,
-                  border: Border.all(color: kneonShade)),
-              child:
-                  const Text('Your request is still not accepeted by the user'),
-            ),
+          showConfirmationDialog(
+            context,
+            title: 'Connection not found!',
+            actionButton: 'Ok',
+            heading:
+                'Your connection request is not yet accepted by ${userName ?? 'this user'}?',
           );
         }
       } else if (r.message != null) {
         loadingContact.value = '';
-        showDialog(
-          context: context,
-          builder: (context) => Container(
-            margin: const EdgeInsets.all(10),
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-                borderRadius: kBorderRadius10,
-                border: Border.all(color: kneonShade)),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('Request Connection'),
-                kHeight10,
-                EventButton(
-                    text: 'Request',
-                    onTap: () {
-                      sendConnectionRequest(
-                          connectionRequest:
-                              SendConnectionRequest(toUser: userID),
-                          context: context);
-                    })
-              ],
-            ),
-          ),
+        showConfirmationDialog(
+          context,
+          title: 'Connection Request!',
+          actionButton: 'Request',
+          heading: 'send connection request to ${userName ?? 'this user'}?',
+          onPressed: () {
+            sendConnectionRequest(
+                connectionRequest: SendConnectionRequest(toUser: userID),
+                context: context);
+          },
         );
       } else if (result.isEmpty) {
-        showDialog(
-          context: context,
-          builder: (context) => Container(
-            margin: const EdgeInsets.all(10),
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-                borderRadius: kBorderRadius10,
-                border: Border.all(color: kneonShade)),
-            child:
-                const Text('Your request is still not accepeted by the user'),
-          ),
+        showConfirmationDialog(
+          context,
+          title: 'Connection not found!',
+          actionButton: 'Ok',
+          heading:
+              'Your connection request is not yet accepted by ${userName ?? 'this user'}?',
         );
       }
       loadingContact.value = '';
