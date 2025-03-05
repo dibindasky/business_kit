@@ -408,7 +408,7 @@ class CardController extends GetxController {
         actionButton: 'Add Details',
         onPressed: () => GoRouter.of(context).pushNamed(
           Routes.connectionDetailFilling,
-          extra: bizcardDetail.value,
+          extra:{'cardDetailModel': bizcardDetail.value,'fromPopup':false},
         ),
       ),
     );

@@ -78,8 +78,10 @@ class ConnectionsTab extends StatelessWidget {
                             contentPadding:
                                 const EdgeInsets.symmetric(horizontal: -10),
                             onTap: () {
+                              
                               final currentConnection =
                                   connectionsController.myConnections[index];
+                                  print(currentConnection.cards?.length.toString()); 
                               if ((currentConnection.cards?.length ?? 0) > 1) {
                                 // Show dialog for multiple cards
                                 showModalBottomSheet(
@@ -161,8 +163,8 @@ class ConnectionsTab extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context)
                                   .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 14),
+                                  .displayMedium
+                                  ?.copyWith(fontSize: 15),
                             ),
                             subtitle: Text(
                               // Check if the cards list exists and is not empty
@@ -178,11 +180,11 @@ class ConnectionsTab extends StatelessWidget {
                                           .connectionsSearchList[index]
                                           .cards!
                                           .first
-                                          .businessDesignation ??
-                                      'Designation'
-                                  : 'No Designation',
+                                          .companyName ??
+                                      'Company Name'
+                                  : 'No Company Name',
                               overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.displaySmall,
+                              style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 11),
                             ),
                             trailing: Obx(() => SizedBox(
                                   // color: Colors.amber,

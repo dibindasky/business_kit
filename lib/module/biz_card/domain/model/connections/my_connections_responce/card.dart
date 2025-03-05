@@ -21,6 +21,8 @@ class Card {
   dynamic imageUrl;
   @JsonKey(name: 'connected_via_qr')
   bool? connectedViaQr;
+  @JsonKey(name: 'company_name')
+  String? companyName;
 
   Card({
     this.connectionId,
@@ -32,6 +34,7 @@ class Card {
     this.connectedDate,
     this.imageUrl,
     this.connectedViaQr,
+    this.companyName,
   });
 
   factory Card.fromJson(Map<String, dynamic> json) => _$CardFromJson(json);
@@ -48,7 +51,8 @@ class Card {
         businessDesignation == other.businessDesignation &&
         connectedDate == other.connectedDate &&
         imageUrl == other.imageUrl &&
-        connectedViaQr == other.connectedViaQr;
+        connectedViaQr == other.connectedViaQr &&
+        companyName == other.companyName;
   }
 
   // Static constants
@@ -62,5 +66,6 @@ class Card {
   static const String colConnectedDate = 'connected_date';
   static const String colImageUrl = 'image_url';
   static const String colConnectedVirQr = 'connected_via_qr';
+  static const String colCompanyName = 'company_name';
   static const String myConnectionIdReference = 'my_connection_id';
 }

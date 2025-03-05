@@ -18,6 +18,7 @@ Card _$CardFromJson(Map<String, dynamic> json) => Card(
           : DateTime.parse(json['connected_date'] as String),
       imageUrl: json['image_url'],
       connectedViaQr: json['connected_via_qr'] as bool?,
+      companyName: json['company_name'] as String?,
     );
 
 Map<String, dynamic> _$CardToJson(Card instance) => <String, dynamic>{
@@ -30,4 +31,5 @@ Map<String, dynamic> _$CardToJson(Card instance) => <String, dynamic>{
       'connected_date': instance.connectedDate?.toIso8601String(),
       'image_url': instance.imageUrl,
       'connected_via_qr': instance.connectedViaQr,
+      'company_name': instance.companyName,
     };

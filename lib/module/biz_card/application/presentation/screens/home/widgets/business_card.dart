@@ -170,7 +170,7 @@ class BusinessCard extends StatelessWidget {
                                 Get.find<CardController>()
                                     .changeAutoScroll(false);
                               },
-                              title: const Text('share to contacts'),
+                              title: const Text('Share to Contacts'),
                               leading:
                                   const Icon(Icons.phone_forwarded_rounded),
                             ),
@@ -193,7 +193,7 @@ class BusinessCard extends StatelessWidget {
                                       });
                                 }
                               },
-                              title: const Text('show QR'),
+                              title: const Text('Show QR'),
                               leading: const Icon(Icons.qr_code_2_rounded),
                             ),
                             const Divider(),
@@ -218,7 +218,7 @@ class BusinessCard extends StatelessWidget {
                                       backgroundColor: kred);
                                 }
                               },
-                              title: const Text('share'),
+                              title: const Text('Share'),
                               leading: const Icon(Icons.share),
                             ),
                           ],

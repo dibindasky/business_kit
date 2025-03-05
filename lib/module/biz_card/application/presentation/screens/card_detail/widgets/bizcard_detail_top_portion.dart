@@ -396,7 +396,36 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                     Theme.of(context).textTheme.bodySmall,
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 30),
-                                onTap: () {}),
+                                onTap: () {
+                                  showModalBottomSheet(
+                                    constraints: BoxConstraints(
+                                        maxHeight: khieght * 0.8),
+                                    showDragHandle: true,
+                                    enableDrag: true,
+                                    isScrollControlled: true,
+                                    context: context,
+                                    builder: (context) =>
+                                        BizcardLogoStoryViewBottomSheet(
+                                      logoStory: cardController.bizcardDetail
+                                          .value.businessDetails?.logoStory,
+                                      compnayStory: cardController.bizcardDetail
+                                          .value.businessDetails?.companyStory,
+                                      logoNetworkImage: cardController
+                                          .bizcardDetail
+                                          .value
+                                          .businessDetails
+                                          ?.businessLogo,
+                                      myStory: cardController.bizcardDetail
+                                          .value.personalDetails?.personalStory,
+                                      showMyStory: cardController
+                                              .bizcardDetail
+                                              .value
+                                              .personalDetails
+                                              ?.showPersonalStory ??
+                                          true,
+                                    ),
+                                  );
+                                }),
                           );
                   })
                 ],
@@ -410,73 +439,88 @@ class BizcardDetailTopPotion extends StatelessWidget {
                 children: [
                   kHeight40,
                   // image
-                  Container(
-                    height: 100.h,
-                    width: 100.h,
-                    decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        border: Border.all(
-                            color: Theme.of(context).colorScheme.primary),
-                        borderRadius: kBorderRadius360),
-                    // child: (cardController.bizcardDetail.value.personalDetails
-                    //             ?.images?.isEmpty ??
-                    //         true &&
-                    //             (cardController
-                    //                     .bizcardDetail
-                    //                     .value
-                    //                     .businessDetails
-                    //                     ?.businessLogo
-                    //                     ?.isEmpty ??
-                    //                 true))
-                    //     ? Image.asset(
-                    //         iconPersonOutline,
-                    //         color: Theme.of(context).colorScheme.primary,
-                    //       )
-                    //     : (cardController.bizcardDetail.value.businessDetails
-                    //                 ?.businessLogo?.isNotEmpty ??
-                    //             false)
-                    //         ? NetworkImageWithLoader(
-                    //             cardController.bizcardDetail.value
-                    //                     .businessDetails!.businessLogo ??
-                    //                 '',
-                    //             radius: 100.h,
-                    //           )
-                    //         : NetworkImageWithLoader(
-                    //             (cardController
-                    //                         .bizcardDetail
-                    //                         .value
-                    //                         .personalDetails
-                    //                         ?.images
-                    //                         ?.isNotEmpty ??
-                    //                     false)
-                    //                 ? (cardController.bizcardDetail.value
-                    //                     .personalDetails!.images!.first)
-                    //                 : '',
-                    //             radius: 100.h,
-                    //           ),
-
-                    child: (cardController.bizcardDetail.value.personalDetails
-                                ?.images?.isEmpty ??
-                            true &&
-                                (cardController
-                                        .bizcardDetail
-                                        .value
-                                        .businessDetails
-                                        ?.businessLogo
-                                        ?.isEmpty ??
-                                    true))
-                        ? Image.asset(
-                            iconPersonOutline,
-                            color: Theme.of(context).colorScheme.primary,
-                          )
-                        : NetworkImageWithLoader(
-                            cardController.bizcardDetail.value.personalDetails
-                                    ?.images?.first ??
-                                cardController.bizcardDetail.value
-                                    .businessDetails?.businessLogo ??
-                                '',
-                            radius: 100.h,
-                          ),
+                  GestureDetector(
+                    onTap: () {
+                       (
+                                        cardController.personalInfoNetworkImage
+                                            .value.isNotEmpty)
+                                    ? GoRouter.of(context).pushNamed(
+                                        Routes.slidablePhotoGallery,
+                                        extra: {
+                                            'images':  cardController
+                                                        .personalInfoNetworkImage
+                                                        .value
+                                                        .isNotEmpty
+                                                    ? [
+                                                        cardController
+                                                            .personalInfoNetworkImage
+                                                            .value
+                                                      ]
+                                                    : null,
+                                            'initial': 0,
+                                            'memory': false,
+                                          })
+                                    : null;
+                    },
+                    child: Container(
+                      height: 100.h,
+                      width: 100.h,
+                      decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          border: Border.all(
+                              color: Theme.of(context).colorScheme.primary),
+                          borderRadius: kBorderRadius360),
+                      // child: (cardController.bizcardDetail.value.personalDetails
+                      //             ?.images?.isEmpty ??
+                      //         true &&
+                      //             (cardController
+                      //                     .bizcardDetail
+                      //                     .value
+                      //                     .businessDetails
+                      //                     ?.businessLogo
+                      //                     ?.isEmpty ??
+                      //                 true))
+                      //     ? Image.asset(
+                      //         iconPersonOutline,
+                      //         color: Theme.of(context).colorScheme.primary,
+                      //       )
+                      //     : (cardController.bizcardDetail.value.businessDetails
+                      //                 ?.businessLogo?.isNotEmpty ??
+                      //             false)
+                      //         ? NetworkImageWithLoader(
+                      //             cardController.bizcardDetail.value
+                      //                     .businessDetails!.businessLogo ??
+                      //                 '',
+                      //             radius: 100.h,
+                      //           )
+                      //         : NetworkImageWithLoader(
+                      //             (cardController
+                      //                         .bizcardDetail
+                      //                         .value
+                      //                         .personalDetails
+                      //                         ?.images
+                      //                         ?.isNotEmpty ??
+                      //                     false)
+                      //                 ? (cardController.bizcardDetail.value
+                      //                     .personalDetails!.images!.first)
+                      //                 : '',
+                      //             radius: 100.h,
+                      //           ),
+                    
+                      child: (cardController.bizcardDetail.value.personalDetails
+                                  ?.images?.isEmpty ??
+                              true )
+                          ? Image.asset(
+                              iconPersonOutline,
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : NetworkImageWithLoader(
+                              cardController.bizcardDetail.value.personalDetails
+                                      ?.images?.first ??
+                                  '',
+                              radius: 100.h,
+                            ),
+                    ),
                   ),
                   kHeight10,
                   // name, designation, company

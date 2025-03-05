@@ -477,10 +477,12 @@ class GoRouterConfig {
       name: Routes.connectionDetailFilling,
       path: Routes.connectionDetailFilling,
       pageBuilder: (context, state) {
+        final map=state.extra as Map<String,dynamic>;
         return FadeTransitionPage(
           key: state.pageKey,
           child: BizCardConnectionDetailUpdateScreen(
-            cardDetailModel: (state.extra as CardDetailModel?),
+            cardDetailModel: map['cardDetailModel'],
+            fromPopup: map['fromPopup'],
           ),
         );
       },

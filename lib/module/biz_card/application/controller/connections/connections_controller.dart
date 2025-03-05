@@ -217,7 +217,7 @@ class ConnectionsController extends GetxController {
 
   // Search My connections
   void searchConnections({bool refresh = false}) async {
-    print(' call search connection');
+    log(' called search connection');
     if (connectionsSearchList.isNotEmpty && !refresh) {
       return;
     }

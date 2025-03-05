@@ -57,8 +57,9 @@ class MyConnectionLocalService implements MyConnectionLocalRepo {
           ${Card.colConnectedDate},
           ${Card.colImageUrl},
           ${Card.colConnectedVirQr},
+          ${Card.colCompanyName},
           ${Card.myConnectionIdReference})
-          VALUES(?,?,?,?,?,?,?,?,?,?)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?)
          ''';
 
     await localService.rawInsert(cardQeury, [
@@ -71,6 +72,7 @@ class MyConnectionLocalService implements MyConnectionLocalRepo {
       card.connectedDate?.toString() ?? '',
       card.imageUrl?.toString() ?? '',
       card.connectedViaQr?.toString() ?? '',
+      card.companyName ?? '',
       referenceLocalId
     ]);
   }
@@ -160,7 +162,8 @@ class MyConnectionLocalService implements MyConnectionLocalRepo {
           ${Card.colBusinessDesignation} = ?, 
           ${Card.colConnectedDate} = ?, 
           ${Card.colImageUrl} = ?, 
-          ${Card.colConnectedVirQr} = ?
+          ${Card.colConnectedVirQr} = ?,
+          ${Card.colCompanyName} = ?
       WHERE ${Card.myConnectionIdReference} = ? AND ${Card.colCard} = ?''';
 
     await localService.rawUpdate(updateCardQuery, [
@@ -173,6 +176,7 @@ class MyConnectionLocalService implements MyConnectionLocalRepo {
       card.connectedDate?.toString() ?? '',
       card.imageUrl?.toString() ?? '',
       card.connectedViaQr?.toString() ?? '',
+      card.companyName ?? '',
       referenceLocalId,
       card.toCard ?? '' // The card's existing connectionId as a reference
     ]);
@@ -225,6 +229,8 @@ class MyConnectionLocalService implements MyConnectionLocalRepo {
             imageUrl: cardData[Card.colImageUrl] as String,
             connectedViaQr:
                 (cardData[Card.colConnectedVirQr] == 'true') ? true : false,
+            companyName: 
+            cardData[Card.colCompanyName] as String,
           );
         }).toList();
 
@@ -233,7 +239,7 @@ class MyConnectionLocalService implements MyConnectionLocalRepo {
             localId: localId,
             toUser: connection[MyConnection.colToUser] as String,
             username: connection[MyConnection.colUserNmae] as String,
-            cards: cards));
+            cards: cards.reversed.toList()));
       }
 
       return Right(SuccessResponce(data: connections));
