@@ -8,8 +8,10 @@ class SubTask {
   String? description;
   @JsonKey(name: 'is_completed')
   bool? isCompleted;
+  @JsonKey(name: 'local_id')
+  String? localId;
 
-  SubTask({this.title, this.description, this.isCompleted});
+  SubTask({this.title, this.description, this.isCompleted, this.localId});
 
   factory SubTask.fromJson(Map<String, dynamic> json) {
     return _$SubTaskFromJson(json);

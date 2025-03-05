@@ -111,7 +111,7 @@ class _CardUpdateLogoStoryDetailsState
                             : Stack(
                                 children: [
                                   AspectRatio(
-                                    aspectRatio: 16 / 9,
+                                    aspectRatio: 1,
                                     child: SizedBox(
                                       width: double.infinity,
                                       child: businessController

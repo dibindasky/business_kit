@@ -39,7 +39,19 @@ class Reminder {
   });
 
   factory Reminder.fromJson(Map<String, dynamic> json) {
-    return _$ReminderFromJson(json);
+    return Reminder(
+      id: json['_id'] as String?,
+      reminderId: json['reminder_id'] as String?,
+      userId: json['user_id'] as String?,
+      cardId: json['card_id'] as String?,
+      venue: json['venue'] as String?,
+      occasion: json['occasion'] as String?,
+      reminderDate: (json['reminder_date'] as String?),
+      profilePicture: json['profile_picture'] as String?,
+      description: json['description'] as String?,
+      meetingLabel: json['meeting_label'] as String?,
+      ownerName: json['owner_name'] as String?,
+    );
   }
 
   Map<String, dynamic> toJson() => _$ReminderToJson(this);

@@ -23,10 +23,9 @@ class BizcardDeatilWebsiteDialoge extends StatelessWidget {
           color: Theme.of(context).scaffoldBackgroundColor),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: cardController.bizcardDetail.value.businessDetails != null &&
-                cardController
-                        .bizcardDetail.value.businessDetails?.websiteLink !=
-                    null
+        children: (cardController.bizcardDetail.value.businessDetails
+                    ?.websiteLink?.isNotEmpty ??
+                false)
             ? [
                 Text('Website Link',
                     style: Theme.of(context).textTheme.displaySmall),

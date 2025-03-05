@@ -45,78 +45,132 @@ class ShareCardThroughContactBottomSheet extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: controller.fetchingLoading.value ||
-                            controller.firstLoading.value
-                        ? ShimmerLoader(
-                            itemCount: 40,
-                            height: 50.h,
-                            width: double.infinity,
-                            seprator: kHeight5)
-                        : controller.contactList.isEmpty
-                            ? Center(
-                                child: Text(
-                                'No Contacts Found',
+                    child: controller.firstLoading.value
+                        ? Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Center(
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 3,
+                                ),
+                              ),
+                              adjustHieght(20),
+                              Text(
+                                'syncing contacts...',
+                                textAlign: TextAlign.center,
                                 style: Theme.of(context).textTheme.displaySmall,
-                              ))
-                            : ListView.builder(
-                                itemCount: controller.contactList.length,
-                                itemBuilder: (context, index) {
-                                  final data = controller.contactList[index];
-                                  final selected = (controller
-                                              .shareCardContactModel
-                                              .value
-                                              .contacts ??
-                                          <ShareCardContact>[])
-                                      .any((element) =>
-                                          element.email == data.email &&
-                                          element.phoneNumber ==
-                                              data.phoneNumber);
-
-                                  final bool netWorkProtileUrl =
-                                      isURLValid(data.profilePicture ?? '');
-
-                                  return ListTile(
-                                      onTap: () =>
-                                          controller.addOrRemoveContactToList(
-                                              model: data, selected: selected),
-                                      title: Text(
-                                        data.name ?? '',
+                              )
+                            ],
+                          )
+                        : controller.fetchingLoading.value
+                            ? ShimmerLoader(
+                                itemCount: 40,
+                                height: 50.h,
+                                width: double.infinity,
+                                seprator: kHeight5)
+                            : controller.contactList.isEmpty
+                                ? Center(
+                                    child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'No Contacts Found',
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall,
                                       ),
-                                      leading: (data.profilePicture == null ||
-                                              data.profilePicture!.isEmpty)
-                                          ? const CircleAvatar(
-                                              backgroundColor: kblack,
-                                              child: Icon(Iconsax.profile_2user,
-                                                  color: kGreyNormal),
-                                            )
-                                          : netWorkProtileUrl
-                                              ? CircleAvatar(
-                                                  child: NetworkImageWithLoader(
-                                                    data.profilePicture ?? '',
-                                                    radius: 50,
-                                                  ),
-                                                )
-                                              : CircleAvatar(
+                                      IconButton(
+                                        onPressed: () {
+                                          controller.getConnections(true);
+                                        },
+                                        icon: const Icon(Icons.refresh_sharp),
+                                        color: kneonShade,
+                                      ),
+                                    ],
+                                  ))
+                                : ListView.builder(
+                                    itemCount: controller.contactList.length,
+                                    itemBuilder: (context, index) {
+                                      final data =
+                                          controller.contactList[index];
+                                      final selected = (controller
+                                                  .shareCardContactModel
+                                                  .value
+                                                  .contacts ??
+                                              <ShareCardContact>[])
+                                          .any((element) =>
+                                              element.email == data.email &&
+                                              element.phoneNumber ==
+                                                  data.phoneNumber);
+
+                                      final bool netWorkProtileUrl =
+                                          isURLValid(data.profilePicture ?? '');
+
+                                      return ListTile(
+                                          onTap: () => controller
+                                              .addOrRemoveContactToList(
+                                                  model: data,
+                                                  selected: selected),
+                                          title: Text(
+                                            data.name ?? '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
+                                          subtitle: Text(
+                                            (data.connectionId?.isNotEmpty ??
+                                                    false)
+                                                ? 'Connection'
+                                                : (data.userId?.isNotEmpty ??
+                                                        false)
+                                                    ? "Bizkit User"
+                                                    : "Non Bizkit User",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                    color: (data.userId
+                                                                ?.isNotEmpty ??
+                                                            false)
+                                                        ? kneonShade
+                                                        : kgrey),
+                                          ),
+                                          leading: (data.profilePicture ==
+                                                      null ||
+                                                  data.profilePicture!.isEmpty)
+                                              ? const CircleAvatar(
                                                   backgroundColor: kblack,
-                                                  backgroundImage: MemoryImage(
-                                                      base64Decode(
-                                                          data.profilePicture ??
-                                                              '')),
-                                                ),
-                                      trailing: Wrap(
-                                        children: [
-                                          selected
-                                              ? const Icon(Icons.check_box,
-                                                  color: kneonShade)
-                                              : const Icon(Icons
-                                                  .check_box_outline_blank),
-                                        ],
-                                      ));
-                                },
-                              ),
+                                                  child: Icon(
+                                                      Iconsax.profile_2user,
+                                                      color: kGreyNormal),
+                                                )
+                                              : netWorkProtileUrl
+                                                  ? CircleAvatar(
+                                                      child:
+                                                          NetworkImageWithLoader(
+                                                        data.profilePicture ??
+                                                            '',
+                                                        radius: 50,
+                                                      ),
+                                                    )
+                                                  : CircleAvatar(
+                                                      backgroundColor: kblack,
+                                                      backgroundImage: MemoryImage(
+                                                          base64Decode(
+                                                              data.profilePicture ??
+                                                                  '')),
+                                                    ),
+                                          trailing: Wrap(
+                                            children: [
+                                              selected
+                                                  ? const Icon(Icons.check_box,
+                                                      color: kneonShade)
+                                                  : const Icon(Icons
+                                                      .check_box_outline_blank),
+                                            ],
+                                          ));
+                                    },
+                                  ),
                   ),
                 ),
                 Obx(() {
