@@ -17,7 +17,7 @@ EditTaskModel _$EditTaskModelFromJson(Map<String, dynamic> json) =>
           .toList(),
       deadLine: json['dead_line'] as String?,
       nextActionDate: (json['next_action_date'] as List<dynamic>?)
-          ?.map((e) => NextActionDate.fromJsonAdd(e as Map<String, dynamic>))
+          ?.map((e) => NextActionDate.fromJson(e as Map<String, dynamic>))
           .toList(),
       status: json['status'] as String?,
       removedUsers: (json['removed_users'] as List<dynamic>?)
@@ -26,7 +26,7 @@ EditTaskModel _$EditTaskModelFromJson(Map<String, dynamic> json) =>
       updatedMessage: json['updated_message'] as String?,
       addedNextActionDate: json['added_next_action_dates'] == null
           ? null
-          : NextActionDate.fromJsonAdd(
+          : NextActionDate.fromJson(
               json['added_next_action_dates'] as Map<String, dynamic>),
     );
 

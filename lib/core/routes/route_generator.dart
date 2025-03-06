@@ -25,6 +25,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/home/h
 import 'package:bizkit/module/attendence/application/presentation/screens/navbar/navbar.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/notification_screen/notification_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/onboarding/onboarding_screen.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_and_connection_tab.dart/add_connection/add_connection_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_and_connection_tab.dart/pending_connections/pending_connections_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/card_create_update.dart';
@@ -477,7 +478,7 @@ class GoRouterConfig {
       name: Routes.connectionDetailFilling,
       path: Routes.connectionDetailFilling,
       pageBuilder: (context, state) {
-        final map=state.extra as Map<String,dynamic>;
+        final map = state.extra as Map<String, dynamic>;
         return FadeTransitionPage(
           key: state.pageKey,
           child: BizCardConnectionDetailUpdateScreen(
@@ -1174,9 +1175,12 @@ class GoRouterConfig {
       name: Routes.attendenceMsLeaveRequestDetailedView,
       path: Routes.attendenceMsLeaveRequestDetailedView,
       pageBuilder: (context, state) {
+        final extra = state.extra as Request;
         return FadeTransitionPage(
           key: state.pageKey,
-          child: const AttendenceMsLeaveRequestDetailedViewScreen(),
+          child: AttendenceMsLeaveRequestDetailedViewScreen(
+            leaveRequests: extra,
+          ),
         );
       },
     ),

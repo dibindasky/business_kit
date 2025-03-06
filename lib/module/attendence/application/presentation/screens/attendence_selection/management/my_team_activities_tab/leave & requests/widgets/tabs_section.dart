@@ -30,11 +30,12 @@ class AttedenceMsLeavesAndRequestsTabsSection extends StatelessWidget {
           indicatorSize: TabBarIndicatorSize.tab,
           controller: tabController,
           indicator: BoxDecoration(
-            gradient: neonNewLinearGradient,
+            // gradient: neonNewLinearGradient,
+            color: kneon,
             borderRadius: kBorderRadius20,
           ),
-          labelStyle: Theme.of(context).textTheme.bodySmall,
-          unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
+          unselectedLabelColor: kGreyNormal,
+          labelStyle: Theme.of(context).textTheme.displaySmall,
           labelColor: kwhite,
           onTap: (index) {
             if (index == 1) {

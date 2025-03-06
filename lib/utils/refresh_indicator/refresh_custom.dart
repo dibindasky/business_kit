@@ -14,6 +14,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
     this.errorMessage = 'something went wrong pull to refresh',
     this.image,
     this.showTryAgain = true,
+    this.refreshOrTryAgain = false,
     this.physics = const AlwaysScrollableScrollPhysics(),
   });
 
@@ -23,6 +24,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
   final bool shrinkWrap;
   final bool showTryAgain;
   final String? image;
+  final bool? refreshOrTryAgain;
 
   final ScrollPhysics physics;
   @override
@@ -57,7 +59,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
                 color: LinearGradient(
                     colors:
                         Get.isDarkMode ? [kblack, kblack] : [kblack, kblack]),
-                text: 'Try Again',
+                text: refreshOrTryAgain == true ? 'Refresh' : 'Try Again',
                 onTap: onRefresh,
               ),
             ),

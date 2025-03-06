@@ -2,6 +2,7 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:iconsax/iconsax.dart';
 
 class AttendenceMsLeaveRequestsSearchBar extends StatelessWidget {
   const AttendenceMsLeaveRequestsSearchBar({super.key});
@@ -21,9 +22,22 @@ class AttendenceMsLeaveRequestsSearchBar extends StatelessWidget {
             border: InputBorder.none,
             fillColor: knill,
             hintText: 'Search Employee',
-            hintStyle: Theme.of(context).textTheme.displaySmall,
+            enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: kGreyNormal.withOpacity(
+                    0.8,
+                  ),
+                ),
+                borderRadius: kBorderRadius10),
+            focusedBorder: OutlineInputBorder(
+                borderSide: const BorderSide(color: kneon),
+                borderRadius: kBorderRadius10),
+            hintStyle: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(color: kGreyNormal.withOpacity(0.9)),
             suffixIcon: const Icon(
-              Icons.search,
+              Iconsax.search_status,
             )),
       ),
     );

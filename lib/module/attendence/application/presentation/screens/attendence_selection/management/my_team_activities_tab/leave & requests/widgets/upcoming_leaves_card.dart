@@ -1,4 +1,6 @@
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_approve_or_reject/leave_approve_or_reject.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
@@ -7,7 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../../../../../../../core/routes/routes.dart';
 import '../../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../../utils/constants/constant.dart';
 import '../../../../../../../controller/leave/leave_controller.dart';
@@ -21,10 +22,16 @@ class UpcomingLeavesCard extends StatelessWidget {
   final String leaveBalance;
   final String lastLeave;
   final String requestId;
+  final bool ifPastOrUpcoming;
+  final Request? pastRequests;
+  final Request? upcomingRequests;
 
   const UpcomingLeavesCard({
     super.key,
     required this.imageUrl,
+    this.pastRequests,
+    this.upcomingRequests,
+    this.ifPastOrUpcoming = false,
     required this.employeeName,
     required this.date,
     required this.reason,
@@ -40,8 +47,9 @@ class UpcomingLeavesCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        // GoRouter.of(context)
-        //     .pushNamed(Routes.attendenceMsLeaveRequestDetailedView);
+        GoRouter.of(context).pushNamed(
+            Routes.attendenceMsLeaveRequestDetailedView,
+            extra: ifPastOrUpcoming ? pastRequests : upcomingRequests);
       },
       child: Card(
         elevation: 0,
@@ -232,9 +240,8 @@ class UpcomingLeavesCard extends StatelessWidget {
                                   )
                                 : Text(
                                     'Approve',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
                                   ),
                           ),
                         ),

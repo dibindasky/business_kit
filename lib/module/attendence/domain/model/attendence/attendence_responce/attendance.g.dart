@@ -26,6 +26,23 @@ Attendance _$AttendanceFromJson(Map<String, dynamic> json) => Attendance(
       breaks: (json['breaks'] as List<dynamic>?)
           ?.map((e) => Break.fromJson(e as Map<String, dynamic>))
           .toList(),
+      earlyLogoutAcceptedBy: json['early_logout_accepted_by'] == null
+          ? null
+          : MarkedBy.fromJson(
+              json['early_logout_accepted_by'] as Map<String, dynamic>),
+      earlyLogoutRejectedBy: json['early_logout_rejected_by'] == null
+          ? null
+          : MarkedBy.fromJson(
+              json['early_logout_rejected_by'] as Map<String, dynamic>),
+      earlyLogoutRequestId: json['early_logout_request_id'] as String?,
+      lateLoginAcceptedBy: json['late_login_accepted_by'] == null
+          ? null
+          : MarkedBy.fromJson(
+              json['late_login_accepted_by'] as Map<String, dynamic>),
+      lateLoginRejectedBy: json['late_login_rejected_by'] == null
+          ? null
+          : MarkedBy.fromJson(
+              json['late_login_rejected_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AttendanceToJson(Attendance instance) =>
@@ -33,8 +50,8 @@ Map<String, dynamic> _$AttendanceToJson(Attendance instance) =>
       '_id': instance.id,
       'user_id': instance.userId,
       'employee_id': instance.employeeId,
-      'clock_in_out_logs': instance.attendaceRecord,
       'date': instance.date,
+      'clock_in_out_logs': instance.attendaceRecord,
       'expected_login_time': instance.expectedLoginTime,
       'expected_logout_time': instance.expectedLogoutTime,
       'expected_login_location': instance.expectedLoginLocation,
@@ -42,5 +59,10 @@ Map<String, dynamic> _$AttendanceToJson(Attendance instance) =>
       'is_present': instance.isPresent,
       'branch_id': instance.branchId,
       'late_login_request_id': instance.lateLoginRequestId,
+      'early_logout_request_id': instance.earlyLogoutRequestId,
       'breaks': instance.breaks,
+      'late_login_accepted_by': instance.lateLoginAcceptedBy,
+      'late_login_rejected_by': instance.lateLoginRejectedBy,
+      'early_logout_accepted_by': instance.earlyLogoutAcceptedBy,
+      'early_logout_rejected_by': instance.earlyLogoutRejectedBy,
     };
