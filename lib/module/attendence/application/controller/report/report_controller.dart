@@ -141,32 +141,39 @@ class ReportController extends GetxController {
   Rx<Department> selectedDepartment = Department().obs;
   final reportDocuments = <Document>[].obs;
 
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  final RxBool departmentErrorCheckk=false.obs;
+
   ///function created for create report
   Future<void> createReport(BuildContext context) async {
-    createReportLoading.value = true;
-    reportDocuments.value = [];
-    for (int i = 0; i < selectedFiles.length; i++) {
-      reportDocuments.add(Document(
-          document:
-              base64Encode(File(selectedFiles[i].path ?? '').readAsBytesSync()),
-          documentType: selectedFiles[i].path));
+    departmentErrorCheckk.value=selectedDepartment!=null;
+    if (formKey.currentState!.validate()&&departmentErrorCheckk.value==false) {
+      createReportLoading.value = true;
+      reportDocuments.value = [];
+      for (int i = 0; i < selectedFiles.length; i++) {
+        reportDocuments.add(Document(
+            document: base64Encode(
+                File(selectedFiles[i].path ?? '').readAsBytesSync()),
+            documentType: selectedFiles[i].path));
+      }
+
+      CreateReport report = CreateReport(
+        departmentId: selectedDepartment.value.id,
+        reportAbout: reportAboutController.text,
+        reportOrSolution: reportSolutionController.text,
+        documents: reportDocuments,
+      );
+
+      final result = await reportService.createReport(createReport: report);
+      result.fold((failed) {
+        showCustomToast(message: 'failed to create report');
+      }, (success) {
+        GoRouter.of(context).pop();
+        showCustomToast(message: 'Report Created Successfully');
+      });
+      createReportLoading.value = false;
     }
-
-    CreateReport report = CreateReport(
-      departmentId: selectedDepartment.value.id,
-      reportAbout: reportAboutController.text,
-      reportOrSolution: reportSolutionController.text,
-      documents: reportDocuments,
-    );
-
-    final result = await reportService.createReport(createReport: report);
-    result.fold((failed) {
-      showCustomToast(message: 'failed to create report');
-    }, (success) {
-      GoRouter.of(context).pop();
-      showCustomToast(message: 'Report Created Successfully');
-    });
-    createReportLoading.value = false;
   }
 
   Rx<DepartmentReportModel> departmentReport = DepartmentReportModel().obs;
@@ -181,7 +188,7 @@ class ReportController extends GetxController {
       showCustomToast(message: 'failed to fetch department');
     }, (success) {
       departmentReport.value = success;
-      print("department fetched data   ${departmentReport.value.toJson()}");
+      // print("department fetched data   ${departmentReport.value.toJson()}");
     });
     departmentReportLoading.value = false;
   }
@@ -244,4 +251,6 @@ class ReportController extends GetxController {
     });
     reportResolveLoading.value = false;
   }
+
+  
 }

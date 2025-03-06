@@ -60,7 +60,7 @@ class LeaveStatusList extends StatelessWidget {
               onRefresh: () {
                 leaveController.getLeaveStatus();
               },
-              errorMessage: "No Leave Status found.",
+              errorMessage: "No Leave Status Found.",
               image: emptyNodata2,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),

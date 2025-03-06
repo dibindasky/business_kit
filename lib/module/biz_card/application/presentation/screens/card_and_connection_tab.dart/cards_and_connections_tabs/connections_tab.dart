@@ -81,7 +81,7 @@ class ConnectionsTab extends StatelessWidget {
                               
                               final currentConnection =
                                   connectionsController.myConnections[index];
-                                  print(currentConnection.cards?.length.toString()); 
+                                  // print(currentConnection.cards?.length.toString()); 
                               if ((currentConnection.cards?.length ?? 0) > 1) {
                                 // Show dialog for multiple cards
                                 showModalBottomSheet(

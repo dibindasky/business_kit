@@ -21,6 +21,7 @@ class UpcomingLeavesCard extends StatelessWidget {
   final String appliedDays;
   final String leaveBalance;
   final String lastLeave;
+  final String leaveStatus;
   final String requestId;
   final bool ifPastOrUpcoming;
   final Request? pastRequests;
@@ -34,6 +35,7 @@ class UpcomingLeavesCard extends StatelessWidget {
     this.ifPastOrUpcoming = false,
     required this.employeeName,
     required this.date,
+    required this.leaveStatus,
     required this.reason,
     required this.appliedDays,
     required this.leaveBalance,
@@ -55,7 +57,7 @@ class UpcomingLeavesCard extends StatelessWidget {
         elevation: 0,
         child: Container(
           width: 320.w,
-          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.h),
+          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
           decoration: BoxDecoration(
             borderRadius: kBorderRadius15,
           ),
@@ -118,6 +120,53 @@ class UpcomingLeavesCard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 8.w),
+                  // Column(
+                  //   crossAxisAlignment: CrossAxisAlignment.end,
+                  //   children: [
+                  //     Text(
+                  //       'Applied Days',
+                  //       style: Theme.of(context)
+                  //           .textTheme
+                  //           .displaySmall
+                  //           ?.copyWith(fontSize: 11),
+                  //     ),
+                  //     SizedBox(height: 6.h),
+                  //     Text(
+                  //       appliedDays,
+                  //       style: Theme.of(context)
+                  //           .textTheme
+                  //           .displayMedium
+                  //           ?.copyWith(fontSize: 12),
+                  //     ),
+                  //   ],
+                  // ),
+                ],
+              ),
+              Divider(color: kgrey.withOpacity(0.2), height: 10.h),
+              SizedBox(height: 6.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Leave Type',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 11),
+                      ),
+                      SizedBox(height: 6.h),
+                      Text(
+                        '${!ifPastOrUpcoming ? upcomingRequests?.leaveCategory?.capitalizeFirst : upcomingRequests?.leaveCategory?.capitalizeFirst}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displayMedium
+                            ?.copyWith(fontSize: 12),
+                      ),
+                    ],
+                  ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
@@ -140,8 +189,7 @@ class UpcomingLeavesCard extends StatelessWidget {
                   ),
                 ],
               ),
-              Divider(color: kgrey.withOpacity(0.2), height: 10.h),
-              SizedBox(height: 6.h),
+              SizedBox(height: 10.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -165,38 +213,40 @@ class UpcomingLeavesCard extends StatelessWidget {
                         );
                       },
                       child: Obx(
-                        () => Container(
-                          height: 33.h,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: leaveController.leaveDeclineLoading
-                                      .contains(requestId)
-                                  ? Theme.of(context).colorScheme.onTertiary
-                                  : Theme.of(context).colorScheme.primary,
+                        () {
+                          return Container(
+                            height: 33.h,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: leaveController.leaveDeclineLoading
+                                        .contains(requestId)
+                                    ? Theme.of(context).colorScheme.onTertiary
+                                    : Theme.of(context).colorScheme.primary,
+                              ),
+                              borderRadius: kBorderRadius5,
                             ),
-                            borderRadius: kBorderRadius5,
-                          ),
-                          child: Center(
-                            child: leaveController.leaveDeclineLoading
-                                    .contains(requestId)
-                                ? SizedBox(
-                                    width: 90.w,
-                                    height: 30.h,
-                                    child: const LoadingAnimation(),
-                                  )
-                                : Text(
-                                    'Decline',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall
-                                        ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                        ),
-                                  ),
-                          ),
-                        ),
+                            child: Center(
+                              child: leaveController.leaveDeclineLoading
+                                      .contains(requestId)
+                                  ? SizedBox(
+                                      width: 90.w,
+                                      height: 30.h,
+                                      child: const LoadingAnimation(),
+                                    )
+                                  : Text(
+                                      'Decline',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary,
+                                          ),
+                                    ),
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ),

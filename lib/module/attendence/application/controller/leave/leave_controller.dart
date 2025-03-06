@@ -184,6 +184,7 @@ class LeaveController extends GetxController {
         leaveRequestId.value = success.requestId ?? '';
         GoRouter.of(context).pop();
         showLeaveSuccessDialog(context: context);
+        getUpcomingLeaveRequests();
       },
     );
   }
@@ -254,7 +255,7 @@ class LeaveController extends GetxController {
 
   Future<void> getUpcomingLeaveRequests() async {
     isFetchingUpcomingLeaves.value = true;
-    isFetchingPastLeavesError.value = false;
+    isFetchingUpcomingLeavesError.value = false;
     upcomingLeavePage = 1;
 
     if (managementSide.value) {
@@ -265,7 +266,6 @@ class LeaveController extends GetxController {
 
     // **Determine Date Range**
     upcomingDateRange();
-
     if (!managementSide.value) {
       leavesFilterModel = LeavesFilterModel(
         fromDate: filterFromDate.value,
@@ -291,7 +291,7 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) {
         isFetchingUpcomingLeaves.value = false;
-        isFetchingPastLeavesError.value = true;
+        isFetchingUpcomingLeavesError.value = true;
       },
       (success) {
         isFetchingUpcomingLeaves.value = false;
