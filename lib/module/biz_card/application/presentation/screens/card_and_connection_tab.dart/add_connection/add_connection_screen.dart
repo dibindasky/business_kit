@@ -37,6 +37,8 @@ class AddConnectionScreen extends StatelessWidget {
                     child: GestureDetector(
                       onTap: () {
                         GoRouter.of(context).pop(context);
+                        connectionController.searchBizkitUsersController
+                            .clear();
                       },
                       child: CircleAvatar(
                         backgroundColor:
@@ -90,7 +92,31 @@ class AddConnectionScreen extends StatelessWidget {
                             connectionController.searchBizkitUsersController,
                         onChanaged: (value) {
                           connectionController.searchBizkitUsers();
+                          connectionController.connectionSearchShowClose.value =
+                              connectionController
+                                  .searchBizkitUsersController.text.isNotEmpty;
                         },
+                        suffixIcon: Obx(
+                          () => connectionController
+                                  .connectionSearchShowClose.value
+                              ? IconButton(
+                                  onPressed: () {
+                                    connectionController
+                                        .searchBizkitUsersController
+                                        .clear();
+                                    connectionController.searchBizkitUsers();
+                                    connectionController
+                                            .connectionSearchShowClose.value =
+                                        connectionController
+                                            .searchBizkitUsersController
+                                            .text
+                                            .isNotEmpty;
+                                    FocusScope.of(context).unfocus();
+                                  },
+                                  icon: const Icon(Icons.close),
+                                )
+                              : kempty,
+                        ),
                         labelText: 'Search',
                         prefixIcon: const Icon(Icons.search),
                       ),

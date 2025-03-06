@@ -264,15 +264,15 @@ class _PersonalInfoSwichsState extends State<PersonalInfoSwitchs> {
               style: Theme.of(context).textTheme.displaySmall,
             ),
             Switch(
-              inactiveTrackColor: kblack,
-              inactiveThumbColor: value == null ? kblack : kwhite,
-              trackOutlineColor: WidgetStatePropertyAll(value == null
-                  ? kgrey
-                  : value
-                      ? kneon
-                      : kwhite),
-              activeTrackColor: color == kneon ? kwhite : kneon,
-              activeColor: color == kneon ? kneon : kwhite,
+              // inactiveTrackColor: kblack,
+              // inactiveThumbColor: value == null ? kblack : kwhite,
+              // trackOutlineColor: WidgetStatePropertyAll(value == null
+              //     ? kgrey
+              //     : value
+              //         ? kneon
+              //         : kwhite),
+              // activeTrackColor: color == kneon ? kwhite : kneon,
+              // activeColor: color == kneon ? kneon : kwhite,
               value: value ?? false,
               onChanged: (data) {
                 if (value != null) {

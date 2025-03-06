@@ -48,8 +48,7 @@ class ContactConnectionsTab extends StatelessWidget {
                 strokeWidth: 3,
               ),
             );
-          } else if (
-              contactController.contactList.isEmpty) {
+          } else if (contactController.contactList.isEmpty) {
             return GestureDetector(
               onTap: () {
                 contactController.getConnections(true);
@@ -57,6 +56,11 @@ class ContactConnectionsTab extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  Image.asset(
+                    contactsTryAgain,
+                    height: 320,
+                  ),
+                  adjustHieght(5),
                   const Center(
                     child: Icon(Icons.refresh_sharp),
                   ),
@@ -65,7 +69,8 @@ class ContactConnectionsTab extends StatelessWidget {
                     'Tap to fech your contacts.',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.displaySmall,
-                  )
+                  ),
+                  adjustHieght(50),
                 ],
               ),
             );

@@ -55,8 +55,10 @@ class NotoficationBuilder extends StatelessWidget {
                 adjustHieght(10.h),
                 notificationController.taskNotification.isEmpty
                     ? Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SizedBox(child: Image.asset(emptyNodata2)),
+                          adjustHieght(40.h),
+                          SizedBox(child: Image.asset(emptyNotifications)),
                           Text(
                             'No notifications available\n at the moment',
                             style: Theme.of(context).textTheme.titleSmall,

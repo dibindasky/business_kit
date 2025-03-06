@@ -6,6 +6,7 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:bizkit/utils/text_field/auto_fill_text_field.dart';
 import 'package:flutter/material.dart';
@@ -60,105 +61,102 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                   ),
                 ),
                 kWidth10,
-                Text('Make A Bizkit Card',
+                Text('Make A BizCard',
                     style: Theme.of(context).textTheme.displayMedium)
               ],
             ),
             Expanded(
               child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
-                      kHeight20,
-                      Container(
-                        margin: EdgeInsets.symmetric(
-                            horizontal: 20.h, vertical: 10.h),
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 20.h, vertical: 10.h),
-                        height: 150.h,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: kBorderRadius10,
-                          image: const DecorationImage(
-                              image: AssetImage(bizcardBgImage),
-                              fit: BoxFit.cover),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                const CircleAvatar(
-                                  backgroundColor: knill,
-                                  backgroundImage:
-                                      AssetImage(iconPersonOutline),
-                                ),
-                                kWidth20,
-                                Obx(() => Expanded(
-                                      child: Text(
-                                        !cardController
-                                                    .updateCArdPreviewCardCreationNameLoading
-                                                    .value &&
-                                                cardController
-                                                        .nameController.text ==
-                                                    ''
-                                            ? 'Name'
-                                            : cardController
-                                                .nameController.text,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium,
-                                      ),
-                                    ))
-                              ],
-                            ),
-                            kHeight15,
-                            Obx(() => Text(
-                                  !cardController
-                                              .updateCArdPreviewCardCreationEmailLoading
-                                              .value &&
-                                          cardController.emailController.text ==
-                                              ''
-                                      ? 'email@gmail.com'
-                                      : cardController.emailController.text,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                )),
-                            kHeight5,
-                            Obx(() => Text(
-                                  !cardController
-                                              .updateCArdPreviewCardCreationPhoneLoading
-                                              .value &&
-                                          cardController.phoneController.text ==
-                                              ''
-                                      ? '0000 000 000'
-                                      : cardController.phoneController.text,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                )),
-                            kHeight10,
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: Obx(() => Text(
-                                    !cardController
-                                                .updateCArdPreviewCardCreationDesignationLoading
-                                                .value &&
-                                            cardController.designationController
-                                                    .text ==
-                                                ''
-                                        ? 'Manager'
-                                        : cardController
-                                            .designationController.text,
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall,
-                                  )),
-                            ),
-                          ],
-                        ),
+                child: Column(
+                  children: [
+                    kHeight20,
+                    Container(
+                      margin: EdgeInsets.symmetric(
+                          horizontal: 20.h, vertical: 10.h),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 20.h, vertical: 10.h),
+                      height: 150.h,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: kBorderRadius10,
+                        image: const DecorationImage(
+                            image: AssetImage(bizcardBgImage),
+                            fit: BoxFit.cover),
                       ),
-                      // user data form
-                      Form(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              const CircleAvatar(
+                                backgroundColor: knill,
+                                backgroundImage: AssetImage(iconPersonOutline),
+                              ),
+                              kWidth20,
+                              Obx(() => Expanded(
+                                    child: Text(
+                                      !cardController
+                                                  .updateCArdPreviewCardCreationNameLoading
+                                                  .value &&
+                                              cardController
+                                                      .nameController.text ==
+                                                  ''
+                                          ? 'Name'
+                                          : cardController.nameController.text,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium,
+                                    ),
+                                  ))
+                            ],
+                          ),
+                          kHeight15,
+                          Obx(() => Text(
+                                !cardController
+                                            .updateCArdPreviewCardCreationEmailLoading
+                                            .value &&
+                                        cardController.emailController.text ==
+                                            ''
+                                    ? 'email@gmail.com'
+                                    : cardController.emailController.text,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              )),
+                          kHeight5,
+                          Obx(() => Text(
+                                !cardController
+                                            .updateCArdPreviewCardCreationPhoneLoading
+                                            .value &&
+                                        cardController.phoneController.text ==
+                                            ''
+                                    ? '0000 000 000'
+                                    : cardController.phoneController.text,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              )),
+                          kHeight10,
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Obx(() => Text(
+                                  !cardController
+                                              .updateCArdPreviewCardCreationDesignationLoading
+                                              .value &&
+                                          cardController
+                                                  .designationController.text ==
+                                              ''
+                                      ? 'Manager'
+                                      : cardController
+                                          .designationController.text,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                )),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // user data form
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Form(
                         key: personalDataFirstFormKey,
                         child: Column(
                           children: [
@@ -254,37 +252,39 @@ class _BizCardCreateDetailScreenState extends State<BizCardCreateDetailScreen> {
                           ],
                         ),
                       ),
-                      Obx(
-                        () {
-                          if (cardController.isLoading.value) {
-                            return const LoadingAnimation();
-                          }
-                          return SkipOrContinueButtons(
-                            continueText: 'Create Card',
-                            onTap: () {
-                              if (cardController.emailController.text.isEmpty ||
-                                  cardController.businessCategeryController.text
-                                      .isEmpty ||
-                                  cardController
-                                      .companyNameController.text.isEmpty ||
-                                  cardController
-                                      .designationController.text.isEmpty ||
-                                  cardController.nameController.text.isEmpty ||
-                                  cardController.phoneController.text.isEmpty) {
-                                showSnackbar(context,
-                                    message: 'Please Fill the Required Feilds');
-                              }
-                              if (personalDataFirstFormKey.currentState!
-                                  .validate()) {
-                                cardController.createCard(context);
-                              }
-                            },
-                          );
-                        },
-                      ),
-                      kHeight20,
-                    ],
-                  ),
+                    ),
+                    Obx(
+                      () {
+                        if (cardController.isLoading.value) {
+                          return const LoadingAnimation();
+                        }
+                        return SkipOrContinueButtons(
+                          continueText: 'Create Card',
+                          onTap: () {
+                            if (cardController.emailController.text.isEmpty ||
+                                cardController
+                                    .businessCategeryController.text.isEmpty ||
+                                cardController
+                                    .companyNameController.text.isEmpty ||
+                                cardController
+                                    .designationController.text.isEmpty ||
+                                cardController.nameController.text.isEmpty ||
+                                cardController.phoneController.text.isEmpty) {
+                              showCustomToast(
+                                  message:
+                                      "Please fill in all the required fields before proceeding.",
+                                  backgroundColor: kred);
+                            }
+                            if (personalDataFirstFormKey.currentState!
+                                .validate()) {
+                              cardController.createCard(context);
+                            }
+                          },
+                        );
+                      },
+                    ),
+                    kHeight20,
+                  ],
                 ),
               ),
             ),

@@ -9,6 +9,7 @@ import '../constants/constant.dart';
 class CustomTextFormField extends StatefulWidget {
   final String labelText;
   final String? hintText;
+  final TextStyle? hintStyle;
   final TextEditingController? controller;
   final TextInputType? inputType;
   final bool obscureText;
@@ -38,6 +39,7 @@ class CustomTextFormField extends StatefulWidget {
   const CustomTextFormField(
       {Key? key,
       this.padding,
+      this.hintStyle,
       this.autoValidateMode,
       this.inputFormatters,
       this.enabled = true,
@@ -150,6 +152,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           // labelStyle: custumText(
           //   colr: widget.clr ?? klightgrey,
           // ),
+          hintStyle: widget.hintStyle,
           disabledBorder: OutlineInputBorder(
             borderRadius: kBorderRadius10,
             borderSide: BorderSide(color: kGreyNormal.withOpacity(0.4)),

@@ -47,14 +47,16 @@ class CustomCard extends StatelessWidget {
       child: Row(
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 20),
+            padding: const EdgeInsets.only(left: 10),
             child: Container(
               width: 60.w,
               height: 60.w,
-              decoration:  BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 image: DecorationImage(
-                  image: AssetImage(iconAccountBottomBar),
+                  image: AssetImage(
+                    iconAccountBottomBar,
+                  ),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -73,21 +75,21 @@ class CustomCard extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   adjustHieght(10.h),
                   Text(
-                    name ?? 'name',
+                    name ?? '',
                     style: Theme.of(context).textTheme.bodyMedium,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),
                   adjustHieght(5.h),
                   Text(
-                    designation ?? 'designation',
+                    designation ?? '',
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall
@@ -97,7 +99,7 @@ class CustomCard extends StatelessWidget {
                   ),
                   adjustHieght(4.h),
                   Text(
-                    companyName ?? 'Company',
+                    companyName ?? '',
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall
@@ -113,10 +115,11 @@ class CustomCard extends StatelessWidget {
           IconButton(
             onPressed: ontap,
             icon: const Icon(
-              Icons.more_vert,
+              Icons.restore,
               color: kwhite,
             ),
           ),
+          adjustWidth(20.w),
         ],
       ),
     );

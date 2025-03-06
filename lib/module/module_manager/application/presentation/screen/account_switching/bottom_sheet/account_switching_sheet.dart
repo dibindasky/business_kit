@@ -79,8 +79,16 @@ class AccountSwitcherBottomSheet extends StatelessWidget {
                           controller.switchAccountLogin(context,
                               userId: data.uid ?? '');
                         },
-                        leading: const CircleAvatar(
-                          backgroundImage: AssetImage(userProfileDummy),
+                        leading: CircleAvatar(
+                          backgroundColor: kneon.withOpacity(0.2),
+                          child: Text(
+                            data.name?.substring(0, 2).toUpperCase() ?? '',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayMedium
+                                ?.copyWith(fontSize: 14),
+                          ),
+                          // backgroundImage: AssetImage(userProfileDummy),
                         ),
                         title: Text(
                           data.name ?? '',

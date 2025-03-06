@@ -1,8 +1,9 @@
 import 'package:bizkit/core/themes/bottom_sheet_themes.dart';
 import 'package:bizkit/core/themes/text_field_theme.dart';
 import 'package:bizkit/utils/constants/colors.dart';
-import 'package:bottom_bar_matu/components/colors.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppThemes {
   // Light Theme Configuration
@@ -19,6 +20,47 @@ class AppThemes {
           onTertiary: kwhite,
           error: kred),
       cardColor: kwhite,
+      // timePickerTheme: TimePickerThemeData(
+      //   helpTextStyle: const TextStyle(color: kblack),
+      //   confirmButtonStyle: ButtonStyle(
+      //     fixedSize: WidgetStateProperty.all(Size(100.w, 40.h)),
+      //     backgroundColor: WidgetStateProperty.all(kneon),
+      //     foregroundColor: WidgetStateProperty.all(kwhite),
+      //     textStyle: WidgetStateProperty.all(
+      //       const TextStyle(fontSize: 13),
+      //     ),
+      //   ),
+      //   cancelButtonStyle: ButtonStyle(
+      //     fixedSize: WidgetStateProperty.all(Size(100.w, 40.h)),
+      //     textStyle: WidgetStateProperty.all(
+      //       const TextStyle(fontSize: 13),
+      //     ),
+      //     side: WidgetStateProperty.all(
+      //       const BorderSide(color: kneon),
+      //     ),
+      //   ),
+      //   dayPeriodColor: kneon,
+      //   backgroundColor: koffWhite,
+      //   dialTextColor: kneon,
+      //   hourMinuteColor: kneon.withOpacity(0.1),
+      //   elevation: 0,
+      //   dayPeriodBorderSide: const BorderSide(color: kneon),
+      //   timeSelectorSeparatorColor:
+      //       WidgetStatePropertyAll(kGreyNormal.withOpacity(0.3)),
+      //   shape: RoundedRectangleBorder(borderRadius: kBorderRadius25),
+      //   hourMinuteTextColor: kneon.withOpacity(0.8),
+      //   hourMinuteShape: RoundedRectangleBorder(
+      //     borderRadius: kBorderRadius20,
+      //     side: const BorderSide(color: kneon),
+      //   ),
+      //   dialBackgroundColor: knill,
+      //   dialHandColor: kneon.withOpacity(0.5),
+      //   entryModeIconColor: kneon,
+      //   dayPeriodShape: RoundedRectangleBorder(
+      //     side: const BorderSide(width: 1, color: kgrey),
+      //     borderRadius: kBorderRadius10,
+      //   ),
+      // ),
       textTheme: const TextTheme(
           headlineLarge: TextStyle(
               color: kblack, fontSize: 32, fontWeight: FontWeight.bold),

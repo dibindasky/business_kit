@@ -149,6 +149,7 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                     borderRadius: kBorderRadius10,
                     backgroundColor: kneon,
                     text: 'View card',
+                    textColor: kwhite,
                     onTap: () {
                       // GoRouter.of(context).pop(context);
                       GoRouter.of(context)
@@ -173,6 +174,7 @@ class BizcardReminderDetailScreen extends StatelessWidget {
                     borderRadius: kBorderRadius10,
                     border: Border.all(color: kneon),
                     text: 'Postpone',
+                    textColor: kneon,
                     onTap: () {
                       GoRouter.of(context).pushNamed(Routes.reminderCreation,
                           extra: {
@@ -241,7 +243,10 @@ class BizcardReminderDetailScreen extends StatelessWidget {
           child: Center(
             child: Text(
               text,
-              style: Theme.of(context).textTheme.displaySmall,
+              style: Theme.of(context)
+                  .textTheme
+                  .displaySmall
+                  ?.copyWith(color: textColor ?? kblack),
             ),
           ),
         ),

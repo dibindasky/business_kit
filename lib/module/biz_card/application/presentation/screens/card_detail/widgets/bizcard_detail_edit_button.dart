@@ -1,3 +1,4 @@
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +73,12 @@ class BizcardDetailEditButton extends StatelessWidget {
                         completionLevel == 100
                             ? 'Manage Card'
                             : '$completionLevel% Completed',
-                        style: Theme.of(context).textTheme.displaySmall,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(
+                                color:
+                                    completionLevel == 100 ? kwhite : kblack),
                       ),
                     ),
                   ),

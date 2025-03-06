@@ -18,10 +18,10 @@ class CardAndConnectionsTabBar extends StatelessWidget {
       overlayColor: WidgetStateColor.transparent,
       isScrollable: true,
       tabAlignment: TabAlignment.start,
-      dividerColor: Colors.grey,
+      dividerColor: kGrayLight,
       controller: tabController,
       indicatorColor: Theme.of(context).colorScheme.primary,
-      labelColor: Theme.of(context).colorScheme.onPrimary,
+      labelColor: Theme.of(context).colorScheme.primary,
       tabs: [
         Tab(
           child: Text(

@@ -1,3 +1,4 @@
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 
@@ -20,7 +21,7 @@ class CardBankingPersonalTiles extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
             border: Border.all(
-              color: Theme.of(context).colorScheme.secondary,
+              color: kGreyNormal.withOpacity(0.4),
             ),
             borderRadius: kBorderRadius20),
         child: Row(

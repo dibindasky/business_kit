@@ -105,19 +105,18 @@ class _DeletedCardScreenState extends State<DeletedCardScreen>
                     color: kneon,
                     borderRadius: kBorderRadius20,
                   ),
-                  labelStyle: textThinStyle1.copyWith(color: kwhite),
+                  unselectedLabelColor: kGreyNormal,
+                  labelStyle: Theme.of(context).textTheme.displaySmall,
                   labelColor: kwhite,
-                  tabs: [
+                  tabs: const [
                     Tab(
                       child: Text(
                         'My Cards',
-                        style: Theme.of(context).textTheme.displaySmall,
                       ),
                     ),
                     Tab(
                       child: Text(
                         'Receiver Cards',
-                        style: Theme.of(context).textTheme.displaySmall,
                       ),
                     ),
                   ],

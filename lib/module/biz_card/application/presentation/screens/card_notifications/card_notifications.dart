@@ -65,7 +65,13 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
                       notificationController.bizcardNotifications.isEmpty
                           ? Column(
                               children: [
-                                SizedBox(child: Image.asset(emptyNodata2)),
+                                adjustHieght(40.h),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
+                                  child: SizedBox(
+                                      child: Image.asset(emptyNotifications)),
+                                ),
                                 Text(
                                   'No notifications available\n at the moment',
                                   style: Theme.of(context).textTheme.titleSmall,
@@ -78,7 +84,8 @@ class _ScreenCardNotificationState extends State<ScreenCardNotification> {
                               child: Obx(
                                 () {
                                   return ListView.separated(
-                                    physics: NeverScrollableScrollPhysics(),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     controller: scrollController,
                                     shrinkWrap: true,
                                     separatorBuilder: (context, index) {

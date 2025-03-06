@@ -24,7 +24,7 @@ class ScreenModuleSelector extends StatelessWidget {
         color: whiteShadeGradient,
         height: 100.h,
         imageUrl: taskLogo,
-        title: 'Task',
+        title: 'Biz Task',
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.task),
@@ -32,7 +32,7 @@ class ScreenModuleSelector extends StatelessWidget {
         color: blackShadeGradient,
         height: 100.h,
         // imageUrl: image,
-        title: 'Attendance',
+        title: 'Biz Time',
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.attendance),

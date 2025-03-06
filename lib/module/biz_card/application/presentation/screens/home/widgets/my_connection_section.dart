@@ -76,11 +76,14 @@ class MyConnectionSection extends StatelessWidget {
                             padding: const EdgeInsets.only(left: 1),
                             child: GestureDetector(
                               onTap: () {
+                                connectionsController
+                                    .connectionSearchShowClose.value = false;
+                                connectionsController
+                                    .searchBizkitUsersController
+                                    .clear();
                                 connectionsController.searchBizkitUsers();
                                 GoRouter.of(context)
                                     .pushNamed(Routes.addConnection);
-                                connectionsController
-                                    .searchBizkitUsersController.text = '';
                               },
                               child: Column(
                                 children: [
@@ -156,6 +159,11 @@ class MyConnectionSection extends StatelessWidget {
                             padding: const EdgeInsets.only(left: 15),
                             child: GestureDetector(
                               onTap: () {
+                                connectionsController
+                                    .connectionSearchShowClose.value = false;
+                                connectionsController
+                                    .searchBizkitUsersController
+                                    .clear();
                                 connectionsController.searchBizkitUsers();
                                 GoRouter.of(context)
                                     .pushNamed(Routes.addConnection);

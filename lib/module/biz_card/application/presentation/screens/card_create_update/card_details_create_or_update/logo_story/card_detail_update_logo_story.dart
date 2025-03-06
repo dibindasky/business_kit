@@ -98,9 +98,11 @@ class _CardUpdateLogoStoryDetailsState
                 child: Obx(() => Container(
                       decoration: BoxDecoration(
                           border: Border.all(
-                            color: businessController.logoImage.value.image==null&&showLogoError
+                            color: businessController.logoImage.value.image ==
+                                        null &&
+                                    showLogoError
                                 ? kred
-                                : Theme.of(context).colorScheme.secondary,
+                                : kGreyNormal.withOpacity(0.4),
                           ),
                           borderRadius: kBorderRadius15),
                       child: Obx(
@@ -275,14 +277,20 @@ class _CardUpdateLogoStoryDetailsState
               ),
             ),
             adjustHieght(khieght * .01),
-            Visibility(
-                visible: showLogoError,
-                child: Center(
-                    child: Text('Add Logo',
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyLarge
-                            ?.copyWith(color: kDarkRed, fontSize: 10.sp)))),
+            AnimatedOpacity(
+              duration: const Duration(milliseconds: 500),
+              opacity: showLogoError ? 1.0 : 0.0,
+              child: Center(
+                child: Text(
+                  'Please upload a logo',
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: kred,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+
             adjustHieght(khieght * .01),
             Text(
               'Logo story',
@@ -298,6 +306,10 @@ class _CardUpdateLogoStoryDetailsState
                 maxLines: 10,
                 labelText: 'Logo Story',
                 textCapitalization: TextCapitalization.sentences,
+                hintStyle: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(color: kGreyNormal),
                 hintText:
                     "Your logo has been made with so much of thoughts and is designed to inspire. I'm sure that there is a story/ deep meaning behind your logo. This is one of the few places where you can impress the receiver of your card about the foundation of your logo.\n\nEnter Logo Story (Max: 500 characters)",
               ),
