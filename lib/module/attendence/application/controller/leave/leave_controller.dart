@@ -184,6 +184,7 @@ class LeaveController extends GetxController {
         leaveRequestId.value = success.requestId ?? '';
         GoRouter.of(context).pop();
         showLeaveSuccessDialog(context: context);
+        getUpcomingLeaveRequests();
       },
     );
   }
@@ -265,7 +266,6 @@ class LeaveController extends GetxController {
 
     // **Determine Date Range**
     upcomingDateRange();
-
     if (!managementSide.value) {
       leavesFilterModel = LeavesFilterModel(
         fromDate: filterFromDate.value,

@@ -142,12 +142,14 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                             leaveBalance: '15',
                             reason: leaveReq.reason ?? '',
                             pastRequests: null,
+                            leaveStatus: leaveReq.status ?? '',
                             upcomingRequests: leaveReq,
                           ),
                         )
                       : FadeInRight(
                           animate: true,
                           child: UpcomingLeavesCard(
+                            leaveStatus: leaveReq.status ?? '',
                             ifPastOrUpcoming: true,
                             requestId: leaveReq.id ?? '',
                             imageUrl: leaveReq.profilePicture ?? '',

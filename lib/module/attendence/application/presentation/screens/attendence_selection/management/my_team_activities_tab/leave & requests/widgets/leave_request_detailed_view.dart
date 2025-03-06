@@ -1,13 +1,20 @@
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
+import 'package:bizkit/utils/animations/custom_expansion_view_more_less_buttons.dart';
+import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../../../utils/constants/colors.dart';
 import 'appbar.dart';
 
 class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
   final Request? leaveRequests;
+
   const AttendenceMsLeaveRequestDetailedViewScreen({
     super.key,
     this.leaveRequests,
@@ -23,346 +30,253 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AttendenceMsLeavesAppbar(title: 'Leaves Requests'),
+                const AttendenceMsLeavesAppbar(title: 'Leave Request Details'),
                 adjustHieght(20.h),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Leave Type',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
-                          ?.copyWith(fontSize: 14.sp),
-                    ),
-                    adjustHieght(5.h),
-                    Card(
-                      elevation: 0,
-                      child: Container(
-                        width: 320.w,
-                        height: 40.h,
-                        decoration: BoxDecoration(
-                          borderRadius: kBorderRadius5,
-                        ),
+
+                /// Leave Type
+                _buildDetailSection(
+                  context,
+                  title: 'Leave Type',
+                  value: leaveRequests?.leaveCategory ?? 'N/A',
+                ),
+                adjustHieght(10.h),
+
+                if ((leaveRequests?.customDates?.length ?? 0) > 1)
+                  CustomExpansionTileWidget(
+                    borderColor: kGrayLight,
+                    child: Padding(
+                      padding: const EdgeInsets.all(0.0),
+                      child: Card(
+                        elevation: 0,
                         child: Padding(
-                          padding: const EdgeInsets.all(12.0),
-                          child: Text('${leaveRequests?.leaveCategory}',
-                              style: Theme.of(context).textTheme.displaySmall),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 15, horizontal: 5),
+                          child: Row(
+                            children: [
+                              adjustWidth(10.w),
+                              Text(
+                                'Applied Dates',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(),
+                              ),
+                              const Spacer(),
+                              const Icon(Icons.arrow_drop_down_outlined),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ],
-                ),
-                adjustHieght(5.h),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Date',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
-                          ?.copyWith(fontSize: 14.sp),
-                    ),
-                    adjustHieght(5.h),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Card(
-                          elevation: 0,
-                          child: Container(
-                            width: 150.w,
-                            height: 50.h,
-                            decoration: BoxDecoration(
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 12),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    'From :',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                  adjustHieght(4.h),
-                                  Text(
-                                    '14-06-24',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                ],
-                              ),
-                            ),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        child: ExpandableViewMoreViewLessContainer(
+                          collapsedHeight: 80.h,
+                          buttonColor: kblack,
+                          buttonTextStyle:
+                              Theme.of(context).textTheme.displaySmall,
+                          child: Wrap(
+                            spacing: 6.0,
+                            runSpacing: 0.0,
+                            children: leaveRequests?.customDates
+                                    ?.map<Widget>((date) => Chip(
+                                          label: Text(
+                                            date,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(fontSize: 11.sp),
+                                          ),
+                                          side: BorderSide.none,
+                                          backgroundColor:
+                                              kneon.withOpacity(0.2),
+                                          elevation: 2,
+                                        ))
+                                    .toList() ??
+                                [],
                           ),
                         ),
-                        adjustWidth(10.w),
-                        Expanded(
-                          child: Card(
-                            elevation: 0,
-                            child: Container(
-                              width: 150.w,
-                              height: 50.h,
-                              decoration: BoxDecoration(
-                                borderRadius: kBorderRadius5,
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.only(left: 12),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      'To :',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                    ),
-                                    adjustHieght(4.h),
-                                    Text(
-                                      '17-06-24',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    adjustHieght(20.h),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Reason',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(fontSize: 14.sp),
-                        ),
-                        adjustHieght(5.h),
-                        Card(
-                          elevation: 0,
-                          child: Container(
-                            width: 320.w,
-                            height: 90.h,
-                            decoration: BoxDecoration(
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: Text(
-                                'Getting Operated for sinusitis.',
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                      )
+                    ],
+                  ),
+
+                /// Date Section
+                if ((leaveRequests?.customDates?.length ?? 0) == 1 ||
+                    (leaveRequests?.fromDate?.isNotEmpty ?? false) ||
+                    (leaveRequests?.toDate?.isNotEmpty ?? false))
+                  _buildDateSection(context),
+
+                adjustHieght(10.h),
+
+                /// Leave Type
+                _buildDetailSection(context,
+                    title: 'Applied On',
+                    value: DateTimeFormater.formatTimeAMPMDate(
+                        leaveRequests?.createdAt)),
+                adjustHieght(10.h),
+
+                /// Reason Section
+                _buildDetailSection(
+                  context,
+                  title: 'Reason',
+                  value: leaveRequests?.reason ?? 'No reason provided',
+                  height: 140.h,
                 ),
                 adjustHieght(20.h),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Attachments :',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
-                          ?.copyWith(fontSize: 14.sp),
-                    ),
-                    adjustHieght(5.h),
-                    Row(
-                      children: [
-                        Card(
-                          elevation: 0,
-                          child: Container(
-                            width: 75.w,
-                            height: 70.h,
-                            decoration: BoxDecoration(
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Image.asset(
-                                  attendenceSolidPdfImg,
-                                  color: kneonDark,
-                                  width: 30.w,
-                                  height: 30.h,
-                                ),
-                                adjustWidth(5.h),
-                                Text(
-                                  textAlign: TextAlign.center,
-                                  'Medical position.pdf',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(fontSize: 8.sp),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                        adjustWidth(10.h),
-                        Card(
-                          elevation: 0,
-                          child: Container(
-                            width: 75.w,
-                            height: 70.h,
-                            decoration: BoxDecoration(
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Image.asset(
-                                  attendenceMedicalBillImg,
-                                  width: 45.w,
-                                  height: 45.h,
-                                ),
-                                adjustWidth(5.h),
-                                Text(
-                                  maxLines: 2,
-                                  softWrap: true,
-                                  textAlign: TextAlign.center,
-                                  'Medical bill.JPG',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(fontSize: 8.sp),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+
+                /// Attachments Section
+                _buildAttachmentsSection(context),
+
                 adjustHieght(35.h),
-                // Text(
-                //   'Leave History',
-                //   style: Theme.of(context)
-                //       .textTheme
-                //       .displaySmall
-                //       ?.copyWith(fontSize: 14.sp),
-                // ),
-                // adjustHieght(15.h),
-                // SizedBox(
-                //   height: khieght * .5,
-                //   child: ListView.separated(
-                //     separatorBuilder: (context, index) => kHeight5,
-                //     itemCount: 12,
-                //     shrinkWrap: true,
-                //     itemBuilder: (context, index) => Card(
-                //       elevation: 0,
-                //       child: Container(
-                //         width: 390.w,
-                //         height: 130.h,
-                //         decoration: BoxDecoration(
-                //           borderRadius: kBorderRadius10,
-                //           // color: lightColr,
-                //         ),
-                //         child: Padding(
-                //           padding: const EdgeInsets.symmetric(
-                //             vertical: 0,
-                //             horizontal: 5,
-                //           ),
-                //           child: Padding(
-                //             padding: const EdgeInsets.all(8.0),
-                //             child: Column(
-                //               mainAxisAlignment: MainAxisAlignment.center,
-                //               crossAxisAlignment: CrossAxisAlignment.start,
-                //               children: [
-                //                 Row(
-                //                   mainAxisAlignment:
-                //                       MainAxisAlignment.spaceBetween,
-                //                   children: [
-                //                     Text('Date',
-                //                         style: Theme.of(context)
-                //                             .textTheme
-                //                             .displaySmall),
-                //                     Text('Pendings',
-                //                         style: Theme.of(context)
-                //                             .textTheme
-                //                             .displaySmall
-                //                             ?.copyWith(color: kyellow)),
-                //                   ],
-                //                 ),
-                //                 adjustHieght(15.h),
-                //                 Text('06 Dec 2023 - 09 Dec 2023',
-                //                     style: Theme.of(context)
-                //                         .textTheme
-                //                         .displayMedium
-                //                         ?.copyWith(fontSize: 13)),
-                //                 adjustHieght(10.h),
-                //                 Padding(
-                //                   padding: const EdgeInsets.only(right: 45),
-                //                   child: Row(
-                //                     mainAxisAlignment:
-                //                         MainAxisAlignment.spaceBetween,
-                //                     children: [
-                //                       Text('Apply Days',
-                //                           style: Theme.of(context)
-                //                               .textTheme
-                //                               .displaySmall
-                //                               ?.copyWith(fontSize: 11)),
-                //                       Text('Approved by',
-                //                           style: Theme.of(context)
-                //                               .textTheme
-                //                               .displaySmall
-                //                               ?.copyWith(fontSize: 11)),
-                //                     ],
-                //                   ),
-                //                 ),
-                //                 adjustHieght(8.h),
-                //                 Padding(
-                //                   padding: const EdgeInsets.only(right: 45),
-                //                   child: Row(
-                //                     mainAxisAlignment:
-                //                         MainAxisAlignment.spaceBetween,
-                //                     children: [
-                //                       Text(
-                //                         '3 Days',
-                //                         style: Theme.of(context)
-                //                             .textTheme
-                //                             .displayMedium
-                //                             ?.copyWith(fontSize: 12),
-                //                       ),
-                //                       Text(
-                //                         'Arun',
-                //                         style: Theme.of(context)
-                //                             .textTheme
-                //                             .displayMedium
-                //                             ?.copyWith(fontSize: 12),
-                //                       ),
-                //                     ],
-                //                   ),
-                //                 ),
-                //               ],
-                //             ),
-                //           ),
-                //         ),
-                //       ),
-                //     ),
-                //   ),
-                // ),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  /// Generic Detail Section
+  Widget _buildDetailSection(BuildContext context,
+      {required String title, required String value, double height = 40}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall
+              ?.copyWith(fontSize: 14.sp),
+        ),
+        adjustHieght(5.h),
+        Card(
+          elevation: 0,
+          child: Container(
+            width: 320.w,
+            height: height,
+            decoration: BoxDecoration(borderRadius: kBorderRadius5),
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Text(
+                value,
+                style: Theme.of(context).textTheme.displaySmall,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 7,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Date Section
+  Widget _buildDateSection(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Date',
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall
+              ?.copyWith(fontSize: 14.sp),
+        ),
+        adjustHieght(5.h),
+        Row(
+          children: [
+            _buildDateCard(context, 'From:', leaveRequests?.fromDate ?? 'N/A'),
+            adjustWidth(10.w),
+            _buildDateCard(context, 'To:', leaveRequests?.toDate ?? 'N/A'),
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// Individual Date Card
+  Widget _buildDateCard(BuildContext context, String label, String date) {
+    return Card(
+      elevation: 0,
+      child: Container(
+        width: 150.w,
+        height: 50.h,
+        decoration: BoxDecoration(borderRadius: kBorderRadius5),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(label, style: Theme.of(context).textTheme.displaySmall),
+              adjustHieght(4.h),
+              Text(date, style: Theme.of(context).textTheme.displaySmall),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Attachments Section
+  Widget _buildAttachmentsSection(BuildContext context) {
+    if (leaveRequests?.attachments == null ||
+        leaveRequests!.attachments!.isEmpty) {
+      return const SizedBox();
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Attachments:',
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall
+              ?.copyWith(fontSize: 14.sp),
+        ),
+        adjustHieght(5.h),
+        SizedBox(
+          height: 70.h,
+          child: ListView.separated(
+            separatorBuilder: (context, index) => kWidth5,
+            scrollDirection: Axis.horizontal,
+            itemCount: leaveRequests?.attachments?.length ?? 0,
+            itemBuilder: (context, index) => AspectRatio(
+              aspectRatio: 1.1,
+              child: GestureDetector(
+                onTap: () {
+                  GoRouter.of(context)
+                      .pushNamed(Routes.slidablePhotoGallery, extra: {
+                    'images': leaveRequests?.attachments ?? [],
+                    'initial': index,
+                    'memory': false,
+                  });
+                },
+                child: Container(
+                  margin: const EdgeInsets.symmetric(vertical: 5),
+                  decoration: BoxDecoration(
+                    borderRadius: kBorderRadius10,
+                    border: Border.all(color: klightgrey, width: 0.9),
+                  ),
+                  child: NetworkImageWithLoader(
+                    radius: 10,
+                    leaveRequests?.attachments?[index] ?? '',
+                    fit: BoxFit.cover,
+                    errorWidget: Image.asset(
+                      attendenceSolidPdfImg,
+                      height: 40,
+                      color: kneon,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        )
+      ],
     );
   }
 }
