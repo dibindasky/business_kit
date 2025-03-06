@@ -1787,7 +1787,7 @@ class ChatController extends GetxController {
   /// delete next action date
   deleteNextActionDate() async {
     final nextActionDates = selectedMessages
-        .where((e) => e.messageType == 'next_action_date')
+        .where((e) => e.messageType == 'add_next_action_date')
         .toList();
     if (nextActionDates.isEmpty) {
       return;
@@ -1811,8 +1811,9 @@ class ChatController extends GetxController {
   /// delete other messages
   void deleteOtherMessages() async {
     final deleteMessage = selectedMessages
-        .where(
-            (e) => (e.messageType != 'time_expense' && e.messageType != 'file'))
+        .where((e) => (e.messageType != 'time_expense' &&
+            e.messageType != 'file' &&
+            e.messageType != 'add_next_action_date'))
         .toList();
     if (deleteMessage.isEmpty) {
       return;
