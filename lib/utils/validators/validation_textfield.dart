@@ -12,7 +12,7 @@ class ValidationTextField {
         return null;
 
       case Validate.notNull:
-        if (value == null || value.isEmpty) {
+        if (value == null || value.trim().isEmpty) {
           if (value == 'Content' && value!.length < 20) {
             return 'Content must be at least 20 characters';
           } else if (labelText == '') {
