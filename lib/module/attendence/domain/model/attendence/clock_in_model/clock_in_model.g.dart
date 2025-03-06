@@ -10,9 +10,13 @@ ClockInModel _$ClockInModelFromJson(Map<String, dynamic> json) => ClockInModel(
       loginLocation: (json['login_location'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      locationString: json['location_string'] as String?,
+      selectedWorkMode: json['selected_work_mode'] as String?,
     );
 
 Map<String, dynamic> _$ClockInModelToJson(ClockInModel instance) =>
     <String, dynamic>{
       'login_location': instance.loginLocation,
+      'location_string': instance.locationString,
+      'selected_work_mode': instance.selectedWorkMode,
     };
