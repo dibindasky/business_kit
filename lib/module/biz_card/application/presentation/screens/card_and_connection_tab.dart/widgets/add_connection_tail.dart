@@ -49,22 +49,41 @@ class _ConnectionTileState extends State<ConnectionTile> {
           widget.fromPendingRequests
               ? CircleAvatar(
                   radius: kwidth * 0.08,
+                  backgroundColor: kneon.withOpacity(0.2),
                   child: widget.allSendRequests?.toUserProfilePicture != null
                       ? NetworkImageWithLoader(
-                          widget.allSendRequests?.toUserProfilePicture ??
-                              userProfileDummy,
+                          widget.allSendRequests?.toUserProfilePicture ?? '',
                           radius: kwidth * 0.08,
                         )
-                      : Image.asset(userProfileDummy),
+                      : Text(
+                          widget.allSendRequests?.toUserName
+                                  ?.substring(0, 2)
+                                  .toUpperCase() ??
+                              '',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(fontSize: 20.sp),
+                        ),
                 )
               : CircleAvatar(
                   radius: kwidth * 0.08,
+                  backgroundColor: kneon.withOpacity(0.2),
                   child: widget.data?.profilePicture != null
                       ? NetworkImageWithLoader(
-                          widget.data!.profilePicture!,
+                          widget.data!.profilePicture ?? '',
                           radius: kwidth * 0.08,
                         )
-                      : Image.asset(userProfileDummy),
+                      : Text(
+                          widget.data?.username
+                                  ?.substring(0, 2)
+                                  .toUpperCase() ??
+                              '',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(fontSize: 20.sp),
+                        ),
                 ),
           // CircleAvatar(
           //   radius: kwidth * 0.08,

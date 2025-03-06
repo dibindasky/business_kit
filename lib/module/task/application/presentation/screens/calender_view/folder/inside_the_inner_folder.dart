@@ -32,7 +32,7 @@ class TaskInsideTheInnerFolderScreen extends StatelessWidget {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 19),
                 child: Row(
                   children: [
                     GestureDetector(

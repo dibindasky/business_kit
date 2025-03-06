@@ -267,6 +267,7 @@ class ConnectionsTab extends StatelessWidget {
           child: FloatingActionButton(
             shape: const CircleBorder(),
             onPressed: () {
+              connectionsController.connectionSearchShowClose.value = false;
               connectionsController.searchBizkitUsers();
               GoRouter.of(context).pushNamed(Routes.addConnection);
               connectionsController.searchBizkitUsersController.text = '';

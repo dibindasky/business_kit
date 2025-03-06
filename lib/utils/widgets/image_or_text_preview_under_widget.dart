@@ -49,7 +49,7 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: list != null
             ? [
-                GestureDetector(onTap: ontap, child: child),
+                InkWell(onTap: ontap, child: child),
                 list!.isNotEmpty ? adjustHieght(10) : adjustHieght(0),
                 list!.isNotEmpty
                     ? SizedBox(
@@ -159,7 +159,7 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
                                         borderRadius: const BorderRadius.all(
                                           Radius.circular(10),
                                         ),
-                                        color: kneon.withOpacity(0.1),
+                                        color: kneon.withOpacity(0.2),
                                       ),
                                       child: FittedBox(
                                         child: Text(

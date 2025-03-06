@@ -20,7 +20,7 @@ class SkipOrContinueButtons extends StatelessWidget {
       children: [
         onSkipTap == null
             ? const SizedBox()
-            : InkWell(
+            : GestureDetector(
                 onTap: onSkipTap,
                 child: Container(
                   padding:
@@ -45,14 +45,13 @@ class SkipOrContinueButtons extends StatelessWidget {
               // gradient: neonNewLinearGradient,
               color: kneon,
               borderRadius: BorderRadius.all(
-                Radius.circular(5),
+                Radius.circular(22),
               ),
             ),
             child: Center(
                 child: Text(
               continueText,
-              style:
-                  Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(),
             )),
           ),
         ),

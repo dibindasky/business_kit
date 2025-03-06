@@ -48,22 +48,22 @@ class LevelSharingAppBar extends StatelessWidget {
               ),
             ],
           ),
-          if (!isCommonLevelSharing &&
-              accessController.userRole.value == 'user')
-            IconButton(
-                onPressed: () {
-                  levelSharingController.fetchAllCommonSharedFields();
-                  levelSharingController.updateSelectedCardQRData(bizcardId);
-                  GoRouter.of(context)
-                      .pushNamed(Routes.levelSharingSettings, extra: {
-                    "isCommonLevelSharing": true,
-                  });
-                },
-                icon: Icon(
-                  Icons.read_more,
-                  color: Theme.of(context).colorScheme.onPrimary,
-                  size: 36,
-                ))
+          // if (!isCommonLevelSharing &&
+          //     accessController.userRole.value == 'user')
+          //   IconButton(
+          //       onPressed: () {
+          //         levelSharingController.fetchAllCommonSharedFields();
+          //         levelSharingController.updateSelectedCardQRData(bizcardId);
+          //         GoRouter.of(context)
+          //             .pushNamed(Routes.levelSharingSettings, extra: {
+          //           "isCommonLevelSharing": true,
+          //         });
+          //       },
+          //       icon: Icon(
+          //         Icons.read_more,
+          //         color: Theme.of(context).colorScheme.onPrimary,
+          //         size: 36,
+          //       ))
         ],
       ),
     );

@@ -212,7 +212,7 @@ class BusinessCard extends StatelessWidget {
                                   Get.find<CardController>()
                                       .changeAutoScroll(false);
                                 } else {
-                                  showSnackbar(context,
+                                  showCustomToast(
                                       message:
                                           "Something went wrong please try again",
                                       backgroundColor: kred);

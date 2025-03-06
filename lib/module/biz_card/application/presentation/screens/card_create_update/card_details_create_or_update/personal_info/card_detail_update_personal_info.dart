@@ -151,9 +151,15 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                         borderRadius:
                                             BorderRadius.circular(100.h),
                                         border: Border.all(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .primary)),
+                                            color: personalController
+                                                    .personalImages.isEmpty
+                                                ? Theme.of(context)
+                                                    .colorScheme
+                                                    .secondary
+                                                    .withOpacity(0.2)
+                                                : Theme.of(context)
+                                                    .colorScheme
+                                                    .primary)),
                                     child: personalController
                                             .personalImages.isNotEmpty
                                         ? null
@@ -168,7 +174,8 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                                 radius: 100,
                                               )
                                             : Image.asset(iconPersonOutline,
-                                                color: kblack),
+                                                color: kGreyNormal
+                                                    .withOpacity(0.5)),
                                   )),
                             ),
                             Positioned(

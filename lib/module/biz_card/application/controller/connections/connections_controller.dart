@@ -116,6 +116,10 @@ class ConnectionsController extends GetxController {
 
   List<SharedCardModel> sharedCards = [];
 
+  RxBool showClose = false.obs;
+
+  RxBool connectionSearchShowClose = false.obs;
+
   /// shared card list
   RxList<SharedCardModel> filteredSharedCards = <SharedCardModel>[].obs;
 

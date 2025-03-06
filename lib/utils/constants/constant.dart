@@ -105,7 +105,7 @@ String iconScannerBottombar = 'asset/module/bizcard/scanner_card_nav_icon.png';
 String iconModuleSelectorBottomBar =
     'asset/module/module_manager/module_selector.png';
 
-    String socialMediaDummyImage='asset/images/social_media_dummy_image.jpg';
+String socialMediaDummyImage = 'asset/images/social_media_dummy_image.jpg';
 
 String iconTaskCalenderBottomBar = 'asset/images/task/task third tab.png';
 
@@ -226,6 +226,9 @@ const forbiddenImage = 'asset/images/403 Error Forbidden-bro.png';
 const emptyNodata3 = 'asset/images/No data-amico 1.png';
 const emptyNodata4 = 'asset/images/Menstrual calendar-pana 1.png';
 
+const contactsTryAgain = 'asset/module/bizcard/contacts_try_again_img.png';
+
+const emptyNotifications = 'asset/images/empty_notifications.png';
 //getting base64 String value based on format
 String getBase64Image(String format, String? base64String) {
   switch (format) {

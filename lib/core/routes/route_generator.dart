@@ -613,11 +613,15 @@ class GoRouterConfig {
     GoRoute(
       name: Routes.cardProductsCreateOrUpdate,
       path: Routes.cardProductsCreateOrUpdate,
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final map = state.extra as Map<String, dynamic>?;
-        return BizcardProductCreateUpdateScreen(
-            selctedIndex: map?['index'] as int?,
-            product: map?['product'] as Product?);
+
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: BizcardProductCreateUpdateScreen(
+              selctedIndex: map?['index'] as int?,
+              product: map?['product'] as Product?),
+        );
       },
     ),
 

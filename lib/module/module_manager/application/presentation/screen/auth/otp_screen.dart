@@ -175,13 +175,13 @@ class _ScreenOtpValidationState extends State<ScreenOtpValidation> {
                     color: kwhite,
                     boxShadow: [
                       BoxShadow(
-                        color: neonShade.withOpacity(0.03),
+                        color: kneon.withOpacity(0.03),
                         offset: const Offset(0, 6),
                         blurRadius: 6,
                         spreadRadius: 2,
                       ),
                     ],
-                    border: Border.all(color: neonShade),
+                    border: Border.all(color: kneon),
                     borderRadius: BorderRadius.circular(6),
                   ),
                 ),

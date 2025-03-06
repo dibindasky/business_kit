@@ -12,7 +12,6 @@ import 'package:bizkit/utils/image_picker/image_picker.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
-import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -51,8 +50,6 @@ class _BizcardProductCreateUpdateScreenState
     }
     super.initState();
   }
-
-
 
   @override
   void dispose() {
@@ -110,10 +107,15 @@ class _BizcardProductCreateUpdateScreenState
                         Obx(() => Container(
                             decoration: BoxDecoration(
                                 border: Border.all(
-                                    color:
-                                        businessController.productImages.isEmpty&&businessController.showImageError.value
-                                            ? kred 
-                                             :businessController.productImages.isEmpty? kgrey:knill),
+                                    color: businessController
+                                                .productImages.isEmpty &&
+                                            businessController
+                                                .showImageError.value
+                                        ? kred
+                                        : businessController
+                                                .productImages.isEmpty
+                                            ? kGreyNormal.withOpacity(0.4)
+                                            : knill),
                                 borderRadius: BorderRadius.circular(20)),
                             height: 200.dm,
                             width: double.infinity,
@@ -130,7 +132,7 @@ class _BizcardProductCreateUpdateScreenState
                                           },
                                           icon: const Icon(
                                             Icons.add_a_photo_outlined,
-                                            color: neonShade,
+                                            color: kneon,
                                           )),
                                       Text(
                                         'Add Product Images',
@@ -267,6 +269,7 @@ class _BizcardProductCreateUpdateScreenState
                     CustomTextFormField(
                       validate: Validate.notNull,
                       labelText: 'Name',
+                      autoValidateMode: AutovalidateMode.onUserInteraction,
                       controller: businessController.businessProductName,
                       inputType: TextInputType.name,
                       textCapitalization: TextCapitalization.sentences,
@@ -283,6 +286,7 @@ class _BizcardProductCreateUpdateScreenState
                     ),
                     kHeight10,
                     CustomTextFormField(
+                      autoValidateMode: AutovalidateMode.onUserInteraction,
                       validate: Validate.notNull,
                       labelText: 'Description',
                       maxLines: 5,
@@ -296,7 +300,7 @@ class _BizcardProductCreateUpdateScreenState
                       height: 50,
                       padding: const EdgeInsets.only(left: 10),
                       decoration: BoxDecoration(
-                        border: Border.all(color: kgrey),
+                        border: Border.all(color: kGreyNormal.withOpacity(0.4)),
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: Row(
@@ -320,12 +324,13 @@ class _BizcardProductCreateUpdateScreenState
                       () => businessController.productsLoading.value
                           ? const LoadingAnimation()
                           : EventButton(
+                              textColr: kwhite,
                               showGradiant: false,
                               text: widget.product?.id == null
                                   ? 'Add Product'
                                   : 'Update',
                               onTap: () {
-                                 {
+                                {
                                   // if (businessController
                                   //         .productImages.isEmpty ||
                                   //     businessController

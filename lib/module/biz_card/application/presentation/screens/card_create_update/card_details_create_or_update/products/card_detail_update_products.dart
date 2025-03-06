@@ -61,7 +61,7 @@ class CardUpdateProductDetails extends StatelessWidget {
                           GoRouter.of(context)
                               .pushNamed(Routes.cardProductsCreateOrUpdate);
                           bussinessController.productDataClear();
-                          bussinessController.showImageError.value=false;
+                          bussinessController.showImageError.value = false;
                         },
                         child: DottedBorder(
                           dashPattern: const [4, 4],
@@ -195,8 +195,11 @@ class ProductBuilder extends StatelessWidget {
                 .bizcardDetail.value.businessDetails!.product!.isEmpty) {
           return SizedBox(
               height: 50.h,
-              child: const Center(
-                child: Text('No Products'),
+              child: Center(
+                child: Text(
+                  'No Products',
+                  style: Theme.of(context).textTheme.displaySmall,
+                ),
               ));
         }
         return GridView.builder(
@@ -210,11 +213,10 @@ class ProductBuilder extends StatelessWidget {
             crossAxisCount: 2,
             mainAxisSpacing: 10,
             crossAxisSpacing: 10,
-            childAspectRatio: 1, // to make it square
+            childAspectRatio: 1.1, // to make it square
           ),
           itemBuilder: (context, index) {
-            if (index ==
-                (0)) {
+            if (index == (0)) {
               return GestureDetector(
                 onTap: () {
                   bussinessController.productDataClear();
@@ -233,7 +235,7 @@ class ProductBuilder extends StatelessWidget {
               );
             }
             final product = cardController
-                .bizcardDetail.value.businessDetails?.product?[index-1];
+                .bizcardDetail.value.businessDetails?.product?[index - 1];
             return Stack(
               children: [
                 GestureDetector(
@@ -279,7 +281,7 @@ class ProductBuilder extends StatelessWidget {
                         child: const ColoredBox(
                           color: kblack,
                           child: Padding(
-                            padding: EdgeInsets.all(5),
+                            padding: EdgeInsets.all(8),
                             child: Icon(Icons.close, size: 12, color: kwhite),
                           ),
                         ),
