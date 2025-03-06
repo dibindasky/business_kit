@@ -50,15 +50,16 @@ showClockInOrTrunOnLocationDialog({required BuildContext context}) {
         ),
         content: SizedBox(
           width: 300.w,
-          height: 230.h,
+          // height: 230.h,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.max,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Stack(
                 children: [
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Image.asset(
                         clockInLocationDialogimg,
@@ -66,14 +67,84 @@ showClockInOrTrunOnLocationDialog({required BuildContext context}) {
                         height: 140,
                         fit: BoxFit.cover,
                       ),
+                      Obx(
+                        () => Card(
+                          elevation: 0,
+                          child: Container(
+                            width: 290.w,
+                            height: 40.h,
+                            decoration: BoxDecoration(
+                                borderRadius: kBorderRadius5,
+                                border: controller.selectedWorkModeError.value
+                                    ? Border.all(color: kred, width: 1)
+                                    : null),
+                            child: Obx(
+                              () => DropdownButtonHideUnderline(
+                                  child: DropdownButton<String>(
+                                isExpanded: true,
+                                icon: const Padding(
+                                  padding: EdgeInsets.only(right: 5),
+                                  child: Icon(
+                                    Icons.arrow_drop_down,
+                                    color: kblack,
+                                  ),
+                                ),
+                                hint: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16),
+                                  child: Text(
+                                    controller.selectedWorkMode.value.isEmpty
+                                        ? 'Select Work Mode'
+                                        : controller.selectedWorkMode.value,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                ),
+                                items: controller.workModes
+                                    .map<DropdownMenuItem<String>>(
+                                        (String value) {
+                                  return DropdownMenuItem<String>(
+                                    value: value,
+                                    child: Text(
+                                      value,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    ),
+                                  );
+                                }).toList(),
+                                onChanged: (String? value) {
+                                  controller
+                                      .changeWorkModeSelection(value ?? '');
+                                },
+                              )),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Obx(
+                        () => controller.selectedWorkModeError.value
+                            ? Text(
+                                'Choose work mode',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(color: kred),
+                                textAlign: TextAlign.center,
+                              )
+                            : kempty,
+                      ),
                       adjustHieght(10.h),
-                      Obx(() => Text(
-                            controller.currentLocation.value.isNotEmpty
-                                ? controller.currentLocation.value
-                                : 'Enable Location for Seamless Attendance',
-                            style: Theme.of(context).textTheme.displaySmall,
-                            textAlign: TextAlign.center,
-                          )),
+                      Obx(
+                        () => Text(
+                          controller.currentLocation.value.isNotEmpty
+                              ? controller.currentLocation.value
+                              : 'Enable Location To Mark Attendance',
+                          style: Theme.of(context).textTheme.displaySmall,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                       adjustHieght(10.h),
                       Obx(() => controller.clockInLoading.value
                           ? const LoadingAnimation()
@@ -91,6 +162,9 @@ showClockInOrTrunOnLocationDialog({required BuildContext context}) {
                                 }
                                 if (controller.currentLocation.value.isEmpty) {
                                   controller.fetchCurrentLocation();
+                                } else if (controller
+                                    .selectedWorkMode.isEmpty) {
+                                  controller.selectedWorkModeError.value = true;
                                 } else {
                                   await controller.clockIn().then((v) {
                                     if (v != null && !v) {

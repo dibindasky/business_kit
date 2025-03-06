@@ -1524,10 +1524,11 @@ class ChatController extends GetxController {
   Future<void> addNextActionDateMessage(
       {required NextActionDate nextActionDate}) async {
     nextActionDate.byWhom = await SecureStorage.getUserId();
+    nextActionDate.localId = getUniqueId();
     addMessageToChannel(data: {
       "message_type": "add_next_action_date",
       "added_next_action_date": nextActionDate.toJson(),
-      "local_id": getUniqueId()
+      "local_id": nextActionDate.localId
     });
   }
 

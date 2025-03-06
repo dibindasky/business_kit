@@ -445,24 +445,24 @@ class ActivityListDayWiseTimeSheet extends StatelessWidget {
                         //         ? attendance.value.attendance?.logoutTime ?? ''
                         //         : breakModel?.breakOutTime ?? 
                                 'time',
-                        breaks: breakModel,
+                        // breaks: breakModel,
                         // send brekInTap only while a break is active
-                        breakInTap: index == 0 ||
-                                clockouts ||
-                                (breakModel?.breakInTime != null) ||
-                                clockOut
-                            ? null
-                            : () {
-                                showBreakInDialog(
-                                    context: context, id: breakModel?.id);
-                              },
-                        // break loading
-                        breakLoading: (index == 0 || clockouts)
-                            ? false
-                            : (breakModel?.breakOutTime == null &&
-                                controller.beakOutLoading.value &&
-                                breakModel?.id ==
-                                    controller.breakInLoadingId.value),
+                        // breakInTap: index == 0 ||
+                        //         clockouts ||
+                        //         (breakModel?.breakInTime != null) ||
+                        //         clockOut
+                        //     ? null
+                        //     : () {
+                        //         showBreakInDialog(
+                        //             context: context, id: breakModel?.id);
+                        //       },
+                        // // break loading
+                        // breakLoading: (index == 0 || clockouts)
+                        //     ? false
+                        //     : (breakModel?.breakOutTime == null &&
+                        //         controller.beakOutLoading.value &&
+                        //         breakModel?.id ==
+                        //             controller.breakInLoadingId.value),
                       ),
                     );
                   });

@@ -89,14 +89,11 @@ class _AttendanceMiddleThreeTileState extends State<AttendanceMiddleThreeTile> {
                           frameRate: const FrameRate(25),
                           height: 10.h),
                 ),
-                if (center)
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      widget.label,
-                      style: Theme.of(context).textTheme.displaySmall,
-                    ),
-                  )
+                // if (center)
+                Text(
+                  widget.label,
+                  style: Theme.of(context).textTheme.displaySmall,
+                )
               ],
             ),
           ),

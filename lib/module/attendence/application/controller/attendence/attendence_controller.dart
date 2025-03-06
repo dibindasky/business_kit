@@ -5,6 +5,7 @@ import 'package:bizkit/module/attendence/data/service/attendance/attendence_serv
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/break.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendance_record.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/break_request_model/break_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
@@ -69,8 +70,17 @@ class AttendenceController extends GetxController {
     'Last Two Month',
   ];
 
-  /// selected Time sheet Sort option
+  /// selected Time sheet Sort option from [timeSheetSortOptions]
   RxString selectedTimeSheetSortOption = 'Last Week'.obs;
+
+  /// work Modes
+  RxList<String> workModes = <String>['Hybrid', 'WFH', 'WFO'].obs;
+
+  /// selected workMode form [workModes]
+  RxString selectedWorkMode = ''.obs;
+
+  /// [selectedWorkMode] not selected from [workModes] error
+  RxBool selectedWorkModeError = false.obs;
 
   /// date time sheet loading
   RxBool timeSheetCalenderLoader = false.obs;
@@ -111,7 +121,8 @@ class AttendenceController extends GetxController {
   Rx<DateTime> selectedDate = DateTime.now().obs;
 
   /// selected date range for attendance timesheet
-  Rx<DateTime> firstDate = DateTime.now().subtract(const Duration(days: 30)).obs,
+  Rx<DateTime> firstDate =
+          DateTime.now().subtract(const Duration(days: 30)).obs,
       lastDate = DateTime.now().obs;
 
   @override
@@ -197,7 +208,7 @@ class AttendenceController extends GetxController {
   void changeSortSelectionTimeSheet(String? value) async {
     if (value == null) return;
     timeSheetCalenderLoader.value = true;
-    Timer(const Duration(milliseconds: 300),(){
+    Timer(const Duration(milliseconds: 300), () {
       timeSheetCalenderLoader.value = false;
     });
     selectedTimeSheetSortOption.value = value;
@@ -247,12 +258,29 @@ class AttendenceController extends GetxController {
   }
 
   /// is user clocked in return true
-  bool isUserClockIn() =>  true;
-  // attendence.value.attendance?.loginTime != null;
+  bool isUserClockIn() {
+    if (attendence.value.attendance?.attendaceRecord?.isEmpty ?? true) {
+      return false;
+    }
+    for (var element in attendence.value.attendance?.attendaceRecord ??
+        <AttendanceRecord>[]) {
+      if (element.loginTime != null && element.logoutTime == null) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   /// is user clocked out return true
-  bool isUserClockOut() => true;
-  // attendence.value.attendance?.logoutTime != null;
+  bool isUserClockOut() {
+    for (var element in attendence.value.attendance?.attendaceRecord ??
+        <AttendanceRecord>[]) {
+      if (element.loginTime != null && element.logoutTime == null) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   /// is user on break return break id
   Break? isUserOnBreak() {
@@ -292,6 +320,14 @@ class AttendenceController extends GetxController {
     }
   }
 
+  /// change the dropdown selection for work mode
+  void changeWorkModeSelection(String value) {
+    selectedWorkMode.value = value;
+    if (value.isNotEmpty) {
+      selectedWorkModeError.value = false;
+    }
+  }
+
   /// clock in
   Future<bool?> clockIn() async {
     clockInLoading.value = true;
@@ -300,7 +336,10 @@ class AttendenceController extends GetxController {
 
     final result = await attendenceService.clockIn(
         clockIn: ClockInModel(
-            loginLocation: location.map((e) => e.toString()).toList()));
+      loginLocation: location.map((e) => e.toString()).toList(),
+      selectedWorkMode: selectedWorkMode.value,
+      locationString: currentLocation.value,
+    ));
 
     result.fold(
       (failure) {
@@ -333,7 +372,9 @@ class AttendenceController extends GetxController {
 
     final result = await attendenceService.clockOut(
         clockOut: ClockOutModel(
-            logoutLocation: location.map((e) => e.toString()).toList()));
+            logoutLocation: location.map((e) => e.toString()).toList(),
+            loginId: attendence.value.attendance?.attendaceRecord?.last.loginId,
+            logoutLocationString: currentLocation.value));
 
     result.fold(
       (failure) {
@@ -411,19 +452,24 @@ class AttendenceController extends GetxController {
   String getWorkingHours() {
     workingHours.value = '00:00';
     final attendance = attendence.value.attendance;
-    if (isUserClockIn() && isUserClockOut()) {
-    //   final diff = DateTimeFormater.calculateDateDifferenceHHMM(
-    //       getDateTimeFromDateAndTimeString(
-    //           attendance?.date ?? '', attendance?.loginTime ?? '')!,
-    //       getDateTimeFromDateAndTimeString(
-    //           attendance?.date ?? '', attendance?.logoutTime ?? '')!);
-    //   workingHours.value = diff;
-    // } else if (isUserClockIn() && !isUserClockOut()) {
-    //   final diff = DateTimeFormater.calculateDateDifferenceHHMM(
-    //       getDateTimeFromDateAndTimeString(
-    //           attendance?.date ?? '', attendance?.loginTime ?? '')!,
-    //       DateTime.now());
-    //   workingHours.value = diff;
+    if (attendance?.attendaceRecord?.isNotEmpty ?? false) {
+      Duration totalDuration = Duration.zero;
+      for (var record in attendance?.attendaceRecord ?? <AttendanceRecord>[]) {
+        if (record.loginTime != null) {
+          final loginDateTime = getDateTimeFromDateAndTimeString(
+              attendance?.date ?? '', record.loginTime!);
+          final logoutDateTime = record.logoutTime != null
+              ? getDateTimeFromDateAndTimeString(
+                  attendance?.date ?? '', record.logoutTime!)
+              : DateTime.now();
+          if (loginDateTime != null && logoutDateTime != null) {
+            totalDuration += logoutDateTime.difference(loginDateTime);
+          }
+        }
+      }
+      final hours = totalDuration.inHours.toString().padLeft(2, '0');
+      final minutes = (totalDuration.inMinutes % 60).toString().padLeft(2, '0');
+      workingHours.value = '$hours:$minutes';
     } else {
       workingHours.value = '00:00';
     }
