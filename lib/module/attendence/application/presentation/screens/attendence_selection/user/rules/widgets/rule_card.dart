@@ -34,7 +34,7 @@ class RuleList extends StatelessWidget {
                           fontSize: 13.sp,
                         ),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Text(
                     rulesController
                             .rule.value.rules?[categoryIndex].rules?[index] ??
