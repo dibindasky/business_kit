@@ -357,11 +357,10 @@ class BizcardShimmer extends StatelessWidget {
   }
 }
 
-
 class ChatShimmerLoader extends StatelessWidget {
   const ChatShimmerLoader({
     Key? key,
-    this.itemCount =5,
+    this.itemCount = 5,
     this.baseColor,
     this.highlightColor,
   }) : super(key: key);
@@ -379,14 +378,15 @@ class ChatShimmerLoader extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
       itemBuilder: (context, index) {
         final bool isReceived = index % 2 == 0;
-        
+
         return Shimmer.fromColors(
-          baseColor: baseColor ?? 
+          baseColor: baseColor ??
               Theme.of(context).colorScheme.secondary.withOpacity(0.3),
-          highlightColor: 
+          highlightColor:
               highlightColor ?? Theme.of(context).scaffoldBackgroundColor,
           child: Align(
-            alignment: isReceived ? Alignment.centerLeft : Alignment.centerRight,
+            alignment:
+                isReceived ? Alignment.centerLeft : Alignment.centerRight,
             child: Container(
               margin: EdgeInsets.only(
                 top: 5.h,
@@ -409,8 +409,8 @@ class ChatShimmerLoader extends StatelessWidget {
                   vertical: 12.h,
                 ),
                 child: Column(
-                  crossAxisAlignment: isReceived 
-                      ? CrossAxisAlignment.start 
+                  crossAxisAlignment: isReceived
+                      ? CrossAxisAlignment.start
                       : CrossAxisAlignment.end,
                   children: [
                     Container(

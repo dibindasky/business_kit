@@ -57,11 +57,12 @@ class TabsSection extends StatelessWidget {
         indicatorSize: TabBarIndicatorSize.tab,
         controller: tabController,
         indicator: BoxDecoration(
-          gradient: neonNewLinearGradient,
+          color: kneon,
           borderRadius: kBorderRadius20,
         ),
-        labelStyle: Theme.of(context).textTheme.bodySmall,
-        unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
+        unselectedLabelColor: kGreyNormal,
+        labelStyle: Theme.of(context).textTheme.displaySmall,
+        labelColor: kwhite,
         tabs: const [
           Tab(
             child: Text(

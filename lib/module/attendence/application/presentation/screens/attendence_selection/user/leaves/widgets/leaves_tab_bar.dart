@@ -40,10 +40,10 @@ class LeavesTabBar extends StatelessWidget {
               // gradient: neonNewLinearGradient,
               borderRadius: kBorderRadius20,
             ),
-            labelStyle: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(fontSize: 13.sp),
+            // labelStyle: Theme.of(context)
+            //     .textTheme
+            //     .bodySmall
+            //     ?.copyWith(fontSize: 13.sp),
             onTap: (index) {
               if (index == 1) {
                 // Past leaves
@@ -55,7 +55,9 @@ class LeavesTabBar extends StatelessWidget {
                 leaveController.getUpcomingLeaveRequests();
               }
             },
-            unselectedLabelStyle: Theme.of(context).textTheme.displaySmall,
+            unselectedLabelColor: kGreyNormal,
+            labelStyle: Theme.of(context).textTheme.displaySmall,
+            labelColor: kwhite,
             tabs: const [
               Tab(
                 child: Text(

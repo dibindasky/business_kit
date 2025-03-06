@@ -1,9 +1,5 @@
-import 'dart:developer';
-
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_details_bottom_sheet.dart';
-import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
-import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,7 +10,6 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
-import 'package:go_router/go_router.dart';
 
 class LeavesTabView extends StatelessWidget {
   const LeavesTabView({super.key, required this.tabController});
@@ -190,6 +185,7 @@ class LeavesTabView extends StatelessWidget {
                                         size: 17,
                                         color: textClr,
                                       ),
+                                      adjustWidth(3.w),
                                       Text(
                                         '${leave.status?.capitalizeFirst}',
                                         style: Theme.of(context)

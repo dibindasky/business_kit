@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
-import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model/leaves_filter_model.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
@@ -8,13 +8,48 @@ import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
 import 'upcoming_leaves_card.dart';
 
 class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
   final TabController tabController;
   const AttedenceMsLeavesAndRequestsTabsViewsSection(
       {super.key, required this.tabController});
+
+  /// Calculates applied days
+  int _calculateAppliedDays(Request leave) {
+    if (leave.fromDate != null && leave.toDate != null) {
+      return DateTime.parse(leave.toDate ?? "")
+              .difference(DateTime.parse(leave.fromDate ?? ""))
+              .inDays +
+          1;
+    } else if (leave.customDates != null) {
+      return leave.customDates?.length ?? 0;
+    }
+    return 1;
+  }
+
+  /// Formats leave date string
+  String _formatLeaveDates(Request leave) {
+    String fromDateStr = leave.fromDate ?? '';
+    String toDateStr = leave.toDate ?? '';
+    List<String> customDates = leave.customDates ?? [];
+
+    try {
+      if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
+        return "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
+      } else if (customDates.isNotEmpty) {
+        return customDates
+            .map((date) => DateTimeFormater.formatDateOnly(date))
+            .join(", ");
+      } else if (fromDateStr.isNotEmpty) {
+        return DateTimeFormater.formatDateOnly(fromDateStr);
+      }
+    } catch (e) {
+      debugPrint("Error formatting leave dates: $e");
+      return "Invalid Date";
+    }
+    return "Invalid Date";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,202 +59,115 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         controller: tabController,
         children: [
-          Obx(() {
-            if (leaveController.isFetchingUpcomingLeaves.value) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                child: ShimmerLoader(
-                  itemCount: 5,
-                  height: 120.h,
-                  width: double.infinity,
-                  seprator: kHeight5,
-                ),
-              );
-            } else if (leaveController.upcomingLeveRequests.isEmpty) {
-              return ErrorRefreshIndicator(
-                onRefresh: () {
-                  // Upcoming leaves
-                  leaveController.upcomingOrPast.value = true;
-                  leaveController.getUpcomingLeaveRequests();
-                },
-                errorMessage: 'No Upcoming Leave Requests',
-                image: emptyNodata2,
-                shrinkWrap: true,
-              );
-            } else {
-              return RefreshIndicator(
-                onRefresh: () async {
-                  // Upcoming leaves
-                  leaveController.upcomingOrPast.value = true;
-                  leaveController.getUpcomingLeaveRequests();
-                },
-                child: ListView.builder(
-                  controller: leaveController.upcomingLeavesScrollController,
-                  itemCount: leaveController.upcomingLeveRequests.length +
-                      (leaveController.isUpcomingLeavesLoadMore.value ? 1 : 0),
-                  itemBuilder: (context, index) {
-                    if (index == leaveController.upcomingLeveRequests.length &&
-                        leaveController.isUpcomingLeavesLoadMore.value) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                        child: ShimmerLoader(
-                          itemCount: 1,
-                          height: 120.h,
-                          width: double.infinity,
-                        ),
-                      );
-                    }
-                    final upcomingLeaveReq =
-                        leaveController.upcomingLeveRequests[index];
-                    // Handle null cases for dates
-                    String fromDateStr = upcomingLeaveReq.fromDate ?? '';
-                    String toDateStr = upcomingLeaveReq.toDate ?? '';
-                    List<String> customDates =
-                        upcomingLeaveReq.customDates ?? [];
-
-                    String displayDate = "";
-                    int appliedDays = 1; // Default to 1 day
-                    bool isCustomDates =
-                        false; // Flag to check if using custom dates
-
-                    if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
-                      // Case 1: fromDate & toDate exist → Show range
-                      displayDate =
-                          "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
-                      appliedDays = DateTime.parse(toDateStr)
-                              .difference(DateTime.parse(fromDateStr))
-                              .inDays +
-                          1;
-                    } else if (customDates.isNotEmpty) {
-                      // Case 2: customDates exist → Show all dates
-                      displayDate = DateTimeFormater.formatDateOnly(
-                          customDates.join(", "));
-                      appliedDays = customDates.length;
-                      isCustomDates = true;
-                    } else if (fromDateStr.isNotEmpty) {
-                      // Case 3: Only fromDate exists → Show single date
-                      displayDate =
-                          DateTimeFormater.formatDateOnly(fromDateStr);
-                      appliedDays = 1;
-                    }
-
-                    return FadeInLeft(
-                      animate: true,
-                      child: UpcomingLeavesCard(
-                        requestId: upcomingLeaveReq.id ?? '',
-                        imageUrl: upcomingLeaveReq.profilePicture ?? '',
-                        appliedDays:
-                            '$appliedDays ${isCustomDates ? "Day" : "Days"}',
-                        date: displayDate,
-                        employeeName: upcomingLeaveReq.name ?? '',
-                        lastLeave: 'Jan 1st 2024',
-                        leaveBalance: '15',
-                        reason: upcomingLeaveReq.reason ?? '',
-                      ),
-                    );
-                  },
-                ),
-              );
-            }
-          }),
-          Obx(() {
-            if (leaveController.isFetchingPastLeaves.value) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                child: ShimmerLoader(
-                  itemCount: 5,
-                  height: 120.h,
-                  width: double.infinity,
-                  seprator: kHeight5,
-                ),
-              );
-            } else if (leaveController.pastLeaveRequests.isEmpty) {
-              return ErrorRefreshIndicator(
-                onRefresh: () {
-                  // Past leaves
-                  leaveController.upcomingOrPast.value = false;
-                  leaveController.getPastLeaveRequests();
-                },
-                errorMessage: 'No Past Leave Requests',
-                image: emptyNodata2,
-                shrinkWrap: true,
-              );
-            } else {
-              return RefreshIndicator(
-                onRefresh: () async {
-                  // Past leaves
-                  leaveController.upcomingOrPast.value = false;
-                  leaveController.getPastLeaveRequests();
-                },
-                child: ListView.builder(
-                  controller: leaveController.pastLeavesScrollController,
-                  itemCount: leaveController.pastLeaveRequests.length +
-                      (leaveController.isPastLeavesLoadMore.value ? 1 : 0),
-                  itemBuilder: (context, inx) {
-                    if (inx == leaveController.pastLeaveRequests.length &&
-                        leaveController.isPastLeavesLoadMore.value) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                        child: ShimmerLoader(
-                          itemCount: 1,
-                          height: 120.h,
-                          width: double.infinity,
-                          seprator: kHeight5,
-                        ),
-                      );
-                    }
-                    final pastLeaveReq = leaveController.pastLeaveRequests[inx];
-                    // Handle null cases for dates
-                    String fromDateStr = pastLeaveReq.fromDate ?? '';
-                    String toDateStr = pastLeaveReq.toDate ?? '';
-                    List<String> customDates = pastLeaveReq.customDates ?? [];
-
-                    String displayDate = "";
-                    int appliedDays = 1; // Default to 1 day
-                    bool isCustomDates =
-                        false; // Flag to check if using custom dates
-
-                    if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
-                      // Case 1: fromDate & toDate exist → Show range
-                      displayDate =
-                          "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
-                      appliedDays = DateTime.parse(toDateStr)
-                              .difference(DateTime.parse(fromDateStr))
-                              .inDays +
-                          1;
-                    } else if (customDates.isNotEmpty) {
-                      // Case 2: customDates exist → Show all dates
-                      displayDate = DateTimeFormater.formatDateOnly(
-                          customDates.join(", "));
-                      appliedDays = customDates.length;
-                      isCustomDates = true;
-                    } else if (fromDateStr.isNotEmpty) {
-                      // Case 3: Only fromDate exists → Show single date
-                      displayDate =
-                          DateTimeFormater.formatDateOnly(fromDateStr);
-                      appliedDays = 1;
-                    }
-                    return FadeInRight(
-                      animate: true,
-                      child: UpcomingLeavesCard(
-                        requestId: pastLeaveReq.id ?? '',
-                        imageUrl: pastLeaveReq.profilePicture ?? '',
-                        appliedDays:
-                            '$appliedDays ${isCustomDates ? "Day" : "Days"}',
-                        date: displayDate,
-                        employeeName: pastLeaveReq.name ?? '',
-                        lastLeave: 'Jan 1st 2024',
-                        leaveBalance: '15',
-                        reason: pastLeaveReq.reason ?? '',
-                      ),
-                    );
-                  },
-                ),
-              );
-            }
-          }),
+          _buildLeaveList(leaveController, true),
+          _buildLeaveList(leaveController, false),
         ],
       ),
     );
+  }
+
+  Widget _buildLeaveList(LeaveController leaveController, bool isUpcoming) {
+    return Obx(() {
+      final isLoading = isUpcoming
+          ? leaveController.isFetchingUpcomingLeaves.value
+          : leaveController.isFetchingPastLeaves.value;
+      final leaveRequests = isUpcoming
+          ? leaveController.upcomingLeveRequests
+          : leaveController.pastLeaveRequests;
+      final isLoadMore = isUpcoming
+          ? leaveController.isUpcomingLeavesLoadMore.value
+          : leaveController.isPastLeavesLoadMore.value;
+      final scrollController = isUpcoming
+          ? leaveController.upcomingLeavesScrollController
+          : leaveController.pastLeavesScrollController;
+
+      if (isLoading) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5),
+          child: ShimmerLoader(
+            itemCount: 5,
+            height: 120.h,
+            width: double.infinity,
+            seprator: kHeight5,
+          ),
+        );
+      } else if (leaveRequests.isEmpty) {
+        return ErrorRefreshIndicator(
+          refreshOrTryAgain: isUpcoming
+              ? leaveController.isFetchingUpcomingLeavesError.value
+              : leaveController.isFetchingPastLeavesError.value,
+          onRefresh: () => isUpcoming
+              ? leaveController.getUpcomingLeaveRequests()
+              : leaveController.getPastLeaveRequests(),
+          errorMessage: isUpcoming
+              ? 'No Upcoming Leave Requests'
+              : 'No Past Leave Requests',
+          image: emptyNodata2,
+          shrinkWrap: true,
+        );
+      } else {
+        return RefreshIndicator(
+          onRefresh: () async => isUpcoming
+              ? leaveController.getUpcomingLeaveRequests()
+              : leaveController.getPastLeaveRequests(),
+          child: ListView.builder(
+            controller: scrollController,
+            itemCount: leaveRequests.length + (isLoadMore ? 1 : 0),
+            itemBuilder: (context, index) {
+              if (index == leaveRequests.length && isLoadMore) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                  child: ShimmerLoader(
+                    itemCount: 1,
+                    height: 120.h,
+                    width: double.infinity,
+                  ),
+                );
+              }
+              final leaveReq = leaveRequests[index];
+              return Builder(
+                builder: (context) {
+                  return isUpcoming
+                      ? FadeInLeft(
+                          animate: true,
+                          child: UpcomingLeavesCard(
+                            ifPastOrUpcoming: false,
+                            requestId: leaveReq.id ?? '',
+                            imageUrl: leaveReq.profilePicture ?? '',
+                            appliedDays:
+                                '${_calculateAppliedDays(leaveReq)} Days',
+                            date: _formatLeaveDates(leaveReq),
+                            employeeName: leaveReq.name ?? '',
+                            lastLeave: 'Jan 1st 2024',
+                            leaveBalance: '15',
+                            reason: leaveReq.reason ?? '',
+                            pastRequests: null,
+                            upcomingRequests: leaveReq,
+                          ),
+                        )
+                      : FadeInRight(
+                          animate: true,
+                          child: UpcomingLeavesCard(
+                            ifPastOrUpcoming: true,
+                            requestId: leaveReq.id ?? '',
+                            imageUrl: leaveReq.profilePicture ?? '',
+                            appliedDays:
+                                '${_calculateAppliedDays(leaveReq)} Days',
+                            date: _formatLeaveDates(leaveReq),
+                            employeeName: leaveReq.name ?? '',
+                            lastLeave: 'Jan 1st 2024',
+                            leaveBalance: '15',
+                            reason: leaveReq.reason ?? '',
+                            pastRequests: leaveReq,
+                            upcomingRequests: null,
+                          ),
+                        );
+                },
+              );
+            },
+          ),
+        );
+      }
+    });
   }
 }

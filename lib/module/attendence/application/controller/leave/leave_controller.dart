@@ -43,6 +43,8 @@ class LeaveController extends GetxController {
   RxBool isCancellingLeave = false.obs;
   RxBool isFetchingPastLeaves = false.obs;
   RxBool isFetchingUpcomingLeaves = false.obs;
+  RxBool isFetchingPastLeavesError = false.obs;
+  RxBool isFetchingUpcomingLeavesError = false.obs;
   RxBool isApprove = false.obs;
   RxBool isReject = false.obs;
   RxBool isUpcomingLeavesLoadMore = false.obs;
@@ -252,6 +254,7 @@ class LeaveController extends GetxController {
 
   Future<void> getUpcomingLeaveRequests() async {
     isFetchingUpcomingLeaves.value = true;
+    isFetchingPastLeavesError.value = false;
     upcomingLeavePage = 1;
 
     if (managementSide.value) {
@@ -288,6 +291,7 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) {
         isFetchingUpcomingLeaves.value = false;
+        isFetchingPastLeavesError.value = true;
       },
       (success) {
         isFetchingUpcomingLeaves.value = false;
@@ -346,6 +350,7 @@ class LeaveController extends GetxController {
 
   Future<void> getPastLeaveRequests() async {
     isFetchingPastLeaves.value = true;
+    isFetchingPastLeavesError.value = false;
     pastLeavePage = 1;
     if (!managementSide.value) {
       pastLeaves.value = [];
@@ -380,6 +385,7 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) {
         isFetchingPastLeaves.value = false;
+        isFetchingPastLeavesError.value = true;
       },
       (success) {
         isFetchingPastLeaves.value = false;
