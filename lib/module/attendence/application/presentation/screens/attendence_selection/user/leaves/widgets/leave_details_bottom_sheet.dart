@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
@@ -9,6 +11,7 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
@@ -246,7 +249,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   ),
                 ),
               adjustHieght(15.h),
-              if (leave.status == 'pending')
+              if (leave.status == 'pending' || leave.status == 'approved')
                 Center(
                   child: FadeInUp(
                     animate: true,
@@ -258,9 +261,22 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                         width: 250.w,
                         text: 'Cancel Leave Request',
                         onTap: () {
-                          GoRouter.of(context).pop(context);
-                          showCancelLeaveDialog(context, leaveController,
-                              leaveId, fromDate, toDate, customDates);
+                          if (leave.status == 'pending' &&
+                              (customDates.length > 1)) {
+                            GoRouter.of(context).pop(context);
+                            showConfirmationDialog(
+                              title: 'Cancel Leave Request',
+                              actionButton: 'Confirm',
+                              heading:
+                                  'Are you sure you want to cancel this leave request?',
+                              context,
+                              onPressed: () {},
+                            );
+                          } else {
+                            GoRouter.of(context).pop(context);
+                            showCancelLeaveDialog(context, leaveController,
+                                leaveId, fromDate, toDate, customDates);
+                          }
                         }),
                   ),
                 ),
@@ -383,6 +399,9 @@ void showCancelLeaveDialog(
                         color: kneon.withOpacity(0.1),
                         elevation: 0,
                         child: CheckboxListTile(
+                          activeColor: kneon,
+                          checkColor: kwhite,
+                          side: const BorderSide(color: kGreyNormal),
                           title: Text(date,
                               style: Theme.of(context).textTheme.displaySmall),
                           value: isSelected,
@@ -403,41 +422,49 @@ void showCancelLeaveDialog(
               ],
             ),
             actions: [
-              TextButton(
-                onPressed: () => GoRouter.of(dialogContext).pop(),
-                child: Text("Cancel",
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(fontSize: 13.sp, color: kneon)),
-              ),
-              TextButton(
-                onPressed: () {
-                  if (selectedDates.isNotEmpty) {
-                    leaveController.cancelLeaveRequest(
-                      leaveCancelModel: LeaveCancelModel(
-                        requestId: leaveId,
-                        cancelledDates: selectedDates,
-                      ),
-                    );
-                    GoRouter.of(dialogContext).pop();
-                  } else {
-                    showCustomToast(
-                        message: "Please select at least one date.",
-                        backgroundColor: kred);
-                  }
-                },
-                child: Obx(
-                  () => Text(
-                    leaveController.isCancellingLeave.value
-                        ? 'Loading'
-                        : "Confirm",
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(fontSize: 13.sp, color: kneon),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: EventButton(
+                      onTap: () => GoRouter.of(dialogContext).pop(),
+                      text: "Cancel",
+                      outlineBorder: true,
+                      textColr: kneon,
+                      outlineBorderClr: kneon,
+                    ),
                   ),
-                ),
+                  adjustWidth(5.w),
+                  Obx(() => Expanded(
+                        child: EventButton(
+                          onTap: () {
+                            if (selectedDates.isNotEmpty) {
+                              List<String> formattedDates =
+                                  selectedDates.map((date) {
+                                return DateTimeFormater.formatYearMonthDate2(
+                                    date);
+                              }).toList();
+                              leaveController.cancelLeaveRequest(
+                                leaveCancelModel: LeaveCancelModel(
+                                  requestId: leaveId,
+                                  cancelledDates: formattedDates,
+                                ),
+                              );
+                              GoRouter.of(dialogContext).pop();
+                            } else {
+                              showCustomToast(
+                                  message: "Please select at least one date.",
+                                  backgroundColor: kred);
+                            }
+                          },
+                          textColr: kwhite,
+                          showGradiant: false,
+                          text: leaveController.isCancellingLeave.value
+                              ? 'Loading'
+                              : "Confirm",
+                        ),
+                      )),
+                ],
               ),
             ],
           );

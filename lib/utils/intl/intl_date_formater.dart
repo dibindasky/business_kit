@@ -518,6 +518,25 @@ class DateTimeFormater {
     return formattedDate;
   }
 
+  static String formatYearMonthDate2(String date) {
+    try {
+      DateTime parsedDate;
+
+      // Handle "MMM dd, yyyy" format (e.g., "Mar 10, 2025")
+      if (RegExp(r'^[A-Za-z]{3} \d{1,2}, \d{4}$').hasMatch(date)) {
+        parsedDate = DateFormat("MMM dd, yyyy").parse(date);
+      } else {
+        // Try parsing directly
+        parsedDate = DateTime.parse(date);
+      }
+
+      // Convert to "yyyy-MM-dd"
+      return DateFormat("yyyy-MM-dd").format(parsedDate);
+    } catch (e) {
+      return date; // Return original if parsing fails
+    }
+  }
+
   /// return format  == > 13:30
   static String extractTime(String date) {
     if (date == '') return '';
