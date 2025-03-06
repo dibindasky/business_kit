@@ -254,7 +254,7 @@ class LeaveController extends GetxController {
 
   Future<void> getUpcomingLeaveRequests() async {
     isFetchingUpcomingLeaves.value = true;
-    isFetchingPastLeavesError.value = false;
+    isFetchingUpcomingLeavesError.value = false;
     upcomingLeavePage = 1;
 
     if (managementSide.value) {
@@ -291,7 +291,7 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) {
         isFetchingUpcomingLeaves.value = false;
-        isFetchingPastLeavesError.value = true;
+        isFetchingUpcomingLeavesError.value = true;
       },
       (success) {
         isFetchingUpcomingLeaves.value = false;
