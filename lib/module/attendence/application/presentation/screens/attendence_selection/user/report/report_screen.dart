@@ -39,7 +39,7 @@ class AttendenceReportScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: 5),
                 child: Text(
-                  'Raise new report',
+                  'Pending reports',
                   style: Theme.of(context)
                       .textTheme
                       .displaySmall
@@ -78,7 +78,7 @@ class AttendenceReportScreen extends StatelessWidget {
                                 caseId: pendingReport.id ?? '',
                                 model: pendingReport);
                           },
-                          color: kgreen.withOpacity(0.2),
+                          color: kneon.withOpacity(0.2),
                           title1:
                               pendingReport.reportAbout ?? 'Questions about',
                           status: pendingReport.status ?? 'How to Invest',
