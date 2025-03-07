@@ -116,7 +116,7 @@ class AuthenticationController extends GetxController {
       // GoRouter.of(context).pop();
       otpController.clear();
       showCustomToast(
-        message: l.message ?? errorMessage,
+        message: 'Invalid OTP. Please enter a valid OTP.',
         backgroundColor: kred,
       );
     }, (r) {
@@ -220,7 +220,7 @@ class AuthenticationController extends GetxController {
       // GoRouter.of(context).pop();
       otpController.clear();
       showCustomToast(
-        message: l.message ?? errorMessage,
+        message: 'Invalid OTP. Please enter a valid OTP.',
         backgroundColor: kred,
       );
     }, (r) {

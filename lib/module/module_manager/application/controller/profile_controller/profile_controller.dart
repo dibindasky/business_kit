@@ -319,7 +319,9 @@ class ProfileController extends GetxController {
       otpChangingLoading.value = false;
       Get.find<AuthenticationController>().otpController.clear();
       showCustomToast(
-          backgroundColor: kred, message: ifLeft.message ?? errorMessage);
+        backgroundColor: kred,
+        message: 'Invalid OTP. Please enter a valid OTP.',
+      );
     }, (ifRight) {
       Get.find<AuthenticationController>().otpController.clear();
       showCustomToast(message: 'Successfully updated');

@@ -61,7 +61,6 @@ import 'package:bizkit/module/biz_card/application/presentation/screens2/connect
 import 'package:bizkit/module/biz_card/application/presentation/screens2/connections/shared_cards_list_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens2/connections/view_all_connection_contacts.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens2/home/view/home_first_screen/first_half_sction/widgets/cards_based_on_user.dart';
-import 'package:bizkit/module/biz_card/application/presentation/screens2/notifications/notification_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens2/onbaording_screen/onbaording_screen.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens2/pdf/pdf_preview_screen.dart';
 import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/achievement.dart';
@@ -118,8 +117,11 @@ import 'package:go_router/go_router.dart';
 import '../../module/module_manager/application/presentation/screen/profile_screen/widgets/profile_screen_bottom_sheet.dart';
 import '../../module/task/domain/model/task/get_task_responce/attachment.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 class GoRouterConfig {
   static final router = GoRouter(
+    navigatorKey: navigatorKey,
     initialLocation: Routes.initial,
     routes: [
       ...generalRoutes,
