@@ -11,7 +11,7 @@ class BusinessBranchModel {
   @JsonKey(name: 'branch_contact_person')
   String? branchContactPerson;
   @JsonKey(name: 'branch_contact_number')
-  String? branchContactNumber;
+  List<String>? branchContactNumber;
   @JsonKey(name: 'business_details_id')
   String? businessDetailsId;
   @JsonKey(name: 'bizcard_id')

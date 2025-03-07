@@ -12,7 +12,9 @@ BusinessBranchModel _$BusinessBranchModelFromJson(Map<String, dynamic> json) =>
       branchLocation: json['branch_location'] as String?,
       branchAddress: json['branch_address'] as String?,
       branchContactPerson: json['branch_contact_person'] as String?,
-      branchContactNumber: json['branch_contact_number'] as String?,
+      branchContactNumber: (json['branch_contact_number'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       businessDetailsId: json['business_details_id'] as String?,
       bizcardId: json['bizcard_id'] as String?,
     );

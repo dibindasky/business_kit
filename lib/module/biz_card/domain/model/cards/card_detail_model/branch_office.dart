@@ -9,7 +9,7 @@ class BranchOffice {
   @JsonKey(name: 'branch_address')
   String? branchAddress;
   @JsonKey(name: 'branch_contact_number')
-  String? branchContactNumber;
+  List<String>? branchContactNumber;
   @JsonKey(name: 'branch_contact_person')
   String? branchContactPerson;
   @JsonKey(name: '_id')
@@ -24,7 +24,26 @@ class BranchOffice {
   });
 
   factory BranchOffice.fromJson(Map<String, dynamic> json) {
-    return _$BranchOfficeFromJson(json);
+    // return _$BranchOfficeFromJson(json);
+    List<String> branchContactNumber = [];
+    try {
+      branchContactNumber = (json['branch_contact_number'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          <String>[];
+    } catch (e) {
+      var ph = json['branch_contact_number'] as String?;
+      if (ph != null) {
+        branchContactNumber.add(ph);
+      }
+    }
+    return BranchOffice(
+      branchLocation: json['branch_location'],
+      branchAddress: json['branch_address'],
+      branchContactNumber: branchContactNumber,
+      branchContactPerson: json['branch_contact_person'],
+      id: json['_id'],
+    );
   }
 
   Map<String, dynamic> toJson() => _$BranchOfficeToJson(this);

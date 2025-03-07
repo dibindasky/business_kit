@@ -288,8 +288,8 @@ class BusinessDetailsScreen extends StatelessWidget {
                         data?.branchAddress ?? '';
                     businessController.businessBranchOfficeName.text =
                         data?.branchLocation ?? '';
-                    businessController.businessBranchOfficesPersonNumber.text =
-                        data?.branchContactNumber ?? '';
+                    // businessController.businessBranchOfficesPersonNumber.text =
+                    //     data?.branchContactNumber ?? '';
                     businessController.businessBranchOfficesPersonName.text =
                         data?.branchContactPerson ?? '';
                     showBranchDialoge(
