@@ -67,12 +67,12 @@ class _SetDurationDialogPolCreationState
                     onPressed: () {
                       GoRouter.of(context).pop();
                     },
-                    child: Text('Save', style: textThinStyle1)),
-                TextButton(
-                    onPressed: () {
-                      GoRouter.of(context).pop();
-                    },
                     child: Text('Close', style: textThinStyle1)),
+                // TextButton(
+                //     onPressed: () {
+                //       GoRouter.of(context).pop();
+                //     },
+                //     child: Text('Save', style: textThinStyle1)),
                 kWidth30
               ],
             ),

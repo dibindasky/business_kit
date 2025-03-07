@@ -66,6 +66,7 @@ class TaskDetailAttachmentsSection extends StatelessWidget {
                                 ))
                       : GestureDetector(
                           onTap: () {
+                            if (controller.isLoading.value) return;
                             GoRouter.of(context).pushNamed(
                                 Routes.taskAttachmetnsList,
                                 extra:

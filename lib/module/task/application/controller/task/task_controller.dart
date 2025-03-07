@@ -2664,6 +2664,12 @@ class CreateTaskController extends GetxController {
     loadingForNextActionDate.value = true;
     var localId = getUniqueId();
     var userData = await SecureStorage.getToken();
+    var action = NextActionDate(
+      date: nextActionDate.value,
+      description: nexActiondateDescriptionController.text,
+      byWhom: userData.uid,
+      localId: localId,
+    );
 
     var list = singleTask.value.nextActionDate
             ?.map(
@@ -2676,19 +2682,10 @@ class CreateTaskController extends GetxController {
             .toList() ??
         [];
 
-    list.add(NextActionDate(
-      date: nextActionDate.value,
-      description: nexActiondateDescriptionController.text,
-      byWhom: userData.uid,
-    ));
+    list.add(action);
 
     createNadModel.nextActionDate = list;
-    createNadModel.addedNextActionDate = NextActionDate(
-      date: nextActionDate.value,
-      description: nexActiondateDescriptionController.text,
-      byWhom: userData.uid,
-      localId: localId,
-    );
+    createNadModel.addedNextActionDate = action;
     createNadModel.updatedMessage =
         '''New Action Date has been added to '${singleTask.value.title ?? ''}'.''';
 

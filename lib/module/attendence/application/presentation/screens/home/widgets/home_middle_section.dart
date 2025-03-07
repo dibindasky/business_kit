@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/clocks_widget.dart';
@@ -12,6 +13,7 @@ import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 
@@ -68,26 +70,28 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                     final breaks = attendanceController.isUserOnBreak();
                     return AttendanceMiddleThreeTile(
                       onTap: () {
-                        if (attendanceController.isUserClockIn() &&
-                            !attendanceController.isUserClockOut()) {
-                          final breaks = attendanceController.isUserOnBreak();
-                          attendanceController.beakOutLoading.value = false;
-                          if (breaks == null) {
-                            showBreakDialog(context: context);
-                          } else {
-                            showBreakInDialog(context: context);
-                          }
-                        } else {
-                          showCustomToast(
-                              message: attendanceController.isUserClockOut()
-                                  ? 'Day Finished'
-                                  : 'Clock-In fist',
-                              backgroundColor: kneonDark);
-                        }
+                        GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
+                        // if (attendanceController.isUserClockIn() &&
+                        //     !attendanceController.isUserClockOut()) {
+                        //   final breaks = attendanceController.isUserOnBreak();
+                        //   attendanceController.beakOutLoading.value = false;
+                        //   if (breaks == null) {
+                        //     showBreakDialog(context: context);
+                        //   } else {
+                        //     showBreakInDialog(context: context);
+                        //   }
+                        // } else {
+                        //   showCustomToast(
+                        //       message: attendanceController.isUserClockOut()
+                        //           ? 'Day Finished'
+                        //           : 'Clock-In fist',
+                        //       backgroundColor: kneonDark);
+                        // }
                       },
-                      label: attendanceController.isUserOnBreak() != null
-                          ? 'Break In'
-                          : 'Break Out',
+                      label: 'Leaves',
+                      // label: attendanceController.isUserOnBreak() != null
+                      //     ? 'Break In'
+                      //     : 'Break',
                       icon: sandClockLottieAnimation,
                       repeat: breaks != null,
                       alignment: attendaceHomeController.alignments[0],
@@ -97,30 +101,17 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                   Obx(
                     () => AttendanceMiddleThreeTile(
                       onTap: () {
-                        if (!attendanceController.isUserClockIn()) {
+                        if (attendanceController.isUserClockOut()) {
                           // clock in
                           showClockInOrTrunOnLocationDialog(context: context);
-                        } else if (attendanceController.isUserClockIn() &&
-                            !attendanceController.isUserClockOut()) {
+                        } else if (!attendanceController.isUserClockOut()) {
                           // clock out
                           showClockOutOrTrunOnLocationDialog(context: context);
-                        } else if (attendanceController.isUserClockIn() &&
-                            attendanceController.isUserClockOut()) {
-                          showCustomToast(
-                              message: 'Day Finished',
-                              backgroundColor: kneonDark);
-                        } else {
-                          // handle next case if necessary
                         }
                       },
-                      label: attendanceController.isUserClockIn() &&
-                              attendanceController.isUserClockOut()
-                          ? 'Day Finished'
-                          : attendanceController.isUserClockIn()
-                              ? 'Clock Out'
-                              : !attendanceController.isUserClockOut()
-                                  ? 'Clock In'
-                                  : '',
+                      label: attendanceController.isUserClockIn()
+                          ? 'Clock Out'
+                          : 'Clock In',
                       icon: attendenceClockBtn,
                       image: true,
                       // icon: 'asset/module/attendance/clock_in.json',
@@ -137,6 +128,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                       icon: exitLottieAnimation,
                       repeat: false,
                       alignment: attendaceHomeController.alignments[2],
+                      label: 'Request',
                     ),
                   ),
                 ],
@@ -182,34 +174,30 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Obx(() {
-                  final dataNotEmpty = false;
-                  // attendanceController
-                  //         .attendence.value.attendance?.loginTime !=
-                  //     null;
+                  final dataNotEmpty = attendanceController.attendence.value
+                          .attendance?.attendaceRecord?.first.loginTime !=
+                      null;
                   return ClocksContainerWidget(
                     color: dataNotEmpty ? kblack : kGreyNormal,
-                    text1: 
-                    // attendanceController
-                    //         .attendence.value.attendance?.loginTime ??
-                    //     peltAndPellController.toDaysPellAndPelt.value
-                    //         .availablePellAndPelt?.loginTime ??
+                    text1: attendanceController.attendence.value.attendance
+                            ?.attendaceRecord?.first.loginTime ??
+                        peltAndPellController.toDaysPellAndPelt.value
+                            .availablePellAndPelt?.loginTime ??
                         "00:00",
                     text2: 'Clock-In',
                     loading: attendanceController.attendenceLoading.value,
                   );
                 }),
                 Obx(() {
-                  final dataNotEmpty = true;
-                  //  attendanceController
-                  //         .attendence.value.attendance?.logoutTime !=
-                  //     null;
+                  final dataNotEmpty = attendanceController.attendence.value
+                          .attendance?.attendaceRecord?.last.logoutTime !=
+                      null;
                   return ClocksContainerWidget(
                       color: dataNotEmpty ? kblack : kGreyNormal,
-                      text1: 
-                      // attendanceController
-                      //         .attendence.value.attendance?.logoutTime ??
-                      //     peltAndPellController.toDaysPellAndPelt.value
-                      //         .availablePellAndPelt?.logoutTime ??
+                      text1: attendanceController.attendence.value.attendance
+                              ?.attendaceRecord?.last.logoutTime ??
+                          peltAndPellController.toDaysPellAndPelt.value
+                              .availablePellAndPelt?.logoutTime ??
                           '00:00',
                       text2: 'Clock-Out',
                       loading: attendanceController.attendenceLoading.value,

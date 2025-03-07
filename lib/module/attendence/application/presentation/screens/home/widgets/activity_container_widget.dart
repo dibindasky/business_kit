@@ -1,5 +1,3 @@
-import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/break.dart';
-import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,9 +12,7 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
   final String trailingStatus;
   final double width;
   final double height;
-  final bool breakLoading;
-  final VoidCallback? breakInTap;
-  final Break? breaks;
+  final VoidCallback? onTap;
   final Color? color;
 
   const AttendenceActivityContainerWidget({
@@ -29,9 +25,7 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
     this.color,
     this.height = 65,
     this.width = 200,
-    this.breakInTap,
-    this.breakLoading = false,
-    this.breaks,
+    this.onTap,
   });
 
   @override
@@ -45,72 +39,68 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
           // color: color,
           borderRadius: kBorderRadius20,
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  CircleAvatar(
-                    radius: 18,
-                    backgroundColor: const Color(0xFFFEC8C3),
-                    child: Icon(
-                      icon,
-                      size: 18,
-                      color: const Color(0xFFFC4C3C),
-                    ),
-                  ),
-                  adjustWidth(10.w),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: kBorderRadius20,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Row(
                     children: [
-                      Text(title,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displayMedium
-                              ?.copyWith(
-                                fontSize: 12.sp,
-                              )),
-                      adjustHieght(3.h),
-                      Text(
-                        subTitle,
-                        style:
-                            Theme.of(context).textTheme.displaySmall?.copyWith(
-                                  color: kGreyNormal,
-                                  fontSize: 11.sp,
-                                ),
+                      CircleAvatar(
+                        radius: 18,
+                        backgroundColor: title == 'Clock-In'
+                            ? const Color(0xFFE3F8E9) // Light green for login
+                            : title == 'Clock-Out'
+                                ? const Color(
+                                    0xFFFEC8C3) // Light red for logout
+                                : kneonShade.withOpacity(0.3),
+                        child: Icon(
+                          icon,
+                          size: 18,
+                          color: title == 'Clock-In'
+                              ? Colors.green // Green for login
+                              : title == 'Clock-Out'
+                                  ? const Color(0xFFFC4C3C) // Red for logout
+                                  : kneonShade,
+                        ),
+                      ),
+                      adjustWidth(10.w),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(title,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayMedium
+                                    ?.copyWith(
+                                      fontSize: 12.sp,
+                                    )),
+                            adjustHieght(3.h),
+                            Text(
+                              subTitle,
+                              maxLines: 3,
+                              overflow: TextOverflow.clip,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(
+                                    color: kGreyNormal,
+                                    fontSize: 11.sp,
+                                  ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
-                ],
-              ),
-              if (breakInTap != null && breakLoading)
-                const LoadingLineSpinFadeLoaderAnimation(width: 0.1)
-              else if (breakInTap != null)
-                InkWell(
-                  onTap: breakInTap,
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: kgrey.withOpacity(0.2),
-                            spreadRadius: 2,
-                            blurRadius: 5,
-                            offset: const Offset(0, 3),
-                          )
-                        ],
-                        color: koffWhite,
-                        borderRadius: kBorderRadius10,
-                        border: Border.all(color: neonShade)),
-                    child: Text('Break In',
-                        style: Theme.of(context).textTheme.displaySmall),
-                  ),
-                )
-              else
+                ),
+                adjustWidth(10.w),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -129,7 +119,8 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

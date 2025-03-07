@@ -1,3 +1,4 @@
+import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/data/service/pell_and_pelt/pell_and_pelt_service.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/pell_and_pelt_details.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.dart';
@@ -91,6 +92,8 @@ class PeltAndPellController extends GetxController {
             toDaysPellAndPelt.value = element;
           }
         }
+        Get.find<AttendenceController>().changeWorkModeSelection(
+            toDaysPellAndPelt.value.availablePellAndPelt?.workMode ?? '');
         peltAndPellDetailsList
             .removeWhere((e) => e.id == toDaysPellAndPelt.value.id);
         peltAndPellDetailsList.insert(0, toDaysPellAndPelt.value);

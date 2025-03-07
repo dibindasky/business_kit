@@ -15,6 +15,7 @@ class TaskTextField extends StatelessWidget {
       this.prefixIcon,
       this.controller,
       this.textCapitalization,
+      this.autovalidateMode = AutovalidateMode.onUserInteraction,
       this.onChanged,
       this.onTapOutside,
       this.maxLength,
@@ -46,6 +47,7 @@ class TaskTextField extends StatelessWidget {
   final bool? enabled;
   final bool autofocus;
   final TextInputAction? textImputAction;
+  final AutovalidateMode? autovalidateMode;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +57,7 @@ class TaskTextField extends StatelessWidget {
       textInputAction: textImputAction,
       showCursor: true,
       enabled: enabled,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
+      autovalidateMode: autovalidateMode,
       textCapitalization: textCapitalization ?? TextCapitalization.words,
       style: Theme.of(context).textTheme.displaySmall,
       maxLines: maxLines,

@@ -92,8 +92,9 @@ class DateTimeFormater {
 
   // Convert the DateTime to the user's local time zone
   static String formatDateOnly(String dateTime) {
-    final date = DateTime.parse(
+    final date = DateTime.tryParse(
         dateTime); // Convert the DateTime to the user's local time zone
+    if (date == null) return '';
     final localDateTime = date.toLocal();
     final updatedDateTime =
         localDateTime.add(const Duration(hours: 5, minutes: 30));
@@ -102,8 +103,9 @@ class DateTimeFormater {
   }
 
   static String formatTimeOnly(String dateTime) {
-    final date = DateTime.parse(
+    final date = DateTime.tryParse(
         dateTime); // Convert the DateTime to the user's local time zone
+    if (date == null) return '';
     final localDateTime = date.toLocal();
 
     // Add 5 hours and 30 minutes to the localDateTime
