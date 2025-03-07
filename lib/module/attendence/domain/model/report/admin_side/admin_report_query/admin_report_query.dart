@@ -8,8 +8,10 @@ class AdminReportQuery {
   String? reportType;
   @JsonKey(name: 'case_id')
   String? caseId;
+  @JsonKey(name: 'department_id')
+  String? departmentId;
 
-  AdminReportQuery({this.reportType, this.caseId});
+  AdminReportQuery({this.reportType, this.caseId, this.departmentId});
 
   factory AdminReportQuery.fromJson(Map<String, dynamic> json) {
     return _$AdminReportQueryFromJson(json);
@@ -20,9 +22,12 @@ class AdminReportQuery {
     if (reportType != null && reportType!.isNotEmpty) {
       data["report_type"] = reportType;
     }
-      if (caseId != null && caseId!.isNotEmpty) {
-        data["case_id"] = caseId;
-      }
+    if (caseId != null && caseId!.isNotEmpty) {
+      data["case_id"] = caseId;
+    }
+    if (departmentId != null && departmentId!.isNotEmpty) {
+      data["department_id"] = departmentId;
+    }
     return data;
     // final json = _$AdminReportQueryToJson(this);
     // json.removeWhere(
@@ -33,10 +38,12 @@ class AdminReportQuery {
   AdminReportQuery copyWith({
     String? reportType,
     String? caseId,
+    String? departmentId,
   }) {
     return AdminReportQuery(
       reportType: reportType ?? this.reportType,
       caseId: caseId ?? this.caseId,
+      departmentId: departmentId ?? this.departmentId,
     );
   }
 }

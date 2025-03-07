@@ -188,6 +188,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
                 controller: widget.controller,
                 keyboardType: widget.inputType ?? TextInputType.name,
                 decoration: InputDecoration(
+                        alignLabelWithHint: true, // This is the key part! // Keeps label on top
                     counter: const SizedBox.shrink(),
                     suffixIcon: widget.suffixIcon ??
                         (isDropdownVisible &&

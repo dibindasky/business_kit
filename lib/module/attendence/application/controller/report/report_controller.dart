@@ -49,7 +49,7 @@ class ReportController extends GetxController {
     pendingReportLoading.value = true;
     final result = fromAdmin
         ? await reportService.fetchAdminReportList(
-            adminReportQuery: AdminReportQuery(reportType: 'pending'))
+            adminReportQuery: AdminReportQuery(reportType: 'pending',departmentId: selectedPendingDepartment.value.id))
         : await reportService.fetchReportList(reportType: 'pending');
     result.fold((failed) {
       showCustomToast(
@@ -76,7 +76,7 @@ class ReportController extends GetxController {
     resolvedeportLoading.value = true;
     final result = fromAdmin
         ? await reportService.fetchAdminReportList(
-            adminReportQuery: AdminReportQuery(reportType: 'resolved'))
+            adminReportQuery: AdminReportQuery(reportType: 'resolved',departmentId: selectedResolvedDepartment.value.id))
         : await reportService.fetchReportList(reportType: 'resolved');
     result.fold((failed) {
       showCustomToast(
@@ -139,6 +139,8 @@ class ReportController extends GetxController {
   final reportAboutController = TextEditingController();
   final reportSolutionController = TextEditingController();
   Rx<Department> selectedDepartment = Department().obs;
+  Rx<Department> selectedPendingDepartment = Department().obs;
+  Rx<Department> selectedResolvedDepartment = Department().obs;
   final reportDocuments = <Document>[].obs;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -251,6 +253,4 @@ class ReportController extends GetxController {
     });
     reportResolveLoading.value = false;
   }
-
-  
 }
