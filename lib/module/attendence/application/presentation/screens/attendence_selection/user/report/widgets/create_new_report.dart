@@ -1,20 +1,17 @@
 // ignore_for_file: must_be_immutable
 
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_success_dialog.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/dailog.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/text_field/auto_fill_text_field.dart';
-import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
-
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import '../../../../../../../../../utils/widgets/event_button.dart';
 
 class AttendenceCreateNewReportScreen extends StatefulWidget {
@@ -70,7 +67,7 @@ class _AttendenceCreateNewReportScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 5, right: 10),
+                        padding: const EdgeInsets.only(right: 15),
                         child: AutocompleteTextField(
                           controller: reportController.reportAboutController,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -80,106 +77,103 @@ class _AttendenceCreateNewReportScreenState
                         ),
                       ),
                       // adjustHieght(15.h),
-                      Obx(() => Card(
-                            elevation: 0,
-                            child: Container(
-                                width: 320.w,
-                                height: 45.h,
-                                decoration: BoxDecoration(
-                                    borderRadius: kBorderRadius10,
-                                    border: Border.all(
-                                        color: reportController
-                                                    .departmentErrorCheckk
-                                                    .value &&
-                                                (reportController
-                                                        .selectedDepartment
-                                                        .value
-                                                        .id
-                                                        ?.isEmpty ??
-                                                    true)
-                                            ? kred
-                                            : kGreyNormal.withOpacity(0.4))),
-                                child: Obx(() {
-                                  return DropdownButtonHideUnderline(
-                                    child: DropdownButton<Department>(
-                                      isExpanded: true,
-                                      icon: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 15),
-                                        child: reportController
-                                                .departmentReportLoading.value
-                                            ? const SizedBox(
-                                                height: 25,
-                                                width: 25,
-                                                child:
-                                                    CircularProgressIndicator())
-                                            : const Icon(Icons
-                                                .keyboard_arrow_down_rounded),
-                                      ),
-                                      hint: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 17),
+                      Obx(() => Container(
+                          width: 320.w,
+                          height: 40.h,
+                          decoration: BoxDecoration(
+                            color: knill,
+                              borderRadius: kBorderRadius10,
+                              border: Border.all(
+                                  color: reportController
+                                              .departmentErrorCheckk
+                                              .value &&
+                                          (reportController
+                                                  .selectedDepartment
+                                                  .value
+                                                  .id
+                                                  ?.isEmpty ??
+                                              true)
+                                      ? kred
+                                      : kGreyNormal.withOpacity(0.4))),
+                          child: Obx(() {
+                            return DropdownButtonHideUnderline(
+                              child: DropdownButton<Department>(
+                                isExpanded: true,
+                                icon: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 15),
+                                  child: reportController
+                                          .departmentReportLoading.value
+                                      ? const SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child:
+                                              CircularProgressIndicator(strokeWidth: 2,))
+                                      : const Icon(Icons
+                                          .keyboard_arrow_down_rounded),
+                                ),
+                                hint: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 17),
+                                  child: Text(
+                                    reportController.selectedDepartment
+                                            .value.department ??
+                                        'Department',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                ),
+                                items: reportController.departmentReport
+                                        .value.departments
+                                        ?.map<
+                                                DropdownMenuItem<
+                                                    Department>>(
+                                            (Department dept) {
+                                      return DropdownMenuItem<Department>(
+                                        value:
+                                            dept, // Extract department name
                                         child: Text(
-                                          reportController.selectedDepartment
-                                                  .value.department ??
-                                              'Department',
+                                          dept.department ?? '',
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall,
                                         ),
-                                      ),
-                                      items: reportController.departmentReport
-                                              .value.departments
-                                              ?.map<
-                                                      DropdownMenuItem<
-                                                          Department>>(
-                                                  (Department dept) {
-                                            return DropdownMenuItem<Department>(
-                                              value:
-                                                  dept, // Extract department name
-                                              child: Text(
-                                                dept.department ?? '',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall,
-                                              ),
-                                            );
-                                          }).toList() ??
-                                          [],
-                                      onChanged: (Department? value) {
-                                        if (value != null) {
-                                          reportController
-                                              .selectedDepartment.value = value;
-                                        }
-                                      },
-                                    ),
-                                  );
-                                })),
-                          )),
+                                      );
+                                    }).toList() ??
+                                    [],
+                                onChanged: (Department? value) {
+                                  if (value != null) {
+                                    reportController
+                                        .selectedDepartment.value = value;
+                                  }
+                                },
+                              ),
+                            );
+                          }))),
                       adjustHieght(5.h),
                       Padding(
-                        padding: const EdgeInsets.only(left: 5, right: 10),
+                        padding: const EdgeInsets.only(right: 15),
                         child: AutocompleteTextField(
                           validate: Validate.notNull,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           controller: reportController.reportSolutionController,
                           label: 'Report Description',
                           hintText: 'write here',
+                          maxLines: 5,
+                          maxLength: 250,
                         ),
                       ),
                       adjustHieght(5.h),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 7),
-                        child: Text(
-                          'Attachments',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400,
-                              ),
-                        ),
+                      Text(
+                        'Attachments',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
                       ),
                       if (reportController.selectedFiles.isEmpty)
                         // adjustHieght(5.h),
@@ -318,6 +312,33 @@ class _AttendenceCreateNewReportScreenState
                                                 ),
                                               ),
                                             ),
+                                            Positioned(
+                                right: 15,
+                                top: 5,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    showConfirmationDialog(
+                                      context,
+                                      heading:
+                                          'Are you sure you want to remove',
+                                      title: 'Remove Confirmation',
+                                      actionButton: 'Remove',
+                                      onPressed: () {
+                                        reportController.selectedFiles.remove(file);
+                                      },
+                                    );
+                                  },
+                                  child: const CircleAvatar(
+                                    backgroundColor: kblack,
+                                    radius: 10,
+                                    child: Icon(
+                                      Icons.close,
+                                      color: kwhite,
+                                      size: 12,
+                                    ),
+                                  ),
+                                ),
+                              ),
                                           ],
                                         ),
                                       )

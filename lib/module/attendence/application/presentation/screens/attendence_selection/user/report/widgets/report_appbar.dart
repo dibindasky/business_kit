@@ -1,4 +1,5 @@
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -44,6 +45,12 @@ class AttendenceReportAppbar extends StatelessWidget {
           onTap: () {
             GoRouter.of(context).pushNamed(Routes.attendenceCreateNewReport);
             reportController.fetchDepartmentReport();
+            reportController.departmentErrorCheckk.value=false;
+            reportController.reportAboutController.clear();
+            reportController.reportSolutionController.clear();
+            reportController.reportDocuments.clear();
+            reportController.selectedDepartment.value=Department();
+            reportController.selectedFiles.clear();
           },
           child: Text(
             'New Report',
