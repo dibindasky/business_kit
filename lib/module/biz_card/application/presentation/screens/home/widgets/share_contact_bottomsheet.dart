@@ -24,7 +24,7 @@ class ShareCardThroughContactBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     log('BIZCARD ID ===> $cardId');
     return Container(
-      height: khieght,
+      height: 500,
       width: double.infinity,
       color: Theme.of(context).scaffoldBackgroundColor,
       child: GetBuilder<ContactsController>(

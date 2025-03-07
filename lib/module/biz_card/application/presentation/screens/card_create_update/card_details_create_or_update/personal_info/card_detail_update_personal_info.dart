@@ -282,11 +282,17 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                               );
                             },
                             child: AutocompleteTextField(
-                              validate: Validate.phone,
+                              validate: Validate.ifValidnumber,
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               suffixIcon: InkWell(
                                   onTap: () {
                                     if (personalDataPhoneNumber.currentState!
-                                        .validate()) {
+                                            .validate() &&
+                                        personalController
+                                            .personalPhoneController
+                                            .text
+                                            .isNotEmpty) {
                                       FocusScopeNode().unfocus();
                                       personalController
                                           .addPeresonalPhoneNumber(

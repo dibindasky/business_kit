@@ -5,6 +5,7 @@ import 'package:bizkit/module/biz_card/application/presentation/screens/card_cre
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/widgets/card_detail_update_button_container.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_create_update/widgets/skip_or_continue_button.dart';
 import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/branch_office.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/debouncer/debouncer.dart';
 import 'package:bizkit/utils/formating/text_input_formating.dart';
@@ -77,7 +78,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 label: 'Designation',
                 doAutoFill: false,
                 validate: Validate.notNull,
-                maxLength: 10,
+                maxLength: 30,
                 controller: businessController.companyDesignation,
                 autocompleteItems: const [],
                 autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -118,7 +119,9 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                             suffixIcon: InkWell(
                                 onTap: () {
                                   if (businessDataPhoneNumber.currentState!
-                                      .validate()) {
+                                          .validate() &&
+                                      businessController
+                                          .companyNumber.text.isNotEmpty) {
                                     FocusScopeNode().unfocus();
                                     businessController.addBusinessPhoneNumber(
                                         context,
@@ -203,7 +206,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                       text: 'Company Achievements'),
                 ),
               ),
-              kHeight20,  
+              kHeight20,
               // social media handles
               Obx(() => ImageOrTextPreviewUnderWidget(
                     onItemTap: (value, index) {
@@ -269,8 +272,8 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                         data?.branchAddress ?? '';
                     businessController.businessBranchOfficeName.text =
                         data?.branchLocation ?? '';
-                    businessController.businessBranchOfficesPersonNumber.text =
-                        data?.branchContactNumber ?? '';
+                    businessController.branchOfficePhoneNumbers.value =
+                        data?.branchContactNumber ?? <String>[];
                     businessController.businessBranchOfficesPersonName.text =
                         data?.branchContactPerson ?? '';
                     showBranchDialoge(
@@ -318,6 +321,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
 
 // branch office Dialoge box
 showBranchDialoge(context, String? id, int? index) {
+  final GlobalKey<FormState> branchOfficePhoneNumber = GlobalKey();
   showDialog(
     context: context,
     builder: (context) {
@@ -335,13 +339,37 @@ showBranchDialoge(context, String? id, int? index) {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                          '${id != null ? 'Update' : 'Enter'} Branch Office Details',
-                          style: Theme.of(context).textTheme.displayMedium),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                                '${id != null ? 'Update' : 'Enter'} Branch Office Details',
+                                style:
+                                    Theme.of(context).textTheme.displayMedium),
+                          ),
+                          InkWell(
+                            onTap: () {
+                              GoRouter.of(context).pop();
+                            },
+                            child: const CircleAvatar(
+                              backgroundColor: kblack,
+                              radius: 15,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Icon(
+                                  Icons.close,
+                                  color: kwhite,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                       kHeight10,
                       CustomTextFormField(
                           labelText: 'Branch Name',
                           validate: Validate.notNull,
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
                           textCapitalization: TextCapitalization.words,
                           inputFormatters: [AlphabeticInputFormatter()],
                           controller:
@@ -349,6 +377,7 @@ showBranchDialoge(context, String? id, int? index) {
                       kHeight10,
                       CustomTextFormField(
                           validate: Validate.notNull,
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
                           labelText: 'Branch Address',
                           maxLines: 4,
                           maxlegth: 250,
@@ -363,14 +392,53 @@ showBranchDialoge(context, String? id, int? index) {
                           controller: businessController
                               .businessBranchOfficesPersonName),
                       kHeight10,
-                      CustomTextFormField(
-                        inputFormatters: [NumericInputFormatter()],
-                        validate: Validate.ifValidnumber,
-                        maxlegth: 10,
-                        inputType: TextInputType.phone,
-                        labelText: 'Contact Number',
-                        controller: businessController
-                            .businessBranchOfficesPersonNumber,
+                      Form(
+                        key: branchOfficePhoneNumber,
+                        child: GetBuilder<BusinesDetailsController>(
+                          id: 'branchPhoneNumber',
+                          builder: (controller) =>
+                              ImageOrTextPreviewUnderWidget(
+                            // deleteItemLoadingIndex: 1,
+                            listString: controller.branchOfficePhoneNumbers,
+                            removeItem: (index) {
+                              showCustomConfirmationDialogue(
+                                context: context,
+                                onTap: () {
+                                  controller.deleteBranchPhoneNumber(index);
+                                },
+                                buttonText: 'Delete',
+                                title: 'Delete Confirmation',
+                                description:
+                                    'Are you sure you want to delete this phone number ?',
+                              );
+                            },
+                            child: AutocompleteTextField(
+                              validate: Validate.ifValidnumber,
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              suffixIcon: InkWell(
+                                  onTap: () {
+                                    if (branchOfficePhoneNumber.currentState!
+                                            .validate() &&
+                                        controller
+                                            .businessBranchOfficesPersonNumber
+                                            .text
+                                            .isNotEmpty) {
+                                      FocusScopeNode().unfocus();
+                                      controller.addBranchPhoneNumber(controller
+                                          .businessBranchOfficesPersonNumber
+                                          .text);
+                                    }
+                                  },
+                                  child: const Icon(Icons.add)),
+                              maxLength: 10,
+                              label: 'Phone Number',
+                              controller:
+                                  controller.businessBranchOfficesPersonNumber,
+                              inputType: TextInputType.phone,
+                            ),
+                          ),
+                        ),
                       ),
                       kHeight10,
                       Obx(
@@ -382,6 +450,7 @@ showBranchDialoge(context, String? id, int? index) {
                                   if (businessController
                                       .branchFormKey.currentState!
                                       .validate()) {
+                                    FocusScopeNode().unfocus();
                                     id == null
                                         ? businessController.branchAdding(
                                             context: context)

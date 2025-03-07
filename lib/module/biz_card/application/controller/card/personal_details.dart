@@ -105,7 +105,8 @@ class PersonalDetailsController extends GetxController {
   /// add phone number to personal data
   void addPeresonalPhoneNumber(BuildContext context, String phone) {
     if (personalPhoneNumbers.contains(phone)) {
-      showSnackbar(context, message: 'Phone number alredy exist');
+      showCustomToast(
+          message: 'Phone number alredy exist', backgroundColor: kred);
     } else {
       personalPhoneNumbers.insert(0, phone);
       personalPhoneController.text = '';

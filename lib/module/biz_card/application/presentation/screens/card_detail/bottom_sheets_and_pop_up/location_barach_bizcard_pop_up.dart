@@ -84,7 +84,7 @@ class BizcardDetailLocationListBranchSheet extends StatelessWidget {
                                   address: data?.branchAddress ?? '',
                                   contactPerson:
                                       data?.branchContactPerson ?? '',
-                                  phone: data?.branchContactNumber ?? '');
+                                  phone: data?.branchContactNumber);
                             },
                           ),
                         )

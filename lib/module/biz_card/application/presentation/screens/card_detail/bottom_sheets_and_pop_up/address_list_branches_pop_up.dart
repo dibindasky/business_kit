@@ -1,4 +1,6 @@
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/copy_clipboard/copy_clipboard.dart';
 import 'package:bizkit/utils/url_launcher/url_launcher_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,7 +17,7 @@ class AddressTilePopUp extends StatelessWidget {
 
   final String? location;
   final String? address;
-  final String? phone;
+  final List<String>? phone;
   final String? contactPerson;
 
   @override
@@ -35,35 +37,41 @@ class AddressTilePopUp extends StatelessWidget {
               _buildInfoRow(
                   Iconsax.user, "Contact Person", contactPerson, context),
             if (phone != null && phone!.isNotEmpty)
-              _buildInfoRow(Iconsax.call, "Phone", phone, context),
+              Column(
+                  children: List.generate(
+                phone?.length ?? 0,
+                (index) => _buildInfoRow(
+                    Iconsax.call, "Phone", phone?[index] ?? '', context,
+                    isPhone: true),
+              )),
 
             const SizedBox(height: 12),
 
             /// Action Buttons (Call & View Map)
             Row(
               children: [
-                if (phone != null && phone!.isNotEmpty)
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        LaunchUrl.launchCall(phone: phone ?? "");
-                      },
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: kneon, width: 1),
-                      ),
-                      icon: const Icon(Iconsax.call_calling, color: kneon),
-                      label: Text(
-                        'Call',
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: kneon),
-                      ),
-                    ),
-                  ),
-                if (phone != null && phone!.isNotEmpty)
-                  const SizedBox(width: 10),
+                // if (phone != null && phone!.isNotEmpty)
+                //   Expanded(
+                //     child: OutlinedButton.icon(
+                //       onPressed: () {
+                //         LaunchUrl.launchCall(phone: phone?.first ?? "");
+                //       },
+                //       style: OutlinedButton.styleFrom(
+                //         side: const BorderSide(color: kneon, width: 1),
+                //       ),
+                //       icon: const Icon(Iconsax.call_calling, color: kneon),
+                //       label: Text(
+                //         'Call',
+                //         overflow: TextOverflow.ellipsis,
+                //         style: Theme.of(context)
+                //             .textTheme
+                //             .bodySmall
+                //             ?.copyWith(color: kneon),
+                //       ),
+                //     ),
+                //   ),
+                // if (phone != null && phone!.isNotEmpty)
+                //   const SizedBox(width: 10),
                 if (address != null && address!.isNotEmpty)
                   Expanded(
                     child: ElevatedButton.icon(
@@ -95,22 +103,14 @@ class AddressTilePopUp extends StatelessWidget {
   /// Helper Widget for Building Rows
   Widget _buildInfoRow(
       IconData icon, String title, String? value, BuildContext context,
-      {int maxLines = 1}) {
+      {int maxLines = 1, bool isPhone = false}) {
     if (value == null || value.isEmpty) return const SizedBox();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon,
-                size: 20, color: Theme.of(context).colorScheme.primary),
-          ),
+          _iconBuilderButon(context, icon),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -136,7 +136,32 @@ class AddressTilePopUp extends StatelessWidget {
               ],
             ),
           ),
+          if (isPhone)
+            _iconBuilderButon(context, Icons.copy, onPressed: () {
+              copyToClipboard(text: value, context: context);
+            }),
+          kWidth10,
+          if (isPhone)
+            _iconBuilderButon(context, Iconsax.call_calling, onPressed: () {
+              LaunchUrl.launchCall(phone: value);
+            }),
         ],
+      ),
+    );
+  }
+
+  Widget _iconBuilderButon(BuildContext context, IconData icon,
+      {VoidCallback? onPressed}) {
+    return InkWell(
+      onTap: onPressed,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child:
+            Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
       ),
     );
   }

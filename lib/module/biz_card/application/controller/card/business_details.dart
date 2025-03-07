@@ -78,6 +78,7 @@ class BusinesDetailsController extends GetxController {
   TextEditingController businessBranchOfficeName = TextEditingController();
   TextEditingController businessBranchOfficesPersonNumber =
       TextEditingController();
+  RxList<String> branchOfficePhoneNumbers = <String>[].obs;
 
   /// business phone numbers
   RxList<String> businessPhoneNumbers = <String>[].obs;
@@ -161,13 +162,30 @@ class BusinesDetailsController extends GetxController {
     update(['businessPhoneNumber']);
   }
 
+  /// add branch office phone number to list
+  void addBranchPhoneNumber(String phone) {
+    if (branchOfficePhoneNumbers.contains(phone)) {
+      showCustomToast(message: 'Phone number already exists');
+    } else {
+      branchOfficePhoneNumbers.insert(0, phone);
+      businessBranchOfficesPersonNumber.text = '';
+    }
+    update(['branchPhoneNumber']);
+  }
+
+  /// remove branch phone number from list
+  void deleteBranchPhoneNumber(int index) {
+    branchOfficePhoneNumbers.removeAt(index);
+    update(['branchPhoneNumber']);
+  }
+
   void branchAdding({required BuildContext context}) async {
     branchLoading.value = true;
     final cardController = Get.find<CardController>();
     BusinessBranchModel branchModel = BusinessBranchModel(
         bizcardId: cardController.bizcardDetail.value.bizcardId,
         branchAddress: businessBranchOfficesAddress.text,
-        branchContactNumber: businessBranchOfficesPersonNumber.text,
+        branchContactNumber: branchOfficePhoneNumbers,
         branchContactPerson: businessBranchOfficesPersonName.text,
         branchLocation: businessBranchOfficeName.text,
         businessDetailsId:
@@ -207,7 +225,7 @@ class BusinesDetailsController extends GetxController {
         branchId: cardController
             .bizcardDetail.value.businessDetails?.branchOffices?[index].id,
         branchAddress: businessBranchOfficesAddress.text,
-        branchContactNumber: businessBranchOfficesPersonNumber.text,
+        branchContactNumber: branchOfficePhoneNumbers,
         branchContactPerson: businessBranchOfficesPersonName.text,
         branchLocation: businessBranchOfficeName.text,
         businessDetailsId:
@@ -250,6 +268,7 @@ class BusinesDetailsController extends GetxController {
     businessBranchOfficesPersonNumber.clear();
     businessBranchOfficesPersonName.clear();
     businessBranchOfficeName.clear();
+    branchOfficePhoneNumbers.clear();
   }
 
   void branchDelete(

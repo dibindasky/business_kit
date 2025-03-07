@@ -68,56 +68,57 @@ class _BizcardCreateOrUpdateScreenState
             ],
           ),
           kHeight10,
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: TabBar(
-              indicatorPadding: const EdgeInsets.all(5),
-              dividerColor: knill,
-              indicatorSize: TabBarIndicatorSize.tab,
-              tabAlignment: TabAlignment.start,
-              overlayColor: WidgetStateProperty.all(knill),
-              controller: tabController,
-              indicator: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary,
-                borderRadius: kBorderRadius20,
+          if (accessController.userRole.value != 'user')
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: TabBar(
+                indicatorPadding: const EdgeInsets.all(5),
+                dividerColor: knill,
+                indicatorSize: TabBarIndicatorSize.tab,
+                tabAlignment: TabAlignment.start,
+                overlayColor: WidgetStateProperty.all(knill),
+                controller: tabController,
+                indicator: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary,
+                  borderRadius: kBorderRadius20,
+                ),
+                unselectedLabelColor: kGreyNormal,
+                labelStyle: Theme.of(context).textTheme.displaySmall,
+                labelColor: kwhite,
+                isScrollable: true,
+                tabs: [
+                  const Tab(
+                      child: Text(
+                    'Personal Info',
+                    // style: Theme.of(context).textTheme.displaySmall,
+                  )),
+                  if (accessController.userRole.value == 'user')
+                    const Tab(
+                        child: Text(
+                      'Business Info',
+                      // style: Theme.of(context).textTheme.displaySmall,
+                    )),
+                  if (accessController.userRole.value == 'user')
+                    const Tab(
+                        child: Text(
+                      'Logo Story',
+                      // style: Theme.of(context).textTheme.displaySmall,
+                    )),
+                  if (accessController.userRole.value == 'user')
+                    const Tab(
+                        child: Text(
+                      'Products',
+                      // style: Theme.of(context).textTheme.displaySmall,
+                    )),
+                  if (accessController.userRole.value == 'user')
+                    const Tab(
+                        child: Text(
+                      'Commercial Info',
+                      // style: Theme.of(context).textTheme.displaySmall,
+                    )),
+                ],
               ),
-              unselectedLabelColor: kGreyNormal,
-              labelStyle: Theme.of(context).textTheme.displaySmall,
-              labelColor: kwhite,
-              isScrollable: true,
-              tabs: [
-                const Tab(
-                    child: Text(
-                  'Personal Info',
-                  // style: Theme.of(context).textTheme.displaySmall,
-                )),
-                if (accessController.userRole.value == 'user')
-                  const Tab(
-                      child: Text(
-                    'Business Info',
-                    // style: Theme.of(context).textTheme.displaySmall,
-                  )),
-                if (accessController.userRole.value == 'user')
-                  const Tab(
-                      child: Text(
-                    'Logo Story',
-                    // style: Theme.of(context).textTheme.displaySmall,
-                  )),
-                if (accessController.userRole.value == 'user')
-                  const Tab(
-                      child: Text(
-                    'Products',
-                    // style: Theme.of(context).textTheme.displaySmall,
-                  )),
-                if (accessController.userRole.value == 'user')
-                  const Tab(
-                      child: Text(
-                    'Commercial Info',
-                    // style: Theme.of(context).textTheme.displaySmall,
-                  )),
-              ],
             ),
-          ),
           kHeight10,
           Obx(
             () => Expanded(
@@ -126,20 +127,18 @@ class _BizcardCreateOrUpdateScreenState
                       child: CircularProgressIndicator(
                       strokeWidth: 2,
                     ))
-                  : TabBarView(
-                      controller: tabController,
-                      children: [
-                        CardUpdatePersonalDetails(),
-                        if (accessController.userRole.value == 'user')
-                          CardUpdateBusinesstDetails(),
-                        if (accessController.userRole.value == 'user')
-                          const CardUpdateLogoStoryDetails(),
-                        if (accessController.userRole.value == 'user')
-                          const CardUpdateProductDetails(),
-                        if (accessController.userRole.value == 'user')
-                          CardUpdateBankingDetails(),
-                      ],
-                    ),
+                  : accessController.userRole.value != 'user'
+                      ? CardUpdatePersonalDetails()
+                      : TabBarView(
+                          controller: tabController,
+                          children: [
+                            CardUpdatePersonalDetails(),
+                            CardUpdateBusinesstDetails(),
+                            const CardUpdateLogoStoryDetails(),
+                            const CardUpdateProductDetails(),
+                            CardUpdateBankingDetails(),
+                          ],
+                        ),
             ),
           ),
         ]),
