@@ -228,6 +228,7 @@ const emptyNodata4 = 'asset/images/Menstrual calendar-pana 1.png';
 
 const contactsTryAgain = 'asset/module/bizcard/contacts_try_again_img.png';
 
+const settingsPermission = 'asset/images/settings_permission_img.png';
 const emptyNotifications = 'asset/images/empty_notifications.png';
 //getting base64 String value based on format
 String getBase64Image(String format, String? base64String) {

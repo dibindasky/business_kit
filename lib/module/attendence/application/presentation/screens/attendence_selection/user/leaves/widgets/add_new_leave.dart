@@ -82,7 +82,7 @@ class _AttendenceAddNewLeaveScreenState
                               width: 320.w,
                               height: 45.h,
                               decoration: BoxDecoration(
-                                borderRadius: kBorderRadius5,
+                                borderRadius: kBorderRadius10,
                                 border: Border.all(
                                   color: leaveController.leaveTypeError.value
                                       ? kred
@@ -155,49 +155,56 @@ class _AttendenceAddNewLeaveScreenState
                             ),
                           )),
                       adjustHieght(5.h),
-                      Card(
-                        elevation: 0,
-                        child: Container(
-                          width: 320.w,
-                          height: 130.h,
-                          decoration: BoxDecoration(
-                            borderRadius: kBorderRadius5,
-                          ),
-                          child: TextFormField(
-                            maxLines: 7,
-                            autovalidateMode:
-                                AutovalidateMode.onUserInteraction,
-                            textCapitalization: TextCapitalization.sentences,
-                            validator: (value) {
-                              if (value!.trim().isEmpty) {
-                                return 'Reason is required';
-                              }
+                      Container(
+                        width: 320.w,
+                        height: 130.h,
+                        decoration: BoxDecoration(
+                          borderRadius: kBorderRadius5,
+                        ),
+                        child: TextFormField(
+                          maxLines: 11,
+                          autovalidateMode: AutovalidateMode.onUserInteraction,
+                          textCapitalization: TextCapitalization.sentences,
+                          validator: (value) {
+                            if (value!.trim().isEmpty) {
+                              return 'Reason is required';
+                            }
 
-                              return null;
-                            },
-                            controller: leaveController.leaveReasonController,
-                            style: Theme.of(context).textTheme.displaySmall,
-                            onTapOutside: (event) =>
-                                FocusScope.of(context).unfocus(),
-                            decoration: InputDecoration(
-                                errorBorder: OutlineInputBorder(
-                                    borderSide: const BorderSide(
-                                      color: kred,
-                                      width: 1,
-                                    ),
-                                    borderRadius: kBorderRadius10),
-                                errorStyle: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(color: kred, fontSize: 11.sp),
-                                fillColor: knill,
-                                border: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                hintText: 'Reason',
-                                hintStyle:
-                                    Theme.of(context).textTheme.displaySmall),
-                          ),
+                            return null;
+                          },
+                          controller: leaveController.leaveReasonController,
+                          style: Theme.of(context).textTheme.displaySmall,
+                          onTapOutside: (event) =>
+                              FocusScope.of(context).unfocus(),
+                          decoration: InputDecoration(
+                              focusedErrorBorder: OutlineInputBorder(
+                                  borderSide: const BorderSide(
+                                    color: kred,
+                                    width: 1,
+                                  ),
+                                  borderRadius: kBorderRadius10),
+                              errorBorder: OutlineInputBorder(
+                                  borderSide: const BorderSide(
+                                    color: kred,
+                                    width: 1,
+                                  ),
+                                  borderRadius: kBorderRadius10),
+                              errorStyle: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: kred, fontSize: 11.sp),
+                              fillColor: kwhite,
+                              border: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              enabledBorder: OutlineInputBorder(
+                                  borderSide: const BorderSide(
+                                    color: knill,
+                                    width: 1,
+                                  ),
+                                  borderRadius: kBorderRadius10),
+                              hintText: 'Reason',
+                              hintStyle:
+                                  Theme.of(context).textTheme.displaySmall),
                         ),
                       ),
                       adjustHieght(10.h),
@@ -426,7 +433,7 @@ class _AttendenceAddNewLeaveScreenState
                                 width: 320.w,
                                 height: 45.h,
                                 decoration: BoxDecoration(
-                                    borderRadius: kBorderRadius5,
+                                    borderRadius: kBorderRadius10,
                                     border: Border.all(
                                         color:
                                             leaveController.leaveDateError.value
@@ -569,10 +576,10 @@ class _AttendenceAddNewLeaveScreenState
                             }
                           }
 
-                          if (!leaveController.leaveTypeError.value &&
-                              leaveController.leaveRequestFormKey.currentState!
+                          if (leaveController.leaveRequestFormKey.currentState!
                                   .validate() &&
-                              !leaveController.leaveDateError.value) {
+                              !leaveController.leaveDateError.value &&
+                              !leaveController.leaveTypeError.value) {
                             leaveController.submitLeaveRequest(
                               context: context,
                               leaveRequestModel: LeaveRequestModel(
@@ -589,7 +596,7 @@ class _AttendenceAddNewLeaveScreenState
                             .textTheme
                             .bodySmall
                             ?.copyWith(fontSize: 13.sp),
-                        color: neonNewLinearGradient,
+                        showGradiant: false,
                       ),
                     );
                   }

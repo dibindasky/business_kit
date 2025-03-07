@@ -245,6 +245,18 @@ class LeavesTabView extends StatelessWidget {
                                             color: kGreyNormal,
                                           ),
                                     ),
+                                    if (leave.status == 'rejected')
+                                      const Spacer(),
+                                    if (leave.status == 'rejected')
+                                      Text(
+                                        'Rejected By',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(
+                                              color: kGreyNormal,
+                                            ),
+                                      ),
                                     if (leave.status == 'approved')
                                       const Spacer(),
                                     if (leave.status == 'approved')
@@ -282,6 +294,16 @@ class LeavesTabView extends StatelessWidget {
                                           .displayMedium
                                           ?.copyWith(fontSize: 12.sp),
                                     ),
+                                    if (leave.status == 'rejected')
+                                      const Spacer(),
+                                    if (leave.status == 'rejected')
+                                      Text(
+                                        'Name',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(fontSize: 12.sp),
+                                      ),
                                     if (leave.status == 'approved')
                                       const Spacer(),
                                     if (leave.status == 'approved')
