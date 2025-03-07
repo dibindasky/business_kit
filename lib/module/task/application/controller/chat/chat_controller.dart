@@ -202,6 +202,14 @@ class ChatController extends GetxController {
     });
     soundManager = SoundManager();
     selectedMessages.value = [];
+    showMentionList.clear();
+    mentionsMap.clear();
+    mentionTracker.clear();
+    controller.clear();
+    lastTypedText = '';
+    lastAtIndex = null;
+    cursorPosition = 0;
+    editingMessage = null;
     dateRangeSetter = {};
     isPlaying.value = false;
     isPaused.value = false;

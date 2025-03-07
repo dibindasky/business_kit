@@ -115,6 +115,7 @@ class _ScreenPollCreationState extends State<ScreenPollCreation> {
                   // counterText: '124',
                 ),
                 maxLength: 124,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value == null || value == '') {
                     return 'enter poll title/question.';
@@ -148,6 +149,7 @@ class _ScreenPollCreationState extends State<ScreenPollCreation> {
                           textCapitalization: TextCapitalization.sentences,
                           maxLength: 50,
                           controller: controller,
+                          autovalidateMode: AutovalidateMode.onUserInteraction,
                           style: Theme.of(context).textTheme.displaySmall,
                           decoration: InputDecoration(
                             prefixIcon:
