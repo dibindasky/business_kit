@@ -907,7 +907,7 @@ class ConnectionsController extends GetxController {
         loadingContact.value = '';
         showConfirmationDialog(
           context,
-          title: 'Connection Request!',
+          title: 'Connection not found!',
           actionButton: 'Request',
           heading: 'send connection request to ${userName ?? 'this user'}?',
           onPressed: () {

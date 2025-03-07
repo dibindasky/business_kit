@@ -22,10 +22,9 @@ class ShareCardThroughContactBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.lazyPut(() => ContactsController());
     log('BIZCARD ID ===> $cardId');
     return Container(
-      height: 500,
+      height: khieght,
       width: double.infinity,
       color: Theme.of(context).scaffoldBackgroundColor,
       child: GetBuilder<ContactsController>(
@@ -81,7 +80,7 @@ class ShareCardThroughContactBottomSheet extends StatelessWidget {
                                       ),
                                       IconButton(
                                         onPressed: () {
-                                          controller.getConnections(true);
+                                          controller.getConnections();
                                         },
                                         icon: const Icon(Icons.refresh_sharp),
                                         color: kneonShade,

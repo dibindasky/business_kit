@@ -101,6 +101,9 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                   Obx(
                     () => AttendanceMiddleThreeTile(
                       onTap: () {
+                        if (attendanceController.attendenceLoading.value) {
+                          return;
+                        }
                         if (attendanceController.isUserClockOut()) {
                           // clock in
                           showClockInOrTrunOnLocationDialog(context: context);

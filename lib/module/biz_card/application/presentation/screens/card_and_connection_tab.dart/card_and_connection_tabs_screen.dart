@@ -1,4 +1,5 @@
 import 'package:bizkit/module/biz_card/application/controller/connections/connections_controller.dart';
+import 'package:bizkit/module/biz_card/application/controller/contacts/contacts_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/navbar/navbar_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/card_and_connection_tab.dart/widgets/search_bar_widget.dart';
@@ -29,6 +30,7 @@ class _BizCardAndConnectionScreenState extends State<BizCardAndConnectionScreen>
   void initState() {
     super.initState();
     connectionController.fetchRecievedConnectionRequests();
+    Get.find<ContactsController>().checkContactInLocalAndCallFetch();
     tabBarController.tabController =
         TabController(length: 5, vsync: this, initialIndex: 0);
     tabBarController.tabController.addListener(() {
