@@ -82,10 +82,23 @@ class ContactsController extends GetxController {
     update(['share_contact']);
   }
 
+  Future<void> checkContactInLocalAndCallFetch() async {
+    final fetched = await LocalStoragePreferenceCard.getContactsFetchedOrNot();
+    print("checkContactInLocalAndCallFetch   -> $fetched");
+    if (fetched) {
+      await getConnectionsFromSqlTable();
+    } else {
+      await getConnections();
+    }
+  }
+
   /// check contacts fetching happend before or not and fetch if not else get data form local db
   Future<void> getConnections([bool refresh = false]) async {
     // LocalStoragePreferenceCard.setContactsFetchedOrNot(false);
     try {
+      fetchingLoading.value = true;
+      searchLoading.value = true;
+      update(['share_contact']);
       if (refresh) {
         await fetchCheckAndSave(refresh);
         return;

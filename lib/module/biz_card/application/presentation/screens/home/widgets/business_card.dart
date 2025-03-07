@@ -1,6 +1,7 @@
 import 'package:bizkit/core/model/bizcard_id_parameter_model/bizcard_id_parameter_model.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
+import 'package:bizkit/module/biz_card/application/controller/contacts/contacts_controller.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/bizcard_views_list_popup.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/share_contact_bottomsheet.dart';
 import 'package:bizkit/module/biz_card/application/presentation/widgets/bizcard_widget.dart';
@@ -158,9 +159,13 @@ class BusinessCard extends StatelessWidget {
                             ListTile(
                               onTap: () async {
                                 GoRouter.of(context).pop('result');
+                                Get.lazyPut(() => ContactsController());
+                                Get.find<ContactsController>()
+                                    .checkContactInLocalAndCallFetch();
                                 await showModalBottomSheet(
                                   context: Scaffold.of(context).context,
                                   showDragHandle: true,
+                                  
                                   backgroundColor:
                                       Theme.of(context).scaffoldBackgroundColor,
                                   builder: (context) =>
