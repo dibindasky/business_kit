@@ -87,54 +87,8 @@ class ContactFetchService {
   Future<bool> showPermissionDialog() async {
     return await showDialog<bool>(
           context: navigatorKey.currentContext!,
-          builder: (context) => AlertDialog(
-            title: Text(
-              "Permission Required",
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 15.sp),
-            ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(settingsPermission),
-                adjustHieght(6.h),
-                Text(
-                    "Contacts permission is permanently denied. Please enable it in settings.",
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(color: kGreyNormal)),
-              ],
-            ),
-            actions: [
-              Row(
-                children: [
-                  Expanded(
-                    child: EventButton(
-                      onTap: () => GoRouter.of(context).pop(false),
-                      text: 'Cancel',
-                      outlineBorder: true,
-                      textColr: kneon,
-                      outlineBorderClr: kneon,
-                    ),
-                  ),
-                  adjustWidth(10.w),
-                  Expanded(
-                    child: EventButton(
-                      onTap: () async {
-                        await openAppSettings();
-                        GoRouter.of(context).pop(true);
-                      },
-                      text: 'Open Settings',
-                      showGradiant: false,
-                      textColr: kwhite,
-                    ),
-                  ),
-                ],
-              )
-            ],
+          builder: (context) => const PermissionRequiredDialog(
+            permission: "Contacts",
           ),
         ) ??
         false;
@@ -209,5 +163,70 @@ class ContactFetchService {
       log("addNewContact catch error.");
       return Left(Failure(message: 'something went wrong'));
     }
+  }
+}
+
+class PermissionRequiredDialog extends StatelessWidget {
+  final String permission;
+  const PermissionRequiredDialog({
+    super.key,
+    required this.permission,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            "Permission Required",
+            style: Theme.of(context)
+                .textTheme
+                .displaySmall
+                ?.copyWith(fontSize: 15.sp),
+          ),
+          GestureDetector(
+            onTap: () {
+              GoRouter.of(context).pop();
+            },
+            child: const CircleAvatar(
+              radius: 18,
+              backgroundColor: kblack,
+              child: Icon(
+                Icons.close,
+                color: kwhite,
+                size: 17,
+              ),
+            ),
+          )
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset(settingsPermission),
+          adjustHieght(6.h),
+          Text(
+              "$permission permission is permanently denied. Please enable it in settings.",
+              style: Theme.of(context)
+                  .textTheme
+                  .displaySmall
+                  ?.copyWith(color: kGreyNormal)),
+        ],
+      ),
+      actions: [
+        EventButton(
+          width: double.infinity,
+          onTap: () async {
+            await openAppSettings();
+            GoRouter.of(context).pop(true);
+          },
+          text: 'Open Settings',
+          showGradiant: false,
+          textColr: kwhite,
+        )
+      ],
+    );
   }
 }

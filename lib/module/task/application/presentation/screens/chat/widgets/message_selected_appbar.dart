@@ -164,10 +164,13 @@ class MessageSelectedAppbar extends StatelessWidget {
                 ),
                 const Spacer(),
                 if (sender && text)
-                  InkWell(onTap: () {
-                    chatController.initializeMessageEdit();
-                    GoRouter.of(context).pushNamed(Routes.taskEditMessgeChat);
-                  }, child: const Icon(Icons.edit)),
+                  InkWell(
+                      onTap: () {
+                        chatController.initializeMessageEdit();
+                        GoRouter.of(context)
+                            .pushNamed(Routes.taskEditMessgeChat);
+                      },
+                      child: const Icon(Icons.edit)),
                 if (sender && text) adjustWidth(10),
                 if (mention)
                   InkWell(
