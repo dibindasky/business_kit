@@ -1,6 +1,11 @@
 import 'dart:developer';
 
+import 'package:bizkit/core/routes/route_generator.dart';
+import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
+import 'package:bizkit/packages/contacts/contacts_fetch.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -20,7 +25,7 @@ class SoundManager {
 
   // Default constructor
   SoundManager() {
-    _initRecorder();
+    // _initRecorder();
     // _initPlayer();
   }
 
@@ -30,17 +35,47 @@ class SoundManager {
   // }
 
   // Request permissions
-  Future<bool> _requestPermissions() async {
-    PermissionStatus micStatus = await Permission.microphone.request();
-    // PermissionStatus storageStatus = await Permission.storage.request();
+  // Future<bool> _requestPermissions() async {
+  //   PermissionStatus micStatus = await Permission.microphone.request();
+  //   // PermissionStatus storageStatus = await Permission.storage.request();
 
-    return micStatus.isGranted;
-    // return micStatus.isGranted && storageStatus.isGranted;
+  //   return micStatus.isGranted;
+  //   // return micStatus.isGranted && storageStatus.isGranted;
+  // }
+
+  Future<PermissionStatus> _requestMicPermission() async {
+    PermissionStatus micStatus = await Permission.microphone.status;
+
+    if (micStatus.isDenied || micStatus.isRestricted) {
+      micStatus = await Permission.microphone.request();
+    }
+
+    if (micStatus.isPermanentlyDenied) {
+      bool userOpenedSettings = await showPermissionDialog("Microphone");
+      if (userOpenedSettings) {
+        // Get.find<ChatController>().isRecording.value = false;
+        micStatus = await Permission.microphone.status;
+      }
+    }
+
+    return micStatus;
+  }
+
+  /// Show permission dialog when access is permanently denied
+  Future<bool> showPermissionDialog(String permission) async {
+    return await showDialog<bool>(
+          context: navigatorKey.currentContext!,
+          builder: (context) => PermissionRequiredDialog(
+            permission: permission,
+          ),
+        ) ??
+        false;
   }
 
   // Initialize the recorder
   Future<void> _initRecorder() async {
-    if (await _requestPermissions()) {
+    PermissionStatus micStatus = await _requestMicPermission();
+    if (micStatus.isGranted) {
       try {
         _recorder = FlutterSoundRecorder();
         await _recorder!.openRecorder();

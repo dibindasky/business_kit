@@ -35,6 +35,7 @@ class ScreenTaskChat extends StatelessWidget {
         } else {
           chatController.closeConnetion(context);
           GoRouter.of(context).pop();
+
           return;
         }
       },
