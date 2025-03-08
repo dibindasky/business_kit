@@ -73,13 +73,13 @@ class AccountsListviewBuilder extends StatelessWidget {
   final bool acountIsCompany;
   final List<SocialMediaHandles> socialMedia;
   final Map<String, String> map = {
-    'instagram': imageInstagram,
-    'linkedin': imageLinkedIn,
-    'whatsapp': imageWhatsap,
-    'telegram': imageTelegram,
-    'youtube': imageYoutube,
-    'facebook': imageFaceBook,
-    'x': imageX
+    'Instagram': imageInstagram,
+    'Linkedin': imageLinkedIn,
+    'Whatsapp': imageWhatsap,
+    'Telegram': imageTelegram,
+    'Youtube': imageYoutube,
+    'Facebook': imageFaceBook,
+    'X': imageX
   };
   @override
   Widget build(BuildContext context) {
@@ -128,7 +128,7 @@ class AccountsListviewBuilder extends StatelessWidget {
                               LaunchUrl.launchUrls(
                                   url: socialMedia[index].link ?? "");
                             },
-                            child: Row(
+                            child: Row( 
                               children: [
                                 adjustWidth(kwidth * .03),
                                 CircleAvatar(
