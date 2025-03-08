@@ -81,17 +81,13 @@ class _AttendenceCreateNewReportScreenState
                           width: 320.w,
                           height: 40.h,
                           decoration: BoxDecoration(
-                            color: knill,
+                              color: knill,
                               borderRadius: kBorderRadius10,
                               border: Border.all(
-                                  color: reportController
-                                              .departmentErrorCheckk
-                                              .value &&
-                                          (reportController
-                                                  .selectedDepartment
-                                                  .value
-                                                  .id
-                                                  ?.isEmpty ??
+                                  color: (!reportController
+                                              .departmentErrorCheckk.value) &&
+                                          (reportController.selectedDepartment
+                                                  .value.id?.isEmpty ??
                                               true)
                                       ? kred
                                       : kGreyNormal.withOpacity(0.4))),
@@ -107,32 +103,30 @@ class _AttendenceCreateNewReportScreenState
                                       ? const SizedBox(
                                           height: 20,
                                           width: 20,
-                                          child:
-                                              CircularProgressIndicator(strokeWidth: 2,))
-                                      : const Icon(Icons
-                                          .keyboard_arrow_down_rounded),
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ))
+                                      : const Icon(
+                                          Icons.keyboard_arrow_down_rounded),
                                 ),
                                 hint: Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 17),
                                   child: Text(
-                                    reportController.selectedDepartment
-                                            .value.department ??
+                                    reportController.selectedDepartment.value
+                                            .department ??
                                         'Department',
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall,
                                   ),
                                 ),
-                                items: reportController.departmentReport
-                                        .value.departments
-                                        ?.map<
-                                                DropdownMenuItem<
-                                                    Department>>(
+                                items: reportController
+                                        .departmentReport.value.departments
+                                        ?.map<DropdownMenuItem<Department>>(
                                             (Department dept) {
                                       return DropdownMenuItem<Department>(
-                                        value:
-                                            dept, // Extract department name
+                                        value: dept, // Extract department name
                                         child: Text(
                                           dept.department ?? '',
                                           style: Theme.of(context)
@@ -144,8 +138,8 @@ class _AttendenceCreateNewReportScreenState
                                     [],
                                 onChanged: (Department? value) {
                                   if (value != null) {
-                                    reportController
-                                        .selectedDepartment.value = value;
+                                    reportController.selectedDepartment.value =
+                                        value;
                                   }
                                 },
                               ),
@@ -167,13 +161,11 @@ class _AttendenceCreateNewReportScreenState
                       adjustHieght(5.h),
                       Text(
                         'Attachments',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.displaySmall?.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                ),
                       ),
                       if (reportController.selectedFiles.isEmpty)
                         // adjustHieght(5.h),
@@ -313,32 +305,35 @@ class _AttendenceCreateNewReportScreenState
                                               ),
                                             ),
                                             Positioned(
-                                right: 15,
-                                top: 5,
-                                child: GestureDetector(
-                                  onTap: () {
-                                    showConfirmationDialog(
-                                      context,
-                                      heading:
-                                          'Are you sure you want to remove',
-                                      title: 'Remove Confirmation',
-                                      actionButton: 'Remove',
-                                      onPressed: () {
-                                        reportController.selectedFiles.remove(file);
-                                      },
-                                    );
-                                  },
-                                  child: const CircleAvatar(
-                                    backgroundColor: kblack,
-                                    radius: 10,
-                                    child: Icon(
-                                      Icons.close,
-                                      color: kwhite,
-                                      size: 12,
-                                    ),
-                                  ),
-                                ),
-                              ),
+                                              right: 15,
+                                              top: 5,
+                                              child: GestureDetector(
+                                                onTap: () {
+                                                  showConfirmationDialog(
+                                                    context,
+                                                    heading:
+                                                        'Are you sure you want to remove',
+                                                    title:
+                                                        'Remove Confirmation',
+                                                    actionButton: 'Remove',
+                                                    onPressed: () {
+                                                      reportController
+                                                          .selectedFiles
+                                                          .remove(file);
+                                                    },
+                                                  );
+                                                },
+                                                child: const CircleAvatar(
+                                                  backgroundColor: kblack,
+                                                  radius: 10,
+                                                  child: Icon(
+                                                    Icons.close,
+                                                    color: kwhite,
+                                                    size: 12,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
                                           ],
                                         ),
                                       )

@@ -1,3 +1,4 @@
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_history_appbar.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -6,6 +7,8 @@ import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class AttendenceReportHistoryScreen extends StatefulWidget {
   const AttendenceReportHistoryScreen({super.key});
@@ -42,8 +45,8 @@ class _AttendenceReportHistoryScreenState
                           final document = documents[index];
                           return GestureDetector(
                               onTap: () {
-                                // Handle document tap (open/download)
-                              },
+                               openDocument(document,context);
+                              }, 
                               child: Container(
                                 width: 70.w,
                                 // height: 70.h,
@@ -306,4 +309,50 @@ class _AttendenceReportHistoryScreenState
       ),
     );
   }
+
+   void openDocument(String url, BuildContext context) {
+  String fileType = url.split('.').last.toLowerCase(); // Extract file extension
+
+  if (fileType == 'pdf') {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => Scaffold(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          primary: true,
+          appBar: AppBar(
+            surfaceTintColor: knill,
+            title: Text(
+              'PDF Viewer',
+              style: Theme.of(context)
+                  .textTheme
+                  .displaySmall
+                  ?.copyWith(fontSize: 19),
+            ),
+          ),
+          body: SfPdfViewer.network(
+            url,
+            canShowPageLoadingIndicator: true,
+            key: _pdfViewerKey,
+          ),
+        ),
+      ),
+    );
+  } else if (['jpg', 'jpeg', 'png'].contains(fileType)) {
+    GoRouter.of(context).pushNamed(
+      Routes.slidablePhotoGallery,
+      extra: {
+        'images': [url], // Passing only one image, modify as needed
+        'memory': false,
+        'initial': 0
+      },
+    );
+  } else {
+    // Handle unsupported file types if necessary
+    print("Unsupported file type: $fileType");
+  }
 }
+
+
+}
+final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
