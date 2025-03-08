@@ -88,7 +88,7 @@ class BizCardProductsOrBrands extends StatelessWidget {
 
   Widget _buildEmptyProductView(BuildContext context, AccessController accessController) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         if (accessController.userRole.value == 'user' && myCard)
           _buildAddProductButton(context),

@@ -1,4 +1,5 @@
 import 'package:bizkit/module/biz_card/application/controller/connections/connections_controller.dart';
+import 'package:bizkit/module/biz_card/application/controller/contacts/contacts_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,8 +14,12 @@ class CardAndConnectionsTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final connectionsController = Get.find<ConnectionsController>();
     return TabBar(
+      onTap: (value) {
+        if (value == 1) {
+          Get.find<ContactsController>().getConnections();
+        }
+      },
       overlayColor: WidgetStateColor.transparent,
       isScrollable: true,
       tabAlignment: TabAlignment.start,
