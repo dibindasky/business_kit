@@ -44,28 +44,7 @@ class BizcardDetailTopPotion extends StatelessWidget {
         children: [
           GestureDetector(
             onTap: () {
-              showModalBottomSheet(
-                constraints: BoxConstraints(maxHeight: khieght * 0.8),
-                showDragHandle: true,
-                enableDrag: true,
-                isScrollControlled: true,
-                context: context,
-                builder: (context) => BizcardLogoStoryViewBottomSheet(
-                  logoStory: cardController
-                      .bizcardDetail.value.businessDetails?.logoStory,
-                  compnayStory: cardController
-                      .bizcardDetail.value.businessDetails?.companyStory,
-                  logoNetworkImage: cardController
-                      .bizcardDetail.value.businessDetails?.businessLogo,
-                  myStory: cardController
-                      .bizcardDetail.value.personalDetails?.personalStory,
-                  showMyStory: cardController.bizcardDetail.value
-                          .personalDetails?.showPersonalStory ??
-                      true,
-                  profile: cardController
-                      .bizcardDetail.value.personalDetails?.images?.first,
-                ),
-              );
+              _showStorySheet(context, cardController);
             },
             child: Container(
               decoration: const BoxDecoration(
@@ -397,34 +376,7 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 30),
                                 onTap: () {
-                                  showModalBottomSheet(
-                                    constraints: BoxConstraints(
-                                        maxHeight: khieght * 0.8),
-                                    showDragHandle: true,
-                                    enableDrag: true,
-                                    isScrollControlled: true,
-                                    context: context,
-                                    builder: (context) =>
-                                        BizcardLogoStoryViewBottomSheet(
-                                      logoStory: cardController.bizcardDetail
-                                          .value.businessDetails?.logoStory,
-                                      compnayStory: cardController.bizcardDetail
-                                          .value.businessDetails?.companyStory,
-                                      logoNetworkImage: cardController
-                                          .bizcardDetail
-                                          .value
-                                          .businessDetails
-                                          ?.businessLogo,
-                                      myStory: cardController.bizcardDetail
-                                          .value.personalDetails?.personalStory,
-                                      showMyStory: cardController
-                                              .bizcardDetail
-                                              .value
-                                              .personalDetails
-                                              ?.showPersonalStory ??
-                                          true,
-                                    ),
-                                  );
+                                  _showStorySheet(context, cardController);
                                 }),
                           );
                   })
@@ -506,10 +458,10 @@ class BizcardDetailTopPotion extends StatelessWidget {
                       //                 : '',
                       //             radius: 100.h,
                       //           ),
-                    
+
                       child: (cardController.bizcardDetail.value.personalDetails
                                   ?.images?.isEmpty ??
-                              true )
+                              true)
                           ? Image.asset(
                               iconPersonOutline,
                               color: Theme.of(context).colorScheme.primary,
@@ -596,6 +548,35 @@ class BizcardDetailTopPotion extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Future<dynamic> _showStorySheet(
+      BuildContext context, CardController cardController) {
+    return showModalBottomSheet(
+      constraints: BoxConstraints(maxHeight: khieght * 0.8),
+      showDragHandle: true,
+      enableDrag: true,
+      isScrollControlled: true,
+      context: context,
+      builder: (context) => BizcardLogoStoryViewBottomSheet(
+        logoStory:
+            cardController.bizcardDetail.value.businessDetails?.logoStory,
+        compnayStory:
+            cardController.bizcardDetail.value.businessDetails?.companyStory,
+        logoNetworkImage:
+            cardController.bizcardDetail.value.businessDetails?.businessLogo,
+        myStory:
+            cardController.bizcardDetail.value.personalDetails?.personalStory,
+        showMyStory: cardController
+                .bizcardDetail.value.personalDetails?.showPersonalStory ??
+            true,
+        profile: (cardController
+                    .bizcardDetail.value.personalDetails?.images?.isNotEmpty ??
+                false)
+            ? cardController.bizcardDetail.value.personalDetails?.images?.first
+            : null,
       ),
     );
   }

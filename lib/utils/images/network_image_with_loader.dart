@@ -13,7 +13,7 @@ class NetworkImageWithLoader extends StatelessWidget {
     this.errorWidget = const Icon(Icons.error),
   });
 
-  final String src;
+  final String? src;
   final double radius;
   final Widget errorWidget;
 
@@ -23,7 +23,7 @@ class NetworkImageWithLoader extends StatelessWidget {
       borderRadius: BorderRadius.all(Radius.circular(radius)),
       child: CachedNetworkImage(
         fit: fit,
-        imageUrl: src,
+        imageUrl: src??'',
         imageBuilder: (context, imageProvider) => Container(
           decoration: BoxDecoration(
             image: DecorationImage(

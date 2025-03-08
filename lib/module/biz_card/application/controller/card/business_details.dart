@@ -78,7 +78,9 @@ class BusinesDetailsController extends GetxController {
   TextEditingController businessBranchOfficeName = TextEditingController();
   TextEditingController businessBranchOfficesPersonNumber =
       TextEditingController();
+  final GlobalKey<FormState> branchOfficePhoneNumberKey = GlobalKey();
   RxList<String> branchOfficePhoneNumbers = <String>[].obs;
+  bool isDialogOpen = false;
 
   /// business phone numbers
   RxList<String> businessPhoneNumbers = <String>[].obs;
@@ -181,6 +183,7 @@ class BusinesDetailsController extends GetxController {
 
   void branchAdding({required BuildContext context}) async {
     branchLoading.value = true;
+    update(['branchPhoneLoader']);
     final cardController = Get.find<CardController>();
     BusinessBranchModel branchModel = BusinessBranchModel(
         bizcardId: cardController.bizcardDetail.value.bizcardId,
@@ -195,7 +198,7 @@ class BusinesDetailsController extends GetxController {
     data.fold(
       (l) => branchLoading.value = false,
       (r) {
-        branchLoading.value = false;
+        print('business branch id -> ${r.data}');
         List<BranchOffice> branchs =
             cardController.bizcardDetail.value.businessDetails?.branchOffices ??
                 [];
@@ -207,19 +210,25 @@ class BusinesDetailsController extends GetxController {
               branchContactNumber: branchModel.branchContactNumber,
               branchContactPerson: branchModel.branchContactPerson,
               branchLocation: branchModel.branchLocation),
-          ...branchs
+          ...branchs,
         ]);
         cardController.bizcardDetail.value = cardController.bizcardDetail.value
             .copyWith(businessDetails: business);
-        branchDataClear();
+        branchLoading.value = false;
+        update(['branchPhoneLoader']);
         GoRouter.of(context).pop();
+        isDialogOpen = false;
+        cardController.cardDetail(
+            cardId: cardController.bizcardDetail.value.bizcardId ?? '');
         showCustomToast(message: 'Branch Added Successfully');
+        branchDataClear();
       },
     );
   }
 
   void branchUpdate({required int index, required BuildContext context}) async {
     branchLoading.value = true;
+    update(['branchPhoneLoader']);
     final cardController = Get.find<CardController>();
     BusinessBranchModel branchModel = BusinessBranchModel(
         branchId: cardController
@@ -254,9 +263,11 @@ class BusinesDetailsController extends GetxController {
         cardController.bizcardDetail.value = cardController.bizcardDetail.value
             .copyWith(businessDetails: business);
         branchLoading.value = false;
+        update(['branchPhoneLoader']);
         cardController.cardDetail(
             cardId: cardController.bizcardDetail.value.bizcardId ?? '');
         GoRouter.of(context).pop();
+        isDialogOpen = false;
         showCustomToast(message: 'Branch Updated Successfully');
         branchDataClear();
       },
@@ -268,14 +279,15 @@ class BusinesDetailsController extends GetxController {
     businessBranchOfficesPersonNumber.clear();
     businessBranchOfficesPersonName.clear();
     businessBranchOfficeName.clear();
-    branchOfficePhoneNumbers.clear();
+    branchOfficePhoneNumbers.value = [];
+    update(['branchPhoneNumber']);
   }
 
   void branchDelete(
       {required int index,
       required BuildContext context,
       bool frominner = true}) async {
-    branchLoading.value = true;
+    // branchLoading.value = true;
     final cardController = Get.find<CardController>();
     BranchDeletionModel branchDeletion = BranchDeletionModel(
         businessDetailsId:
@@ -289,12 +301,18 @@ class BusinesDetailsController extends GetxController {
     branchs.removeAt(index);
     var business = cardController.bizcardDetail.value.businessDetails
         ?.copyWith(branchOffices: branchs);
+    var cardValue = cardController.bizcardDetail.value.copyWith();
     cardController.bizcardDetail.value =
         cardController.bizcardDetail.value.copyWith(businessDetails: business);
     final data = await businessRepo.businessBranchDeleting(
         branchDeletion: branchDeletion);
     data.fold(
-      (l) => branchLoading.value = false,
+      (l) {
+        branchLoading.value = false;
+        cardController.bizcardDetail.value = cardValue;
+        showCustomToast(
+            message: 'Failed to delete branch office, please try again');
+      },
       (r) {
         branchLoading.value = false;
         cardController.cardDetail(
