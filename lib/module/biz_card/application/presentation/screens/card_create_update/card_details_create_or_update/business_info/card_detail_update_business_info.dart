@@ -63,7 +63,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
               kHeight5,
               // company name
               AutocompleteTextField(
-                // validate: Validate.notNull,
+                validate: Validate.notNull,
                 showDropdown: true,
                 autocompleteItems: const [],
                 onChanged: (value) {},
@@ -418,8 +418,7 @@ showBranchDialoge(BuildContext context,
                           builder: (controller) {
                             return ImageOrTextPreviewUnderWidget(
                               // Check if branchOfficePhoneNumbers is initialized
-                              listString:
-                                  controller.branchOfficePhoneNumbers,
+                              listString: controller.branchOfficePhoneNumbers,
                               removeItem: (index) {
                                 if (index < 0 ||
                                     controller.branchOfficePhoneNumbers ==

@@ -286,9 +286,13 @@ class BizcardDetailTopPotion extends StatelessWidget {
                                                       GoRouter.of(context).push(
                                                           Routes
                                                               .connectionDetailFilling,
-                                                          extra: cardController
-                                                              .bizcardDetail
-                                                              .value);
+                                                          extra: {
+                                                            'cardDetailModel':
+                                                                cardController
+                                                                    .bizcardDetail
+                                                                    .value,
+                                                            'fromPopup': true
+                                                          });
                                                     } else {
                                                       GoRouter.of(context).push(
                                                           Routes
@@ -393,26 +397,20 @@ class BizcardDetailTopPotion extends StatelessWidget {
                   // image
                   GestureDetector(
                     onTap: () {
-                       (
-                                        cardController.personalInfoNetworkImage
-                                            .value.isNotEmpty)
-                                    ? GoRouter.of(context).pushNamed(
-                                        Routes.slidablePhotoGallery,
-                                        extra: {
-                                            'images':  cardController
-                                                        .personalInfoNetworkImage
-                                                        .value
-                                                        .isNotEmpty
-                                                    ? [
-                                                        cardController
-                                                            .personalInfoNetworkImage
-                                                            .value
-                                                      ]
-                                                    : null,
-                                            'initial': 0,
-                                            'memory': false,
-                                          })
-                                    : null;
+                      (cardController.personalInfoNetworkImage.value.isNotEmpty)
+                          ? GoRouter.of(context)
+                              .pushNamed(Routes.slidablePhotoGallery, extra: {
+                              'images': cardController
+                                      .personalInfoNetworkImage.value.isNotEmpty
+                                  ? [
+                                      cardController
+                                          .personalInfoNetworkImage.value
+                                    ]
+                                  : null,
+                              'initial': 0,
+                              'memory': false,
+                            })
+                          : null;
                     },
                     child: Container(
                       height: 100.h,
