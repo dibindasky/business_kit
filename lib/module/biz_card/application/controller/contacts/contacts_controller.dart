@@ -43,12 +43,6 @@ class ContactsController extends GetxController {
   /// for local db sqflite
   ContactLocalRepo contactLocalService = ContactLocalService();
 
-  @override
-  void onInit() {
-    super.onInit();
-    getConnections();
-  }
-
   // Search contacts
   void searchContact(String query) {
     update(['share_contact']);
