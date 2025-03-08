@@ -107,6 +107,7 @@ class BusinessDetails {
     var data = _$BusinessDetailsFromJson(json);
     return data.copyWith(
         businessSocialMedia: data.businessSocialMedia?.reversed.toList(),
+        branchOffices: data.branchOffices?.reversed.toList(),
         businessAchievements: data.businessAchievements?.reversed.toList());
   }
 

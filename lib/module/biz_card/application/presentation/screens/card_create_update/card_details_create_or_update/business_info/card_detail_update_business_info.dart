@@ -250,7 +250,10 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                 () => ImageOrTextPreviewUnderWidget(
                   ontap: () {
                     businessController.branchDataClear();
-                    showBranchDialoge(context, null, null);
+                    Future.delayed(const Duration(milliseconds: 100), () {
+                      showBranchDialoge(
+                          context, businessController, null, null);
+                    });
                   },
                   removeItem: (index) {
                     showCustomConfirmationDialogue(
@@ -274,16 +277,21 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                         data?.branchLocation ?? '';
                     businessController.branchOfficePhoneNumbers.value =
                         data?.branchContactNumber ?? <String>[];
+                    businessController.businessBranchOfficesPersonNumber.text =
+                        '';
                     businessController.businessBranchOfficesPersonName.text =
                         data?.branchContactPerson ?? '';
-                    showBranchDialoge(
-                        context,
-                        cardController
-                            .bizcardDetail.value.businessDetails?.branchOffices
-                            ?.firstWhere(
-                                (element) => element.branchAddress == value)
-                            .id,
-                        index);
+                    Future.delayed(const Duration(milliseconds: 100), () {
+                      showBranchDialoge(
+                          context,
+                          businessController,
+                          cardController.bizcardDetail.value.businessDetails
+                              ?.branchOffices
+                              ?.firstWhere(
+                                  (element) => element.branchAddress == value)
+                              .id,
+                          index);
+                    });
                   },
                   listString: cardController
                           .bizcardDetail.value.businessDetails?.branchOffices
@@ -319,18 +327,24 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
   }
 }
 
-// branch office Dialoge box
-showBranchDialoge(context, String? id, int? index) {
-  final GlobalKey<FormState> branchOfficePhoneNumber = GlobalKey();
+// branch office Dialoge boxshowBranchDialoge(
+showBranchDialoge(BuildContext context,
+    BusinesDetailsController businessController, String? id, int? index) {
+  // First ensure the dialog doesn't build recursively
+  if (businessController.isDialogOpen) return;
+
+  businessController.isDialogOpen = true;
+
   showDialog(
     context: context,
-    builder: (context) {
-      final businessController = Get.find<BusinesDetailsController>();
+    barrierDismissible: true, // Prevent accidental dismissal
+    builder: (dialogContext) {
+      // Use dialogContext instead of context
       return Dialog(
         child: ClipRRect(
           borderRadius: const BorderRadius.all(Radius.circular(20)),
           child: ColoredBox(
-            color: Theme.of(context).scaffoldBackgroundColor,
+            color: Theme.of(dialogContext).scaffoldBackgroundColor,
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: SingleChildScrollView(
@@ -344,12 +358,14 @@ showBranchDialoge(context, String? id, int? index) {
                           Expanded(
                             child: Text(
                                 '${id != null ? 'Update' : 'Enter'} Branch Office Details',
-                                style:
-                                    Theme.of(context).textTheme.displayMedium),
+                                style: Theme.of(dialogContext)
+                                    .textTheme
+                                    .displayMedium),
                           ),
                           InkWell(
                             onTap: () {
-                              GoRouter.of(context).pop();
+                              Navigator.of(dialogContext).pop();
+                              businessController.isDialogOpen = false;
                             },
                             child: const CircleAvatar(
                               backgroundColor: kblack,
@@ -392,75 +408,102 @@ showBranchDialoge(context, String? id, int? index) {
                           controller: businessController
                               .businessBranchOfficesPersonName),
                       kHeight10,
+                      // Ensure that branchOfficePhoneNumberKey is initialized in controller
                       Form(
-                        key: branchOfficePhoneNumber,
+                        key: businessController.branchOfficePhoneNumberKey,
                         child: GetBuilder<BusinesDetailsController>(
+                          init:
+                              businessController, // Explicitly provide controller
                           id: 'branchPhoneNumber',
-                          builder: (controller) =>
-                              ImageOrTextPreviewUnderWidget(
-                            // deleteItemLoadingIndex: 1,
-                            listString: controller.branchOfficePhoneNumbers,
-                            removeItem: (index) {
-                              showCustomConfirmationDialogue(
-                                context: context,
-                                onTap: () {
-                                  controller.deleteBranchPhoneNumber(index);
-                                },
-                                buttonText: 'Delete',
-                                title: 'Delete Confirmation',
-                                description:
-                                    'Are you sure you want to delete this phone number ?',
-                              );
-                            },
-                            child: AutocompleteTextField(
-                              validate: Validate.ifValidnumber,
-                              autoValidateMode:
-                                  AutovalidateMode.onUserInteraction,
-                              suffixIcon: InkWell(
-                                  onTap: () {
-                                    if (branchOfficePhoneNumber.currentState!
-                                            .validate() &&
+                          builder: (controller) {
+                            return ImageOrTextPreviewUnderWidget(
+                              // Check if branchOfficePhoneNumbers is initialized
+                              listString:
+                                  controller.branchOfficePhoneNumbers,
+                              removeItem: (index) {
+                                if (index < 0 ||
+                                    controller.branchOfficePhoneNumbers ==
+                                        null ||
+                                    index >=
                                         controller
-                                            .businessBranchOfficesPersonNumber
-                                            .text
-                                            .isNotEmpty) {
-                                      FocusScopeNode().unfocus();
-                                      controller.addBranchPhoneNumber(controller
-                                          .businessBranchOfficesPersonNumber
-                                          .text);
-                                    }
+                                            .branchOfficePhoneNumbers.length) {
+                                  return; // Avoid index out of bounds
+                                }
+
+                                showCustomConfirmationDialogue(
+                                  context: dialogContext,
+                                  onTap: () {
+                                    controller.deleteBranchPhoneNumber(index);
                                   },
-                                  child: const Icon(Icons.add)),
-                              maxLength: 10,
-                              label: 'Phone Number',
-                              controller:
-                                  controller.businessBranchOfficesPersonNumber,
-                              inputType: TextInputType.phone,
-                            ),
-                          ),
+                                  buttonText: 'Delete',
+                                  title: 'Delete Confirmation',
+                                  description:
+                                      'Are you sure you want to delete this phone number?',
+                                );
+                              },
+                              child: AutocompleteTextField(
+                                validate: Validate.ifValidnumber,
+                                autoValidateMode:
+                                    AutovalidateMode.onUserInteraction,
+                                suffixIcon: InkWell(
+                                    onTap: () {
+                                      final formKey =
+                                          controller.branchOfficePhoneNumberKey;
+                                      if (formKey != null &&
+                                          formKey.currentState != null &&
+                                          formKey.currentState!.validate() &&
+                                          controller
+                                              .businessBranchOfficesPersonNumber
+                                              .text
+                                              .isNotEmpty) {
+                                        FocusManager.instance.primaryFocus
+                                            ?.unfocus();
+                                        controller.addBranchPhoneNumber(controller
+                                            .businessBranchOfficesPersonNumber
+                                            .text);
+                                      }
+                                    },
+                                    child: const Icon(Icons.add)),
+                                maxLength: 10,
+                                label: 'Phone Number',
+                                controller: controller
+                                    .businessBranchOfficesPersonNumber,
+                                inputType: TextInputType.phone,
+                              ),
+                            );
+                          },
                         ),
                       ),
                       kHeight10,
-                      Obx(
-                        () => businessController.branchLoading.value
-                            ? const LoadingAnimation()
-                            : EventButton(
-                                text: id != null ? 'Update' : 'Add',
-                                onTap: () {
-                                  if (businessController
-                                      .branchFormKey.currentState!
-                                      .validate()) {
-                                    FocusScopeNode().unfocus();
-                                    id == null
-                                        ? businessController.branchAdding(
-                                            context: context)
-                                        : businessController.branchUpdate(
-                                            context: context,
-                                            index: index ?? 0);
-                                  }
-                                },
-                              ),
-                      )
+                      GetBuilder<BusinesDetailsController>(
+                          init:
+                              businessController, // Explicitly provide controller
+                          id: 'branchPhoneLoader',
+                          builder: (controller) {
+                            return controller.branchLoading.value
+                                ? const LoadingAnimation()
+                                : EventButton(
+                                    showGradiant: false,
+                                    text: id != null ? 'Update' : 'Add',
+                                    onTap: () {
+                                      if (controller.branchFormKey != null &&
+                                          controller
+                                                  .branchFormKey.currentState !=
+                                              null &&
+                                          controller.branchFormKey.currentState!
+                                              .validate()) {
+                                        FocusManager.instance.primaryFocus
+                                            ?.unfocus();
+                                        id == null
+                                            ? controller.branchAdding(
+                                                context: dialogContext)
+                                            : controller.branchUpdate(
+                                                context: dialogContext,
+                                                index: index ?? 0);
+                                      }
+                                    },
+                                  );
+                          })
                     ],
                   ),
                 ),
@@ -470,5 +513,8 @@ showBranchDialoge(context, String? id, int? index) {
         ),
       );
     },
-  );
+  ).then((_) {
+    // Make sure to reset flag when dialog is closed
+    businessController.isDialogOpen = false;
+  });
 }

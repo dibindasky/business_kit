@@ -68,7 +68,7 @@ class _BizcardCreateOrUpdateScreenState
             ],
           ),
           kHeight10,
-          if (accessController.userRole.value != 'user')
+          if (accessController.userRole.value == 'user')
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: TabBar(
