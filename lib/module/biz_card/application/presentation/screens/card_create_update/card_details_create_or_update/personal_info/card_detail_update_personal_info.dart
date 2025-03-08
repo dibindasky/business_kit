@@ -516,6 +516,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                             extra: {'fromBusiness': false});
                       },
                       child: const CardDetailEditingButtonContainer(
+                          margin: EdgeInsets.only(bottom: 10),
                           text: 'Personal Social Media Handles')),
                 ),
                 kHeight15,
@@ -555,6 +556,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                           .pushNamed(Routes.cardDatesToRememberCreateUpdate);
                     },
                     child: const CardDetailEditingButtonContainer(
+                        margin: EdgeInsets.only(bottom: 10),
                         text: 'Dates To Remember'),
                   ),
                 ),

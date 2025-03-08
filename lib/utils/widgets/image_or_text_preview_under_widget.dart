@@ -1,9 +1,7 @@
 import 'dart:convert';
 
 import 'package:bizkit/utils/constants/colors.dart';
-import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
-import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -82,7 +80,7 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
                                     },
                                     child: Container(
                                         margin: const EdgeInsets.only(
-                                            left: 10, top: 10, right: 10),
+                                            left: 8, top: 8, right: 8),
                                         height: 80.w,
                                         width: 80.w,
                                         decoration: BoxDecoration(
@@ -152,7 +150,7 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
                                       }
                                     },
                                     child: Container(
-                                      margin: const EdgeInsets.all(8),
+                                      margin: const EdgeInsets.all(7),
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 15, vertical: 8),
                                       decoration: BoxDecoration(
