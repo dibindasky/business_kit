@@ -164,7 +164,7 @@ class ConnectionsTab extends StatelessWidget {
                               style: Theme.of(context)
                                   .textTheme
                                   .displayMedium
-                                  ?.copyWith(fontSize: 15),
+                                  ?.copyWith(fontSize: 13,fontWeight: FontWeight.w400),
                             ),
                             subtitle: Text(
                               // Check if the cards list exists and is not empty
