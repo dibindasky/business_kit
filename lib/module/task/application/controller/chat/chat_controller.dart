@@ -991,6 +991,10 @@ class ChatController extends GetxController {
       webSocketService.disconnect();
       connected.value = false;
       log('connection closed');
+      if (isRecording.value) {
+        stopRecording();
+      }
+
       // channel.sink.close(status.goingAway);
       // GoRouter.of(context).pop();
     } catch (e) {
