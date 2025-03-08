@@ -78,10 +78,9 @@ class ConnectionsTab extends StatelessWidget {
                             contentPadding:
                                 const EdgeInsets.symmetric(horizontal: -10),
                             onTap: () {
-                              
                               final currentConnection =
                                   connectionsController.myConnections[index];
-                                  // print(currentConnection.cards?.length.toString()); 
+                              // print(currentConnection.cards?.length.toString());
                               if ((currentConnection.cards?.length ?? 0) > 1) {
                                 // Show dialog for multiple cards
                                 showModalBottomSheet(
@@ -164,7 +163,9 @@ class ConnectionsTab extends StatelessWidget {
                               style: Theme.of(context)
                                   .textTheme
                                   .displayMedium
-                                  ?.copyWith(fontSize: 13,fontWeight: FontWeight.w400),
+                                  ?.copyWith(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w400),
                             ),
                             subtitle: Text(
                               // Check if the cards list exists and is not empty
@@ -184,7 +185,10 @@ class ConnectionsTab extends StatelessWidget {
                                       'Company Name'
                                   : 'No Company Name',
                               overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 11),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 11),
                             ),
                             trailing: Obx(() => SizedBox(
                                   // color: Colors.amber,
