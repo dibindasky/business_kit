@@ -50,6 +50,7 @@ class AttendenceReportAppbar extends StatelessWidget {
             reportController.reportSolutionController.clear();
             reportController.reportDocuments.clear();
             reportController.selectedDepartment.value=Department();
+            reportController.departmentErrorCheckk.value=true;
             reportController.selectedFiles.clear();
           },
           child: Text(

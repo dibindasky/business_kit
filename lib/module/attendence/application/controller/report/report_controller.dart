@@ -49,7 +49,9 @@ class ReportController extends GetxController {
     pendingReportLoading.value = true;
     final result = fromAdmin
         ? await reportService.fetchAdminReportList(
-            adminReportQuery: AdminReportQuery(reportType: 'pending',departmentId: selectedPendingDepartment.value.id))
+            adminReportQuery: AdminReportQuery(
+                reportType: 'pending',
+                departmentId: selectedPendingDepartment.value.id))
         : await reportService.fetchReportList(reportType: 'pending');
     result.fold((failed) {
       showCustomToast(
@@ -76,7 +78,9 @@ class ReportController extends GetxController {
     resolvedeportLoading.value = true;
     final result = fromAdmin
         ? await reportService.fetchAdminReportList(
-            adminReportQuery: AdminReportQuery(reportType: 'resolved',departmentId: selectedResolvedDepartment.value.id))
+            adminReportQuery: AdminReportQuery(
+                reportType: 'resolved',
+                departmentId: selectedResolvedDepartment.value.id))
         : await reportService.fetchReportList(reportType: 'resolved');
     result.fold((failed) {
       showCustomToast(
@@ -119,7 +123,7 @@ class ReportController extends GetxController {
     result.fold((failed) {
       showCustomToast(message: 'failed to fetch detailed report');
     }, (success) {
-      showCustomToast(message: 'successfully fetch the detialed report');
+      // showCustomToast(message: 'successfully fetch the detialed report');
       print("report detail fetched data   ${success.toJson()}");
       for (Conversation data in success.conversations ?? <Conversation>[]) {
         print(data.toJson());
@@ -145,19 +149,20 @@ class ReportController extends GetxController {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  final RxBool departmentErrorCheckk=false.obs;
+  final RxBool departmentErrorCheckk = false.obs;
 
   ///function created for create report
   Future<void> createReport(BuildContext context) async {
-    departmentErrorCheckk.value=selectedDepartment!=null;
-    if (formKey.currentState!.validate()&&departmentErrorCheckk.value==false) {
+    departmentErrorCheckk.value = selectedDepartment.value.id != null;
+    if (formKey.currentState!.validate() &&
+        departmentErrorCheckk.value) {
       createReportLoading.value = true;
       reportDocuments.value = [];
       for (int i = 0; i < selectedFiles.length; i++) {
-        reportDocuments.add(Document(
+        reportDocuments.add(Document( 
             document: base64Encode(
                 File(selectedFiles[i].path ?? '').readAsBytesSync()),
-            documentType: selectedFiles[i].path));
+            documentType: selectedFiles[i].extension=='pdf'? selectedFiles[i].extension:null));
       }
 
       CreateReport report = CreateReport(
@@ -166,12 +171,12 @@ class ReportController extends GetxController {
         reportOrSolution: reportSolutionController.text,
         documents: reportDocuments,
       );
-
       final result = await reportService.createReport(createReport: report);
       result.fold((failed) {
         showCustomToast(message: 'failed to create report');
       }, (success) {
         GoRouter.of(context).pop();
+        fetchPendingReportList();
         showCustomToast(message: 'Report Created Successfully');
       });
       createReportLoading.value = false;
@@ -200,7 +205,7 @@ class ReportController extends GetxController {
 
   // Method to handle file selection
   void pickFiles() async {
-    final result = await FilePickerHelper.pickFilesUnder1MB();
+    final result = await FilePickerHelper.pickFilesUnder1MB(allowedExtensions: ['pdf','png','jpg','jpeg']);
     if (result != null) {
       int j = 0;
       for (int i = (selectedFiles.length); i < 3; i++) {
