@@ -74,7 +74,7 @@ class AttendenceController extends GetxController {
   RxString selectedTimeSheetSortOption = 'Last Week'.obs;
 
   /// work Modes
-  RxList<String> workModes = <String>['Hybrid', 'WFH', 'WFO'].obs;
+  RxList<String> workModes = <String>[].obs;
 
   /// selected workMode form [workModes]
   RxString selectedWorkMode = ''.obs;
@@ -212,13 +212,13 @@ class AttendenceController extends GetxController {
       timeSheetCalenderLoader.value = false;
     });
     selectedTimeSheetSortOption.value = value;
-    lastDate.value = DateTime.now();
+    lastDate.value = DateTime.now().add(const Duration(days: 1));
     AttendenceModel model = AttendenceModel(
         employeeId: await SecureStorage.getEmpId(),
         toDate: DateTimeFormater.dateTimeFormat(lastDate.value));
     switch (value) {
       case 'Last Week':
-        firstDate.value = DateTime.now().subtract(const Duration(days: 7));
+        firstDate.value = DateTime.now().subtract(const Duration(days: 6));
         model.fromDate = DateTimeFormater.dateTimeFormat(firstDate.value);
         fetchTimeSheet(attendenceModel: model);
         break;
@@ -321,10 +321,16 @@ class AttendenceController extends GetxController {
   }
 
   /// change the dropdown selection for work mode
-  void changeWorkModeSelection(String value) {
+  void changeWorkModeSelection(String value, {List<String>? modes}) {
     selectedWorkMode.value = value;
     if (value.isNotEmpty) {
       selectedWorkModeError.value = false;
+    }
+    if (modes != null) {
+      if (!modes.contains(value)) {
+        modes.add(value);
+      }
+      workModes.value = modes;
     }
   }
 
