@@ -16,6 +16,11 @@ PeltAndPellDetails _$PeltAndPellDetailsFromJson(Map<String, dynamic> json) =>
       temporayDetails: json['temporay_details'] as bool?,
       defaultDetails: json['default_details'] as bool?,
       requestedDetails: json['requested_details'] as bool?,
+      availableWorkModes: json['available_work_modes'] != null
+          ? (json['available_work_modes'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList()
+          : null,
     );
 
 Map<String, dynamic> _$PeltAndPellDetailsToJson(PeltAndPellDetails instance) =>
@@ -25,4 +30,5 @@ Map<String, dynamic> _$PeltAndPellDetailsToJson(PeltAndPellDetails instance) =>
       'temporay_details': instance.temporayDetails,
       'requested_details': instance.requestedDetails,
       'default_details': instance.defaultDetails,
+      'available_work_modes': instance.availableWorkModes,
     };

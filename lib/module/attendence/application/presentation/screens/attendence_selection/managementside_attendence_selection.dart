@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../widgets/attendence_appbar.dart';
+import '../../widgets/attendence_appbar.dart';
 
 class AttendenceSelectionManagementSide extends StatefulWidget {
   const AttendenceSelectionManagementSide({super.key});

@@ -16,13 +16,17 @@ class PeltAndPellDetails {
   bool? requestedDetails;
   @JsonKey(name: 'default_details')
   bool? defaultDetails;
+  @JsonKey(name: 'available_work_modes')
+  List<String>? availableWorkModes;
 
   PeltAndPellDetails(
       {this.id,
       this.availablePellAndPelt,
       this.temporayDetails,
       this.defaultDetails,
-      this.requestedDetails});
+      this.requestedDetails,
+      this.availableWorkModes,
+      });
 
   factory PeltAndPellDetails.fromJson(Map<String, dynamic> json) =>
       _$PeltAndPellDetailsFromJson(json);
