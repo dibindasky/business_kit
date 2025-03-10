@@ -21,6 +21,10 @@ ReportModel _$ReportModelFromJson(Map<String, dynamic> json) => ReportModel(
       designation: json['designation'] as String?,
       department: json['department'] as String?,
       name: json['name'] as String?,
+      userId: json['user_id'] as String?,
+      caseNumber: json['case_number'] as String?,
+      reporterViewed: json['reporter_viewed'] as bool?,
+      responderViewed: json['responder_viewed'] as bool?,
     );
 
 Map<String, dynamic> _$ReportModelToJson(ReportModel instance) =>
@@ -35,4 +39,8 @@ Map<String, dynamic> _$ReportModelToJson(ReportModel instance) =>
       'designation': instance.designation,
       'department': instance.department,
       'name': instance.name,
+      'user_id': instance.userId,
+      'case_number': instance.caseNumber,
+      'reporter_viewed': instance.reporterViewed,
+      'responder_viewed': instance.responderViewed,
     };
