@@ -86,9 +86,12 @@ class ReportService implements ReportRepo {
 
   @override
   Future<Either<Failure, SuccessResponseModel>> reportRespond(
-      {required ReportRespond reportRepond,bool fromAdmin=false}) async {
+      {required ReportRespond reportRepond, bool fromAdmin = false}) async {
     try {
-      await apiService.patch(fromAdmin?ApiEndPoints.organizationReportRespond : ApiEndPoints.reportRespond,
+      await apiService.patch(
+          fromAdmin
+              ? ApiEndPoints.organizationReportRespond
+              : ApiEndPoints.reportRespond,
           data: reportRepond.toJson());
       return Right(SuccessResponseModel(data: 'report respond successfull'));
     } on DioException catch (e) {
@@ -113,10 +116,12 @@ class ReportService implements ReportRepo {
   }
 
   @override
-  Future<Either<Failure, ReportModel>> fetchAdminReportDetail({required AdminReportQuery adminReportQuery})async {
-         try {
-      final response = await apiService
-          .get(ApiEndPoints.organizationReportDetail, queryParameters: adminReportQuery.toJson());
+  Future<Either<Failure, ReportModel>> fetchAdminReportDetail(
+      {required AdminReportQuery adminReportQuery}) async {
+    try {
+      final response = await apiService.get(
+          ApiEndPoints.organizationReportDetail,
+          queryParameters: adminReportQuery.toJson());
       return Right(ReportModel.fromJson(
           (response.data as Map<String, dynamic>)['case']));
     } on DioException catch (e) {
@@ -127,10 +132,11 @@ class ReportService implements ReportRepo {
   }
 
   @override
-  Future<Either<Failure, List<ReportModel>>> fetchAdminReportList({required AdminReportQuery adminReportQuery}) async{
+  Future<Either<Failure, List<ReportModel>>> fetchAdminReportList(
+      {required AdminReportQuery adminReportQuery}) async {
     try {
-      final response = await apiService
-          .get(ApiEndPoints.organizationReportList, queryParameters: adminReportQuery.toJson());
+      final response = await apiService.get(ApiEndPoints.organizationReportList,
+          queryParameters: adminReportQuery.toJson());
       return Right(
           ((response.data as Map<String, dynamic>)['cases'] as List<dynamic>)
               .map((e) => ReportModel.fromJson(e as Map<String, dynamic>))

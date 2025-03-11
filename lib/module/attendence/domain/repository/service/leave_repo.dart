@@ -25,7 +25,7 @@ abstract class LeaveRepo {
   /// Get Leave Requests
   Future<Either<Failure, LeavesResponce>> getLeaveRequests({
     required LeavesFilterModel leavesFilter,
-    required PaginationQuery paginationQuery,
+    PaginationQuery? paginationQuery,
   });
 
   /// Leave Approve or Reject

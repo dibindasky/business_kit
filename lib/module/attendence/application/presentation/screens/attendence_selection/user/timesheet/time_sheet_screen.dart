@@ -7,6 +7,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/home/w
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendance_record.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/break.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
@@ -48,64 +49,50 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
                   attendanceController: attendanceController),
               // calender & list view
               const DateSelectionAttendanceTimeSheet(),
-              // leaves 
-              Expanded(
-                child: Obx(() {
-                  final selectedModel = attendanceController.attendenceList[
-                      DateTimeFormater.dateTimeFormat(
-                          attendanceController.selectedDate.value)];
-                  if (selectedModel == null &&
-                      attendanceController.timeSheetLoading.value) {
-                    return ShimmerLoader(
-                      itemCount: 5,
-                      height: 80,
-                      width: double.infinity,
-                      seprator: adjustHieght(5),
-                    );
-                  } else if (selectedModel == null) {
-                    return Center(
-                      child: Text('Nothing to show',
-                          style: Theme.of(context).textTheme.displaySmall),
-                    );
-                  }
-                  return SizedBox(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          ActivityListDayWiseTimeSheet(
-                              attendance: selectedModel),
-                          FadeInRight(
-                            animate: true,
-                            child: const LateLoginCard(
-                              duration: 20,
-                              reason: 'Traffic',
-                              approvedBy: 'Joshua',
-                            ),
-                          ),
-                          adjustHieght(1.h),
-                          FadeInRight(
-                            animate: true,
-                            child: const LateLoginCard(
-                              duration: 20,
-                              reason: 'Traffic',
-                              approvedBy: 'Joshua',
-                            ),
-                          ),
-                          adjustHieght(1.h),
-                          FadeInRight(
-                            animate: true,
-                            child: const LateLoginCard(
-                              duration: 20,
-                              reason: 'Traffic',
-                              approvedBy: 'Joshua',
-                            ),
-                          ),
-                        ],
+              // leaves
+              Obx(() {
+                final date = DateTimeFormater.dateTimeFormat(
+                    attendanceController.selectedDate.value);
+                final selectedModel =
+                    attendanceController.attendenceList[date];
+                final leaveList = attendanceController.leaveList[date];
+                return Column(
+                  children: [
+                    ActivityListDayWiseTimeSheet(attendance: selectedModel),
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: leaveList?.length ?? 0,
+                      itemBuilder: (context, index) => FadeInRight(
+                        animate: true,
+                        child: const LateLoginCard(
+                          duration: 20,
+                          reason: 'Traffic',
+                          approvedBy: 'Joshua',
+                        ),
                       ),
                     ),
-                  );
-                }),
-              ),
+                    // adjustHieght(1.h),
+                    // FadeInRight(
+                    //   animate: true,
+                    //   child: const LateLoginCard(
+                    //     duration: 20,
+                    //     reason: 'Traffic',
+                    //     approvedBy: 'Joshua',
+                    //   ),
+                    // ),
+                    // adjustHieght(1.h),
+                    // FadeInRight(
+                    //   animate: true,
+                    //   child: const LateLoginCard(
+                    //     duration: 20,
+                    //     reason: 'Traffic',
+                    //     approvedBy: 'Joshua',
+                    //   ),
+                    // ),
+                  ],
+                );
+              }),
             ],
           ),
         ),
@@ -220,12 +207,15 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final attendanceController = Get.find<AttendenceController>();
     return Obx(() => attendanceController.timeSheetCalenderLoader.value
-        ? ShimmerLoader(
-            itemCount: 5,
+        ? SizedBox(
             height: 80,
-            width: 50,
-            seprator: adjustWidth(5),
-            scrollDirection: Axis.horizontal,
+            child: ShimmerLoader(
+              itemCount: 5,
+              height: 80,
+              width: 70,
+              seprator: adjustWidth(5),
+              scrollDirection: Axis.horizontal,
+            ),
           )
         : EasyInfiniteDateTimeLine(
             timeLineProps: const EasyTimeLineProps(
@@ -355,10 +345,10 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
 class ActivityListDayWiseTimeSheet extends StatelessWidget {
   const ActivityListDayWiseTimeSheet({
     super.key,
-    required this.attendance,
+    this.attendance,
   });
 
-  final Rx<AttendenceResponce> attendance;
+  final Rx<AttendenceResponce>? attendance;
 
   @override
   Widget build(BuildContext context) {
@@ -391,7 +381,7 @@ class ActivityListDayWiseTimeSheet extends StatelessWidget {
                       null) &&
                   controller.timeSheetLoading.value) {
                 return ShimmerLoader(
-                  itemCount: 5,
+                  itemCount: 3,
                   height: 80,
                   width: double.infinity,
                   seprator: adjustHieght(5),
