@@ -13,6 +13,8 @@ import 'package:bizkit/module/attendence/domain/model/report/employee_side/depar
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_respond/report_respond.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
+import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -233,13 +235,26 @@ class ReportController extends GetxController {
         reportRepond:
             ReportRespond(caseId: caseid, reportOrSolution: reportData.text),
         fromAdmin: fromAdmin);
-    reportData.clear();
     result.fold((failed) {
       showCustomToast(message: 'failed to respond report');
-    }, (success) {
+    }, (success) async {
+      final userId = await SecureStorage.getUserId();
       // showCustomToast(message: 'Report respond send Successfully');
-      fetchReportDetail(caseId: caseid, model: reportDetail.value);
+      String date =
+          DateTimeFormater.formatDateTimeDDMMYYYYHHMMSS(DateTime.now());
+      date = date.substring(0, date.length - 3);
+      reportDetail.value = reportDetail.value.copyWith(conversations: [
+        ...(reportDetail.value.conversations ?? []),
+        Conversation(
+            respondedFrom: fromAdmin ? userId : null,
+            reportedFrom: fromAdmin ? null : userId,
+            reportOrSolution: reportData.text,
+            time: date)
+      ]);
+      reportData.clear();
+      // fetchReportDetail(caseId: caseid, model: reportDetail.value);
     });
+
     reportRespondLoading.value = false;
   }
 
@@ -256,9 +271,10 @@ class ReportController extends GetxController {
     result.fold((failed) {
       showCustomToast(message: 'failed to resolve report');
     }, (success) {
-      showCustomToast(message: 'Report resolve send Successfully');
+      showCustomToast(message: 'Report resolve Successfully done');
       // fetchReportDetail(caseId: caseid);
-      reportDetail.value=reportDetail.value.copyWith(status:reOpen?'pending': 'resolved'); 
+      reportDetail.value =
+          reportDetail.value.copyWith(status: reOpen ? 'pending' : 'resolved');
     });
     reportResolveLoading.value = false;
   }
