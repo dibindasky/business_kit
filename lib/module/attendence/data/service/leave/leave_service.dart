@@ -22,13 +22,13 @@ class LeaveService implements LeaveRepo {
   @override
   Future<Either<Failure, LeavesResponce>> getLeaveRequests({
     required LeavesFilterModel leavesFilter,
-    required PaginationQuery paginationQuery,
+    PaginationQuery? paginationQuery,
   }) async {
     try {
       // Merge both models' query parameters
       final Map<String, dynamic> mergedQueryParams = {
         ...leavesFilter.toJson(),
-        ...paginationQuery.toJson(),
+        ...(paginationQuery?.toJson()??{}),
       };
 
       log('Merged Query Parameters ==> $mergedQueryParams');

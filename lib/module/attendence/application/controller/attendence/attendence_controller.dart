@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bizkit/module/attendence/application/controller/home/home_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/data/service/attendance/attendence_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
@@ -10,6 +11,7 @@ import 'package:bizkit/module/attendence/domain/model/attendence/break_request_m
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_in_model/clock_in_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/clock_out_model/clock_out_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/early_late_log_request/early_late_log_request.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
 import 'package:bizkit/packages/location/location_service.dart';
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
@@ -56,6 +58,9 @@ class AttendenceController extends GetxController {
   /// attendence response with date as key and [AttendenceResponce] as value
   RxMap<String, Rx<AttendenceResponce>> attendenceList =
       <String, Rx<AttendenceResponce>>{}.obs;
+
+  /// leave list for the days
+  RxMap<String, RxList<Request>> leaveList = <String, RxList<Request>>{}.obs;
 
   /// location lat and long for marking attendance and logout
   List<double> location = [];
@@ -233,6 +238,41 @@ class AttendenceController extends GetxController {
         fetchTimeSheet(attendenceModel: model);
         break;
       default:
+    }
+    fetchLeaveList(firstDate: model.fromDate ?? '', toDate: model.toDate ?? '');
+  }
+
+  /// fetch the leaves in the given date range for time sheet
+  Future<void> fetchLeaveList(
+      {required String firstDate, required String toDate}) async {
+    leaveList.value = <String, RxList<Request>>{};
+    final data = await Get.find<LeaveController>()
+        .getAllLeaveInDateRange(fromDate: firstDate, toDate: toDate);
+    for (Request e in data) {
+      if (e.customDates != null && e.customDates!.isNotEmpty) {
+        for (String date in e.customDates!) {
+          print('Leave lsit => 1 $date');
+          if (leaveList[date] == null) {
+            leaveList[date] = <Request>[].obs;
+          }
+          leaveList[date] = [...leaveList[date]!, e].obs;
+        }
+      } else if (e.fromDate != null && e.toDate != null) {
+        DateTime startDate = DateTime.parse(e.fromDate!);
+        DateTime endDate = DateTime.parse(e.toDate!);
+
+        for (var date = startDate;
+            date.isBefore(endDate.add(const Duration(days: 1)));
+            date = date.add(const Duration(days: 1))) {
+          final d = DateTimeFormater.getDateByDayMonthYear(date.toString());
+          print('Leave lsit => 2 $d');
+          if (leaveList[d] == null) {
+            leaveList[d] = <Request>[].obs;
+          }
+          leaveList[d]!.add(e);
+        }
+      }
+      print('Leave lsit => $leaveList');
     }
   }
 
