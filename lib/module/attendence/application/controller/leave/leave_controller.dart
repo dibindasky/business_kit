@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
@@ -10,9 +11,12 @@ import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_model/leave_request_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model/leaves_filter_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department_report_model.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/debouncer/debouncer.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:file_picker/file_picker.dart';
@@ -51,6 +55,8 @@ class LeaveController extends GetxController {
   RxBool isPastLeavesLoadMore = false.obs;
   RxBool isFetchingLeaveStatus = false.obs;
 
+  RxBool showDropdown = false.obs;
+
 // Pagination controls
   int upcomingLeavePage = 1, pageSize = 5;
   int pastLeavePage = 1;
@@ -82,6 +88,9 @@ class LeaveController extends GetxController {
   // Leave Request Id
   RxString leaveRequestId = ''.obs;
 
+  Rx<Department> selectedDepartment = Department().obs;
+  Rx<DepartmentReportModel> departmentReport = DepartmentReportModel().obs;
+
   RxList<dynamic> leaveApproveLoading = [].obs;
   RxList<dynamic> leaveDeclineLoading = [].obs;
 
@@ -100,10 +109,15 @@ class LeaveController extends GetxController {
   final mat.TextEditingController leaveReasonController =
       mat.TextEditingController();
 
+  final mat.TextEditingController leaveReqSearchController =
+      mat.TextEditingController();
+
   final GlobalKey<FormState> leaveRequestFormKey = GlobalKey<FormState>();
 
   /// Selected files for leave request attachments
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
+
+  final Debouncer debouncer = Debouncer(milliseconds: 300);
 
   /// Scroll listener for upcoming leaves pagination
   void upcomingLeavesScrollListener() {
@@ -272,12 +286,30 @@ class LeaveController extends GetxController {
         toDate: filterToDate.value,
       );
     } else {
-      leavesFilterModel = LeavesFilterModel(
-        viewAll: viewAll.value,
-        filterBy: filterType.value,
-        fromDate: filterFromDate.value,
-        toDate: filterToDate.value,
-      );
+      if (showDropdown.value) {
+        leavesFilterModel = LeavesFilterModel(
+          fromDate: filterFromDate.value,
+          toDate: filterToDate.value,
+          viewAll: viewAll.value,
+          filterBy: filterType.value,
+          departmentId: selectedDepartment.value.id ?? '',
+        );
+      } else {
+        leaveReqSearchController.text.isNotEmpty
+            ? leavesFilterModel = LeavesFilterModel(
+                fromDate: filterFromDate.value,
+                toDate: filterToDate.value,
+                viewAll: viewAll.value,
+                filterBy: filterType.value,
+                searchTerm: leaveReqSearchController.text,
+              )
+            : leavesFilterModel = LeavesFilterModel(
+                fromDate: filterFromDate.value,
+                toDate: filterToDate.value,
+                viewAll: viewAll.value,
+                filterBy: filterType.value,
+              );
+      }
     }
 
     final result = await leaveService.getLeaveRequests(
@@ -366,12 +398,30 @@ class LeaveController extends GetxController {
         toDate: filterToDate.value,
       );
     } else {
-      leavesFilterModel = LeavesFilterModel(
-        fromDate: filterFromDate.value,
-        toDate: filterToDate.value,
-        viewAll: viewAll.value,
-        filterBy: filterType.value,
-      );
+      if (showDropdown.value) {
+        leavesFilterModel = LeavesFilterModel(
+          fromDate: filterFromDate.value,
+          toDate: filterToDate.value,
+          viewAll: viewAll.value,
+          filterBy: filterType.value,
+          departmentId: selectedDepartment.value.id ?? '',
+        );
+      } else {
+        leaveReqSearchController.text.isNotEmpty
+            ? leavesFilterModel = LeavesFilterModel(
+                fromDate: filterFromDate.value,
+                toDate: filterToDate.value,
+                viewAll: viewAll.value,
+                filterBy: filterType.value,
+                searchTerm: leaveReqSearchController.text,
+              )
+            : leavesFilterModel = LeavesFilterModel(
+                fromDate: filterFromDate.value,
+                toDate: filterToDate.value,
+                viewAll: viewAll.value,
+                filterBy: filterType.value,
+              );
+      }
     }
 
     final result = await leaveService.getLeaveRequests(
@@ -454,5 +504,27 @@ class LeaveController extends GetxController {
         isFetchingLeaveStatus.value = false;
       },
     );
+  }
+
+  /// Searches for leave requests based on the given index and query.
+  /// - [index]: Determines whether to search in upcoming or past leave requests.
+  ///   - `0`: Searches in upcoming leave requests.
+  ///   - `1`: Searches in past leave requests.
+  /// - [query]: The search query entered by the user.
+  void searchLeaveRequests(int index, String query) {
+    debouncer.run(() {
+      switch (index) {
+        case 0:
+          leaveReqSearchController.text = query;
+          getUpcomingLeaveRequests();
+          break;
+        case 1:
+          leaveReqSearchController.text = query;
+          getPastLeaveRequests();
+          break;
+        default:
+          break;
+      }
+    });
   }
 }

@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../../../../utils/constants/colors.dart';
+import '../../../../../../controller/report/report_controller.dart';
 
 class AttendenceMSLeaveAndRequestsScreen extends StatefulWidget {
   const AttendenceMSLeaveAndRequestsScreen({super.key});
@@ -21,11 +22,13 @@ class _AttendenceMSLeaveAndRequestsScreenState
     extends State<AttendenceMSLeaveAndRequestsScreen>
     with TickerProviderStateMixin {
   final LeaveController leaveController = Get.find<LeaveController>();
+  final reportController = Get.find<ReportController>();
   @override
   void initState() {
     leaveController.upcomingOrPast.value = true;
     leaveController.managementSide.value = true;
     leaveController.getUpcomingLeaveRequests();
+    reportController.fetchDepartmentReport();
     super.initState();
   }
 
@@ -44,7 +47,9 @@ class _AttendenceMSLeaveAndRequestsScreenState
             children: [
               const AttendenceMsLeavesAppbar(title: 'Leaves Requests'),
               adjustHieght(15.h),
-              const AttendenceMsLeaveRequestsSearchBar(),
+              AttendenceMsLeaveRequestsSearchBar(
+                tabController: tabController,
+              ),
               adjustHieght(10.h),
               AttedenceMsLeavesAndRequestsTabsSection(
                 tabController: tabController,

@@ -30,7 +30,10 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AttendenceMsLeavesAppbar(title: 'Leave Request Details'),
+                const AttendenceMsLeavesAppbar(
+                  title: 'Leave Request Details',
+                  fromDetail: true,
+                ),
                 adjustHieght(20.h),
 
                 /// Leave Type

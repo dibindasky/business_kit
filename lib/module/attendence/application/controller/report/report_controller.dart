@@ -154,15 +154,16 @@ class ReportController extends GetxController {
   ///function created for create report
   Future<void> createReport(BuildContext context) async {
     departmentErrorCheckk.value = selectedDepartment.value.id != null;
-    if (formKey.currentState!.validate() &&
-        departmentErrorCheckk.value) {
+    if (formKey.currentState!.validate() && departmentErrorCheckk.value) {
       createReportLoading.value = true;
       reportDocuments.value = [];
       for (int i = 0; i < selectedFiles.length; i++) {
-        reportDocuments.add(Document( 
+        reportDocuments.add(Document(
             document: base64Encode(
                 File(selectedFiles[i].path ?? '').readAsBytesSync()),
-            documentType: selectedFiles[i].extension=='pdf'? selectedFiles[i].extension:null));
+            documentType: selectedFiles[i].extension == 'pdf'
+                ? selectedFiles[i].extension
+                : null));
       }
 
       CreateReport report = CreateReport(
@@ -205,7 +206,8 @@ class ReportController extends GetxController {
 
   // Method to handle file selection
   void pickFiles() async {
-    final result = await FilePickerHelper.pickFilesUnder1MB(allowedExtensions: ['pdf','png','jpg','jpeg']);
+    final result = await FilePickerHelper.pickFilesUnder1MB(
+        allowedExtensions: ['pdf', 'png', 'jpg', 'jpeg']);
     if (result != null) {
       int j = 0;
       for (int i = (selectedFiles.length); i < 3; i++) {

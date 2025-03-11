@@ -12,12 +12,18 @@ class LeavesFilterModel {
   bool? viewAll;
   @JsonKey(name: 'filter_by')
   String? filterBy;
+  @JsonKey(name: 'search_term')
+  String? searchTerm;
+  @JsonKey(name: 'department_id')
+  String? departmentId;
 
   LeavesFilterModel({
     this.fromDate,
     this.toDate,
     this.viewAll,
     this.filterBy,
+    this.searchTerm,
+    this.departmentId,
   });
 
   factory LeavesFilterModel.fromJson(Map<String, dynamic> json) {
@@ -30,6 +36,8 @@ class LeavesFilterModel {
     if (toDate != null) data['to_date'] = toDate;
     if (viewAll != null) data['view_all'] = viewAll;
     if (filterBy != null) data['filter_by'] = filterBy;
+    if (searchTerm != null) data['search_term'] = searchTerm;
+    if (departmentId != null) data['department_id'] = departmentId;
     return data;
   }
 }
