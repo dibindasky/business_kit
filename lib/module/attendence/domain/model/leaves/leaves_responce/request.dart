@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:json_annotation/json_annotation.dart';
 
 part 'request.g.dart';
@@ -28,7 +30,22 @@ class Request {
   @JsonKey(name: 'profile_picture')
   String? profilePicture;
   List<String>? attachments;
-
+  @JsonKey(name: 'rejected_by_user_name')
+  String? rejectedByUserName;
+  @JsonKey(name: 'rejected_by_user_profile_picture')
+  String? rejectedByUserProfilePicture;
+  @JsonKey(name: 'approved_by_user_profile_picture')
+  String? approvedByUserProfilePicture;
+  @JsonKey(name: 'approved_by_user_name')
+  String? approvedByUserName;
+  @JsonKey(name: 'approved_by_employee_id')
+  String? approvedByEmployeeId;
+  @JsonKey(name: 'approved_by_user_id')
+  String? approvedByUserId;
+  @JsonKey(name: 'rejected_by_employee_id')
+  String? rejectedByEmployeeId;
+  @JsonKey(name: 'rejected_by_user_id')
+  String? rejectedByUserId;
   Request({
     this.id,
     this.userId,
@@ -44,6 +61,14 @@ class Request {
     this.name,
     this.profilePicture,
     this.attachments,
+    this.rejectedByUserName,
+    this.rejectedByUserProfilePicture,
+    this.approvedByUserProfilePicture,
+    this.approvedByUserName,
+    this.approvedByEmployeeId,
+    this.approvedByUserId,
+    this.rejectedByEmployeeId,
+    this.rejectedByUserId,
   });
 
   factory Request.fromJson(Map<String, dynamic> json) {
@@ -51,4 +76,48 @@ class Request {
   }
 
   Map<String, dynamic> toJson() => _$RequestToJson(this);
+
+  Request copyWith({
+    String? id,
+    String? userId,
+    String? employeeId,
+    String? branchId,
+    String? reason,
+    String? status,
+    String? leaveCategory,
+    String? createdAt,
+    String? fromDate,
+    String? toDate,
+    List<String>? customDates,
+    String? name,
+    String? profilePicture,
+    List<String>? attachments,
+    String? rejectedByUserName,
+    String? rejectedByUserProfilePicture,
+    String? approvedByUserProfilePicture,
+    String? approvedByUserName,
+  }) {
+    return Request(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      employeeId: employeeId ?? this.employeeId,
+      branchId: branchId ?? this.branchId,
+      reason: reason ?? this.reason,
+      status: status ?? this.status,
+      leaveCategory: leaveCategory ?? this.leaveCategory,
+      createdAt: createdAt ?? this.createdAt,
+      fromDate: fromDate ?? this.fromDate,
+      toDate: toDate ?? this.toDate,
+      customDates: customDates ?? this.customDates,
+      name: name ?? this.name,
+      profilePicture: profilePicture ?? this.profilePicture,
+      attachments: attachments ?? this.attachments,
+      rejectedByUserName: rejectedByUserName ?? this.rejectedByUserName,
+      rejectedByUserProfilePicture:
+          rejectedByUserProfilePicture ?? this.rejectedByUserProfilePicture,
+      approvedByUserProfilePicture:
+          approvedByUserProfilePicture ?? this.approvedByUserProfilePicture,
+      approvedByUserName: approvedByUserName ?? this.approvedByUserName,
+    );
+  }
 }

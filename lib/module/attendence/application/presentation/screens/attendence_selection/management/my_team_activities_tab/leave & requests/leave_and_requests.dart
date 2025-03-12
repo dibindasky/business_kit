@@ -50,7 +50,7 @@ class _AttendenceMSLeaveAndRequestsScreenState
               AttendenceMsLeaveRequestsSearchBar(
                 tabController: tabController,
               ),
-              adjustHieght(10.h),
+              // adjustHieght(5.h),
               AttedenceMsLeavesAndRequestsTabsSection(
                 tabController: tabController,
               ),

@@ -20,7 +20,7 @@ class PaginationQuery {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {
       'page': page,
-      'pageSize': pageSize,
+      'page_size': pageSize,
     };
     if (completedTasks != null) {
       data['completed_tasks'] = completedTasks;

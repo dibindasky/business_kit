@@ -298,7 +298,7 @@ class LeavesTabView extends StatelessWidget {
                                       const Spacer(),
                                     if (leave.status == 'rejected')
                                       Text(
-                                        'Name',
+                                        leave.rejectedByUserName ?? '',
                                         style: Theme.of(context)
                                             .textTheme
                                             .displayMedium
@@ -308,7 +308,7 @@ class LeavesTabView extends StatelessWidget {
                                       const Spacer(),
                                     if (leave.status == 'approved')
                                       Text(
-                                        'Name',
+                                        leave.approvedByUserName ?? '',
                                         style: Theme.of(context)
                                             .textTheme
                                             .displayMedium

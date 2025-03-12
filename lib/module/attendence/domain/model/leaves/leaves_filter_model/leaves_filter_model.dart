@@ -36,7 +36,9 @@ class LeavesFilterModel {
     if (toDate != null) data['to_date'] = toDate;
     if (viewAll != null) data['view_all'] = viewAll;
     if (filterBy != null) data['filter_by'] = filterBy;
-    if (searchTerm != null) data['search_term'] = searchTerm;
+    if (searchTerm != null && searchTerm!.isNotEmpty) {
+      data['search_term'] = searchTerm;
+    }
     if (departmentId != null) data['department_id'] = departmentId;
     return data;
   }
