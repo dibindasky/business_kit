@@ -69,49 +69,70 @@ class CalendarBottomSheet extends StatelessWidget {
                   ),
                   SizedBox(height: 15.h),
                   Padding(
-                    padding: const EdgeInsets.only(left: 15, right: 20),
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
                     child: Card(
                       color: kGrayLight.withOpacity(0.2),
                       elevation: 0,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 15, vertical: 10),
-                        child: Text(
-                          'Please note that you can only select an overtime duration of up to 3 consecutive days.',
-                          style: Theme.of(context).textTheme.displaySmall,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'To select multiple consecutive dates, enable "Date Range Selection".',
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
+                            adjustHieght(8.h),
+                            Text(
+                              'If you only need specific days, keep it disabled and select dates individually.',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(letterSpacing: 1.0),
+                            ),
+                            adjustHieght(15.h),
+                            Text(
+                              'Tip: Changing this option will reset your selected dates.',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall!
+                                  .copyWith(
+                                    fontStyle: FontStyle.italic,
+                                    color: Colors.grey,
+                                  ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
-                    child: Flash(
-                      animate: true,
-                      child: Card(
-                        color: kGrayLight.withOpacity(0.2),
-                        elevation: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "Enable Date Range Selection",
-                                style: Theme.of(context).textTheme.displaySmall,
-                              ),
-                              Obx(() => Switch(
-                                    value: leaveController
-                                        .isDateRangeEnabled.value,
-                                    onChanged: (value) {
-                                      leaveController.isDateRangeEnabled.value =
-                                          value;
-                                      leaveController.selectedDates.clear();
-                                      leaveController.fromDate.value = '';
-                                      leaveController.toDate.value = '';
-                                    },
-                                  )),
-                            ],
-                          ),
+                    child: Card(
+                      color: kGrayLight.withOpacity(0.2),
+                      elevation: 0,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "Enable Date Range Selection",
+                              style: Theme.of(context).textTheme.displaySmall,
+                            ),
+                            Obx(() => Switch(
+                                  value:
+                                      leaveController.isDateRangeEnabled.value,
+                                  onChanged: (value) {
+                                    leaveController.isDateRangeEnabled.value =
+                                        value;
+                                    leaveController.selectedDates.clear();
+                                    leaveController.fromDate.value = '';
+                                    leaveController.toDate.value = '';
+                                  },
+                                )),
+                          ],
                         ),
                       ),
                     ),

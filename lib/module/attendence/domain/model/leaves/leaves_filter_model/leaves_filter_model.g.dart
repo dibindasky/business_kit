@@ -12,6 +12,8 @@ LeavesFilterModel _$LeavesFilterModelFromJson(Map<String, dynamic> json) =>
       toDate: json['to_date'] as String?,
       viewAll: json['view_all'] as bool?,
       filterBy: json['filter_by'] as String?,
+      searchTerm: json['search_term'] as String?,
+      departmentId: json['department_id'] as String?,
     );
 
 Map<String, dynamic> _$LeavesFilterModelToJson(LeavesFilterModel instance) =>
@@ -20,4 +22,6 @@ Map<String, dynamic> _$LeavesFilterModelToJson(LeavesFilterModel instance) =>
       'to_date': instance.toDate,
       'view_all': instance.viewAll,
       'filter_by': instance.filterBy,
+      'search_term': instance.searchTerm,
+      'department_id': instance.departmentId,
     };
