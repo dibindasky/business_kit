@@ -1,85 +1,77 @@
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
+import 'package:bizkit/module/biz_card/application/presentation/widgets/custom_expanstion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 
 class LateLoginCard extends StatelessWidget {
-  final int duration;
-  final String reason;
-  final String approvedBy;
+  final Request request;
 
   const LateLoginCard({
-    Key? key,
-    required this.duration,
-    required this.reason,
-    required this.approvedBy,
-  }) : super(key: key);
+    super.key,
+    required this.request,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.all(15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Date',
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-                Text(
-                  'Approved',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall
-                      ?.copyWith(color: kgreen),
-                ),
-              ],
-            ),
-            adjustHieght(8),
-            Text(
-              'Late Login by $duration Mins',
-              style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                    fontWeight: FontWeight.bold,
+    return CustomExpansionTile(
+      isBorder: false,
+      isExpandable: false,
+      child: Card(
+        elevation: 0,
+        child: Padding(
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Leave',
+                    style: Theme.of(context).textTheme.displaySmall,
                   ),
-            ),
-            adjustHieght(8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Reason',
-                      style: Theme.of(context).textTheme.displaySmall,
+                  Text(
+                    (request.status ?? '').toUpperCase(),
+                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        color: request.status == 'rejected'
+                            ? kred
+                            : request.status == 'approved'
+                                ? kgreen
+                                : kyellow),
+                  ),
+                ],
+              ),
+              adjustHieght(8),
+              Text(
+                request.leaveCategory ?? '',
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontWeight: FontWeight.bold,
                     ),
-                    adjustHieght(4),
-                    Text(
-                      reason,
-                      style: Theme.of(context).textTheme.displaySmall,
+              ),
+              adjustHieght(8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Reason',
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        adjustHieght(4),
+                        Text(
+                          request.reason ?? "",
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      'Approved By',
-                      style: Theme.of(context).textTheme.displaySmall,
-                    ),
-                    adjustHieght(4),
-                    Text(
-                      approvedBy,
-                      style: Theme.of(context).textTheme.displaySmall,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

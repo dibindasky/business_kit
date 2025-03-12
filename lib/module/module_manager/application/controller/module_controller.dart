@@ -78,12 +78,6 @@ class ModuleController extends GetxController {
           Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
           return;
         }
-        // if (accessController.isUser()) {
-        //   showCustomToast(
-        //       message: 'This account is not part of any business organisation',
-        //       backgroundColor: kred);
-        //   return;
-        // }
         await initAttendanceControllers();
         context.go(Routes.attendenceNavbar);
         Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);

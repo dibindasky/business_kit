@@ -32,7 +32,8 @@ abstract class UsersLocalRepo {
 
   /// add if not present and update if alredy there
   Future<Either<Failure, SuccessResponseModel>>
-      addUserToLocalStorageIfNotPresentInStorage({required TokenModel model});
+      addUserToLocalStorageIfNotPresentInStorage(
+          {required TokenModel model, bool saveAccess = true});
 
   /// add if not present and update if alredy there
   Future<Either<Failure, SuccessResponseModel>>

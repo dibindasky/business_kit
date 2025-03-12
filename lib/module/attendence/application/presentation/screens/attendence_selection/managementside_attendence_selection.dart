@@ -21,25 +21,26 @@ class _AttendenceSelectionManagementSideState
     with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
+    final accessController = Get.find<AccessController>();
     TabController tabController = TabController(
-      length: 2,
+      length: accessController.showAttendaceManagementTab.value ? 2 : 1,
       vsync: this,
     );
     return Scaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
-          child: Column(
-            children: [
-              const AttendenceAppBar(),
-              adjustHieght(20.h),
-              // if user have access to management side.. then only show the tab
-              if (Get.find<AccessController>().showAttendanceManagementTab())
-                TabsSection(tabController: tabController),
-              adjustHieght(15.h),
-              GridViewSection(tabController: tabController)
-            ],
-          ),
+          child: Obx(() => Column(
+                children: [
+                  const AttendenceAppBar(),
+                  adjustHieght(20.h),
+                  // if user have access to management side.. then only show the tab
+                  if (accessController.showAttendaceManagementTab.value)
+                    TabsSection(tabController: tabController),
+                  adjustHieght(15.h),
+                  GridViewSection(tabController: tabController)
+                ],
+              )),
         ),
       ),
     );

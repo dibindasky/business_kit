@@ -22,6 +22,7 @@ class GridViewSection extends StatelessWidget {
     final leavesController = Get.find<LeaveController>();
     final pellAndPeltController = Get.find<PeltAndPellController>();
     final rulesController = Get.find<RulesController>();
+    final accessController = Get.find<AccessController>();
 
     List<void Function()> myTeamActivitiesOnTaps = [
       // team timesheet
@@ -37,21 +38,42 @@ class GridViewSection extends StatelessWidget {
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMsCalendar);
       },
+      // leave managemnet
+      // if (accessController.accessToLeaveManagement.value)
+        () {
+          GoRouter.of(context).pushNamed(Routes.attendenceMSLeaveAndRequests);
+        },
       // pell and pelt
-      () {
-        GoRouter.of(context).pushNamed(Routes.attendenceMsPeltAndPell);
-      },
+      // if (accessController.accessToPellAndPeltManagement.value)
+        () {
+          GoRouter.of(context).pushNamed(Routes.attendenceMsPeltAndPell);
+        },
       // report managemet
-      () {
-        GoRouter.of(context).pushNamed(Routes.attendenceReport);
-        reportController.fromTab(true);
-        reportController.selectedPendingDepartment.value = Department();
-        reportController.selectedResolvedDepartment.value = Department();
-        reportController.fetchPendingReportList();
-        reportController.fetchResolvedReportList();
-        reportController.fetchDepartmentReport();
-      },
+      // if (accessController.accessToReportManagement.value)
+        () {
+          GoRouter.of(context).pushNamed(Routes.attendenceReport);
+          reportController.fromTab(true);
+          reportController.selectedPendingDepartment.value = Department();
+          reportController.selectedResolvedDepartment.value = Department();
+          reportController.fetchPendingReportList();
+          reportController.fetchResolvedReportList();
+          reportController.fetchDepartmentReport();
+        },
     ];
+    // List<String> images = [myActivitiesImageUrls[0], myActivitiesImageUrls[1]];
+    // List<String> title = [myActivitiesTitles[0], myActivitiesImageUrls[1]];
+    // if (accessController.accessToLeaveManagement.value) {
+    //   images.add(myActivitiesImageUrls[2]);
+    //   title.add(myActivitiesTitles[2]);
+    // }
+    // if (accessController.accessToPellAndPeltManagement.value) {
+    //   images.add(myActivitiesImageUrls[3]);
+    //   title.add(myActivitiesTitles[3]);
+    // }
+    // if (accessController.accessToReportManagement.value) {
+    //   images.add(myActivitiesImageUrls[4]);
+    //   title.add(myActivitiesTitles[4]);
+    // }
 
     List<void Function()> myActivitiesOnTaps = [
       // my attendance time sheet
@@ -95,7 +117,7 @@ class GridViewSection extends StatelessWidget {
             titles: myActivitiesTitles,
           ),
           // if user have access to management side.. then only show the tab
-          if (Get.find<AccessController>().showAttendanceManagementTab())
+          if (Get.find<AccessController>().showAttendaceManagementTab.value)
             AttendenceSelectionGridView(
               images: myTeamActivitiesImageUrls,
               onTaps: myTeamActivitiesOnTaps,

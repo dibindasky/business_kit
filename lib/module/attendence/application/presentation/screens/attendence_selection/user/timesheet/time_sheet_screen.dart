@@ -56,41 +56,46 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
                 final selectedModel =
                     attendanceController.attendenceList[date];
                 final leaveList = attendanceController.leaveList[date];
-                return Column(
-                  children: [
-                    ActivityListDayWiseTimeSheet(attendance: selectedModel),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: leaveList?.length ?? 0,
-                      itemBuilder: (context, index) => FadeInRight(
-                        animate: true,
-                        child: const LateLoginCard(
-                          duration: 20,
-                          reason: 'Traffic',
-                          approvedBy: 'Joshua',
+                return Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        ActivityListDayWiseTimeSheet(attendance: selectedModel),
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: leaveList?.length ?? 0,
+                          itemBuilder: (context, index) {
+                            final data = leaveList![index];
+                            return FadeInRight(
+                            animate: true,
+                            child: LateLoginCard(
+                              request: data,
+                            ),
+                          );
+                          },
                         ),
-                      ),
+                        // adjustHieght(1.h),
+                        // FadeInRight(
+                        //   animate: true,
+                        //   child: const LateLoginCard(
+                        //     duration: 20,
+                        //     reason: 'Traffic',
+                        //     approvedBy: 'Joshua',
+                        //   ),
+                        // ),
+                        // adjustHieght(1.h),
+                        // FadeInRight(
+                        //   animate: true,
+                        //   child: const LateLoginCard(
+                        //     duration: 20,
+                        //     reason: 'Traffic',
+                        //     approvedBy: 'Joshua',
+                        //   ),
+                        // ),
+                      ],
                     ),
-                    // adjustHieght(1.h),
-                    // FadeInRight(
-                    //   animate: true,
-                    //   child: const LateLoginCard(
-                    //     duration: 20,
-                    //     reason: 'Traffic',
-                    //     approvedBy: 'Joshua',
-                    //   ),
-                    // ),
-                    // adjustHieght(1.h),
-                    // FadeInRight(
-                    //   animate: true,
-                    //   child: const LateLoginCard(
-                    //     duration: 20,
-                    //     reason: 'Traffic',
-                    //     approvedBy: 'Joshua',
-                    //   ),
-                    // ),
-                  ],
+                  ),
                 );
               }),
             ],
