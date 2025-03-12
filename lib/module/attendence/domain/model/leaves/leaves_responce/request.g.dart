@@ -25,6 +25,16 @@ Request _$RequestFromJson(Map<String, dynamic> json) => Request(
       attachments: (json['attachments'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      rejectedByUserName: json['rejected_by_user_name'] as String?,
+      rejectedByUserProfilePicture:
+          json['rejected_by_user_profile_picture'] as String?,
+      approvedByUserProfilePicture:
+          json['approved_by_user_profile_picture'] as String?,
+      approvedByUserName: json['approved_by_user_name'] as String?,
+      approvedByEmployeeId: json['approved_by_employee_id'] as String?,
+      approvedByUserId: json['approved_by_user_id'] as String?,
+      rejectedByEmployeeId: json['rejected_by_employee_id'] as String?,
+      rejectedByUserId: json['rejected_by_user_id'] as String?,
     );
 
 Map<String, dynamic> _$RequestToJson(Request instance) => <String, dynamic>{
@@ -42,4 +52,12 @@ Map<String, dynamic> _$RequestToJson(Request instance) => <String, dynamic>{
       'name': instance.name,
       'profile_picture': instance.profilePicture,
       'attachments': instance.attachments,
+      'rejected_by_user_name': instance.rejectedByUserName,
+      'rejected_by_user_profile_picture': instance.rejectedByUserProfilePicture,
+      'approved_by_user_profile_picture': instance.approvedByUserProfilePicture,
+      'approved_by_user_name': instance.approvedByUserName,
+      'approved_by_employee_id': instance.approvedByEmployeeId,
+      'approved_by_user_id': instance.approvedByUserId,
+      'rejected_by_employee_id': instance.rejectedByEmployeeId,
+      'rejected_by_user_id': instance.rejectedByUserId,
     };
