@@ -65,7 +65,7 @@ class AttendenceRulesScreen extends StatelessWidget {
                             },
                             errorMessage: rulesController.ruleError.value
                                 ? 'Try Again'
-                                : 'There is NO rules added',
+                                : 'There are no rules to display at the moment.',
                             image: emptyNodata2,
                             shrinkWrap: true,
                           )
@@ -78,56 +78,65 @@ class AttendenceRulesScreen extends StatelessWidget {
                                   child: Theme(
                                     data: Theme.of(context).copyWith(
                                       tabBarTheme: const TabBarTheme(
-                                        indicatorSize: TabBarIndicatorSize.label,
+                                        indicatorSize:
+                                            TabBarIndicatorSize.label,
                                         unselectedLabelColor: Colors.black,
                                         indicatorColor: knill,
                                         labelColor: kwhite,
-                                        labelPadding: EdgeInsets.only(right: 20),
+                                        labelPadding:
+                                            EdgeInsets.only(right: 20),
                                         dividerColor: knill,
                                       ),
                                     ),
-                                    child: Builder(
-                                      builder: (context) {
-                                        final TabController tabController = DefaultTabController.of(context);
-                                        return TabBar(
-                                          isScrollable: true, 
-                                          tabAlignment: TabAlignment.start,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 10),
-                                          indicator: BoxDecoration(
-                                            color: kblack,
-                                            borderRadius: BorderRadius.circular(15),
-                                          ),
-                                          tabs: List.generate(
-                                            rules.length,
-                                            (index) {
-                                              return StatefulBuilder(
+                                    child: Builder(builder: (context) {
+                                      final TabController tabController =
+                                          DefaultTabController.of(context);
+                                      return TabBar(
+                                        isScrollable: true,
+                                        tabAlignment: TabAlignment.start,
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 10),
+                                        indicator: BoxDecoration(
+                                          color: kblack,
+                                          borderRadius:
+                                              BorderRadius.circular(15),
+                                        ),
+                                        tabs: List.generate(
+                                          rules.length,
+                                          (index) {
+                                            return StatefulBuilder(
                                                 builder: (context, setState) {
-                                                  tabController.addListener(() {
-                                                    setState(() {});
-                                                  });
-                                                  final isSelected = tabController.index == index;
-                                                  
-                                                  return Container(
-                                                    height: 30,
-                                                    decoration: BoxDecoration(
-                                                      border: isSelected ? null : Border.all(color: Colors.grey),
-                                                      borderRadius: BorderRadius.circular(15),
-                                                    ),
-                                                    child: Padding(
-                                                      padding: const EdgeInsets.only(left: 10, right: 10),
-                                                      child: Tab(
-                                                        text: rules[index].category ?? '',
-                                                      ),
-                                                    ),
-                                                  );
-                                                }
+                                              tabController.addListener(() {
+                                                setState(() {});
+                                              });
+                                              final isSelected =
+                                                  tabController.index == index;
+                                              return Container(
+                                                height: 30,
+                                                decoration: BoxDecoration(
+                                                  border: isSelected
+                                                      ? null
+                                                      : Border.all(
+                                                          color: Colors.grey),
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
+                                                ),
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 10, right: 10),
+                                                  child: Tab(
+                                                    text:
+                                                        rules[index].category ??
+                                                            '',
+                                                  ),
+                                                ),
                                               );
-                                            },
-                                          ),
-                                        );
-                                      }
-                                    ),
+                                            });
+                                          },
+                                        ),
+                                      );
+                                    }),
                                   ),
                                 ),
                                 kHeight10,

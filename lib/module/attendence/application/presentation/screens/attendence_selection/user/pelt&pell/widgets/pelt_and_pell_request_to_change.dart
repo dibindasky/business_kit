@@ -144,10 +144,11 @@ class _AttendencePPRequestToChangeScreenState
                             child: TextFormField(
                               validator: (value) {
                                 if (value == null || value.trim().isEmpty) {
-                                  return 'Reason is required';
+                                  return '';
                                 }
                                 return null;
                               },
+                              autovalidateMode: AutovalidateMode.onUserInteraction,
                               controller:
                                   peltAndPellController.reasonController,
                               expands: true,
@@ -163,9 +164,9 @@ class _AttendencePPRequestToChangeScreenState
                                   border: InputBorder.none,
                                   focusedBorder: InputBorder.none,
                                   enabledBorder: InputBorder.none,
-                                  hintText: 'Reason',
+                                  hintText: 'Write here',
                                   hintStyle:
-                                      Theme.of(context).textTheme.displaySmall),
+                                      Theme.of(context).textTheme.displaySmall?.copyWith(color: kGreyNormal)),
                             ),
                           ),
                         ),
@@ -258,7 +259,7 @@ class _AttendencePPRequestToChangeScreenState
                                                         .text,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .displaySmall,
+                                                    .displaySmall?.copyWith(color: kGreyNormal),
                                               ),
                                             ),
                                           ],
@@ -329,7 +330,7 @@ class _AttendencePPRequestToChangeScreenState
                                                         .toDateController.text,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .displaySmall,
+                                                    .displaySmall?.copyWith(color: kGreyNormal),
                                               ),
                                             ),
                                           ],
@@ -413,7 +414,7 @@ class _AttendencePPRequestToChangeScreenState
                                                         : 'Login Time',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .displaySmall,
+                                                        .displaySmall?.copyWith(color: kGreyNormal),
                                                   )),
                                             ],
                                           ),
@@ -467,7 +468,7 @@ class _AttendencePPRequestToChangeScreenState
                                                         : 'Logout Time',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .displaySmall,
+                                                        .displaySmall?.copyWith(color: kGreyNormal),
                                                   )),
                                             ],
                                           ),

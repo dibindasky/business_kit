@@ -36,7 +36,8 @@ class Sql {
         ${TokenModel.colLogout} TEXT,
         ${TokenModel.colRole} TEXT,
         ${TokenModel.colEmployeeId} TEXT,
-        ${TokenModel.colOrganisationId} TEXT
+        ${TokenModel.colOrganisationId} TEXT,
+        ${TokenModel.colCompanyName} TEXT
       )
     ''';
 

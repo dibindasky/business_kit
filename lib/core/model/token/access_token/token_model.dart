@@ -22,6 +22,8 @@ class TokenModel {
   String? role;
   @JsonKey(name: 'allowed_accesses')
   List<Access>? allowedAccesses;
+  @JsonKey(name: 'company_name')
+  String? companyName;
 
   TokenModel({
     this.accessToken,
@@ -33,6 +35,7 @@ class TokenModel {
     this.role,
     this.allowedAccesses,
     this.employeeId,
+    this.companyName,
   });
 
   factory TokenModel.fromJson(Map<String, dynamic> json,
@@ -46,26 +49,28 @@ class TokenModel {
         organizationId: json['organization_id'] as String?,
         role: json['role'] as String?,
         employeeId: json['employee_id'] as String?,
+        companyName: json['company_name'] as String?,
         allowedAccesses: fromLocalDb
             ? null
             : (json['allowed_accesses'] as List<dynamic>?)
                 ?.map((e) => Access.fromJson(e as Map<String, dynamic>))
                 .toList(),
       );
-  // _$TokenModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$TokenModelToJson(this);
 
-  TokenModel copyWith(
-      {String? accessToken,
-      String? refreshToken,
-      String? name,
-      String? uid,
-      String? employeeId,
-      String? logoutFromDevice,
-      String? organizationId,
-      List<Access>? allowedAccesses,
-      String? role}) {
+  TokenModel copyWith({
+    String? accessToken,
+    String? refreshToken,
+    String? name,
+    String? uid,
+    String? employeeId,
+    String? logoutFromDevice,
+    String? organizationId,
+    List<Access>? allowedAccesses,
+    String? role,
+    String? companyName,
+  }) {
     return TokenModel(
       accessToken: accessToken ?? this.accessToken,
       refreshToken: refreshToken ?? this.refreshToken,
@@ -76,6 +81,7 @@ class TokenModel {
       organizationId: organizationId ?? this.organizationId,
       role: role ?? this.role,
       allowedAccesses: allowedAccesses ?? this.allowedAccesses,
+      companyName: companyName ?? this.companyName,
     );
   }
 
@@ -87,4 +93,5 @@ class TokenModel {
   static const String colLogout = 'logout_form_device';
   static const String colOrganisationId = 'organization_id';
   static const String colRole = 'role';
+  static const String colCompanyName = 'company_name';
 }

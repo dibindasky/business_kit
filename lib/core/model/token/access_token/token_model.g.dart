@@ -18,6 +18,7 @@ TokenModel _$TokenModelFromJson(Map<String, dynamic> json) => TokenModel(
           ?.map((e) => Access.fromJson(e as Map<String, dynamic>))
           .toList(),
       employeeId: json['employee_id'] as String?,
+      companyName: json['company_name'] as String?,
     );
 
 Map<String, dynamic> _$TokenModelToJson(TokenModel instance) =>
@@ -31,4 +32,5 @@ Map<String, dynamic> _$TokenModelToJson(TokenModel instance) =>
       'employee_id': instance.employeeId,
       'role': instance.role,
       'allowed_accesses': instance.allowedAccesses,
+      'company_name': instance.companyName,
     };
