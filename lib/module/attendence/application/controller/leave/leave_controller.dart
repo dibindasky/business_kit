@@ -13,6 +13,8 @@ import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department_report_model.dart';
+import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
+import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -274,27 +276,57 @@ class LeaveController extends GetxController {
         showCustomToast(message: errorMessage, backgroundColor: kred);
       },
       (success) {
+        final authContoller = Get.find<AuthenticationController>();
         if (leaveApproveOrReject.status == 'approved') {
-          leaveApproveLoading.remove(leaveApproveOrReject.requestId ?? '');
+          if (upcomingOrPast.value) {
+            upcomingLeveRequests[upcomingLeveRequests.indexWhere((element) =>
+                    element.id == leaveApproveOrReject.requestId)] =
+                upcomingLeveRequests[upcomingLeveRequests.indexWhere(
+                        (element) =>
+                            element.id == leaveApproveOrReject.requestId)]
+                    .copyWith(
+              status: 'approved',
+              approvedByUserName: authContoller.userName.value,
+            );
 
-          //  if (upcomingOrPast.value) {
-          //   upcomingLeveRequests[upcomingLeveRequests.indexWhere((element) =>
-          //           element.id == leaveApproveOrReject.requestId)] =
-          //       upcomingLeveRequests[upcomingLeveRequests.indexWhere(
-          //               (element) =>
-          //                   element.id == leaveApproveOrReject.requestId)]
-          //           .copyWith(
-          //     status: 'approved',
-          //     approvedByUserName: profileContoller.name.value,
-          //   );
+            leaveApproveLoading.remove(leaveApproveOrReject.requestId ?? '');
+          } else {
+            pastLeaveRequests[pastLeaveRequests.indexWhere((element) =>
+                    element.id == leaveApproveOrReject.requestId)] =
+                pastLeaveRequests[pastLeaveRequests.indexWhere((element) =>
+                        element.id == leaveApproveOrReject.requestId)]
+                    .copyWith(
+              status: 'approved',
+              approvedByUserName: authContoller.userName.value,
+            );
 
-          //   leaveApproveLoading.remove(leaveApproveOrReject.requestId ?? '');
-
-          //   // id checking  index
-          //   // list - value  copywith  - user name , id , status  - profile controller
-          // } else {}
+            leaveApproveLoading.remove(leaveApproveOrReject.requestId ?? '');
+          }
         } else {
-          leaveDeclineLoading.remove(leaveApproveOrReject.requestId ?? '');
+          if (upcomingOrPast.value) {
+            upcomingLeveRequests[upcomingLeveRequests.indexWhere((element) =>
+                    element.id == leaveApproveOrReject.requestId)] =
+                upcomingLeveRequests[upcomingLeveRequests.indexWhere(
+                        (element) =>
+                            element.id == leaveApproveOrReject.requestId)]
+                    .copyWith(
+              status: 'rejected',
+              rejectedByUserName: authContoller.userName.value,
+            );
+
+            leaveDeclineLoading.remove(leaveApproveOrReject.requestId ?? '');
+          } else {
+            pastLeaveRequests[pastLeaveRequests.indexWhere((element) =>
+                    element.id == leaveApproveOrReject.requestId)] =
+                pastLeaveRequests[pastLeaveRequests.indexWhere((element) =>
+                        element.id == leaveApproveOrReject.requestId)]
+                    .copyWith(
+              status: 'rejected',
+              rejectedByUserName: authContoller.userName.value,
+            );
+
+            leaveDeclineLoading.remove(leaveApproveOrReject.requestId ?? '');
+          }
         }
         showCustomToast(message: success.message ?? '');
       },
@@ -498,7 +530,10 @@ class LeaveController extends GetxController {
 
   /// Fetches the leave balance/status
   Future<void> getLeaveStatus() async {
-    isFetchingLeaveStatus.value = true;
+    if (leaveTypes.isEmpty) {
+      isFetchingLeaveStatus.value = true;
+    }
+
     final result = await leaveService.getLeaveStatus();
 
     result.fold(
