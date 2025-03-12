@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/module_controller.dart';
+import 'package:bizkit/module/module_manager/application/presentation/screen/module/account_switch_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -44,28 +45,22 @@ class ScreenModuleSelector extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(8.h),
-          // child: MasonryGridView.count(
-          //   itemCount: listItems.length,
-          //   crossAxisCount: 3,
-          //   mainAxisSpacing: 4,
-          //   crossAxisSpacing: 4,
-          //   itemBuilder: (context, index) {
-          //     return ListItem(item: listItems[index]);
-          //   },
-          // ),
-
-          child: ListView.separated(
-            shrinkWrap: true,
-            separatorBuilder: (context, index) => kHeight10,
-            itemCount: listItems.length,
-            // padding: const EdgeInsets.only(top: 10, bottom: 60),
-            itemBuilder: (context, index) {
-              if (index == 2 && Get.find<AccessController>().isUser()) {
-                return kempty;
-              }
-
-              return ListItem(item: listItems[index]);
-            },
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+             const AccountSwitchWidget(),
+              kHeight5,
+              ListView.separated(
+                shrinkWrap: true,
+                separatorBuilder: (context, index) => kHeight10,
+                itemCount: listItems.length,
+                itemBuilder: (context, index) {
+                  if (index == 2 && Get.find<AccessController>().isUser()) {
+                    return kempty;
+                  }
+                  return ListItem(item: listItems[index]);
+                },
+              ),
+            ],
           ),
         ),
       ),

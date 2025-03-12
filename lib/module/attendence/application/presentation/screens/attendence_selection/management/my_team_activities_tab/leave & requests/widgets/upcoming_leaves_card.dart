@@ -155,7 +155,7 @@ class UpcomingLeavesCard extends StatelessWidget {
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
-                            ?.copyWith(fontSize: 11),
+                            ?.copyWith(fontSize: 11.sp, color: kGreyNormal),
                       ),
                       SizedBox(height: 6.h),
                       Text(
@@ -167,15 +167,20 @@ class UpcomingLeavesCard extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (leaveStatus == 'approved') const Spacer(),
+                  if (leaveStatus == 'rejected') const Spacer(),
                   Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                    crossAxisAlignment:
+                        (leaveStatus == 'approved' || leaveStatus == 'rejected')
+                            ? CrossAxisAlignment.center
+                            : CrossAxisAlignment.end,
                     children: [
                       Text(
                         'Applied Days',
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
-                            ?.copyWith(fontSize: 11),
+                            ?.copyWith(fontSize: 11.sp, color: kGreyNormal),
                       ),
                       SizedBox(height: 6.h),
                       Text(
@@ -187,119 +192,231 @@ class UpcomingLeavesCard extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (leaveStatus == 'rejected') const Spacer(),
+                  if (leaveStatus == 'rejected')
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          'Rejected By',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 11.sp, color: kGreyNormal),
+                        ),
+                        SizedBox(height: 6.h),
+                        Text(
+                          ifPastOrUpcoming
+                              ? pastRequests?.rejectedByUserName ?? ''
+                              : upcomingRequests?.rejectedByUserName ?? '',
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  if (leaveStatus == 'approved') const Spacer(),
+                  if (leaveStatus == 'approved')
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          'Approved By',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 11.sp, color: kGreyNormal),
+                        ),
+                        SizedBox(height: 6.h),
+                        Text(
+                          overflow: TextOverflow.ellipsis,
+                          ifPastOrUpcoming
+                              ? pastRequests?.approvedByUserName ?? ''
+                              : upcomingRequests?.approvedByUserName ?? '',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(fontSize: 12),
+                        ),
+                      ],
+                    ),
                 ],
               ),
               SizedBox(height: 10.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        showConfirmationDialog(
-                          title: 'Decline Leave',
-                          actionButton: 'Decline',
-                          heading:
-                              'Are you sure you want to decline this leave request?',
-                          context,
-                          onPressed: () {
-                            leaveController.leaveApproveOrDecline(
-                              leaveApproveOrReject: LeaveApproveOrReject(
-                                requestId: requestId,
-                                status: 'rejected',
-                              ),
-                            );
-                          },
-                        );
-                      },
-                      child: Obx(
-                        () {
-                          return Container(
-                            height: 33.h,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: leaveController.leaveDeclineLoading
-                                        .contains(requestId)
-                                    ? Theme.of(context).colorScheme.onTertiary
-                                    : Theme.of(context).colorScheme.primary,
-                              ),
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: Center(
-                              child: leaveController.leaveDeclineLoading
-                                      .contains(requestId)
-                                  ? SizedBox(
-                                      width: 90.w,
-                                      height: 30.h,
-                                      child: const LoadingAnimation(),
-                                    )
-                                  : Text(
-                                      'Decline',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall
-                                          ?.copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .primary,
-                                          ),
-                                    ),
-                            ),
-                          );
-                        },
-                      ),
+              if (leaveStatus == 'rejected')
+                Container(
+                  height: 33.h,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color:
+                          Theme.of(context).colorScheme.error.withOpacity(0.5),
+                    ),
+                    borderRadius: kBorderRadius5,
+                    // color: Theme.of(context).colorScheme.error.withOpacity(0.1),
+                  ),
+                  child: Center(
+                    child: Text(
+                      'Rejected',
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .error
+                                .withOpacity(0.6),
+                          ),
                     ),
                   ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        showConfirmationDialog(
-                          title: 'Approve Leave',
-                          actionButton: 'Approve',
-                          heading:
-                              'Are you sure you want to approve this leave request?',
-                          context,
-                          onPressed: () {
-                            leaveController.leaveApproveOrDecline(
-                              leaveApproveOrReject: LeaveApproveOrReject(
-                                requestId: requestId,
-                                status: 'approved',
-                              ),
-                            );
+                )
+              else
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    if (leaveStatus != 'approved')
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            if (leaveController.leaveApproveLoading
+                                .contains(requestId)) {
+                              return;
+                            } else {
+                              showConfirmationDialog(
+                                title: 'Decline Leave',
+                                actionButton: 'Decline',
+                                heading:
+                                    'Are you sure you want to decline this leave request?',
+                                context,
+                                onPressed: () {
+                                  leaveController.leaveApproveOrDecline(
+                                    leaveApproveOrReject: LeaveApproveOrReject(
+                                      requestId: requestId,
+                                      status: 'rejected',
+                                    ),
+                                  );
+                                },
+                              );
+                            }
                           },
-                        );
-                      },
-                      child: Obx(
-                        () => Container(
-                          height: 33.h,
-                          decoration: BoxDecoration(
-                            color: leaveController.leaveApproveLoading
-                                    .contains(requestId)
-                                ? Theme.of(context).colorScheme.onTertiary
-                                : Theme.of(context).colorScheme.primary,
-                            borderRadius: kBorderRadius5,
-                          ),
-                          child: Center(
-                            child: leaveController.leaveApproveLoading
-                                    .contains(requestId)
-                                ? SizedBox(
-                                    width: 90.w,
-                                    height: 30.h,
-                                    child: const LoadingAnimation(),
-                                  )
-                                : Text(
-                                    'Approve',
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall,
+                          child: Obx(
+                            () {
+                              return Container(
+                                height: 33.h,
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: leaveController.leaveDeclineLoading
+                                            .contains(requestId)
+                                        ? Theme.of(context)
+                                            .colorScheme
+                                            .onTertiary
+                                        : Theme.of(context).colorScheme.primary,
                                   ),
+                                  borderRadius: kBorderRadius5,
+                                ),
+                                child: Center(
+                                  child: leaveController.leaveDeclineLoading
+                                          .contains(requestId)
+                                      ? SizedBox(
+                                          width: 90.w,
+                                          height: 30.h,
+                                          child: const LoadingAnimation(),
+                                        )
+                                      : Text(
+                                          'Decline',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .primary,
+                                              ),
+                                        ),
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ),
+                    if (leaveStatus != 'approved') SizedBox(width: 10.w),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          if (leaveStatus != 'approved') {
+                            if (leaveController.leaveDeclineLoading
+                                .contains(requestId)) {
+                              return;
+                            } else {
+                              showConfirmationDialog(
+                                title: 'Approve Leave',
+                                actionButton: 'Approve',
+                                heading:
+                                    'Are you sure you want to approve this leave request?',
+                                context,
+                                onPressed: () {
+                                  leaveController.leaveApproveOrDecline(
+                                    leaveApproveOrReject: LeaveApproveOrReject(
+                                      requestId: requestId,
+                                      status: 'approved',
+                                    ),
+                                  );
+                                },
+                              );
+                            }
+                          }
+                        },
+                        child: Obx(
+                          () {
+                            if (leaveStatus != 'approved') {
+                              return Container(
+                                height: 33.h,
+                                decoration: BoxDecoration(
+                                  color: leaveController.leaveApproveLoading
+                                          .contains(requestId)
+                                      ? Theme.of(context).colorScheme.onTertiary
+                                      : Theme.of(context).colorScheme.primary,
+                                  borderRadius: kBorderRadius5,
+                                ),
+                                child: Center(
+                                  child: leaveController.leaveApproveLoading
+                                          .contains(requestId)
+                                      ? SizedBox(
+                                          width: 90.w,
+                                          height: 30.h,
+                                          child: const LoadingAnimation(),
+                                        )
+                                      : Text(
+                                          'Approve',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                ),
+                              );
+                            } else {
+                              return Container(
+                                height: 33.h,
+                                decoration: BoxDecoration(
+                                  color: leaveController.leaveApproveLoading
+                                          .contains(requestId)
+                                      ? Theme.of(context).colorScheme.onTertiary
+                                      : Theme.of(context).colorScheme.primary,
+                                  borderRadius: kBorderRadius5,
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    'Approved',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
             ],
           ),
         ),

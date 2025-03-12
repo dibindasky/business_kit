@@ -13,6 +13,8 @@ import 'package:bizkit/module/attendence/domain/model/leaves/leaves_filter_model
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department_report_model.dart';
+import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
+import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -36,7 +38,7 @@ class LeaveController extends GetxController {
 
   @override
   void onInit() {
-    getLeaveStatus();
+    // getLeaveStatus();
     upcomingLeavesScrollController.addListener(upcomingLeavesScrollListener);
     pastLeavesScrollController.addListener(pastLeavesScrollListener);
     super.onInit();
@@ -80,13 +82,16 @@ class LeaveController extends GetxController {
   RxString filterFromDate = "".obs;
   RxString filterToDate = "".obs;
 
-  RxString filterType = "pending".obs;
+  RxString filterType = "all".obs;
   final RxBool viewAll = true.obs;
 
   LeavesFilterModel leavesFilterModel = LeavesFilterModel();
 
   // Leave Request Id
   RxString leaveRequestId = ''.obs;
+
+  final RxInt _selectedTabIndex = 0.obs;
+  int get selectedTabIndex => _selectedTabIndex.value;
 
   Rx<Department> selectedDepartment = Department().obs;
   Rx<DepartmentReportModel> departmentReport = DepartmentReportModel().obs;
@@ -129,6 +134,32 @@ class LeaveController extends GetxController {
 
   void updateSelectedDates(List<DateTime> dates) {
     selectedDates.value = dates;
+  }
+
+  void selectTab(int index) {
+    _selectedTabIndex.value = index;
+    switch (_selectedTabIndex.value) {
+      case 0:
+        filterType.value = 'all';
+        break;
+      case 1:
+        filterType.value = 'pending';
+        break;
+      case 2:
+        filterType.value = 'approved';
+        break;
+      case 3:
+        filterType.value = 'rejected';
+        break;
+      default:
+        filterType.value = 'all';
+        break;
+    }
+    if (upcomingOrPast.value) {
+      getUpcomingLeaveRequests();
+    } else {
+      getPastLeaveRequests();
+    }
   }
 
   /// Scroll listener for past leaves pagination
@@ -245,10 +276,57 @@ class LeaveController extends GetxController {
         showCustomToast(message: errorMessage, backgroundColor: kred);
       },
       (success) {
+        final authContoller = Get.find<AuthenticationController>();
         if (leaveApproveOrReject.status == 'approved') {
-          leaveApproveLoading.remove(leaveApproveOrReject.requestId ?? '');
+          if (upcomingOrPast.value) {
+            upcomingLeveRequests[upcomingLeveRequests.indexWhere((element) =>
+                    element.id == leaveApproveOrReject.requestId)] =
+                upcomingLeveRequests[upcomingLeveRequests.indexWhere(
+                        (element) =>
+                            element.id == leaveApproveOrReject.requestId)]
+                    .copyWith(
+              status: 'approved',
+              approvedByUserName: authContoller.userName.value,
+            );
+
+            leaveApproveLoading.remove(leaveApproveOrReject.requestId ?? '');
+          } else {
+            pastLeaveRequests[pastLeaveRequests.indexWhere((element) =>
+                    element.id == leaveApproveOrReject.requestId)] =
+                pastLeaveRequests[pastLeaveRequests.indexWhere((element) =>
+                        element.id == leaveApproveOrReject.requestId)]
+                    .copyWith(
+              status: 'approved',
+              approvedByUserName: authContoller.userName.value,
+            );
+
+            leaveApproveLoading.remove(leaveApproveOrReject.requestId ?? '');
+          }
         } else {
-          leaveDeclineLoading.remove(leaveApproveOrReject.requestId ?? '');
+          if (upcomingOrPast.value) {
+            upcomingLeveRequests[upcomingLeveRequests.indexWhere((element) =>
+                    element.id == leaveApproveOrReject.requestId)] =
+                upcomingLeveRequests[upcomingLeveRequests.indexWhere(
+                        (element) =>
+                            element.id == leaveApproveOrReject.requestId)]
+                    .copyWith(
+              status: 'rejected',
+              rejectedByUserName: authContoller.userName.value,
+            );
+
+            leaveDeclineLoading.remove(leaveApproveOrReject.requestId ?? '');
+          } else {
+            pastLeaveRequests[pastLeaveRequests.indexWhere((element) =>
+                    element.id == leaveApproveOrReject.requestId)] =
+                pastLeaveRequests[pastLeaveRequests.indexWhere((element) =>
+                        element.id == leaveApproveOrReject.requestId)]
+                    .copyWith(
+              status: 'rejected',
+              rejectedByUserName: authContoller.userName.value,
+            );
+
+            leaveDeclineLoading.remove(leaveApproveOrReject.requestId ?? '');
+          }
         }
         showCustomToast(message: success.message ?? '');
       },
@@ -452,7 +530,10 @@ class LeaveController extends GetxController {
 
   /// Fetches the leave balance/status
   Future<void> getLeaveStatus() async {
-    isFetchingLeaveStatus.value = true;
+    if (leaveTypes.isEmpty) {
+      isFetchingLeaveStatus.value = true;
+    }
+
     final result = await leaveService.getLeaveStatus();
 
     result.fold(

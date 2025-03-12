@@ -262,19 +262,9 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                         text: 'Cancel Leave Request',
                         onTap: () {
                           if (leave.status == 'pending' &&
-                              (customDates.length > 1 ||
+                              (customDates.length <= 1 ||
                                   ((leave.toDate?.isNotEmpty ?? false) &&
                                       (leave.fromDate?.isNotEmpty ?? false)))) {
-                            GoRouter.of(context).pop(context);
-                            showConfirmationDialog(
-                              title: 'Cancel Leave Request',
-                              actionButton: 'Confirm',
-                              heading:
-                                  'Are you sure you want to cancel this leave request?',
-                              context,
-                              onPressed: () {},
-                            );
-                          } else if (leave.customDates?.length == 1) {
                             GoRouter.of(context).pop(context);
                             showConfirmationDialog(
                               title: 'Cancel Leave Request',

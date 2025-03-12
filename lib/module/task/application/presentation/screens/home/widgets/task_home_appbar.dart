@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/account_switching/bottom_sheet/account_switching_sheet.dart';
@@ -27,39 +28,35 @@ class TaskHomeAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final taskController = Get.find<CreateTaskController>();
     final notificationController = Get.find<MessageCountController>();
+    final accessController = Get.find<AccessController>();
     final internetConnectinController =
         Get.find<InternetConnectionController>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
-          child: Column(
-                 crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-               Obx(
-                  () => GestureDetector(
-                    onTap: () => accountSwitchingBottomSheet(context),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            "Hello, ${authController.userName.value}",
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(fontSize: 16),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const Icon(Icons.arrow_drop_down)
-                      ],
+          child: Padding(
+            padding: const EdgeInsets.only(top: 0),
+            child: Obx(() => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      accessController.isUser()
+                          ? 'User Account'
+                          : 'Enterprise account',
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(fontSize: 16),
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                ), 
-              
-              ],
-            ),
+                    Text(
+                      authController.companyName.value,
+                      style: Theme.of(context).textTheme.displaySmall,
+                    )
+                  ],
+                )),
+          ),
         ),
         Row(
           children: [

@@ -63,6 +63,8 @@ class AuthenticationController extends GetxController {
 
   RxString userName = ''.obs;
 
+  RxString companyName = ''.obs;
+
   @override
   void onInit() {
     getUserName();
@@ -147,6 +149,7 @@ class AuthenticationController extends GetxController {
     final token = await SecureStorage.getToken();
     userName.value = token.name ?? '';
     currentUserId.value = token.uid ?? '';
+    companyName.value=token.companyName??'';
     log('USer name ${userName.value}');
   }
 

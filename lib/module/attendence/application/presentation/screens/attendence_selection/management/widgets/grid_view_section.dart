@@ -1,4 +1,5 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
@@ -18,6 +19,8 @@ class GridViewSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reportController = Get.find<ReportController>();
+    final leavesController = Get.find<LeaveController>();
+    final pellAndPeltController = Get.find<PeltAndPellController>();
     final rulesController = Get.find<RulesController>();
     final accessController = Get.find<AccessController>();
 
@@ -25,6 +28,11 @@ class GridViewSection extends StatelessWidget {
       // team timesheet
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMsTeamTimeSheet);
+      },
+      // leave managemnet
+      () {
+        GoRouter.of(context).pushNamed(Routes.attendenceMSLeaveAndRequests);
+        leavesController.leaveReqSearchController.clear();
       },
       // calender
       () {
@@ -75,6 +83,7 @@ class GridViewSection extends StatelessWidget {
       // leave managemnet
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
+        leavesController.getLeaveStatus();
       },
       // rules
       () {

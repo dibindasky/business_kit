@@ -49,7 +49,7 @@ class ReportController extends GetxController {
 
   ///function created for fetch the pending report list of datas.
   Future<void> fetchPendingReportList({bool refresh = false}) async {
-    pendingErrorCheck.value=false;
+    pendingErrorCheck.value = false;
     pendingreportList.value = [];
     pendingReportLoading.value = true;
     final result = fromAdmin
@@ -82,7 +82,7 @@ class ReportController extends GetxController {
 
   ///function created for fetch resolved report list of datas.
   Future<void> fetchResolvedReportList({bool refresh = false}) async {
-    resolveErrorCheck.value=false;
+    resolveErrorCheck.value = false;
     resolvedreportList.value = [];
     resolvedeportLoading.value = true;
     final result = fromAdmin
@@ -199,7 +199,9 @@ class ReportController extends GetxController {
   RxString? departmentType = 'Department'.obs;
 
   Future<void> fetchDepartmentReport({String? branchIdIfAdmin}) async {
-    departmentReportLoading.value = true;
+    if (departmentReport.value == null) {
+      departmentReportLoading.value = true;
+    }
     final result = await reportService.getReportDepartments(
         branchIdIfAdmin: branchIdIfAdmin);
     result.fold((failed) {
