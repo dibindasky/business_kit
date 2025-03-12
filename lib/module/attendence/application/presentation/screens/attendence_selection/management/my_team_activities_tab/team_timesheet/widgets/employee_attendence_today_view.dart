@@ -260,32 +260,32 @@ class _EmployeeAttendanceTodayCardState
                           ),
                         ),
                         adjustHieght(5.h),
-                        FadeInRight(
-                          animate: true,
-                          child: const LateLoginCard(
-                            duration: 20,
-                            reason: 'Traffic',
-                            approvedBy: 'Joshua',
-                          ),
-                        ),
-                        adjustHieght(1.h),
-                        FadeInRight(
-                          animate: true,
-                          child: const LateLoginCard(
-                            duration: 20,
-                            reason: 'Traffic',
-                            approvedBy: 'Joshua',
-                          ),
-                        ),
-                        adjustHieght(1.h),
-                        FadeInRight(
-                          animate: true,
-                          child: const LateLoginCard(
-                            duration: 20,
-                            reason: 'Traffic',
-                            approvedBy: 'Joshua',
-                          ),
-                        ),
+                        // FadeInRight(
+                        //   animate: true,
+                        //   child: const LateLoginCard(
+                        //     duration: 20,
+                        //     reason: 'Traffic',
+                        //     approvedBy: 'Joshua',
+                        //   ),
+                        // ),
+                        // adjustHieght(1.h),
+                        // FadeInRight(
+                        //   animate: true,
+                        //   child: const LateLoginCard(
+                        //     duration: 20,
+                        //     reason: 'Traffic',
+                        //     approvedBy: 'Joshua',
+                        //   ),
+                        // ),
+                        // adjustHieght(1.h),
+                        // FadeInRight(
+                        //   animate: true,
+                        //   child: const LateLoginCard(
+                        //     duration: 20,
+                        //     reason: 'Traffic',
+                        //     approvedBy: 'Joshua',
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),

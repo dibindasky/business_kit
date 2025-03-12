@@ -29,7 +29,7 @@ class UsersLocalService implements UsersLocalRepo {
 
   @override
   Future<Either<Failure, SuccessResponseModel>> addUserToLocalStorage(
-      {required TokenModel model}) async {
+      {required TokenModel model, bool saveAccess = true}) async {
     try {
       const query = '''
           INSERT INTO ${Sql.userTable} (
@@ -54,8 +54,10 @@ class UsersLocalService implements UsersLocalRepo {
         model.employeeId ?? '',
         model.logoutFromDevice ?? 'login'
       ]);
-      await deleteAccessForCurrentUser();
-      await addAccessListToStorage(accessList: model.allowedAccesses ?? []);
+      if (saveAccess) {
+        await deleteAccessForCurrentUser();
+        await addAccessListToStorage(accessList: model.allowedAccesses ?? []);
+      }
       return Right(SuccessResponseModel());
     } catch (e) {
       log('addUserToLocalStorage error=====> ${e.toString()}');
@@ -64,9 +66,8 @@ class UsersLocalService implements UsersLocalRepo {
   }
 
   @override
-  Future<Either<Failure, SuccessResponseModel>> updateUserInLocalStorage({
-    required TokenModel model,
-  }) async {
+  Future<Either<Failure, SuccessResponseModel>> updateUserInLocalStorage(
+      {required TokenModel model, bool saveAccess = true}) async {
     try {
       const query = '''
         UPDATE ${Sql.userTable}
@@ -92,8 +93,10 @@ class UsersLocalService implements UsersLocalRepo {
         model.logoutFromDevice ?? 'login',
         model.uid ?? ''
       ]);
-      await deleteAccessForCurrentUser();
-      await addAccessListToStorage(accessList: model.allowedAccesses ?? []);
+      if (saveAccess) {
+        await deleteAccessForCurrentUser();
+        await addAccessListToStorage(accessList: model.allowedAccesses ?? []);
+      }
       return Right(SuccessResponseModel());
     } catch (e) {
       log('updateUserInLocalStorage error=====> ${e.toString()}');
@@ -151,7 +154,7 @@ class UsersLocalService implements UsersLocalRepo {
   @override
   Future<Either<Failure, SuccessResponseModel>>
       addUserToLocalStorageIfNotPresentInStorage(
-          {required TokenModel model}) async {
+          {required TokenModel model, bool saveAccess = true}) async {
     try {
       final userId = await SecureStorage.getUserId();
       const String query =
@@ -160,9 +163,11 @@ class UsersLocalService implements UsersLocalRepo {
           await localService.presentOrNot(query, [userId ?? '']);
       log('user present in db => $present');
       if (present) {
-        return await updateUserInLocalStorage(model: model);
+        return await updateUserInLocalStorage(
+            model: model, saveAccess: saveAccess);
       } else {
-        return await addUserToLocalStorage(model: model);
+        return await addUserToLocalStorage(
+            model: model, saveAccess: saveAccess);
       }
     } catch (e) {
       log('addUserToLocalStorageIfNotPresentInStorage ======> ${e.toString()}');
@@ -302,7 +307,8 @@ class UsersLocalService implements UsersLocalRepo {
         WHERE ${Access.colCurrentUserId} = ?
         ''';
       final uid = await SecureStorage.getUserId() ?? '';
-      await localService.rawDelete(query, [uid]);
+      final rowAffected = await localService.rawDelete(query, [uid]);
+      print('AccessGet --->> del -> row -> $rowAffected');
       return Right(SuccessResponseModel());
     } catch (e) {
       log('deleteAccessForCurrentUser error=====> ${e.toString()}');

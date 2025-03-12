@@ -507,8 +507,8 @@ class LeaveController extends GetxController {
     final leavesFilterModel = LeavesFilterModel(
       fromDate: fromDate,
       toDate: toDate,
-      viewAll: viewAll,
-      filterBy: 'pending',
+      viewAll: viewAll ? true : null,
+      filterBy: 'all',
     );
     List<Request> request = [];
 

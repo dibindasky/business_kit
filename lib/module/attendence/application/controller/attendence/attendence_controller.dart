@@ -251,7 +251,6 @@ class AttendenceController extends GetxController {
     for (Request e in data) {
       if (e.customDates != null && e.customDates!.isNotEmpty) {
         for (String date in e.customDates!) {
-          print('Leave lsit => 1 $date');
           if (leaveList[date] == null) {
             leaveList[date] = <Request>[].obs;
           }
@@ -265,14 +264,12 @@ class AttendenceController extends GetxController {
             date.isBefore(endDate.add(const Duration(days: 1)));
             date = date.add(const Duration(days: 1))) {
           final d = DateTimeFormater.getDateByDayMonthYear(date.toString());
-          print('Leave lsit => 2 $d');
           if (leaveList[d] == null) {
             leaveList[d] = <Request>[].obs;
           }
           leaveList[d]!.add(e);
         }
       }
-      print('Leave lsit => $leaveList');
     }
   }
 

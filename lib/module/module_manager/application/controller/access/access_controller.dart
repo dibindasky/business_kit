@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:bizkit/module/module_manager/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/module/module_manager/data/sqflite/users_local_service.dart';
 import 'package:bizkit/module/module_manager/domain/model/access/access.dart';
@@ -19,11 +17,27 @@ class AccessController extends GetxController {
   /// employee id of current user
   RxString employeId = ''.obs;
 
+  /// show attendance management tab
+  RxBool showAttendaceManagementTab = false.obs;
+
+  /// has access to leaveManagent
+  RxBool accessToLeaveManagement = false.obs;
+
+  /// has access to pell and pelt
+  RxBool accessToPellAndPeltManagement = false.obs;
+
+  /// has access to holiday or calender
+  RxBool accessToHolidayManagement = false.obs;
+
+  /// has access to report
+  RxBool accessToReportManagement = false.obs;
+
   /// initilze all the user data [userRole],[employeId],[accessList]
   Future<void> initUserData() async {
     await getUserRole();
     await getEmployeeId();
     await getUserAccess();
+    showAttendanceManagementTab();
   }
 
   /// is an employee loged in
@@ -51,41 +65,47 @@ class AccessController extends GetxController {
     response.fold((l) => accessList.value = [], (r) {
       accessList.value = r;
     });
+    print(accessList
+        .map((e) =>
+            "AccessGet --->>  ${e.access} - ${e.permissions}  ===////===")
+        .toString());
   }
 
   /// check wether the current user have access to the attendance module management tab to view or manage the employees,
   /// by checking the access of the current user if any of the module in that tab have access to it will return true
   bool showAttendanceManagementTab() {
-    bool hasAccess = false;
+    showAttendaceManagementTab.value = false;
     for (Access access in accessList) {
       if (access.comesUnder == 'attendence') {
         switch (access.access) {
           case Access.pellAndPeltManagement:
             if (access.permissions?.isNotEmpty ?? false) {
-              hasAccess = true;
+              showAttendaceManagementTab.value = true;
             }
             break;
           case Access.leaveManagement:
             if (access.permissions?.isNotEmpty ?? false) {
-              hasAccess = true;
+              showAttendaceManagementTab.value = true;
             }
             break;
           case Access.holidayManagement:
             if (access.permissions?.isNotEmpty ?? false) {
-              hasAccess = true;
+              showAttendaceManagementTab.value = true;
             }
             break;
           case Access.reportManagement:
             if (access.permissions?.isNotEmpty ?? false) {
-              hasAccess = true;
+              showAttendaceManagementTab.value = true;
             }
             break;
           default:
         }
-        if (hasAccess) return hasAccess;
+        if (showAttendaceManagementTab.value) {
+          return showAttendaceManagementTab.value;
+        }
       }
     }
-    return hasAccess;
+    return showAttendaceManagementTab.value;
   }
 
   /// check wether user have access to leave management module

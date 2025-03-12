@@ -278,7 +278,9 @@ class AuthenticationController extends GetxController {
   }
 
   /// complete all steps related to login in this function
-  void completeLogin(BuildContext context, TokenModel model) async {
+  /// pass [saveAccess] false if dont want to do any operation to local db while switching
+  void completeLogin(BuildContext context, TokenModel model,
+      {bool saveAccess = true}) async {
     await SecureStorage.saveToken(tokenModel: model);
     log('user name => ${model.name ?? ''}');
     log('user data =------------===> ${model.toJson()}');
@@ -287,7 +289,8 @@ class AuthenticationController extends GetxController {
       await chooseModule(context);
     }
     await usersLocalRepo.addUserToLocalStorageIfNotPresentInStorage(
-        model: model.copyWith(logoutFromDevice: 'login'));
+        model: model.copyWith(logoutFromDevice: 'login'),
+        saveAccess: saveAccess);
     await LocalStoragePreference.setEmpId(model.employeeId ?? "");
     await Get.find<AccessController>().initUserData();
     loadingAccountSwitching.value = false;
@@ -377,7 +380,7 @@ class AuthenticationController extends GetxController {
       final result = await usersLocalRepo.getUserWithUid(userId: userId);
       result.fold((l) => log('get user id false'), (r) {
         log('get user and token succes ');
-        completeLogin(context, r);
+        completeLogin(context, r, saveAccess: false);
         doAccountSwitching.value = true;
       });
     } catch (e) {
