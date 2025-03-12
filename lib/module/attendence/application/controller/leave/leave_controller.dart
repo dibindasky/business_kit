@@ -286,30 +286,15 @@ class LeaveController extends GetxController {
         toDate: filterToDate.value,
       );
     } else {
-      if (showDropdown.value) {
-        leavesFilterModel = LeavesFilterModel(
-          fromDate: filterFromDate.value,
-          toDate: filterToDate.value,
-          viewAll: viewAll.value,
-          filterBy: filterType.value,
-          departmentId: selectedDepartment.value.id ?? '',
-        );
-      } else {
-        leaveReqSearchController.text.isNotEmpty
-            ? leavesFilterModel = LeavesFilterModel(
-                fromDate: filterFromDate.value,
-                toDate: filterToDate.value,
-                viewAll: viewAll.value,
-                filterBy: filterType.value,
-                searchTerm: leaveReqSearchController.text,
-              )
-            : leavesFilterModel = LeavesFilterModel(
-                fromDate: filterFromDate.value,
-                toDate: filterToDate.value,
-                viewAll: viewAll.value,
-                filterBy: filterType.value,
-              );
-      }
+      leavesFilterModel = LeavesFilterModel(
+        fromDate: filterFromDate.value,
+        toDate: filterToDate.value,
+        viewAll: viewAll.value,
+        filterBy: filterType.value,
+        departmentId:
+            showDropdown.value ? (selectedDepartment.value.id ?? '') : null,
+        searchTerm: leaveReqSearchController.text,
+      );
     }
 
     final result = await leaveService.getLeaveRequests(
@@ -398,30 +383,15 @@ class LeaveController extends GetxController {
         toDate: filterToDate.value,
       );
     } else {
-      if (showDropdown.value) {
-        leavesFilterModel = LeavesFilterModel(
-          fromDate: filterFromDate.value,
-          toDate: filterToDate.value,
-          viewAll: viewAll.value,
-          filterBy: filterType.value,
-          departmentId: selectedDepartment.value.id ?? '',
-        );
-      } else {
-        leaveReqSearchController.text.isNotEmpty
-            ? leavesFilterModel = LeavesFilterModel(
-                fromDate: filterFromDate.value,
-                toDate: filterToDate.value,
-                viewAll: viewAll.value,
-                filterBy: filterType.value,
-                searchTerm: leaveReqSearchController.text,
-              )
-            : leavesFilterModel = LeavesFilterModel(
-                fromDate: filterFromDate.value,
-                toDate: filterToDate.value,
-                viewAll: viewAll.value,
-                filterBy: filterType.value,
-              );
-      }
+      leavesFilterModel = LeavesFilterModel(
+        fromDate: filterFromDate.value,
+        toDate: filterToDate.value,
+        viewAll: viewAll.value,
+        filterBy: filterType.value,
+        departmentId:
+            showDropdown.value ? (selectedDepartment.value.id ?? '') : null,
+        searchTerm: leaveReqSearchController.text,
+      );
     }
 
     final result = await leaveService.getLeaveRequests(
