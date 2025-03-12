@@ -95,15 +95,25 @@ class _AttendenceAddNewLeaveScreenState
                                   icon: Padding(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 15),
-                                    child: Icon(
-                                      Icons.keyboard_arrow_down_rounded,
-                                      color:
-                                          leaveController.leaveTypeError.value
-                                              ? kred
-                                              : Theme.of(context)
-                                                  .colorScheme
-                                                  .onSecondary,
-                                    ),
+                                    child: leaveController
+                                            .isFetchingLeaveStatus.value
+                                        ? const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: kneon,
+                                            ),
+                                          )
+                                        : Icon(
+                                            Icons.keyboard_arrow_down_rounded,
+                                            color: leaveController
+                                                    .leaveTypeError.value
+                                                ? kred
+                                                : Theme.of(context)
+                                                    .colorScheme
+                                                    .onSecondary,
+                                          ),
                                   ),
                                   hint: Padding(
                                     padding: const EdgeInsets.symmetric(

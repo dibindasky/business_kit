@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:json_annotation/json_annotation.dart';
 
 part 'request.g.dart';
@@ -96,6 +94,10 @@ class Request {
     String? rejectedByUserProfilePicture,
     String? approvedByUserProfilePicture,
     String? approvedByUserName,
+    String? approvedByEmployeeId,
+    String? approvedByUserId,
+    String? rejectedByEmployeeId,
+    String? rejectedByUserId,
   }) {
     return Request(
       id: id ?? this.id,
@@ -118,6 +120,10 @@ class Request {
       approvedByUserProfilePicture:
           approvedByUserProfilePicture ?? this.approvedByUserProfilePicture,
       approvedByUserName: approvedByUserName ?? this.approvedByUserName,
+      approvedByEmployeeId: approvedByEmployeeId ?? this.approvedByEmployeeId,
+      approvedByUserId: approvedByUserId ?? this.approvedByUserId,
+      rejectedByEmployeeId: rejectedByEmployeeId ?? this.rejectedByEmployeeId,
+      rejectedByUserId: rejectedByUserId ?? this.rejectedByUserId,
     );
   }
 }
