@@ -40,8 +40,9 @@ class UsersLocalService implements UsersLocalRepo {
                   ${TokenModel.colRole},
                   ${TokenModel.colOrganisationId},
                   ${TokenModel.colEmployeeId},
-                  ${TokenModel.colLogout})
-          VALUES (?,?,?,?,?,?,?,?)
+                  ${TokenModel.colLogout},
+                  ${TokenModel.colCompanyName})
+          VALUES (?,?,?,?,?,?,?,?,?)
           ''';
 
       await localService.rawInsert(query, [
@@ -52,7 +53,8 @@ class UsersLocalService implements UsersLocalRepo {
         model.role ?? '',
         model.organizationId ?? '',
         model.employeeId ?? '',
-        model.logoutFromDevice ?? 'login'
+        model.logoutFromDevice ?? 'login',
+        model.companyName ?? ''
       ]);
       await deleteAccessForCurrentUser();
       await addAccessListToStorage(accessList: model.allowedAccesses ?? []);
@@ -77,6 +79,7 @@ class UsersLocalService implements UsersLocalRepo {
           ${TokenModel.colRole} = ?,
           ${TokenModel.colOrganisationId} = ?,
           ${TokenModel.colEmployeeId} = ?,
+          ${TokenModel.colCompanyName} = ?,
           ${TokenModel.colLogout} = ?
         WHERE 
           ${TokenModel.colUserId} = ? 
@@ -89,6 +92,7 @@ class UsersLocalService implements UsersLocalRepo {
         model.role ?? '',
         model.organizationId ?? '',
         model.employeeId ?? '',
+        model.companyName ?? '',
         model.logoutFromDevice ?? 'login',
         model.uid ?? ''
       ]);

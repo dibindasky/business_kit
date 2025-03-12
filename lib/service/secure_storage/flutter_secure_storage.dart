@@ -14,6 +14,7 @@ class SecureStorage {
   static const String showCaseSetBool = 'show_case_widget';
   static const String hasCardKey = 'has_card';
   static const String hasConnectionKey = 'has_connection';
+  static const String companyNameKey = 'company_name';
 
   static Future<SharedPreferences> _getPrefs() async =>
       await SharedPreferences.getInstance();
@@ -28,6 +29,7 @@ class SecureStorage {
     await prefs.setString(userNameKey, '');
     await prefs.setString(empId, '');
     await prefs.setString(role, '');
+    await prefs.setString(companyNameKey, ''); // Added company name
   }
 
   static Future<void> saveToken({required TokenModel tokenModel}) async {
@@ -38,6 +40,7 @@ class SecureStorage {
     await prefs.setString(userNameKey, tokenModel.name?.toString() ?? '');
     await prefs.setString(idKey, tokenModel.uid ?? '');
     await prefs.setString(role, tokenModel.role ?? 'user');
+    await prefs.setString(companyNameKey, tokenModel.companyName ?? ''); // Added company name
     await setEmpId(id: tokenModel.employeeId ?? '');
   }
 
@@ -49,6 +52,7 @@ class SecureStorage {
     final userName = prefs.getString(userNameKey);
     final uid = prefs.getString(idKey);
     final rol = prefs.getString(role);
+    final companyName = prefs.getString(companyNameKey); // Added company name
     log('accessToken =>() $accessToken');
     return TokenModel(
         accessToken: accessToken,
@@ -56,6 +60,7 @@ class SecureStorage {
         name: userName,
         role: rol,
         employeeId: await getEmpId(),
+        companyName: companyName, // Added company name
         uid: uid);
   }
 
