@@ -1,10 +1,13 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/widgets/late_login_card.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/widgets/time_sheet_list_activity.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/activity_container_widget.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/break_in_confirmation_dialog.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendance_record.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/break.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
@@ -41,155 +44,156 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      GoRouter.of(context).pop(context);
-                    },
-                    child: CircleAvatar(
-                      backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 18.sp,
-                        color: Theme.of(context).colorScheme.onTertiary,
-                      ),
-                    ),
-                  ),
-                  adjustWidth(20.w),
-                  Text(
-                    'Timesheet',
-                    style: Theme.of(context).textTheme.displayMedium,
-                  )
-                ],
-              ),
-              Row(
-                children: [
-                  Obx(
-                    () => Card(
-                      elevation: 0,
-                      child: Container(
-                        width: 140.w,
-                        height: 30.h,
-                        decoration: BoxDecoration(
-                          borderRadius: kBorderRadius5,
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            child: DropdownButton<String>(
-                              isExpanded: true,
-                              borderRadius: kBorderRadius5,
-                              hint: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 6),
-                                child: Text(
-                                  attendanceController
-                                      .selectedTimeSheetSortOption.value,
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                              ),
-                              items: attendanceController.timeSheetSortOptions
-                                  .map<DropdownMenuItem<String>>(
-                                      (String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: EventButton(
-                                    text: value,
-                                    borderRadius: 5,
-                                    textColr: kwhite,
-                                    hieght: 35.h,
-                                    onTap: () {
-                                      GoRouter.of(context).pop();
-                                      attendanceController
-                                          .changeSortSelectionTimeSheet(value);
-                                    },
-                                    width: double.infinity,
-                                    color: const LinearGradient(
-                                      colors: [
-                                        kblack,
-                                        kblack,
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              }).toList(),
-                              onChanged: (String? value) {
-                                // attendanceController.changeSortSelectionTimeSheet(value);
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  )
-                ],
-              ),
-              // calender list view
+              attendanceTimeSheetAppBar(context),
+              AttendanceTimeSheetSortDropDown(
+                  attendanceController: attendanceController),
+              // calender & list view
               const DateSelectionAttendanceTimeSheet(),
-
-              Expanded(
-                child: Obx(() {
-                  final selectedModel = attendanceController.attendenceList[
-                      DateTimeFormater.dateTimeFormat(
-                          attendanceController.selectedDate.value)];
-                  if (selectedModel == null &&
-                      attendanceController.timeSheetLoading.value) {
-                    return ShimmerLoader(
-                      itemCount: 5,
-                      height: 80,
-                      width: double.infinity,
-                      seprator: adjustHieght(5),
-                    );
-                  } else if (selectedModel == null) {
-                    return Center(
-                      child: Text('Nothing to show',
-                          style: Theme.of(context).textTheme.displaySmall),
-                    );
-                  }
-                  return SizedBox(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          ActivityListDayWiseTimeSheet(
-                              attendance: selectedModel),
-                          FadeInRight(
-                            animate: true,
-                            child: const LateLoginCard(
-                              duration: 20,
-                              reason: 'Traffic',
-                              approvedBy: 'Joshua',
-                            ),
-                          ),
-                          adjustHieght(1.h),
-                          FadeInRight(
-                            animate: true,
-                            child: const LateLoginCard(
-                              duration: 20,
-                              reason: 'Traffic',
-                              approvedBy: 'Joshua',
-                            ),
-                          ),
-                          adjustHieght(1.h),
-                          FadeInRight(
-                            animate: true,
-                            child: const LateLoginCard(
-                              duration: 20,
-                              reason: 'Traffic',
-                              approvedBy: 'Joshua',
-                            ),
-                          ),
-                        ],
+              // leaves
+              Obx(() {
+                final date = DateTimeFormater.dateTimeFormat(
+                    attendanceController.selectedDate.value);
+                final selectedModel =
+                    attendanceController.attendenceList[date];
+                final leaveList = attendanceController.leaveList[date];
+                return Column(
+                  children: [
+                    ActivityListDayWiseTimeSheet(attendance: selectedModel),
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: leaveList?.length ?? 0,
+                      itemBuilder: (context, index) => FadeInRight(
+                        animate: true,
+                        child: const LateLoginCard(
+                          duration: 20,
+                          reason: 'Traffic',
+                          approvedBy: 'Joshua',
+                        ),
                       ),
                     ),
-                  );
-                }),
-              ),
+                    // adjustHieght(1.h),
+                    // FadeInRight(
+                    //   animate: true,
+                    //   child: const LateLoginCard(
+                    //     duration: 20,
+                    //     reason: 'Traffic',
+                    //     approvedBy: 'Joshua',
+                    //   ),
+                    // ),
+                    // adjustHieght(1.h),
+                    // FadeInRight(
+                    //   animate: true,
+                    //   child: const LateLoginCard(
+                    //     duration: 20,
+                    //     reason: 'Traffic',
+                    //     approvedBy: 'Joshua',
+                    //   ),
+                    // ),
+                  ],
+                );
+              }),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget attendanceTimeSheetAppBar(BuildContext context) {
+    return Row(
+      children: [
+        GestureDetector(
+          onTap: () {
+            GoRouter.of(context).pop(context);
+          },
+          child: CircleAvatar(
+            backgroundColor: Theme.of(context).colorScheme.onPrimary,
+            child: Icon(
+              Icons.arrow_back_ios_new,
+              size: 18.sp,
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
+          ),
+        ),
+        adjustWidth(20.w),
+        Text(
+          'Timesheet',
+          style: Theme.of(context).textTheme.displayMedium,
+        )
+      ],
+    );
+  }
+}
+
+class AttendanceTimeSheetSortDropDown extends StatelessWidget {
+  const AttendanceTimeSheetSortDropDown({
+    super.key,
+    required this.attendanceController,
+  });
+
+  final AttendenceController attendanceController;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Obx(
+          () => Card(
+            elevation: 0,
+            child: Container(
+              width: 140.w,
+              height: 30.h,
+              decoration: BoxDecoration(
+                borderRadius: kBorderRadius5,
+              ),
+              child: DropdownButtonHideUnderline(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: DropdownButton<String>(
+                    isExpanded: true,
+                    borderRadius: kBorderRadius5,
+                    hint: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Text(
+                        attendanceController.selectedTimeSheetSortOption.value,
+                        style: Theme.of(context).textTheme.displaySmall,
+                      ),
+                    ),
+                    items: attendanceController.timeSheetSortOptions
+                        .map<DropdownMenuItem<String>>((String value) {
+                      return DropdownMenuItem<String>(
+                        value: value,
+                        child: EventButton(
+                          text: value,
+                          borderRadius: 5,
+                          textColr: kwhite,
+                          hieght: 35.h,
+                          onTap: () {
+                            GoRouter.of(context).pop();
+                            attendanceController
+                                .changeSortSelectionTimeSheet(value);
+                          },
+                          width: double.infinity,
+                          color: const LinearGradient(
+                            colors: [
+                              kblack,
+                              kblack,
+                            ],
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (String? value) {
+                      // attendanceController.changeSortSelectionTimeSheet(value);
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+        )
+      ],
     );
   }
 }
@@ -203,12 +207,15 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final attendanceController = Get.find<AttendenceController>();
     return Obx(() => attendanceController.timeSheetCalenderLoader.value
-        ? ShimmerLoader(
-            itemCount: 5,
+        ? SizedBox(
             height: 80,
-            width: 50,
-            seprator: adjustWidth(5),
-            scrollDirection: Axis.horizontal,
+            child: ShimmerLoader(
+              itemCount: 5,
+              height: 80,
+              width: 70,
+              seprator: adjustWidth(5),
+              scrollDirection: Axis.horizontal,
+            ),
           )
         : EasyInfiniteDateTimeLine(
             timeLineProps: const EasyTimeLineProps(
@@ -250,21 +257,6 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  // Row(
-                                  //   children: [
-                                  //     Text(
-                                  //       DateTimeFormater.getMonth(date.month),
-                                  //       style: Theme.of(context)
-                                  //           .textTheme
-                                  //           .displaySmall
-                                  //           ?.copyWith(
-                                  //             color: isSelected
-                                  //                 ? kwhite
-                                  //                 : kblack,
-                                  //           ),
-                                  //     ),
-                                  //   ],
-                                  // ),
                                   Row(
                                     children: [
                                       Text(
@@ -353,10 +345,10 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
 class ActivityListDayWiseTimeSheet extends StatelessWidget {
   const ActivityListDayWiseTimeSheet({
     super.key,
-    required this.attendance,
+    this.attendance,
   });
 
-  final Rx<AttendenceResponce> attendance;
+  final Rx<AttendenceResponce>? attendance;
 
   @override
   Widget build(BuildContext context) {
@@ -380,96 +372,35 @@ class ActivityListDayWiseTimeSheet extends StatelessWidget {
           ),
         ),
         adjustHieght(5.h),
-        Obx(
-          () {
-            final breaksLength =
-                attendance.value.attendance?.breaks?.length ?? 0;
-            final listLength = 0;
-            //  breaksLength +
-            //     ((attendance.value.attendance?.loginTime?.isNotEmpty ?? false)
-            //         ? 1
-            //         : 0) +
-            //     ((attendance.value.attendance?.logoutTime?.isNotEmpty ?? false)
-            //         ? 1
-            //         : 0);
-            final clockOut =false;
-            //  attendance.value.attendance?.logoutTime != null;
-            if (listLength == 0) {
-              return Align(
-                  alignment: Alignment.topCenter,
-                  child: Text('No activites to show',
-                      style: Theme.of(context).textTheme.displaySmall));
-            }
-            return SizedBox(
-              width: double.infinity,
-              child: ListView.separated(
-                reverse: true,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                separatorBuilder: (context, index) => kHeight5,
-                itemCount: listLength + 1,
-                itemBuilder: (context, index) {
-                  if (index >= listLength) return adjustHieght(0);
-                  Break? breakModel;
-                  bool clockouts = clockOut && (index == (listLength - 1));
-                  return Obx(() {
-                    if (!(clockouts || index == 0)) {
-                      breakModel =
-                          attendance.value.attendance?.breaks?[index - 1];
-                    }
-                    return FadeInUp(
-                      child: AttendenceActivityContainerWidget(
-                        color: lightColr,
-                        icon: index == 0
-                            ? Icons.login
-                            : clockouts
-                                ? Icons.logout
-                                : Icons.coffee,
-                        title: index == 0
-                            ? 'Clock-In'
-                            : clockouts
-                                ? 'Clock-Out'
-                                : 'Break',
-                        subTitle: index == 0 || clockouts
-                            ? (attendance.value.attendance?.date ?? 'Date')
-                            : breakModel?.label ?? 'break',
-                        trailingStatus: index == 0
-                            ? 'On time'
-                            : clockouts
-                                ? 'On time'
-                                : breakModel?.breakInTime ?? '',
-                        trailingTime:
-                        //  index == 0
-                        //     ? attendance.value.attendance?.loginTime ?? ''
-                        //     : clockouts
-                        //         ? attendance.value.attendance?.logoutTime ?? ''
-                        //         : breakModel?.breakOutTime ?? 
-                                'time',
-                        // breaks: breakModel,
-                        // send brekInTap only while a break is active
-                        // breakInTap: index == 0 ||
-                        //         clockouts ||
-                        //         (breakModel?.breakInTime != null) ||
-                        //         clockOut
-                        //     ? null
-                        //     : () {
-                        //         showBreakInDialog(
-                        //             context: context, id: breakModel?.id);
-                        //       },
-                        // // break loading
-                        // breakLoading: (index == 0 || clockouts)
-                        //     ? false
-                        //     : (breakModel?.breakOutTime == null &&
-                        //         controller.beakOutLoading.value &&
-                        //         breakModel?.id ==
-                        //             controller.breakInLoadingId.value),
-                      ),
-                    );
-                  });
-                },
-              ),
-            );
-          },
+        Padding(
+          padding: const EdgeInsets.only(top: 5, bottom: 10),
+          child: Obx(
+            () {
+              if ((controller.attendenceList[DateTimeFormater.dateTimeFormat(
+                          controller.selectedDate.value)] ==
+                      null) &&
+                  controller.timeSheetLoading.value) {
+                return ShimmerLoader(
+                  itemCount: 3,
+                  height: 80,
+                  width: double.infinity,
+                  seprator: adjustHieght(5),
+                );
+              }
+
+              // Get attendance records
+              final attendanceRecords = controller
+                      .attendenceList[DateTimeFormater.dateTimeFormat(
+                          controller.selectedDate.value)]
+                      ?.value
+                      .attendance
+                      ?.attendaceRecord ??
+                  [];
+
+              return AttendanceTimeSheetListActivity(
+                  attendanceRecords: attendanceRecords);
+            },
+          ),
         ),
         adjustHieght(5.h),
       ],

@@ -1,5 +1,5 @@
 import 'package:bizkit/module/attendence/application/controller/navabar/navabar_controller.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/managementside_attendence_selection.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/managementside_attendence_selection.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/home_screen.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/module/module_selector.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/profile_screen.dart';

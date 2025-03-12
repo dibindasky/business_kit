@@ -93,7 +93,8 @@ class PeltAndPellController extends GetxController {
           }
         }
         Get.find<AttendenceController>().changeWorkModeSelection(
-            toDaysPellAndPelt.value.availablePellAndPelt?.workMode ?? '');
+            toDaysPellAndPelt.value.availablePellAndPelt?.workMode ?? '',
+            modes: toDaysPellAndPelt.value.availableWorkModes);
         peltAndPellDetailsList
             .removeWhere((e) => e.id == toDaysPellAndPelt.value.id);
         peltAndPellDetailsList.insert(0, toDaysPellAndPelt.value);

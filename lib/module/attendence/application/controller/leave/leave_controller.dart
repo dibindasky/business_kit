@@ -526,5 +526,29 @@ class LeaveController extends GetxController {
           break;
       }
     });
+  /// will return the entire leaves in the given date range
+  /// if [viewAll] is true then will return leaves of employes under him
+  Future<List<Request>> getAllLeaveInDateRange(
+      {required String fromDate,
+      required String toDate,
+      bool viewAll = false}) async {
+    final leavesFilterModel = LeavesFilterModel(
+      fromDate: fromDate,
+      toDate: toDate,
+      viewAll: viewAll,
+      filterBy: 'pending',
+    );
+    List<Request> request = [];
+
+    final result =
+        await leaveService.getLeaveRequests(leavesFilter: leavesFilterModel);
+
+    result.fold(
+      (failure) => null,
+      (success) {
+        request = success.requests ?? <Request>[];
+      },
+    );
+    return request;
   }
 }

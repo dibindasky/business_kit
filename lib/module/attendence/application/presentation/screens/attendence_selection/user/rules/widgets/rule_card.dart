@@ -29,15 +29,14 @@ class RuleList extends StatelessWidget {
                   child: Text(
                     'Rule No. ${index + 1}',
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                          color: kblack ,
+                          color: kneon ,
                           fontSize: 13.sp,
                         ),
                   ),
                 ),
-                const SizedBox(height: 5 ),
+                const SizedBox(height: 2),
                 Card(
                   elevation: 0,
-                 
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(

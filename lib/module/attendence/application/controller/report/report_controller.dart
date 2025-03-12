@@ -13,6 +13,8 @@ import 'package:bizkit/module/attendence/domain/model/report/employee_side/depar
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_respond/report_respond.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
+import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -43,8 +45,11 @@ class ReportController extends GetxController {
   ///this boolean variable created for loading only to the conversation not for the entire data.
   RxBool fetchConversationLoading = false.obs;
 
+  RxBool pendingErrorCheck = false.obs;
+
   ///function created for fetch the pending report list of datas.
   Future<void> fetchPendingReportList({bool refresh = false}) async {
+    pendingErrorCheck.value=false;
     pendingreportList.value = [];
     pendingReportLoading.value = true;
     final result = fromAdmin
@@ -54,6 +59,7 @@ class ReportController extends GetxController {
                 departmentId: selectedPendingDepartment.value.id))
         : await reportService.fetchReportList(reportType: 'pending');
     result.fold((failed) {
+      pendingErrorCheck.value = false;
       showCustomToast(
           message:
               "fetch Pending report List ${'failed to fetch pending reort list'}");
@@ -72,8 +78,11 @@ class ReportController extends GetxController {
     fromAdmin = value;
   }
 
+  RxBool resolveErrorCheck = false.obs;
+
   ///function created for fetch resolved report list of datas.
   Future<void> fetchResolvedReportList({bool refresh = false}) async {
+    resolveErrorCheck.value=false;
     resolvedreportList.value = [];
     resolvedeportLoading.value = true;
     final result = fromAdmin
@@ -83,6 +92,7 @@ class ReportController extends GetxController {
                 departmentId: selectedResolvedDepartment.value.id))
         : await reportService.fetchReportList(reportType: 'resolved');
     result.fold((failed) {
+      resolveErrorCheck.value = true;
       showCustomToast(
           message:
               "fetch Resolved Report List ${'failed to fetch reort detail'}");
@@ -124,7 +134,7 @@ class ReportController extends GetxController {
       showCustomToast(message: 'failed to fetch detailed report');
     }, (success) {
       // showCustomToast(message: 'successfully fetch the detialed report');
-      print("report detail fetched data   ${success.toJson()}");
+      // print("report detail fetched data   ${success.toJson()}");
       for (Conversation data in success.conversations ?? <Conversation>[]) {
         print(data.toJson());
       }
@@ -227,18 +237,32 @@ class ReportController extends GetxController {
 
   ///created for report respond in the report history screen ,like chat message.
   Future<void> reportRespond() async {
+    if (reportResolveLoading.value) return;
     reportRespondLoading.value = true;
     final result = await reportService.reportRespond(
         reportRepond:
             ReportRespond(caseId: caseid, reportOrSolution: reportData.text),
         fromAdmin: fromAdmin);
-    reportData.clear();
     result.fold((failed) {
       showCustomToast(message: 'failed to respond report');
-    }, (success) {
+    }, (success) async {
+      final userId = await SecureStorage.getUserId();
       // showCustomToast(message: 'Report respond send Successfully');
-      fetchReportDetail(caseId: caseid, model: reportDetail.value);
+      String date =
+          DateTimeFormater.formatDateTimeDDMMYYYYHHMMSS(DateTime.now());
+      date = date.substring(0, date.length - 3);
+      reportDetail.value = reportDetail.value.copyWith(conversations: [
+        ...(reportDetail.value.conversations ?? []),
+        Conversation(
+            respondedFrom: fromAdmin ? userId : null,
+            reportedFrom: fromAdmin ? null : userId,
+            reportOrSolution: reportData.text,
+            time: date)
+      ]);
+      reportData.clear();
+      // fetchReportDetail(caseId: caseid, model: reportDetail.value);
     });
+
     reportRespondLoading.value = false;
   }
 
@@ -255,8 +279,18 @@ class ReportController extends GetxController {
     result.fold((failed) {
       showCustomToast(message: 'failed to resolve report');
     }, (success) {
-      showCustomToast(message: 'Report resolve send Successfully');
-      fetchReportDetail(caseId: caseid);
+      showCustomToast(message: 'Report resolve Successfully done');
+      reportDetail.value =
+          reportDetail.value.copyWith(status: reOpen ? 'pending' : 'resolved');
+      if (reOpen) {
+        pendingreportList.insert(0, reportDetail.value);
+        resolvedreportList
+            .removeWhere((data) => data.id == reportDetail.value.id);
+      } else {
+        resolvedreportList.insert(0, reportDetail.value);
+        pendingreportList
+            .removeWhere((data) => data.id == reportDetail.value.id);
+      }
     });
     reportResolveLoading.value = false;
   }

@@ -84,36 +84,49 @@ class AttendenceRulesScreen extends StatelessWidget {
                                         labelColor: kwhite,
                                         labelPadding: EdgeInsets.only(right: 20),
                                         dividerColor: knill,
-                                      
                                       ),
                                     ),
-                                    child: TabBar(
-                                      isScrollable: true, 
-                                      tabAlignment: TabAlignment.start,
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 10),
-                                      indicator: BoxDecoration(
-                                        border: Border.all(color: kgrey  ),
-                                        color: kblack,
-                                        borderRadius: BorderRadius.circular(15),
-                                      ),
-                                      tabs: List.generate(
-                                        rules.length,
-                                        (index) => Container(
-                                          height: 30,
-                                          // padding: EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-                                          decoration: BoxDecoration(
-                                            border: Border.all(color: Colors.grey),
+                                    child: Builder(
+                                      builder: (context) {
+                                        final TabController tabController = DefaultTabController.of(context);
+                                        return TabBar(
+                                          isScrollable: true, 
+                                          tabAlignment: TabAlignment.start,
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10),
+                                          indicator: BoxDecoration(
+                                            color: kblack,
                                             borderRadius: BorderRadius.circular(15),
                                           ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(left: 8.0,right: 8),
-                                            child: Tab(
-                                              text: rules[index].category ?? '',
-                                            ),
+                                          tabs: List.generate(
+                                            rules.length,
+                                            (index) {
+                                              return StatefulBuilder(
+                                                builder: (context, setState) {
+                                                  tabController.addListener(() {
+                                                    setState(() {});
+                                                  });
+                                                  final isSelected = tabController.index == index;
+                                                  
+                                                  return Container(
+                                                    height: 30,
+                                                    decoration: BoxDecoration(
+                                                      border: isSelected ? null : Border.all(color: Colors.grey),
+                                                      borderRadius: BorderRadius.circular(15),
+                                                    ),
+                                                    child: Padding(
+                                                      padding: const EdgeInsets.only(left: 10, right: 10),
+                                                      child: Tab(
+                                                        text: rules[index].category ?? '',
+                                                      ),
+                                                    ),
+                                                  );
+                                                }
+                                              );
+                                            },
                                           ),
-                                        ),
-                                      ),
+                                        );
+                                      }
                                     ),
                                   ),
                                 ),

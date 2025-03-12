@@ -1,8 +1,11 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/utils/animations/custom_shrinking_animation.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class ReportCard extends StatelessWidget {
   final Color color;
@@ -12,6 +15,7 @@ class ReportCard extends StatelessWidget {
   final String? date;
   final String? name;
   final String? department;
+  final bool? read;
   final IconData? icon;
   final Color? iconColor;
   final VoidCallback? onTap;
@@ -25,6 +29,7 @@ class ReportCard extends StatelessWidget {
     this.date,
     this.name,
     this.department,
+    this.read,
     this.icon,
     this.iconColor,
     required this.textColor,
@@ -56,19 +61,39 @@ class ReportCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(left:  5),
-                child: Text(
-                  title1,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(color: textColor, fontWeight: FontWeight.bold),
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 5),
+                    child: Text(
+                      title1,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: textColor, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  (read != null)
+                      ? Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: (read!)
+                              ? const SizedBox()
+                              : Flash(
+                                  animate:
+                                      Get.find<ReportController>().fromAdmin
+                                          ? false
+                                          : true,
+                                  infinite: true,
+                                  child: const Icon(
+                                    Icons.radio_button_checked_rounded,
+                                    color: kgrey,
+                                  )),
+                        )
+                      : const SizedBox()
+                ],
               ),
               if (name != null && name!.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(top: 4,left: 5),
+                  padding: const EdgeInsets.only(top: 4, left: 5),
                   child: Text(
                     name!,
                     style: Theme.of(context)
@@ -79,7 +104,7 @@ class ReportCard extends StatelessWidget {
                 ),
               if (department != null && department!.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(top: 4,left: 5),
+                  padding: const EdgeInsets.only(top: 4, left: 5),
                   child: Text(
                     department!,
                     style: Theme.of(context)
@@ -88,22 +113,25 @@ class ReportCard extends StatelessWidget {
                         ?.copyWith(color: kGreyDark),
                   ),
                 ),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   if (date != null && date!.isNotEmpty)
                     Padding(
-                      padding: const EdgeInsets.only(top: 4,left: 5),
+                      padding: const EdgeInsets.only(top: 4, left: 5),
                       child: Text(
                         date!,
                         style: Theme.of(context)
                             .textTheme
                             .bodySmall
-                            ?.copyWith(color: kGreyDark ),
+                            ?.copyWith(color: kGreyDark),
                       ),
                     ),
                   if (icon != null || status != null)
                     Padding(
-                      padding: const EdgeInsets.only(top: 4,),
+                      padding: const EdgeInsets.only(
+                        top: 4,
+                      ),
                       child: Row(
                         children: [
                           if (status != null)
@@ -113,7 +141,7 @@ class ReportCard extends StatelessWidget {
                                   .textTheme
                                   .bodySmall
                                   ?.copyWith(color: kDarkRed),
-                            ),    
+                            ),
                           if (icon != null)
                             Icon(
                               icon,
