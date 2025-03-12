@@ -57,10 +57,11 @@ class _AttendenceMsLeaveRequestsSearchBarState
                 width: 45.w,
                 height: 45.h,
                 decoration: BoxDecoration(
-                  borderRadius: kBorderRadius10,
-                  border: Border.all(color: klightgrey),
-                  color: Theme.of(context).colorScheme.onTertiary,
-                ),
+                    borderRadius: kBorderRadius10,
+                    border: Border.all(
+                      color: kGreyNormal.withOpacity(0.8),
+                    ),
+                    color: knill),
                 child: Padding(
                   padding: const EdgeInsets.all(10),
                   child: Center(

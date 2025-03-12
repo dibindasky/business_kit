@@ -526,6 +526,8 @@ class LeaveController extends GetxController {
           break;
       }
     });
+  }
+
   /// will return the entire leaves in the given date range
   /// if [viewAll] is true then will return leaves of employes under him
   Future<List<Request>> getAllLeaveInDateRange(
