@@ -25,32 +25,31 @@ class AttendenceAppBar extends StatelessWidget {
       children: [
         Expanded(
           child: Column(
-                 crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-               Obx(
-                  () => GestureDetector(
-                    onTap: () => accountSwitchingBottomSheet(context),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            "Hello, ${authController.userName.value}",
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(fontSize: 16),
-                            overflow: TextOverflow.ellipsis,
-                          ),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Obx(
+                () => GestureDetector(
+                  onTap: () => accountSwitchingBottomSheet(context),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          "Hello, ${authController.userName.value}",
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 16),
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        const Icon(Icons.arrow_drop_down)
-                      ],
-                    ),
+                      ),
+                      const Icon(Icons.arrow_drop_down)
+                    ],
                   ),
-                ), 
-              
-              ],
-            ),
+                ),
+              ),
+            ],
+          ),
         ),
         GestureDetector(
           onTap: () {
