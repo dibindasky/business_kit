@@ -20,6 +20,7 @@ class GridViewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final reportController = Get.find<ReportController>();
     final leavesController = Get.find<LeaveController>();
+    final holidaysController = Get.find<HolidayController>();
     final rulesController = Get.find<RulesController>();
     final accessController = Get.find<AccessController>();
 
