@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/clocks_widget.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/break_in_confirmation_dialog.dart';
@@ -31,6 +33,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
     final peltAndPellController = Get.find<PeltAndPellController>();
     final attendaceHomeController = Get.find<AttendenceHomeConroller>();
     final attendanceController = Get.find<AttendenceController>();
+
     return Obx(
       () {
         return Column(
@@ -71,6 +74,8 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                     return AttendanceMiddleThreeTile(
                       onTap: () {
                         GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
+                        Get.find<LeaveController>().getLeaveStatus();
+                        Get.find<HolidayController>().getHolidays();
                         // if (attendanceController.isUserClockIn() &&
                         //     !attendanceController.isUserClockOut()) {
                         //   final breaks = attendanceController.isUserOnBreak();

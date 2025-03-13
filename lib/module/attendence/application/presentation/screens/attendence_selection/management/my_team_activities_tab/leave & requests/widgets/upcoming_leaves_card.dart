@@ -286,6 +286,7 @@ class UpcomingLeavesCard extends StatelessWidget {
                                   .contains(requestId)) {
                                 return;
                               } else {
+                                leaveController.reasonController.clear();
                                 declineConfirmationDialog(
                                     actionButton: 'Decline',
                                     context: context,

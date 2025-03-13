@@ -57,6 +57,8 @@ class LeaveStatusList extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(20.0),
             child: ErrorRefreshIndicator(
+              refreshOrTryAgain:
+                  leaveController.isFetchingLeaveStatusError.value,
               onRefresh: () {
                 leaveController.getLeaveStatus();
               },

@@ -352,7 +352,7 @@ class _AttendenceCreateNewReportScreenState
                                 ? const LoadingAnimation()
                                 : EventButton(
                                     width: kwidth * 0.6,
-                                    color: neonNewLinearGradient,
+                                    showGradiant: false,
                                     text: 'Submit',
                                     textColr: kwhite,
                                     onTap: () {
