@@ -24,52 +24,6 @@ class GridViewSection extends StatelessWidget {
     final rulesController = Get.find<RulesController>();
     final accessController = Get.find<AccessController>();
 
-    List<void Function()> myTeamActivitiesOnTaps = [
-      // team timesheet
-      () {
-        GoRouter.of(context).pushNamed(Routes.attendenceMsTeamTimeSheet);
-      },
-      // leave managemnet
-      () {
-        GoRouter.of(context).pushNamed(Routes.attendenceMSLeaveAndRequests);
-        leavesController.leaveReqSearchController.clear();
-      },
-      // calender
-      () {
-        GoRouter.of(context).pushNamed(Routes.attendenceMsCalendar);
-      },
-      // pell and pelt
-      // if (accessController.accessToPellAndPeltManagement.value)
-      () {
-        GoRouter.of(context).pushNamed(Routes.attendenceMsPeltAndPell);
-      },
-      // report managemet
-      // if (accessController.accessToReportManagement.value)
-      () {
-        GoRouter.of(context).pushNamed(Routes.attendenceReport);
-        reportController.fromTab(true);
-        reportController.selectedPendingDepartment.value = Department();
-        reportController.selectedResolvedDepartment.value = Department();
-        reportController.fetchPendingReportList();
-        reportController.fetchResolvedReportList();
-        reportController.fetchDepartmentReport();
-      },
-    ];
-    // List<String> images = [myActivitiesImageUrls[0], myActivitiesImageUrls[1]];
-    // List<String> title = [myActivitiesTitles[0], myActivitiesImageUrls[1]];
-    // if (accessController.accessToLeaveManagement.value) {
-    //   images.add(myActivitiesImageUrls[2]);
-    //   title.add(myActivitiesTitles[2]);
-    // }
-    // if (accessController.accessToPellAndPeltManagement.value) {
-    //   images.add(myActivitiesImageUrls[3]);
-    //   title.add(myActivitiesTitles[3]);
-    // }
-    // if (accessController.accessToReportManagement.value) {
-    //   images.add(myActivitiesImageUrls[4]);
-    //   title.add(myActivitiesTitles[4]);
-    // }
-
     List<void Function()> myActivitiesOnTaps = [
       // my attendance time sheet
       () {
@@ -114,11 +68,70 @@ class GridViewSection extends StatelessWidget {
           ),
           // if user have access to management side.. then only show the tab
           if (Get.find<AccessController>().showAttendaceManagementTab.value)
-            AttendenceSelectionGridView(
-              images: myTeamActivitiesImageUrls,
-              onTaps: myTeamActivitiesOnTaps,
-              titles: myTeamActivitiesTitles,
-            ),
+            Obx(() {
+              List<void Function()> myTeamActivitiesOnTaps = [
+                // team timesheet
+                () {
+                  GoRouter.of(context)
+                      .pushNamed(Routes.attendenceMsTeamTimeSheet);
+                },
+                // calender
+                () {
+                  GoRouter.of(context).pushNamed(Routes.attendenceMsCalendar);
+                },
+                // leave managemnet
+                if (accessController.accessToLeaveManagement.value)
+                  () {
+                    GoRouter.of(context)
+                        .pushNamed(Routes.attendenceMSLeaveAndRequests);
+                    leavesController.leaveReqSearchController.clear();
+                  },
+                // pell and pelt
+                if (accessController.accessToPellAndPeltManagement.value)
+                  () {
+                    GoRouter.of(context)
+                        .pushNamed(Routes.attendenceMsPeltAndPell);
+                  },
+                // report managemet
+                if (accessController.accessToReportManagement.value)
+                  () {
+                    GoRouter.of(context).pushNamed(Routes.attendenceReport);
+                    reportController.fromTab(true);
+                    reportController.selectedPendingDepartment.value =
+                        Department();
+                    reportController.selectedResolvedDepartment.value =
+                        Department();
+                    reportController.fetchPendingReportList();
+                    reportController.fetchResolvedReportList();
+                    reportController.fetchDepartmentReport();
+                  },
+              ];
+              List<String> images = [
+                myTeamActivitiesImageUrls[0],
+                myTeamActivitiesImageUrls[1]
+              ];
+              List<String> title = [
+                myTeamActivitiesTitles[0],
+                myTeamActivitiesTitles[1]
+              ];
+              if (accessController.accessToLeaveManagement.value) {
+                images.add(myTeamActivitiesImageUrls[2]);
+                title.add(myTeamActivitiesTitles[2]);
+              }
+              if (accessController.accessToPellAndPeltManagement.value) {
+                images.add(myTeamActivitiesImageUrls[3]);
+                title.add(myTeamActivitiesTitles[3]);
+              }
+              if (accessController.accessToReportManagement.value) {
+                images.add(myTeamActivitiesImageUrls[4]);
+                title.add(myTeamActivitiesTitles[4]);
+              }
+              return AttendenceSelectionGridView(
+                images: images,
+                onTaps: myTeamActivitiesOnTaps,
+                titles: title,
+              );
+            }),
         ],
       ),
     );
