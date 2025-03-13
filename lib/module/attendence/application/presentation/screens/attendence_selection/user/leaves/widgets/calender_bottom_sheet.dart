@@ -47,8 +47,11 @@ class CalendarBottomSheet extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Set the dates',
-                          style: Theme.of(context).textTheme.displayMedium,
+                          'Choose Your Dates',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 15.sp),
                         ),
                         GestureDetector(
                           onTap: () {
@@ -93,15 +96,18 @@ class CalendarBottomSheet extends StatelessWidget {
                                   ?.copyWith(letterSpacing: 1.0),
                             ),
                             adjustHieght(15.h),
-                            Text(
-                              'Tip: Changing this option will reset your selected dates.',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall!
-                                  .copyWith(
-                                    fontStyle: FontStyle.italic,
-                                    color: Colors.grey,
-                                  ),
+                            Flash(
+                              animate: true,
+                              child: Text(
+                                'Tip: Changing this option will reset your selected dates.',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall!
+                                    .copyWith(
+                                      fontStyle: FontStyle.italic,
+                                      color: kGreyNormal,
+                                    ),
+                              ),
                             ),
                           ],
                         ),
@@ -200,89 +206,109 @@ class CalendarBottomSheet extends StatelessWidget {
                             )
                           : FadeInUp(
                               animate: true,
-                              child: SizedBox(
-                                width: double.infinity,
-                                height: 300.h,
-                                child: Obx(() {
-                                  final date = DateTime.now();
-                                  return SfDateRangePicker(
-                                    selectionShape:
-                                        DateRangePickerSelectionShape.circle,
-                                    maxDate: DateTime(date.year, 12, 31),
-                                    minDate: DateTime(date.year, 01, 01),
-                                    monthViewSettings:
-                                        DateRangePickerMonthViewSettings(
-                                      enableSwipeSelection: false,
-                                      specialDates: holidaysController.holidays
-                                          .map((holiday) => DateTime.parse(
-                                              holiday.date ?? ''))
-                                          .toList(),
-                                      blackoutDates: holidaysController.holidays
-                                          .map((holiday) => DateTime.parse(
-                                              holiday.date ?? ''))
-                                          .toList(),
-                                    ),
-                                    monthCellStyle:
-                                        DateRangePickerMonthCellStyle(
-                                      specialDatesDecoration: BoxDecoration(
-                                        color: kred.withOpacity(0.4),
-                                        shape: BoxShape.circle,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  height: 300.h,
+                                  child: Obx(() {
+                                    final date = DateTime.now();
+                                    return SfDateRangePicker(
+                                      selectionTextStyle:
+                                          Theme.of(context).textTheme.bodySmall,
+                                      selectionShape:
+                                          DateRangePickerSelectionShape.circle,
+                                      maxDate: DateTime(date.year, 12, 31),
+                                      minDate: DateTime(date.year, 01, 01),
+                                      monthViewSettings:
+                                          DateRangePickerMonthViewSettings(
+                                        enableSwipeSelection: false,
+                                        specialDates: holidaysController
+                                            .holidays
+                                            .map((holiday) => DateTime.parse(
+                                                holiday.date ?? ''))
+                                            .toList(),
+                                        blackoutDates: holidaysController
+                                            .holidays
+                                            .map((holiday) => DateTime.parse(
+                                                holiday.date ?? ''))
+                                            .toList(),
                                       ),
-                                    ),
-                                    headerStyle: DateRangePickerHeaderStyle(
+                                      monthCellStyle:
+                                          DateRangePickerMonthCellStyle(
+                                        specialDatesTextStyle: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kred),
+                                        blackoutDateTextStyle: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kred),
+                                        // specialDatesDecoration: BoxDecoration(
+                                        //   // color: kred.withOpacity(0.1),
+                                        //   border: Border.all(
+                                        //       color: kred.withOpacity(0.5)),
+                                        //   shape: BoxShape.circle,
+                                        // ),
+                                      ),
+                                      headerStyle: DateRangePickerHeaderStyle(
+                                        backgroundColor: Theme.of(context)
+                                            .scaffoldBackgroundColor,
+                                      ),
                                       backgroundColor: Theme.of(context)
                                           .scaffoldBackgroundColor,
-                                    ),
-                                    backgroundColor: Theme.of(context)
-                                        .scaffoldBackgroundColor,
-                                    showActionButtons: false,
-                                    enablePastDates: false,
-                                    selectionMode: leaveController
-                                            .isDateRangeEnabled.value
-                                        ? DateRangePickerSelectionMode.range
-                                        : DateRangePickerSelectionMode.multiple,
-                                    allowViewNavigation: true,
-                                    initialSelectedDates:
-                                        leaveController.selectedDates,
-                                    initialSelectedRange:
-                                        leaveController.selectedRange.value,
-                                    onSelectionChanged:
-                                        (DateRangePickerSelectionChangedArgs
-                                            args) {
-                                      if (args.value is DateTime) {
-                                        leaveController.changeFromDate(
-                                            DateTimeFormater.dateTimeFormat(
-                                                args.value));
-                                        leaveController.changeToDate("");
-                                        leaveController.leaveDateError.value =
-                                            false;
-                                      } else if (args.value
-                                          is PickerDateRange) {
-                                        PickerDateRange range = args.value;
-                                        leaveController.changeFromDate(
-                                            DateTimeFormater.dateTimeFormat(
-                                                args.value.startDate ??
-                                                    DateTime.now()));
-                                        leaveController.changeToDate(
-                                            DateTimeFormater.dateTimeFormat(
-                                                args.value.endDate ??
-                                                    args.value.startDate ??
-                                                    DateTime.now()));
-                                        leaveController.leaveDateError.value =
-                                            false;
-                                        leaveController.selectedRange.value =
-                                            range;
-                                      } else if (args.value is List<DateTime>) {
-                                        leaveController.leaveDateError.value =
-                                            false;
-                                        // Multiple dates selection
-                                        leaveController.selectedDates.value =
-                                            args.value;
-                                      }
-                                    },
-                                    initialDisplayDate: DateTime.now(),
-                                  );
-                                }),
+                                      showActionButtons: false,
+                                      enablePastDates: false,
+                                      selectionMode: leaveController
+                                              .isDateRangeEnabled.value
+                                          ? DateRangePickerSelectionMode.range
+                                          : DateRangePickerSelectionMode
+                                              .multiple,
+                                      allowViewNavigation: true,
+                                      initialSelectedDates:
+                                          leaveController.selectedDates,
+                                      initialSelectedRange:
+                                          leaveController.selectedRange.value,
+                                      onSelectionChanged:
+                                          (DateRangePickerSelectionChangedArgs
+                                              args) {
+                                        if (args.value is DateTime) {
+                                          leaveController.changeFromDate(
+                                              DateTimeFormater.dateTimeFormat(
+                                                  args.value));
+                                          leaveController.changeToDate("");
+                                          leaveController.leaveDateError.value =
+                                              false;
+                                        } else if (args.value
+                                            is PickerDateRange) {
+                                          PickerDateRange range = args.value;
+                                          leaveController.changeFromDate(
+                                              DateTimeFormater.dateTimeFormat(
+                                                  args.value.startDate ??
+                                                      DateTime.now()));
+                                          leaveController.changeToDate(
+                                              DateTimeFormater.dateTimeFormat(
+                                                  args.value.endDate ??
+                                                      args.value.startDate ??
+                                                      DateTime.now()));
+                                          leaveController.leaveDateError.value =
+                                              false;
+                                          leaveController.selectedRange.value =
+                                              range;
+                                        } else if (args.value
+                                            is List<DateTime>) {
+                                          leaveController.leaveDateError.value =
+                                              false;
+                                          // Multiple dates selection
+                                          leaveController.selectedDates.value =
+                                              args.value;
+                                        }
+                                      },
+                                      initialDisplayDate: DateTime.now(),
+                                    );
+                                  }),
+                                ),
                               ),
                             ),
                   Padding(

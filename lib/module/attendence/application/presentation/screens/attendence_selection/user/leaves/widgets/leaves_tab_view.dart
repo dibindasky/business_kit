@@ -10,6 +10,7 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
+import 'package:iconsax/iconsax.dart';
 
 import '../../../../../../../../module_manager/application/controller/internet_controller.dart';
 
@@ -154,13 +155,14 @@ class LeavesTabView extends StatelessWidget {
                         : '';
 
                 final IconData? satusIcon = leave.status == 'pending'
-                    ? Icons.timer_outlined
+                    ? Iconsax.clock
                     : leave.status == 'approved'
                         ? Icons.check_circle_outline
-                        : leave.status == 'rejected' ||
-                                leave.status == 'cancelled'
+                        : leave.status == 'rejected'
                             ? Icons.highlight_remove_outlined
-                            : null;
+                            : leave.status == 'cancelled'
+                                ? Iconsax.note_remove
+                                : null;
 
                 return FadeInLeft(
                   animate: true,

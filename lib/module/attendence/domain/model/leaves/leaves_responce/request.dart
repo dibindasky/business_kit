@@ -46,31 +46,33 @@ class Request {
   String? rejectedByEmployeeId;
   @JsonKey(name: 'rejected_by_user_id')
   String? rejectedByUserId;
-  Request({
-    this.id,
-    this.userId,
-    this.employeeId,
-    this.branchId,
-    this.reason,
-    this.status,
-    this.leaveCategory,
-    this.createdAt,
-    this.cancelledDates,
-    this.fromDate,
-    this.toDate,
-    this.customDates,
-    this.name,
-    this.profilePicture,
-    this.attachments,
-    this.rejectedByUserName,
-    this.rejectedByUserProfilePicture,
-    this.approvedByUserProfilePicture,
-    this.approvedByUserName,
-    this.approvedByEmployeeId,
-    this.approvedByUserId,
-    this.rejectedByEmployeeId,
-    this.rejectedByUserId,
-  });
+  @JsonKey(name: 'rejected_reason')
+  String? rejectedReason;
+  Request(
+      {this.id,
+      this.userId,
+      this.employeeId,
+      this.branchId,
+      this.reason,
+      this.status,
+      this.leaveCategory,
+      this.createdAt,
+      this.cancelledDates,
+      this.fromDate,
+      this.toDate,
+      this.customDates,
+      this.name,
+      this.profilePicture,
+      this.attachments,
+      this.rejectedByUserName,
+      this.rejectedByUserProfilePicture,
+      this.approvedByUserProfilePicture,
+      this.approvedByUserName,
+      this.approvedByEmployeeId,
+      this.approvedByUserId,
+      this.rejectedByEmployeeId,
+      this.rejectedByUserId,
+      this.rejectedReason});
 
   factory Request.fromJson(Map<String, dynamic> json) {
     var data = _$RequestFromJson(json);
@@ -98,6 +100,7 @@ class Request {
     String? fromDate,
     String? toDate,
     List<String>? customDates,
+    List<String>? cancelledDates,
     String? name,
     String? profilePicture,
     List<String>? attachments,
@@ -109,6 +112,7 @@ class Request {
     String? approvedByUserId,
     String? rejectedByEmployeeId,
     String? rejectedByUserId,
+    String? rejectedReason,
   }) {
     return Request(
       id: id ?? this.id,
@@ -122,6 +126,7 @@ class Request {
       fromDate: fromDate ?? this.fromDate,
       toDate: toDate ?? this.toDate,
       customDates: customDates ?? this.customDates,
+      cancelledDates: cancelledDates ?? this.cancelledDates,
       name: name ?? this.name,
       profilePicture: profilePicture ?? this.profilePicture,
       attachments: attachments ?? this.attachments,
@@ -135,6 +140,7 @@ class Request {
       approvedByUserId: approvedByUserId ?? this.approvedByUserId,
       rejectedByEmployeeId: rejectedByEmployeeId ?? this.rejectedByEmployeeId,
       rejectedByUserId: rejectedByUserId ?? this.rejectedByUserId,
+      rejectedReason: rejectedReason ?? this.rejectedReason,
     );
   }
 }

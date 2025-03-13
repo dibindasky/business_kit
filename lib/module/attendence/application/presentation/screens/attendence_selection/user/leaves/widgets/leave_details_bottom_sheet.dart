@@ -201,7 +201,29 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                           : '',
                   context,
                 ),
-              adjustHieght(10.h),
+              if (leave.status == 'rejected' &&
+                  (leave.rejectedReason?.isNotEmpty ?? false))
+                adjustHieght(10.h),
+              if (leave.status == 'rejected' &&
+                  (leave.rejectedReason?.isNotEmpty ?? false))
+                Text('Rejected Reason',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(color: kGreyNormal)),
+              if (leave.status == 'rejected' &&
+                  (leave.rejectedReason?.isNotEmpty ?? false))
+                adjustHieght(5.h),
+              if (leave.status == 'rejected' &&
+                  (leave.rejectedReason?.isNotEmpty ?? false))
+                Text(leave.rejectedReason ?? '',
+                    textAlign: TextAlign.start,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 3,
+                    style: Theme.of(context).textTheme.displaySmall),
+              if (leave.status == 'rejected' &&
+                  (leave.rejectedReason?.isNotEmpty ?? false))
+                adjustHieght(10.h),
               Text('Reason',
                   style: Theme.of(context)
                       .textTheme

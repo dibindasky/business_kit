@@ -297,6 +297,8 @@ class UpcomingLeavesCard extends StatelessWidget {
                                             LeaveApproveOrReject(
                                           requestId: requestId,
                                           status: 'rejected',
+                                          rejectedReason: leaveController
+                                              .reasonController.text,
                                         ),
                                       );
                                     },
