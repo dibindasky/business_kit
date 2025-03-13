@@ -1,4 +1,5 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
@@ -20,6 +21,7 @@ class GridViewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final reportController = Get.find<ReportController>();
     final leavesController = Get.find<LeaveController>();
+    final holidaysController = Get.find<HolidayController>();
     final pellAndPeltController = Get.find<PeltAndPellController>();
     final rulesController = Get.find<RulesController>();
     final accessController = Get.find<AccessController>();
@@ -40,25 +42,25 @@ class GridViewSection extends StatelessWidget {
       },
       // leave managemnet
       // if (accessController.accessToLeaveManagement.value)
-        () {
-          GoRouter.of(context).pushNamed(Routes.attendenceMSLeaveAndRequests);
-        },
+      () {
+        GoRouter.of(context).pushNamed(Routes.attendenceMSLeaveAndRequests);
+      },
       // pell and pelt
       // if (accessController.accessToPellAndPeltManagement.value)
-        () {
-          GoRouter.of(context).pushNamed(Routes.attendenceMsPeltAndPell);
-        },
+      () {
+        GoRouter.of(context).pushNamed(Routes.attendenceMsPeltAndPell);
+      },
       // report managemet
       // if (accessController.accessToReportManagement.value)
-        () {
-          GoRouter.of(context).pushNamed(Routes.attendenceReport);
-          reportController.fromTab(true);
-          reportController.selectedPendingDepartment.value = Department();
-          reportController.selectedResolvedDepartment.value = Department();
-          reportController.fetchPendingReportList();
-          reportController.fetchResolvedReportList();
-          reportController.fetchDepartmentReport();
-        },
+      () {
+        GoRouter.of(context).pushNamed(Routes.attendenceReport);
+        reportController.fromTab(true);
+        reportController.selectedPendingDepartment.value = Department();
+        reportController.selectedResolvedDepartment.value = Department();
+        reportController.fetchPendingReportList();
+        reportController.fetchResolvedReportList();
+        reportController.fetchDepartmentReport();
+      },
     ];
     // List<String> images = [myActivitiesImageUrls[0], myActivitiesImageUrls[1]];
     // List<String> title = [myActivitiesTitles[0], myActivitiesImageUrls[1]];
@@ -84,6 +86,7 @@ class GridViewSection extends StatelessWidget {
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
         leavesController.getLeaveStatus();
+        holidaysController.getHolidays();
       },
       // rules
       () {

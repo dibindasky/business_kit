@@ -1,4 +1,7 @@
+import 'dart:developer';
+
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_request_model/leave_request_model.dart';
 import 'package:bizkit/utils/animations/custom_expansion_view_more_less_buttons.dart';
@@ -12,6 +15,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../utils/constants/constant.dart';
@@ -33,6 +37,7 @@ class _AttendenceAddNewLeaveScreenState
 
   @override
   Widget build(BuildContext context) {
+    final HolidayController holidaysController = Get.find<HolidayController>();
     final LeaveController leaveController = Get.find<LeaveController>();
     return Scaffold(
       body: SafeArea(
@@ -52,10 +57,14 @@ class _AttendenceAddNewLeaveScreenState
                           GestureDetector(
                             onTap: () {
                               leaveController.selectedFiles.clear();
+                              leaveController.selectedRange.value =
+                                  PickerDateRange(
+                                      DateTime.now(), DateTime.now());
                               leaveController.leaveReasonController.clear();
                               leaveController.fromDate.value = '';
                               leaveController.toDate.value = '';
                               leaveController.selectedDates.clear();
+                              leaveController.isDateRangeEnabled.value = false;
                               GoRouter.of(context).pop(context);
                             },
                             child: CircleAvatar(
@@ -419,6 +428,11 @@ class _AttendenceAddNewLeaveScreenState
                       adjustHieght(10.h),
                       GestureDetector(
                         onTap: () {
+                          if (holidaysController
+                              .isFetchingHolidaysError.value) {
+                            holidaysController.getHolidays();
+                          }
+
                           showModalBottomSheet(
                             context: context,
                             enableDrag: true,
@@ -469,13 +483,21 @@ class _AttendenceAddNewLeaveScreenState
                                               .displaySmall,
                                         );
                                       }),
-                                      Icon(
-                                        Iconsax.calendar_25,
-                                        color:
-                                            leaveController.leaveDateError.value
-                                                ? kred
-                                                : kblack,
-                                      ),
+                                      holidaysController
+                                              .isFetchingHolidays.value
+                                          ? const SizedBox(
+                                              height: 20,
+                                              width: 20,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                              ))
+                                          : Icon(
+                                              Iconsax.calendar_25,
+                                              color: leaveController
+                                                      .leaveDateError.value
+                                                  ? kred
+                                                  : kblack,
+                                            ),
                                     ],
                                   ),
                                 ),

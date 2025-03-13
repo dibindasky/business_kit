@@ -15,6 +15,9 @@ Request _$RequestFromJson(Map<String, dynamic> json) => Request(
       status: json['status'] as String?,
       leaveCategory: json['leave_category'] as String?,
       createdAt: json['created_at'] as String?,
+      cancelledDates: (json['cancelled_dates'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       fromDate: json['from_date'] as String?,
       toDate: json['to_date'] as String?,
       customDates: (json['custom_dates'] as List<dynamic>?)
@@ -46,6 +49,7 @@ Map<String, dynamic> _$RequestToJson(Request instance) => <String, dynamic>{
       'status': instance.status,
       'leave_category': instance.leaveCategory,
       'created_at': instance.createdAt,
+      'cancelled_dates': instance.cancelledDates,
       'from_date': instance.fromDate,
       'custom_dates': instance.customDates,
       'to_date': instance.toDate,
