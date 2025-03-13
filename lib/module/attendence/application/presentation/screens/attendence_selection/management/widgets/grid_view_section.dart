@@ -38,11 +38,6 @@ class GridViewSection extends StatelessWidget {
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceMsCalendar);
       },
-      // leave managemnet
-      // if (accessController.accessToLeaveManagement.value)
-        () {
-          GoRouter.of(context).pushNamed(Routes.attendenceMSLeaveAndRequests);
-        },
       // pell and pelt
       // if (accessController.accessToPellAndPeltManagement.value)
         () {
