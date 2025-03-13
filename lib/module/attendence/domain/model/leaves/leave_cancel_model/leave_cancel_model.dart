@@ -15,5 +15,12 @@ class LeaveCancelModel {
     return _$LeaveCancelModelFromJson(json);
   }
 
-  Map<String, dynamic> toJson() => _$LeaveCancelModelToJson(this);
+  // Map<String, dynamic> toJson() => _$LeaveCancelModelToJson(this);
+
+  Map<String, dynamic> toJson() {
+    Map<String, dynamic> data = {};
+    if (requestId != null) data['request_id'] = requestId;
+    if (cancelledDates != null) data['cancelled_dates'] = cancelledDates;
+    return data;
+  }
 }

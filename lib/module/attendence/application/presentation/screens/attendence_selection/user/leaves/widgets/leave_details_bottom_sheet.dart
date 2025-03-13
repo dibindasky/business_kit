@@ -31,6 +31,8 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
       required this.fromDate,
       required this.toDate,
       required this.leaveId,
+      required this.text,
+      this.cancelledDates,
       required this.customDates});
 
   final Request leave;
@@ -42,6 +44,8 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
   final String fromDate;
   final List<String> customDates;
   final String toDate;
+  final String text;
+  final List<String>? cancelledDates;
 
   @override
   Widget build(BuildContext context) {
@@ -108,37 +112,35 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
               if (customDates.length > 1) adjustHieght(4.h),
               if (customDates.length > 1)
                 CustomExpansionTileWidget(
-                  child: Padding(
-                    padding: const EdgeInsets.all(0.0),
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(9),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .primary
-                                .withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Icon(
-                            Icons.calendar_month,
-                            size: 14.w,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
+                  borderColor: kGrayLight,
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(9),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .primary
+                              .withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(8),
                         ),
-                        adjustWidth(10.w),
-                        Text(
-                          'Applied Dates',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(color: kGreyNormal),
+                        child: Icon(
+                          Icons.calendar_month,
+                          size: 14.w,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
-                        const Spacer(),
-                        const Icon(Icons.arrow_drop_down_outlined),
-                      ],
-                    ),
+                      ),
+                      adjustWidth(10.w),
+                      Text(
+                        'Applied Dates',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(color: kGreyNormal),
+                      ),
+                      const Spacer(),
+                      const Icon(Icons.arrow_drop_down_outlined),
+                    ],
                   ),
                   children: [
                     Padding(
@@ -188,6 +190,17 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                 context,
                 textcolor: textClr,
               ),
+              if (text != '')
+                buildInfoRow(
+                  Iconsax.user_tick,
+                  text,
+                  leave.status == 'approved'
+                      ? leave.approvedByUserName ?? ''
+                      : leave.status == 'rejected'
+                          ? leave.rejectedByUserName ?? ''
+                          : '',
+                  context,
+                ),
               adjustHieght(10.h),
               Text('Reason',
                   style: Theme.of(context)
@@ -261,7 +274,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                         width: 250.w,
                         text: 'Cancel Leave Request',
                         onTap: () {
-                          if (leave.status == 'pending' &&
+                          if (leave.status == 'pending' ||
                               (customDates.length <= 1 ||
                                   ((leave.toDate?.isNotEmpty ?? false) &&
                                       (leave.fromDate?.isNotEmpty ?? false)))) {
@@ -272,7 +285,13 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                               heading:
                                   'Are you sure you want to cancel this leave request?',
                               context,
-                              onPressed: () {},
+                              onPressed: () {
+                                leaveController.cancelLeaveRequest(
+                                  leaveCancelModel: LeaveCancelModel(
+                                    requestId: leaveId,
+                                  ),
+                                );
+                              },
                             );
                           } else {
                             GoRouter.of(context).pop(context);

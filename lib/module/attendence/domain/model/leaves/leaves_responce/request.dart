@@ -18,6 +18,8 @@ class Request {
   String? leaveCategory;
   @JsonKey(name: 'created_at')
   String? createdAt;
+  @JsonKey(name: 'cancelled_dates')
+  List<String>? cancelledDates;
   @JsonKey(name: 'from_date')
   String? fromDate;
   @JsonKey(name: 'custom_dates')
@@ -53,6 +55,7 @@ class Request {
     this.status,
     this.leaveCategory,
     this.createdAt,
+    this.cancelledDates,
     this.fromDate,
     this.toDate,
     this.customDates,
@@ -70,7 +73,15 @@ class Request {
   });
 
   factory Request.fromJson(Map<String, dynamic> json) {
-    return _$RequestFromJson(json);
+    var data = _$RequestFromJson(json);
+
+    if (data.customDates != null && data.cancelledDates != null) {
+      data.customDates!.removeWhere(
+        (element) => data.cancelledDates!.contains(element),
+      );
+    }
+
+    return data;
   }
 
   Map<String, dynamic> toJson() => _$RequestToJson(this);
