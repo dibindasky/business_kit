@@ -28,7 +28,7 @@ class LeaveService implements LeaveRepo {
       // Merge both models' query parameters
       final Map<String, dynamic> mergedQueryParams = {
         ...leavesFilter.toJson(),
-        ...(paginationQuery?.toJson()??{}),
+        ...(paginationQuery?.toJson() ?? {}),
       };
 
       log('Merged Query Parameters ==> $mergedQueryParams');
