@@ -275,8 +275,7 @@ class LeaveController extends GetxController {
         } else {
           leaveDeclineLoading.remove(leaveApproveOrReject.requestId ?? '');
         }
-        showCustomToast(
-            message: failure.message ?? errorMessage, backgroundColor: kred);
+        showCustomToast(message: errorMessage, backgroundColor: kred);
       },
       (success) {
         final authContoller = Get.find<AuthenticationController>();
