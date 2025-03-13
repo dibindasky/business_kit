@@ -126,6 +126,8 @@ class GridViewSection extends StatelessWidget {
                 images.add(myTeamActivitiesImageUrls[4]);
                 title.add(myTeamActivitiesTitles[4]);
               }
+              print('images -> ${images.length}');
+              print('title -> ${title.length}');
               return AttendenceSelectionGridView(
                 images: images,
                 onTaps: myTeamActivitiesOnTaps,

@@ -20,7 +20,10 @@ class Access {
       id: json['_id'] as String?,
       access: json['access'] as String?,
       permissions: fromLocalDb
-          ? ((json['permissions'] as String?) ?? '').split(',')
+          ? (((json['permissions'] as String?) ?? '')
+              .split(',')
+              .where((m) => m != '')
+              .toList())
           : (json['permissions'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList(),
