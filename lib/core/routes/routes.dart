@@ -148,4 +148,6 @@ class Routes {
       '/attendence_employee_attendance_today_card';
 
   static const String attendanceNotification = '/attendance_notification';
+  static const String attendancePellAndPeltMsEmployeeList='/attendance_ms_pell&pelt_employee_list';
+  static const String attendancePellAndPeltMsUserDetials='/attendance_ms_pell&_user_details';
 }
