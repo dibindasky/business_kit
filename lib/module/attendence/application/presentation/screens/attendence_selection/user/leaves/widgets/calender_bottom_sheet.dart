@@ -47,8 +47,11 @@ class CalendarBottomSheet extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Set the dates',
-                          style: Theme.of(context).textTheme.displayMedium,
+                          'Choose Your Dates',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 15.sp),
                         ),
                         GestureDetector(
                           onTap: () {
