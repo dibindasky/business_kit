@@ -143,6 +143,8 @@ TextStyle fontPopinsThin = fontPopins.copyWith(fontWeight: FontWeight.w100);
 const String bizkitLogo = 'asset/logo/bizkit-logo-final.png';
 const String taskLogo = 'asset/logo/bizkit-task-logo.png';
 
+const String calendarImg = 'asset/images/calendar_img.png';
+
 const String mapMarker = 'asset/images/map marker.png';
 const String taskOnbaordfirst = 'asset/images/task_onboard/task onboard 1.png';
 const String taskOnbaordSecond =

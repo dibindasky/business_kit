@@ -1,7 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
-import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
@@ -68,6 +68,8 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
   }
 
   Widget _buildLeaveList(LeaveController leaveController, bool isUpcoming) {
+    final internetConnectinController =
+        Get.find<InternetConnectionController>();
     return Obx(() {
       final isLoading = isUpcoming
           ? leaveController.isFetchingUpcomingLeaves.value
@@ -92,6 +94,20 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
             seprator: kHeight5,
           ),
         );
+      } else if (!internetConnectinController.isConnectedToInternet.value &&
+          leaveRequests.isEmpty) {
+        return Center(
+          child: SizedBox(
+            width: 350.w,
+            child: InternetConnectionLostWidget(
+              onTap: () {
+                isUpcoming
+                    ? leaveController.getUpcomingLeaveRequests()
+                    : leaveController.getPastLeaveRequests();
+              },
+            ),
+          ),
+        );
       } else if (leaveRequests.isEmpty) {
         return ErrorRefreshIndicator(
           refreshOrTryAgain: isUpcoming
@@ -101,8 +117,8 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
               ? leaveController.getUpcomingLeaveRequests()
               : leaveController.getPastLeaveRequests(),
           errorMessage: isUpcoming
-              ? 'No Upcoming Leave Requests'
-              : 'No Past Leave Requests',
+              ? 'You have no upcoming leave requests.'
+              : 'No past leave records found',
           image: emptyNodata2,
           shrinkWrap: true,
         );

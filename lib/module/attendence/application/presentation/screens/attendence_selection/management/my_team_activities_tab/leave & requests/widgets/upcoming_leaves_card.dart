@@ -4,6 +4,8 @@ import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/req
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,6 +13,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../../utils/constants/constant.dart';
+import '../../../../../../../../../module_manager/application/controller/internet_controller.dart';
 import '../../../../../../../controller/leave/leave_controller.dart';
 
 class UpcomingLeavesCard extends StatelessWidget {
@@ -46,7 +49,8 @@ class UpcomingLeavesCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final LeaveController leaveController = Get.find<LeaveController>();
-
+    final internetConnectinController =
+        Get.find<InternetConnectionController>();
     return GestureDetector(
       onTap: () {
         GoRouter.of(context).pushNamed(
@@ -276,24 +280,35 @@ class UpcomingLeavesCard extends StatelessWidget {
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            if (leaveController.leaveApproveLoading
-                                .contains(requestId)) {
-                              return;
+                            if (internetConnectinController
+                                .isConnectedToInternet.value) {
+                              if (leaveController.leaveApproveLoading
+                                  .contains(requestId)) {
+                                return;
+                              } else {
+                                declineConfirmationDialog(
+                                    actionButton: 'Decline',
+                                    context: context,
+                                    heading:
+                                        'Are you sure you want to decline this leave request?',
+                                    onPressed: () {
+                                      leaveController.leaveApproveOrDecline(
+                                        leaveApproveOrReject:
+                                            LeaveApproveOrReject(
+                                          requestId: requestId,
+                                          status: 'rejected',
+                                        ),
+                                      );
+                                    },
+                                    title: 'Decline Leave Request',
+                                    reasonController:
+                                        leaveController.reasonController);
+                              }
                             } else {
-                              showConfirmationDialog(
-                                title: 'Decline Leave',
-                                actionButton: 'Decline',
-                                heading:
-                                    'Are you sure you want to decline this leave request?',
-                                context,
-                                onPressed: () {
-                                  leaveController.leaveApproveOrDecline(
-                                    leaveApproveOrReject: LeaveApproveOrReject(
-                                      requestId: requestId,
-                                      status: 'rejected',
-                                    ),
-                                  );
-                                },
+                              showCustomToast(
+                                message:
+                                    'You must be online to decline a leave request. Please check your internet connection.',
+                                backgroundColor: kred,
                               );
                             }
                           },
@@ -341,27 +356,37 @@ class UpcomingLeavesCard extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                         onTap: () {
-                          if (leaveStatus != 'approved') {
-                            if (leaveController.leaveDeclineLoading
-                                .contains(requestId)) {
-                              return;
-                            } else {
-                              showConfirmationDialog(
-                                title: 'Approve Leave',
-                                actionButton: 'Approve',
-                                heading:
-                                    'Are you sure you want to approve this leave request?',
-                                context,
-                                onPressed: () {
-                                  leaveController.leaveApproveOrDecline(
-                                    leaveApproveOrReject: LeaveApproveOrReject(
-                                      requestId: requestId,
-                                      status: 'approved',
-                                    ),
-                                  );
-                                },
-                              );
+                          if (internetConnectinController
+                              .isConnectedToInternet.value) {
+                            if (leaveStatus != 'approved') {
+                              if (leaveController.leaveDeclineLoading
+                                  .contains(requestId)) {
+                                return;
+                              } else {
+                                showConfirmationDialog(
+                                  title: 'Approve Leave',
+                                  actionButton: 'Approve',
+                                  heading:
+                                      'Are you sure you want to approve this leave request?',
+                                  context,
+                                  onPressed: () {
+                                    leaveController.leaveApproveOrDecline(
+                                      leaveApproveOrReject:
+                                          LeaveApproveOrReject(
+                                        requestId: requestId,
+                                        status: 'approved',
+                                      ),
+                                    );
+                                  },
+                                );
+                              }
                             }
+                          } else {
+                            showCustomToast(
+                              message:
+                                  'You must be online to approve a leave request. Please check your internet connection.',
+                              backgroundColor: kred,
+                            );
                           }
                         },
                         child: Obx(
@@ -423,4 +448,85 @@ class UpcomingLeavesCard extends StatelessWidget {
       ),
     );
   }
+}
+
+void declineConfirmationDialog({
+  required BuildContext context,
+  required String title,
+  required String actionButton,
+  required String heading,
+  required VoidCallback onPressed,
+  TextEditingController? reasonController,
+}) {
+  reasonController ??= TextEditingController();
+
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text(
+          title,
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall
+              ?.copyWith(fontSize: 16.sp),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              heading,
+              style: Theme.of(context).textTheme.displaySmall,
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: reasonController,
+              style: Theme.of(context).textTheme.displaySmall,
+              decoration: InputDecoration(
+                fillColor: knill,
+                hintText: 'Enter reason (optional)',
+                disabledBorder: OutlineInputBorder(
+                    borderRadius: kBorderRadius10,
+                    borderSide: const BorderSide(color: kGrayLight)),
+                enabledBorder: OutlineInputBorder(
+                    borderRadius: kBorderRadius10,
+                    borderSide: const BorderSide(color: kGrayLight)),
+                border: OutlineInputBorder(
+                    borderRadius: kBorderRadius10,
+                    borderSide: const BorderSide(color: kGrayLight)),
+              ),
+              maxLines: 3,
+            ),
+          ],
+        ),
+        actions: <Widget>[
+          Row(
+            children: [
+              Expanded(
+                child: EventButton(
+                    outlineBorder: true,
+                    textColr: kneon,
+                    outlineBorderClr: kneon,
+                    text: 'Cancel',
+                    onTap: () {
+                      GoRouter.of(context).pop(context);
+                    }),
+              ),
+              adjustWidth(5.w),
+              Expanded(
+                child: EventButton(
+                    textColr: kwhite,
+                    showGradiant: false,
+                    text: actionButton,
+                    onTap: () {
+                      onPressed();
+                      GoRouter.of(context).pop(context);
+                    }),
+              ),
+            ],
+          )
+        ],
+      );
+    },
+  );
 }
