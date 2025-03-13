@@ -134,15 +134,15 @@ const List<String> leavesGridSubTitles = ['10', '2', '3', '1'];
 
 const List<String> myTeamActivitiesImageUrls = [
   teamTimeSheetImg,
-  leavesImg,
   calendarImg,
+  leavesImg,
   peltAndPellImg,
   reportImg,
 ];
 const List<String> myTeamActivitiesTitles = [
   'Team Timesheet',
-  'Leaves & Requests',
   'Calendar',
+  'Leaves & Requests',
   'PELT&PELL',
   'Reports'
 ];

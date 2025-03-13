@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:developer';
+
 import 'package:bizkit/module/module_manager/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/module/module_manager/data/sqflite/users_local_service.dart';
 import 'package:bizkit/module/module_manager/domain/model/access/access.dart';
@@ -18,7 +21,9 @@ class AccessController extends GetxController {
   RxString employeId = ''.obs;
 
   /// show attendance management tab
-  RxBool showAttendaceManagementTab = false.obs;
+  /// currently have given access true to every employee because
+  /// team time sheet and calender should be shown to every one
+  RxBool showAttendaceManagementTab = true.obs;
 
   /// has access to leaveManagent
   RxBool accessToLeaveManagement = false.obs;
@@ -32,12 +37,16 @@ class AccessController extends GetxController {
   /// has access to report
   RxBool accessToReportManagement = false.obs;
 
+  /// access checking loading
+  RxBool accessCheckingLoading = false.obs;
+
   /// initilze all the user data [userRole],[employeId],[accessList]
   Future<void> initUserData() async {
     await getUserRole();
     await getEmployeeId();
     await getUserAccess();
     showAttendanceManagementTab();
+    checkAccess();
   }
 
   /// is an employee loged in
@@ -65,15 +74,17 @@ class AccessController extends GetxController {
     response.fold((l) => accessList.value = [], (r) {
       accessList.value = r;
     });
-    print(accessList
+    log(accessList
         .map((e) =>
-            "AccessGet --->>  ${e.access} - ${e.permissions}  ===////===")
+            "AccessGet --->>  ${e.access} - ${e.permissions}  ===////===,*")
+        .toList()
         .toString());
   }
 
   /// check wether the current user have access to the attendance module management tab to view or manage the employees,
   /// by checking the access of the current user if any of the module in that tab have access to it will return true
   bool showAttendanceManagementTab() {
+    return true;
     showAttendaceManagementTab.value = false;
     for (Access access in accessList) {
       if (access.comesUnder == 'attendence') {
@@ -108,35 +119,67 @@ class AccessController extends GetxController {
     return showAttendaceManagementTab.value;
   }
 
+  /// check access for tab bar items
+  void checkAccess() {
+    accessCheckingLoading.value = true;
+    hasAccessToHolidayManagement();
+    hasAccessToLeaveManagement();
+    hasAccessToPellAndPeltManagement();
+    hasAccessToReportManagement();
+    Timer(const Duration(milliseconds: 100), () {
+      accessCheckingLoading.value = false;
+    });
+  }
+
   /// check wether user have access to leave management module
   bool hasAccessToLeaveManagement() {
-    final index =
-        accessList.indexWhere(((a) => a.access == Access.leaveManagement));
-    if (index == -1) return false;
-    return true;
+    final index = accessList.indexWhere(((a) =>
+        a.comesUnder == 'attendence' && (a.access == Access.leaveManagement)));
+    print(
+        'hasAccessToLeaveManagement => $index => ${accessList[index].permissions}');
+    accessToLeaveManagement.value =
+        (index != -1) && (accessList[index].permissions?.isNotEmpty ?? false);
+    print('hasAccessToLeaveManagement =>${accessToLeaveManagement.value}');
+    return accessToLeaveManagement.value;
   }
 
   /// check wether user have access to pell and pelt management module
   bool hasAccessToPellAndPeltManagement() {
-    final index = accessList
-        .indexWhere(((a) => a.access == Access.pellAndPeltManagement));
-    if (index == -1) return false;
-    return true;
+    final index = accessList.indexWhere(((a) =>
+        a.comesUnder == 'attendence' &&
+        (a.access == Access.pellAndPeltManagement)));
+    print(
+        'hasAccessToPellAndPeltManagement => $index => ${accessList[index].permissions}');
+    accessToPellAndPeltManagement.value =
+        (index != -1) && (accessList[index].permissions?.isNotEmpty ?? false);
+    print(
+        'hasAccessToPellAndPeltManagement => ${accessToPellAndPeltManagement.value}');
+    return accessToPellAndPeltManagement.value;
   }
 
   /// check wether user have access to holiday management module
   bool hasAccessToHolidayManagement() {
-    final index =
-        accessList.indexWhere(((a) => a.access == Access.holidayManagement));
-    if (index == -1) return false;
-    return true;
+    final index = accessList.indexWhere(((a) =>
+        a.comesUnder == 'attendence' &&
+        (a.access == Access.holidayManagement)));
+    print(
+        'hasAccessToHolidayManagement => $index => ${accessList[index].permissions}');
+    accessToHolidayManagement.value =
+        (index != -1) && (accessList[index].permissions?.isNotEmpty ?? false);
+    print('hasAccessToHolidayManagement => ${accessToHolidayManagement.value}');
+
+    return accessToHolidayManagement.value;
   }
 
   /// check wether user have report management module
   bool hasAccessToReportManagement() {
-    final index =
-        accessList.indexWhere(((a) => a.access == Access.reportManagement));
-    if (index == -1) return false;
-    return true;
+    final index = accessList.indexWhere(((a) =>
+        a.comesUnder == 'attendence' && (a.access == Access.reportManagement)));
+    print(
+        'hasAccessToReportManagement => $index => ${accessList[index].permissions}');
+    accessToReportManagement.value = index != -1;
+    (index != -1) && (accessList[index].permissions?.isNotEmpty ?? false);
+    print('hasAccessToReportManagement =>${accessToReportManagement.value}');
+    return accessToReportManagement.value;
   }
 }
