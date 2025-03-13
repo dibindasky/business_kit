@@ -74,49 +74,46 @@ class AccessController extends GetxController {
     response.fold((l) => accessList.value = [], (r) {
       accessList.value = r;
     });
-    log(accessList
-        .map((e) =>
-            "AccessGet --->>  ${e.access} - ${e.permissions}  ===////===,*")
-        .toList()
-        .toString());
   }
 
   /// check wether the current user have access to the attendance module management tab to view or manage the employees,
   /// by checking the access of the current user if any of the module in that tab have access to it will return true
   bool showAttendanceManagementTab() {
     return true;
-    showAttendaceManagementTab.value = false;
-    for (Access access in accessList) {
-      if (access.comesUnder == 'attendence') {
-        switch (access.access) {
-          case Access.pellAndPeltManagement:
-            if (access.permissions?.isNotEmpty ?? false) {
-              showAttendaceManagementTab.value = true;
-            }
-            break;
-          case Access.leaveManagement:
-            if (access.permissions?.isNotEmpty ?? false) {
-              showAttendaceManagementTab.value = true;
-            }
-            break;
-          case Access.holidayManagement:
-            if (access.permissions?.isNotEmpty ?? false) {
-              showAttendaceManagementTab.value = true;
-            }
-            break;
-          case Access.reportManagement:
-            if (access.permissions?.isNotEmpty ?? false) {
-              showAttendaceManagementTab.value = true;
-            }
-            break;
-          default:
-        }
-        if (showAttendaceManagementTab.value) {
-          return showAttendaceManagementTab.value;
-        }
-      }
-    }
-    return showAttendaceManagementTab.value;
+
+    /// not needed for now.. tab should be there for every one
+    // showAttendaceManagementTab.value = false;
+    // for (Access access in accessList) {
+    //   if (access.comesUnder == 'attendence') {
+    //     switch (access.access) {
+    //       case Access.pellAndPeltManagement:
+    //         if (access.permissions?.isNotEmpty ?? false) {
+    //           showAttendaceManagementTab.value = true;
+    //         }
+    //         break;
+    //       case Access.leaveManagement:
+    //         if (access.permissions?.isNotEmpty ?? false) {
+    //           showAttendaceManagementTab.value = true;
+    //         }
+    //         break;
+    //       case Access.holidayManagement:
+    //         if (access.permissions?.isNotEmpty ?? false) {
+    //           showAttendaceManagementTab.value = true;
+    //         }
+    //         break;
+    //       case Access.reportManagement:
+    //         if (access.permissions?.isNotEmpty ?? false) {
+    //           showAttendaceManagementTab.value = true;
+    //         }
+    //         break;
+    //       default:
+    //     }
+    //     if (showAttendaceManagementTab.value) {
+    //       return showAttendaceManagementTab.value;
+    //     }
+    //   }
+    // }
+    // return showAttendaceManagementTab.value;
   }
 
   /// check access for tab bar items
@@ -135,10 +132,9 @@ class AccessController extends GetxController {
   bool hasAccessToLeaveManagement() {
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' && (a.access == Access.leaveManagement)));
-    print(
-        'hasAccessToLeaveManagement => $index => ${accessList[index].permissions}');
+    log('hasAccessToLeaveManagement => $index => ${accessList[index].permissions?.length} =>${accessList[index].access} => ${accessList[index].comesUnder}');
     accessToLeaveManagement.value =
-        (index != -1) && (accessList[index].permissions?.isNotEmpty ?? false);
+        (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
     print('hasAccessToLeaveManagement =>${accessToLeaveManagement.value}');
     return accessToLeaveManagement.value;
   }
@@ -149,9 +145,9 @@ class AccessController extends GetxController {
         a.comesUnder == 'attendence' &&
         (a.access == Access.pellAndPeltManagement)));
     print(
-        'hasAccessToPellAndPeltManagement => $index => ${accessList[index].permissions}');
+        'hasAccessToPellAndPeltManagement =>$index => ${accessList[index].permissions?.length} =>${accessList[index].access} => ${accessList[index].comesUnder}');
     accessToPellAndPeltManagement.value =
-        (index != -1) && (accessList[index].permissions?.isNotEmpty ?? false);
+        (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
     print(
         'hasAccessToPellAndPeltManagement => ${accessToPellAndPeltManagement.value}');
     return accessToPellAndPeltManagement.value;
@@ -163,9 +159,9 @@ class AccessController extends GetxController {
         a.comesUnder == 'attendence' &&
         (a.access == Access.holidayManagement)));
     print(
-        'hasAccessToHolidayManagement => $index => ${accessList[index].permissions}');
+        'hasAccessToHolidayManagement => $index => ${accessList[index].permissions?.length} =>${accessList[index].access} => ${accessList[index].comesUnder}');
     accessToHolidayManagement.value =
-        (index != -1) && (accessList[index].permissions?.isNotEmpty ?? false);
+        (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
     print('hasAccessToHolidayManagement => ${accessToHolidayManagement.value}');
 
     return accessToHolidayManagement.value;
@@ -176,9 +172,9 @@ class AccessController extends GetxController {
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' && (a.access == Access.reportManagement)));
     print(
-        'hasAccessToReportManagement => $index => ${accessList[index].permissions}');
-    accessToReportManagement.value = index != -1;
-    (index != -1) && (accessList[index].permissions?.isNotEmpty ?? false);
+        'hasAccessToReportManagement => $index => ${accessList[index].permissions?.length} =>${accessList[index].access} => ${accessList[index].comesUnder}');
+    accessToReportManagement.value =
+        (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
     print('hasAccessToReportManagement =>${accessToReportManagement.value}');
     return accessToReportManagement.value;
   }
