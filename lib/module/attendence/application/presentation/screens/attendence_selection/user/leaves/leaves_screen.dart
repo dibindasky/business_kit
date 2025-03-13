@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../../../utils/constants/colors.dart';
+import '../../../../../../../module_manager/application/controller/internet_controller.dart';
 import 'sliver_delegates/leaves_tab_header_delegate.dart';
 
 class AttendenceLeavesScreeen extends StatefulWidget {
@@ -23,6 +24,7 @@ class _AttendenceLeavesScreeenState extends State<AttendenceLeavesScreeen>
   final LeaveController leaveController = Get.find<LeaveController>();
   late final TabController tabController;
   late ScrollController _scrollController;
+  final internetConnectinController = Get.find<InternetConnectionController>();
   @override
   void initState() {
     _scrollController = ScrollController();

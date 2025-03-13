@@ -34,14 +34,14 @@ showLeaveSuccessDialog({required BuildContext context}) {
                       height: 110,
                       fit: BoxFit.cover,
                     ),
-                    adjustHieght(13.h),
+                    adjustHieght(12.h),
                     Text(
                       'Leave Applied Successfully',
                       style: Theme.of(context).textTheme.displayMedium,
                     ),
                     adjustHieght(14.h),
                     Text(
-                      "Your leave request is in process with the HR Department. Please be patient as it may take some time. Thank you for your understanding.",
+                      "Your leave request is being processed. Please be patient, as it may take some time. Thank you for your understanding.",
                       textAlign: TextAlign.center,
                       style: Theme.of(context)
                           .textTheme
@@ -50,7 +50,7 @@ showLeaveSuccessDialog({required BuildContext context}) {
                     ),
                     adjustHieght(10.h),
                     EventButton(
-                      color: neonNewLinearGradient,
+                      showGradiant: false,
                       text: 'Done',
                       textColr: kwhite,
                       onTap: () {

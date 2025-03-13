@@ -205,7 +205,7 @@ class ReportController extends GetxController {
     final result = await reportService.getReportDepartments(
         branchIdIfAdmin: branchIdIfAdmin);
     result.fold((failed) {
-      showCustomToast(message: 'failed to fetch department');
+      // showCustomToast(message: 'failed to fetch department');
     }, (success) {
       departmentReport.value = success;
       // print("department fetched data   ${departmentReport.value.toJson()}");

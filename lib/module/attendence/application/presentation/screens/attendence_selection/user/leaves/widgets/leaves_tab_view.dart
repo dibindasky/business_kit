@@ -11,6 +11,8 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 
+import '../../../../../../../../module_manager/application/controller/internet_controller.dart';
+
 class LeavesTabView extends StatelessWidget {
   const LeavesTabView({super.key, required this.tabController});
 
@@ -33,6 +35,8 @@ class LeavesTabView extends StatelessWidget {
   /// Helper function to build the leave list (Upcoming & Past)
   Widget _buildLeaveList(
       BuildContext context, LeaveController leaveController, bool isUpcoming) {
+    final internetConnectinController =
+        Get.find<InternetConnectionController>();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: RefreshIndicator(
@@ -41,6 +45,8 @@ class LeavesTabView extends StatelessWidget {
           isUpcoming
               ? leaveController.getUpcomingLeaveRequests()
               : leaveController.getPastLeaveRequests();
+
+          await leaveController.getLeaveStatus();
         },
         child: Obx(() {
           final isFetching = isUpcoming
@@ -66,9 +72,36 @@ class LeavesTabView extends StatelessWidget {
                 seprator: kHeight5,
               ),
             );
+          } else if (!internetConnectinController.isConnectedToInternet.value &&
+              leavesList.isEmpty) {
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    width: 350.w,
+                    child: InternetConnectionLostWidget(
+                      physics: (!internetConnectinController
+                                  .isConnectedToInternet.value &&
+                              leavesList.isEmpty)
+                          ? const NeverScrollableScrollPhysics()
+                          : const AlwaysScrollableScrollPhysics(),
+                      onTap: () {
+                        isUpcoming
+                            ? leaveController.getUpcomingLeaveRequests()
+                            : leaveController.getPastLeaveRequests();
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            );
           } else if (leavesList.isEmpty) {
             return Center(
               child: ErrorRefreshIndicator(
+                refreshOrTryAgain: isUpcoming
+                    ? leaveController.isFetchingUpcomingLeavesError.value
+                    : leaveController.isFetchingPastLeavesError.value,
                 onRefresh: () {
                   leaveController.upcomingOrPast.value = isUpcoming;
                   isUpcoming
@@ -109,15 +142,23 @@ class LeavesTabView extends StatelessWidget {
                     ? kyellow
                     : leave.status == 'approved'
                         ? kgreen
-                        : leave.status == 'rejected'
+                        : leave.status == 'rejected' ||
+                                leave.status == 'cancelled'
                             ? kred
                             : kblack;
+
+                final String text = leave.status == 'approved'
+                    ? 'Approved By'
+                    : leave.status == 'rejected'
+                        ? 'Rejected By'
+                        : '';
 
                 final IconData? satusIcon = leave.status == 'pending'
                     ? Icons.timer_outlined
                     : leave.status == 'approved'
                         ? Icons.check_circle_outline
-                        : leave.status == 'rejected'
+                        : leave.status == 'rejected' ||
+                                leave.status == 'cancelled'
                             ? Icons.highlight_remove_outlined
                             : null;
 
@@ -136,6 +177,7 @@ class LeavesTabView extends StatelessWidget {
                             Theme.of(context).scaffoldBackgroundColor,
                         builder: (BuildContext context) {
                           return LeaveDetailsBottomSheet(
+                            text: text,
                             customDates: leave.customDates ?? [],
                             fromDate: leave.fromDate ?? '',
                             toDate: leave.toDate ?? '',

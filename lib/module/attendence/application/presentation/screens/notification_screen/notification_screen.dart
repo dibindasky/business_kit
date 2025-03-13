@@ -65,15 +65,20 @@ class _AttendanceNotificationScreenState
                   child: Column(
                     children: [
                       notificationController.attendanceNotifications.isEmpty
-                          ? Column(
-                              children: [
-                                SizedBox(child: Image.asset(emptyNodata2)),
-                                Text(
-                                  'No notifications available\n at the moment',
-                                  style: Theme.of(context).textTheme.titleSmall,
-                                  textAlign: TextAlign.center,
-                                )
-                              ],
+                          ? Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: Column(
+                                children: [
+                                  SizedBox(
+                                      child: Image.asset(emptyNotifications)),
+                                  Text(
+                                    'No notifications available\n at the moment',
+                                    style:
+                                        Theme.of(context).textTheme.titleSmall,
+                                    textAlign: TextAlign.center,
+                                  )
+                                ],
+                              ),
                             )
                           : Padding(
                               padding: EdgeInsets.symmetric(horizontal: 20.w),

@@ -11,7 +11,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
     this.shrinkWrap = false,
     // required this.onTap,
     required this.onRefresh,
-    this.errorMessage = 'something went wrong pull to refresh',
+    this.errorMessage = 'Pull down to refresh and try again',
     this.image,
     this.showTryAgain = true,
     this.refreshOrTryAgain = false,
@@ -44,7 +44,9 @@ class ErrorRefreshIndicator extends StatelessWidget {
               : const Icon(Icons.refresh, color: kgrey),
           Center(
               child: Text(
-            errorMessage,
+            refreshOrTryAgain == true
+                ? errorMessage
+                : 'Pull down to refresh and try again',
             style: Theme.of(context)
                 .textTheme
                 .displaySmall
@@ -74,14 +76,17 @@ class InternetConnectionLostWidget extends StatelessWidget {
     required this.onTap,
     this.showImage = true,
     this.shrinkWrap = false,
+    this.physics = const AlwaysScrollableScrollPhysics(),
     super.key,
   });
   final VoidCallback onTap;
   final bool? showImage;
   final bool? shrinkWrap;
+  final ScrollPhysics physics;
   @override
   Widget build(BuildContext context) {
     return ListView(
+      physics: physics,
       shrinkWrap: shrinkWrap ?? false,
       children: [
         adjustHieght(20),

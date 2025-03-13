@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
@@ -14,7 +13,6 @@ import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/req
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department_report_model.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
-import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -115,6 +113,9 @@ class LeaveController extends GetxController {
       mat.TextEditingController();
 
   final mat.TextEditingController leaveReqSearchController =
+      mat.TextEditingController();
+
+  final mat.TextEditingController reasonController =
       mat.TextEditingController();
 
   final GlobalKey<FormState> leaveRequestFormKey = GlobalKey<FormState>();
@@ -245,7 +246,8 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) {
         isCancellingLeave.value = false;
-        showCustomToast(message: errorMessage, backgroundColor: kred);
+        showCustomToast(
+            message: failure.message ?? errorMessage, backgroundColor: kred);
       },
       (success) {
         isCancellingLeave.value = false;
@@ -273,7 +275,8 @@ class LeaveController extends GetxController {
         } else {
           leaveDeclineLoading.remove(leaveApproveOrReject.requestId ?? '');
         }
-        showCustomToast(message: errorMessage, backgroundColor: kred);
+        showCustomToast(
+            message: failure.message ?? errorMessage, backgroundColor: kred);
       },
       (success) {
         final authContoller = Get.find<AuthenticationController>();
