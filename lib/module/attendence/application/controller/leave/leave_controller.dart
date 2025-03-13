@@ -54,6 +54,7 @@ class LeaveController extends GetxController {
   RxBool isUpcomingLeavesLoadMore = false.obs;
   RxBool isPastLeavesLoadMore = false.obs;
   RxBool isFetchingLeaveStatus = false.obs;
+  RxBool isFetchingLeaveStatusError = false.obs;
 
   RxBool showDropdown = false.obs;
 
@@ -534,6 +535,7 @@ class LeaveController extends GetxController {
   Future<void> getLeaveStatus() async {
     if (leaveTypes.isEmpty) {
       isFetchingLeaveStatus.value = true;
+      isFetchingLeaveStatusError.value = false;
     }
 
     final result = await leaveService.getLeaveStatus();
@@ -541,6 +543,7 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) {
         isFetchingLeaveStatus.value = false;
+        isFetchingLeaveStatusError.value = true;
       },
       (success) {
         if (success.data != null) {

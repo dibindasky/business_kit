@@ -339,9 +339,9 @@ class AttendenceController extends GetxController {
       final location = await locationService.getLatLong();
       if (location == null) {
         locationFetchingLoading.value = false;
-        showCustomToast(
-            message: 'Failed to fetch loaction please try again',
-            backgroundColor: kred);
+        // showCustomToast(
+        //     message: 'Failed to fetch loaction please try again',
+        //     backgroundColor: kred);
         return;
       }
       this.location = location;
