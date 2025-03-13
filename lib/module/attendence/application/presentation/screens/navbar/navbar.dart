@@ -1,6 +1,7 @@
 import 'package:bizkit/module/attendence/application/controller/navabar/navabar_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/managementside_attendence_selection.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/home_screen.dart';
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/module/module_selector.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/profile_screen.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -152,6 +153,9 @@ class _AttendenceNavbarModuleScreenState
                       unselectedColor: kGreyDark,
                       onTap: (index) {
                         controller.taskBottomIndex.value = index;
+                        if (index == 2) {
+                          Get.find<AccessController>().checkAccess();
+                        }
                       },
                       selectedIndex: controller.taskBottomIndex.value,
                       imageAssets: [

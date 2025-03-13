@@ -1,7 +1,6 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
-import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
@@ -117,12 +116,85 @@ class GridViewSection extends StatelessWidget {
           // if user have access to management side.. then only show the tab
           if (Get.find<AccessController>().showAttendaceManagementTab.value)
             AttendenceSelectionGridView(
-              images: myTeamActivitiesImageUrls,
-              onTaps: myTeamActivitiesOnTaps,
-              titles: myTeamActivitiesTitles,
+              images: myActivitiesImageUrls,
+              onTaps: myActivitiesOnTaps,
+              titles: myActivitiesTitles,
             ),
-        ],
-      ),
-    );
+            // if user have access to management side.. then only show the tab
+            if (!accessController.showAttendaceManagementTab.value)
+              accessController.accessCheckingLoading.value
+                  ? kempty
+                  : Obx(() {
+                      List<void Function()> myTeamActivitiesOnTaps = [
+                        // team timesheet
+                        () {
+                          GoRouter.of(context)
+                              .pushNamed(Routes.attendenceMsTeamTimeSheet);
+                        },
+                        // calender
+                        () {
+                          GoRouter.of(context)
+                              .pushNamed(Routes.attendenceMsCalendar);
+                        },
+                        // leave managemnet
+                        if (accessController.accessToLeaveManagement.value)
+                          () {
+                            GoRouter.of(context)
+                                .pushNamed(Routes.attendenceMSLeaveAndRequests);
+                            leavesController.leaveReqSearchController.clear();
+                          },
+                        // pell and pelt
+                        if (accessController
+                            .accessToPellAndPeltManagement.value)
+                          () {
+                            GoRouter.of(context)
+                                .pushNamed(Routes.attendenceMsPeltAndPell);
+                          },
+                        // report managemet
+                        if (accessController.accessToReportManagement.value)
+                          () {
+                            GoRouter.of(context)
+                                .pushNamed(Routes.attendenceReport);
+                            reportController.fromTab(true);
+                            reportController.selectedPendingDepartment.value =
+                                Department();
+                            reportController.selectedResolvedDepartment.value =
+                                Department();
+                            reportController.fetchPendingReportList();
+                            reportController.fetchResolvedReportList();
+                            reportController.fetchDepartmentReport();
+                          },
+                      ];
+                      List<String> images = [
+                        myTeamActivitiesImageUrls[0],
+                        myTeamActivitiesImageUrls[1]
+                      ];
+                      List<String> title = [
+                        myTeamActivitiesTitles[0],
+                        myTeamActivitiesTitles[1]
+                      ];
+                      if (accessController.accessToLeaveManagement.value) {
+                        images.add(myTeamActivitiesImageUrls[2]);
+                        title.add(myTeamActivitiesTitles[2]);
+                      }
+                      if (accessController
+                          .accessToPellAndPeltManagement.value) {
+                        images.add(myTeamActivitiesImageUrls[3]);
+                        title.add(myTeamActivitiesTitles[3]);
+                      }
+                      if (accessController.accessToReportManagement.value) {
+                        images.add(myTeamActivitiesImageUrls[4]);
+                        title.add(myTeamActivitiesTitles[4]);
+                      }
+                      return AttendenceSelectionGridView(
+                        images: images,
+                        onTaps: myTeamActivitiesOnTaps,
+                        titles: title,
+                      );
+                    }),
+          ],
+        ),
+      );
+    });
   }
 }
