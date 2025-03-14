@@ -43,7 +43,7 @@ class TaskHomeAppBar extends StatelessWidget {
                     Text(
                       accessController.isUser()
                           ? 'User Account'
-                          : 'Enterprise account',
+                          : 'Enterprise Account',
                       style: Theme.of(context)
                           .textTheme
                           .displaySmall
@@ -52,7 +52,7 @@ class TaskHomeAppBar extends StatelessWidget {
                     ),
                     Text(
                       authController.companyName.value,
-                      style: Theme.of(context).textTheme.displaySmall,
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kgrey),
                     )
                   ],
                 )),

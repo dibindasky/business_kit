@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:bizkit/core/api_endpoints/api_endpoints.dart';
 import 'package:bizkit/core/model/failure/failure.dart';
 import 'package:bizkit/core/model/success_response_model/success_response_model.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/available_ms_pell_and_pelt/available_ms_pell_and_pelt.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/own_pelt_and_pell_details.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pending_pell_and_pelt_req/pending_pell_and_pelt_req.dart';
@@ -60,6 +61,19 @@ class PellAndPeltService implements PellAndPeltRepo {
     } catch (e) {
       log('catch pellAndPeltPendingReq $e');
       return Left(Failure(message: '$e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AvailableMsPellAndPelt>>
+      availableMsPellAndPelt() async {
+    try {
+      final response= await apiService.get(ApiEndPoints.availableMsPellAndPelt);
+      return Right(AvailableMsPellAndPelt.fromJson(((response.data as Map<String,dynamic>)['result'])));
+    } on DioException catch (e) {
+      return Left(Failure(data: e.toString()));
+    } catch (e) {
+      return Left(Failure(data: e.toString()));
     }
   }
 }

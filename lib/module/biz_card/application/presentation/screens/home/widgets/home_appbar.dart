@@ -33,14 +33,14 @@ class HomeAppBarWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(accessController.isUser()?'User Account'
-                        :'Enterprise account',
+                        :'Enterprise Account',
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
                             ?.copyWith(fontSize: 16),
                         overflow: TextOverflow.ellipsis,
                       ),
-                      Text(authController.companyName.value,style: Theme.of(context).textTheme.displaySmall,)
+                      Text(authController.companyName.value,style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kgrey),)
                     ],
                   )),
             ),

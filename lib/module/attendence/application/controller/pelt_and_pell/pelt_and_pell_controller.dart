@@ -1,5 +1,11 @@
+import 'dart:developer';
+
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
+import 'package:bizkit/module/attendence/data/service/attendance/attendence_service.dart';
 import 'package:bizkit/module/attendence/data/service/pell_and_pelt/pell_and_pelt_service.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/available_ms_pell_and_pelt/available_ms_pell_and_pelt.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/pell_and_pelt_details.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pending_pell_and_pelt_req/pending_pell_and_pelt_req.dart';
@@ -10,6 +16,8 @@ import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../domain/repository/service/attendence_repo.dart';
 
 class PeltAndPellController extends GetxController {
   final PellAndPeltRepo pellAndPeltService = PellAndPeltService();
@@ -45,6 +53,13 @@ class PeltAndPellController extends GetxController {
 
   ///this formKey used for validating the formKeypeltAndPellReq
   GlobalKey<FormState> fomrKeypeltAndPellReq = GlobalKey<FormState>();
+
+  ///variable created for loading for the available pell and pelt.
+  RxBool availableMsPellAndPeltLoading = false.obs;
+
+  ///variable created for assign the available pell and pelt.
+  Rx<AvailableMsPellAndPelt> availableMsPellAndPelt =
+      AvailableMsPellAndPelt().obs;
 
   RxBool pellAndPeltPendingLoading = false.obs;
   RxList<PendingPellAndPeltReq> pellAndPeltPendingList =
@@ -176,5 +191,46 @@ class PeltAndPellController extends GetxController {
       pellAndPeltPendingLoading.value = false;
     });
     pellAndPeltPendingLoading.value = false;
+  }
+
+  Future<void> getAvailableMsPellAndPelt() async {
+    availableMsPellAndPeltLoading.value = true;
+    final result = await pellAndPeltService.availableMsPellAndPelt();
+    result.fold((failure) {
+      showCustomToast(message: 'failed to fetch avilable pell and pelt');
+      availableMsPellAndPeltLoading.value = false;
+    }, (success) {
+      availableMsPellAndPeltLoading.value = false;
+      availableMsPellAndPelt.value = success;
+      log(availableMsPellAndPelt.toJson());
+    });
+    availableMsPellAndPeltLoading.value = false;
+  }
+
+  final attendanceController = Get.find<AttendenceController>();
+  final AttendenceRepo attendenceService = AttendenceService();
+  RxBool employeeListLoading = false.obs;
+  RxList<AttendenceResponce> attendanceEmployeeList =
+      <AttendenceResponce>[].obs;
+
+  Future<void> getAttendanceemployeeList() async {
+    employeeListLoading.value = false;
+    final date = DateTimeFormater.dateTimeFormat(
+      DateTime.now(),
+    );
+
+    final result = await attendenceService.getAttendenceList(
+        attendenceModel: AttendenceModel(fromDate: date, toDate: date));
+    result.fold(
+      (failure) {
+        employeeListLoading.value = false;
+      },
+      (success) {
+        for (AttendenceResponce data in success) {
+          attendanceEmployeeList.add(data);
+        }
+        employeeListLoading.value = false;
+      },
+    );
   }
 }
