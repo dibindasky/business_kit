@@ -27,7 +27,7 @@ class AttendenceMsCalendarTabsSection extends StatelessWidget {
         indicatorSize: TabBarIndicatorSize.tab,
         controller: tabController,
         indicator: BoxDecoration(
-          gradient: neonNewLinearGradient,
+          color: kneon,
           borderRadius: kBorderRadius20,
         ),
         labelStyle: Theme.of(context).textTheme.bodySmall,

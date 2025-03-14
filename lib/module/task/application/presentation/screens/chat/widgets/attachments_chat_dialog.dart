@@ -149,65 +149,97 @@ class CurrentLocationFetchingDialog extends StatelessWidget {
                     strokeWidth: 2,
                   ))
                 ]
-              : [
-                  Container(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 3.h, horizontal: 3.h),
-                    decoration: BoxDecoration(
-                        borderRadius: kBorderRadius5,
-                        color: kwhite.withOpacity(0.3)),
-                    child: Text(
-                      controller.currentLocation.value,
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
-                          ?.copyWith(fontSize: 14),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 4,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: CircleAvatar(
-                        radius: 25.h,
-                        backgroundImage: const AssetImage(mapMarker),
+              : controller.currentLocation.isEmpty
+                  ? [
+                      Center(
+                        child: CircleAvatar(
+                          radius: 25.h,
+                          backgroundImage: const AssetImage(mapMarker),
+                        ),
                       ),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      controller.sendCurrentLocation(context);
-                    },
-                    child: Container(
-                        width: double.infinity,
-                        margin: EdgeInsets.symmetric(
-                            vertical: 3.h, horizontal: 3.h),
+                      adjustHieght(20),
+                      GestureDetector(
+                        onTap: () {
+                          controller.getCurrentLocation();
+                        },
+                        child: Container(
+                            width: double.infinity,
+                            margin: EdgeInsets.symmetric(
+                                vertical: 3.h, horizontal: 3.h),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 10.h, horizontal: 3.h),
+                            decoration: BoxDecoration(
+                                borderRadius: kBorderRadius5, color: kneon),
+                            child: Center(
+                              child: Text(
+                                'Trun on location',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(fontSize: 13.sp),
+                              ),
+                            )),
+                      ),
+                    ]
+                  : [
+                      Container(
                         padding: EdgeInsets.symmetric(
-                            vertical: 10.h, horizontal: 3.h),
+                            vertical: 3.h, horizontal: 3.h),
                         decoration: BoxDecoration(
                             borderRadius: kBorderRadius5,
-                            color: kneonShade.withOpacity(0.4)),
-                        child: Row(
-                          children: [
-                            const Spacer(),
-                            Text(
-                              'Send Location',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 13),
-                            ),
-                            const Spacer(),
-                            const Icon(
-                              Icons.send,
-                              color: kblack,
-                            ),
-                            kWidth10
-                          ],
-                        )),
-                  ),
-                ],
+                            color: kwhite.withOpacity(0.3)),
+                        child: Text(
+                          controller.currentLocation.value,
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(fontSize: 14),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 4,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Center(
+                          child: CircleAvatar(
+                            radius: 25.h,
+                            backgroundImage: const AssetImage(mapMarker),
+                          ),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          controller.sendCurrentLocation(context);
+                        },
+                        child: Container(
+                            width: double.infinity,
+                            margin: EdgeInsets.symmetric(
+                                vertical: 3.h, horizontal: 3.h),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 10.h, horizontal: 3.h),
+                            decoration: BoxDecoration(
+                                borderRadius: kBorderRadius5,
+                                color: kneonShade.withOpacity(0.4)),
+                            child: Row(
+                              children: [
+                                const Spacer(),
+                                Text(
+                                  'Send Location',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 13),
+                                ),
+                                const Spacer(),
+                                const Icon(
+                                  Icons.send,
+                                  color: kblack,
+                                ),
+                                kWidth10
+                              ],
+                            )),
+                      ),
+                    ],
         ),
       );
     });

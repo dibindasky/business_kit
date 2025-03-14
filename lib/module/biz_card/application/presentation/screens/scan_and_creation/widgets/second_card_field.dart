@@ -7,7 +7,6 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
-import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
 import 'package:bizkit/utils/text_field/auto_fill_text_field.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
@@ -16,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../../../../utils/show_dialogue/confirmation_dialog.dart';
 
 class CardSecondScannedDatas extends StatelessWidget {
   CardSecondScannedDatas({super.key});
@@ -309,7 +310,7 @@ class _SelfieTextFieldsState extends State<SelfieTextFields> {
                                             color: textExtractionController
                                                     .pickedSelfiesImageUrl
                                                     .isEmpty
-                                                ? kgrey
+                                                ? kGreyNormal.withOpacity(0.4)
                                                 : knill),
                                         borderRadius:
                                             BorderRadius.circular(20)),

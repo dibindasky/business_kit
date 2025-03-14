@@ -1962,21 +1962,49 @@ class ChatController extends GetxController {
     });
   }
 
+  // void getCurrentLocation() async {
+  //   currentLocation.value = '';
+  //   currentLocationLatLong.value = <double>[];
+  //   currentLocationFetching.value = true;
+  //   final locationService = LocationService();
+  //   final location = await locationService.getLatLong();
+  //   if (location == null) {
+  //     currentLocationFetching.value = false;
+  //     return;
+  //   }
+  //   currentLocationLatLong.value = location;
+  //   log('currentLocation : ===> ${currentLocation.value}');
+  //   currentLocation.value =
+  //       await locationService.getAddressFromLatLng(location[0], location[1]) ??
+  //           '';
+  //   currentLocationFetching.value = false;
+  // }
+
   void getCurrentLocation() async {
     currentLocation.value = '';
     currentLocationLatLong.value = <double>[];
     currentLocationFetching.value = true;
+
     final locationService = LocationService();
-    final location = await locationService.getLatLong();
-    if (location == null) {
-      currentLocationFetching.value = false;
-      return;
+
+    try {
+      final location = await locationService.getLatLong();
+      if (location == null) {
+        log('Failed to fetch location');
+        return;
+      }
+
+      currentLocationLatLong.value = location;
+
+      log('Fetching address...');
+      final address =
+          await locationService.getAddressFromLatLng(location[0], location[1]);
+      currentLocation.value = address ?? '';
+    } catch (e) {
+      log('Error fetching location: $e');
+    } finally {
+      currentLocationFetching.value = false; // Ensure it stops loading
     }
-    currentLocationLatLong.value = location;
-    currentLocation.value =
-        await locationService.getAddressFromLatLng(location[0], location[1]) ??
-            '';
-    currentLocationFetching.value = false;
   }
 
   /// send current location

@@ -12,6 +12,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/home/w
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/three_cards.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -161,19 +162,45 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      adjustWidth(30),
-                      const Icon(
-                        Icons.location_on,
-                        // size: 20,
-                      ),
-                      adjustWidth(5.w),
-                      Flexible(
-                        child: Text(attendanceController.currentLocation.value,
-                            textAlign: TextAlign.center,
-                            maxLines: 5,
-                            style: Theme.of(context).textTheme.displaySmall),
-                      ),
                       adjustWidth(10),
+                      // const Icon(
+                      //   Icons.location_on_rounded,
+                      //   // size: 20,
+                      // ),
+                      adjustWidth(15),
+                      attendanceController.currentLocation.value.isEmpty
+                          ? Flexible(
+                              child: GestureDetector(
+                                onTap: () {
+                                  attendanceController.fetchCurrentLocation();
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const Icon(
+                                      Icons.location_on_rounded,
+                                      size: 20,
+                                    ),
+                                    adjustWidth(5.w),
+                                    Text('Trun on location',
+                                        textAlign: TextAlign.center,
+                                        maxLines: 5,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall),
+                                  ],
+                                ),
+                              ),
+                            )
+                          : Flexible(
+                              child: Text(
+                                  attendanceController.currentLocation.value,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 5,
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall),
+                            ),
+                      adjustWidth(15),
                     ],
                   )),
             adjustHieght(19.h),

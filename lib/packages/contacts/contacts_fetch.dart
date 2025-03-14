@@ -188,7 +188,7 @@ class PermissionRequiredDialog extends StatelessWidget {
           ),
           GestureDetector(
             onTap: () {
-              GoRouter.of(context).pop();
+              GoRouter.of(context).pop(false);
             },
             child: const CircleAvatar(
               radius: 18,
