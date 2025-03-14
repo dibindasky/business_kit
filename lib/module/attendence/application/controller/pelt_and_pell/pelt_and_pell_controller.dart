@@ -214,7 +214,7 @@ class PeltAndPellController extends GetxController {
       <AttendenceResponce>[].obs;
 
   Future<void> getAttendanceemployeeList() async {
-    employeeListLoading.value = false;
+    employeeListLoading.value = true;
     final date = DateTimeFormater.dateTimeFormat(
       DateTime.now(),
     );
