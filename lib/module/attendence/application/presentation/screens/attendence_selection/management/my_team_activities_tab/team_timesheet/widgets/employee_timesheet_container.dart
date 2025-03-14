@@ -1,4 +1,5 @@
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 
 class EmployeeTimeSheetContainer extends StatelessWidget {
@@ -22,10 +23,18 @@ class EmployeeTimeSheetContainer extends StatelessWidget {
     return Card(
       elevation: 0,
       child: ListTile(
-        leading: CircleAvatar(
-          radius: 20,
-          backgroundColor: kblack,
-          backgroundImage: AssetImage(employeProfile),
+        leading: SizedBox(
+          height: 40,
+          width: 40,
+          child: NetworkImageWithLoader(
+            radius: 30,
+            employeProfile,
+            errorWidget: CircleAvatar(
+              radius: 20,
+              backgroundColor: kblack,
+              backgroundImage: AssetImage(employeProfile),
+            ),
+          ),
         ),
         title: Text(employeName,
             style: Theme.of(context).textTheme.displaySmall?.copyWith(
@@ -46,7 +55,7 @@ class EmployeeTimeSheetContainer extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .displaySmall
-                  ?.copyWith(fontSize: 10),
+                  ?.copyWith(fontSize: 10,color:attendence=='present'?kwhite:kblack ),
             ),
           ),
         ),
