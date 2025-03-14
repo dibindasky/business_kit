@@ -44,7 +44,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
               : const Icon(Icons.refresh, color: kgrey),
           Center(
               child: Text(
-            refreshOrTryAgain == true
+            refreshOrTryAgain == false
                 ? errorMessage
                 : 'Pull down to refresh and try again',
             style: Theme.of(context)

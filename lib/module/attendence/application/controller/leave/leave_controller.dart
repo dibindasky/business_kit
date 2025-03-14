@@ -55,6 +55,7 @@ class LeaveController extends GetxController {
   RxBool isPastLeavesLoadMore = false.obs;
   RxBool isFetchingLeaveStatus = false.obs;
   RxBool isFetchingLeaveStatusError = false.obs;
+  RxBool isFetchingLeaveRequests = false.obs;
 
   RxBool showDropdown = false.obs;
 
@@ -97,6 +98,9 @@ class LeaveController extends GetxController {
 
   RxList<dynamic> leaveApproveLoading = [].obs;
   RxList<dynamic> leaveDeclineLoading = [].obs;
+
+  // store all leaves in date range
+  List<Request> leavesrequests = [];
 
   RxList<Request> upcomingLeves = <Request>[].obs;
   RxList<Request> pastLeaves = <Request>[].obs;
@@ -590,13 +594,16 @@ class LeaveController extends GetxController {
       {required String fromDate,
       required String toDate,
       bool viewAll = false}) async {
+    if (leavesrequests.isEmpty) {
+      isFetchingLeaveRequests.value = true;
+    }
     final leavesFilterModel = LeavesFilterModel(
       fromDate: fromDate,
       toDate: toDate,
       viewAll: viewAll ? true : null,
       filterBy: 'all',
     );
-    List<Request> request = [];
+    // List<Request> request = [];
 
     final result =
         await leaveService.getLeaveRequests(leavesFilter: leavesFilterModel);
@@ -604,9 +611,10 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) => null,
       (success) {
-        request = success.requests ?? <Request>[];
+        leavesrequests = success.requests ?? <Request>[];
       },
     );
-    return request;
+    isFetchingLeaveRequests.value = false;
+    return leavesrequests;
   }
 }

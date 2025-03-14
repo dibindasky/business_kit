@@ -50,6 +50,10 @@ class GridViewSection extends StatelessWidget {
       // calender holiday and leaves
       () {
         GoRouter.of(context).pushNamed(Routes.attendenceCalender);
+        Get.find<HolidayController>().getHolidays();
+        final date = DateTime.now();
+        leavesController.getAllLeaveInDateRange(
+            fromDate: '${date.year}-01-01', toDate: '${date.year}-12-31');
       },
       // pell and pelt
       () {
