@@ -45,8 +45,8 @@ class ErrorRefreshIndicator extends StatelessWidget {
           Center(
               child: Text(
             refreshOrTryAgain == false
-                ? errorMessage
-                : 'Pull down to refresh and try again',
+                ? 'Pull down to refresh and try again'
+                : errorMessage,
             style: Theme.of(context)
                 .textTheme
                 .displaySmall
