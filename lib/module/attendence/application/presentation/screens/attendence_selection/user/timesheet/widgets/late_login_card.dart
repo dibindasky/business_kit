@@ -3,10 +3,10 @@ import 'package:bizkit/module/biz_card/application/presentation/widgets/custom_e
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 
-class LateLoginCard extends StatelessWidget {
+class LeaveTimeSheetCard extends StatelessWidget {
   final Request request;
 
-  const LateLoginCard({
+  const LeaveTimeSheetCard({
     super.key,
     required this.request,
   });

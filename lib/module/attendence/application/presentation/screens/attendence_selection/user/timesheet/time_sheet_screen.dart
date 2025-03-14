@@ -68,7 +68,7 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
                             final data = leaveList![index];
                             return FadeInRight(
                               animate: true,
-                              child: LateLoginCard(
+                              child: LeaveTimeSheetCard(
                                 request: data,
                               ),
                             );
@@ -401,13 +401,117 @@ class ActivityListDayWiseTimeSheet extends StatelessWidget {
                       ?.attendaceRecord ??
                   [];
 
-              return AttendanceTimeSheetListActivity(
-                  attendanceRecords: attendanceRecords);
+              return Column(
+                children: [
+                  AttendanceTimeSheetListActivity(
+                      attendanceRecords: attendanceRecords),
+                  if (attendance?.value.attendance?.lateLoginRequestId != null)
+                    LateOrEarlyLogs(
+                        title: 'Late Login',
+                        subTitle: attendance
+                                    ?.value.attendance?.lateLoginAcceptedBy !=
+                                null
+                            ? ("accepted by:\n${attendance?.value.attendance?.lateLoginAcceptedBy?.name ?? ''}")
+                            : attendance?.value.attendance
+                                        ?.lateLoginRejectedBy !=
+                                    null
+                                ? ("rejected by:\n${attendance?.value.attendance?.lateLoginRejectedBy?.name ?? ''}")
+                                : 'Requested',
+                        status:
+                            attendance?.value.attendance?.lateLoginAcceptedBy !=
+                                    null
+                                ? true
+                                : attendance?.value.attendance
+                                            ?.lateLoginRejectedBy !=
+                                        null
+                                    ? false
+                                    : null),
+                  if (attendance?.value.attendance?.earlyLogoutRequestId !=
+                      null)
+                    LateOrEarlyLogs(
+                        title: 'Early Logout',
+                        subTitle: attendance
+                                    ?.value.attendance?.earlyLogoutAcceptedBy !=
+                                null
+                            ? ("accepted by:\n${attendance?.value.attendance?.earlyLogoutAcceptedBy?.name ?? ''}")
+                            : attendance?.value.attendance
+                                        ?.earlyLogoutRejectedBy !=
+                                    null
+                                ? ("rejected by:\n${attendance?.value.attendance?.earlyLogoutRejectedBy?.name ?? ''}")
+                                : 'Requested',
+                        status: attendance
+                                    ?.value.attendance?.earlyLogoutAcceptedBy !=
+                                null
+                            ? true
+                            : attendance?.value.attendance
+                                        ?.earlyLogoutRejectedBy !=
+                                    null
+                                ? false
+                                : null),
+                ],
+              );
             },
           ),
         ),
         adjustHieght(5.h),
       ],
+    );
+  }
+}
+
+class LateOrEarlyLogs extends StatelessWidget {
+  const LateOrEarlyLogs(
+      {super.key, required this.title, required this.subTitle, this.status});
+  final String title;
+  final String subTitle;
+  final bool? status;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = status == null
+        ? kyellow
+        : status!
+            ? kgreen
+            : kred;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+      decoration: BoxDecoration(color: kwhite, borderRadius: kBorderRadius15),
+      child: ListTile(
+        leading: CircleAvatar(
+            backgroundColor: kneon.withOpacity(0.1),
+            child: Icon(
+              status == null
+                  ? Icons.warning
+                  : status!
+                      ? Icons.login
+                      : Icons.logout,
+              color: color,
+            )),
+        title: Text(
+          title,
+          style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                fontSize: 12.sp,
+              ),
+        ),
+        subtitle: Text(
+          subTitle,
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall
+              ?.copyWith(color: kGreyNormal, fontSize: 11.sp),
+        ),
+        trailing: Text(
+          status == null
+              ? 'PENDING'
+              : status!
+                  ? 'ACCEPTED'
+                  : 'REJECTED',
+          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                color: color,
+                fontSize: 11.sp,
+              ),
+        ),
+      ),
     );
   }
 }
