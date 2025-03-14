@@ -22,14 +22,15 @@ class RuleList extends StatelessWidget {
           animate: true,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(left: 5 ),
+                  padding: const EdgeInsets.only(left: 5),
                   child: Text(
                     'Rule No. ${index + 1}',
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                          color: kneon ,
+                          color: kneon,
                           fontSize: 13.sp,
                         ),
                   ),

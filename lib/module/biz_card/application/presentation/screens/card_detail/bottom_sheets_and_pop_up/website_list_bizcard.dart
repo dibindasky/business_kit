@@ -82,22 +82,23 @@ class BizcardDeatilWebsiteDialoge extends StatelessWidget {
                 )
               ]
             : [
-               Align(alignment: Alignment.topRight ,
-                           child: GestureDetector(
-                                            onTap: () {
-                                              GoRouter.of(context).pop();
-                                            },
-                                            child: const CircleAvatar(
-                                              radius: 15,
-                                              backgroundColor: kblack,
-                                              child: Icon(
-                                                Icons.close,
-                                                color: kwhite,
-                                                size: 14,
-                                              ),
-                                            ),
-                                          ),
-                         ),
+                Align(
+                  alignment: Alignment.topRight,
+                  child: GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                    },
+                    child: const CircleAvatar(
+                      radius: 15,
+                      backgroundColor: kblack,
+                      child: Icon(
+                        Icons.close,
+                        color: kwhite,
+                        size: 14,
+                      ),
+                    ),
+                  ),
+                ),
                 Icon(Icons.web_sharp,
                     color: Theme.of(context).colorScheme.onPrimary),
                 kHeight10,

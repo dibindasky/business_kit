@@ -128,15 +128,16 @@ class AccountsListviewBuilder extends StatelessWidget {
                               LaunchUrl.launchUrls(
                                   url: socialMedia[index].link ?? "");
                             },
-                            child: Row( 
+                            child: Row(
                               children: [
                                 adjustWidth(kwidth * .03),
                                 CircleAvatar(
                                   backgroundColor: kwhite,
                                   radius: 14,
-                                  backgroundImage: AssetImage(
-                                      map[socialMedia[index].label ?? socialMediaDummyImage] ??
-                                          socialMediaDummyImage),
+                                  backgroundImage: AssetImage(map[
+                                          socialMedia[index].label ??
+                                              socialMediaDummyImage] ??
+                                      socialMediaDummyImage),
                                 ),
                                 adjustWidth(kwidth * .04),
                                 Text(socialMedia[index].label ?? '',

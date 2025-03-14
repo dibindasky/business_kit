@@ -15,7 +15,7 @@ class ScreenChatMessageEdit extends StatelessWidget {
     final controller = Get.find<ChatController>();
     return PopScope(
       onPopInvoked: (didPop) {
-        if(didPop){
+        if (didPop) {
           controller.clearMentionsAfterEdit();
           return;
         }

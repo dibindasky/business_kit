@@ -53,9 +53,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-
-
-
-  // data: MediaQuery.of(context).copyWith(
-  //         textScaler: TextScaler.noScaling,
-  //       ),
+// data: MediaQuery.of(context).copyWith(
+//         textScaler: TextScaler.noScaling,
+//       ),

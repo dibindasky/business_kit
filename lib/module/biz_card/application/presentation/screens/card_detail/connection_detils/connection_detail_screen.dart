@@ -154,7 +154,10 @@ class _BizCardConnectionDetailState extends State<BizCardConnectionDetail> {
                   onTap: () {
                     GoRouter.of(context).push(
                       Routes.connectionDetailFilling,
-                      extra: {'cardDetailModel':widget.cardDetailModel,'fromPopup':true},
+                      extra: {
+                        'cardDetailModel': widget.cardDetailModel,
+                        'fromPopup': true
+                      },
                     );
                   },
                   showGradiant: false,

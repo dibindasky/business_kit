@@ -21,15 +21,17 @@ class PellAndPeltCard extends StatelessWidget {
               kHeight15,
               pellAndPeltCardDetails(context,
                   icon: Icons.login_outlined, title: 'Login', time: '22:10'),
-                  kHeight15,
+              kHeight15,
               pellAndPeltCardDetails(context,
                   icon: Icons.logout_outlined, title: 'Logout', time: '22:10'),
-                  kHeight15,
+              kHeight15,
               pellAndPeltCardDetails(context,
                   icon: Icons.date_range, title: 'From Date', time: '22:10'),
-                  kHeight15,
+              kHeight15,
               pellAndPeltCardDetails(context,
-                  icon: Icons.date_range_outlined, title: 'To Date', time: '22:10'),
+                  icon: Icons.date_range_outlined,
+                  title: 'To Date',
+                  time: '22:10'),
             ],
           ),
         ),
@@ -40,10 +42,10 @@ class PellAndPeltCard extends StatelessWidget {
   Container pellAndPeltCardDetails(BuildContext context,
       {required IconData icon, required String title, required String time}) {
     return Container(
-       width: 300,
-                decoration: BoxDecoration(
-                    border: Border.all(color: kGrayLight),
-                    borderRadius: BorderRadius.circular(5)),
+      width: 300,
+      decoration: BoxDecoration(
+          border: Border.all(color: kGrayLight),
+          borderRadius: BorderRadius.circular(5)),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Row(

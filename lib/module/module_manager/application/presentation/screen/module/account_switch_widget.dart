@@ -9,7 +9,7 @@ class AccountSwitchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        final authController = Get.find<AuthenticationController>();
+    final authController = Get.find<AuthenticationController>();
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       child: Column(

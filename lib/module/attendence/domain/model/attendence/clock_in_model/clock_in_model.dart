@@ -11,8 +11,8 @@ class ClockInModel {
   @JsonKey(name: 'selected_work_mode')
   String? selectedWorkMode;
 
-
-  ClockInModel({this.loginLocation, this.locationString, this.selectedWorkMode});
+  ClockInModel(
+      {this.loginLocation, this.locationString, this.selectedWorkMode});
 
   factory ClockInModel.fromJson(Map<String, dynamic> json) {
     return _$ClockInModelFromJson(json);

@@ -19,14 +19,14 @@ class PeltAndPellDetails {
   @JsonKey(name: 'available_work_modes')
   List<String>? availableWorkModes;
 
-  PeltAndPellDetails(
-      {this.id,
-      this.availablePellAndPelt,
-      this.temporayDetails,
-      this.defaultDetails,
-      this.requestedDetails,
-      this.availableWorkModes,
-      });
+  PeltAndPellDetails({
+    this.id,
+    this.availablePellAndPelt,
+    this.temporayDetails,
+    this.defaultDetails,
+    this.requestedDetails,
+    this.availableWorkModes,
+  });
 
   factory PeltAndPellDetails.fromJson(Map<String, dynamic> json) =>
       _$PeltAndPellDetailsFromJson(json);

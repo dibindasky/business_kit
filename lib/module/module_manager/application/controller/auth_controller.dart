@@ -149,7 +149,7 @@ class AuthenticationController extends GetxController {
     final token = await SecureStorage.getToken();
     userName.value = token.name ?? '';
     currentUserId.value = token.uid ?? '';
-    companyName.value=token.companyName??'';
+    companyName.value = token.companyName ?? '';
     log('USer name ${userName.value}');
   }
 

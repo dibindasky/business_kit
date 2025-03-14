@@ -192,7 +192,7 @@ class _BizcardWidgetState extends State<BizcardWidget> {
                         },
                         child: const CircleAvatar(
                           radius: 15,
-                          child: Icon(Iconsax.candle_2,size: 17),
+                          child: Icon(Iconsax.candle_2, size: 17),
                         ),
                       )
               ],

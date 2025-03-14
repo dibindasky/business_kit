@@ -190,6 +190,9 @@ class ApiEndPoints {
   static const organizationReportDetail = '/organization/manage-reports/';
   static const organizationReportRespond = '/organization/manage-reports/';
 
-  //[ Rules ]
+  // [ Rules ]
   static const getRules = '/attendance/organization/manage-rules/';
+
+  // [ Team ]
+  static const getTeams = '/attendance/get-team-members-recursively/';
 }

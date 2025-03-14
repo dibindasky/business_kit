@@ -40,7 +40,8 @@ class SecureStorage {
     await prefs.setString(userNameKey, tokenModel.name?.toString() ?? '');
     await prefs.setString(idKey, tokenModel.uid ?? '');
     await prefs.setString(role, tokenModel.role ?? 'user');
-    await prefs.setString(companyNameKey, tokenModel.companyName ?? ''); // Added company name
+    await prefs.setString(
+        companyNameKey, tokenModel.companyName ?? ''); // Added company name
     await setEmpId(id: tokenModel.employeeId ?? '');
   }
 

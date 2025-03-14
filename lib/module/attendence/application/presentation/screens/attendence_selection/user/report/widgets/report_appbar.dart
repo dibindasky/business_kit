@@ -39,25 +39,27 @@ class AttendenceReportAppbar extends StatelessWidget {
               style: Theme.of(context).textTheme.displayMedium,
             )
           ],
-        ),  
-        !reportController.fromAdmin?
-        GestureDetector(
-          onTap: () {
-            GoRouter.of(context).pushNamed(Routes.attendenceCreateNewReport);
-            reportController.fetchDepartmentReport();
-            reportController.departmentErrorCheckk.value=false;
-            reportController.reportAboutController.clear();
-            reportController.reportSolutionController.clear();
-            reportController.reportDocuments.clear();
-            reportController.selectedDepartment.value=Department();
-            reportController.departmentErrorCheckk.value=true;
-            reportController.selectedFiles.clear();
-          },
-          child: Text(
-            'New Report',
-            style: Theme.of(context).textTheme.displayMedium,
-          ),
-        ):const SizedBox(),
+        ),
+        !reportController.fromAdmin
+            ? GestureDetector(
+                onTap: () {
+                  GoRouter.of(context)
+                      .pushNamed(Routes.attendenceCreateNewReport);
+                  reportController.fetchDepartmentReport();
+                  reportController.departmentErrorCheckk.value = false;
+                  reportController.reportAboutController.clear();
+                  reportController.reportSolutionController.clear();
+                  reportController.reportDocuments.clear();
+                  reportController.selectedDepartment.value = Department();
+                  reportController.departmentErrorCheckk.value = true;
+                  reportController.selectedFiles.clear();
+                },
+                child: Text(
+                  'New Report',
+                  style: Theme.of(context).textTheme.displayMedium,
+                ),
+              )
+            : const SizedBox(),
       ],
     );
   }

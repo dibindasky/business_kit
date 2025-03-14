@@ -20,7 +20,7 @@ class AttendenceAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authController = Get.find<AuthenticationController>();
-        final accessController=Get.find<AccessController>();
+    final accessController = Get.find<AccessController>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

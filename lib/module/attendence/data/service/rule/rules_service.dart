@@ -9,15 +9,14 @@ import 'package:dio/dio.dart';
 class RulesService extends RulesRepo {
   final ApiService apiService = ApiService();
   @override
-  Future<Either<Failure,Rules>> getRules()async {
-    try{
-      final response= await apiService.get(ApiEndPoints.getRules);
-      return Right( Rules.fromJson(response.data ));
-    }on DioException catch (e) {
+  Future<Either<Failure, Rules>> getRules() async {
+    try {
+      final response = await apiService.get(ApiEndPoints.getRules);
+      return Right(Rules.fromJson(response.data));
+    } on DioException catch (e) {
       return Left(Failure(message: e.toString()));
     } catch (e) {
       return Left(Failure(message: e.toString()));
     }
   }
-  
 }

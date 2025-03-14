@@ -85,7 +85,8 @@ class ReportModel {
 
   Map<String, dynamic> toJson() {
     final json = _$ReportModelToJson(this);
-    json.removeWhere((key, value) => value == null || (value is String && value.isEmpty));
+    json.removeWhere(
+        (key, value) => value == null || (value is String && value.isEmpty));
     return json;
   }
 

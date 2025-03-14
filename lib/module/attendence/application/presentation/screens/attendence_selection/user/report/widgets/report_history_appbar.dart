@@ -46,8 +46,7 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
                 reportController.reportResolveLoading.value
                     ? Padding(
                         padding: const EdgeInsets.all(8.0),
-                        child: SizedBox(
-                          ),
+                        child: SizedBox(),
                       )
                     : !reportController.fromAdmin
                         ? PopupMenuButton(
@@ -76,7 +75,7 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
                         : const SizedBox()
               ],
             ),
-            kHeight10, 
+            kHeight10,
             Obx(() => reportController.reportResolveLoading.value
                 ? const LinearProgressIndicator(
                     minHeight: 3,

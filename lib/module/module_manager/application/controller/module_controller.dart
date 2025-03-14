@@ -12,6 +12,7 @@ import 'package:bizkit/module/attendence/application/controller/notifications/at
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/business_details.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/create_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/card/personal_details.dart';
@@ -138,6 +139,7 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => ReportController());
     Get.lazyPut(() => HolidayController());
     Get.lazyPut(() => RulesController());
+    Get.lazyPut(() => TeamController());
   }
 
 // [--------------------------------delete controlleres------------------------]
@@ -256,6 +258,9 @@ class ModuleController extends GetxController {
     }
     if (Get.isRegistered<RulesController>()) {
       await Get.delete<RulesController>();
+    }
+    if (Get.isRegistered<TeamController>()) {
+      await Get.delete<TeamController>();
     }
   }
 }

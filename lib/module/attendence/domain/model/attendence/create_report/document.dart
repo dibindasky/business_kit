@@ -15,13 +15,14 @@ class Document {
   }
 
   Map<String, dynamic> toJson() {
-  final Map<String, dynamic> data = {};
-  
-  if (document != null && document!.isNotEmpty) data['document'] = document;
-  if (documentType != null && documentType!.isNotEmpty) data['document_type'] = documentType;
-  
-  return data;
-}
+    final Map<String, dynamic> data = {};
+
+    if (document != null && document!.isNotEmpty) data['document'] = document;
+    if (documentType != null && documentType!.isNotEmpty)
+      data['document_type'] = documentType;
+
+    return data;
+  }
 
   Document copyWith({
     String? document,

@@ -270,8 +270,10 @@ import 'package:bizkit/core/model/token/refresh_response/refresh_response.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart' as getx;
+import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+@injectable
 class ApiService {
   ApiService._internal() {
     // Add PrettyDioLogger in debug mode

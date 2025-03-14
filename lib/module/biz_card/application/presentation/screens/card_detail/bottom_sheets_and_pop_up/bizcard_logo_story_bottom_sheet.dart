@@ -132,7 +132,7 @@ class _BizcardLogoStoryViewBottomSheetState
                           border: Border.all(width: 0.3),
                           borderRadius: kBorderRadius10),
                       width: double.infinity,
-                      child: NetworkImageWithLoader(image??'', radius: 10),
+                      child: NetworkImageWithLoader(image ?? '', radius: 10),
                     ),
                   ),
                 ),

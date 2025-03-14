@@ -229,8 +229,7 @@ class MyConnectionLocalService implements MyConnectionLocalRepo {
             imageUrl: cardData[Card.colImageUrl] as String,
             connectedViaQr:
                 (cardData[Card.colConnectedVirQr] == 'true') ? true : false,
-            companyName: 
-            cardData[Card.colCompanyName] as String,
+            companyName: cardData[Card.colCompanyName] as String,
           );
         }).toList();
 
