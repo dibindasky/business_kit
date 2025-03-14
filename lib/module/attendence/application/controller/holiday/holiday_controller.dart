@@ -16,8 +16,10 @@ class HolidayController extends GetxController {
   DateTime today = DateTime.now();
 
   Future<void> getHolidays() async {
-    isFetchingHolidays.value = true;
-    isFetchingHolidaysError.value = false;
+    if (holidays.isEmpty) {
+      isFetchingHolidays.value = true;
+      isFetchingHolidaysError.value = false;
+    }
 
     final result = await holidayService.getHolidays(
       holidayQueryParams: GetHolidayQueryParams(

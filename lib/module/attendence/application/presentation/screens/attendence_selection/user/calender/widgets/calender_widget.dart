@@ -1,12 +1,13 @@
 import 'package:animate_do/animate_do.dart';
-import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:table_calendar/table_calendar.dart';
+import 'package:get/get.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class CalendarWidget extends StatefulWidget {
   const CalendarWidget({Key? key}) : super(key: key);
@@ -16,171 +17,216 @@ class CalendarWidget extends StatefulWidget {
 }
 
 class _CalendarWidgetState extends State<CalendarWidget> {
-  late final ValueNotifier<List<Event>> _selectedEvents;
-  CalendarFormat _calendarFormat = CalendarFormat.month;
-  DateTime _focusedDay = DateTime.now();
-  DateTime? _selectedDay;
-
-  @override
-  void initState() {
-    super.initState();
-    _selectedDay = _focusedDay;
-    _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay!));
-  }
-
-  @override
-  void dispose() {
-    _selectedEvents.dispose();
-    super.dispose();
-  }
-
-  List<Event> _getEventsForDay(DateTime day) {
-    if (day.day == 5) {
-      return [const Event('Event 1', userProfileDummy)];
-    }
-    if (day.day == 10) {
-      return [const Event('Event 2', demoPerosnImgPeltandpell)];
-    }
-    if (day.day == 18) {
-      return [const Event('Event 3', dummyPersonImage)];
-    }
-    return [];
-  }
-
-  void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
-    if (!isSameDay(_selectedDay, selectedDay)) {
-      setState(() {
-        _selectedDay = selectedDay;
-        _focusedDay = focusedDay;
-        _selectedEvents.value = _getEventsForDay(selectedDay);
-      });
-    }
-  }
+  final DateRangePickerController _controller = DateRangePickerController();
 
   @override
   Widget build(BuildContext context) {
+    final holidayController = Get.find<HolidayController>();
+    final leavesController = Get.find<LeaveController>();
+
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            DateTimeFormater.getMonthFull(_focusedDay.month),
-            style: Theme.of(context)
-                .textTheme
-                .displaySmall
-                ?.copyWith(fontSize: 14.sp),
-          ),
-          adjustHieght(5.h),
-          Card(
-            elevation: 0,
-            child: SizedBox(
-              child: FadeIn(
-                animate: true,
-                child: TableCalendar<Event>(
-                  rowHeight: 45,
-                  availableGestures: AvailableGestures.horizontalSwipe,
-                  daysOfWeekHeight: 30.h,
-                  daysOfWeekStyle: const DaysOfWeekStyle(
-                      weekendStyle: TextStyle(
-                          fontSize: 13,
-                          color: kblack,
-                          fontWeight: FontWeight.normal),
-                      weekdayStyle: TextStyle(
-                          fontSize: 13,
-                          color: kblack,
-                          fontWeight: FontWeight.normal)),
-                  headerVisible: false,
-                  firstDay: DateTime.utc(2024, 1, 1),
-                  lastDay: DateTime.utc(2090, 12, 31),
-                  focusedDay: _focusedDay,
-                  selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-                  calendarFormat: _calendarFormat,
-                  eventLoader: _getEventsForDay,
-                  startingDayOfWeek: StartingDayOfWeek.monday,
-                  calendarStyle: const CalendarStyle(
-                      cellMargin: EdgeInsets.all(20),
-                      holidayTextStyle: TextStyle(color: kred),
-                      outsideDaysVisible: false,
-                      isTodayHighlighted: true),
-                  onDaySelected: _onDaySelected,
-                  onFormatChanged: (format) {
-                    if (_calendarFormat != format) {
-                      setState(() {
-                        _calendarFormat = format;
-                      });
-                    }
-                  },
-                  onPageChanged: (focusedDay) {
-                    _focusedDay = focusedDay;
-                  },
-                  calendarBuilders: CalendarBuilders(
-                    defaultBuilder: (context, day, focusedDay) {
-                      return _buildCalendarCell(day, _getEventsForDay(day));
-                    },
-                    selectedBuilder: (context, day, focusedDay) {
-                      return _buildCalendarCell(day, _getEventsForDay(day),
-                          isSelected: true);
-                    },
-                    todayBuilder: (context, day, focusedDay) {
-                      return _buildCalendarCell(day, _getEventsForDay(day),
-                          isToday: true);
-                    },
+      padding: const EdgeInsets.symmetric(vertical: 0),
+      child: Obx(
+        () => RefreshIndicator(
+          onRefresh: () async {
+            await holidayController.getHolidays();
+          },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              (holidayController.isFetchingHolidays.value &&
+                      leavesController.isFetchingLeaveRequests.value)
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Column(
+                        children: [
+                          Image.asset(calendarImg),
+                          Text(
+                            textAlign: TextAlign.center,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
+                            'Fetching holidays & leaves . Please wait a moment....',
+                            style: Theme.of(context).textTheme.displaySmall,
+                          ),
+                          const LoadingAnimation(),
+                        ],
+                      ),
+                    )
+                  : FadeInDown(
+                      animate: true,
+                      from: 20,
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 300.h,
+                        child: Obx(() {
+                          final date = DateTime.now();
+
+                          // Extract blackout dates from leaves
+                          List<DateTime> blackoutDates = [];
+
+                          for (var leave in leavesController.leavesrequests) {
+                            try {
+                              // Add fromDate and toDate if available
+                              if (leave.fromDate != null &&
+                                  leave.toDate != null) {
+                                DateTime fromDate =
+                                    DateTime.parse(leave.fromDate!);
+                                DateTime toDate = DateTime.parse(leave.toDate!);
+
+                                // Add all dates from fromDate to toDate
+                                for (DateTime d = fromDate;
+                                    d.isBefore(
+                                        toDate.add(const Duration(days: 1)));
+                                    d = d.add(const Duration(days: 1))) {
+                                  blackoutDates.add(d);
+                                }
+                              } else if (leave.fromDate != null) {
+                                blackoutDates
+                                    .add(DateTime.parse(leave.fromDate!));
+                              }
+
+                              // Add custom dates if available
+                              if (leave.customDates != null &&
+                                  leave.customDates!.isNotEmpty) {
+                                for (String dateStr in leave.customDates!) {
+                                  blackoutDates.add(DateTime.parse(dateStr));
+                                }
+                              }
+                            } catch (e) {
+                              debugPrint("Error parsing leave date: $e");
+                            }
+                          }
+
+                          // Extract special dates (holidays)
+                          List<DateTime> specialDates = [];
+                          for (var holiday in holidayController.holidays) {
+                            try {
+                              if (holiday.date != null &&
+                                  holiday.date!.isNotEmpty) {
+                                specialDates.add(DateTime.parse(holiday.date!));
+                              }
+                            } catch (e) {
+                              debugPrint("Error parsing holiday date: $e");
+                            }
+                          }
+
+                          return SfDateRangePicker(
+                            controller: _controller,
+                            toggleDaySelection: false,
+                            view: DateRangePickerView.month,
+                            onSelectionChanged:
+                                (DateRangePickerSelectionChangedArgs args) {
+                              _controller.selectedDate = null;
+                            },
+                            selectionTextStyle:
+                                Theme.of(context).textTheme.bodySmall,
+                            selectionShape:
+                                DateRangePickerSelectionShape.circle,
+                            maxDate: DateTime(date.year, 12, 31),
+                            minDate: DateTime(date.year, 1, 1),
+                            monthViewSettings: DateRangePickerMonthViewSettings(
+                              enableSwipeSelection: false,
+                              viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                                textStyle: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(fontSize: 14.sp),
+                              ),
+                              specialDates: blackoutDates,
+                              blackoutDates: specialDates,
+                            ),
+                            monthCellStyle: DateRangePickerMonthCellStyle(
+                              textStyle:
+                                  Theme.of(context).textTheme.displaySmall,
+                              specialDatesTextStyle: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: kneon),
+                              specialDatesDecoration: BoxDecoration(
+                                border: Border.all(
+                                    color: kneon.withOpacity(0.5), width: 1),
+                                shape: BoxShape.circle,
+                              ),
+                              blackoutDateTextStyle: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: kred),
+                              blackoutDatesDecoration: BoxDecoration(
+                                border: Border.all(
+                                    color: kred.withOpacity(0.5), width: 1),
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            showTodayButton: false,
+                            headerStyle: DateRangePickerHeaderStyle(
+                              textStyle: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 15.sp),
+                              backgroundColor:
+                                  Theme.of(context).scaffoldBackgroundColor,
+                            ),
+                            backgroundColor:
+                                Theme.of(context).scaffoldBackgroundColor,
+                            showActionButtons: false,
+                            navigationMode: DateRangePickerNavigationMode.snap,
+                            showNavigationArrow: false,
+                            enablePastDates: true,
+                            allowViewNavigation: true,
+                            initialDisplayDate: DateTime.now(),
+                          );
+                        }),
+                      ),
+                    ),
+              // Add legend to explain colors
+              if (!holidayController.isFetchingHolidays.value)
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      _buildLegendItem(context, kred, "Holidays"),
+                      SizedBox(width: 20.w),
+                      _buildLegendItem(context, kneon, "Leaves"),
+                    ],
                   ),
                 ),
-              ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildCalendarCell(DateTime day, List<Event> events,
-      {bool isSelected = false, bool isToday = false}) {
-    return Container(
-      margin: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: isSelected ? kneon : (isToday ? kneon : null),
-        shape: BoxShape.circle,
-      ),
-      child: Stack(
+  Widget _buildLegendItem(BuildContext context, Color color, String label) {
+    return Flash(
+      animate: true,
+      child: Row(
         children: [
-          Center(
-            child: Text(
-              '${day.day}',
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 13.sp),
+          Container(
+            width: 16.w,
+            height: 16.w,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: color.withOpacity(0.7),
+              ),
+              shape: BoxShape.circle,
             ),
-          ),
-          if (events.isNotEmpty)
-            Positioned(
-              bottom: 5,
-              right: 1,
-              child: GestureDetector(
-                onTap: () {
-                  GoRouter.of(context).pushNamed(
-                    Routes.attendenceEmployeeLeaveView,
-                  );
-                },
-                child: CircleAvatar(
-                  radius: 15,
-                  backgroundColor: Colors.transparent,
-                  backgroundImage: AssetImage(events.first.imageUrl),
-                ),
+            child: Padding(
+              padding: const EdgeInsets.all(2.0),
+              child: CircleAvatar(
+                backgroundColor: color.withOpacity(0.7),
               ),
             ),
+          ),
+          SizedBox(width: 4.w),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.displaySmall,
+          ),
         ],
       ),
     );
   }
-}
-
-class Event {
-  final String title;
-  final String imageUrl;
-
-  const Event(this.title, this.imageUrl);
 }
