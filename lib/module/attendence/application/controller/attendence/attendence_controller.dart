@@ -350,9 +350,9 @@ class AttendenceController extends GetxController {
           '';
       locationFetchingLoading.value = false;
     } catch (e) {
-      showCustomToast(
-          message: 'Failed to fetch loaction please try again',
-          backgroundColor: kred);
+      // showCustomToast(
+      //     message: 'Failed to fetch loaction please try again',
+      //     backgroundColor: kred);
       locationFetchingLoading.value = false;
     }
   }

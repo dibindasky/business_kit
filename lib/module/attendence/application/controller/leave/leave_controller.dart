@@ -251,8 +251,7 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) {
         isCancellingLeave.value = false;
-        showCustomToast(
-            message: failure.message ?? errorMessage, backgroundColor: kred);
+        showCustomToast(message: errorMessage, backgroundColor: kred);
       },
       (success) {
         isCancellingLeave.value = false;

@@ -1,9 +1,13 @@
 import 'dart:developer';
 import 'package:bizkit/core/model/failure/failure.dart';
+import 'package:bizkit/packages/contacts/contacts_fetch.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+
+import '../../core/routes/route_generator.dart';
 
 class LocationService {
   Future<Either<Failure, String>> getLoation() async {
@@ -33,32 +37,82 @@ class LocationService {
     }
   }
 
-  Future<List<double>?> getLatLong() async {
-    try {
-      bool servicePermission = false;
-      servicePermission == await Geolocator.isLocationServiceEnabled();
-      LocationPermission locationPermission;
-      if (!servicePermission) {
-        print('no location permision');
-      }
-      print('location => 1');
-      locationPermission = await Geolocator.checkPermission();
-      print('location => 2');
-      if (locationPermission == LocationPermission.denied) {
-        locationPermission = await Geolocator.requestPermission();
-        print('location => 3');
-      }
-      Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
-      print('location => 4');
-      double latitude = position.latitude;
-      double longitude = position.longitude;
-      return [latitude, longitude];
-    } catch (e) {
-      print('error location =>$e');
+  // Future<List<double>?> getLatLong() async {
+  //   try {
+  //     bool servicePermission = false;
+  //     servicePermission == await Geolocator.isLocationServiceEnabled();
+  //     LocationPermission locationPermission;
+  //     if (!servicePermission) {
+  //       print('no location permision');
+  //     }
+  //     print('location => 1');
+  //     locationPermission = await Geolocator.checkPermission();
+  //     print('location => 2');
+  //     if (locationPermission == LocationPermission.denied) {
+  //       locationPermission = await Geolocator.requestPermission();
+  //       print('location => 3');
+  //     }
+  //     Position position = await Geolocator.getCurrentPosition(
+  //       desiredAccuracy: LocationAccuracy.high,
+  //     );
+  //     print('location => 4');
+  //     double latitude = position.latitude;
+  //     double longitude = position.longitude;
+  //     return [latitude, longitude];
+  //   } catch (e) {
+  //     print('error location =>$e');
+  //     return null;
+  //   }
+  // }
+
+  Future<Position?> _requestLocationPermission() async {
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      log('Location services are disabled.');
       return null;
     }
+
+    LocationPermission permission = await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        log('Location permission denied.');
+        return null;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      log('Location permission permanently denied.');
+      bool userOpenedSettings = await showPermissionDialog("Location");
+      if (userOpenedSettings) {
+        permission = await Geolocator.checkPermission();
+        if (permission == LocationPermission.deniedForever) {
+          return null;
+        }
+      }
+    }
+
+    return await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high);
+  }
+
+  /// Show permission dialog when access is permanently denied
+  Future<bool> showPermissionDialog(String permission) async {
+    return await showDialog<bool>(
+          context: navigatorKey.currentContext!,
+          builder: (context) => PermissionRequiredDialog(
+            permission: permission,
+          ),
+        ) ??
+        false;
+  }
+
+  /// Get latitude and longitude
+  Future<List<double>?> getLatLong() async {
+    Position? position = await _requestLocationPermission();
+    if (position == null) return null;
+    return [position.latitude, position.longitude];
   }
 
   Future<String?> getAddressFromLatLng(
