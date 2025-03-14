@@ -39,7 +39,10 @@ class ReportRespond {
   }
 
   ReportRespond copyWith(
-      {String? caseId, String? reportOrSolution, String? status, bool? reOpen}) {
+      {String? caseId,
+      String? reportOrSolution,
+      String? status,
+      bool? reOpen}) {
     return ReportRespond(
       caseId: caseId ?? this.caseId,
       reportOrSolution: reportOrSolution ?? this.reportOrSolution,

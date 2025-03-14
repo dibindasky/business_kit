@@ -22,11 +22,9 @@ class CategoryButtons extends StatelessWidget {
             (index) => _buildCategoryButton(
                 rulesController.rule.value.rules?[index].category ?? '',
                 neonNewLinearGradient,
-                context, () {
-              
-            }),
-          )
-          ),
+                context,
+                () {}),
+          )),
     );
   }
 

@@ -390,101 +390,112 @@ class SubTaskTileDetailPage extends StatelessWidget {
                     else
                       isOwned == true
                           ? Obx(
-                              () => taskController.subTaskCompleteListLoading.contains(subTaskId)?const Padding(
-                                padding: EdgeInsets.only(right : 10 ),
-                                child: SizedBox(height: 30,width: 30 , child: LoadingAnimation()),
-                              ):PopupMenuButton(
-                                position: PopupMenuPosition.under,
-                                enabled: internetConnectinController
-                                    .isConnectedToInternet.value,
-                                color: kwhite,
-                                icon: const Icon(
-                                  Icons.more_vert_outlined,
-                                ),
-                                itemBuilder: (context) {
-                                  List<PopupMenuItem<String>> items = [
-                                    PopupMenuItem<String>(
-                                      value: 'Edit subtask',
-                                      onTap: () {
-                                        showDialog(
-                                          context: context,
-                                          builder: (context) =>
-                                              SubTaskCreationCustomDialog(
-                                            taskId: taskId,
-                                            subtaskId: subTaskId,
-                                            subtaskTitile: subTaskTitle,
-                                            subtaskDescription: subTaskDes,
-                                            afterTaskCreation: true,
-                                            isEdit: true,
-                                          ),
-                                        );
-                                      },
-                                      child: const Text(
-                                        'Edit subtask',
-                                        style: TextStyle(color: kblack),
+                              () => taskController.subTaskCompleteListLoading
+                                      .contains(subTaskId)
+                                  ? const Padding(
+                                      padding: EdgeInsets.only(right: 10),
+                                      child: SizedBox(
+                                          height: 30,
+                                          width: 30,
+                                          child: LoadingAnimation()),
+                                    )
+                                  : PopupMenuButton(
+                                      position: PopupMenuPosition.under,
+                                      enabled: internetConnectinController
+                                          .isConnectedToInternet.value,
+                                      color: kwhite,
+                                      icon: const Icon(
+                                        Icons.more_vert_outlined,
                                       ),
-                                    ),
-                                    PopupMenuItem<String>(
-                                      value: 'Delete subtask',
-                                      onTap: () {
-                                        showConfirmationDialog(
-                                          context,
-                                          heading:
-                                              'Are you sure you want to delete',
-                                          title: 'Delete Subtask',
-                                          actionButton: 'Delete',
-                                          onPressed: () {
-                                            taskController.deleteSubTask(
+                                      itemBuilder: (context) {
+                                        List<PopupMenuItem<String>> items = [
+                                          PopupMenuItem<String>(
+                                            value: 'Edit subtask',
+                                            onTap: () {
+                                              showDialog(
                                                 context: context,
-                                                deletesubtask:
-                                                    DeleteSubTaskModel(
-                                                        subTaskId:
-                                                            subTaskId ?? '',
-                                                        taskId: taskId ?? ''),
-                                                taskId: taskId ?? '');
-                                          },
-                                        );
-                                      },
-                                      child: const Text(
-                                        'Delete subtask',
-                                        style: TextStyle(color: kblack),
-                                      ),
-                                    ),
-                                    PopupMenuItem<String>(
-                                      value: 'Complete subtask',
-                                      onTap: () {
-                                        showConfirmationDialog(
-                                          context,
-                                          heading:
-                                              'Are you sure you want to complete this subtask ?',
-                                          title: 'Complete Subtask',
-                                          actionButton: 'Complete',
-                                          onPressed: () {
-                                            taskController.completedSubTask(
-                                              completedSubTask:
-                                                  CompletedSubTask(
-                                                isCompleted: true,
-                                                subTaskId: subTaskId ?? '',
-                                                taskId: taskId ?? '',
-                                                totalTimeTaken:
-                                                    formatDateTimeWithTimeZone(
-                                                        DateTime.now()),
-                                              ),
-                                              context: context,
-                                            );
-                                          },
-                                        );
-                                      },
-                                      child: const Text(
-                                        'Complete subtask',
-                                        style: TextStyle(color: kblack),
-                                      ),
-                                    ),
-                                  ];
+                                                builder: (context) =>
+                                                    SubTaskCreationCustomDialog(
+                                                  taskId: taskId,
+                                                  subtaskId: subTaskId,
+                                                  subtaskTitile: subTaskTitle,
+                                                  subtaskDescription:
+                                                      subTaskDes,
+                                                  afterTaskCreation: true,
+                                                  isEdit: true,
+                                                ),
+                                              );
+                                            },
+                                            child: const Text(
+                                              'Edit subtask',
+                                              style: TextStyle(color: kblack),
+                                            ),
+                                          ),
+                                          PopupMenuItem<String>(
+                                            value: 'Delete subtask',
+                                            onTap: () {
+                                              showConfirmationDialog(
+                                                context,
+                                                heading:
+                                                    'Are you sure you want to delete',
+                                                title: 'Delete Subtask',
+                                                actionButton: 'Delete',
+                                                onPressed: () {
+                                                  taskController.deleteSubTask(
+                                                      context: context,
+                                                      deletesubtask:
+                                                          DeleteSubTaskModel(
+                                                              subTaskId:
+                                                                  subTaskId ??
+                                                                      '',
+                                                              taskId:
+                                                                  taskId ?? ''),
+                                                      taskId: taskId ?? '');
+                                                },
+                                              );
+                                            },
+                                            child: const Text(
+                                              'Delete subtask',
+                                              style: TextStyle(color: kblack),
+                                            ),
+                                          ),
+                                          PopupMenuItem<String>(
+                                            value: 'Complete subtask',
+                                            onTap: () {
+                                              showConfirmationDialog(
+                                                context,
+                                                heading:
+                                                    'Are you sure you want to complete this subtask ?',
+                                                title: 'Complete Subtask',
+                                                actionButton: 'Complete',
+                                                onPressed: () {
+                                                  taskController
+                                                      .completedSubTask(
+                                                    completedSubTask:
+                                                        CompletedSubTask(
+                                                      isCompleted: true,
+                                                      subTaskId:
+                                                          subTaskId ?? '',
+                                                      taskId: taskId ?? '',
+                                                      totalTimeTaken:
+                                                          formatDateTimeWithTimeZone(
+                                                              DateTime.now()),
+                                                    ),
+                                                    context: context,
+                                                  );
+                                                },
+                                              );
+                                            },
+                                            child: const Text(
+                                              'Complete subtask',
+                                              style: TextStyle(color: kblack),
+                                            ),
+                                          ),
+                                        ];
 
-                                  return items;
-                                },
-                              ),
+                                        return items;
+                                      },
+                                    ),
                             )
                           : taskController.singleTask.value.isCompleted != true
                               ? Checkbox(

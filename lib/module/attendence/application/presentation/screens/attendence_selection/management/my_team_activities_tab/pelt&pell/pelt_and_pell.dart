@@ -30,11 +30,13 @@ class _AttendenceMsPeltAndPellScreenState
               const AttendenceMsPeltAndPellAppbar(title: 'PELT&PELL'),
               GestureDetector(
                 onTap: () {
-                  GoRouter.of(context).pushNamed(Routes.attendancePellAndPeltMsEmployeeList); 
+                  GoRouter.of(context)
+                      .pushNamed(Routes.attendancePellAndPeltMsEmployeeList);
                 },
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         'Employees',

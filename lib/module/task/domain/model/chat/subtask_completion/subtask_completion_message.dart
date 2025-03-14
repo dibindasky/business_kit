@@ -37,7 +37,8 @@ class SubtaskCompletionInfo {
 
   factory SubtaskCompletionInfo.fromJson(Map<String, dynamic> json,
       {String? uid}) {
-    Map<String,dynamic> subTask = json['subtask_completion_info'] as Map<String, dynamic>;
+    Map<String, dynamic> subTask =
+        json['subtask_completion_info'] as Map<String, dynamic>;
     String? userId = subTask['user_id'] as String?;
     return SubtaskCompletionInfo(
       localId: json['local_id'] as String?,

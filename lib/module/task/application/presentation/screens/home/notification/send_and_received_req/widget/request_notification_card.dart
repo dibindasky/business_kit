@@ -109,7 +109,7 @@ class NotificationRequestCard extends StatelessWidget {
                               ),
                         ),
                       ],
-                    ), 
+                    ),
                   ],
                 ),
               ),

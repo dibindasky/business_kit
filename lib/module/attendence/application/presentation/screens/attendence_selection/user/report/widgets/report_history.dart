@@ -29,99 +29,105 @@ class _AttendenceReportHistoryScreenState
           children: [
             adjustHieght(10),
             const AttendenceReportHistoryAppBar(title: 'Report History'),
-            adjustHieght(5),          
+            adjustHieght(5),
             Expanded(
-              child: Stack( 
+              child: Stack(
                 children: [
-                  Column(mainAxisAlignment: MainAxisAlignment.end,
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Expanded(
-                        child:
-                            Obx(() => reportController.fetchConversationLoading.value
-                                ? Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: ChatShimmerLoader(
-                                      itemCount: 5,
-                                      baseColor: klightred,
-                                      highlightColor: kneon.withOpacity(0.1),
-                                    ),
-                                )
-                                : ListView.builder(
-                                  reverse: true ,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 14, vertical: 5),
-                                    itemCount: (reportController.reportDetail.value
+                        child: Obx(() => reportController
+                                .fetchConversationLoading.value
+                            ? Align(
+                                alignment: Alignment.bottomCenter,
+                                child: ChatShimmerLoader(
+                                  itemCount: 5,
+                                  baseColor: klightred,
+                                  highlightColor: kneon.withOpacity(0.1),
+                                ),
+                              )
+                            : ListView.builder(
+                                reverse: true,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 14, vertical: 5),
+                                itemCount: (reportController.reportDetail.value
                                             .conversations?.length ??
-                                        0)+1 ,
-                                    itemBuilder: (context, index) {
-                                      if(index==reportController.reportDetail.value
-                                            .conversations?.length){
-                                        return const SizedBox(height: 80);
-                                      } 
-                                      final message = reportController
-                                          .reportDetail.value.conversations?.reversed.toList()[index];
-                                      final isUser = message?.reportedFrom != null;
-                                        
-                                      return  Align(
-                                        alignment: isUser
-                                            ? Alignment.centerRight
-                                            : Alignment.centerLeft,
-                                        child: Column(
-                                          crossAxisAlignment: isUser
-                                              ? CrossAxisAlignment.end
-                                              : CrossAxisAlignment.start,
-                                          children: [
-                                            Container(
-                                              width: 240.w,
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 15, horizontal: 16),
-                                              margin: const EdgeInsets.symmetric(
-                                                  vertical: 5),
-                                              decoration: BoxDecoration(
-                                                color: isUser
-                                                    ? klightred
-                                                    : kneon.withOpacity(0.1),
-                                                borderRadius: BorderRadius.only(
-                                                  topLeft: const Radius.circular(24),
-                                                  topRight: const Radius.circular(24),
-                                                  bottomRight: isUser
-                                                      ? const Radius.circular(4)
-                                                      : const Radius.circular(24),
-                                                  bottomLeft: isUser
-                                                      ? const Radius.circular(24)
-                                                      : const Radius.circular(4),
+                                        0) +
+                                    1,
+                                itemBuilder: (context, index) {
+                                  if (index ==
+                                      reportController.reportDetail.value
+                                          .conversations?.length) {
+                                    return const SizedBox(height: 80);
+                                  }
+                                  final message = reportController.reportDetail
+                                      .value.conversations?.reversed
+                                      .toList()[index];
+                                  final isUser = message?.reportedFrom != null;
+
+                                  return Align(
+                                    alignment: isUser
+                                        ? Alignment.centerRight
+                                        : Alignment.centerLeft,
+                                    child: Column(
+                                      crossAxisAlignment: isUser
+                                          ? CrossAxisAlignment.end
+                                          : CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          width: 240.w,
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 15, horizontal: 16),
+                                          margin: const EdgeInsets.symmetric(
+                                              vertical: 5),
+                                          decoration: BoxDecoration(
+                                            color: isUser
+                                                ? klightred
+                                                : kneon.withOpacity(0.1),
+                                            borderRadius: BorderRadius.only(
+                                              topLeft:
+                                                  const Radius.circular(24),
+                                              topRight:
+                                                  const Radius.circular(24),
+                                              bottomRight: isUser
+                                                  ? const Radius.circular(4)
+                                                  : const Radius.circular(24),
+                                              bottomLeft: isUser
+                                                  ? const Radius.circular(24)
+                                                  : const Radius.circular(4),
+                                            ),
+                                          ),
+                                          child: Text(
+                                            message?.reportOrSolution ?? '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                  color: isUser ? kred : null,
                                                 ),
-                                              ),
-                                              child: Text(
-                                                message?.reportOrSolution ?? '',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall
-                                                    ?.copyWith(
-                                                      color: isUser ? kred : null,
-                                                    ),
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsets.only(
-                                                  left: isUser ? 0 : 8,
-                                                  right: isUser ? 8 : 0),
-                                              child: Text(
-                                                message?.time ?? '',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall
-                                                    ?.copyWith(
-                                                      fontSize: 11,
-                                                    ),
-                                              ),
-                                            ),
-                                            adjustHieght(10)
-                                          ],
+                                          ),
                                         ),
-                                      );
-                                    },
-                                  )),
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                              left: isUser ? 0 : 8,
+                                              right: isUser ? 8 : 0),
+                                          child: Text(
+                                            message?.time ?? '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                  fontSize: 11,
+                                                ),
+                                          ),
+                                        ),
+                                        adjustHieght(10)
+                                      ],
+                                    ),
+                                  );
+                                },
+                              )),
                       ),
                       Obx(() => reportController.reportDetail.value.status ==
                               'pending'
@@ -147,28 +153,33 @@ class _AttendenceReportHistoryScreenState
                                       child: SizedBox(
                                         height: 45,
                                         child: TextFormField(
-                                          controller: reportController.reportData,
+                                          controller:
+                                              reportController.reportData,
                                           decoration: InputDecoration(
                                             contentPadding:
                                                 const EdgeInsets.symmetric(
                                               horizontal: 16,
-                                              vertical: 8, // Reduced from default
+                                              vertical:
+                                                  8, // Reduced from default
                                             ),
                                             hintText: "Type your message...",
                                             border: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(24),
-                                              borderSide:
-                                                  const BorderSide(color: kneon),
+                                              borderRadius:
+                                                  BorderRadius.circular(24),
+                                              borderSide: const BorderSide(
+                                                  color: kneon),
                                             ),
                                             enabledBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(24),
-                                              borderSide:
-                                                  const BorderSide(color: kneon),
+                                              borderRadius:
+                                                  BorderRadius.circular(24),
+                                              borderSide: const BorderSide(
+                                                  color: kneon),
                                             ),
                                             focusedBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(24),
-                                              borderSide:
-                                                  const BorderSide(color: kneon),
+                                              borderRadius:
+                                                  BorderRadius.circular(24),
+                                              borderSide: const BorderSide(
+                                                  color: kneon),
                                             ),
                                             filled: true,
                                             fillColor: Colors.white,
@@ -179,21 +190,23 @@ class _AttendenceReportHistoryScreenState
                                     adjustWidth(10),
                                     reportController.reportRespondLoading.value
                                         ? const SizedBox(
-                                          width: 25,
-                                          height: 25,
-                                          child:  CircularProgressIndicator(
+                                            width: 25,
+                                            height: 25,
+                                            child: CircularProgressIndicator(
                                               color: kneon,
                                               strokeWidth: 3,
                                             ),
-                                        )
+                                          )
                                         : Material(
                                             color: Colors.transparent,
                                             child: InkWell(
-                                              borderRadius: BorderRadius.circular(50),
-                                              onTap: () =>
-                                                  reportController.reportRespond(),
+                                              borderRadius:
+                                                  BorderRadius.circular(50),
+                                              onTap: () => reportController
+                                                  .reportRespond(),
                                               child: Container(
-                                                padding: const EdgeInsets.all(10),
+                                                padding:
+                                                    const EdgeInsets.all(10),
                                                 decoration: const BoxDecoration(
                                                   shape: BoxShape.circle,
                                                   color: kneon,
@@ -213,7 +226,8 @@ class _AttendenceReportHistoryScreenState
                           : Padding(
                               padding: const EdgeInsets.all(20),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Container(
                                     width: 120.w,
@@ -261,83 +275,86 @@ class _AttendenceReportHistoryScreenState
                   Align(
                     alignment: Alignment.topCenter,
                     child: Obx(() {
-              final documents =
-                  reportController.reportDetail.value.document ?? [];
-              return documents.isNotEmpty
-                  ? SizedBox(
-                      height: 70.h,
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 8),
-                        itemCount: documents.length,
-                        itemBuilder: (context, index) {
-                          final document = documents[index];
-                          return GestureDetector(
-                              onTap: () {
-                                openDocument(document, context);
-                              },
-                              child: Container(
-                                width: 70.w,
-                                // height: 70.h,
-                                margin: const EdgeInsets.only(right: 10),
-                                decoration: BoxDecoration(
-                                  color: kneon.withOpacity(0.05),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                      color: kneon.withOpacity(0.3),
-                                      width: 1.5),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: kneon.withOpacity(0.1),
-                                      blurRadius: 10,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                  ],
-                                ),
-                                child: Stack(
-                                  children: [
-                                    // Background pattern (optional)
-                                    Positioned(
-                                      right: -10,
-                                      bottom: -10,
-                                      child: Icon(
-                                        Icons.file_copy_outlined,
-                                        size: 50.sp,
-                                        color: kneon.withOpacity(0.1),
-                                      ),
-                                    ),
-                                    // Main content
-                                    Center(
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Icon(
-                                            Icons.insert_drive_file,
-                                            color: kneon,
-                                            size: 32.sp,
-                                          ),
-                                          SizedBox(height: 4.h),
-                                          Text(
-                                            'DOC', // Or any other text you want to show
-                                            style: TextStyle(
-                                              color: kneon,
-                                              fontSize: 10.sp,
-                                              fontWeight: FontWeight.w500,
+                      final documents =
+                          reportController.reportDetail.value.document ?? [];
+                      return documents.isNotEmpty
+                          ? SizedBox(
+                              height: 70.h,
+                              child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 14, vertical: 8),
+                                itemCount: documents.length,
+                                itemBuilder: (context, index) {
+                                  final document = documents[index];
+                                  return GestureDetector(
+                                      onTap: () {
+                                        openDocument(document, context);
+                                      },
+                                      child: Container(
+                                        width: 70.w,
+                                        // height: 70.h,
+                                        margin:
+                                            const EdgeInsets.only(right: 10),
+                                        decoration: BoxDecoration(
+                                          color: kneon.withOpacity(0.05),
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                          border: Border.all(
+                                              color: kneon.withOpacity(0.3),
+                                              width: 1.5),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: kneon.withOpacity(0.1),
+                                              blurRadius: 10,
+                                              offset: const Offset(0, 4),
                                             ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ));
-                        },
-                      ),
-                    )
-                  : const SizedBox();
-            }),
+                                          ],
+                                        ),
+                                        child: Stack(
+                                          children: [
+                                            // Background pattern (optional)
+                                            Positioned(
+                                              right: -10,
+                                              bottom: -10,
+                                              child: Icon(
+                                                Icons.file_copy_outlined,
+                                                size: 50.sp,
+                                                color: kneon.withOpacity(0.1),
+                                              ),
+                                            ),
+                                            // Main content
+                                            Center(
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  Icon(
+                                                    Icons.insert_drive_file,
+                                                    color: kneon,
+                                                    size: 32.sp,
+                                                  ),
+                                                  SizedBox(height: 4.h),
+                                                  Text(
+                                                    'DOC', // Or any other text you want to show
+                                                    style: TextStyle(
+                                                      color: kneon,
+                                                      fontSize: 10.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ));
+                                },
+                              ),
+                            )
+                          : const SizedBox();
+                    }),
                   )
                 ],
               ),

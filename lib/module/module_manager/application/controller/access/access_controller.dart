@@ -132,10 +132,8 @@ class AccessController extends GetxController {
   bool hasAccessToLeaveManagement() {
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' && (a.access == Access.leaveManagement)));
-    log('hasAccessToLeaveManagement => $index => ${accessList[index].permissions?.length} =>${accessList[index].access} => ${accessList[index].comesUnder}');
     accessToLeaveManagement.value =
         (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
-    print('hasAccessToLeaveManagement =>${accessToLeaveManagement.value}');
     return accessToLeaveManagement.value;
   }
 
@@ -144,12 +142,8 @@ class AccessController extends GetxController {
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' &&
         (a.access == Access.pellAndPeltManagement)));
-    print(
-        'hasAccessToPellAndPeltManagement =>$index => ${accessList[index].permissions?.length} =>${accessList[index].access} => ${accessList[index].comesUnder}');
     accessToPellAndPeltManagement.value =
         (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
-    print(
-        'hasAccessToPellAndPeltManagement => ${accessToPellAndPeltManagement.value}');
     return accessToPellAndPeltManagement.value;
   }
 
@@ -158,11 +152,8 @@ class AccessController extends GetxController {
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' &&
         (a.access == Access.holidayManagement)));
-    print(
-        'hasAccessToHolidayManagement => $index => ${accessList[index].permissions?.length} =>${accessList[index].access} => ${accessList[index].comesUnder}');
     accessToHolidayManagement.value =
         (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
-    print('hasAccessToHolidayManagement => ${accessToHolidayManagement.value}');
 
     return accessToHolidayManagement.value;
   }
@@ -171,11 +162,8 @@ class AccessController extends GetxController {
   bool hasAccessToReportManagement() {
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' && (a.access == Access.reportManagement)));
-    print(
-        'hasAccessToReportManagement => $index => ${accessList[index].permissions?.length} =>${accessList[index].access} => ${accessList[index].comesUnder}');
     accessToReportManagement.value =
         (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
-    print('hasAccessToReportManagement =>${accessToReportManagement.value}');
     return accessToReportManagement.value;
   }
 }

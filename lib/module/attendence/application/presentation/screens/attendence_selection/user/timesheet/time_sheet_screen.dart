@@ -53,8 +53,7 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
               Obx(() {
                 final date = DateTimeFormater.dateTimeFormat(
                     attendanceController.selectedDate.value);
-                final selectedModel =
-                    attendanceController.attendenceList[date];
+                final selectedModel = attendanceController.attendenceList[date];
                 final leaveList = attendanceController.leaveList[date];
                 return Expanded(
                   child: SingleChildScrollView(
@@ -68,11 +67,11 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
                           itemBuilder: (context, index) {
                             final data = leaveList![index];
                             return FadeInRight(
-                            animate: true,
-                            child: LateLoginCard(
-                              request: data,
-                            ),
-                          );
+                              animate: true,
+                              child: LateLoginCard(
+                                request: data,
+                              ),
+                            );
                           },
                         ),
                         // adjustHieght(1.h),

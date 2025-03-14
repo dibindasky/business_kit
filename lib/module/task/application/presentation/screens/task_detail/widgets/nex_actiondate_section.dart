@@ -308,4 +308,3 @@ class NextActionDateSection extends StatelessWidget {
     );
   }
 }
-

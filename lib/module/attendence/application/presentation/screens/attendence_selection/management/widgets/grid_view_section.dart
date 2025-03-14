@@ -3,6 +3,7 @@ import 'package:bizkit/module/attendence/application/controller/holiday/holiday_
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:flutter/material.dart';
@@ -72,6 +73,7 @@ class GridViewSection extends StatelessWidget {
               List<void Function()> myTeamActivitiesOnTaps = [
                 // team timesheet
                 () {
+                  Get.find<TeamController>().getTeam();
                   GoRouter.of(context)
                       .pushNamed(Routes.attendenceMsTeamTimeSheet);
                 },

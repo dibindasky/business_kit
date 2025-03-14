@@ -19,7 +19,7 @@ class HomeAppBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final authController = Get.find<AuthenticationController>();
     final notificationController = Get.find<BizcardNotificationController>();
-    final accessController=Get.find<AccessController>();
+    final accessController = Get.find<AccessController>();
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: 25,
@@ -32,15 +32,20 @@ class HomeAppBarWidget extends StatelessWidget {
               child: Obx(() => Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(accessController.isUser()?'User Account'
-                        :'Enterprise account',
+                      Text(
+                        accessController.isUser()
+                            ? 'User Account'
+                            : 'Enterprise account',
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
                             ?.copyWith(fontSize: 16),
                         overflow: TextOverflow.ellipsis,
                       ),
-                      Text(authController.companyName.value,style: Theme.of(context).textTheme.displaySmall,)
+                      Text(
+                        authController.companyName.value,
+                        style: Theme.of(context).textTheme.displaySmall,
+                      )
                     ],
                   )),
             ),

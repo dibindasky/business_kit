@@ -148,7 +148,8 @@ class _AttendencePPRequestToChangeScreenState
                                 }
                                 return null;
                               },
-                              autovalidateMode: AutovalidateMode.onUserInteraction,
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
                               controller:
                                   peltAndPellController.reasonController,
                               expands: true,
@@ -165,8 +166,10 @@ class _AttendencePPRequestToChangeScreenState
                                   focusedBorder: InputBorder.none,
                                   enabledBorder: InputBorder.none,
                                   hintText: 'Write here',
-                                  hintStyle:
-                                      Theme.of(context).textTheme.displaySmall?.copyWith(color: kGreyNormal)),
+                                  hintStyle: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(color: kGreyNormal)),
                             ),
                           ),
                         ),
@@ -259,7 +262,9 @@ class _AttendencePPRequestToChangeScreenState
                                                         .text,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .displaySmall?.copyWith(color: kGreyNormal),
+                                                    .displaySmall
+                                                    ?.copyWith(
+                                                        color: kGreyNormal),
                                               ),
                                             ),
                                           ],
@@ -330,7 +335,9 @@ class _AttendencePPRequestToChangeScreenState
                                                         .toDateController.text,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .displaySmall?.copyWith(color: kGreyNormal),
+                                                    .displaySmall
+                                                    ?.copyWith(
+                                                        color: kGreyNormal),
                                               ),
                                             ),
                                           ],
@@ -414,7 +421,9 @@ class _AttendencePPRequestToChangeScreenState
                                                         : 'Login Time',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .displaySmall?.copyWith(color: kGreyNormal),
+                                                        .displaySmall
+                                                        ?.copyWith(
+                                                            color: kGreyNormal),
                                                   )),
                                             ],
                                           ),
@@ -468,7 +477,9 @@ class _AttendencePPRequestToChangeScreenState
                                                         : 'Logout Time',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .displaySmall?.copyWith(color: kGreyNormal),
+                                                        .displaySmall
+                                                        ?.copyWith(
+                                                            color: kGreyNormal),
                                                   )),
                                             ],
                                           ),

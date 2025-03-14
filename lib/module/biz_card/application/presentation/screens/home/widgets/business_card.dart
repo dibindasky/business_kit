@@ -165,7 +165,6 @@ class BusinessCard extends StatelessWidget {
                                 await showModalBottomSheet(
                                   context: Scaffold.of(context).context,
                                   showDragHandle: true,
-                                  
                                   backgroundColor:
                                       Theme.of(context).scaffoldBackgroundColor,
                                   builder: (context) =>

@@ -54,7 +54,7 @@ class TaskDetailDescriptionSection extends StatelessWidget {
                       ),
                     ),
             ),
-             adjustHieght(10),
+            adjustHieght(10),
           ],
         ),
       ),

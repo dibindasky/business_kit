@@ -91,9 +91,6 @@ class LocationService {
   }
 }
 
-
-
-
 // import 'dart:developer';
 // import 'package:bizkit/core/model/failure/failure.dart';
 // import 'package:bizkit/core/routes/route_generator.dart';

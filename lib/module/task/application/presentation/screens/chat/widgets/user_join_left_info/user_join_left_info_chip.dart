@@ -99,4 +99,3 @@ class UserJoinedOrLeft extends StatelessWidget {
     );
   }
 }
-

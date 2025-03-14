@@ -45,9 +45,10 @@ class ScreenModuleSelector extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(8.h),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-             const AccountSwitchWidget(),
+              const AccountSwitchWidget(),
               kHeight5,
               ListView.separated(
                 shrinkWrap: true,

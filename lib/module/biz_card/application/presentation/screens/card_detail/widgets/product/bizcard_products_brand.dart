@@ -19,10 +19,11 @@ class BizCardProductsOrBrands extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardController = Get.find<CardController>();
     final accessController = Get.find<AccessController>();
-    
+
     return Padding(
       padding: const EdgeInsets.only(left: 30, right: 20),
-      child: Column(mainAxisSize: MainAxisSize.min,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           kHeight20,
@@ -40,11 +41,8 @@ class BizCardProductsOrBrands extends StatelessWidget {
     );
   }
 
-  Widget _buildProductList(
-    CardController cardController, 
-    AccessController accessController, 
-    BuildContext context
-  ) {
+  Widget _buildProductList(CardController cardController,
+      AccessController accessController, BuildContext context) {
     return SizedBox(
       height: 90.h,
       child: Obx(() {
@@ -57,27 +55,30 @@ class BizCardProductsOrBrands extends StatelessWidget {
             width: 80.h,
           );
         }
-      
-        final products = cardController.bizcardDetail.value.businessDetails?.product ?? [];
-      
+
+        final products =
+            cardController.bizcardDetail.value.businessDetails?.product ?? [];
+
         if (products.isEmpty) {
           return _buildEmptyProductView(context, accessController);
         }
-      
+
         return SizedBox(
           height: 90.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            itemCount: products.length + (myCard && accessController.isUser() ? 1 : 0),
+            itemCount:
+                products.length + (myCard && accessController.isUser() ? 1 : 0),
             separatorBuilder: (context, index) => kWidth10,
             itemBuilder: (context, index) {
               if (myCard && accessController.isUser() && index == 0) {
                 return _buildAddProductButton(context);
               }
-      
-              final productIndex = myCard && accessController.isUser() ? index - 1 : index;
+
+              final productIndex =
+                  myCard && accessController.isUser() ? index - 1 : index;
               final product = products[productIndex];
-      
+
               return _buildProductItem(context, product);
             },
           ),
@@ -86,7 +87,8 @@ class BizCardProductsOrBrands extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyProductView(BuildContext context, AccessController accessController) {
+  Widget _buildEmptyProductView(
+      BuildContext context, AccessController accessController) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
@@ -103,7 +105,8 @@ class BizCardProductsOrBrands extends StatelessWidget {
 
   Widget _buildAddProductButton(BuildContext context) {
     return GestureDetector(
-      onTap: () => GoRouter.of(context).pushNamed(Routes.cardUpdating, extra: 3),
+      onTap: () =>
+          GoRouter.of(context).pushNamed(Routes.cardUpdating, extra: 3),
       child: AspectRatio(
         aspectRatio: 0.9,
         child: Container(
