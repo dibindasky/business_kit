@@ -14,7 +14,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
     this.errorMessage = 'Pull down to refresh and try again',
     this.image,
     this.showTryAgain = true,
-    this.refreshOrTryAgain = false,
+    this.refreshOrTryAgain = true,
     this.physics = const AlwaysScrollableScrollPhysics(),
   });
 
