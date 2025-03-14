@@ -33,7 +33,6 @@ class EmployesListView extends StatelessWidget {
               );
             } else if (controller.errorTeamListFetching.value ||
                 controller.teamMembers.isEmpty) {
-              // return const Text('Failed to fetch Team details, please try again');
               return SizedBox(
                 height: 390.h,
                 child: ErrorRefreshIndicator(

@@ -89,9 +89,26 @@ class Attendance {
       isPresent: json['is_present'] as bool?,
       branchId: json['branch_id'] as String?,
       lateLoginRequestId: json['late_login_request_id'] as String?,
+      earlyLogoutRequestId: json['early_logout_request_id'] as String?,
       breaks: (json['breaks'] as List<dynamic>?)
           ?.map((e) => Break.fromJson(e as Map<String, dynamic>))
           .toList(),
+      lateLoginAcceptedBy: json['late_login_accepted_by'] != null
+          ? MarkedBy.fromJson(
+              json['late_login_accepted_by'] as Map<String, dynamic>)
+          : null,
+      lateLoginRejectedBy: json['late_login_rejected_by'] != null
+          ? MarkedBy.fromJson(
+              json['late_login_rejected_by'] as Map<String, dynamic>)
+          : null,
+      earlyLogoutAcceptedBy: json['early_logout_accepted_by'] != null
+          ? MarkedBy.fromJson(
+              json['early_logout_accepted_by'] as Map<String, dynamic>)
+          : null,
+      earlyLogoutRejectedBy: json['early_logout_rejected_by'] != null
+          ? MarkedBy.fromJson(
+              json['early_logout_rejected_by'] as Map<String, dynamic>)
+          : null,
     );
   }
 

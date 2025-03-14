@@ -32,6 +32,7 @@ class AttendenceActivityContainerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FadeInDown(
+      from: 20,
       child: Card(
         elevation: 0,
         child: Container(
