@@ -19,7 +19,6 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/report_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/create_new_report.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_history.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/team_timesheet/teamtime_sheet_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/time_sheet_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/home_screen.dart';
 import 'package:bizkit/module/task/application/presentation/screens/calender_view/calender_view.dart';
@@ -115,9 +114,6 @@ class RouteGenerator {
       case Routes.attendenceRules:
         return MaterialPageRoute(
             builder: (ctx) => const AttendenceRulesScreen());
-      case Routes.attendenceTeamTimeSheet:
-        return MaterialPageRoute(
-            builder: (ctx) => const AttendenceTeamTimeSheetScreen());
       case Routes.attendenceReport:
         return MaterialPageRoute(
             builder: (ctx) => const AttendenceReportScreen());
@@ -138,7 +134,7 @@ class RouteGenerator {
             builder: (ctx) => const AttendenceReportHistoryScreen());
       case Routes.attendencePeltAndPellRequestChange:
         return MaterialPageRoute(
-            builder: (ctx) => AttendencePPRequestToChangeScreen());
+            builder: (ctx) => const AttendencePPRequestToChangeScreen());
       case Routes.attendenceEmployeeLeaveView:
         return MaterialPageRoute(builder: (ctx) => const EmployeeLeaveView());
 
@@ -171,9 +167,7 @@ class RouteGenerator {
       case Routes.attendenceEmployeeAttendanceLastMonthCard:
         if (arguments is Map<String, dynamic>?) {
           return MaterialPageRoute(
-            builder: (ctx) => EmployeeAttendanceLastMonthCard(
-              arguments: arguments,
-            ),
+            builder: (ctx) => const EmployeeAttendanceLastMonthCard(),
             settings: RouteSettings(arguments: arguments),
           );
         } else {

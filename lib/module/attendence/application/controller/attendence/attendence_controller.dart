@@ -223,16 +223,22 @@ class AttendenceController extends GetxController {
         toDate: DateTimeFormater.dateTimeFormat(lastDate.value));
     switch (value) {
       case 'Last Week':
+        model.page = 1;
+        model.pageSize = 10;
         firstDate.value = DateTime.now().subtract(const Duration(days: 6));
         model.fromDate = DateTimeFormater.dateTimeFormat(firstDate.value);
         fetchTimeSheet(attendenceModel: model);
         break;
       case 'Last Month':
+        model.page = 1;
+        model.pageSize = 30;
         firstDate.value = DateTime.now().subtract(const Duration(days: 30));
         model.fromDate = DateTimeFormater.dateTimeFormat(firstDate.value);
         fetchTimeSheet(attendenceModel: model);
         break;
       case 'Last Two Month':
+        model.page = 1;
+        model.pageSize = 60;
         firstDate.value = DateTime.now().subtract(const Duration(days: 60));
         model.fromDate = DateTimeFormater.dateTimeFormat(firstDate.value);
         fetchTimeSheet(attendenceModel: model);

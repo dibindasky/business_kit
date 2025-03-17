@@ -60,15 +60,14 @@ class EmployesListView extends StatelessWidget {
                   final data = controller.teamMembers[index];
                   return GestureDetector(
                     onTap: () {
+                      controller.getTeamMemberAttendance(value: data);
                       GoRouter.of(context).pushNamed(
-                          Routes.attendenceEmployeeAttendanceLastMonthCard,
-                          extra: {'employeeName': 'Darrell Steward'});
+                          Routes.attendenceEmployeeAttendanceLastMonthCard);
                     },
                     child: FadeInRight(
                       animate: true,
                       child: EmployeeTimeSheetContainer(
                         employeProfile: data.profilePicture ?? '',
-                        attendence: '',
                         employeDesignation: data.designation ?? '',
                         employeName: data.name ?? "",
                         attendenceColor: kgrey,

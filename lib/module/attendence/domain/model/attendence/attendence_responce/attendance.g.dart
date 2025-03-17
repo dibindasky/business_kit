@@ -13,6 +13,7 @@ Attendance _$AttendanceFromJson(Map<String, dynamic> json) => Attendance(
       attendaceRecord: (json['clock_in_out_logs'] as List<dynamic>?)
           ?.map((e) => AttendanceRecord.fromJson(e as Map<String, dynamic>))
           .toList(),
+      workingHours: json['working_hours'] as String?,
       date: json['date'] as String?,
       expectedLoginTime: json['expected_login_time'] as String?,
       expectedLogoutTime: json['expected_logout_time'] as String?,
@@ -52,6 +53,7 @@ Map<String, dynamic> _$AttendanceToJson(Attendance instance) =>
       'employee_id': instance.employeeId,
       'date': instance.date,
       'clock_in_out_logs': instance.attendaceRecord,
+      'working_hours': instance.workingHours,
       'expected_login_time': instance.expectedLoginTime,
       'expected_logout_time': instance.expectedLogoutTime,
       'expected_login_location': instance.expectedLoginLocation,
