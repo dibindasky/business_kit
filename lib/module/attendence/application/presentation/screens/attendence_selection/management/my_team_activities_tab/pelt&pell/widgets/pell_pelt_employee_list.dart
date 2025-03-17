@@ -30,8 +30,7 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
                       horizontal: 1.0, vertical: 8.0),
                   child: Column(
                     children: [
-                      Obx(() => pellAndPeltController
-                                  .employeeListLoading.value 
+                      Obx(() => pellAndPeltController.employeeListLoading.value
                           ? Padding(
                               padding:
                                   const EdgeInsets.only(left: 15, right: 15),
@@ -57,13 +56,21 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
                                   onTap: () {
                                     GoRouter.of(context).pushNamed(Routes
                                         .attendancePellAndPeltMsUserDetials);
+                                    pellAndPeltController
+                                        .fetchMsPendingPellAndPeltReq('pending',
+                                            employeeId:
+                                                employeeList.employeeId);
+                                               pellAndPeltController
+                                        . fetchMsAvailblePellAndPeltReq('accepted',employeeId:  employeeList.employeeId);
+                                        pellAndPeltController.employeeId.value=employeeList.employeeId??'';
                                   },
                                   child: FadeInRight(
                                     animate: true,
                                     child: Hero(
                                       tag: 'employee id',
                                       child: Padding(
-                                        padding: const EdgeInsets.only(left:15,right: 15),
+                                        padding: const EdgeInsets.only(
+                                            left: 15, right: 15),
                                         child: EmployeeTimeSheetContainer(
                                           employeProfile:
                                               employeeList.profilePicture ?? '',

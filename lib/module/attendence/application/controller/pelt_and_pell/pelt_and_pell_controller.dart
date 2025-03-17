@@ -5,7 +5,9 @@ import 'package:bizkit/module/attendence/data/service/attendance/attendence_serv
 import 'package:bizkit/module/attendence/data/service/pell_and_pelt/pell_and_pelt_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/assign_pell_and_pelt/assign_pell_and_pelt.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/available_ms_pell_and_pelt/available_ms_pell_and_pelt.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/get_pell_and_pelt_query/get_pell_and_pelt_query.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/pell_and_pelt_details.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pending_pell_and_pelt_req/pending_pell_and_pelt_req.dart';
@@ -182,7 +184,7 @@ class PeltAndPellController extends GetxController {
   Future<void> fetchPendingPellAndPelReq(String pendingOrReject) async {
     pellAndPeltPendingLoading.value = true;
     final result = await pellAndPeltService.pellAndPeltPendingReq(
-        pendingOrReject: pendingOrReject);
+        pendingOrReject: GetPellAndPeltQuery(statusType: pendingOrReject));
     result.fold((failed) {
       // showCustomToast(message: 'failed to fetch pending pell and pelt request');
       pellAndPeltPendingLoading.value = false;
@@ -191,6 +193,48 @@ class PeltAndPellController extends GetxController {
       pellAndPeltPendingLoading.value = false;
     });
     pellAndPeltPendingLoading.value = false;
+  }
+
+  RxList<PendingPellAndPeltReq> msPellAndPeltPendingList =
+      <PendingPellAndPeltReq>[].obs;
+
+  RxBool msPellAndPeltPendingLoading = false.obs;
+  Future<void> fetchMsPendingPellAndPeltReq(String pendingOrReject,
+      {String? employeeId}) async {
+    msPellAndPeltPendingLoading.value = true;
+    final result = await pellAndPeltService.pellAndPeltPendingReq(
+        pendingOrReject: GetPellAndPeltQuery(
+            statusType: pendingOrReject, employeeId: employeeId));
+    result.fold((failed) {
+      showCustomToast(
+          message: 'failed to fetch ms user pending pell and pelt request');
+      msPellAndPeltPendingLoading.value = false;
+    }, (success) {
+      msPellAndPeltPendingList.value = success;
+      msPellAndPeltPendingLoading.value = false;
+    });
+    msPellAndPeltPendingLoading.value = false;
+  }
+
+  RxList<PendingPellAndPeltReq> msPellAndPeltavailbleList =
+      <PendingPellAndPeltReq>[].obs;
+
+  RxBool msPellAndPeltavailableLoading = false.obs;
+  Future<void> fetchMsAvailblePellAndPeltReq(String pendingOrReject,
+      {String? employeeId}) async {
+    msPellAndPeltavailableLoading.value = true;
+    final result = await pellAndPeltService.pellAndPeltPendingReq(
+        pendingOrReject: GetPellAndPeltQuery(
+            statusType: pendingOrReject, employeeId: employeeId));
+    result.fold((failed) {
+      showCustomToast(
+          message: 'failed to fetch ms user pending pell and pelt request');
+      msPellAndPeltavailableLoading.value = false;
+    }, (success) {
+      msPellAndPeltavailbleList.value = success;
+      msPellAndPeltavailableLoading.value = false;
+    });
+    msPellAndPeltavailableLoading.value = false;
   }
 
   Future<void> getAvailableMsPellAndPelt() async {
@@ -232,5 +276,21 @@ class PeltAndPellController extends GetxController {
         employeeListLoading.value = false;
       },
     );
+  }
+
+  RxString employeeId = ''.obs;
+
+  Future<void> assignpPellAndPelt(
+      {required String branchId, required String pellAndPeltId}) async {
+    final result = await pellAndPeltService.assignMsPellAndPelt(
+        assignPellAndPelt: AssignPellAndPelt(
+            branchId: branchId,
+            employeeIds: [employeeId.value],
+            pellPeltId: pellAndPeltId));
+    result.fold((failure) {
+      showCustomToast(message: 'failed to assign the pell and pelt');
+    }, (success) {
+      showCustomToast(message: 'successfully assign the pell and pelt');
+    });
   }
 }
