@@ -31,16 +31,30 @@ class AttendanceRecordItem extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  date,
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-                adjustHieght(2.h),
-                Text(location, style: Theme.of(context).textTheme.displaySmall),
-              ],
+            Expanded(
+              flex: 2,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  adjustWidth(double.infinity),
+                  Text(
+                    date,
+                    style: Theme.of(context).textTheme.displaySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                  adjustHieght(2.h),
+                  Text(
+                    location,
+                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        color: location == 'absent'
+                            ? kred
+                            : location == 'present'
+                                ? kgreen
+                                : kyellow),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
             SizedBox(
               height: 30.h,
@@ -49,9 +63,12 @@ class AttendanceRecordItem extends StatelessWidget {
                 thickness: 1,
               ),
             ),
-            Text(
-              checkIn,
-              style: Theme.of(context).textTheme.displaySmall,
+            Expanded(
+              child: Text(
+                checkIn,
+                style: Theme.of(context).textTheme.displaySmall,
+                textAlign: TextAlign.center,
+              ),
             ),
             SizedBox(
               height: 30.h,
@@ -60,9 +77,12 @@ class AttendanceRecordItem extends StatelessWidget {
                 thickness: 1,
               ),
             ),
-            Text(
-              checkOut,
-              style: Theme.of(context).textTheme.displaySmall,
+            Expanded(
+              child: Text(
+                checkOut,
+                style: Theme.of(context).textTheme.displaySmall,
+                textAlign: TextAlign.center,
+              ),
             ),
             SizedBox(
               height: 30.h,
@@ -71,9 +91,12 @@ class AttendanceRecordItem extends StatelessWidget {
                 thickness: 1,
               ),
             ),
-            Text(
-              totalHours,
-              style: Theme.of(context).textTheme.displaySmall,
+            Expanded(
+              child: Text(
+                totalHours,
+                style: Theme.of(context).textTheme.displaySmall,
+                textAlign: TextAlign.center,
+              ),
             )
           ],
         ),

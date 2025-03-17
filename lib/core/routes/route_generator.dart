@@ -1358,12 +1358,9 @@ class GoRouterConfig {
       name: Routes.attendenceEmployeeAttendanceLastMonthCard,
       path: Routes.attendenceEmployeeAttendanceLastMonthCard,
       pageBuilder: (context, state) {
-        final extra = state.extra as Map<String, dynamic>;
         return FadeTransitionPage(
           key: state.pageKey,
-          child: EmployeeAttendanceLastMonthCard(
-            arguments: extra,
-          ),
+          child: const EmployeeAttendanceLastMonthCard(),
         );
       },
     ),

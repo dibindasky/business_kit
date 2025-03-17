@@ -11,95 +11,112 @@ class EmployeeStatsBar extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: FadeInRight(
-            animate: true,
-            child: Row(
-              children: [
-                _buildStatsCard(
-                  context: context,
-                  title: 'Total working days',
-                  value: '200',
-                  total: '204',
-                  valueColor: Colors.teal,
-                  borderColor: kred,
-                ),
-                adjustWidth(12),
-                _buildStatsCard(
-                    context: context,
-                    title: 'Overtime',
-                    value: '22 hrs',
-                    valueColor: Colors.amber,
-                    borderColor: kyellow),
-                adjustWidth(12),
-                _buildStatsCard(
-                  context: context,
-                  valueColor: neonShade,
-                  title: 'Late Login',
-                  value: '18 Hrs',
-                  // isDashed: true,
-                ),
-                adjustWidth(12),
-                _buildStatsCard(
-                  context: context,
-                  title: 'Penalty',
-                  value: '1600',
-                  valueColor: neonShade,
-                ),
-                adjustWidth(12),
-                _buildStatsCard(
-                  context: context,
-                  title: 'Overtime Bonus',
-                  value: '1900',
-                  valueColor: neonShade,
-                ),
-                adjustWidth(12),
-                _buildStatsCard(
-                  context: context,
-                  title: 'Overall Bonus',
-                  value: '300',
-                  valueColor: neonShade,
-                ),
-              ],
-            ),
-          ),
-        ),
-        adjustHieght(15.h),
+        adjustHieght(10.h),
+        // SingleChildScrollView(
+        //   scrollDirection: Axis.horizontal,
+        //   child: FadeInRight(
+        //     animate: true,
+        //     child: Row(
+        //       children: [
+        //         _buildStatsCard(
+        //           context: context,
+        //           title: 'Total working days',
+        //           value: '200',
+        //           total: '204',
+        //           valueColor: Colors.teal,
+        //           borderColor: kred,
+        //         ),
+        //         adjustWidth(12),
+        //         _buildStatsCard(
+        //             context: context,
+        //             title: 'Overtime',
+        //             value: '22 hrs',
+        //             valueColor: Colors.amber,
+        //             borderColor: kyellow),
+        //         adjustWidth(12),
+        //         _buildStatsCard(
+        //           context: context,
+        //           valueColor: neonShade,
+        //           title: 'Late Login',
+        //           value: '18 Hrs',
+        //           // isDashed: true,
+        //         ),
+        //         adjustWidth(12),
+        //         _buildStatsCard(
+        //           context: context,
+        //           title: 'Penalty',
+        //           value: '1600',
+        //           valueColor: neonShade,
+        //         ),
+        //         adjustWidth(12),
+        //         _buildStatsCard(
+        //           context: context,
+        //           title: 'Overtime Bonus',
+        //           value: '1900',
+        //           valueColor: neonShade,
+        //         ),
+        //         adjustWidth(12),
+        //         _buildStatsCard(
+        //           context: context,
+        //           title: 'Overall Bonus',
+        //           value: '300',
+        //           valueColor: neonShade,
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
+        // adjustHieght(15.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Text(
-              'Location',
-              style: Theme.of(context)
-                  .textTheme
-                  .displayMedium
-                  ?.copyWith(fontSize: 12),
+            Expanded(
+              flex: 4,
+              child: Text(
+                'Date',
+                style: Theme.of(context)
+                    .textTheme
+                    .displayMedium
+                    ?.copyWith(fontSize: 12),
+                textAlign: TextAlign.center,
+              ),
             ),
-            Text(
-              'Checkin',
-              style: Theme.of(context)
-                  .textTheme
-                  .displayMedium
-                  ?.copyWith(fontSize: 12),
+            Expanded(
+              flex: 3,
+              child: Text(
+                'Checkin',
+                style: Theme.of(context)
+                    .textTheme
+                    .displayMedium
+                    ?.copyWith(fontSize: 12),
+                textAlign: TextAlign.center,
+              ),
             ),
-            Text(
-              'Checkout',
-              style: Theme.of(context)
-                  .textTheme
-                  .displayMedium
-                  ?.copyWith(fontSize: 12),
+            Expanded(
+              flex: 3,
+              child: Text(
+                'Checkout',
+                style: Theme.of(context)
+                    .textTheme
+                    .displayMedium
+                    ?.copyWith(fontSize: 12),
+                textAlign: TextAlign.center,
+              ),
             ),
-            Text(
-              'Total Hours',
-              style: Theme.of(context)
-                  .textTheme
-                  .displayMedium
-                  ?.copyWith(fontSize: 12),
+            Expanded(
+              flex: 3,
+              child: Text(
+                'Hours',
+                style: Theme.of(context)
+                    .textTheme
+                    .displayMedium
+                    ?.copyWith(fontSize: 12),
+                textAlign: TextAlign.center,
+              ),
             ),
           ],
         ),
-        adjustHieght(10.h),
+        // adjustHieght(10.h),
       ],
     );
   }

@@ -3,13 +3,13 @@ class ApiEndPoints {
   // static const String baseUrl = 'https://bizkit.onrender.com';
 
   // [ Local base url  ]
-  static const String baseUrl = 'https://sg2nx54h-10000.inc1.devtunnels.ms';
+  // static const String baseUrl = 'https://sg2nx54h-10000.inc1.devtunnels.ms';
 
   // [ AWS base url ]
   // static const String baseUrl = 'http://3.111.38.64';
 
   // [ beta launch AWS base url ]
-  // static const String baseUrl = 'https://bizkit.club';
+  static const String baseUrl = 'https://bizkit.club';
 
   // Refesh token
   static const String refreshUrl = '/token/';
@@ -166,8 +166,9 @@ class ApiEndPoints {
   static const String pellAndPeltpendingReq =
       '/attendance/pell-pelt-change-requests/';
 
-      //[ PELL & PELT MANAGEMENT SIDE]
-    static const String availableMsPellAndPelt =  '/organization/manage-pell-pelt/';
+  //[ PELL & PELT MANAGEMENT SIDE]
+  static const String availableMsPellAndPelt =
+      '/organization/manage-pell-pelt/';
 
   // [ LEAVE SECTION  ]
   static const leave = '/attendance/manage-leave-requests/';
