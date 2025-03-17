@@ -5,7 +5,15 @@ import 'package:flutter/material.dart';
 class PellAndPeltCard extends StatelessWidget {
   const PellAndPeltCard({
     super.key,
+    this.loginTime,
+    this.logoutTime,
+    this.fromDate,
+    this.toDate,
   });
+  final String? loginTime;
+  final String? logoutTime;
+  final String? fromDate;
+  final String? toDate;
 
   @override
   Widget build(BuildContext context) {
@@ -20,18 +28,18 @@ class PellAndPeltCard extends StatelessWidget {
             children: [
               kHeight15,
               pellAndPeltCardDetails(context,
-                  icon: Icons.login_outlined, title: 'Login', time: '22:10'),
+                  icon: Icons.login_outlined, title: 'Login', time: loginTime??''),
               kHeight15,
               pellAndPeltCardDetails(context,
-                  icon: Icons.logout_outlined, title: 'Logout', time: '22:10'),
+                  icon: Icons.logout_outlined, title: 'Logout', time:logoutTime??''),
               kHeight15,
               pellAndPeltCardDetails(context,
-                  icon: Icons.date_range, title: 'From Date', time: '22:10'),
+                  icon: Icons.date_range, title: 'From Date', time: fromDate??''),
               kHeight15,
               pellAndPeltCardDetails(context,
                   icon: Icons.date_range_outlined,
                   title: 'To Date',
-                  time: '22:10'),
+                  time: toDate??''),
             ],
           ),
         ),
