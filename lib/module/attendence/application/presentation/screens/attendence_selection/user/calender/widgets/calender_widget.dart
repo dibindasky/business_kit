@@ -111,6 +111,14 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                           }
 
                           return SfDateRangePicker(
+                            onViewChanged: (data) {
+                              holidayController.getHolidayInDateRange(
+                                  start: data.visibleDateRange.startDate,
+                                  end: data.visibleDateRange.endDate);
+                              leavesController.setLeaveRangesForCalender(
+                                  fromDateView: data.visibleDateRange.startDate,
+                                  endDateView: data.visibleDateRange.endDate);
+                            },
                             controller: _controller,
                             toggleDaySelection: false,
                             view: DateRangePickerView.month,

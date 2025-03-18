@@ -1,5 +1,8 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/scroll_to_top_button.dart';
+import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
+import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -119,59 +122,141 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                         physics: const BouncingScrollPhysics(),
                         children: [
                           // Leaves Tab Content
-                          ListView.builder(
-                            padding: const EdgeInsets.all(10),
-                            itemCount: leavesController.leavesrequests.length,
-                            itemBuilder: (context, index) {
-                              return Card(
-                                elevation: 0,
-                                margin: const EdgeInsets.symmetric(vertical: 8),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12)),
-                                child: ListTile(
-                                  leading:
-                                      const Icon(Icons.cabin, color: kneon),
-                                  title: Text(
-                                    '${leavesController.leavesrequests[index].leaveCategory}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                  subtitle: Text(
-                                    '${leavesController.leavesrequests[index].fromDate}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                ),
+                          Obx(
+                            () {
+                              if (leavesController
+                                  .isFetchingLeaveRequests.value) {
+                                return ListView.separated(
+                                  itemCount: 10,
+                                  separatorBuilder: (context, index) =>
+                                      adjustHieght(5),
+                                  itemBuilder: (context, index) =>
+                                      ShimmerLoaderTile(
+                                          height: 70.h, width: double.infinity),
+                                );
+                              }
+                              if (leavesController.leavesrequests.isEmpty) {
+                                return ErrorRefreshIndicator(
+                                  onRefresh: () {
+                                    Get.find<HolidayController>().getHolidays();
+                                    final date = DateTime.now();
+                                    leavesController.getAllLeaveInDateRange(
+                                        fromDate: '${date.year}-01-01',
+                                        toDate: '${date.year}-12-31',
+                                        limit: 365);
+                                  },
+                                  errorMessage: 'No leaves found',
+                                );
+                              }
+                              return ListView.builder(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 2),
+                                itemCount:
+                                    leavesController.leavesrequests.length,
+                                itemBuilder: (context, index) {
+                                  final data =
+                                      leavesController.leavesrequests[index];
+                                  final bool dateRange = data.fromDate != null;
+                                  return FadeInRight(
+                                    child: Card(
+                                      elevation: 0,
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 8),
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(12)),
+                                      child: ListTile(
+                                        leading: const Icon(Icons.cabin,
+                                            color: kneon),
+                                        title: Text(
+                                          '${data.leaveCategory}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                        subtitle: Text(
+                                          dateRange
+                                              ? '${data.fromDate} to ${data.toDate}'
+                                              : data.customDates
+                                                  .toString()
+                                                  .replaceFirst('[', '')
+                                                  .replaceFirst(']', ''),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                        trailing: Text(
+                                          data.status ?? '',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                  color:
+                                                      data.status == 'approved'
+                                                          ? kgreen
+                                                          : data.status ==
+                                                                  'rejected'
+                                                              ? kDarkRed
+                                                              : kyellow),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
                               );
                             },
                           ),
 
-                          ListView.builder(
-                            padding: const EdgeInsets.all(10),
-                            itemCount: holidayController.holidays.length,
-                            itemBuilder: (context, index) {
-                              return Card(
-                                elevation: 0,
-                                margin: const EdgeInsets.symmetric(vertical: 8),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12)),
-                                child: ListTile(
-                                  leading: const Icon(Icons.beach_access,
-                                      color: kneon),
-                                  title: Text(
-                                    'Holiday ${holidayController.holidays[index].date}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
-                                  subtitle: Text(
-                                    'Date: ${DateTime.now().add(Duration(days: index * 3)).toLocal()}',
-                                    style:
-                                        Theme.of(context).textTheme.bodyMedium,
-                                  ),
-                                ),
+                          Obx(
+                            () {
+                              if (holidayController.isFetchingHolidays.value) {
+                                return ListView.separated(
+                                  itemCount: 10,
+                                  separatorBuilder: (context, index) =>
+                                      adjustHieght(5),
+                                  itemBuilder: (context, index) =>
+                                      ShimmerLoaderTile(
+                                          height: 70.h, width: double.infinity),
+                                );
+                              }
+                              return ListView.builder(
+                                padding: const EdgeInsets.all(10),
+                                itemCount:
+                                    holidayController.sortedHolidays.length,
+                                itemBuilder: (context, index) {
+                                  final data =
+                                      holidayController.sortedHolidays[index];
+                                  return FadeInLeft(
+                                    child: Card(
+                                      elevation: 0,
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 8),
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(12)),
+                                      child: ListTile(
+                                        leading: const Icon(Icons.beach_access,
+                                            color: kneon),
+                                        title: Text(
+                                          'Holiday - ${data.date}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
+                                        subtitle: Text(
+                                          (data.label ?? [])
+                                              .toString()
+                                              .replaceFirst('[', '')
+                                              .replaceFirst(']', ''),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelMedium
+                                              ?.copyWith(color: kDarkRed),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
                               );
                             },
                           ),
