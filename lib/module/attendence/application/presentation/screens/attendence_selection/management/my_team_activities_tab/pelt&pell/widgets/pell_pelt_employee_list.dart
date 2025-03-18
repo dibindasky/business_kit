@@ -56,18 +56,30 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
                                   onTap: () {
                                     GoRouter.of(context).pushNamed(Routes
                                         .attendancePellAndPeltMsUserDetials);
+                                    if (pellAndPeltController
+                                        .msPellAndPeltPendingList.isEmpty) {
+                                      pellAndPeltController
+                                          .fetchMsPendingPellAndPeltReq(
+                                              'pending',
+                                              employeeId:
+                                                  employeeList.employeeId);
+                                    }
+                                    if (pellAndPeltController
+                                        .msPellAndPeltavailbleList.isEmpty) {
+                                      pellAndPeltController
+                                          .fetchMsAvailblePellAndPeltReq(
+                                              'accepted',
+                                              employeeId:
+                                                  employeeList.employeeId);
+                                    }
                                     pellAndPeltController
-                                        .fetchMsPendingPellAndPeltReq('pending',
-                                            employeeId:
-                                                employeeList.employeeId);
-                                               pellAndPeltController
-                                        . fetchMsAvailblePellAndPeltReq('accepted',employeeId:  employeeList.employeeId);
-                                        pellAndPeltController.employeeId.value=employeeList.employeeId??'';
+                                        .msUserDetailfromEmployeeList
+                                        .value = employeeList;
                                   },
                                   child: FadeInRight(
                                     animate: true,
                                     child: Hero(
-                                      tag: 'employee id',
+                                      tag: employeeList.employeeId ?? '',
                                       child: Padding(
                                         padding: const EdgeInsets.only(
                                             left: 15, right: 15),

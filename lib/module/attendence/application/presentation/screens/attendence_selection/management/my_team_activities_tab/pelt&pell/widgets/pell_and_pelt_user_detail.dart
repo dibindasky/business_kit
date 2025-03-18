@@ -1,8 +1,9 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/widgets/pell_and_pelt_card_widget.dart';
-import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/assign_pell_and_pelt/assign_pell_and_pelt.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
@@ -30,24 +31,47 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                   Padding(
                       padding: const EdgeInsets.only(left: 15, right: 15),
                       child: Hero(
-                        tag: 'employee id4',
+                        tag: pellAndPeltController.msUserDetailfromEmployeeList
+                                .value.employeeId ??
+                            '',
                         child: Card(
                           elevation: 0,
                           child: ListTile(
-                            leading: const CircleAvatar(
-                              radius: 20,
-                              backgroundColor: kblack,
-                              backgroundImage:
-                                  AssetImage(chatSectionPersonDummyImg1),
+                            leading: SizedBox(
+                              height: 40,
+                              width: 40,
+                              child: NetworkImageWithLoader(
+                                radius: 30,
+                                pellAndPeltController
+                                        .msUserDetailfromEmployeeList
+                                        .value
+                                        .profilePicture ??
+                                    '',
+                                errorWidget: const CircleAvatar(
+                                  radius: 20,
+                                  backgroundColor: kblack,
+                                  child: Icon(Icons.person, color: kwhite),
+                                ),
+                              ),
                             ),
-                            title: Text("employeName",
+                            title: Text(
+                                pellAndPeltController
+                                        .msUserDetailfromEmployeeList
+                                        .value
+                                        .name ??
+                                    '',
                                 style: Theme.of(context)
                                     .textTheme
                                     .displaySmall
                                     ?.copyWith(
                                       fontSize: 13,
                                     )),
-                            subtitle: Text("employeDesignation",
+                            subtitle: Text(
+                                pellAndPeltController
+                                        .msUserDetailfromEmployeeList
+                                        .value
+                                        .email ??
+                                    '',
                                 style: Theme.of(context)
                                     .textTheme
                                     .displaySmall
@@ -55,12 +79,16 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                         color: kGreyNormal, fontSize: 11)),
                             trailing: Card(
                               elevation: 0,
-                              color: kDarkRed,
+                              color: klightred,
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 3, horizontal: 7),
                                 child: Text(
-                                  "attendence",
+                                  pellAndPeltController
+                                          .msUserDetailfromEmployeeList
+                                          .value
+                                          .status ??
+                                      '',
                                   style: Theme.of(context)
                                       .textTheme
                                       .displaySmall
@@ -116,7 +144,11 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                   ),
                   Obx(() => pellAndPeltController
                           .msPellAndPeltPendingLoading.value
-                      ? const CircularProgressIndicator()
+                      ? const Padding(
+                        padding:  EdgeInsets.only(top:  15,left: 20,right: 40),
+                        child:  ShimmerLoader(itemCount: 1,height: 220, width: 300 ),
+                      ) 
+                      
                       : pellAndPeltController.msPellAndPeltPendingList.isEmpty
                           ? const SizedBox()
                           : SizedBox(
@@ -144,7 +176,10 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                   ),
                   Obx(() => pellAndPeltController
                           .msPellAndPeltavailableLoading.value
-                      ? const CircularProgressIndicator()
+                      ? const Padding(
+                        padding:  EdgeInsets.only(top:  15,left: 20,right: 40),
+                        child:  ShimmerLoader(itemCount: 1,height: 220, width: 300 ),
+                      ) 
                       : pellAndPeltController.msPellAndPeltavailbleList.isEmpty
                           ? const SizedBox()
                           : SizedBox(
@@ -215,14 +250,22 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                         .availablePellAndPelt?[index];
                     return GestureDetector(
                       onTap: () {
-                        showConfirmationDialog(context,title: '', actionButton: 'Ok',heading: ' assign Pell and Pelt',onPressed: () {
-                          pellAndPeltController?.assignpPellAndPelt(
-                            branchId: pellAndPeltController
-                                    .availableMsPellAndPelt.value.branchId ??
-                                '',
-                            pellAndPeltId: peltAndPellDetails?.id ?? '');
-                        },);
-                        
+                        showConfirmationDialog(
+                          title: 'Assign Pell and Pelt',
+                          actionButton: 'Assign',
+                          heading:
+                              'Are you sure you want to Assign this Pell and Pelt',
+                          context,
+                          onPressed: () {
+                            pellAndPeltController?.assignpPellAndPelt(
+                                branchId: pellAndPeltController
+                                        .availableMsPellAndPelt
+                                        .value
+                                        .branchId ??
+                                    '',
+                                pellAndPeltId: peltAndPellDetails?.id ?? '');
+                          },
+                        );
                       },
                       child: Card(
                         margin: const EdgeInsets.only(bottom: 10),
