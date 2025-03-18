@@ -194,9 +194,25 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      _buildLegendItem(context, kred, "Holidays"),
+                      Obx(() {
+                        return _buildLegendItem(context, kred, "Holidays",
+                            loading:
+                                holidayController.isFetchingHolidays.value);
+                      }),
                       SizedBox(width: 20.w),
-                      _buildLegendItem(context, kneon, "Leaves"),
+                      Obx(() {
+                        return _buildLegendItem(context, kneon, "Leaves",
+                            loading:
+                                leavesController.isFetchingLeaveRequests.value);
+                      }),
+                      const Spacer(),
+                      Obx(() {
+                        if (holidayController.isFetchingHolidays.value ||
+                            leavesController.isFetchingLeaveRequests.value) {
+                          return const LoadingAnimation(width: 0.1);
+                        }
+                        return kempty;
+                      })
                     ],
                   ),
                 ),
@@ -207,7 +223,8 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     );
   }
 
-  Widget _buildLegendItem(BuildContext context, Color color, String label) {
+  Widget _buildLegendItem(BuildContext context, Color color, String label,
+      {bool loading = false}) {
     return Flash(
       animate: true,
       child: Row(
@@ -230,7 +247,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
           ),
           SizedBox(width: 4.w),
           Text(
-            label,
+            loading ? "Loading..." : label,
             style: Theme.of(context).textTheme.displaySmall,
           ),
         ],

@@ -46,58 +46,64 @@ class DatePickingBottomSheet extends StatelessWidget {
             ),
           ),
           adjustHieght(20),
-          Column(
-            children: [
-              CalendarDatePicker(
-                initialDate: initialDate,
-                firstDate: DateTime.now().subtract(Duration(days: year * 365)),
-                lastDate: last != 0
-                    ? DateTime.now().add(
-                        Duration(days: 365 * last),
-                      )
-                    : year == 0
-                        ? DateTime.now().add(
-                            const Duration(days: 365 * 100),
-                          )
-                        : DateTime.now(),
-                onDateChanged: (date) {
-                  int year = date.year;
-                  String month = date.month.toString().length == 1
-                      ? '0${date.month}'
-                      : date.month.toString();
-                  String day = date.day.toString().length == 1
-                      ? '0${date.day}'
-                      : date.day.toString();
-                  onPressed('$year-$month-$day');
-                },
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
                 children: [
-                  EventButton(
-                      width: 90.w,
-                      hieght: 40.h,
-                      outlineBorder: true,
-                      text: 'Cancel',
-                      outlineBorderClr: kneon,
-                      textColr: kneon,
-                      onTap: () {
-                        GoRouter.of(context).pop(context);
-                      }),
-                  adjustWidth(10),
-                  EventButton(
-                      width: 90.w,
-                      hieght: 40.h,
-                      showGradiant: false,
-                      text: 'Ok',
-                      textColr: kwhite,
-                      onTap: () {
-                        GoRouter.of(context).pop(context);
-                      }),
-                  adjustWidth(20)
+                  CalendarDatePicker(
+                    initialDate: initialDate,
+                    firstDate:
+                        DateTime.now().subtract(Duration(days: year * 365)),
+                    lastDate: last != 0
+                        ? DateTime.now().add(
+                            Duration(days: 365 * last),
+                          )
+                        : year == 0
+                            ? DateTime.now().add(
+                                const Duration(days: 365 * 100),
+                              )
+                            : DateTime.now(),
+                    onDateChanged: (date) {
+                      int year = date.year;
+                      String month = date.month.toString().length == 1
+                          ? '0${date.month}'
+                          : date.month.toString();
+                      String day = date.day.toString().length == 1
+                          ? '0${date.day}'
+                          : date.day.toString();
+                      onPressed('$year-$month-$day');
+                    },
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      EventButton(
+                          width: 90.w,
+                          hieght: 40.h,
+                          outlineBorder: true,
+                          text: 'Cancel',
+                          outlineBorderClr: kneon,
+                          textColr: kneon,
+                          onTap: () {
+                            GoRouter.of(context).pop(context);
+                          }),
+                      adjustWidth(10),
+                      EventButton(
+                          width: 90.w,
+                          hieght: 40.h,
+                          showGradiant: false,
+                          text: 'Ok',
+                          textColr: kwhite,
+                          onTap: () {
+                            GoRouter.of(context).pop(context);
+                          }),
+                      adjustWidth(20)
+                    ],
+                  ),
+                  adjustHieght(40),
                 ],
-              )
-            ],
+              ),
+            ),
           ),
         ],
       ),

@@ -158,6 +158,7 @@ class LeaveController extends GetxController {
     getAllLeaveInDateRange(
         fromDate: DateTimeFormater.dateTimeFormat(this.fromDateView),
         toDate: DateTimeFormater.dateTimeFormat(this.endDateView),
+        showLoader: true,
         limit: 30);
   }
 
@@ -624,8 +625,9 @@ class LeaveController extends GetxController {
       {required String fromDate,
       required String toDate,
       int? limit,
+      bool showLoader = false,
       bool viewAll = false}) async {
-    if (leavesrequests.isEmpty) {
+    if (leavesrequests.isEmpty || showLoader) {
       isFetchingLeaveRequests.value = true;
     }
     final leavesFilterModel = LeavesFilterModel(
@@ -642,7 +644,7 @@ class LeaveController extends GetxController {
             limit != null ? PaginationQuery(page: 1, pageSize: limit) : null);
 
     result.fold(
-      (failure) => null,
+      (failure) => leavesrequests.value = [],
       (success) {
         leavesrequests.value = success.requests ?? <Request>[];
       },
