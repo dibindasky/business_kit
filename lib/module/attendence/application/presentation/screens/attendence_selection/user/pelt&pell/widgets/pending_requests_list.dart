@@ -1,4 +1,5 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/widgets/pell_and_pelt_card_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
@@ -15,7 +16,7 @@ class PendingRequestsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final peltAndPellController = Get.find<PeltAndPellController>();
     return SizedBox(
-      height: 180.h,
+      height: 220.h, 
       child: Obx(
         () {
           if (peltAndPellController.pellAndPeltPendingLoading.value) {
@@ -33,65 +34,13 @@ class PendingRequestsList extends StatelessWidget {
               itemBuilder: (context, index) {
                 final data =
                     peltAndPellController.pellAndPeltPendingList[index];
-                return Card(
-                  elevation: 0,
-                  child: Container(
-                    width: 280.w, // Adjust width for better layout
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12), color: kwhite),
-                    child: Padding(
-                      padding: EdgeInsets.all(12.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          buildInfoRow(Icons.login, "Login",
-                              data.loginTime ?? '', context),
-                          buildInfoRow(Icons.logout, "Logout",
-                              data.logoutTime ?? '', context),
-                          buildInfoRow(Icons.date_range, "From Date",
-                              data.fromDate ?? '', context),
-                          buildInfoRow(Icons.date_range, "To Date",
-                              data.toDate ?? '', context),
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onTertiary
-                                      .withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Icon(
-                                  Icons.note,
-                                  size: 14.w,
-                                  color:
-                                      Theme.of(context).colorScheme.onTertiary,
-                                ),
-                              ),
-                              SizedBox(width: 6.w),
-                              Expanded(
-                                child: Text(
-                                  data.reason ?? '',
-                                  maxLines: 1, // Limits to 2 lines
-                                  overflow: TextOverflow
-                                      .ellipsis, // Adds "..." if text overflows
-                                  softWrap: true,
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                              )
-                            ],
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                );
+                return PellAndPeltCard(
+                    loginTime: data.loginTime,
+                    logoutTime: data.loginTime,
+                    fromDate: data.fromDate,
+                    toDate: data.toDate);
               },
-              separatorBuilder: (context, index) => kWidth5,
+              separatorBuilder: (context, index) => SizedBox(),
             );
           }
         },
