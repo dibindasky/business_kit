@@ -7,6 +7,7 @@ import 'package:bizkit/module/attendence/application/controller/rule/rules_contr
 import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -51,12 +52,12 @@ class GridViewSection extends StatelessWidget {
         reportController.fetchResolvedReportList();
       },
       // calender holiday and leaves
-      () {
+      () async {
         GoRouter.of(context).pushNamed(Routes.attendenceCalender);
-        Get.find<HolidayController>().getHolidays();
-        final date = DateTime.now();
-        leavesController.getAllLeaveInDateRange(
-            fromDate: '${date.year}-01-01', toDate: '${date.year}-12-31');
+        final holidayController = Get.find<HolidayController>();
+        leavesController.setLeaveRangesForCalender();
+        await holidayController.getHolidays();
+        holidayController.getHolidayInDateRange();
       },
       // pell and pelt
       () {
@@ -99,7 +100,7 @@ class GridViewSection extends StatelessWidget {
                   () {
                     GoRouter.of(context)
                         .pushNamed(Routes.attendenceMsPeltAndPell);
-                        pellAndPeltController.getAvailableMsPellAndPelt();
+                    pellAndPeltController.getAvailableMsPellAndPelt();
                   },
                 // report managemet
                 if (accessController.accessToReportManagement.value)

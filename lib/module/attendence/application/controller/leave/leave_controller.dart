@@ -100,7 +100,7 @@ class LeaveController extends GetxController {
   RxList<dynamic> leaveDeclineLoading = [].obs;
 
   // store all leaves in date range
-  List<Request> leavesrequests = [];
+  RxList<Request> leavesrequests = <Request>[].obs;
 
   RxList<Request> upcomingLeves = <Request>[].obs;
   RxList<Request> pastLeaves = <Request>[].obs;
@@ -129,6 +129,37 @@ class LeaveController extends GetxController {
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
 
   final Debouncer debouncer = Debouncer(milliseconds: 300);
+
+  /// from and to Dates for calender leaves
+  DateTime fromDateView =
+          DateTime(DateTime.now().year, DateTime.now().month, 1),
+      endDateView = DateTime(
+          DateTime.now().month == 12
+              ? DateTime.now().year + 1
+              : DateTime.now().year,
+          DateTime.now().month == 12 ? 1 : DateTime.now().month + 1,
+          1);
+
+  void setLeaveRangesForCalender(
+      {DateTime? fromDateView, DateTime? endDateView}) {
+    if (fromDateView == null || endDateView == null) {
+      this.fromDateView =
+          DateTime(DateTime.now().year, DateTime.now().month, 1);
+      this.endDateView = DateTime(
+          DateTime.now().month == 12
+              ? DateTime.now().year + 1
+              : DateTime.now().year,
+          DateTime.now().month == 12 ? 1 : DateTime.now().month + 1,
+          1);
+    } else {
+      this.fromDateView = fromDateView;
+      this.endDateView = endDateView;
+    }
+    getAllLeaveInDateRange(
+        fromDate: DateTimeFormater.dateTimeFormat(this.fromDateView),
+        toDate: DateTimeFormater.dateTimeFormat(this.endDateView),
+        limit: 30);
+  }
 
   /// Scroll listener for upcoming leaves pagination
   void upcomingLeavesScrollListener() {
@@ -592,6 +623,7 @@ class LeaveController extends GetxController {
   Future<List<Request>> getAllLeaveInDateRange(
       {required String fromDate,
       required String toDate,
+      int? limit,
       bool viewAll = false}) async {
     if (leavesrequests.isEmpty) {
       isFetchingLeaveRequests.value = true;
@@ -604,13 +636,15 @@ class LeaveController extends GetxController {
     );
     // List<Request> request = [];
 
-    final result =
-        await leaveService.getLeaveRequests(leavesFilter: leavesFilterModel);
+    final result = await leaveService.getLeaveRequests(
+        leavesFilter: leavesFilterModel,
+        paginationQuery:
+            limit != null ? PaginationQuery(page: 1, pageSize: limit) : null);
 
     result.fold(
       (failure) => null,
       (success) {
-        leavesrequests = success.requests ?? <Request>[];
+        leavesrequests.value = success.requests ?? <Request>[];
       },
     );
     isFetchingLeaveRequests.value = false;

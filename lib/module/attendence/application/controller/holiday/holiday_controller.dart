@@ -11,7 +11,11 @@ class HolidayController extends GetxController {
   RxBool isFetchingHolidays = false.obs;
   RxBool isFetchingHolidaysError = false.obs;
 
+  /// list of holidays of orginisations
   RxList<Holiday> holidays = <Holiday>[].obs;
+
+  /// lsit of all holidays for search and sort
+  RxList<Holiday> sortedHolidays = <Holiday>[].obs;
 
   DateTime today = DateTime.now();
 
@@ -38,5 +42,23 @@ class HolidayController extends GetxController {
         holidays.value = success.holidays ?? <Holiday>[];
       },
     );
+  }
+
+  void getHolidayInDateRange({DateTime? start, DateTime? end}) {
+    if (start == null || end == null) {
+      start = DateTime(today.year, today.month, 1);
+      end = DateTime(today.month == 12 ? today.year + 1 : today.year,
+          today.month == 12 ? 1 : today.month + 1, 1);
+    }
+    start = start.subtract(const Duration(days: 1));
+    end = end.add(const Duration(days: 1));
+    sortedHolidays.value = [];
+    for (var holiday in holidays) {
+      DateTime? date = DateTime.tryParse(holiday.date ?? '');
+      if (date == null) continue;
+      if (date.isAfter(start) && date.isBefore(end)) {
+        sortedHolidays.add(holiday);
+      }
+    }
   }
 }
