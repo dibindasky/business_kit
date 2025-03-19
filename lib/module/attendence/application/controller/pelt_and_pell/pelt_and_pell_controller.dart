@@ -257,7 +257,8 @@ class PeltAndPellController extends GetxController {
   RxList<AttendenceResponce> attendanceEmployeeList =
       <AttendenceResponce>[].obs;
 
-      Rx<AttendenceResponce>msUserDetailfromEmployeeList=AttendenceResponce().obs;
+  Rx<AttendenceResponce> msUserDetailfromEmployeeList =
+      AttendenceResponce().obs;
 
   Future<void> getAttendanceemployeeList() async {
     employeeListLoading.value = true;
@@ -285,7 +286,7 @@ class PeltAndPellController extends GetxController {
     final result = await pellAndPeltService.assignMsPellAndPelt(
         assignPellAndPelt: AssignPellAndPelt(
             branchId: branchId,
-            employeeIds: [msUserDetailfromEmployeeList.value.employeeId??''],
+            employeeIds: [msUserDetailfromEmployeeList.value.employeeId ?? ''],
             pellPeltId: pellAndPeltId));
     result.fold((failure) {
       showCustomToast(message: 'failed to assign the pell and pelt');

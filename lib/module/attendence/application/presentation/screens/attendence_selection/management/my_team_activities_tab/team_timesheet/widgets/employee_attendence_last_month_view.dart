@@ -145,7 +145,8 @@ class EmployeeAttendanceLastMonthCard extends StatelessWidget {
                                   controller.getTeamMemberAttendance(
                                       value:
                                           controller.selectedTeamMember.value);
-                                },shrinkWrap: true,
+                                },
+                                shrinkWrap: true,
                                 errorMessage: 'No Records Found',
                                 image: emptyNodata2,
                               );

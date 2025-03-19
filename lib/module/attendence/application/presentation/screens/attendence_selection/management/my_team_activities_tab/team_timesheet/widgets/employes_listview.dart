@@ -40,7 +40,7 @@ class EmployesListView extends StatelessWidget {
                     controller.getTeam(refresh: true);
                   },
                   image: emptyNodata2,
-                  errorMessage: 'No teams found',
+                  errorMessage: 'No team found',
                   refreshOrTryAgain: !controller.errorTeamListFetching.value,
                 ),
               );

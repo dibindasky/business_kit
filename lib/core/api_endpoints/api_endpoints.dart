@@ -196,4 +196,5 @@ class ApiEndPoints {
 
   // [ Team ]
   static const getTeams = '/attendance/get-team-members-recursively/';
+  static const getMyTeams = '/organization/get-teams/';
 }

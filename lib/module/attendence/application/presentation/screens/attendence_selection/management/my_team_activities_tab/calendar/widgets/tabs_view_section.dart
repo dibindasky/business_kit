@@ -1,7 +1,17 @@
+import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/calendar/widgets/holiday_or_leave_card.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/widgets/calender_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
+import 'package:bizkit/utils/shimmer/shimmer.dart';
+import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
   final TabController tabController;
@@ -10,88 +20,187 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final holidayController = Get.find<HolidayController>();
+    final teamController = Get.find<TeamController>();
     return Expanded(
       child: TabBarView(
         controller: tabController,
         children: [
+          Obx(() {
+            return ListView.builder(
+              itemCount: teamController.myTeams.length,
+              itemBuilder: (context, index) {
+                final data = teamController.myTeams[index];
+                return Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 0, horizontal: 2),
+                  child: Card(
+                    elevation: 1,
+                    child: Column(
+                      children: [
+                        HolidayOrLeaveCard(
+                          borderClr: Theme.of(context).primaryColor,
+                          date: 'Head : ${data.teamHead?.name ?? 'N/A'}',
+                          names: '${(data.teamMembers?.length ?? 0)} members',
+                          title: data.teamName ?? "N/A",
+                        ),
+                        adjustHieght(10),
+                        SizedBox(
+                          height: 70.h,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: (data.teamMembers?.length ?? 0) + 1,
+                            itemBuilder: (context, index) {
+                              final member = index == 0
+                                  ? data.teamHead!
+                                  : data.teamMembers![index - 1];
+                              return SizedBox(
+                                width: 70.h,
+                                child: Card(
+                                  elevation: index == 0 ? 3 : 1,
+                                  child: Column(children: [
+                                    CircleAvatar(
+                                      child: NetworkImageWithLoader(
+                                        member.profilePicture ?? '',
+                                        radius: 360,
+                                        errorWidget: const CircleAvatar(
+                                          child: Icon(Icons.person),
+                                        ),
+                                      ),
+                                    ),
+                                    Text(
+                                      member.name ?? '',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall,
+                                      textAlign: TextAlign.center,
+                                    )
+                                  ]),
+                                ),
+                              );
+                            },
+                            separatorBuilder: (context, index) =>
+                                adjustWidth(5),
+                          ),
+                        ),
+                        adjustHieght(5),
+                        EventButton(
+                            margin: const EdgeInsets.symmetric(horizontal: 5),
+                            borderRadius: 10,
+                            showGradiant: false,
+                            text: 'Check Team Leaves Status',
+                            onTap: () {},
+                            width: double.infinity),
+                        adjustHieght(5),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            );
+          }),
+
+          // All tab with calender
           SingleChildScrollView(
             child: Column(
               children: [
                 Card(
+                  color: kwhite,
                   elevation: 1,
-                  child: CalendarDatePicker(
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime.now()
-                        .subtract(const Duration(days: 100 * 365)),
-                    lastDate: 500 != 0
-                        ? DateTime.now().add(
-                            const Duration(days: 365 * 500),
-                          )
-                        : 100 == 0
-                            ? DateTime.now().add(
-                                const Duration(days: 365 * 100),
-                              )
-                            : DateTime.now(),
-                    currentDate: DateTime.now(),
-                    onDateChanged: (date) {},
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: ClipRRect(
+                        borderRadius: kBorderRadius10,
+                        child: const CalendarWidget(leaves: false)),
                   ),
                 ),
                 adjustHieght(10.h),
-                const HolidayOrLeaveCard(
-                  borderClr: holidayBorderClr,
-                  avatars: [],
-                  date: '10th June',
-                  names: 'Adam , Joshua',
-                  title: 'Regional Holiday',
-                ),
-                const HolidayOrLeaveCard(
-                  borderClr: leaveBorderClr,
-                  avatars: [],
-                  date: '23rd June - 25th June',
-                  names: 'Adam madam',
-                  title: 'Leave',
-                ),
-                const HolidayOrLeaveCard(
-                  borderClr: holidayBorderClr,
-                  avatars: [],
-                  date: '2118 Thornridge Cir',
-                  names: '3:30PM-5:00PM',
-                  title: 'Columbus Day',
-                ),
-                adjustHieght(10.h),
+                Obx(() {
+                  if (holidayController.isFetchingHolidays.value) {
+                    return ListView.separated(
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: 10,
+                      shrinkWrap: true,
+                      separatorBuilder: (context, index) => adjustHieght(5),
+                      itemBuilder: (context, index) => ShimmerLoaderTile(
+                          height: 70.h, width: double.infinity),
+                    );
+                  }
+                  if (holidayController.sortedHolidays.isEmpty) {
+                    return ErrorRefreshIndicator(
+                      physics: const NeverScrollableScrollPhysics(),
+                      image: emptyNodata2,
+                      shrinkWrap: true,
+                      onRefresh: () {
+                        Get.find<HolidayController>().getHolidayInDateRange(
+                            start: Get.find<LeaveController>().fromDateView,
+                            end: Get.find<LeaveController>().endDateView);
+                      },
+                      errorMessage: 'No holiday found',
+                    );
+                  }
+                  return Obx(() => ListView.builder(
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount: holidayController.sortedHolidays.length,
+                        itemBuilder: (context, index) {
+                          final data = holidayController.sortedHolidays[index];
+                          return HolidayOrLeaveCard(
+                            borderClr: Theme.of(context).colorScheme.error,
+                            date: data.description ?? '',
+                            names: (data.label ?? [])
+                                .toString()
+                                .replaceFirst('[', '')
+                                .replaceFirst(']', ''),
+                            title: data.date ?? '',
+                          );
+                        },
+                      ));
+                }),
               ],
             ),
           ),
-          ListView.builder(
-            itemCount: 10,
-            itemBuilder: (context, index) {
-              return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 2),
-                child: HolidayOrLeaveCard(
+          // Holidays list of the year
+          Obx(() {
+            if (holidayController.isFetchingHolidays.value) {
+              return ListView.separated(
+                itemCount: 10,
+                shrinkWrap: true,
+                separatorBuilder: (context, index) => adjustHieght(5),
+                itemBuilder: (context, index) =>
+                    ShimmerLoaderTile(height: 70.h, width: double.infinity),
+              );
+            }
+            if (holidayController.holidays.isEmpty) {
+              return ErrorRefreshIndicator(
+                image: emptyNodata2,
+                shrinkWrap: true,
+                onRefresh: () {
+                  Get.find<HolidayController>().getHolidayInDateRange(
+                      start: Get.find<LeaveController>().fromDateView,
+                      end: Get.find<LeaveController>().endDateView);
+                },
+                errorMessage: 'No holiday found',
+              );
+            }
+            return ListView.builder(
+              shrinkWrap: true,
+              itemCount: holidayController.holidays.length,
+              itemBuilder: (context, index) {
+                final data = holidayController.holidays[index];
+                return HolidayOrLeaveCard(
                   borderClr: holidayBorderClr,
-                  avatars: [],
-                  date: '10th June',
-                  names: 'Adam , Joshua',
-                  title: 'Regional Holiday',
-                ),
-              );
-            },
-          ),
-          ListView.builder(
-            itemCount: 10,
-            itemBuilder: (context, index) {
-              return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 2),
-                child: HolidayOrLeaveCard(
-                  borderClr: leaveBorderClr,
-                  avatars: [],
-                  date: '23rd June - 25th June',
-                  names: 'Adam madam',
-                  title: 'Leave',
-                ),
-              );
-            },
-          ),
+                  date: data.description ?? '',
+                  names: (data.label ?? [])
+                      .toString()
+                      .replaceFirst('[', '')
+                      .replaceFirst(']', ''),
+                  title: data.date ?? '',
+                );
+              },
+            );
+          }),
+          // Team leaves
         ],
       ),
     );

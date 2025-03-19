@@ -10,7 +10,8 @@ import 'package:get/get.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class CalendarWidget extends StatefulWidget {
-  const CalendarWidget({Key? key}) : super(key: key);
+  const CalendarWidget({super.key, this.leaves = true});
+  final bool leaves;
 
   @override
   _CalendarWidgetState createState() => _CalendarWidgetState();
@@ -30,6 +31,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
         () => RefreshIndicator(
           onRefresh: () async {
             await holidayController.getHolidays();
+            if (widget.leaves) {
+              leavesController.setLeaveRangesForCalender(
+                  fromDateView: leavesController.fromDateView,
+                  endDateView: leavesController.endDateView);
+            }
           },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,37 +69,39 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 
                           // Extract blackout dates from leaves
                           List<DateTime> blackoutDates = [];
+                          if (widget.leaves) {
+                            for (var leave in leavesController.leavesrequests) {
+                              try {
+                                // Add fromDate and toDate if available
+                                if (leave.fromDate != null &&
+                                    leave.toDate != null) {
+                                  DateTime fromDate =
+                                      DateTime.parse(leave.fromDate!);
+                                  DateTime toDate =
+                                      DateTime.parse(leave.toDate!);
 
-                          for (var leave in leavesController.leavesrequests) {
-                            try {
-                              // Add fromDate and toDate if available
-                              if (leave.fromDate != null &&
-                                  leave.toDate != null) {
-                                DateTime fromDate =
-                                    DateTime.parse(leave.fromDate!);
-                                DateTime toDate = DateTime.parse(leave.toDate!);
-
-                                // Add all dates from fromDate to toDate
-                                for (DateTime d = fromDate;
-                                    d.isBefore(
-                                        toDate.add(const Duration(days: 1)));
-                                    d = d.add(const Duration(days: 1))) {
-                                  blackoutDates.add(d);
+                                  // Add all dates from fromDate to toDate
+                                  for (DateTime d = fromDate;
+                                      d.isBefore(
+                                          toDate.add(const Duration(days: 1)));
+                                      d = d.add(const Duration(days: 1))) {
+                                    blackoutDates.add(d);
+                                  }
+                                } else if (leave.fromDate != null) {
+                                  blackoutDates
+                                      .add(DateTime.parse(leave.fromDate!));
                                 }
-                              } else if (leave.fromDate != null) {
-                                blackoutDates
-                                    .add(DateTime.parse(leave.fromDate!));
-                              }
 
-                              // Add custom dates if available
-                              if (leave.customDates != null &&
-                                  leave.customDates!.isNotEmpty) {
-                                for (String dateStr in leave.customDates!) {
-                                  blackoutDates.add(DateTime.parse(dateStr));
+                                // Add custom dates if available
+                                if (leave.customDates != null &&
+                                    leave.customDates!.isNotEmpty) {
+                                  for (String dateStr in leave.customDates!) {
+                                    blackoutDates.add(DateTime.parse(dateStr));
+                                  }
                                 }
+                              } catch (e) {
+                                debugPrint("Error parsing leave date: $e");
                               }
-                            } catch (e) {
-                              debugPrint("Error parsing leave date: $e");
                             }
                           }
 
@@ -112,12 +120,17 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 
                           return SfDateRangePicker(
                             onViewChanged: (data) {
+                              if (data.visibleDateRange.startDate?.month ==
+                                  leavesController.fromDateView.month) return;
                               holidayController.getHolidayInDateRange(
                                   start: data.visibleDateRange.startDate,
                                   end: data.visibleDateRange.endDate);
-                              leavesController.setLeaveRangesForCalender(
-                                  fromDateView: data.visibleDateRange.startDate,
-                                  endDateView: data.visibleDateRange.endDate);
+                              if (widget.leaves) {
+                                leavesController.setLeaveRangesForCalender(
+                                    fromDateView:
+                                        data.visibleDateRange.startDate,
+                                    endDateView: data.visibleDateRange.endDate);
+                              }
                             },
                             controller: _controller,
                             toggleDaySelection: false,
@@ -200,15 +213,18 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                 holidayController.isFetchingHolidays.value);
                       }),
                       SizedBox(width: 20.w),
-                      Obx(() {
-                        return _buildLegendItem(context, kneon, "Leaves",
-                            loading:
-                                leavesController.isFetchingLeaveRequests.value);
-                      }),
+                      if (widget.leaves)
+                        Obx(() {
+                          return _buildLegendItem(context, kneon, "Leaves",
+                              loading: leavesController
+                                  .isFetchingLeaveRequests.value);
+                        }),
                       const Spacer(),
                       Obx(() {
                         if (holidayController.isFetchingHolidays.value ||
-                            leavesController.isFetchingLeaveRequests.value) {
+                            (widget.leaves &&
+                                leavesController
+                                    .isFetchingLeaveRequests.value)) {
                           return const LoadingAnimation(width: 0.1);
                         }
                         return kempty;

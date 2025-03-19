@@ -145,10 +145,11 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                   Obx(() => pellAndPeltController
                           .msPellAndPeltPendingLoading.value
                       ? const Padding(
-                        padding:  EdgeInsets.only(top:  15,left: 20,right: 40),
-                        child:  ShimmerLoader(itemCount: 1,height: 220, width: 300 ),
-                      ) 
-                      
+                          padding:
+                              EdgeInsets.only(top: 15, left: 20, right: 40),
+                          child: ShimmerLoader(
+                              itemCount: 1, height: 220, width: 300),
+                        )
                       : pellAndPeltController.msPellAndPeltPendingList.isEmpty
                           ? const SizedBox()
                           : SizedBox(
@@ -177,9 +178,11 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                   Obx(() => pellAndPeltController
                           .msPellAndPeltavailableLoading.value
                       ? const Padding(
-                        padding:  EdgeInsets.only(top:  15,left: 20,right: 40),
-                        child:  ShimmerLoader(itemCount: 1,height: 220, width: 300 ),
-                      ) 
+                          padding:
+                              EdgeInsets.only(top: 15, left: 20, right: 40),
+                          child: ShimmerLoader(
+                              itemCount: 1, height: 220, width: 300),
+                        )
                       : pellAndPeltController.msPellAndPeltavailbleList.isEmpty
                           ? const SizedBox()
                           : SizedBox(

@@ -17,12 +17,12 @@ class AvailableRequestsList extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.only(bottom: 30),
         child: ListView.separated(
-          scrollDirection: Axis.horizontal,
+            scrollDirection: Axis.horizontal,
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: false,
             itemBuilder: (context, index) {
               final data = peltAndPellController.peltAndPellDetailsList[index];
-             return PellAndPeltCard(
+              return PellAndPeltCard(
                   loginTime: data.availablePellAndPelt?.loginTime,
                   logoutTime: data.availablePellAndPelt?.logoutTime,
                   fromDate: data.availablePellAndPelt?.fromDate,

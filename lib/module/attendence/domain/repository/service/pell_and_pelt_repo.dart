@@ -15,6 +15,7 @@ abstract class PellAndPeltRepo {
       {required PellAndPeltRequest pellAndPeltRequest});
   Future<Either<Failure, List<PendingPellAndPeltReq>>> pellAndPeltPendingReq(
       {required GetPellAndPeltQuery pendingOrReject});
-      Future<Either<Failure,AvailableMsPellAndPelt>>availableMsPellAndPelt();
-      Future<Either<Failure,SuccessResponseModel>>assignMsPellAndPelt({required AssignPellAndPelt assignPellAndPelt});
+  Future<Either<Failure, AvailableMsPellAndPelt>> availableMsPellAndPelt();
+  Future<Either<Failure, SuccessResponseModel>> assignMsPellAndPelt(
+      {required AssignPellAndPelt assignPellAndPelt});
 }

@@ -7,7 +7,6 @@ class HolidayOrLeaveCard extends StatelessWidget {
   final String title;
   final String names;
   final String date;
-  final List<String> avatars;
   final Color borderClr;
 
   const HolidayOrLeaveCard({
@@ -15,22 +14,20 @@ class HolidayOrLeaveCard extends StatelessWidget {
     required this.title,
     required this.names,
     required this.date,
-    required this.avatars,
     required this.borderClr,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 1,
+      elevation: 0,
       child: Container(
         width: 320.w,
-        height: 100.h,
         padding: const EdgeInsets.all(10.0),
         decoration: BoxDecoration(
           borderRadius: kBorderRadius10,
           border: Border.all(
-            color: borderClr,
+            color: borderClr.withOpacity(0.3),
           ),
         ),
         child: Column(
@@ -41,7 +38,7 @@ class HolidayOrLeaveCard extends StatelessWidget {
               title,
               style: Theme.of(context).textTheme.displayMedium,
             ),
-            adjustHieght(12.h),
+            adjustHieght(7.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -59,32 +56,32 @@ class HolidayOrLeaveCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(
-                  width: 100.w,
-                  height: 40,
-                  child: const Stack(
-                    alignment: Alignment.centerRight,
-                    children: [
-                      CircleAvatar(
-                        radius: 15,
-                        backgroundColor: kblack,
-                        backgroundImage: AssetImage(
-                          dummyPersonImage,
-                        ),
-                      ),
-                      Positioned(
-                        right: 15,
-                        child: CircleAvatar(
-                          radius: 15,
-                          backgroundColor: kwhite,
-                          backgroundImage: AssetImage(
-                            userProfileDummy,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                // SizedBox(
+                //   width: 100.w,
+                //   height: 40,
+                //   child: const Stack(
+                //     alignment: Alignment.centerRight,
+                //     children: [
+                //       CircleAvatar(
+                //         radius: 15,
+                //         backgroundColor: kblack,
+                //         backgroundImage: AssetImage(
+                //           dummyPersonImage,
+                //         ),
+                //       ),
+                //       Positioned(
+                //         right: 15,
+                //         child: CircleAvatar(
+                //           radius: 15,
+                //           backgroundColor: kwhite,
+                //           backgroundImage: AssetImage(
+                //             userProfileDummy,
+                //           ),
+                //         ),
+                //       ),
+                //     ],
+                //   ),
+                // ),
               ],
             ),
           ],

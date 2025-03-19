@@ -141,7 +141,9 @@ class LeaveController extends GetxController {
           1);
 
   void setLeaveRangesForCalender(
-      {DateTime? fromDateView, DateTime? endDateView}) {
+      {DateTime? fromDateView,
+      DateTime? endDateView,
+      bool setDateOnly = false}) {
     if (fromDateView == null || endDateView == null) {
       this.fromDateView =
           DateTime(DateTime.now().year, DateTime.now().month, 1);
@@ -155,6 +157,7 @@ class LeaveController extends GetxController {
       this.fromDateView = fromDateView;
       this.endDateView = endDateView;
     }
+    if (setDateOnly) return;
     getAllLeaveInDateRange(
         fromDate: DateTimeFormater.dateTimeFormat(this.fromDateView),
         toDate: DateTimeFormater.dateTimeFormat(this.endDateView),

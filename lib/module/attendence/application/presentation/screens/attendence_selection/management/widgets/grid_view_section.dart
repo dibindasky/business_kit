@@ -85,8 +85,12 @@ class GridViewSection extends StatelessWidget {
                       .pushNamed(Routes.attendenceMsTeamTimeSheet);
                 },
                 // calender
-                () {
+                () async {
                   GoRouter.of(context).pushNamed(Routes.attendenceMsCalendar);
+                  final holidayController = Get.find<HolidayController>();
+                  leavesController.setLeaveRangesForCalender(setDateOnly: true);
+                  await holidayController.getHolidays();
+                  holidayController.getHolidayInDateRange();
                 },
                 // leave managemnet
                 if (accessController.accessToLeaveManagement.value)
@@ -136,8 +140,6 @@ class GridViewSection extends StatelessWidget {
                 images.add(myTeamActivitiesImageUrls[4]);
                 title.add(myTeamActivitiesTitles[4]);
               }
-              print('images -> ${images.length}');
-              print('title -> ${title.length}');
               return AttendenceSelectionGridView(
                 images: images,
                 onTaps: myTeamActivitiesOnTaps,

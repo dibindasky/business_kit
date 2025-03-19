@@ -16,7 +16,7 @@ class PendingRequestsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final peltAndPellController = Get.find<PeltAndPellController>();
     return SizedBox(
-      height: 220.h, 
+      height: 220.h,
       child: Obx(
         () {
           if (peltAndPellController.pellAndPeltPendingLoading.value) {

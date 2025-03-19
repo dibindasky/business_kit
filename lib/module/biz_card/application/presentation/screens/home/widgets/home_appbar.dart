@@ -32,15 +32,23 @@ class HomeAppBarWidget extends StatelessWidget {
               child: Obx(() => Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(accessController.isUser()?'User Account'
-                        :'Enterprise Account',
+                      Text(
+                        accessController.isUser()
+                            ? 'User Account'
+                            : 'Enterprise Account',
                         style: Theme.of(context)
                             .textTheme
                             .displaySmall
                             ?.copyWith(fontSize: 16),
                         overflow: TextOverflow.ellipsis,
                       ),
-                      Text(authController.companyName.value,style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kgrey),)
+                      Text(
+                        authController.companyName.value,
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(color: kgrey),
+                      )
                     ],
                   )),
             ),
@@ -58,19 +66,20 @@ class HomeAppBarWidget extends StatelessWidget {
                 border: Border.all(color: klightgrey),
                 color: Theme.of(context).colorScheme.onTertiary,
               ),
-              child: Obx(() => Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Badge(
-                      isLabelVisible: notificationController.viewed.value,
-                      child: const Center(
-                        child: Icon(
-                          Iconsax.notification,
-                          size: 20,
-                        ),
+              child: Obx(
+                () => Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Badge(
+                    isLabelVisible: notificationController.viewed.value,
+                    child: const Center(
+                      child: Icon(
+                        Iconsax.notification,
+                        size: 20,
                       ),
                     ),
                   ),
-               ),
+                ),
+              ),
             ),
           )
         ],
