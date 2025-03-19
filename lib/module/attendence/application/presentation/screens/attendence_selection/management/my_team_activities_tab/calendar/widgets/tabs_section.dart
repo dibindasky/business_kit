@@ -1,6 +1,8 @@
+import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 import '../../../../../../../../../../utils/constants/colors.dart';
 
@@ -22,6 +24,11 @@ class AttendenceMsCalendarTabsSection extends StatelessWidget {
         ),
       ),
       child: TabBar(
+        onTap: (value) {
+          if (value == 2) {
+            Get.find<TeamController>().getMyTeam();
+          }
+        },
         indicatorPadding: const EdgeInsets.all(3),
         dividerColor: Colors.transparent,
         indicatorSize: TabBarIndicatorSize.tab,

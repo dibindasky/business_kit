@@ -37,7 +37,7 @@ class _AttendenceMsPeltAndPellScreenState
                 onTap: () {
                   GoRouter.of(context)
                       .pushNamed(Routes.attendancePellAndPeltMsEmployeeList);
-                      pellAndPeltController.getAttendanceemployeeList();
+                  pellAndPeltController.getAttendanceemployeeList();
                 },
                 child: Card(
                   elevation: 1,
@@ -58,154 +58,161 @@ class _AttendenceMsPeltAndPellScreenState
               ),
               kHeight10,
               Expanded(
-                child: Obx(() => 
-                    pellAndPeltController.availableMsPellAndPeltLoading.value&&(pellAndPeltController.availableMsPellAndPelt.value.availablePellAndPelt?.isEmpty??true)
-                        ? ShimmerLoader(itemCount: 5,height: 100,width: double.infinity,seprator: kHeight10,)
-                        : ListView.separated(
-                            separatorBuilder: (context, index) {
-                              return kHeight10;
-                            },
-                            itemCount: pellAndPeltController
-                                    .availableMsPellAndPelt
-                                    .value
-                                    .availablePellAndPelt
-                                    ?.length ??
-                                0,
-                            itemBuilder: (context, index) {
-                              final availableList = pellAndPeltController
-                                  .availableMsPellAndPelt
-                                  .value
-                                  .availablePellAndPelt?[index];
-                              return Card(
-                                elevation: 0,
-                                child: Container(
-                                  width: 320.w,
-                                  // height: 90.h,
-                                  decoration: BoxDecoration(
-                                    borderRadius: kBorderRadius10,
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            left: 15, top: 10, bottom: 10),
-                                        child: Align(
-                                          alignment: Alignment.topLeft,
-                                          child:  Text(
-                                                availableList?.shift ?? '',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall,
-                                              ),
-                                        ),
+                child: Obx(() => pellAndPeltController
+                            .availableMsPellAndPeltLoading.value &&
+                        (pellAndPeltController.availableMsPellAndPelt.value
+                                .availablePellAndPelt?.isEmpty ??
+                            true)
+                    ? ShimmerLoader(
+                        itemCount: 5,
+                        height: 100,
+                        width: double.infinity,
+                        seprator: kHeight10,
+                      )
+                    : ListView.separated(
+                        separatorBuilder: (context, index) {
+                          return kHeight10;
+                        },
+                        itemCount: pellAndPeltController.availableMsPellAndPelt
+                                .value.availablePellAndPelt?.length ??
+                            0,
+                        itemBuilder: (context, index) {
+                          final availableList = pellAndPeltController
+                              .availableMsPellAndPelt
+                              .value
+                              .availablePellAndPelt?[index];
+                          return Card(
+                            elevation: 0,
+                            child: Container(
+                              width: 320.w,
+                              // height: 90.h,
+                              decoration: BoxDecoration(
+                                borderRadius: kBorderRadius10,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 15, top: 10, bottom: 10),
+                                    child: Align(
+                                      alignment: Alignment.topLeft,
+                                      child: Text(
+                                        availableList?.shift ?? '',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
                                       ),
+                                    ),
+                                  ),
 
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceEvenly,
-                                        children: [
-                                          // kWidth10,
-                                          Container(
-                                            height: 35.h,
-                                            width: 90.w,
-                                            decoration: BoxDecoration(
-                                                color: const Color.fromARGB(
-                                                    255, 233, 233, 233),
-                                                borderRadius:
-                                                    BorderRadius.circular(5)),
-                                            child: Center(
-                                                child: Text(
-                                              availableList?.workMode??'',
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      // kWidth10,
+                                      Container(
+                                        height: 35.h,
+                                        width: 90.w,
+                                        decoration: BoxDecoration(
+                                            color: const Color.fromARGB(
+                                                255, 233, 233, 233),
+                                            borderRadius:
+                                                BorderRadius.circular(5)),
+                                        child: Center(
+                                            child: Text(
+                                          availableList?.workMode ?? '',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        )),
+                                      ),
+                                      // kWidth10,
+                                      Container(
+                                        height: 35.h,
+                                        width: 90.w,
+                                        decoration: BoxDecoration(
+                                            color: const Color.fromARGB(
+                                                255, 233, 233, 233),
+                                            borderRadius:
+                                                BorderRadius.circular(5)),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Text(
+                                              'Login',
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .displaySmall,
-                                            )),
-                                          ),
-                                          // kWidth10,
-                                          Container(
-                                            height: 35.h,
-                                            width: 90.w,
-                                            decoration: BoxDecoration(
-                                                color: const Color.fromARGB(
-                                                    255, 233, 233, 233),
-                                                borderRadius:
-                                                    BorderRadius.circular(5)),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  'Login',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displaySmall
-                                                      ?.copyWith(
-                                                          fontWeight:
-                                                              FontWeight.bold),
-                                                ),
-                                                Text(availableList?.loginTime??'',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall),
-                                              ],
+                                                  .displaySmall
+                                                  ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.bold),
                                             ),
-                                          ),
-                                          // kWidth10,
-                                          Container(
-                                            height: 35.h,
-                                            width: 90.w,
-                                            decoration: BoxDecoration(
-                                                color: const Color.fromARGB(
-                                                    255, 233, 233, 233),
-                                                borderRadius:
-                                                    BorderRadius.circular(5)),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  'Logout',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displaySmall
-                                                      ?.copyWith(
-                                                          fontWeight:
-                                                              FontWeight.bold),
-                                                ),
-                                                Text(availableList?.logoutTime??'',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall),
-                                              ],
-                                            ),
-                                          ),
-                                          // kWidth10,
-                                        ],
-                                      ),
-                                      // adjustHieght(15),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            left: 15,
-                                            right: 10,
-                                            top: 10,
-                                            bottom: 15),
-                                        child: Align(
-                                          alignment: Alignment.topLeft,
-                                          child: Text(
-                                            availableList?.expectedLocationString??'',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall,
-                                          ),
+                                            Text(availableList?.loginTime ?? '',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall),
+                                          ],
                                         ),
-                                      )
+                                      ),
+                                      // kWidth10,
+                                      Container(
+                                        height: 35.h,
+                                        width: 90.w,
+                                        decoration: BoxDecoration(
+                                            color: const Color.fromARGB(
+                                                255, 233, 233, 233),
+                                            borderRadius:
+                                                BorderRadius.circular(5)),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Text(
+                                              'Logout',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                            ),
+                                            Text(
+                                                availableList?.logoutTime ?? '',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall),
+                                          ],
+                                        ),
+                                      ),
+                                      // kWidth10,
                                     ],
                                   ),
-                                ),
-                              );
-                            },
-                          )),
+                                  // adjustHieght(15),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 15,
+                                        right: 10,
+                                        top: 10,
+                                        bottom: 15),
+                                    child: Align(
+                                      alignment: Alignment.topLeft,
+                                      child: Text(
+                                        availableList?.expectedLocationString ??
+                                            '',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      )),
               )
             ],
           ),

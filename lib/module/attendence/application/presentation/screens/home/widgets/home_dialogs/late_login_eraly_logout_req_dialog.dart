@@ -100,7 +100,8 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
                             onTap: () {
                               showModalBottomSheet(
                                 context: context,
-                                isScrollControlled: true,scrollControlDisabledMaxHeightRatio: 1,
+                                isScrollControlled: true,
+                                scrollControlDisabledMaxHeightRatio: 1,
                                 builder: (BuildContext context) {
                                   return DatePickingBottomSheet(
                                     datePicker: controller
@@ -146,7 +147,6 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
                             final selectedTime = await showTimePicker(
                               barrierDismissible: true,
                               context: context,
-                              
                               initialTime: time.isEmpty
                                   ? TimeOfDay.now()
                                   : TimeOfDay(

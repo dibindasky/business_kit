@@ -20,10 +20,10 @@ class HolidayController extends GetxController {
   DateTime today = DateTime.now();
 
   Future<void> getHolidays() async {
-    if (holidays.isEmpty) {
-      isFetchingHolidays.value = true;
-      isFetchingHolidaysError.value = false;
-    }
+    // if (holidays.isEmpty) {
+    isFetchingHolidays.value = true;
+    isFetchingHolidaysError.value = false;
+    // }
 
     final result = await holidayService.getHolidays(
       holidayQueryParams: GetHolidayQueryParams(
@@ -45,6 +45,7 @@ class HolidayController extends GetxController {
   }
 
   void getHolidayInDateRange({DateTime? start, DateTime? end}) {
+    print('getHolidayInDateRange =>${start?.day}  ${end?.day}');
     if (start == null || end == null) {
       start = DateTime(today.year, today.month, 1);
       end = DateTime(today.month == 12 ? today.year + 1 : today.year,
@@ -52,13 +53,14 @@ class HolidayController extends GetxController {
     }
     start = start.subtract(const Duration(days: 1));
     end = end.add(const Duration(days: 1));
-    sortedHolidays.value = [];
+    List<Holiday> temp = [];
     for (var holiday in holidays) {
       DateTime? date = DateTime.tryParse(holiday.date ?? '');
       if (date == null) continue;
       if (date.isAfter(start) && date.isBefore(end)) {
-        sortedHolidays.add(holiday);
+        temp.add(holiday);
       }
     }
+    sortedHolidays.value = temp;
   }
 }

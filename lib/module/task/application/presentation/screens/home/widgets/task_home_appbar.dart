@@ -52,7 +52,10 @@ class TaskHomeAppBar extends StatelessWidget {
                     ),
                     Text(
                       authController.companyName.value,
-                      style: Theme.of(context).textTheme.displaySmall?.copyWith(color: kgrey),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(color: kgrey),
                     )
                   ],
                 )),

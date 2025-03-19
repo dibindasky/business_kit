@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/scroll_to_top_button.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
@@ -137,13 +138,20 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                               }
                               if (leavesController.leavesrequests.isEmpty) {
                                 return ErrorRefreshIndicator(
+                                  image: emptyNodata2,
                                   onRefresh: () {
-                                    Get.find<HolidayController>().getHolidays();
-                                    final date = DateTime.now();
+                                    Get.find<HolidayController>()
+                                        .getHolidayInDateRange(
+                                            start:
+                                                leavesController.fromDateView,
+                                            end: leavesController.endDateView);
                                     leavesController.getAllLeaveInDateRange(
-                                        fromDate: '${date.year}-01-01',
-                                        toDate: '${date.year}-12-31',
-                                        limit: 365);
+                                        fromDate:
+                                            DateTimeFormater.dateTimeFormat(
+                                                leavesController.fromDateView),
+                                        toDate: DateTimeFormater.dateTimeFormat(
+                                            leavesController.endDateView),
+                                        limit: 30);
                                   },
                                   errorMessage: 'No leaves found',
                                 );
@@ -217,6 +225,19 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                                   itemBuilder: (context, index) =>
                                       ShimmerLoaderTile(
                                           height: 70.h, width: double.infinity),
+                                );
+                              }
+                              if (holidayController.sortedHolidays.isEmpty) {
+                                return ErrorRefreshIndicator(
+                                  image: emptyNodata2,
+                                  onRefresh: () {
+                                    Get.find<HolidayController>()
+                                        .getHolidayInDateRange(
+                                            start:
+                                                leavesController.fromDateView,
+                                            end: leavesController.endDateView);
+                                  },
+                                  errorMessage: 'No holiday found',
                                 );
                               }
                               return ListView.builder(

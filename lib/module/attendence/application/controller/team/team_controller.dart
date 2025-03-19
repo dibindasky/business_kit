@@ -2,12 +2,11 @@ import 'package:bizkit/core/dipendency/di/dipendency_injection.dart';
 import 'package:bizkit/module/attendence/data/service/attendance/attendence_service.dart';
 import 'package:bizkit/module/attendence/data/service/team/team_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
-import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendance_record.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
+import 'package:bizkit/module/attendence/domain/model/team/my_team_response/team.dart';
 import 'package:bizkit/module/attendence/domain/model/team/team_time_sheet_response/team_member.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/team_repo.dart';
-import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:get/get.dart';
 
@@ -32,6 +31,9 @@ class TeamController extends GetxController {
   /// attendence response with date as key and [AttendenceResponce] as value
   RxList<AttendenceResponce> attendenceList = <AttendenceResponce>[].obs;
 
+  /// my team attendance response
+  RxList<AttendenceResponce> myTeamAttendenceList = <AttendenceResponce>[].obs;
+
   RxBool attendanceListLoading = false.obs;
 
   /// for sorting time sheet
@@ -47,6 +49,15 @@ class TeamController extends GetxController {
   /// selected date range for attendance timesheet
   Rx<DateTime> firstDate = DateTime.now().subtract(const Duration(days: 6)).obs,
       lastDate = DateTime.now().obs;
+
+  /// my teams
+  RxList<Team> myTeams = <Team>[].obs;
+
+  /// selected team
+  Rx<Team> selectedTeam = Team().obs;
+
+  /// my team list loading, error
+  RxBool myTeamListLoading = false.obs, myTeamListError = false.obs;
 
   /// change time sheet option
   void changeTimeSheetSort(String? value) {
@@ -118,6 +129,45 @@ class TeamController extends GetxController {
   }
 
   Future<void> fetchTimeSheet(
+      {required AttendenceModel attendenceModel}) async {
+    final result = await attendenceService.getAttendenceList(
+        attendenceModel: attendenceModel);
+
+    result.fold(
+      (failure) {
+        attendanceListLoading.value = false;
+      },
+      (success) {
+        success.sort((a, b) {
+          final dateA = DateTime.tryParse(a.date ?? '') ?? DateTime(0);
+          final dateB = DateTime.tryParse(b.date ?? '') ?? DateTime(0);
+          return dateB.compareTo(dateA);
+        });
+        attendenceList.value = success;
+        attendanceListLoading.value = false;
+      },
+    );
+  }
+
+  /// get my team list
+  Future<void> getMyTeam({bool refresh = false}) async {
+    if (refresh || myTeams.isEmpty) {
+      myTeamListLoading.value = true;
+    }
+    myTeamListError.value = false;
+    final result = await teamService.getMyTeams();
+    result.fold((l) => myTeamListError.value = true, (r) {
+      myTeams.value = r.teams ?? <Team>[];
+    });
+    myTeamListLoading.value = false;
+  }
+
+  Future<void> getMyTeamAttendance({Team? team}) async{
+    selectedTeam.value = team ?? Team();
+    await fetchMyTeamAttendance(attendenceModel: AttendenceModel());
+  }
+
+  Future<void> fetchMyTeamAttendance(
       {required AttendenceModel attendenceModel}) async {
     final result = await attendenceService.getAttendenceList(
         attendenceModel: attendenceModel);
