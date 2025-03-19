@@ -1,6 +1,12 @@
+import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_accept_or_reject/pell_and_pelt_accept_or_reject/pell_and_pelt_accept_or_reject.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class PellAndPeltCard extends StatelessWidget {
   const PellAndPeltCard({
@@ -9,11 +15,106 @@ class PellAndPeltCard extends StatelessWidget {
     this.logoutTime,
     this.fromDate,
     this.toDate,
+    this.isPending = false,
+    this.pellAndPeltController,
+    this.pellAndPeltId,
   });
   final String? loginTime;
   final String? logoutTime;
   final String? fromDate;
   final String? toDate;
+  final bool? isPending;
+  final PeltAndPellController? pellAndPeltController;
+  final String? pellAndPeltId;
+
+  void _showBufferTimeDialog(BuildContext context) {
+    int bufferTime = 10; // Default buffer time in minutes
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Accept Pell and Pelt',
+              style: Theme.of(context).textTheme.displayMedium),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Please select buffer time (in minutes):',
+                  style: Theme.of(context).textTheme.displaySmall),
+              kHeight15,
+              StatefulBuilder(
+                builder: (context, setState) {
+                  return Column(
+                    children: [
+                      Text('$bufferTime minutes',
+                          style: Theme.of(context).textTheme.displaySmall),
+                      kHeight15,
+                      Slider(
+                        value: bufferTime.toDouble(),
+                        min: 0,
+                        max: 60,
+                        divisions: 12,
+                        activeColor: kneon,
+                        label: bufferTime.toString(),
+                        onChanged: (double value) {
+                          setState(() {
+                            bufferTime = value.round();
+                          });
+                        },
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+          actions: [
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: kneon),
+                  backgroundColor: knill,
+                  overlayColor: knill
+
+                  // padding: const EdgeInsets.symmetric(horizontal: 40),
+                  ),
+              onPressed: () {
+                GoRouter.of(context).pop();
+              },
+              child: Text(
+                'Cancel',
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(color: kneon),
+              ),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                  overlayColor: knill
+                  // padding: const EdgeInsets.symmetric(horizontal: 40),
+                  ),
+              onPressed: () {
+                GoRouter.of(context).pop(false);
+                pellAndPeltController?.pendingReqAcceptOrReject(
+                    pellAndPeltAcceptOrReject: PellAndPeltAcceptOrReject(
+                        bufferTime: bufferTime.toString(),
+                        status: 'accepted',
+                        requestId: pellAndPeltId));
+              },
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'Accept',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +147,62 @@ class PellAndPeltCard extends StatelessWidget {
                   icon: Icons.date_range_outlined,
                   title: 'To Date',
                   time: toDate ?? ''),
+              isPending == true
+                  ? Obx(() => pellAndPeltController!.acceptOrRejectLoading.value
+                      ? const Padding(
+                          padding: EdgeInsets.all(10),
+                          child: SizedBox(
+                              height: 50, width: 50, child: LoadingAnimation()),
+                        )
+                      : Column(
+                          children: [
+                            kHeight5,
+                            Row(
+                              children: [
+                                IconButton(
+                                    onPressed: () {
+                                      showConfirmationDialog(
+                                        title: 'Reject Pell And Pelt',
+                                        actionButton: 'Reject',
+                                        heading:
+                                            'Are you sure you want to Reject this Pell and Pelt',
+                                        context,
+                                        onPressed: () {
+                                          GoRouter.of(context).pop(false);
+                                          pellAndPeltController
+                                              ?.pendingReqAcceptOrReject(
+                                                  pellAndPeltAcceptOrReject:
+                                                      PellAndPeltAcceptOrReject(
+                                                          status: 'Rejected',
+                                                          bufferTime: '10',
+                                                          requestId:
+                                                              pellAndPeltId));
+                                        },
+                                      );
+                                    },
+                                    icon: const CircleAvatar(
+                                      backgroundColor: kred,
+                                      child: Icon(
+                                        Icons.close,
+                                        color: kwhite,
+                                      ),
+                                    )),
+                                kWidth50,
+                                IconButton(
+                                    onPressed: () {
+                                      _showBufferTimeDialog(context);
+                                    },
+                                    icon: const CircleAvatar(
+                                      child: Icon(
+                                        Icons.check,
+                                        color: kwhite,
+                                      ),
+                                    ))
+                              ],
+                            )
+                          ],
+                        ))
+                  : const SizedBox(),
             ],
           ),
         ),

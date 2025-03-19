@@ -7,6 +7,7 @@ import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/assign_pell_
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/available_ms_pell_and_pelt/available_ms_pell_and_pelt.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/get_pell_and_pelt_query/get_pell_and_pelt_query.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/own_pelt_and_pell_details.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_accept_or_reject/pell_and_pelt_accept_or_reject/pell_and_pelt_accept_or_reject.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pending_pell_and_pelt_req/pending_pell_and_pelt_req.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/pell_and_pelt_repo.dart';
@@ -88,6 +89,21 @@ class PellAndPeltService implements PellAndPeltRepo {
       await apiService.post(ApiEndPoints.pellAndPeltRequest,
           data: assignPellAndPelt.toJson());
       return Right(SuccessResponseModel(message: 'peltandpellrequest success'));
+    } on DioException catch (e) {
+      return Left(Failure(message: e.toString()));
+    } catch (e) {
+      return Left(Failure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, SuccessResponseModel>> msAcceptOrReject({required PellAndPeltAcceptOrReject pellAndPeltAcceptOrReject})async {
+      try {
+        log("  ${pellAndPeltAcceptOrReject.toJson()}");
+      await apiService.patch(ApiEndPoints.pellAndPeltAcceptOrReject,
+          data: pellAndPeltAcceptOrReject.toJson());
+          
+      return Right(SuccessResponseModel(message: 'pell and pelt accept or reject success'));
     } on DioException catch (e) {
       return Left(Failure(message: e.toString()));
     } catch (e) {

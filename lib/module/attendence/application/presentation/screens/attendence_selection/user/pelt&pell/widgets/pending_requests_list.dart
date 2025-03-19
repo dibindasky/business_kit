@@ -16,16 +16,19 @@ class PendingRequestsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final peltAndPellController = Get.find<PeltAndPellController>();
     return SizedBox(
-      height: 220.h,
+      height: 210.h, 
       child: Obx(
         () {
           if (peltAndPellController.pellAndPeltPendingLoading.value) {
-            return ShimmerLoader(
-              itemCount: 5,
-              height: 180.h,
-              width: 280.w,
-              scrollDirection: Axis.horizontal,
-              seprator: kWidth5,
+            return Padding(
+              padding: const EdgeInsets.all(20),
+              child: ShimmerLoader(
+                itemCount: 1,
+                height: 180.h,
+                width: 280.w,
+                scrollDirection: Axis.horizontal,
+                seprator: kWidth5,
+              ),
             );
           } else {
             return ListView.separated(
@@ -36,7 +39,7 @@ class PendingRequestsList extends StatelessWidget {
                     peltAndPellController.pellAndPeltPendingList[index];
                 return PellAndPeltCard(
                     loginTime: data.loginTime,
-                    logoutTime: data.loginTime,
+                    logoutTime: data.logoutTime,
                     fromDate: data.fromDate,
                     toDate: data.toDate);
               },

@@ -1,5 +1,7 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/widgets/pell_and_pelt_card_widget.dart';
+import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,24 +15,37 @@ class AvailableRequestsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final peltAndPellController = Get.find<PeltAndPellController>();
     return SizedBox(
-      height: 220.h,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 30),
-        child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: false,
-            itemBuilder: (context, index) {
-              final data = peltAndPellController.peltAndPellDetailsList[index];
-              return PellAndPeltCard(
-                  loginTime: data.availablePellAndPelt?.loginTime,
-                  logoutTime: data.availablePellAndPelt?.logoutTime,
-                  fromDate: data.availablePellAndPelt?.fromDate,
-                  toDate: data.availablePellAndPelt?.toDate);
-            },
-            separatorBuilder: (context, index) => SizedBox(),
-            itemCount: peltAndPellController.peltAndPellDetailsList.length),
-      ),
+      height: 210.h,
+      child: Obx(() {
+        if (peltAndPellController.peltAndPellLoading.value) {
+          return Padding(
+            padding: const EdgeInsets.all(20),
+            child: ShimmerLoader(
+              itemCount: 1,
+              height: 180.h,
+              width: 280.w,
+              scrollDirection: Axis.horizontal,
+              seprator: kWidth5,
+            ),
+          );
+        } else {
+          return ListView.separated(
+              scrollDirection: Axis.horizontal,
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: false,
+              itemBuilder: (context, index) {
+                final data =
+                    peltAndPellController.peltAndPellDetailsList[index];
+                return PellAndPeltCard(
+                    loginTime: data.availablePellAndPelt?.loginTime,
+                    logoutTime: data.availablePellAndPelt?.logoutTime,
+                    fromDate: data.availablePellAndPelt?.fromDate,
+                    toDate: data.availablePellAndPelt?.toDate);
+              },
+              separatorBuilder: (context, index) => const SizedBox(),
+              itemCount: peltAndPellController.peltAndPellDetailsList.length);
+        }
+      }),
     );
   }
 }

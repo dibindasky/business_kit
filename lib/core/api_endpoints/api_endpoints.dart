@@ -169,6 +169,9 @@ class ApiEndPoints {
   //[ PELL & PELT MANAGEMENT SIDE]
   static const String availableMsPellAndPelt =
       '/organization/manage-pell-pelt/';
+      
+  static const String pellAndPeltAcceptOrReject =
+      '/attendance/pell-pelt-change-requests/';
 
   // [ LEAVE SECTION  ]
   static const leave = '/attendance/manage-leave-requests/';

@@ -153,7 +153,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                       : pellAndPeltController.msPellAndPeltPendingList.isEmpty
                           ? const SizedBox()
                           : SizedBox(
-                              height: 220.h,
+                              height: 255.h,
                               child: ListView.builder(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: pellAndPeltController
@@ -162,10 +162,15 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                     final data = pellAndPeltController
                                         .msPellAndPeltPendingList[index];
                                     return PellAndPeltCard(
+                                      isPending: true,
                                       loginTime: data.loginTime,
-                                      logoutTime: data.loginTime,
+                                      logoutTime: data.logoutTime,
                                       fromDate: data.fromDate,
                                       toDate: data.toDate,
+                                      pellAndPeltController:
+                                          pellAndPeltController,
+                                      pellAndPeltId: pellAndPeltController
+                                          .msPellAndPeltPendingList[index].id,
                                     );
                                   }),
                             )),
@@ -196,7 +201,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                         .msPellAndPeltavailbleList[index];
                                     return PellAndPeltCard(
                                       loginTime: data.loginTime,
-                                      logoutTime: data.loginTime,
+                                      logoutTime: data.logoutTime,
                                       fromDate: data.fromDate,
                                       toDate: data.toDate,
                                     );
