@@ -25,6 +25,7 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
             ),
             Expanded(
               child: SingleChildScrollView(
+                controller: pellAndPeltController.scrollController,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                       horizontal: 1.0, vertical: 8.0),
@@ -46,52 +47,75 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
                               separatorBuilder: (context, index) =>
                                   const SizedBox(height: 1),
                               itemCount: pellAndPeltController
-                                  .attendanceEmployeeList.length,
+                                      .attendanceEmployeeList.length +
+                                  (pellAndPeltController
+                                          .employeeListPaginationLoading.value
+                                      ? 1
+                                      : 0),
                               shrinkWrap: true,
                               itemBuilder: (context, index) {
-                                final employeeList = pellAndPeltController
-                                    .attendanceEmployeeList[index];
+                                // final employeeList = pellAndPeltController
+                                //     .attendanceEmployeeList[index];
+
+                                if (index >=
+                                    pellAndPeltController
+                                        .attendanceEmployeeList.length) {
+                                  return Padding(
+                              padding:
+                                  const EdgeInsets.only(left: 15, right: 15),
+                              child: ShimmerLoader(
+                                itemCount: 1,
+                                height: 70,
+                                width: double.infinity,
+                                seprator: kHeight10,
+                              ),
+                            );
+                                }
 
                                 return GestureDetector(
                                   onTap: () {
                                     GoRouter.of(context).pushNamed(Routes
                                         .attendancePellAndPeltMsUserDetials);
-                                    if (pellAndPeltController
-                                        .msPellAndPeltPendingList.isEmpty) {
-                                      pellAndPeltController
-                                          .fetchMsPendingPellAndPeltReq(
-                                              'pending',
-                                              employeeId:
-                                                  employeeList.employeeId);
-                                    }
-                                    if (pellAndPeltController
-                                        .msPellAndPeltavailbleList.isEmpty) {
-                                      pellAndPeltController
-                                          .fetchMsAvailblePellAndPeltReq(
-                                              'accepted',
-                                              employeeId:
-                                                  employeeList.employeeId);
-                                    }
+
+                                    pellAndPeltController
+                                        .fetchMsPendingPellAndPeltReq('pending',
+                                            employeeId:
+                                                pellAndPeltController
+                                    .attendanceEmployeeList[index].employeeId);
+
+                                    pellAndPeltController
+                                        .fetchMsAvailblePellAndPeltReq(
+                                            'accepted',
+                                            employeeId:
+                                                pellAndPeltController
+                                    .attendanceEmployeeList[index].employeeId);
                                     pellAndPeltController
                                         .msUserDetailfromEmployeeList
-                                        .value = employeeList;
+                                        .value = pellAndPeltController
+                                    .attendanceEmployeeList[index];
                                   },
                                   child: FadeInRight(
                                     animate: true,
                                     child: Hero(
-                                      tag: employeeList.employeeId ?? '',
+                                      tag: pellAndPeltController
+                                    .attendanceEmployeeList[index].employeeId ?? '',
                                       child: Padding(
                                         padding: const EdgeInsets.only(
                                             left: 15, right: 15),
                                         child: EmployeeTimeSheetContainer(
                                           employeProfile:
-                                              employeeList.profilePicture ?? '',
-                                          attendence: employeeList.status ?? '',
+                                              pellAndPeltController
+                                    .attendanceEmployeeList[index].profilePicture ?? '',
+                                          attendence: pellAndPeltController
+                                    .attendanceEmployeeList[index].status ?? '',
                                           employeDesignation:
-                                              employeeList.email ?? '',
-                                          employeName: employeeList.name ?? '',
+                                              pellAndPeltController
+                                    .attendanceEmployeeList[index].email ?? '',
+                                          employeName: pellAndPeltController
+                                    .attendanceEmployeeList[index].name ?? '',
                                           attendenceColor:
-                                              employeeList.status == 'present'
+                                              pellAndPeltController
+                                    .attendanceEmployeeList[index].status == 'present'
                                                   ? kgreen
                                                   : klightred,
                                         ),

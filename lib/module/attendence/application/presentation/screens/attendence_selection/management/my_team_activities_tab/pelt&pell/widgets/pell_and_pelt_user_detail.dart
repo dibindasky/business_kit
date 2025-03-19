@@ -145,14 +145,15 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                   Obx(() => pellAndPeltController
                           .msPellAndPeltPendingLoading.value
                       ? const Padding(
-                        padding:  EdgeInsets.only(top:  15,left: 20,right: 40),
-                        child:  ShimmerLoader(itemCount: 1,height: 220, width: 300 ),
-                      ) 
-                      
+                          padding:
+                              EdgeInsets.only(top: 15, left: 20, right: 40),
+                          child: ShimmerLoader(
+                              itemCount: 1, height: 220, width: 300),
+                        )
                       : pellAndPeltController.msPellAndPeltPendingList.isEmpty
                           ? const SizedBox()
                           : SizedBox(
-                              height: 220.h,
+                              height: 255.h,
                               child: ListView.builder(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: pellAndPeltController
@@ -161,10 +162,15 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                     final data = pellAndPeltController
                                         .msPellAndPeltPendingList[index];
                                     return PellAndPeltCard(
+                                      isPending: true,
                                       loginTime: data.loginTime,
-                                      logoutTime: data.loginTime,
+                                      logoutTime: data.logoutTime,
                                       fromDate: data.fromDate,
                                       toDate: data.toDate,
+                                      pellAndPeltController:
+                                          pellAndPeltController,
+                                      pellAndPeltId: pellAndPeltController
+                                          .msPellAndPeltPendingList[index].id,
                                     );
                                   }),
                             )),
@@ -177,9 +183,11 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                   Obx(() => pellAndPeltController
                           .msPellAndPeltavailableLoading.value
                       ? const Padding(
-                        padding:  EdgeInsets.only(top:  15,left: 20,right: 40),
-                        child:  ShimmerLoader(itemCount: 1,height: 220, width: 300 ),
-                      ) 
+                          padding:
+                              EdgeInsets.only(top: 15, left: 20, right: 40),
+                          child: ShimmerLoader(
+                              itemCount: 1, height: 220, width: 300),
+                        )
                       : pellAndPeltController.msPellAndPeltavailbleList.isEmpty
                           ? const SizedBox()
                           : SizedBox(
@@ -193,7 +201,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                         .msPellAndPeltavailbleList[index];
                                     return PellAndPeltCard(
                                       loginTime: data.loginTime,
-                                      logoutTime: data.loginTime,
+                                      logoutTime: data.logoutTime,
                                       fromDate: data.fromDate,
                                       toDate: data.toDate,
                                     );

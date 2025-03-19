@@ -9,6 +9,7 @@ import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/assign_pell_
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/available_ms_pell_and_pelt/available_ms_pell_and_pelt.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/get_pell_and_pelt_query/get_pell_and_pelt_query.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/own_pelt_and_pell_details/pell_and_pelt_details.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_accept_or_reject/pell_and_pelt_accept_or_reject/pell_and_pelt_accept_or_reject.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_request/pell_and_pelt_request.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pending_pell_and_pelt_req/pending_pell_and_pelt_req.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/pell_and_pelt_repo.dart';
@@ -70,7 +71,20 @@ class PeltAndPellController extends GetxController {
   void onInit() {
     fetchPeltAndPellDetails();
     fetchPendingPellAndPelReq('pending');
+    scrollController.addListener(scrollListener);
     super.onInit();
+  }
+
+  ScrollController scrollController = ScrollController();
+  RxBool employeeListPaginationLoading = false.obs;
+  int pageSize = 15;
+  int pageNumber = 1;
+
+  void scrollListener() {
+    if (scrollController.position.pixels ==
+        scrollController.position.maxScrollExtent) {
+      getAttendanceemployeeList(pagination: true);
+    }
   }
 
   Future<void> fetchPeltAndPellDetails() async {
@@ -257,25 +271,42 @@ class PeltAndPellController extends GetxController {
   RxList<AttendenceResponce> attendanceEmployeeList =
       <AttendenceResponce>[].obs;
 
-      Rx<AttendenceResponce>msUserDetailfromEmployeeList=AttendenceResponce().obs;
+  Rx<AttendenceResponce> msUserDetailfromEmployeeList =
+      AttendenceResponce().obs;
 
-  Future<void> getAttendanceemployeeList() async {
-    employeeListLoading.value = true;
+  Future<void> getAttendanceemployeeList({bool pagination = false}) async {
+    if (pagination) {
+      pageSize += 15;
+      pageNumber += 1;
+      employeeListPaginationLoading.value = true;
+    } else {
+      pageNumber = 1;
+      pageSize = 15;
+      employeeListLoading.value = true;
+    }
     final date = DateTimeFormater.dateTimeFormat(
       DateTime.now(),
     );
 
     final result = await attendenceService.getAttendenceList(
-        attendenceModel: AttendenceModel(fromDate: date, toDate: date));
+        attendenceModel: AttendenceModel(
+            fromDate: date,
+            toDate: date,
+            page: pageNumber,
+            pageSize: pageSize));
     result.fold(
       (failure) {
         employeeListLoading.value = false;
+        employeeListPaginationLoading.value = false;
       },
       (success) {
-        for (AttendenceResponce data in success) {
-          attendanceEmployeeList.add(data);
+        if (pagination) {
+          attendanceEmployeeList.addAll(success);
+        } else {
+          attendanceEmployeeList.assignAll(success);
         }
         employeeListLoading.value = false;
+        employeeListPaginationLoading.value = false;
       },
     );
   }
@@ -285,12 +316,29 @@ class PeltAndPellController extends GetxController {
     final result = await pellAndPeltService.assignMsPellAndPelt(
         assignPellAndPelt: AssignPellAndPelt(
             branchId: branchId,
-            employeeIds: [msUserDetailfromEmployeeList.value.employeeId??''],
+            employeeIds: [msUserDetailfromEmployeeList.value.employeeId ?? ''],
             pellPeltId: pellAndPeltId));
     result.fold((failure) {
       showCustomToast(message: 'failed to assign the pell and pelt');
     }, (success) {
       showCustomToast(message: 'successfully assign the pell and pelt');
     });
+  }
+
+  RxBool acceptOrRejectLoading =
+      false.obs;
+
+  pendingReqAcceptOrReject(
+      {PellAndPeltAcceptOrReject? pellAndPeltAcceptOrReject}) async {
+        acceptOrRejectLoading.value=true;
+    final result = await pellAndPeltService.msAcceptOrReject( 
+        pellAndPeltAcceptOrReject: pellAndPeltAcceptOrReject!);
+    result.fold((failure) {
+      showCustomToast(message: 'failed to accept or reject the pell and pelt');
+    }, (success) {
+      showCustomToast(
+          message: 'successfully done accept or reject the pell and pelt');
+    });
+    acceptOrRejectLoading.value=false;
   }
 }
