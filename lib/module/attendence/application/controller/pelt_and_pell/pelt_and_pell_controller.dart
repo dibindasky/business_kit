@@ -57,16 +57,23 @@ class PeltAndPellController extends GetxController {
   ///this formKey used for validating the formKeypeltAndPellReq
   GlobalKey<FormState> fomrKeypeltAndPellReq = GlobalKey<FormState>();
 
-  ///variable created for loading for the available pell and pelt.
+  ///variable created for loading for the management available pell and pelt.
   RxBool availableMsPellAndPeltLoading = false.obs;
 
-  ///variable created for assign the available pell and pelt.
+  ///this variable for available pell and pelt of management.
   Rx<AvailableMsPellAndPelt> availableMsPellAndPelt =
       AvailableMsPellAndPelt().obs;
 
+  ///user side own pending pell and pelt list
   RxBool pellAndPeltPendingLoading = false.obs;
   RxList<PendingPellAndPeltReq> pellAndPeltPendingList =
       <PendingPellAndPeltReq>[].obs;
+
+  ///user side own availble pell and pelt list
+  RxBool pellAndPeltAvailableLoading = false.obs;
+  RxList<PendingPellAndPeltReq> pellAndPeltAvailbleList =
+      <PendingPellAndPeltReq>[].obs;
+
   @override
   void onInit() {
     fetchPeltAndPellDetails();
@@ -87,6 +94,7 @@ class PeltAndPellController extends GetxController {
     }
   }
 
+  ///this function for user side geting user details of pell and pelt
   Future<void> fetchPeltAndPellDetails() async {
     peltAndPellLoading.value = true;
 
@@ -143,6 +151,7 @@ class PeltAndPellController extends GetxController {
 
   RxBool pellAndPeltReqLoading = false.obs;
 
+  ///function created for user side pell and pelt create and request to the management
   Future<void> peltAndPellRequest(BuildContext context) async {
     loginTimeReq.isEmpty
         ? errorCheckReq.value = true
@@ -195,6 +204,7 @@ class PeltAndPellController extends GetxController {
     }
   }
 
+  ///user side pending pell and pelt
   Future<void> fetchPendingPellAndPelReq(String pendingOrReject) async {
     pellAndPeltPendingLoading.value = true;
     final result = await pellAndPeltService.pellAndPeltPendingReq(
@@ -209,55 +219,92 @@ class PeltAndPellController extends GetxController {
     pellAndPeltPendingLoading.value = false;
   }
 
+  ///user side available pell and pelt
+  Future<void> fetchAvailblePellAndPelReq(String pendingOrReject) async {
+    pellAndPeltAvailableLoading.value = true;
+    final result = await pellAndPeltService.pellAndPeltPendingReq(
+        pendingOrReject: GetPellAndPeltQuery(statusType: pendingOrReject));
+    result.fold((failed) {
+      // showCustomToast(message: 'failed to fetch pending pell and pelt request');
+      pellAndPeltAvailableLoading.value = false;
+    }, (success) {
+      pellAndPeltAvailbleList.value = success;
+      pellAndPeltAvailableLoading.value = false;
+    });
+    pellAndPeltAvailableLoading.value = false;
+  }
+
+  ///management side an employee's pending pell and pelt list
   RxList<PendingPellAndPeltReq> msPellAndPeltPendingList =
       <PendingPellAndPeltReq>[].obs;
 
+  ///management side an employee's pending pell and pelt loading
   RxBool msPellAndPeltPendingLoading = false.obs;
+
+  ///management side an employee's pending pell and pelt error check (if the function call is failure)
+  RxBool msPellAndPeltPendingErrorCheck = false.obs;
+
+  ///management side an employee's pending pell and pelt list requests
   Future<void> fetchMsPendingPellAndPeltReq(String pendingOrReject,
       {String? employeeId}) async {
     msPellAndPeltPendingLoading.value = true;
     final result = await pellAndPeltService.pellAndPeltPendingReq(
         pendingOrReject: GetPellAndPeltQuery(
-            statusType: pendingOrReject, employeeId: employeeId));
+            statusType: pendingOrReject,
+            employeeId:
+                employeeId ?? msUserDetailfromEmployeeList.value.employeeId));
     result.fold((failed) {
+      msPellAndPeltPendingErrorCheck.value = true;
       showCustomToast(
           message: 'failed to fetch ms user pending pell and pelt request');
       msPellAndPeltPendingLoading.value = false;
     }, (success) {
+      msPellAndPeltPendingErrorCheck.value = false;
       msPellAndPeltPendingList.value = success;
       msPellAndPeltPendingLoading.value = false;
     });
     msPellAndPeltPendingLoading.value = false;
   }
-
+  ///management side an employee's available pell and pelt list
   RxList<PendingPellAndPeltReq> msPellAndPeltavailbleList =
       <PendingPellAndPeltReq>[].obs;
-
+  ///management side an employee's availble pell and pelt loading
   RxBool msPellAndPeltavailableLoading = false.obs;
+  ///management side an employee's available pell and pelt error check(if got  any error in the api call or got failure in the api call)
+  RxBool msPellAndPeltavailableErrorCheck = false.obs;
+
+  ///management side an employee's available pell and pelt
   Future<void> fetchMsAvailblePellAndPeltReq(String pendingOrReject,
       {String? employeeId}) async {
     msPellAndPeltavailableLoading.value = true;
     final result = await pellAndPeltService.pellAndPeltPendingReq(
         pendingOrReject: GetPellAndPeltQuery(
-            statusType: pendingOrReject, employeeId: employeeId));
+            statusType: pendingOrReject,
+            employeeId:
+                employeeId ?? msUserDetailfromEmployeeList.value.employeeId));
     result.fold((failed) {
+      msPellAndPeltavailableErrorCheck.value = true;
       showCustomToast(
           message: 'failed to fetch ms user pending pell and pelt request');
       msPellAndPeltavailableLoading.value = false;
     }, (success) {
+      msPellAndPeltavailableErrorCheck.value = false;
       msPellAndPeltavailbleList.value = success;
       msPellAndPeltavailableLoading.value = false;
     });
     msPellAndPeltavailableLoading.value = false;
   }
 
+  RxBool errorCheck = false.obs;
   Future<void> getAvailableMsPellAndPelt() async {
     availableMsPellAndPeltLoading.value = true;
     final result = await pellAndPeltService.availableMsPellAndPelt();
     result.fold((failure) {
       showCustomToast(message: 'failed to fetch avilable pell and pelt');
       availableMsPellAndPeltLoading.value = false;
+      errorCheck.value = true;
     }, (success) {
+      errorCheck.value = false;
       availableMsPellAndPeltLoading.value = false;
       availableMsPellAndPelt.value = success;
       log(availableMsPellAndPelt.toJson());
@@ -268,6 +315,7 @@ class PeltAndPellController extends GetxController {
   final attendanceController = Get.find<AttendenceController>();
   final AttendenceRepo attendenceService = AttendenceService();
   RxBool employeeListLoading = false.obs;
+  RxBool employeeListErrorCheck = false.obs;
   RxList<AttendenceResponce> attendanceEmployeeList =
       <AttendenceResponce>[].obs;
 
@@ -275,8 +323,11 @@ class PeltAndPellController extends GetxController {
       AttendenceResponce().obs;
 
   Future<void> getAttendanceemployeeList({bool pagination = false}) async {
+    if(pagination&&employeeListPaginationLoading.value){
+      return; 
+    } 
     if (pagination) {
-      pageSize += 15;
+      
       pageNumber += 1;
       employeeListPaginationLoading.value = true;
     } else {
@@ -285,7 +336,7 @@ class PeltAndPellController extends GetxController {
       employeeListLoading.value = true;
     }
     final date = DateTimeFormater.dateTimeFormat(
-      DateTime.now(),
+      DateTime.now(), 
     );
 
     final result = await attendenceService.getAttendenceList(
@@ -296,13 +347,16 @@ class PeltAndPellController extends GetxController {
             pageSize: pageSize));
     result.fold(
       (failure) {
+        employeeListErrorCheck.value = true;
         employeeListLoading.value = false;
         employeeListPaginationLoading.value = false;
       },
       (success) {
         if (pagination) {
+          employeeListErrorCheck.value = false;
           attendanceEmployeeList.addAll(success);
         } else {
+          employeeListErrorCheck.value = false;
           attendanceEmployeeList.assignAll(success);
         }
         employeeListLoading.value = false;
@@ -311,8 +365,10 @@ class PeltAndPellController extends GetxController {
     );
   }
 
+  RxList<String>assignPellAndPeltListLoading=[''].obs;
   Future<void> assignpPellAndPelt(
       {required String branchId, required String pellAndPeltId}) async {
+        assignPellAndPeltListLoading.add(pellAndPeltId);
     final result = await pellAndPeltService.assignMsPellAndPelt(
         assignPellAndPelt: AssignPellAndPelt(
             branchId: branchId,
@@ -323,22 +379,29 @@ class PeltAndPellController extends GetxController {
     }, (success) {
       showCustomToast(message: 'successfully assign the pell and pelt');
     });
+    assignPellAndPeltListLoading.remove(pellAndPeltId);
   }
 
-  RxBool acceptOrRejectLoading =
-      false.obs;
+  RxList<String>acceptOrRejectListLoading=[''].obs;
 
   pendingReqAcceptOrReject(
       {PellAndPeltAcceptOrReject? pellAndPeltAcceptOrReject}) async {
-        acceptOrRejectLoading.value=true;
-    final result = await pellAndPeltService.msAcceptOrReject( 
+        acceptOrRejectListLoading.add(pellAndPeltAcceptOrReject?.requestId??'');
+    final result = await pellAndPeltService.msAcceptOrReject(
         pellAndPeltAcceptOrReject: pellAndPeltAcceptOrReject!);
     result.fold((failure) {
       showCustomToast(message: 'failed to accept or reject the pell and pelt');
     }, (success) {
+      var pellIndex = msPellAndPeltPendingList.indexWhere(
+          (value) => value.id == pellAndPeltAcceptOrReject.requestId);
+      if (pellAndPeltAcceptOrReject.status == 'accepted') {
+        msPellAndPeltavailbleList.insert(
+            0, msPellAndPeltPendingList[pellIndex]);
+      }
+      msPellAndPeltPendingList.removeAt(pellIndex);
       showCustomToast(
           message: 'successfully done accept or reject the pell and pelt');
     });
-    acceptOrRejectLoading.value=false;
+     acceptOrRejectListLoading.add(pellAndPeltAcceptOrReject.requestId??'');
   }
 }

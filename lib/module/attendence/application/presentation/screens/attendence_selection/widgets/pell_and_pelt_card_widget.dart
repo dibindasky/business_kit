@@ -148,7 +148,8 @@ class PellAndPeltCard extends StatelessWidget {
                   title: 'To Date',
                   time: toDate ?? ''),
               isPending == true
-                  ? Obx(() => pellAndPeltController!.acceptOrRejectLoading.value
+                  ? Obx(() => pellAndPeltController!.acceptOrRejectListLoading
+                          .contains(pellAndPeltId)
                       ? const Padding(
                           padding: EdgeInsets.all(10),
                           child: SizedBox(
@@ -159,45 +160,72 @@ class PellAndPeltCard extends StatelessWidget {
                             kHeight5,
                             Row(
                               children: [
-                                IconButton(
-                                    onPressed: () {
-                                      showConfirmationDialog(
-                                        title: 'Reject Pell And Pelt',
-                                        actionButton: 'Reject',
-                                        heading:
-                                            'Are you sure you want to Reject this Pell and Pelt',
-                                        context,
-                                        onPressed: () {
-                                          GoRouter.of(context).pop(false);
-                                          pellAndPeltController
-                                              ?.pendingReqAcceptOrReject(
-                                                  pellAndPeltAcceptOrReject:
-                                                      PellAndPeltAcceptOrReject(
-                                                          status: 'Rejected',
-                                                          bufferTime: '10',
-                                                          requestId:
-                                                              pellAndPeltId));
-                                        },
-                                      );
-                                    },
-                                    icon: const CircleAvatar(
-                                      backgroundColor: kred,
-                                      child: Icon(
-                                        Icons.close,
-                                        color: kwhite,
+                                TextButton(
+                                  onPressed: () {
+                                    showConfirmationDialog(
+                                      title: 'Reject Pell And Pelt',
+                                      actionButton: 'Reject',
+                                      heading:
+                                          'Are you sure you want to Reject this Pell and Pelt',
+                                      context,
+                                      onPressed: () {
+                                        pellAndPeltController
+                                            ?.pendingReqAcceptOrReject(
+                                                pellAndPeltAcceptOrReject:
+                                                    PellAndPeltAcceptOrReject(
+                                                        status: 'rejected',
+                                                        bufferTime: '10',
+                                                        requestId:
+                                                            pellAndPeltId));
+                                      },
+                                    );
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                        border: Border.all(color: kneon)),
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: 10,
+                                          right: 10,
+                                          top: 5,
+                                          bottom: 5),
+                                      child: Text(
+                                        "Reject",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kblack),
                                       ),
-                                    )),
+                                    ),
+                                  ),
+                                ),
                                 kWidth50,
-                                IconButton(
-                                    onPressed: () {
-                                      _showBufferTimeDialog(context);
-                                    },
-                                    icon: const CircleAvatar(
-                                      child: Icon(
-                                        Icons.check,
-                                        color: kwhite,
+                                TextButton(
+                                  onPressed: () {
+                                    _showBufferTimeDialog(context);
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                        border: Border.all(color: kGreyNormal),
+                                        color: kneon),
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: 10,
+                                          right: 10,
+                                          top: 5,
+                                          bottom: 5),
+                                      child: Text(
+                                        "Accept",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(color: kwhite),
                                       ),
-                                    ))
+                                    ),
+                                  ),
+                                )
                               ],
                             )
                           ],

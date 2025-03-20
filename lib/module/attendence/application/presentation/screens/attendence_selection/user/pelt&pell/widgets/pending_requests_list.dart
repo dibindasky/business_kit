@@ -43,7 +43,7 @@ class PendingRequestsList extends StatelessWidget {
                     fromDate: data.fromDate,
                     toDate: data.toDate);
               },
-              separatorBuilder: (context, index) => SizedBox(),
+              separatorBuilder: (context, index) =>const SizedBox(),
             );
           }
         },
