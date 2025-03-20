@@ -2,17 +2,15 @@ import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/widgets/late_login_card.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/widgets/time_sheet_list_activity.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/activity_container_widget.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/break_in_confirmation_dialog.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendance_record.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
-import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/break.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
-import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
+import 'package:bizkit/utils/widgets/easy_date_time_calendar.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:flutter/material.dart';
@@ -48,7 +46,15 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
               AttendanceTimeSheetSortDropDown(
                   attendanceController: attendanceController),
               // calender & list view
-              const DateSelectionAttendanceTimeSheet(),
+              Obx(() => DateSelectionAttendanceTimeSheet(
+                    loading: attendanceController.timeSheetCalenderLoader.value,
+                    onPressed: (date) {
+                      attendanceController.handleDateSelection(date);
+                    },
+                    firstDate: attendanceController.firstDate.value,
+                    lastDate: attendanceController.lastDate.value,
+                    focusDate: attendanceController.selectedDate.value,
+                  )),
               // leaves
               Obx(() {
                 final date = DateTimeFormater.dateTimeFormat(
@@ -199,150 +205,6 @@ class AttendanceTimeSheetSortDropDown extends StatelessWidget {
         )
       ],
     );
-  }
-}
-
-class DateSelectionAttendanceTimeSheet extends StatelessWidget {
-  const DateSelectionAttendanceTimeSheet({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final attendanceController = Get.find<AttendenceController>();
-    return Obx(() => attendanceController.timeSheetCalenderLoader.value
-        ? SizedBox(
-            height: 80,
-            child: ShimmerLoader(
-              itemCount: 5,
-              height: 80,
-              width: 70,
-              seprator: adjustWidth(5),
-              scrollDirection: Axis.horizontal,
-            ),
-          )
-        : EasyInfiniteDateTimeLine(
-            timeLineProps: const EasyTimeLineProps(
-              vPadding: 20,
-              hPadding: 0,
-            ),
-            firstDate: attendanceController.firstDate.value,
-            lastDate: attendanceController.lastDate.value,
-            focusDate: attendanceController.selectedDate.value,
-            showTimelineHeader: false,
-            itemBuilder: (context, date, isSelected, onTap) {
-              return GestureDetector(
-                  onTap: () {
-                    onTap();
-                    attendanceController.handleDateSelection(date);
-                  },
-                  child: Stack(
-                    children: [
-                      Card(
-                        elevation: isSelected ? 3 : 1,
-                        margin: const EdgeInsets.all(1),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 300),
-                          decoration: BoxDecoration(
-                            borderRadius: kBorderRadius5,
-                            color: isSelected
-                                ? Theme.of(context).colorScheme.primary
-                                : Theme.of(context).colorScheme.onTertiary,
-                          ),
-                          padding: const EdgeInsets.all(5),
-                          margin: EdgeInsets.symmetric(
-                              vertical: isSelected ? 0 : 5.h,
-                              horizontal: isSelected ? 0 : 3.w),
-                          height: 70.h,
-                          width: isSelected ? 90.w : 70.w,
-                          child: Center(
-                            child: FittedBox(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        DateTimeFormater.getWeekDay(
-                                            date.weekday),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(
-                                              color:
-                                                  isSelected ? kwhite : kblack,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                  adjustHieght(3),
-                                  Row(
-                                    children: [
-                                      Text(
-                                        date.day.toString(),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displayMedium
-                                            ?.copyWith(
-                                              fontSize: 17.sp,
-                                              color:
-                                                  isSelected ? kwhite : kblack,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      if (date.day == 1)
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: RotatedBox(
-                            quarterTurns: -1,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: const BorderRadius.only(
-                                    topLeft: Radius.circular(8),
-                                    topRight: Radius.circular(8)),
-                                color: isSelected ? kwhite : kneon,
-                              ),
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 2,
-                                horizontal: 2,
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    (date.day == 1 && date.month == 1)
-                                        ? date.year.toString()
-                                        : DateTimeFormater.getMonthFull(
-                                            date.month),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall
-                                        ?.copyWith(
-                                            color: isSelected ? kneon : kwhite),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        )
-                    ],
-                  ));
-            },
-            activeColor: kneon,
-            selectionMode: const SelectionMode.autoCenter(),
-            onDateChange: (date) {
-              // attendanceController.handleDateSelection(date);
-            },
-          ));
   }
 }
 

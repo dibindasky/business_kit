@@ -13,6 +13,9 @@ AttendenceModel _$AttendenceModelFromJson(Map<String, dynamic> json) =>
       toDate: json['to_date'] as String?,
       page: json['page'] as int?,
       pageSize: json['page_size'] as int?,
+      employeeIds: (json['employee_ids'] as List<dynamic>?)
+          ?.map((e) => e.toString())
+          .toList(),
     );
 
 Map<String, dynamic> _$AttendenceModelToJson(AttendenceModel instance) =>
@@ -22,4 +25,5 @@ Map<String, dynamic> _$AttendenceModelToJson(AttendenceModel instance) =>
       'to_date': instance.toDate,
       'page': instance.page,
       'page_size': instance.pageSize,
+      'employee_ids': instance.employeeIds,
     };

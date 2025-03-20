@@ -1,5 +1,6 @@
 import 'package:bizkit/core/routes/fade_transition/fade_transition.dart';
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/calendar/team_leaves_attendance_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/pelt&pell/widgets/pell_and_pelt_user_detail.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/pelt&pell/widgets/pell_pelt_employee_list.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/managementside_attendence_selection.dart';
@@ -1408,6 +1409,17 @@ class GoRouterConfig {
         return FadeTransitionPage(
           key: state.pageKey,
           child: const PellAndPeltMsUserDetails(),
+        );
+      },
+    ),
+
+    GoRoute(
+      name: Routes.attendanceMSTeamAttendanceAndLeaves,
+      path: Routes.attendanceMSTeamAttendanceAndLeaves,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const ScreenTeamAttendanceAndLeavesList(),
         );
       },
     ),

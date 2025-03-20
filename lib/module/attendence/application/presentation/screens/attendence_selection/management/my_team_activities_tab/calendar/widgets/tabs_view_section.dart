@@ -1,3 +1,4 @@
+import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
@@ -12,6 +13,7 @@ import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
   final TabController tabController;
@@ -26,80 +28,6 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
       child: TabBarView(
         controller: tabController,
         children: [
-          Obx(() {
-            return ListView.builder(
-              itemCount: teamController.myTeams.length,
-              itemBuilder: (context, index) {
-                final data = teamController.myTeams[index];
-                return Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 0, horizontal: 2),
-                  child: Card(
-                    elevation: 1,
-                    child: Column(
-                      children: [
-                        HolidayOrLeaveCard(
-                          borderClr: Theme.of(context).primaryColor,
-                          date: 'Head : ${data.teamHead?.name ?? 'N/A'}',
-                          names: '${(data.teamMembers?.length ?? 0)} members',
-                          title: data.teamName ?? "N/A",
-                        ),
-                        adjustHieght(10),
-                        SizedBox(
-                          height: 70.h,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: (data.teamMembers?.length ?? 0) + 1,
-                            itemBuilder: (context, index) {
-                              final member = index == 0
-                                  ? data.teamHead!
-                                  : data.teamMembers![index - 1];
-                              return SizedBox(
-                                width: 70.h,
-                                child: Card(
-                                  elevation: index == 0 ? 3 : 1,
-                                  child: Column(children: [
-                                    CircleAvatar(
-                                      child: NetworkImageWithLoader(
-                                        member.profilePicture ?? '',
-                                        radius: 360,
-                                        errorWidget: const CircleAvatar(
-                                          child: Icon(Icons.person),
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      member.name ?? '',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelSmall,
-                                      textAlign: TextAlign.center,
-                                    )
-                                  ]),
-                                ),
-                              );
-                            },
-                            separatorBuilder: (context, index) =>
-                                adjustWidth(5),
-                          ),
-                        ),
-                        adjustHieght(5),
-                        EventButton(
-                            margin: const EdgeInsets.symmetric(horizontal: 5),
-                            borderRadius: 10,
-                            showGradiant: false,
-                            text: 'Check Team Leaves Status',
-                            onTap: () {},
-                            width: double.infinity),
-                        adjustHieght(5),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            );
-          }),
-
           // All tab with calender
           SingleChildScrollView(
             child: Column(
@@ -201,8 +129,120 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
             );
           }),
           // Team leaves
+          const AttendanceMsLeavesTeamWidgetTab(),
         ],
       ),
     );
+  }
+}
+
+class AttendanceMsLeavesTeamWidgetTab extends StatelessWidget {
+  const AttendanceMsLeavesTeamWidgetTab({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final teamController = Get.find<TeamController>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      teamController.getMyTeam();
+    });
+    return Obx(() {
+      if (teamController.myTeamListLoading.value) {
+        return ListView.separated(
+          itemCount: 10,
+          shrinkWrap: true,
+          separatorBuilder: (context, index) => adjustHieght(5),
+          itemBuilder: (context, index) =>
+              ShimmerLoaderTile(height: 150.h, width: double.infinity),
+        );
+      }
+      if (teamController.myTeams.isEmpty) {
+        return ErrorRefreshIndicator(
+          image: emptyNodata2,
+          shrinkWrap: true,
+          onRefresh: () {
+            teamController.getMyTeam();
+          },
+          errorMessage: 'No teams found',
+        );
+      }
+      return RefreshIndicator(
+        onRefresh: () async {
+          await teamController.getMyTeam();
+        },
+        child: ListView.builder(
+          itemCount: teamController.myTeams.length,
+          itemBuilder: (context, index) {
+            final data = teamController.myTeams[index];
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 2),
+              child: Card(
+                elevation: 1,
+                child: Column(
+                  children: [
+                    HolidayOrLeaveCard(
+                      borderClr: Theme.of(context).primaryColor,
+                      date: 'Head : ${data.teamHead?.name ?? 'N/A'}',
+                      names: '${(data.teamMembers?.length ?? 0)} members',
+                      title: data.teamName ?? "N/A",
+                    ),
+                    adjustHieght(10),
+                    SizedBox(
+                      height: 70.h,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: (data.teamMembers?.length ?? 0) + 1,
+                        itemBuilder: (context, index) {
+                          final member = index == 0
+                              ? data.teamHead!
+                              : data.teamMembers![index - 1];
+                          return SizedBox(
+                            width: 70.h,
+                            child: Card(
+                              elevation: index == 0 ? 3 : 1,
+                              child: Column(children: [
+                                CircleAvatar(
+                                  child: NetworkImageWithLoader(
+                                    member.profilePicture ?? '',
+                                    radius: 360,
+                                    errorWidget: const CircleAvatar(
+                                      child: Icon(Icons.person),
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  member.name ?? '',
+                                  style: Theme.of(context).textTheme.labelSmall,
+                                  textAlign: TextAlign.center,
+                                )
+                              ]),
+                            ),
+                          );
+                        },
+                        separatorBuilder: (context, index) => adjustWidth(5),
+                      ),
+                    ),
+                    adjustHieght(5),
+                    EventButton(
+                        margin: const EdgeInsets.symmetric(horizontal: 5),
+                        borderRadius: 10,
+                        showGradiant: false,
+                        text: 'Check Team Leaves Status',
+                        onTap: () {
+                          GoRouter.of(context).pushNamed(
+                              Routes.attendanceMSTeamAttendanceAndLeaves);
+                          teamController.getMyTeamAttendance(team: data);
+                        },
+                        width: double.infinity),
+                    adjustHieght(5),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    });
   }
 }

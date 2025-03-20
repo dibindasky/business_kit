@@ -152,4 +152,6 @@ class Routes {
       '/attendance_ms_pell&pelt_employee_list';
   static const String attendancePellAndPeltMsUserDetials =
       '/attendance_ms_pell&_user_details';
+  static const String attendanceMSTeamAttendanceAndLeaves =
+      '/attendance_ms_team_leaves_and_activitys';
 }

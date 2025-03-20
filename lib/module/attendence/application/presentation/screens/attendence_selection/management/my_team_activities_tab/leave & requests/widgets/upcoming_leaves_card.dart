@@ -27,6 +27,7 @@ class UpcomingLeavesCard extends StatelessWidget {
   final String leaveStatus;
   final String requestId;
   final bool ifPastOrUpcoming;
+  final bool showProfilePicture;
   final Request? pastRequests;
   final Request? upcomingRequests;
 
@@ -44,6 +45,7 @@ class UpcomingLeavesCard extends StatelessWidget {
     required this.leaveBalance,
     required this.lastLeave,
     required this.requestId,
+    this.showProfilePicture = true,
   });
 
   @override
@@ -70,6 +72,7 @@ class UpcomingLeavesCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if(showProfilePicture)
                   CircleAvatar(
                     radius: 23,
                     backgroundColor: kneon.withOpacity(0.2),
