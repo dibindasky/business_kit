@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../../../../../../../utils/constants/colors.dart';
 
 class AttendenceMsCalendarAppbar extends StatelessWidget {
-  const AttendenceMsCalendarAppbar({super.key});
+  const AttendenceMsCalendarAppbar({super.key,this.title ='Calendar'});
+
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,7 @@ class AttendenceMsCalendarAppbar extends StatelessWidget {
             ),
             adjustWidth(20.w),
             Text(
-              'Calendar',
+              title,
               style: Theme.of(context).textTheme.displayMedium,
             )
           ],

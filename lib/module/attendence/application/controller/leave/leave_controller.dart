@@ -627,6 +627,7 @@ class LeaveController extends GetxController {
   Future<List<Request>> getAllLeaveInDateRange(
       {required String fromDate,
       required String toDate,
+      List<String>? employeeIds,
       int? limit,
       bool showLoader = false,
       bool viewAll = false}) async {
@@ -638,6 +639,7 @@ class LeaveController extends GetxController {
       toDate: toDate,
       viewAll: viewAll ? true : null,
       filterBy: 'all',
+      employeeIds: employeeIds,
     );
     // List<Request> request = [];
 

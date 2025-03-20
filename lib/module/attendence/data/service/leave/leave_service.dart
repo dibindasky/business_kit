@@ -41,6 +41,10 @@ class LeaveService implements LeaveRepo {
       return Right(LeavesResponce.fromJson(response.data));
     } on DioException catch (e) {
       log('DioException getLeaveRequests $e');
+      if (e.response?.statusCode == 404 &&
+          e.response?.data["error"] == "No requests found") {
+        return Right(LeavesResponce());
+      }
       return Left(Failure(message: e.message ?? errorMessage));
     } catch (e) {
       log('catch getLeaveRequests $e');

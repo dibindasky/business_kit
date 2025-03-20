@@ -16,6 +16,8 @@ class LeavesFilterModel {
   String? searchTerm;
   @JsonKey(name: 'department_id')
   String? departmentId;
+  @JsonKey(name: 'employee_ids')
+  List<String>? employeeIds;
 
   LeavesFilterModel({
     this.fromDate,
@@ -24,6 +26,7 @@ class LeavesFilterModel {
     this.filterBy,
     this.searchTerm,
     this.departmentId,
+    this.employeeIds,
   });
 
   factory LeavesFilterModel.fromJson(Map<String, dynamic> json) {
@@ -38,6 +41,9 @@ class LeavesFilterModel {
     if (filterBy != null) data['filter_by'] = filterBy;
     if (searchTerm != null && searchTerm!.isNotEmpty) {
       data['search_term'] = searchTerm;
+    }
+    if (employeeIds != null && employeeIds!.isNotEmpty) {
+      data['employee_ids'] = employeeIds;
     }
     if (departmentId != null) data['department_id'] = departmentId;
     return data;

@@ -14,9 +14,16 @@ class AttendenceModel {
   int? page;
   @JsonKey(name: 'page_size')
   int? pageSize;
+  @JsonKey(name: 'employee_ids')
+  List<String>? employeeIds;
 
   AttendenceModel(
-      {this.employeeId, this.fromDate, this.toDate, this.page, this.pageSize});
+      {this.employeeId,
+      this.fromDate,
+      this.toDate,
+      this.page,
+      this.pageSize,
+      this.employeeIds});
 
   factory AttendenceModel.fromJson(Map<String, dynamic> json) {
     return _$AttendenceModelFromJson(json);
@@ -38,6 +45,9 @@ class AttendenceModel {
     }
     if (pageSize != null) {
       data['page_size'] = pageSize;
+    }
+    if (employeeIds != null && employeeIds!.isNotEmpty) {
+      data['employee_ids'] = employeeIds;
     }
     return data;
   }

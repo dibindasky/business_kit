@@ -1,13 +1,16 @@
 import 'package:bizkit/core/dipendency/di/dipendency_injection.dart';
+import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/data/service/attendance/attendence_service.dart';
 import 'package:bizkit/module/attendence/data/service/team/team_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_model/attendence_model.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/attendence_responce/attendence_responce.dart';
+import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/module/attendence/domain/model/team/my_team_response/team.dart';
 import 'package:bizkit/module/attendence/domain/model/team/team_time_sheet_response/team_member.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/attendence_repo.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/team_repo.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TeamController extends GetxController {
@@ -34,6 +37,9 @@ class TeamController extends GetxController {
   /// my team attendance response
   RxList<AttendenceResponce> myTeamAttendenceList = <AttendenceResponce>[].obs;
 
+  /// scroll controller for team attendance paginations list
+  final ScrollController teamAttendanceListContoller = ScrollController();
+
   RxBool attendanceListLoading = false.obs;
 
   /// for sorting time sheet
@@ -42,6 +48,16 @@ class TeamController extends GetxController {
     'Last Month',
     'Last Two Month',
   ];
+
+  /// selected date for the team attendance view
+  Rx<DateTime> selectedDateForTeamAttendance = DateTime.now().obs;
+
+  int pageTeamAttendance = 1, pageLimit = 10;
+
+  RxBool teamAttendanceLoading = false.obs;
+  RxBool teamAttendanceLoadMore = false.obs;
+  RxBool teamLeavesLoadingLoading = false.obs;
+  RxMap<String, List<Request>> leavesOfEmp = <String, List<Request>>{}.obs;
 
   /// selected Time sheet Sort option from [timeSheetSortOptions]
   RxString selectedTimeSheetSortOption = 'Last Week'.obs;
@@ -58,6 +74,12 @@ class TeamController extends GetxController {
 
   /// my team list loading, error
   RxBool myTeamListLoading = false.obs, myTeamListError = false.obs;
+
+  @override
+  void onInit() {
+    teamAttendanceListContoller.addListener(teamAttendanceScrollListener);
+    super.onInit();
+  }
 
   /// change time sheet option
   void changeTimeSheetSort(String? value) {
@@ -162,29 +184,91 @@ class TeamController extends GetxController {
     myTeamListLoading.value = false;
   }
 
-  Future<void> getMyTeamAttendance({Team? team}) async{
-    selectedTeam.value = team ?? Team();
-    await fetchMyTeamAttendance(attendenceModel: AttendenceModel());
+  /// Scroll listener for past leaves pagination
+  void teamAttendanceScrollListener() {
+    if (teamAttendanceListContoller.position.pixels ==
+        teamAttendanceListContoller.position.maxScrollExtent) {
+      getMyTeamAttendance(loadMore: true);
+    }
   }
 
-  Future<void> fetchMyTeamAttendance(
-      {required AttendenceModel attendenceModel}) async {
+  /// get team attendance
+  Future<void> getMyTeamAttendance(
+      {Team? team, DateTime? date, bool loadMore = false}) async {
+    if (!loadMore &&
+        (team?.teamId != selectedTeam.value.teamId ||
+            selectedDateForTeamAttendance.value != date)) {
+      leavesOfEmp.value = {};
+    }
+    selectedTeam.value = team ?? selectedTeam.value;
+    if (!loadMore) {
+      selectedDateForTeamAttendance.value = date ?? DateTime.now();
+    }
+    final dateString =
+        DateTimeFormater.dateTimeFormat(selectedDateForTeamAttendance.value);
+
+    if (loadMore) {
+      teamAttendanceLoadMore.value = true;
+      pageTeamAttendance += pageTeamAttendance;
+    } else {
+      teamAttendanceLoading.value = true;
+      pageTeamAttendance = 1;
+    }
     final result = await attendenceService.getAttendenceList(
-        attendenceModel: attendenceModel);
+        attendenceModel: AttendenceModel(
+      employeeIds: [
+        selectedTeam.value.teamHead?.employeeId ?? '',
+        ...(selectedTeam.value.teamMembers ?? [])
+            .map((e) => e.employeeId ?? '')
+            .toList()
+      ],
+      fromDate: dateString,
+      toDate: dateString,
+      page: pageTeamAttendance,
+      pageSize: pageLimit,
+    ));
 
     result.fold(
       (failure) {
-        attendanceListLoading.value = false;
+        teamAttendanceLoadMore.value = false;
+        teamAttendanceLoading.value = false;
+        if (!loadMore) {
+          myTeamAttendenceList.value = [];
+        }
       },
       (success) {
-        success.sort((a, b) {
-          final dateA = DateTime.tryParse(a.date ?? '') ?? DateTime(0);
-          final dateB = DateTime.tryParse(b.date ?? '') ?? DateTime(0);
-          return dateB.compareTo(dateA);
-        });
-        attendenceList.value = success;
-        attendanceListLoading.value = false;
+        if (loadMore) {
+          myTeamAttendenceList.addAll(success);
+          teamAttendanceLoadMore.value = false;
+        } else {
+          myTeamAttendenceList.value = success;
+          teamAttendanceLoading.value = false;
+        }
+        getLeavesOfEmployesInaDate(
+            empId: success.map((e) => e.employeeId ?? '').toList());
       },
     );
+  }
+
+  /// get the leaves of the empoloyes with the given [empId]
+  Future<void> getLeavesOfEmployesInaDate({required List<String> empId}) async {
+    teamLeavesLoadingLoading.value = true;
+    print('getLeavesOfEmployesInaDate => 1');
+    final date =
+        DateTimeFormater.dateTimeFormat(selectedDateForTeamAttendance.value);
+    var list = await Get.find<LeaveController>().getAllLeaveInDateRange(
+      fromDate: date,
+      toDate: date,
+      employeeIds: empId,
+      limit: empId.length * 2,
+    );
+    for (var data in list) {
+      if (!leavesOfEmp.containsKey(data.employeeId ?? '')) {
+        leavesOfEmp[data.employeeId ?? ""] = [];
+      }
+      leavesOfEmp[data.employeeId]!.add(data);
+    }
+    teamLeavesLoadingLoading.value = false;
+    print('getLeavesOfEmployesInaDate => 2');
   }
 }
