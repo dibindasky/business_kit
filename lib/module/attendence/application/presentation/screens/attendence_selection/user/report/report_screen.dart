@@ -158,7 +158,7 @@ class AttendenceReportScreen extends StatelessWidget {
                             !reportController.pendingReportLoading.value
                         ? const SizedBox()
                         : SizedBox(
-                            height: 110.h,
+                            height: 100.h,
                             child: Obx(() => reportController
                                     .pendingReportLoading.value
                                 ? ShimmerLoader(
@@ -392,56 +392,64 @@ class AttendenceReportScreen extends StatelessWidget {
                                         },
                                         child: Container(
                                           width: double.infinity.w,
-                                          height: 100.h,
+                                          height: 107.h,
                                           decoration: BoxDecoration(
                                               borderRadius: kBorderRadius10),
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(15.0),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                    resovledData.reportAbout ??
-                                                        '',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displayMedium
-                                                        ?.copyWith(
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w200)),
-                                                adjustHieght(5.h),
-                                                (resovledData.name != null)
-                                                    ? Text(
-                                                        resovledData.name ?? '',
-                                                        style: Theme.of(context)
-                                                            .textTheme
-                                                            .displayMedium
-                                                            ?.copyWith(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w200))
-                                                    : const SizedBox(),
-                                                (resovledData.name != null)
-                                                    ? adjustHieght(5.h)
-                                                    : const SizedBox(),
-                                                Text(
-                                                  resovledData.department ?? '',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displaySmall
-                                                      ?.copyWith(
-                                                          color: kGreyDark),
-                                                ),
-                                                adjustHieght(5.h),
-                                                Row(
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(15.0),
+                                                child: Column(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
+                                                      MainAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
                                                   children: [
+                                                    Text(
+                                                      resovledData
+                                                              .reportAbout ??
+                                                          '',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .titleMedium
+                                                          ?.copyWith(
+                                                              color: kblack,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold),
+                                                    ),
+                                                    adjustHieght(5.h),
+                                                    (resovledData.name != null)
+                                                        ? Text(
+                                                            resovledData.name ??
+                                                                '',
+                                                            style: Theme.of(
+                                                                    context)
+                                                                .textTheme
+                                                                .displayMedium
+                                                                ?.copyWith(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w200))
+                                                        : const SizedBox(),
+                                                    (resovledData.name != null)
+                                                        ? adjustHieght(5.h)
+                                                        : const SizedBox(),
+                                                    Text(
+                                                      resovledData.department ??
+                                                          '',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall
+                                                          ?.copyWith(
+                                                              color: kGreyDark),
+                                                    ),
+                                                    adjustHieght(5.h),
                                                     Text(
                                                       resovledData.reportedAt ??
                                                           '',
@@ -450,23 +458,42 @@ class AttendenceReportScreen extends StatelessWidget {
                                                           .displaySmall
                                                           ?.copyWith(
                                                               color: kGreyDark),
-                                                    ),
-                                                    Text(
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: Container(
+                                                  // height: 25.h,
+                                                  width: double.infinity,
+                                                  decoration: BoxDecoration(
+                                                      color: kneon,
+                                                      borderRadius:
+                                                          BorderRadius.only(
+                                                              bottomRight:
+                                                                  Radius
+                                                                      .circular(
+                                                                          10),
+                                                              bottomLeft: Radius
+                                                                  .circular(
+                                                                      10))),
+                                                  child: Center(
+                                                    child: Text(
                                                       resovledData.status ==
                                                               "resolved"
-                                                          ? 'resolved'
-                                                          : 'pending',
+                                                          ? 'Resolved'
+                                                          : 'Pending',
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .displayMedium
+                                                          .displaySmall
                                                           ?.copyWith(
-                                                              fontSize: 12.sp,
-                                                              color: kneon),
+                                                              fontSize: 15.sp,
+                                                              color: kwhite),
                                                     ),
-                                                  ],
-                                                )
-                                              ],
-                                            ),
+                                                  ),
+                                                ),
+                                              )
+                                            ],
                                           ),
                                         ),
                                       ),

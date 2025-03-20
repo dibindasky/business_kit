@@ -4,6 +4,7 @@ import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pe
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/team_timesheet/widgets/employee_timesheet_container.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/widgets/popup_button.dart';
 import 'package:flutter/material.dart';
@@ -29,18 +30,33 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                       horizontal: 1.0, vertical: 8.0),
-                  child: Column(
-                    children: [
-                      Obx(() => pellAndPeltController.employeeListLoading.value
-                          ? Padding(
-                              padding:
-                                  const EdgeInsets.only(left: 15, right: 15),
-                              child: ShimmerLoader(
-                                itemCount: 5,
-                                height: 70,
-                                width: double.infinity,
-                                seprator: kHeight10,
-                              ),
+                  child: Obx(() => pellAndPeltController
+                          .employeeListLoading.value
+                      ? Padding(
+                          padding: const EdgeInsets.only(left: 15, right: 15),
+                          child: ShimmerLoader(
+                            itemCount: 5,
+                            height: 70,
+                            width: double.infinity,
+                            seprator: kHeight10,
+                          ),
+                        )
+                      : pellAndPeltController.attendanceEmployeeList.isEmpty
+                          ? ErrorRefreshIndicator(
+                              shrinkWrap: true,
+                              onRefresh: () {
+                                pellAndPeltController
+                                        .employeeListErrorCheck.value
+                                    ? pellAndPeltController
+                                        .getAttendanceemployeeList()
+                                    : pellAndPeltController
+                                        .getAttendanceemployeeList();
+                              },
+                              errorMessage: pellAndPeltController
+                                      .employeeListErrorCheck.value
+                                  ? 'Try Again'
+                                  : 'There is No Employee list',
+                              image: emptyNodata2,
                             )
                           : ListView.separated(
                               physics: const NeverScrollableScrollPhysics(),
@@ -61,15 +77,15 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
                                     pellAndPeltController
                                         .attendanceEmployeeList.length) {
                                   return Padding(
-                              padding:
-                                  const EdgeInsets.only(left: 15, right: 15),
-                              child: ShimmerLoader(
-                                itemCount: 1,
-                                height: 70,
-                                width: double.infinity,
-                                seprator: kHeight10,
-                              ),
-                            );
+                                    padding: const EdgeInsets.only(
+                                        left: 15, right: 15),
+                                    child: ShimmerLoader(
+                                      itemCount: 1,
+                                      height: 70,
+                                      width: double.infinity,
+                                      seprator: kHeight10,
+                                    ),
+                                  );
                                 }
 
                                 return GestureDetector(
@@ -79,45 +95,58 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
 
                                     pellAndPeltController
                                         .fetchMsPendingPellAndPeltReq('pending',
-                                            employeeId:
-                                                pellAndPeltController
-                                    .attendanceEmployeeList[index].employeeId);
+                                            employeeId: pellAndPeltController
+                                                .attendanceEmployeeList[index]
+                                                .employeeId);
 
                                     pellAndPeltController
                                         .fetchMsAvailblePellAndPeltReq(
                                             'accepted',
-                                            employeeId:
-                                                pellAndPeltController
-                                    .attendanceEmployeeList[index].employeeId);
+                                            employeeId: pellAndPeltController
+                                                .attendanceEmployeeList[index]
+                                                .employeeId);
                                     pellAndPeltController
-                                        .msUserDetailfromEmployeeList
-                                        .value = pellAndPeltController
-                                    .attendanceEmployeeList[index];
+                                            .msUserDetailfromEmployeeList
+                                            .value =
+                                        pellAndPeltController
+                                            .attendanceEmployeeList[index];
                                   },
                                   child: FadeInRight(
                                     animate: true,
                                     child: Hero(
                                       tag: pellAndPeltController
-                                    .attendanceEmployeeList[index].employeeId ?? '',
+                                              .attendanceEmployeeList[index]
+                                              .employeeId ??
+                                          '',
                                       child: Padding(
                                         padding: const EdgeInsets.only(
                                             left: 15, right: 15),
                                         child: EmployeeTimeSheetContainer(
-                                          employeProfile:
-                                              pellAndPeltController
-                                    .attendanceEmployeeList[index].profilePicture ?? '',
+                                          employeProfile: pellAndPeltController
+                                                  .attendanceEmployeeList[index]
+                                                  .profilePicture ??
+                                              '',
                                           attendence: pellAndPeltController
-                                    .attendanceEmployeeList[index].status ?? '',
+                                                  .attendanceEmployeeList[index]
+                                                  .status ??
+                                              '',
                                           employeDesignation:
                                               pellAndPeltController
-                                    .attendanceEmployeeList[index].email ?? '',
+                                                      .attendanceEmployeeList[
+                                                          index]
+                                                      .email ??
+                                                  '',
                                           employeName: pellAndPeltController
-                                    .attendanceEmployeeList[index].name ?? '',
-                                          attendenceColor:
-                                              pellAndPeltController
-                                    .attendanceEmployeeList[index].status == 'present'
-                                                  ? kgreen
-                                                  : klightred,
+                                                  .attendanceEmployeeList[index]
+                                                  .name ??
+                                              '',
+                                          attendenceColor: pellAndPeltController
+                                                      .attendanceEmployeeList[
+                                                          index]
+                                                      .status ==
+                                                  'present'
+                                              ? kgreen
+                                              : klightred,
                                         ),
                                       ),
                                     ),
@@ -125,8 +154,6 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
                                 );
                               },
                             )),
-                    ],
-                  ),
                 ),
               ),
             ),

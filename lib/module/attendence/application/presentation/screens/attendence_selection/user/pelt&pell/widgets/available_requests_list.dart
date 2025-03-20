@@ -17,7 +17,7 @@ class AvailableRequestsList extends StatelessWidget {
     return SizedBox(
       height: 210.h,
       child: Obx(() {
-        if (peltAndPellController.peltAndPellLoading.value) {
+        if (peltAndPellController.pellAndPeltAvailableLoading.value) {
           return Padding(
             padding: const EdgeInsets.all(20),
             child: ShimmerLoader(
@@ -31,19 +31,19 @@ class AvailableRequestsList extends StatelessWidget {
         } else {
           return ListView.separated(
               scrollDirection: Axis.horizontal,
-              physics: const NeverScrollableScrollPhysics(),
+              // physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: false,
               itemBuilder: (context, index) {
                 final data =
-                    peltAndPellController.peltAndPellDetailsList[index];
+                    peltAndPellController.pellAndPeltAvailbleList[index];
                 return PellAndPeltCard(
-                    loginTime: data.availablePellAndPelt?.loginTime,
-                    logoutTime: data.availablePellAndPelt?.logoutTime,
-                    fromDate: data.availablePellAndPelt?.fromDate,
-                    toDate: data.availablePellAndPelt?.toDate);
+                    loginTime: data.loginTime,
+                    logoutTime: data.logoutTime,
+                    fromDate: data.fromDate,
+                    toDate: data.toDate);
               },
               separatorBuilder: (context, index) => const SizedBox(),
-              itemCount: peltAndPellController.peltAndPellDetailsList.length);
+              itemCount:  peltAndPellController.pellAndPeltAvailbleList.length); 
         }
       }),
     );
