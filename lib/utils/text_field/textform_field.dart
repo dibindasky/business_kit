@@ -25,6 +25,7 @@ class CustomTextFormField extends StatefulWidget {
   final Function(String value)? onChanaged;
   final Function(String? value)? onSubmitted;
   final VoidCallback? onTap;
+  final String? Function(String?)? validator;
   final TextEditingController? password;
   final FocusNode? focusNode;
   final bool showUnderline;
@@ -36,6 +37,7 @@ class CustomTextFormField extends StatefulWidget {
   final double? padding;
   final List<TextInputFormatter>? inputFormatters;
   final AutovalidateMode? autoValidateMode;
+  final Color? fillColor;
   const CustomTextFormField(
       {Key? key,
       this.padding,
@@ -64,7 +66,9 @@ class CustomTextFormField extends StatefulWidget {
       this.onChanaged,
       this.focusNode,
       this.hintText,
+      this.validator,
       this.textSize = 0.033,
+      this.fillColor,
       this.textCapitalization = TextCapitalization.none,
       this.onTapOutside})
       : super(key: key);
@@ -120,7 +124,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         keyboardType: widget.inputType,
         decoration: InputDecoration(
           errorMaxLines: 4,
-
+          fillColor: widget.fillColor,
           alignLabelWithHint: true,
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
@@ -173,11 +177,15 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           ),
         ),
         validator: (value) {
-          return ValidationTextField.validateTextField(
-              validate: widget.validate,
-              labelText: widget.labelText,
-              value: value,
-              password: widget.password?.text);
+          if (widget.validator != null) {
+            return widget.validator!(value);
+          } else {
+            return ValidationTextField.validateTextField(
+                validate: widget.validate,
+                labelText: widget.labelText,
+                value: value,
+                password: widget.password?.text);
+          }
         },
       ),
     );
