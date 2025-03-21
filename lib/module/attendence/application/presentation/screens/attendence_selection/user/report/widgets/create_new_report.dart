@@ -71,6 +71,7 @@ class _AttendenceCreateNewReportScreenState
                         child: AutocompleteTextField(
                           controller: reportController.reportAboutController,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
+                          textCapitalization: TextCapitalization.words,
                           validate: Validate.notNull,
                           hintText: 'About Report',
                           label: 'About Report',
@@ -149,7 +150,8 @@ class _AttendenceCreateNewReportScreenState
                       Padding(
                         padding: const EdgeInsets.only(right: 15),
                         child: AutocompleteTextField(
-                          validate: Validate.notNull,
+                          validate: Validate.notNull, 
+                          textCapitalization: TextCapitalization.sentences ,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           controller: reportController.reportSolutionController,
                           label: 'Report Description',

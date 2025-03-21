@@ -279,9 +279,9 @@ class ReportController extends GetxController {
             status: reOpen == true ? '' : 'resolved',
             reOpen: reOpen == true ? true : null));
     result.fold((failed) {
-      showCustomToast(message: 'failed to resolve report');
+      showCustomToast(message:reOpen?'failed to reopen the report' : 'failed to resolve the report');
     }, (success) {
-      showCustomToast(message: 'Report resolve Successfully done');
+      showCustomToast(message:reOpen?'Report reopened successfully': 'Report resolved successfully');
       reportDetail.value =
           reportDetail.value.copyWith(status: reOpen ? 'pending' : 'resolved');
       if (reOpen) {

@@ -134,8 +134,7 @@ class ReportCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         if (read != null && read == true)
-                          Flash(
-                            
+                          Flash(  
                               animate: Get.find<ReportController>().fromAdmin
                                   ? false
                                   : true,

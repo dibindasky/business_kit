@@ -77,19 +77,21 @@ class _BizCardHomeScreenState extends State<BizCardHomeScreen>
                 controller: _scrollController,
                 slivers: [
                   // bizcard home appbar
-                  SliverAppBar(
-                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                    floating: false,
-                    pinned: false,
-                    flexibleSpace: const HomeAppBarWidget(),
-                    expandedHeight: kToolbarHeight,
-                  ),
+                  // SliverAppBar(
+                  //   backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  //   floating: false,
+                  //   pinned: false,
+                  //   flexibleSpace: const HomeAppBarWidget(),
+                  //   expandedHeight: kToolbarHeight,
+                  // ),
 
                   // Bizcards listing and my connections section
                   SliverToBoxAdapter(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        adjustHieght(10.h),
+                        const HomeAppBarWidget(),
                         adjustHieght(30.h),
                         const BizcardsListSection(),
                         const MyConnectionSection(),
