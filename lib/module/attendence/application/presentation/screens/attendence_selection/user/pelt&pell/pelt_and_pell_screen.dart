@@ -15,7 +15,7 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final peltAndPellController = Get.find<PeltAndPellController>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      peltAndPellController.fetchAvailblePellAndPelReq('accepted');
+      peltAndPellController.fetchPeltAndPellDetails();
       peltAndPellController.fetchPendingPellAndPelReq('pending');
     });
     return Scaffold(
@@ -23,7 +23,7 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
         child: RefreshIndicator(
           onRefresh: () async {
              peltAndPellController.fetchPendingPellAndPelReq('pending');
-             peltAndPellController.fetchAvailblePellAndPelReq('accepted');
+             peltAndPellController.fetchPeltAndPellDetails();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),

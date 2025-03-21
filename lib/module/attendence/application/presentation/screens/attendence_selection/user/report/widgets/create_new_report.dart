@@ -239,6 +239,7 @@ class _AttendenceCreateNewReportScreenState
                               SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(children: [
+                                  reportController.selectedFiles.length>=3?const SizedBox():  
                                   GestureDetector(
                                     onTap: reportController.pickFiles,
                                     child: SizedBox(

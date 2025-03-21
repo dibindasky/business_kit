@@ -572,8 +572,9 @@ class DateTimeFormater {
 
   static bool isTodayInRange(String startDate, String endDate) {
     DateTime today = DateTime.now();
-    DateTime start = DateTime.parse(startDate);
-    DateTime end = DateTime.parse(endDate);
+    DateTime? start = DateTime.tryParse(startDate);
+    DateTime? end = DateTime.tryParse(endDate);
+    if (start == null || end == null) return false;
 
     return today.isAfter(start.subtract(const Duration(days: 1))) &&
         today.isBefore(end.add(const Duration(days: 1)));
