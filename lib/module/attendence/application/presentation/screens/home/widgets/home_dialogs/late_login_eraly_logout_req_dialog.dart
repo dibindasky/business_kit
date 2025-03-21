@@ -154,7 +154,7 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
                             );
                             if (selectedTime != null) {
                               controller.earlyLoginLogoutTime.value =
-                                  '${selectedTime.hour}:${selectedTime.minute}';
+                                  '${selectedTime.hour.toString().padLeft(2, '0')}:${selectedTime.minute.toString().padLeft(2, '0')}';
                             }
                           },
                         ),

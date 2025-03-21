@@ -1,5 +1,4 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/widgets/pelt_and_pell_appbar.dart';
 import 'package:bizkit/utils/bottom_sheets/date_bottom_sheet.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
@@ -9,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:iconsax/iconsax.dart';
 
 import '../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../utils/constants/constant.dart';
@@ -156,6 +154,7 @@ class _AttendencePPRequestToChangeScreenState
                               maxLines: null,
                               minLines: null,
                               maxLength: 150,
+                              textCapitalization: TextCapitalization.sentences,
                               style: Theme.of(context).textTheme.displaySmall,
                               onTapOutside: (event) => WidgetsBinding
                                   .instance.focusManager.primaryFocus
@@ -385,7 +384,7 @@ class _AttendencePPRequestToChangeScreenState
                                       initialTime: TimeOfDay.now());
                                   if (loginTime != null) {
                                     peltAndPellController.loginTimeReq.value =
-                                        "${loginTime.hour}:${loginTime.minute}";
+                                        "${loginTime.hour.toString().padLeft(2, '0')}:${loginTime.minute.toString().padLeft(2, '0')}";
                                   }
                                 },
                                 child: Card(
@@ -441,7 +440,7 @@ class _AttendencePPRequestToChangeScreenState
                                       initialTime: TimeOfDay.now());
                                   if (logoutTime != null) {
                                     peltAndPellController.logoutTimeReq.value =
-                                        "${logoutTime.hour}:${logoutTime.minute}";
+                                        "${logoutTime.hour.toString().padLeft(2, '0')}:${logoutTime.minute.toString().padLeft(2, '0')}";
                                   }
                                 },
                                 child: Card(
