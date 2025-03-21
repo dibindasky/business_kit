@@ -69,10 +69,10 @@ class PeltAndPellController extends GetxController {
   RxList<PendingPellAndPeltReq> pellAndPeltPendingList =
       <PendingPellAndPeltReq>[].obs;
 
-  ///user side own availble pell and pelt list
-  RxBool pellAndPeltAvailableLoading = false.obs;
-  RxList<PendingPellAndPeltReq> pellAndPeltAvailbleList =
-      <PendingPellAndPeltReq>[].obs;
+  // ///user side own availble pell and pelt list
+  // RxBool pellAndPeltAvailableLoading = false.obs;
+  // RxList<PendingPellAndPeltReq> pellAndPeltAvailbleList =
+  //     <PendingPellAndPeltReq>[].obs;
 
   @override
   void onInit() {
@@ -106,7 +106,7 @@ class PeltAndPellController extends GetxController {
       },
       (success) {
         peltAndPellDetailsList.value = success.data ?? [];
-
+        
         /// find to days pell and pelt for
         for (var element in peltAndPellDetailsList) {
           if (element.availablePellAndPelt?.topPriority == true) {
@@ -140,6 +140,7 @@ class PeltAndPellController extends GetxController {
         peltAndPellLoading.value = false;
       },
     );
+    peltAndPellLoading.value=false;
   }
 
   Future<String?> getCityFromLatLng(List<double>? cordinates) async {
@@ -220,19 +221,19 @@ class PeltAndPellController extends GetxController {
   }
 
   ///user side available pell and pelt
-  Future<void> fetchAvailblePellAndPelReq(String pendingOrReject) async {
-    pellAndPeltAvailableLoading.value = true;
-    final result = await pellAndPeltService.pellAndPeltPendingReq(
-        pendingOrReject: GetPellAndPeltQuery(statusType: pendingOrReject));
-    result.fold((failed) {
-      // showCustomToast(message: 'failed to fetch pending pell and pelt request');
-      pellAndPeltAvailableLoading.value = false;
-    }, (success) {
-      pellAndPeltAvailbleList.value = success;
-      pellAndPeltAvailableLoading.value = false;
-    });
-    pellAndPeltAvailableLoading.value = false;
-  }
+  // Future<void> fetchAvailblePellAndPelReq(String pendingOrReject) async {
+  //   pellAndPeltAvailableLoading.value = true;
+  //   final result = await pellAndPeltService.pellAndPeltPendingReq(
+  //       pendingOrReject: GetPellAndPeltQuery(statusType: pendingOrReject));
+  //   result.fold((failed) {
+  //     // showCustomToast(message: 'failed to fetch pending pell and pelt request');
+  //     pellAndPeltAvailableLoading.value = false;
+  //   }, (success) {
+  //     pellAndPeltAvailbleList.value = success;
+  //     pellAndPeltAvailableLoading.value = false;
+  //   });
+  //   pellAndPeltAvailableLoading.value = false;
+  // }
 
   ///management side an employee's pending pell and pelt list
   RxList<PendingPellAndPeltReq> msPellAndPeltPendingList =

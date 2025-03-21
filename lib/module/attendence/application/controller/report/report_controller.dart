@@ -224,7 +224,7 @@ class ReportController extends GetxController {
       int j = 0;
       for (int i = (selectedFiles.length); i < 3; i++) {
         if (result.length > j) {
-          selectedFiles.add(result[j++]);
+          selectedFiles.insert(0,result[j++]);
         }
       }
       if (selectedFiles.length + result.length > 3) {
