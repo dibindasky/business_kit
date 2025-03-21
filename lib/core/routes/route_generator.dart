@@ -1350,7 +1350,7 @@ class GoRouterConfig {
       pageBuilder: (context, state) {
         return FadeTransitionPage(
           key: state.pageKey,
-          child: AttendencePPRequestToChangeScreen(),
+          child: const AttendencePPRequestToChangeScreen(),
         );
       },
     ),

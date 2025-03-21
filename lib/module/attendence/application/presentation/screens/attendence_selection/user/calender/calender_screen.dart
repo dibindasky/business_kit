@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/widgets/calender_widget.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 
@@ -194,7 +195,8 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                                               .displaySmall,
                                         ),
                                         trailing: Text(
-                                          data.status ?? '',
+                                          StringExtensions((data.status ?? ''))
+                                              .capitalizeFirst(),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall
