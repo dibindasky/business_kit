@@ -2,6 +2,7 @@
 
 import 'dart:developer';
 
+import 'package:bizkit/core/routes/route_generator.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
@@ -56,7 +57,7 @@ class ModuleController extends GetxController {
           return;
         }
         await initCardControllers();
-        context.go(Routes.bizCardNavbar);
+        navigatorKey.currentContext!.go(Routes.bizCardNavbar);
         Get.find<NavbarController>().changeBottomBar(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
@@ -68,7 +69,7 @@ class ModuleController extends GetxController {
           return;
         }
         await initTaskControllers();
-        context.go(Routes.taskNavbar);
+        navigatorKey.currentContext!.go(Routes.taskNavbar);
         Get.find<TaskNavbarController>().changeBottomIndex(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
@@ -80,14 +81,14 @@ class ModuleController extends GetxController {
           return;
         }
         await initAttendanceControllers();
-        context.go(Routes.attendenceNavbar);
+        navigatorKey.currentContext!.go(Routes.attendenceNavbar);
         Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
         currentModule.value = Module.attendance;
         break;
       default:
-        context.go(Routes.moduleSelector);
+        navigatorKey.currentContext!.go(Routes.moduleSelector);
     }
   }
 
