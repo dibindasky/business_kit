@@ -5,6 +5,7 @@ import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
@@ -118,16 +119,17 @@ class PellAndPeltCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(10),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      width: 260.h,
       child: Card(
         elevation: 1,
         child: Padding(
           padding: const EdgeInsets.only(left: 20, right: 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              kHeight15,
               pellAndPeltCardDetails(context,
                   icon: Icons.login_outlined,
                   title: 'Login',
