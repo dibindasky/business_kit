@@ -155,6 +155,9 @@ class _AttendenceReportHistoryScreenState
                                         child: TextFormField(
                                           controller:
                                               reportController.reportData,
+                                              onChanged: (value) {
+                                                reportController.disableUserInteractionOnReportChat();
+                                              },
                                           decoration: InputDecoration(
                                             contentPadding:
                                                 const EdgeInsets.symmetric(
@@ -183,6 +186,7 @@ class _AttendenceReportHistoryScreenState
                                             ),
                                             filled: true,
                                             fillColor: Colors.white,
+                                            
                                           ),
                                         ),
                                       ),
@@ -202,8 +206,10 @@ class _AttendenceReportHistoryScreenState
                                             child: InkWell(
                                               borderRadius:
                                                   BorderRadius.circular(50),
-                                              onTap: () => reportController
-                                                  .reportRespond(),
+                                              onTap: () { reportController
+                                                  .reportRespond();
+                                                  FocusScope.of(context).unfocus();
+                                              },
                                               child: Container(
                                                 padding:
                                                     const EdgeInsets.all(10),

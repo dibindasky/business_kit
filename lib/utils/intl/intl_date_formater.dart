@@ -176,9 +176,12 @@ class DateTimeFormater {
     }
   }
 
-  static String formatDateTimeDDMMYYYYHHMMSS(DateTime dateTime) {
+  static String formatDateTimeDDMMYYYYHHMMSS(DateTime dateTime,
+      {bool convertToLocal = true}) {
     // Convert UTC time to IST (UTC+5:30)
-    dateTime = dateTime.add(const Duration(hours: 5, minutes: 30));
+    if (convertToLocal) {
+      dateTime = dateTime.add(const Duration(hours: 5, minutes: 30));
+    }
 
     final day = dateTime.day.toString().padLeft(2, '0');
     final month = dateTime.month.toString().padLeft(2, '0');

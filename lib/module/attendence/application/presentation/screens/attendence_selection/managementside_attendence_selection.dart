@@ -32,8 +32,9 @@ class _AttendenceSelectionManagementSideState
           padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
           child: Obx(() => Column(
                 children: [
+                  adjustHieght(10.h),
                   const AttendenceAppBar(),
-                  adjustHieght(20.h),
+                  adjustHieght(15.h),
                   // if user have access to management side.. then only show the tab
                   if (accessController.showAttendaceManagementTab.value)
                     TabsSection(tabController: tabController),

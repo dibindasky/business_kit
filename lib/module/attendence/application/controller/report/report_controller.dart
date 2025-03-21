@@ -237,31 +237,42 @@ class ReportController extends GetxController {
 
   RxBool reportRespondLoading = false.obs;
 
+  String reportString = '';
+
+  disableUserInteractionOnReportChat() {
+    if (reportRespondLoading.value) reportData.text = reportString;
+  }
+
   ///created for report respond in the report history screen ,like chat message.
   Future<void> reportRespond() async {
-    if (reportResolveLoading.value) return;
+    if (reportResolveLoading.value ||
+        reportRespondLoading.value ||
+        reportData.text.isEmpty) return;
     reportRespondLoading.value = true;
+    reportString = reportData.text;
     final result = await reportService.reportRespond(
         reportRepond:
-            ReportRespond(caseId: caseid, reportOrSolution: reportData.text),
+            ReportRespond(caseId: caseid, reportOrSolution: reportString),
         fromAdmin: fromAdmin);
     result.fold((failed) {
       showCustomToast(message: 'failed to respond report');
     }, (success) async {
       final userId = await SecureStorage.getUserId();
       // showCustomToast(message: 'Report respond send Successfully');
-      String date =
-          DateTimeFormater.formatDateTimeDDMMYYYYHHMMSS(DateTime.now());
+      String date = DateTimeFormater.formatDateTimeDDMMYYYYHHMMSS(
+          DateTime.now(),
+          convertToLocal: false);
       date = date.substring(0, date.length - 3);
       reportDetail.value = reportDetail.value.copyWith(conversations: [
         ...(reportDetail.value.conversations ?? []),
         Conversation(
             respondedFrom: fromAdmin ? userId : null,
             reportedFrom: fromAdmin ? null : userId,
-            reportOrSolution: reportData.text,
+            reportOrSolution: reportString,
             time: date)
       ]);
       reportData.clear();
+      reportString = '';
       // fetchReportDetail(caseId: caseid, model: reportDetail.value);
     });
 
@@ -279,9 +290,15 @@ class ReportController extends GetxController {
             status: reOpen == true ? '' : 'resolved',
             reOpen: reOpen == true ? true : null));
     result.fold((failed) {
-      showCustomToast(message:reOpen?'failed to reopen the report' : 'failed to resolve the report');
+      showCustomToast(
+          message: reOpen
+              ? 'failed to reopen the report'
+              : 'failed to resolve the report');
     }, (success) {
-      showCustomToast(message:reOpen?'Report reopened successfully': 'Report resolved successfully');
+      showCustomToast(
+          message: reOpen
+              ? 'Report reopened successfully'
+              : 'Report resolved successfully');
       reportDetail.value =
           reportDetail.value.copyWith(status: reOpen ? 'pending' : 'resolved');
       if (reOpen) {
