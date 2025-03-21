@@ -1,8 +1,8 @@
 import 'package:bizkit/module/attendence/application/controller/attendence/attendence_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/create_task/widgets/container_textfield_dummy.dart';
+import 'package:bizkit/utils/bottom_sheets/date_bottom_sheet.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/date_bottom_sheet.dart';
 import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
@@ -168,6 +168,7 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
                     key: controller.reasonFormkey,
                     child: CustomTextFormField(
                       autoValidateMode: AutovalidateMode.onUserInteraction,
+                      textCapitalization: TextCapitalization.sentences,
                       validate: Validate.notNull,
                       controller: controller.earlyLoginLogoutReasonController,
                       maxLines: 3,

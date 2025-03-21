@@ -8,6 +8,7 @@ import 'package:bizkit/utils/animations/custom_expansion_view_more_less_buttons.
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/marquee/overflow_marquee_text.dart';
+import 'package:bizkit/utils/text_field/textform_field.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -79,7 +80,7 @@ class _AttendenceAddNewLeaveScreenState
                           ),
                           adjustWidth(15.w),
                           Text(
-                            'Leave Apply',
+                            'Apply Leave',
                             style: Theme.of(context).textTheme.displayMedium,
                           )
                         ],
@@ -88,7 +89,7 @@ class _AttendenceAddNewLeaveScreenState
                       Card(
                         elevation: 0,
                         child: Obx(() => Container(
-                              width: 320.w,
+                              // width: 320.w,
                               height: 45.h,
                               decoration: BoxDecoration(
                                 borderRadius: kBorderRadius10,
@@ -98,60 +99,109 @@ class _AttendenceAddNewLeaveScreenState
                                       : Colors.transparent,
                                 ),
                               ),
-                              child: DropdownButtonHideUnderline(
-                                child: DropdownButton<String>(
-                                  isExpanded: true,
-                                  icon: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 15),
-                                    child: leaveController
-                                            .isFetchingLeaveStatus.value
-                                        ? const SizedBox(
-                                            height: 20,
-                                            width: 20,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                            ),
-                                          )
-                                        : Icon(
-                                            Icons.keyboard_arrow_down_rounded,
-                                            color: leaveController
-                                                    .leaveTypeError.value
-                                                ? kred
-                                                : Theme.of(context)
-                                                    .colorScheme
-                                                    .onSecondary,
-                                          ),
-                                  ),
-                                  hint: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 17),
-                                    child: Text(leaveType ?? 'Leave Type',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall),
-                                  ),
-                                  items: leaveController.leaveTypes
-                                      .map<DropdownMenuItem<String>>(
-                                          (dynamic value) {
-                                    String stringValue = value as String;
-                                    return DropdownMenuItem<String>(
-                                      value: stringValue,
-                                      child: Text(
-                                        stringValue,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
+                              //             child: PopupMenuButton<Category>(
+                              // onSelected: (value) {
+                              //   controller.changeCategory(value);
+                              // },
+                              // itemBuilder: (context) => controller.categories
+                              //     .map((item) => PopupMenuItem<Category>(
+                              //           value: item,
+                              //           child: Text(
+                              //             item.name ?? '',
+                              //             overflow: TextOverflow.ellipsis,
+                              //             style: Theme.of(context)
+                              //                 .textTheme
+                              //                 .displaySmall
+                              //                 ?.copyWith(fontSize: 13.sp),
+                              //           ),
+                              //         ))
+                              //     .toList(),
+                              // child: Container(
+                              //   decoration: BoxDecoration(
+                              //     border: Border.all(color: Colors.grey.shade300),
+                              //     borderRadius: BorderRadius.circular(4),
+                              //   ),
+                              //   padding:
+                              //       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              //   child: Row(
+                              //     mainAxisSize: MainAxisSize.min,
+                              //     children: [
+                              //       Expanded(
+                              //         child: Text(
+                              //           controller.selectedCategoryId.value.name ?? '',
+                              //           overflow: TextOverflow.ellipsis,
+                              //           style: Theme.of(context)
+                              //               .textTheme
+                              //               .displaySmall
+                              //               ?.copyWith(
+                              //                   fontSize: 13.sp,
+                              //                   fontWeight: FontWeight.w400),
+                              //         ),
+                              //       ),
+                              //       const SizedBox(width: 4),
+                              //       const Icon(Icons.keyboard_arrow_down_rounded, size: 16),
+                              //     ],
+                              //   ),
+                              // ));
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  child: DropdownButtonHideUnderline(
+                                    child: DropdownButton<String>(
+                                      isExpanded: true,
+                                      icon: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15),
+                                        child: leaveController
+                                                .isFetchingLeaveStatus.value
+                                            ? const SizedBox(
+                                                height: 20,
+                                                width: 20,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  strokeWidth: 2,
+                                                ),
+                                              )
+                                            : Icon(
+                                                Icons
+                                                    .keyboard_arrow_down_rounded,
+                                                color: leaveController
+                                                        .leaveTypeError.value
+                                                    ? kred
+                                                    : Theme.of(context)
+                                                        .colorScheme
+                                                        .onSecondary,
+                                              ),
                                       ),
-                                    );
-                                  }).toList(),
-                                  onChanged: (String? value) {
-                                    setState(() {
-                                      leaveType = value;
-                                      leaveController.leaveTypeError.value =
-                                          false;
-                                    });
-                                  },
+                                      hint: Text(leaveType ?? 'Leave Type',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall),
+                                      items: leaveController.leaveTypes
+                                          .map<DropdownMenuItem<String>>(
+                                              (dynamic value) {
+                                        String stringValue = value as String;
+                                        return DropdownMenuItem<String>(
+                                          value: stringValue,
+                                          child: Text(
+                                            stringValue,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
+                                        );
+                                      }).toList(),
+                                      onChanged: (String? value) {
+                                        setState(() {
+                                          leaveType = value;
+                                          leaveController.leaveTypeError.value =
+                                              false;
+                                        });
+                                      },
+                                    ),
+                                  ),
                                 ),
                               ),
                             )),
@@ -174,55 +224,54 @@ class _AttendenceAddNewLeaveScreenState
                           )),
                       adjustHieght(5.h),
                       Container(
-                        width: 320.w,
                         height: 130.h,
                         decoration: BoxDecoration(
                           borderRadius: kBorderRadius5,
                         ),
-                        child: TextFormField(
+                        child: CustomTextFormField(
+                          fillColor: kwhite,
+                          labelText: 'Reason',
                           maxLines: 11,
-                          autovalidateMode: AutovalidateMode.onUserInteraction,
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
                           textCapitalization: TextCapitalization.sentences,
                           validator: (value) {
                             if (value!.trim().isEmpty) {
                               return 'Reason is required';
                             }
-
                             return null;
                           },
                           controller: leaveController.leaveReasonController,
-                          style: Theme.of(context).textTheme.displaySmall,
-                          onTapOutside: (event) =>
-                              FocusScope.of(context).unfocus(),
-                          decoration: InputDecoration(
-                              focusedErrorBorder: OutlineInputBorder(
-                                  borderSide: const BorderSide(
-                                    color: kred,
-                                    width: 1,
-                                  ),
-                                  borderRadius: kBorderRadius10),
-                              errorBorder: OutlineInputBorder(
-                                  borderSide: const BorderSide(
-                                    color: kred,
-                                    width: 1,
-                                  ),
-                                  borderRadius: kBorderRadius10),
-                              errorStyle: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(color: kred, fontSize: 11.sp),
-                              fillColor: kwhite,
-                              border: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              enabledBorder: OutlineInputBorder(
-                                  borderSide: const BorderSide(
-                                    color: knill,
-                                    width: 1,
-                                  ),
-                                  borderRadius: kBorderRadius10),
-                              hintText: 'Reason',
-                              hintStyle:
-                                  Theme.of(context).textTheme.displaySmall),
+                          // style: Theme.of(context).textTheme.displaySmall,
+                          onTapOutside: () => FocusScope.of(context).unfocus(),
+                          // decoration: InputDecoration(
+                          //     focusedErrorBorder: OutlineInputBorder(
+                          //         borderSide: const BorderSide(
+                          //           color: kred,
+                          //           width: 1,
+                          //         ),
+                          //         borderRadius: kBorderRadius10),
+                          //     errorBorder: OutlineInputBorder(
+                          //         borderSide: const BorderSide(
+                          //           color: kred,
+                          //           width: 1,
+                          //         ),
+                          //         borderRadius: kBorderRadius10),
+                          //     errorStyle: Theme.of(context)
+                          //         .textTheme
+                          //         .displaySmall
+                          //         ?.copyWith(color: kred, fontSize: 11.sp),
+                          //     fillColor: kwhite,
+                          //     border: InputBorder.none,
+                          //     focusedBorder: InputBorder.none,
+                          //     enabledBorder: OutlineInputBorder(
+                          //         borderSide: const BorderSide(
+                          //           color: knill,
+                          //           width: 1,
+                          //         ),
+                          //         borderRadius: kBorderRadius10),
+                          //     hintText: 'Reason',
+                          //     hintStyle:
+                          //         Theme.of(context).textTheme.displaySmall),
                         ),
                       ),
                       adjustHieght(10.h),
@@ -231,7 +280,6 @@ class _AttendenceAddNewLeaveScreenState
                         child: Card(
                           elevation: 0,
                           child: Container(
-                            width: 320.w,
                             height: 45.h,
                             decoration: BoxDecoration(
                               borderRadius: kBorderRadius5,
@@ -453,7 +501,6 @@ class _AttendenceAddNewLeaveScreenState
                         child: Card(
                           elevation: 0,
                           child: Obx(() => Container(
-                                width: 320.w,
                                 height: 45.h,
                                 decoration: BoxDecoration(
                                     borderRadius: kBorderRadius10,
@@ -567,8 +614,8 @@ class _AttendenceAddNewLeaveScreenState
             ),
             Positioned(
               bottom: 10,
-              left: 30.w,
-              right: 30.w,
+              left: 20.w,
+              right: 20.w,
               child: Obx(
                 () {
                   if (leaveController.isSubmittingLeaveRequest.value) {
@@ -622,7 +669,6 @@ class _AttendenceAddNewLeaveScreenState
                             );
                           }
                         },
-                        width: 320.w,
                         textStyle: Theme.of(context)
                             .textTheme
                             .bodySmall

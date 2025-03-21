@@ -554,6 +554,13 @@ class AttendenceController extends GetxController {
     }
   }
 
+  /// clear the fieds of early or late log popup
+  void clearEarlyLateLogFields() {
+    earlyLoginLogoutDate.value = '';
+    earlyLoginLogoutTime.value = '';
+    earlyLoginLogoutReasonController.text = '';
+  }
+
   /// change the dropdown selection for late login and early logout
   Future<void> requestEarlyLateLog(BuildContext context) async {
     if (earlylogLoading.value) return;
@@ -568,8 +575,6 @@ class AttendenceController extends GetxController {
           getDateTimeFromDateAndTimeString(
               earlyLoginLogoutDate.value, earlyLoginLogoutTime.value));
       final loginReq = selectedRequestString.value == logInoutRequests.first;
-      print(logInoutRequests.first);
-      print(selectedRequestString.value);
       final result = await attendenceService.earlyLateLogRequest(
         earlyLateLog: EarlyLateLogRequest(
           date: earlyLoginLogoutDate.value,
@@ -587,9 +592,7 @@ class AttendenceController extends GetxController {
             message: r.message ?? 'Request submitted successfully',
             backgroundColor: kgreen);
         GoRouter.of(context).pop();
-        earlyLoginLogoutReasonController.clear();
-        earlyLoginLogoutDate.value = '';
-        earlyLoginLogoutTime.value = '';
+        clearEarlyLateLogFields();
       });
       earlylogLoading.value = false;
     }

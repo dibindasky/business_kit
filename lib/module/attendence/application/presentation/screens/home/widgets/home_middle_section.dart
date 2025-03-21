@@ -40,24 +40,25 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
         return Column(
           children: [
             adjustHieght(14.h),
-            // mini notifications
-            Center(
-              child: Obx(
-                () => FadeIn(
-                  animate: true,
-                  child: Text(
-                    attendaceHomeController.notifications[
-                        attendaceHomeController.currentNotificationIndex.value],
-                    key: ValueKey<int>(
-                        attendaceHomeController.currentNotificationIndex.value),
-                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                          fontSize: 13.sp,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                  ),
-                ),
-              ),
-            ),
+
+            /// mini notifications
+            // Center(
+            //   child: Obx(
+            //     () => FadeIn(
+            //       animate: true,
+            //       child: Text(
+            //         attendaceHomeController.notifications[
+            //             attendaceHomeController.currentNotificationIndex.value],
+            //         key: ValueKey<int>(
+            //             attendaceHomeController.currentNotificationIndex.value),
+            //         style: Theme.of(context).textTheme.displaySmall?.copyWith(
+            //               fontSize: 13.sp,
+            //               color: Theme.of(context).colorScheme.primary,
+            //             ),
+            //       ),
+            //     ),
+            //   ),
+            // ),
             adjustHieght(16.h),
             // time updation real time
             const RealTimeTimeDateUpdation(),
@@ -71,7 +72,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                 children: [
                   // break
                   Obx(() {
-                    final breaks = attendanceController.isUserOnBreak();
+                    // final breaks = attendanceController.isUserOnBreak();
                     return AttendanceMiddleThreeTile(
                       onTap: () {
                         GoRouter.of(context).pushNamed(Routes.attendenceLeaves);
@@ -99,7 +100,8 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                       //     ? 'Break In'
                       //     : 'Break',
                       icon: sandClockLottieAnimation,
-                      repeat: breaks != null,
+                      repeat: false,
+                      // repeat: breaks != null,
                       alignment: attendaceHomeController.alignments[0],
                     );
                   }),
@@ -132,6 +134,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                   Obx(
                     () => AttendanceMiddleThreeTile(
                       onTap: () {
+                        attendanceController.clearEarlyLateLogFields();
                         lateLoginEarlyLogoutDialog(context: context);
                       },
                       icon: exitLottieAnimation,
