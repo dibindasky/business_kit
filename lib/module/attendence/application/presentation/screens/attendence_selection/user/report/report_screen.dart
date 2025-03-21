@@ -48,7 +48,7 @@ class AttendenceReportScreen extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.only(left: 5),
                                 child: Text(
-                                  'Pending reports',
+                                  'Pending Reports',
                                   style: Theme.of(context)
                                       .textTheme
                                       .displaySmall
@@ -392,7 +392,7 @@ class AttendenceReportScreen extends StatelessWidget {
                                         },
                                         child: Container(
                                           width: double.infinity.w,
-                                          height: 107.h,
+                                          height:reportController.fromAdmin?125.h:107.h,
                                           decoration: BoxDecoration(
                                               borderRadius: kBorderRadius10),
                                           child: Column(

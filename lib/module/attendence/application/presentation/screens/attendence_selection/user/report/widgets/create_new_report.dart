@@ -37,6 +37,7 @@ class _AttendenceCreateNewReportScreenState
             padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
             child: Column(
               children: [
+                kHeight10,
                 Row(
                   children: [
                     GestureDetector(
