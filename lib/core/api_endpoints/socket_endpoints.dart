@@ -7,16 +7,16 @@ class SocketEndpoints {
   // Task Module
 
   // [ Local base url for chat  ]
-  static const taskChat =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task/{task_id}/';
-  static const messageCount =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/tasks/';
-  static const taskDetail =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
-  static const bizcardNotification =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/bizcards/';
-  static const attendanceNotification =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/attendance/';
+  // static const taskChat =
+  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task/{task_id}/';
+  // static const messageCount =
+  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/tasks/';
+  // static const taskDetail =
+  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
+  // static const bizcardNotification =
+  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/bizcards/';
+  // static const attendanceNotification =
+  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/attendance/';
 
   // [ Render base url for chat  ]
   // static const taskChat = 'ws://bizkit.onrender.com/ws/task/{task_id}/';
@@ -35,6 +35,15 @@ class SocketEndpoints {
   // static const taskDetail = 'ws://3.111.38.64/ws/task_detail/{task_id}/';
   // static const bizcardNotification = 'ws://3.111.38.64/ws/messages/bizcards/';
   // static const attendanceNotification = 'ws://3.111.38.64/ws/messages/attendance/';
+
+  // ----------------------------------------------------------------------------
+  // [ staging base url for chat  ]
+  static const taskChat = 'wss://admin.bizkit.spaces-india.in/ws/task/{task_id}/';
+  static const messageCount = 'wss://admin.bizkit.spaces-india.in/ws/messages/tasks/';
+  static const taskDetail = 'wss://admin.bizkit.spaces-india.in/ws/task_detail/{task_id}/';
+  static const bizcardNotification = 'wss://admin.bizkit.spaces-india.in/ws/messages/bizcards/';
+  static const attendanceNotification =
+      'wss://bizkit.club/ws/messages/attendance/';
 
   // ----------------------------------------------------------------------------
   // [ beta launch AWS base url for chat  ]

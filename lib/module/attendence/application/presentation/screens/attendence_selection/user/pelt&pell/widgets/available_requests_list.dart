@@ -24,26 +24,28 @@ class AvailableRequestsList extends StatelessWidget {
               itemCount: 1,
               height: 180.h,
               width: 280.w,
-              scrollDirection: Axis.horizontal, 
+              scrollDirection: Axis.horizontal,
               seprator: kWidth5,
             ),
           );
         } else {
           return ListView.separated(
-              scrollDirection: Axis.horizontal,
-              // physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: false,
-              itemBuilder: (context, index) {
-                final data =
-                    peltAndPellController.peltAndPellDetailsList[index].availablePellAndPelt;
-                return PellAndPeltCard(
-                    loginTime: data?.loginTime,
-                    logoutTime: data?.logoutTime,
-                    fromDate: data?.fromDate,
-                    toDate: data?.toDate);
-              },
-              separatorBuilder: (context, index) => const SizedBox(),
-              itemCount:  peltAndPellController.peltAndPellDetailsList.length);  
+            scrollDirection: Axis.horizontal,
+            itemCount: peltAndPellController.peltAndPellDetailsList.length,
+            // physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: false,
+            itemBuilder: (context, index) {
+              final data = peltAndPellController
+                  .peltAndPellDetailsList[index].availablePellAndPelt;
+              return PellAndPeltCard(
+                loginTime: data?.loginTime,
+                logoutTime: data?.logoutTime,
+                fromDate: data?.fromDate,
+                toDate: data?.toDate,
+              );
+            },
+            separatorBuilder: (context, index) => const SizedBox(),
+          );
         }
       }),
     );

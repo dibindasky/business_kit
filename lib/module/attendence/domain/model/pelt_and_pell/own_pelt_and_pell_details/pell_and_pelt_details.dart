@@ -28,8 +28,25 @@ class PeltAndPellDetails {
     this.availableWorkModes,
   });
 
-  factory PeltAndPellDetails.fromJson(Map<String, dynamic> json) =>
-      _$PeltAndPellDetailsFromJson(json);
+  /// data of available pell and pelt is giving in two differnt ways
+  /// in same response will have requested and assigned in assigned available pell and pelt will be there
+  /// in requesested all will be there in the first map
+  factory PeltAndPellDetails.fromJson(Map<String, dynamic> json) {
+    // _$PeltAndPellDetailsFromJson(json);
+    return PeltAndPellDetails(
+      id: json['_id'] as String?,
+      availablePellAndPelt: json['available_pell_and_pelt'] == null
+          ? AvailablePellAndPelt.fromJson(json)
+          : AvailablePellAndPelt.fromJson(
+              json['available_pell_and_pelt'] as Map<String, dynamic>),
+      temporayDetails: json['temporay_details'] as bool?,
+      defaultDetails: json['default_details'] as bool?,
+      requestedDetails: json['requested_details'] as bool?,
+      availableWorkModes: (json['available_work_modes'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+    );
+  }
 
   Map<String, dynamic> toJson() => _$PeltAndPellDetailsToJson(this);
 }
