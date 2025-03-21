@@ -54,9 +54,10 @@ class AttendenceReportAppbar extends StatelessWidget {
                   reportController.departmentErrorCheckk.value = true;
                   reportController.selectedFiles.clear();
                 },
-                child: Text(
-                  'New Report',
-                  style: Theme.of(context).textTheme.displayMedium,
+                child:const CircleAvatar(
+                  radius: 25,
+                  backgroundColor: kwhite,
+                  child: Icon(Icons.add,),
                 ),
               )
             : const SizedBox(),

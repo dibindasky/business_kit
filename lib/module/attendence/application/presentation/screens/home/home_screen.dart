@@ -26,6 +26,7 @@ class AttendenceHomeScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
             child: ListView(
               children: [
+                adjustHieght(10.h),
                 const AttendenceAppBar(),
                 adjustHieght(18.h),
                 const AttendenceHomeMiddleSection(),
