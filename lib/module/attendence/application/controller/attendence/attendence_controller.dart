@@ -68,6 +68,8 @@ class AttendenceController extends GetxController {
   /// current location for marking attendance and logout
   RxString currentLocation = ''.obs;
 
+  DateTime lastLocationFetchTime = DateTime.now();
+
   /// for sorting time sheet
   List<String> timeSheetSortOptions = <String>[
     'Last Week',
@@ -337,8 +339,18 @@ class AttendenceController extends GetxController {
     return breaks;
   }
 
+  Future<String> getcurrentLocation() async {
+    if (currentLocation.isEmpty ||
+        lastLocationFetchTime
+            .add(const Duration(minutes: 5))
+            .isAfter(DateTime.now())) {
+      return await fetchCurrentLocation();
+    }
+    return currentLocation.value;
+  }
+
   /// fetch current location of the employee for mark attendance
-  Future<void> fetchCurrentLocation() async {
+  Future<String> fetchCurrentLocation() async {
     try {
       locationFetchingLoading.value = true;
       final locationService = LocationService();
@@ -348,12 +360,16 @@ class AttendenceController extends GetxController {
         // showCustomToast(
         //     message: 'Failed to fetch loaction please try again',
         //     backgroundColor: kred);
-        return;
+        return '';
       }
       this.location = location;
       currentLocation.value = await locationService.getAddressFromLatLng(
               location[0], location[1]) ??
           '';
+      lastLocationFetchTime = DateTime.now();
+      Timer(const Duration(minutes: 5), () {
+        currentLocation.value = '';
+      });
       locationFetchingLoading.value = false;
     } catch (e) {
       // showCustomToast(
@@ -361,6 +377,7 @@ class AttendenceController extends GetxController {
       //     backgroundColor: kred);
       locationFetchingLoading.value = false;
     }
+    return currentLocation.value;
   }
 
   /// change the dropdown selection for work mode
@@ -387,7 +404,7 @@ class AttendenceController extends GetxController {
         clockIn: ClockInModel(
       loginLocation: location.map((e) => e.toString()).toList(),
       selectedWorkMode: selectedWorkMode.value,
-      locationString: currentLocation.value,
+      locationString: await getcurrentLocation(),
     ));
 
     result.fold(
@@ -423,7 +440,7 @@ class AttendenceController extends GetxController {
         clockOut: ClockOutModel(
             logoutLocation: location.map((e) => e.toString()).toList(),
             loginId: attendence.value.attendance?.attendaceRecord?.last.loginId,
-            logoutLocationString: currentLocation.value));
+            logoutLocationString: await getcurrentLocation()));
 
     result.fold(
       (failure) {
