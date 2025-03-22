@@ -16,7 +16,7 @@ class LocationService {
       servicePermission == await Geolocator.isLocationServiceEnabled();
       LocationPermission locationPermission;
       if (!servicePermission) {
-        print('no location permision');
+        log('no location permision');
       }
       locationPermission = await Geolocator.checkPermission();
       if (locationPermission == LocationPermission.denied) {
@@ -37,33 +37,33 @@ class LocationService {
     }
   }
 
-  // Future<List<double>?> getLatLong() async {
-  //   try {
-  //     bool servicePermission = false;
-  //     servicePermission == await Geolocator.isLocationServiceEnabled();
-  //     LocationPermission locationPermission;
-  //     if (!servicePermission) {
-  //       print('no location permision');
-  //     }
-  //     print('location => 1');
-  //     locationPermission = await Geolocator.checkPermission();
-  //     print('location => 2');
-  //     if (locationPermission == LocationPermission.denied) {
-  //       locationPermission = await Geolocator.requestPermission();
-  //       print('location => 3');
-  //     }
-  //     Position position = await Geolocator.getCurrentPosition(
-  //       desiredAccuracy: LocationAccuracy.high,
-  //     );
-  //     print('location => 4');
-  //     double latitude = position.latitude;
-  //     double longitude = position.longitude;
-  //     return [latitude, longitude];
-  //   } catch (e) {
-  //     print('error location =>$e');
-  //     return null;
-  //   }
-  // }
+  Future<List<double>?> getLatLong() async {
+    try {
+      bool servicePermission = false;
+      servicePermission == await Geolocator.isLocationServiceEnabled();
+      LocationPermission locationPermission;
+      if (!servicePermission) {
+        log('no location permision');
+      }
+      log('location => 1');
+      locationPermission = await Geolocator.checkPermission();
+      log('location => 2');
+      if (locationPermission == LocationPermission.denied) {
+        locationPermission = await Geolocator.requestPermission();
+        log('location => 3');
+      }
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+      log('location => 4');
+      double latitude = position.latitude;
+      double longitude = position.longitude;
+      return [latitude, longitude];
+    } catch (e) {
+      log('error location =>$e');
+      return null;
+    }
+  }
 
   Future<Position?> _requestLocationPermission() async {
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -108,12 +108,12 @@ class LocationService {
         false;
   }
 
-  /// Get latitude and longitude
-  Future<List<double>?> getLatLong() async {
-    Position? position = await _requestLocationPermission();
-    if (position == null) return null;
-    return [position.latitude, position.longitude];
-  }
+  // /// Get latitude and longitude
+  // Future<List<double>?> getLatLong() async {
+  //   Position? position = await _requestLocationPermission();
+  //   if (position == null) return null;
+  //   return [position.latitude, position.longitude];
+  // }
 
   Future<String?> getAddressFromLatLng(
       double latitude, double longitude) async {

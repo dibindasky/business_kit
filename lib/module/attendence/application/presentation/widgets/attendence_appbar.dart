@@ -1,4 +1,5 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/notifications/attendance_notification.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,7 @@ class AttendenceAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final authController = Get.find<AuthenticationController>();
     final accessController = Get.find<AccessController>();
+    final notificationController = Get.find<AttendanceNotificationController>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -52,20 +54,26 @@ class AttendenceAppBar extends StatelessWidget {
           onTap: () {
             GoRouter.of(context).pushNamed(Routes.attendanceNotification);
           },
-          child: Container(
-            width: 45.w,
-            height: 45.h,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: klightgrey),
-              color: Theme.of(context).colorScheme.onTertiary,
-            ),
-            child: const Padding(
-              padding: EdgeInsets.all(10),
-              child: Center(
-                child: Icon(
-                  Iconsax.notification,
-                  size: 20,
+          child: Obx(
+            () => Badge(
+              isLabelVisible:
+                  notificationController.attendanceNotifications.isNotEmpty,
+              child: Container(
+                width: 45.w,
+                height: 45.h,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: klightgrey),
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+                child: const Padding(
+                  padding: EdgeInsets.all(10),
+                  child: Center(
+                    child: Icon(
+                      Iconsax.notification,
+                      size: 20,
+                    ),
+                  ),
                 ),
               ),
             ),

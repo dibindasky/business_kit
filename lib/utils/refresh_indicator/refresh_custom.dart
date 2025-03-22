@@ -50,7 +50,7 @@ class ErrorRefreshIndicator extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .displaySmall
-                ?.copyWith(fontSize: 13),
+                ?.copyWith(fontSize: 13, color: kGreyNormal),
             textAlign: TextAlign.center,
           )),
           adjustHieght(15.h),

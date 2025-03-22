@@ -102,6 +102,14 @@ class DateTimeFormater {
     return formattedDate;
   }
 
+  static String formatDateAsMonthDay(String dateTime) {
+    final date = DateTime.tryParse(dateTime);
+    if (date == null) return '';
+    final localDateTime =
+        date.toLocal().add(const Duration(hours: 5, minutes: 30));
+    return DateFormat('MMMM d').format(localDateTime);
+  }
+
   static String formatTimeOnly(String dateTime) {
     final date = DateTime.tryParse(
         dateTime); // Convert the DateTime to the user's local time zone
