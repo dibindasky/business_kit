@@ -65,11 +65,12 @@ class AttendencePeltAndPellAppbar extends StatelessWidget {
               border: Border.all(color: klightgrey),
               color: Theme.of(context).colorScheme.onTertiary,
             ),
-            child: const Padding(
-              padding: EdgeInsets.all(10),
+            child: Padding(
+              padding: const EdgeInsets.all(10),
               child: Center(
                 child: Icon(
                   Iconsax.add,
+                  color: Theme.of(context).primaryColor,
                   size: 20,
                 ),
               ),

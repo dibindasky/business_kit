@@ -80,8 +80,6 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
                                 height: 70, width: double.infinity);
                           }
                           final data = controller.myTeamAttendenceList[index];
-                          final leaves =
-                              controller.leavesOfEmp[data.employeeId];
                           return CustomExpansionTileWidget(
                             // isBorder: false,
                             child: ListTile(
@@ -117,16 +115,26 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
                                   indent: 20,
                                   height: 0),
                               Obx(() {
-                                if (controller.teamLeavesLoadingLoading.value &&
-                                    leaves == null) {
+                                if (controller.teamLeavesLoadingLoading.value) {
                                   return const ShimmerLoaderTile(
                                       height: 50, width: double.infinity);
-                                } else if (leaves != null) {
+                                } else if (controller
+                                            .leavesOfEmp[data.employeeId] ==
+                                        null ||
+                                    controller.leavesOfEmp[data.employeeId]!
+                                        .isEmpty) {
+                                  return Text('Found No Leaves Request',
+                                      style: theme.textTheme.displaySmall);
+                                } else {
                                   return ListView.builder(
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
-                                      itemCount: leaves.length,
+                                      itemCount: controller
+                                          .leavesOfEmp[data.employeeId]!.length,
                                       itemBuilder: (context, index) {
-                                        final leaveReq = leaves[index];
+                                        final leaveReq = controller.leavesOfEmp[
+                                            data.employeeId]![index];
                                         return UpcomingLeavesCard(
                                           showProfilePicture: false,
                                           leaveStatus: leaveReq.status ?? '',
@@ -145,9 +153,6 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
                                           upcomingRequests: null,
                                         );
                                       });
-                                } else {
-                                  return Text('Found No Leaves Request',
-                                      style: theme.textTheme.displaySmall);
                                 }
                               })
                             ],

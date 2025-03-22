@@ -253,7 +253,6 @@ class TeamController extends GetxController {
   /// get the leaves of the empoloyes with the given [empId]
   Future<void> getLeavesOfEmployesInaDate({required List<String> empId}) async {
     teamLeavesLoadingLoading.value = true;
-    print('getLeavesOfEmployesInaDate => 1');
     final date =
         DateTimeFormater.dateTimeFormat(selectedDateForTeamAttendance.value);
     var list = await Get.find<LeaveController>().getAllLeaveInDateRange(
@@ -269,6 +268,5 @@ class TeamController extends GetxController {
       leavesOfEmp[data.employeeId]!.add(data);
     }
     teamLeavesLoadingLoading.value = false;
-    print('getLeavesOfEmployesInaDate => 2');
   }
 }

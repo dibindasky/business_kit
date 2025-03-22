@@ -69,16 +69,19 @@ class AttendenceLeavesAppbar extends StatelessWidget {
               }
             },
             child: Container(
-              width: 55.w,
-              height: 55.h,
+              width: 45.w,
+              height: 45.h,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color: klightgrey),
                 color: Theme.of(context).colorScheme.onTertiary,
               ),
-              child: const Icon(
-                Iconsax.add,
-                size: 22,
+              child: Center(
+                child: Icon(
+                  Iconsax.add,
+                  color: Theme.of(context).primaryColor,
+                  size: 20,
+                ),
               ),
             ),
           )
