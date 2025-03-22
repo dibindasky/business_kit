@@ -36,6 +36,15 @@ class _AttendenceAddNewLeaveScreenState
   final TextEditingController selectDateTextEditingController =
       TextEditingController();
 
+  static int getDateDifference(String date1, String date2) {
+    final parsedDate1 = DateTime.tryParse(date1);
+    final parsedDate2 = DateTime.tryParse(date2);
+
+    if (parsedDate1 == null || parsedDate2 == null) return 0;
+
+    return parsedDate2.difference(parsedDate1).inDays;
+  }
+
   @override
   Widget build(BuildContext context) {
     final HolidayController holidaysController = Get.find<HolidayController>();
@@ -185,15 +194,18 @@ class _AttendenceAddNewLeaveScreenState
                                         String stringValue = value as String;
                                         return DropdownMenuItem<String>(
                                           value: stringValue,
-                                          child: Text(
-                                            stringValue,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall,
-                                          ),
+                                          child: Obx(() => Text(
+                                                "$stringValue (${(leaveController.leaveStatus[stringValue]?.balance ?? 0)} left)",
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
+                                              )),
                                         );
                                       }).toList(),
                                       onChanged: (String? value) {
+                                        if (leaveController
+                                            .isSubmittingLeaveRequest
+                                            .value) return;
                                         setState(() {
                                           leaveType = value;
                                           leaveController.leaveTypeError.value =
@@ -229,17 +241,19 @@ class _AttendenceAddNewLeaveScreenState
                           borderRadius: kBorderRadius5,
                         ),
                         child: CustomTextFormField(
+                          enabled:
+                              !leaveController.isSubmittingLeaveRequest.value,
                           fillColor: kwhite,
                           labelText: 'Reason',
                           maxLines: 11,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           textCapitalization: TextCapitalization.sentences,
-                          validator: (value) {
-                            if (value!.trim().isEmpty) {
-                              return 'Reason is required';
-                            }
-                            return null;
-                          },
+                          // validator: (value) {
+                          //   if (value!.trim().isEmpty) {
+                          //     return 'Reason is required';
+                          //   }
+                          //   return null;
+                          // },
                           controller: leaveController.leaveReasonController,
                           // style: Theme.of(context).textTheme.displaySmall,
                           onTapOutside: () => FocusScope.of(context).unfocus(),
@@ -324,7 +338,7 @@ class _AttendenceAddNewLeaveScreenState
                         padding: const EdgeInsets.only(right: 50, left: 10),
                         child: OverflowMarqueeText(
                           text:
-                              'Allowed file type : JPG only File under 1 Mb can be uploaded',
+                              'Allowed file type : JPG, Png, Jpeg, pdf only File under 1 Mb can be uploaded',
                           style: Theme.of(context)
                               .textTheme
                               .displaySmall
@@ -475,6 +489,9 @@ class _AttendenceAddNewLeaveScreenState
                       adjustHieght(10.h),
                       GestureDetector(
                         onTap: () {
+                          if (leaveController.isSubmittingLeaveRequest.value) {
+                            return;
+                          }
                           if (holidaysController
                               .isFetchingHolidaysError.value) {
                             holidaysController.getHolidays();
@@ -566,6 +583,28 @@ class _AttendenceAddNewLeaveScreenState
                               ),
                             ),
                           )),
+                      Obx(() {
+                        final bool range =
+                            leaveController.fromDate.value.isNotEmpty ||
+                                leaveController.toDate.value.isNotEmpty;
+                        int count = range
+                            ? (getDateDifference(leaveController.fromDate.value,
+                                leaveController.toDate.value))
+                            : leaveController.selectedDates.length;
+                        if (leaveType != null &&
+                            (count >
+                                (leaveController.leaveStatus[leaveType ?? '']
+                                        ?.balance ??
+                                    0))) {
+                          return Text(
+                              '* You are applying for dates more than your available balance, there is a chance of your leave request may get rejected or it will get marked as LOP',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: kred.withOpacity(0.5)));
+                        }
+                        return adjustHieght(0);
+                      }),
                       Obx(() => leaveController.selectedDates.isNotEmpty
                           ? Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -594,6 +633,9 @@ class _AttendenceAddNewLeaveScreenState
                                         side: BorderSide.none,
                                         deleteIconColor: kblack,
                                         onDeleted: () {
+                                          if (leaveController
+                                              .isSubmittingLeaveRequest
+                                              .value) return;
                                           leaveController.selectedDates
                                               .remove(date);
                                         },
@@ -628,9 +670,11 @@ class _AttendenceAddNewLeaveScreenState
                         text: 'Apply Leave',
                         textColr: kwhite,
                         onTap: () {
+                          bool error = false;
                           // Validate leave type
                           if (leaveType == null || leaveType!.isEmpty) {
                             leaveController.leaveTypeError.value = true;
+                            error = true;
                           } else {
                             leaveController.leaveTypeError.value =
                                 false; // Reset error if valid
@@ -642,6 +686,7 @@ class _AttendenceAddNewLeaveScreenState
                             if (leaveController.fromDate.isEmpty ||
                                 leaveController.toDate.isEmpty) {
                               leaveController.leaveDateError.value = true;
+                              error = true;
                             } else {
                               leaveController.leaveTypeError.value = false;
                             }
@@ -649,9 +694,14 @@ class _AttendenceAddNewLeaveScreenState
                             // If multiple selection mode, ensure at least one date is selected
                             if (leaveController.selectedDates.isEmpty) {
                               leaveController.leaveDateError.value = true;
+                              error = true;
                             } else {
                               leaveController.leaveTypeError.value = false;
                             }
+                          }
+
+                          if (error) {
+                            return;
                           }
 
                           if (leaveController.leaveRequestFormKey.currentState!

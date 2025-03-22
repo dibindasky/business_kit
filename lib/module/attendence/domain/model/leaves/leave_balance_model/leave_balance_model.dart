@@ -6,8 +6,9 @@ part 'leave_balance_model.g.dart';
 class LeaveBalanceModel {
   int? taken;
   int? available;
+  int? balance;
 
-  LeaveBalanceModel({this.taken, this.available});
+  LeaveBalanceModel({this.taken, this.available, this.balance});
 
   factory LeaveBalanceModel.fromJson(Map<String, dynamic> json) {
     return _$LeaveBalanceModelFromJson(json);
