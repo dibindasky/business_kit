@@ -19,6 +19,8 @@ class PellAndPeltCard extends StatelessWidget {
     this.isPending = false,
     this.pellAndPeltController,
     this.pellAndPeltId,
+    this.isDefault=false,
+
   });
   final String? loginTime;
   final String? logoutTime;
@@ -27,6 +29,7 @@ class PellAndPeltCard extends StatelessWidget {
   final bool? isPending;
   final PeltAndPellController? pellAndPeltController;
   final String? pellAndPeltId;
+  final bool? isDefault;
 
   void _showBufferTimeDialog(BuildContext context) {
     int bufferTime = 10; // Default buffer time in minutes
@@ -143,12 +146,12 @@ class PellAndPeltCard extends StatelessWidget {
               pellAndPeltCardDetails(context,
                   icon: Icons.date_range,
                   title: 'From Date',
-                  time: fromDate ?? ''),
+                  time: fromDate ?? 'Default'),
               kHeight15,
               pellAndPeltCardDetails(context,
                   icon: Icons.date_range_outlined,
                   title: 'To Date',
-                  time: toDate ?? ''),
+                  time: toDate ?? 'Default'),
               isPending == true
                   ? Obx(() => pellAndPeltController!.acceptOrRejectListLoading
                           .contains(pellAndPeltId)

@@ -14,7 +14,7 @@ AttendenceModel _$AttendenceModelFromJson(Map<String, dynamic> json) =>
       page: json['page'] as int?,
       pageSize: json['page_size'] as int?,
       employeeIds: (json['employee_ids'] as List<dynamic>?)
-          ?.map((e) => e.toString())
+          ?.map((e) => e as String)
           .toList(),
     );
 

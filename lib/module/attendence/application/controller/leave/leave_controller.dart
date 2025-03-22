@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:bizkit/core/model/pagination_query/pagination_query.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_success_dialog.dart';
 import 'package:bizkit/module/attendence/data/service/leave/leave_service.dart';
+import 'package:bizkit/module/attendence/domain/model/attendence/create_report/document.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_approve_or_reject/leave_approve_or_reject.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_balance_model/leave_balance_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
@@ -213,10 +214,18 @@ class LeaveController extends GetxController {
 
   /// **Pick image files under 1MB for leave request attachment**
   void pickFiles() async {
-    final result =
-        await FilePickerHelper.pickFilesUnder1MB(fileType: FileType.image);
+    final result = await FilePickerHelper.pickFilesUnder1MB(
+        allowedExtensions: ['pdf', 'png', 'jpg', 'jpeg']);
     if (result != null) {
-      selectedFiles.addAll(result);
+      int j = 0;
+      for (int i = (selectedFiles.length); i < 3; i++) {
+        if (result.length > j) {
+          selectedFiles.insert(0,result[j++]);
+        }
+      }
+      if (selectedFiles.length + result.length > 3) {
+        showCustomToast(message: 'max three files can be uploaded');
+      }
     }
   }
 
@@ -230,6 +239,8 @@ class LeaveController extends GetxController {
     toDate.value = date;
   }
 
+    final reportDocuments = <Document>[].obs;
+
   /// Submits a new leave request
   Future<void> submitLeaveRequest(
       {required LeaveRequestModel leaveRequestModel,
@@ -237,13 +248,16 @@ class LeaveController extends GetxController {
     isSubmittingLeaveRequest.value = true;
 
     // Convert selected files to Base64 encoding or pass an empty list if none
-    leaveRequestModel.attachments = selectedFiles.isNotEmpty
-        ? selectedFiles
-            .map(
-                (file) => base64Encode(File(file.path ?? '').readAsBytesSync()))
-            .toList()
-        : [];
-
+    reportDocuments.value = [];
+      for (int i = 0; i < selectedFiles.length; i++) {
+        reportDocuments.add(Document(
+            document: base64Encode(
+                File(selectedFiles[i].path ?? '').readAsBytesSync()),
+            documentType: selectedFiles[i].extension == 'pdf'
+                ? selectedFiles[i].extension
+                : null));
+      }
+    leaveRequestModel.documents=reportDocuments;
     if (isDateRangeEnabled.value) {
       leaveRequestModel.fromDate = fromDate.value;
       leaveRequestModel.toDate = toDate.value;

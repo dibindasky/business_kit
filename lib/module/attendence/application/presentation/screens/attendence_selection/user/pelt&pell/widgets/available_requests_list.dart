@@ -38,6 +38,7 @@ class AvailableRequestsList extends StatelessWidget {
               final data = peltAndPellController
                   .peltAndPellDetailsList[index].availablePellAndPelt;
               return PellAndPeltCard(
+                isDefault: data?.isDefault,
                 loginTime: data?.loginTime,
                 logoutTime: data?.logoutTime,
                 fromDate: data?.fromDate,
