@@ -80,83 +80,122 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
                                 height: 70, width: double.infinity);
                           }
                           final data = controller.myTeamAttendenceList[index];
-                          return CustomExpansionTileWidget(
-                            // isBorder: false,
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                  child: NetworkImageWithLoader(
-                                radius: 360,
-                                data.profilePicture ?? '',
-                                errorWidget: const CircleAvatar(
-                                  child: Icon(Icons.person),
-                                ),
-                              )),
-                              title: Text(data.name ?? 'N/A',
-                                  style: theme.textTheme.labelMedium),
-                              subtitle: Text(
-                                data.status ?? '',
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: data.status == 'absent'
-                                      ? kred
-                                      : data.status == 'present'
-                                          ? kgreen
-                                          : kyellow,
-                                ),
+                          return Obx(() {
+                            return CustomExpansionTileWidget(
+                              // isBorder: false,
+                              child: ListTile(
+                                leading: CircleAvatar(
+                                    child: NetworkImageWithLoader(
+                                  radius: 360,
+                                  data.profilePicture ?? '',
+                                  errorWidget: const CircleAvatar(
+                                    child: Icon(Icons.person),
+                                  ),
+                                )),
+                                title: Text(data.name ?? 'N/A',
+                                    style: theme.textTheme.labelMedium),
+                                subtitle:
+                                    controller.teamLeavesLoadingLoading.value
+                                        ? ShimmerLoaderTile(
+                                            height: 8.h, width: 20.h)
+                                        : Text(
+                                            data.status == 'present'
+                                                ? 'Present'
+                                                : (controller.leavesOfEmp[data.employeeId] != null &&
+                                                        controller.leavesOfEmp[data.employeeId] !=
+                                                            [])
+                                                    ? (controller.leavesOfEmp[data.employeeId]!
+                                                            .any((e) =>
+                                                                e.status ==
+                                                                'approved')
+                                                        ? "On Leave"
+                                                        : (controller.leavesOfEmp[data.employeeId]!
+                                                                .any((e) =>
+                                                                    e.status ==
+                                                                    'rejected')
+                                                            ? 'Rejected Requests'
+                                                            : "Leave Requested"))
+                                                    : controller
+                                                            .selectedDateForTeamAttendance
+                                                            .value
+                                                            .isAfter(
+                                                                DateTime.now())
+                                                        ? 'No status'
+                                                        : (data.status == 'present'
+                                                            ? 'Present'
+                                                            : 'Absent'),
+                                            style: theme.textTheme.labelSmall
+                                                ?.copyWith(
+                                              color: controller
+                                                      .selectedDateForTeamAttendance
+                                                      .value
+                                                      .isAfter(DateTime.now())
+                                                  ? kGreyNormal
+                                                  : data.status == 'absent'
+                                                      ? kred
+                                                      : data.status == 'present'
+                                                          ? kgreen
+                                                          : kyellow,
+                                            ),
+                                          ),
+                                trailing: Text(
+                                    data.attendance?.calculateWorkingHours() ??
+                                        '00h:00m',
+                                    style: theme.textTheme.labelMedium),
                               ),
-                              trailing: Text(
-                                  data.attendance?.calculateWorkingHours() ??
-                                      '00h:00m',
-                                  style: theme.textTheme.labelMedium),
-                            ),
-                            children: [
-                              const Divider(
-                                  thickness: 0.1,
-                                  endIndent: 20,
-                                  indent: 20,
-                                  height: 0),
-                              Obx(() {
-                                if (controller.teamLeavesLoadingLoading.value) {
-                                  return const ShimmerLoaderTile(
-                                      height: 50, width: double.infinity);
-                                } else if (controller
-                                            .leavesOfEmp[data.employeeId] ==
-                                        null ||
-                                    controller.leavesOfEmp[data.employeeId]!
-                                        .isEmpty) {
-                                  return Text('Found No Leaves Request',
-                                      style: theme.textTheme.displaySmall);
-                                } else {
-                                  return ListView.builder(
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      shrinkWrap: true,
-                                      itemCount: controller
-                                          .leavesOfEmp[data.employeeId]!.length,
-                                      itemBuilder: (context, index) {
-                                        final leaveReq = controller.leavesOfEmp[
-                                            data.employeeId]![index];
-                                        return UpcomingLeavesCard(
-                                          showProfilePicture: false,
-                                          leaveStatus: leaveReq.status ?? '',
-                                          ifPastOrUpcoming: true,
-                                          requestId: leaveReq.id ?? '',
-                                          imageUrl:
-                                              leaveReq.profilePicture ?? '',
-                                          appliedDays:
-                                              '${_calculateAppliedDays(leaveReq)} Days',
-                                          date: _formatLeaveDates(leaveReq),
-                                          employeeName: leaveReq.name ?? '',
-                                          lastLeave: 'Jan 1st 2024',
-                                          leaveBalance: '15',
-                                          reason: leaveReq.reason ?? '',
-                                          pastRequests: leaveReq,
-                                          upcomingRequests: null,
-                                        );
-                                      });
-                                }
-                              })
-                            ],
-                          );
+                              children: [
+                                const Divider(
+                                    thickness: 0.1,
+                                    endIndent: 20,
+                                    indent: 20,
+                                    height: 0),
+                                Obx(() {
+                                  if (controller
+                                      .teamLeavesLoadingLoading.value) {
+                                    return const ShimmerLoaderTile(
+                                        height: 50, width: double.infinity);
+                                  } else if (controller
+                                              .leavesOfEmp[data.employeeId] ==
+                                          null ||
+                                      controller.leavesOfEmp[data.employeeId]!
+                                          .isEmpty) {
+                                    return Text('Found No Leaves Request',
+                                        style: theme.textTheme.displaySmall);
+                                  } else {
+                                    return ListView.builder(
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        shrinkWrap: true,
+                                        itemCount: controller
+                                            .leavesOfEmp[data.employeeId]!
+                                            .length,
+                                        itemBuilder: (context, index) {
+                                          final leaveReq =
+                                              controller.leavesOfEmp[
+                                                  data.employeeId]![index];
+                                          return UpcomingLeavesCard(
+                                            showProfilePicture: false,
+                                            leaveStatus: leaveReq.status ?? '',
+                                            ifPastOrUpcoming: true,
+                                            requestId: leaveReq.id ?? '',
+                                            imageUrl:
+                                                leaveReq.profilePicture ?? '',
+                                            appliedDays:
+                                                '${_calculateAppliedDays(leaveReq)} Days',
+                                            date: _formatLeaveDates(leaveReq),
+                                            employeeName: leaveReq.name ?? '',
+                                            lastLeave: 'Jan 1st 2024',
+                                            leaveBalance: '15',
+                                            reason: leaveReq.reason ?? '',
+                                            pastRequests: leaveReq,
+                                            upcomingRequests: null,
+                                          );
+                                        });
+                                  }
+                                })
+                              ],
+                            );
+                          });
                         },
                         separatorBuilder: (context, index) => adjustHieght(5),
                       ),
@@ -192,13 +231,13 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
 
     try {
       if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
-        return "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
+        return "${DateTimeFormater.formatDateAsMonthDay(fromDateStr)} to ${DateTimeFormater.formatDateAsMonthDay(toDateStr)}";
       } else if (customDates.isNotEmpty) {
         return customDates
-            .map((date) => DateTimeFormater.formatDateOnly(date))
+            .map((date) => DateTimeFormater.formatDateAsMonthDay(date))
             .join(", ");
       } else if (fromDateStr.isNotEmpty) {
-        return DateTimeFormater.formatDateOnly(fromDateStr);
+        return DateTimeFormater.formatDateAsMonthDay(fromDateStr);
       }
     } catch (e) {
       debugPrint("Error formatting leave dates: $e");

@@ -201,22 +201,26 @@ class AttendanceMsLeavesTeamWidgetTab extends StatelessWidget {
                             width: 70.h,
                             child: Card(
                               elevation: index == 0 ? 3 : 1,
-                              child: Column(children: [
-                                CircleAvatar(
-                                  child: NetworkImageWithLoader(
-                                    member.profilePicture ?? '',
-                                    radius: 360,
-                                    errorWidget: const CircleAvatar(
-                                      child: Icon(Icons.person),
+                              child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    CircleAvatar(
+                                      child: NetworkImageWithLoader(
+                                        member.profilePicture ?? '',
+                                        radius: 360,
+                                        errorWidget: const CircleAvatar(
+                                          child: Icon(Icons.person),
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ),
-                                Text(
-                                  member.name ?? '',
-                                  style: Theme.of(context).textTheme.labelSmall,
-                                  textAlign: TextAlign.center,
-                                )
-                              ]),
+                                    Text(
+                                      member.name ?? '',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall,
+                                      textAlign: TextAlign.center,
+                                    )
+                                  ]),
                             ),
                           );
                         },

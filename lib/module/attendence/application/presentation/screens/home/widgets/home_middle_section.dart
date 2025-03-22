@@ -185,7 +185,7 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                                       size: 20,
                                     ),
                                     adjustWidth(5.w),
-                                    Text('Trun on location',
+                                    Text('Turn on location',
                                         textAlign: TextAlign.center,
                                         maxLines: 5,
                                         style: Theme.of(context)
