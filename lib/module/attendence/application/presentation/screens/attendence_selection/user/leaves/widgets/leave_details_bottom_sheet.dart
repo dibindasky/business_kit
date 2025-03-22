@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
@@ -78,8 +76,8 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   adjustWidth(5.w),
                   Expanded(
                     child: Text(
-                      " ${leave.name ?? ''} on ${leave.leaveCategory} Leave |  $appliedDays ${customDates.length == 1 ? "Day" : "Days"}",
-                      overflow: TextOverflow.ellipsis,
+                      " ${leave.name ?? ''} on ${leave.leaveCategory} | $appliedDays ${customDates.length == 1 ? "Day" : "Days"}",
+                      // overflow: TextOverflow.ellipsis,
                       style: Theme.of(context)
                           .textTheme
                           .displaySmall
@@ -293,9 +291,11 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                         outlineBorderClr: kred.withOpacity(0.7),
                         borderRadius: 5,
                         textColr: kred.withOpacity(0.7),
-                        width: 250.w,
+                        width: double.infinity,
                         text: 'Cancel Leave Request',
-                        onTap: () {
+                        onTap: () async {
+                          /// cancel directly if status is pending,
+                          /// custom dates length is 1 and for date range
                           if (leave.status == 'pending' ||
                               (customDates.length <= 1 ||
                                   ((leave.toDate?.isNotEmpty ?? false) &&
@@ -315,10 +315,11 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                                 );
                               },
                             );
-                          } else {
                             GoRouter.of(context).pop(context);
+                          } else {
                             showCancelLeaveDialog(context, leaveController,
                                 leaveId, fromDate, toDate, customDates);
+                            GoRouter.of(context).pop(context);
                           }
                         }),
                   ),
@@ -338,7 +339,7 @@ Widget buildInfoRow(
   return Padding(
     padding: EdgeInsets.symmetric(vertical: 2.h),
     child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
@@ -503,7 +504,7 @@ void showCancelLeaveDialog(
                           textColr: kwhite,
                           showGradiant: false,
                           text: leaveController.isCancellingLeave.value
-                              ? 'Loading'
+                              ? 'Loading...'
                               : "Confirm",
                         ),
                       )),

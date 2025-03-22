@@ -157,7 +157,7 @@ class LeaveStatusList extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      '${leaveType.capitalizeFirst} Leave',
+                      '${leaveType.capitalizeFirst}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontSize: isGridCard ? 13.sp : 14.sp,
                           ),
