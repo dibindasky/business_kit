@@ -72,14 +72,14 @@ class AccountsListviewBuilder extends StatelessWidget {
   final Function(String) onCopyToClipboard;
   final bool acountIsCompany;
   final List<SocialMediaHandles> socialMedia;
-  final Map<String, String> map = {
-    'Instagram': imageInstagram,
-    'Linkedin': imageLinkedIn,
-    'Whatsapp': imageWhatsap,
-    'Telegram': imageTelegram,
-    'Youtube': imageYoutube,
-    'Facebook': imageFaceBook,
-    'X': imageX
+  final Map<String, String> map =  {
+    'instagram': imageInstagram,
+    'linkedin': imageLinkedIn,
+    'whatsapp': imageWhatsap,
+    'telegram': imageTelegram,
+    'youtube': imageYoutube,
+    'facebook': imageFaceBook,
+    'x': imageX
   };
   @override
   Widget build(BuildContext context) {

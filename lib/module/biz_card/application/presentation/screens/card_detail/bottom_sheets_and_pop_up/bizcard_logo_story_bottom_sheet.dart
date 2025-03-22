@@ -91,10 +91,10 @@ class _BizcardLogoStoryViewBottomSheetState
                 controller: tabController,
                 children: [
                   logoLogoStory(context),
-                  storyBuilder(context, 'The Company Story',
-                      widget.compnayStory, 'Company Story not available'),
+                  storyBuilder(context, '', widget.compnayStory,
+                      'Company Story not available'),
                   if (widget.showMyStory)
-                    storyBuilder(context, 'About Me', widget.myStory,
+                    storyBuilder(context, '', widget.myStory,
                         'About Me not added', widget.profile),
                 ],
               ),
@@ -146,10 +146,20 @@ class _BizcardLogoStoryViewBottomSheetState
           adjustHieght(khieght * .01),
           Expanded(
             child: SingleChildScrollView(
-              child: Text(
-                (story?.isNotEmpty ?? false) ? story! : errorMsg,
-                style: Theme.of(context).textTheme.displaySmall,
-              ),
+              child: (story?.isNotEmpty ?? false)
+                  ? Text(
+                      (story?.isNotEmpty ?? false) ? story! : errorMsg,
+                      style: Theme.of(context).textTheme.displaySmall,
+                    )
+                  : Column(
+                      children: [
+                        Image.asset(emptyNodata2),
+                        Text(
+                          errorMsg,
+                          style: Theme.of(context).textTheme.displaySmall,
+                        )
+                      ],
+                    ),
             ),
           ),
           kHeight40
@@ -159,57 +169,65 @@ class _BizcardLogoStoryViewBottomSheetState
   }
 
   Widget logoLogoStory(BuildContext context) {
-    return Column(
-      children: [
-        SizedBox(
-          width: kwidth * 0.65,
-          child: InkWell(
-            onTap: () => GoRouter.of(context)
-                .pushNamed(Routes.slidablePhotoGallery, extra: {
-              'images': [widget.logoNetworkImage ?? ''],
-              'initial': 0,
-              'memory': false,
-            }),
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: Container(
-                height: 150.h,
-                decoration: BoxDecoration(
-                    border: Border.all(width: 0.3),
-                    borderRadius: kBorderRadius10),
-                width: double.infinity,
-                child: NetworkImageWithLoader(widget.logoNetworkImage ?? '',
-                    radius: 10),
-              ),
-            ),
-          ),
-        ),
-        adjustHieght(khieght * .02),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'The Logo Story',
-                  style: Theme.of(context).textTheme.displayMedium,
-                ),
-                adjustHieght(khieght * .01),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Text(
-                      widget.logoStory ?? '',
-                      style: Theme.of(context).textTheme.displaySmall,
+    return (widget.logoStory?.isEmpty ?? true) &&
+            (widget.logoNetworkImage?.isEmpty ?? true)
+        ? Column(
+            children: [
+              Image.asset(emptyNodata2),
+              Text(
+                'Logo Story not added',
+                style: Theme.of(context).textTheme.displaySmall,
+              )
+            ],
+          )
+        : Column(
+            children: [
+              SizedBox(
+                width: kwidth * 0.65,
+                child: InkWell(
+                  onTap: () => GoRouter.of(context)
+                      .pushNamed(Routes.slidablePhotoGallery, extra: {
+                    'images': [widget.logoNetworkImage ?? ''],
+                    'initial': 0,
+                    'memory': false,
+                  }),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: Container(
+                      height: 150.h,
+                      decoration: BoxDecoration(
+                          border: Border.all(width: 0.3),
+                          borderRadius: kBorderRadius10),
+                      width: double.infinity,
+                      child: NetworkImageWithLoader(
+                          widget.logoNetworkImage ?? '',
+                          radius: 10),
                     ),
                   ),
                 ),
-                kHeight40
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
+              ),
+              adjustHieght(khieght * .02),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      adjustHieght(khieght * .01),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Text(
+                            widget.logoStory ?? '',
+                            style: Theme.of(context).textTheme.displaySmall,
+                          ),
+                        ),
+                      ),
+                      kHeight40
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          );
   }
 }

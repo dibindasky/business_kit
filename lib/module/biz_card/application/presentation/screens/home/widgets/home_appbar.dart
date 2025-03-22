@@ -41,7 +41,9 @@ class HomeAppBarWidget extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      authController.companyName.value,
+                      authController.companyName.value.isNotEmpty
+                          ? authController.companyName.value
+                          : authController.userName.value,
                       style: Theme.of(context)
                           .textTheme
                           .displaySmall
