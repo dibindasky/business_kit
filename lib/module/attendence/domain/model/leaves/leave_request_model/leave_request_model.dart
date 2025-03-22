@@ -1,3 +1,4 @@
+import 'package:bizkit/module/attendence/domain/model/attendence/create_report/document.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'leave_request_model.g.dart';
@@ -13,7 +14,8 @@ class LeaveRequestModel {
   List<String>? customDates;
   @JsonKey(name: 'leave_category')
   String? leaveCategory;
-  List<String>? attachments;
+    @JsonKey(name: 'attachments')
+  List<Document>? documents;
 
   LeaveRequestModel({
     this.fromDate,
@@ -21,7 +23,7 @@ class LeaveRequestModel {
     this.reason,
     this.customDates,
     this.leaveCategory,
-    this.attachments,
+    this.documents,
   });
 
   factory LeaveRequestModel.fromJson(Map<String, dynamic> json) {
@@ -35,7 +37,7 @@ class LeaveRequestModel {
     if (reason != null) data['reason'] = reason;
     if (customDates != null) data['custom_dates'] = customDates;
     if (leaveCategory != null) data['leave_category'] = leaveCategory;
-    if (attachments != null) data['attachments'] = attachments;
+    if (documents != null) data['attachments'] = documents;
     return data;
   }
 }

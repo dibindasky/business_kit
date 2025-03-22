@@ -15,7 +15,7 @@ LeavesFilterModel _$LeavesFilterModelFromJson(Map<String, dynamic> json) =>
       searchTerm: json['search_term'] as String?,
       departmentId: json['department_id'] as String?,
       employeeIds: (json['employee_ids'] as List<dynamic>?)
-          ?.map((e) => e.toString())
+          ?.map((e) => e as String)
           .toList(),
     );
 
