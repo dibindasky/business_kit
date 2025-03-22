@@ -214,13 +214,14 @@ class LeaveController extends GetxController {
 
   /// **Pick image files under 1MB for leave request attachment**
   void pickFiles() async {
+    if (isSubmittingLeaveRequest.value) return;
     final result = await FilePickerHelper.pickFilesUnder1MB(
         allowedExtensions: ['pdf', 'png', 'jpg', 'jpeg']);
     if (result != null) {
       int j = 0;
       for (int i = (selectedFiles.length); i < 3; i++) {
         if (result.length > j) {
-          selectedFiles.insert(0,result[j++]);
+          selectedFiles.insert(0, result[j++]);
         }
       }
       if (selectedFiles.length + result.length > 3) {
@@ -239,7 +240,7 @@ class LeaveController extends GetxController {
     toDate.value = date;
   }
 
-    final reportDocuments = <Document>[].obs;
+  final reportDocuments = <Document>[].obs;
 
   /// Submits a new leave request
   Future<void> submitLeaveRequest(
@@ -249,15 +250,15 @@ class LeaveController extends GetxController {
 
     // Convert selected files to Base64 encoding or pass an empty list if none
     reportDocuments.value = [];
-      for (int i = 0; i < selectedFiles.length; i++) {
-        reportDocuments.add(Document(
-            document: base64Encode(
-                File(selectedFiles[i].path ?? '').readAsBytesSync()),
-            documentType: selectedFiles[i].extension == 'pdf'
-                ? selectedFiles[i].extension
-                : null));
-      }
-    leaveRequestModel.documents=reportDocuments;
+    for (int i = 0; i < selectedFiles.length; i++) {
+      reportDocuments.add(Document(
+          document:
+              base64Encode(File(selectedFiles[i].path ?? '').readAsBytesSync()),
+          documentType: selectedFiles[i].extension == 'pdf'
+              ? selectedFiles[i].extension
+              : null));
+    }
+    leaveRequestModel.documents = reportDocuments;
     if (isDateRangeEnabled.value) {
       leaveRequestModel.fromDate = fromDate.value;
       leaveRequestModel.toDate = toDate.value;
