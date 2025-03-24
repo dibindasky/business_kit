@@ -101,7 +101,6 @@ class PellAndPeltMsEmployeeList extends StatelessWidget {
 
                                     pellAndPeltController
                                         .fetchMsAvailblePellAndPeltReq(
-                                            'accepted',
                                             employeeId: pellAndPeltController
                                                 .attendanceEmployeeList[index]
                                                 .employeeId);
