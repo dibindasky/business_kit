@@ -195,8 +195,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                                               .displaySmall,
                                         ),
                                         trailing: Text(
-                                          StringExtensions((data.status ?? ''))
-                                              .capitalizeFirst(),
+                                          (data.status ?? '').capitalizeFirstChar(),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall

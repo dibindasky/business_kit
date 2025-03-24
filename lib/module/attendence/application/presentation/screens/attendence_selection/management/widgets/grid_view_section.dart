@@ -7,7 +7,6 @@ import 'package:bizkit/module/attendence/application/controller/rule/rules_contr
 import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
-import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +22,6 @@ class GridViewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final reportController = Get.find<ReportController>();
     final leavesController = Get.find<LeaveController>();
-    final holidaysController = Get.find<HolidayController>();
     final rulesController = Get.find<RulesController>();
     final accessController = Get.find<AccessController>();
     final pellAndPeltController = Get.find<PeltAndPellController>();
@@ -95,9 +93,10 @@ class GridViewSection extends StatelessWidget {
                 // leave managemnet
                 if (accessController.accessToLeaveManagement.value)
                   () {
+                    leavesController.leaveReqSearchController.clear();
+                    leavesController.selectedDepartment.value = Department();
                     GoRouter.of(context)
                         .pushNamed(Routes.attendenceMSLeaveAndRequests);
-                    leavesController.leaveReqSearchController.clear();
                   },
                 // pell and pelt
                 if (accessController.accessToPellAndPeltManagement.value)

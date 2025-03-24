@@ -43,7 +43,7 @@ class SocketEndpoints {
   static const taskDetail = 'wss://admin.bizkit.spaces-india.in/ws/task_detail/{task_id}/';
   static const bizcardNotification = 'wss://admin.bizkit.spaces-india.in/ws/messages/bizcards/';
   static const attendanceNotification =
-      'wss://bizkit.club/ws/messages/attendance/';
+      'wss://admin.bizkit.spaces-india.in/ws/messages/attendance/';
 
   // ----------------------------------------------------------------------------
   // [ beta launch AWS base url for chat  ]

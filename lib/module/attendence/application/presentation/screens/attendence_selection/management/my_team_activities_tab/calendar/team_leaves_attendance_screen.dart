@@ -5,6 +5,7 @@ import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/req
 import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
@@ -121,9 +122,8 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
                                                             .isAfter(
                                                                 DateTime.now())
                                                         ? 'No status'
-                                                        : (data.status == 'present'
-                                                            ? 'Present'
-                                                            : 'Absent'),
+                                                        : (data.status ?? '')
+                                                            .capitalizeFirstChar(),
                                             style: theme.textTheme.labelSmall
                                                 ?.copyWith(
                                               color: controller

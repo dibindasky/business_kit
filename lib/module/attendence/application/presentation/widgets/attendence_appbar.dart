@@ -55,20 +55,20 @@ class AttendenceAppBar extends StatelessWidget {
             GoRouter.of(context).pushNamed(Routes.attendanceNotification);
           },
           child: Obx(
-            () => Badge(
-              isLabelVisible:
-                  notificationController.attendanceNotifications.isNotEmpty,
-              child: Container(
-                width: 45.w,
-                height: 45.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: klightgrey),
-                  color: Theme.of(context).colorScheme.onTertiary,
-                ),
-                child: const Padding(
-                  padding: EdgeInsets.all(10),
-                  child: Center(
+            () => Container(
+              width: 45.w,
+              height: 45.h,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: klightgrey),
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Badge(
+                  isLabelVisible:
+                      notificationController.attendanceNotifications.isNotEmpty,
+                  child: const Center(
                     child: Icon(
                       Iconsax.notification,
                       size: 20,
