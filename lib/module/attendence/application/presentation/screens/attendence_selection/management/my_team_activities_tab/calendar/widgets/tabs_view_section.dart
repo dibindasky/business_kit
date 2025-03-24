@@ -171,8 +171,9 @@ class AttendanceMsLeavesTeamWidgetTab extends StatelessWidget {
         onRefresh: () async {
           await teamController.getMyTeam();
         },
-        child: ListView.builder(
+        child: ListView.separated(
           itemCount: teamController.myTeams.length,
+          separatorBuilder: (context, index) => adjustHieght(5),
           itemBuilder: (context, index) {
             final data = teamController.myTeams[index];
             return Padding(
@@ -181,13 +182,15 @@ class AttendanceMsLeavesTeamWidgetTab extends StatelessWidget {
                 elevation: 1,
                 child: Column(
                   children: [
-                    HolidayOrLeaveCard(
-                      borderClr: Theme.of(context).primaryColor,
-                      date: 'Head : ${data.teamHead?.name ?? 'N/A'}',
-                      names: '${(data.teamMembers?.length ?? 0)} members',
-                      title: data.teamName ?? "N/A",
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: HolidayOrLeaveCard(
+                        borderClr: Theme.of(context).primaryColor,
+                        date: 'Head : ${data.teamHead?.name ?? 'N/A'}',
+                        names: '${(data.teamMembers?.length ?? 0)} members',
+                        title: data.teamName ?? "N/A",
+                      ),
                     ),
-                    adjustHieght(10),
                     SizedBox(
                       height: 70.h,
                       child: ListView.separated(
@@ -197,39 +200,45 @@ class AttendanceMsLeavesTeamWidgetTab extends StatelessWidget {
                           final member = index == 0
                               ? data.teamHead!
                               : data.teamMembers![index - 1];
-                          return SizedBox(
-                            width: 70.h,
-                            child: Card(
-                              elevation: index == 0 ? 3 : 1,
-                              child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    CircleAvatar(
-                                      child: NetworkImageWithLoader(
-                                        member.profilePicture ?? '',
-                                        radius: 360,
-                                        errorWidget: const CircleAvatar(
-                                          child: Icon(Icons.person),
+                          return Padding(
+                            padding: EdgeInsets.only(
+                                left: index == 0 ? 10 : 0,
+                                right:
+                                    index == data.teamMembers?.length ? 10 : 0),
+                            child: SizedBox(
+                              width: 70.h,
+                              child: Card(
+                                elevation: index == 0 ? 3 : 1,
+                                child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      CircleAvatar(
+                                        child: NetworkImageWithLoader(
+                                          member.profilePicture ?? '',
+                                          radius: 360,
+                                          errorWidget: const CircleAvatar(
+                                            child: Icon(Icons.person),
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                    Text(
-                                      member.name ?? '',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelSmall,
-                                      textAlign: TextAlign.center,
-                                    )
-                                  ]),
+                                      Text(
+                                        member.name ?? '',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall,
+                                        textAlign: TextAlign.center,
+                                      )
+                                    ]),
+                              ),
                             ),
                           );
                         },
                         separatorBuilder: (context, index) => adjustWidth(5),
                       ),
                     ),
-                    adjustHieght(5),
+                    adjustHieght(10),
                     EventButton(
-                        margin: const EdgeInsets.symmetric(horizontal: 5),
+                        margin: const EdgeInsets.symmetric(horizontal: 10),
                         borderRadius: 10,
                         showGradiant: false,
                         text: 'Check Team Leaves Status',
@@ -239,7 +248,7 @@ class AttendanceMsLeavesTeamWidgetTab extends StatelessWidget {
                           teamController.getMyTeamAttendance(team: data);
                         },
                         width: double.infinity),
-                    adjustHieght(5),
+                    adjustHieght(10),
                   ],
                 ),
               ),

@@ -32,7 +32,6 @@ class CalendarBottomSheet extends StatefulWidget {
 }
 
 class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
-
   // List<
 
   @override
@@ -426,8 +425,9 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                   return FadeInUp(
                     animate: true,
                     child: EventButton(
-                      text: 'Confirm',
+                      text: 'Close',
                       textColr: kwhite,
+
                       onTap: () {
                         FocusScope.of(context).unfocus();
                         GoRouter.of(context).pop();

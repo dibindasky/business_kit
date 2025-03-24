@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 class AttendanceNotificationController extends GetxController {
   @override
   void onInit() {
+    print('attendance notification connection');
     connectChannel();
     super.onInit();
   }
