@@ -94,7 +94,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
               buildInfoRow(
                 Icons.assignment_turned_in,
                 'Leave Type',
-                '${leave.leaveCategory?.capitalizeFirst} Leave',
+                leave.leaveCategory?.capitalizeFirst ?? '',
                 context,
               ),
               if (customDates.length == 1 ||
@@ -235,21 +235,31 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     maxLines: 3,
                     style: Theme.of(context).textTheme.displaySmall),
-              if (leave.status == 'rejected' &&
-                  (leave.rejectedReason?.isNotEmpty ?? false))
-                adjustHieght(10.h),
-              Text('Reason',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall
-                      ?.copyWith(color: kGreyNormal)),
-              adjustHieght(5.h),
-              Text(leave.reason ?? '',
-                  textAlign: TextAlign.start,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 3,
-                  style: Theme.of(context).textTheme.displaySmall),
               adjustHieght(10.h),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                    border: Border.all(color: kGreyDark, width: 0.3),
+                    borderRadius: kBorderRadius10),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Reason',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(color: kGreyNormal)),
+                      adjustHieght(5.h),
+                      Text(leave.reason ?? '',
+                          textAlign: TextAlign.start,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 3,
+                          style: Theme.of(context).textTheme.displaySmall),
+                    ]),
+              ),
+              // adjustHieght(10.h),
               if (leave.attachments?.isNotEmpty ?? false)
                 Divider(
                   thickness: 1,
@@ -430,106 +440,125 @@ void showCancelLeaveDialog(
   showDialog(
     context: context,
     builder: (BuildContext dialogContext) {
-      return StatefulBuilder(
-        builder: (context, setState) {
-          return AlertDialog(
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            title: Text(
-              "Cancel Leave Request",
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall
-                  ?.copyWith(fontSize: 16.sp),
-            ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text("Select the leave dates you want to cancel",
-                    style: Theme.of(context).textTheme.displaySmall),
-                SizedBox(
-                  height: 190.h,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: allDates.length,
-                    itemBuilder: (context, index) {
-                      String date = allDates[index];
-                      bool isSelected = selectedDates.contains(date);
-
-                      return Card(
-                        color: kneon.withOpacity(0.1),
-                        elevation: 0,
-                        child: CheckboxListTile(
-                          activeColor: kneon,
-                          checkColor: kwhite,
-                          side: const BorderSide(color: kGreyNormal),
-                          title: Text(date,
-                              style: Theme.of(context).textTheme.displaySmall),
-                          value: isSelected,
-                          onChanged: (bool? value) {
-                            setState(() {
-                              if (value == true) {
-                                selectedDates.add(date);
-                              } else {
-                                selectedDates.remove(date);
-                              }
-                            });
-                          },
-                        ),
-                      );
-                    },
-                  ),
+      return AlertDialog(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        title: Text(
+          "Cancel Leave Request",
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall
+              ?.copyWith(fontSize: 16.sp),
+        ),
+        content: CancelCustomDateSelectionWidget(
+            allDates: allDates, selectedDates: selectedDates),
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: EventButton(
+                  onTap: () => GoRouter.of(dialogContext).pop(),
+                  text: "Cancel",
+                  outlineBorder: true,
+                  textColr: kneon,
+                  outlineBorderClr: kneon,
                 ),
-              ],
-            ),
-            actions: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: EventButton(
-                      onTap: () => GoRouter.of(dialogContext).pop(),
-                      text: "Cancel",
-                      outlineBorder: true,
-                      textColr: kneon,
-                      outlineBorderClr: kneon,
-                    ),
-                  ),
-                  adjustWidth(5.w),
-                  Obx(() => Expanded(
-                        child: EventButton(
-                          onTap: () {
-                            if (selectedDates.isNotEmpty) {
-                              List<String> formattedDates =
-                                  selectedDates.map((date) {
-                                return DateTimeFormater.formatYearMonthDate2(
-                                    date);
-                              }).toList();
-                              leaveController.cancelLeaveRequest(
-                                leaveCancelModel: LeaveCancelModel(
-                                  requestId: leaveId,
-                                  cancelledDates: formattedDates,
-                                ),
-                              );
-                              GoRouter.of(dialogContext).pop();
-                            } else {
-                              showCustomToast(
-                                  message: "Please select at least one date.",
-                                  backgroundColor: kred);
-                            }
-                          },
-                          textColr: kwhite,
-                          showGradiant: false,
-                          text: leaveController.isCancellingLeave.value
-                              ? 'Loading...'
-                              : "Confirm",
-                        ),
-                      )),
-                ],
               ),
+              adjustWidth(5.w),
+              Obx(() => Expanded(
+                    child: EventButton(
+                      onTap: () {
+                        if (selectedDates.isNotEmpty) {
+                          List<String> formattedDates =
+                              selectedDates.map((date) {
+                            return DateTimeFormater.formatYearMonthDate2(date);
+                          }).toList();
+                          leaveController.cancelLeaveRequest(
+                            leaveCancelModel: LeaveCancelModel(
+                              requestId: leaveId,
+                              cancelledDates: formattedDates,
+                            ),
+                          );
+                          GoRouter.of(dialogContext).pop();
+                        } else {
+                          showCustomToast(
+                              message: "Please select at least one date.",
+                              backgroundColor: kred);
+                        }
+                      },
+                      textColr: kwhite,
+                      showGradiant: false,
+                      text: leaveController.isCancellingLeave.value
+                          ? 'Loading...'
+                          : "Confirm",
+                    ),
+                  )),
             ],
-          );
-        },
+          ),
+        ],
       );
     },
   );
+}
+
+class CancelCustomDateSelectionWidget extends StatefulWidget {
+  const CancelCustomDateSelectionWidget({
+    super.key,
+    required this.allDates,
+    required this.selectedDates,
+  });
+
+  final List<String> allDates;
+  final List<String> selectedDates;
+
+  @override
+  State<CancelCustomDateSelectionWidget> createState() =>
+      _CancelCustomDateSelectionWidgetState();
+}
+
+class _CancelCustomDateSelectionWidgetState
+    extends State<CancelCustomDateSelectionWidget> {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text("Select the leave dates you want to cancel",
+            style: Theme.of(context).textTheme.displaySmall),
+        SizedBox(
+          height: 190.h,
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: widget.allDates.length,
+            itemBuilder: (context, index) {
+              String date = widget.allDates[index];
+              bool isSelected = widget.selectedDates.contains(date);
+
+              return Card(
+                color: kneon.withOpacity(0.1),
+                elevation: 0,
+                child: CheckboxListTile(
+                  activeColor: kneon,
+                  checkColor: kwhite,
+                  side: const BorderSide(color: kGreyNormal),
+                  title: Text(date,
+                      style: Theme.of(context).textTheme.displaySmall),
+                  value: isSelected,
+                  onChanged: (bool? value) {
+                    setState(() {
+                      if (value == true) {
+                        widget.selectedDates.add(date);
+                      } else {
+                        widget.selectedDates.remove(date);
+                      }
+                    });
+                  },
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -7,6 +7,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/marquee/overflow_marquee_text.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
@@ -221,12 +222,12 @@ class AttendanceMsLeavesTeamWidgetTab extends StatelessWidget {
                                           ),
                                         ),
                                       ),
-                                      Text(
-                                        member.name ?? '',
+                                      OverflowMarqueeText(
+                                        text: member.name ?? '',
                                         style: Theme.of(context)
                                             .textTheme
                                             .labelSmall,
-                                        textAlign: TextAlign.center,
+                                        milliseconds: 100,
                                       )
                                     ]),
                               ),

@@ -229,10 +229,9 @@ class AttendenceReportScreen extends StatelessWidget {
                                                 ? pendingReport.responderViewed
                                                 : pendingReport.reporterViewed,
                                             color: kneon.withOpacity(0.2),
-                                            title1: pendingReport.reportAbout ??
-                                                'Questions about',
-                                            status: pendingReport.status ??
-                                                'How to Invest',
+                                            title1:
+                                                pendingReport.reportAbout ?? '',
+                                            status: pendingReport.status ?? '',
                                             department:
                                                 pendingReport.department ?? '',
                                             name: pendingReport.name ?? '',
@@ -365,7 +364,7 @@ class AttendenceReportScreen extends StatelessWidget {
                                 errorMessage:
                                     reportController.resolveErrorCheck.value
                                         ? 'Try Again'
-                                        : 'There is NO resolved report',
+                                        : 'There is no resolved report',
                                 image: emptyNodata2,
                                 shrinkWrap: true,
                               )
@@ -392,7 +391,9 @@ class AttendenceReportScreen extends StatelessWidget {
                                         },
                                         child: Container(
                                           width: double.infinity.w,
-                                          height:reportController.fromAdmin?125.h:107.h,
+                                          height: reportController.fromAdmin
+                                              ? 125.h
+                                              : 107.h,
                                           decoration: BoxDecoration(
                                               borderRadius: kBorderRadius10),
                                           child: Column(
@@ -406,9 +407,11 @@ class AttendenceReportScreen extends StatelessWidget {
                                                     const EdgeInsets.all(15.0),
                                                 child: Column(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment.center,
+                                                      MainAxisAlignment
+                                                          .center,
                                                   crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
+                                                      CrossAxisAlignment
+                                                          .start,
                                                   children: [
                                                     Text(
                                                       resovledData
@@ -424,9 +427,11 @@ class AttendenceReportScreen extends StatelessWidget {
                                                                       .bold),
                                                     ),
                                                     adjustHieght(5.h),
-                                                    (resovledData.name != null)
+                                                    (resovledData.name !=
+                                                            null)
                                                         ? Text(
-                                                            resovledData.name ??
+                                                            resovledData
+                                                                    .name ??
                                                                 '',
                                                             style: Theme.of(
                                                                     context)
@@ -437,27 +442,32 @@ class AttendenceReportScreen extends StatelessWidget {
                                                                         FontWeight
                                                                             .w200))
                                                         : const SizedBox(),
-                                                    (resovledData.name != null)
+                                                    (resovledData.name !=
+                                                            null)
                                                         ? adjustHieght(5.h)
                                                         : const SizedBox(),
                                                     Text(
-                                                      resovledData.department ??
+                                                      resovledData
+                                                              .department ??
                                                           '',
                                                       style: Theme.of(context)
                                                           .textTheme
                                                           .displaySmall
                                                           ?.copyWith(
-                                                              color: kGreyDark),
+                                                              color:
+                                                                  kGreyDark),
                                                     ),
                                                     adjustHieght(5.h),
                                                     Text(
-                                                      resovledData.reportedAt ??
+                                                      resovledData
+                                                              .reportedAt ??
                                                           '',
                                                       style: Theme.of(context)
                                                           .textTheme
                                                           .displaySmall
                                                           ?.copyWith(
-                                                              color: kGreyDark),
+                                                              color:
+                                                                  kGreyDark),
                                                     )
                                                   ],
                                                 ),
@@ -466,7 +476,7 @@ class AttendenceReportScreen extends StatelessWidget {
                                                 child: Container(
                                                   // height: 25.h,
                                                   width: double.infinity,
-                                                  decoration: BoxDecoration(
+                                                  decoration: const BoxDecoration(
                                                       color: kneon,
                                                       borderRadius:
                                                           BorderRadius.only(

@@ -159,8 +159,14 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
                                           null ||
                                       controller.leavesOfEmp[data.employeeId]!
                                           .isEmpty) {
-                                    return Text('Found No Leaves Request',
-                                        style: theme.textTheme.displaySmall);
+                                    return Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        adjustHieght(5),
+                                        Text('Found No Leaves Request',
+                                            style: theme.textTheme.displaySmall),
+                                      ],
+                                    );
                                   } else {
                                     return ListView.builder(
                                         physics:

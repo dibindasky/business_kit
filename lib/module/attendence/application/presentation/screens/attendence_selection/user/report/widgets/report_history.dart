@@ -50,7 +50,8 @@ class _AttendenceReportHistoryScreenState
                                   final document = documents[index];
                                   return GestureDetector(
                                       onTap: () {
-                                        openDocument(document, context);
+                                        openDocument(
+                                            document, context, documents);
                                       },
                                       child: Container(
                                         width: 70.w,
@@ -97,7 +98,9 @@ class _AttendenceReportHistoryScreenState
                                                   ),
                                                   SizedBox(height: 4.h),
                                                   Text(
-                                                    'DOC', // Or any other text you want to show
+                                                    document
+                                                        .split('.')
+                                                        .last, // Or any other text you want to show
                                                     style: TextStyle(
                                                       color: kneon,
                                                       fontSize: 10.sp,
@@ -122,7 +125,7 @@ class _AttendenceReportHistoryScreenState
                     width: double.infinity,
                     height: 35.h,
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 20,right: 20),
+                      padding: const EdgeInsets.only(left: 20, right: 20),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -130,7 +133,8 @@ class _AttendenceReportHistoryScreenState
                             'Attachments',
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
-                          Icon(Icons.arrow_downward)
+                          const Icon(Icons.arrow_drop_down_circle,
+                              color: kGreyNormal)
                         ],
                       ),
                     ),
@@ -222,6 +226,7 @@ class _AttendenceReportHistoryScreenState
                                             .displaySmall
                                             ?.copyWith(
                                               fontSize: 11,
+                                              color: kGreyNormal,
                                             ),
                                       ),
                                     ),
@@ -261,6 +266,8 @@ class _AttendenceReportHistoryScreenState
                                         reportController
                                             .disableUserInteractionOnReportChat();
                                       },
+                                      textCapitalization:
+                                          TextCapitalization.sentences,
                                       decoration: InputDecoration(
                                         contentPadding:
                                             const EdgeInsets.symmetric(
@@ -384,10 +391,9 @@ class _AttendenceReportHistoryScreenState
     );
   }
 
-  void openDocument(String url, BuildContext context) {
+  void openDocument(String url, BuildContext context, List<String> urls) {
     String fileType =
         url.split('.').last.toLowerCase(); // Extract file extension
-
     if (fileType == 'pdf') {
       Navigator.push(
         context,
@@ -414,12 +420,15 @@ class _AttendenceReportHistoryScreenState
         ),
       );
     } else if (['jpg', 'jpeg', 'png'].contains(fileType)) {
+      urls = List.from(urls);
+      urls.removeWhere((e) => e == url);
+      int index = urls.indexWhere((e) => e == url);
       GoRouter.of(context).pushNamed(
         Routes.slidablePhotoGallery,
         extra: {
-          'images': [url], // Passing only one image, modify as needed
+          'images': urls, // Passing only one image, modify as needed
           'memory': false,
-          'initial': 0
+          'initial': index == -1 ? 0 : index
         },
       );
     } else {

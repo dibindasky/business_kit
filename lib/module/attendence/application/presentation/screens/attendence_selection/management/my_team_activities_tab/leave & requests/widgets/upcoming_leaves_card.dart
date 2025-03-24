@@ -487,6 +487,7 @@ void declineConfirmationDialog({
             const SizedBox(height: 10),
             TextField(
               controller: reasonController,
+              textCapitalization: TextCapitalization.sentences,
               style: Theme.of(context).textTheme.displaySmall,
               decoration: InputDecoration(
                 fillColor: knill,

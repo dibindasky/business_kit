@@ -120,4 +120,10 @@ class BizcardNotificationController extends GetxController {
       log('Channel close error : $e', name: 'bizcard notification');
     }
   }
+
+  @override
+  InternalFinalCallback<void> get onDelete {
+    closeConnection();
+    return super.onDelete;
+  }
 }

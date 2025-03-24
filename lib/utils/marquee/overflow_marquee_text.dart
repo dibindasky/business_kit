@@ -4,12 +4,14 @@ class OverflowMarqueeText extends StatefulWidget {
   final String text;
   final TextStyle? style;
   final double spaceSize;
+  final int milliseconds;
 
   const OverflowMarqueeText({
     Key? key,
     required this.text,
     this.style,
     this.spaceSize = 50,
+    this.milliseconds = 500,
   }) : super(key: key);
 
   @override
@@ -53,7 +55,7 @@ class _OverflowMarqueeTextState extends State<OverflowMarqueeText>
       });
 
       if (_isOverflowing) {
-        Future.delayed(const Duration(milliseconds: 500), () {
+        Future.delayed(Duration(milliseconds: widget.milliseconds), () {
           if (mounted) _startAnimation();
         });
       }
