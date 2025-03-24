@@ -1,4 +1,5 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/animations/custom_expansion_view_more_less_buttons.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
@@ -7,7 +8,9 @@ import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../../../../../../../../../utils/constants/colors.dart';
 import 'appbar.dart';
@@ -74,31 +77,24 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 5),
-                        child: ExpandableViewMoreViewLessContainer(
-                          collapsedHeight: 80.h,
-                          buttonColor: kblack,
-                          buttonTextStyle:
-                              Theme.of(context).textTheme.displaySmall,
-                          child: Wrap(
-                            spacing: 6.0,
-                            runSpacing: 0.0,
-                            children: leaveRequests?.customDates
-                                    ?.map<Widget>((date) => Chip(
-                                          label: Text(
-                                            date,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(fontSize: 11.sp),
-                                          ),
-                                          side: BorderSide.none,
-                                          backgroundColor:
-                                              kneon.withOpacity(0.2),
-                                          elevation: 2,
-                                        ))
-                                    .toList() ??
-                                [],
-                          ),
+                        child: Wrap(
+                          spacing: 6.0,
+                          runSpacing: 0.0,
+                          children: leaveRequests?.customDates
+                                  ?.map<Widget>((date) => Chip(
+                                        label: Text(
+                                          date,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(fontSize: 11.sp),
+                                        ),
+                                        side: BorderSide.none,
+                                        backgroundColor: kneon.withOpacity(0.2),
+                                        elevation: 2,
+                                      ))
+                                  .toList() ??
+                              [],
                         ),
                       )
                     ],
@@ -251,12 +247,8 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
               aspectRatio: 1.1,
               child: GestureDetector(
                 onTap: () {
-                  GoRouter.of(context)
-                      .pushNamed(Routes.slidablePhotoGallery, extra: {
-                    'images': leaveRequests?.attachments ?? [],
-                    'initial': index,
-                    'memory': false,
-                  });
+                  _openDocument(leaveRequests!.attachments![index], context,
+                      leaveRequests!.attachments!);
                 },
                 child: Container(
                   margin: const EdgeInsets.symmetric(vertical: 5),
@@ -281,5 +273,52 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
         )
       ],
     );
+  }
+}
+
+final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
+
+void _openDocument(String url, BuildContext context, List<String> urls) {
+  String fileType = url.split('.').last.toLowerCase(); // Extract file extension
+  if (fileType == 'pdf') {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => Scaffold(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          primary: true,
+          appBar: AppBar(
+            surfaceTintColor: knill,
+            title: Text(
+              'PDF Viewer',
+              style: Theme.of(context)
+                  .textTheme
+                  .displaySmall
+                  ?.copyWith(fontSize: 19),
+            ),
+          ),
+          body: SfPdfViewer.network(
+            url,
+            canShowPageLoadingIndicator: true,
+            key: _pdfViewerKey,
+          ),
+        ),
+      ),
+    );
+  } else if (['jpg', 'jpeg', 'png'].contains(fileType)) {
+    urls = List.from(urls);
+    urls.removeWhere((e) => e == url);
+    int index = urls.indexWhere((e) => e == url);
+    GoRouter.of(context).pushNamed(
+      Routes.slidablePhotoGallery,
+      extra: {
+        'images': urls, // Passing only one image, modify as needed
+        'memory': false,
+        'initial': index == -1 ? 0 : index
+      },
+    );
+  } else {
+    // Handle unsupported file types if necessary
+    print("Unsupported file type: $fileType");
   }
 }

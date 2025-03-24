@@ -76,6 +76,7 @@ class _AttendenceCreateNewReportScreenState
                           validate: Validate.notNull,
                           hintText: 'About Report',
                           label: 'About Report',
+                          maxLength: 50,
                         ),
                       ),
                       // adjustHieght(15.h),
@@ -151,8 +152,8 @@ class _AttendenceCreateNewReportScreenState
                       Padding(
                         padding: const EdgeInsets.only(right: 15),
                         child: AutocompleteTextField(
-                          validate: Validate.notNull, 
-                          textCapitalization: TextCapitalization.sentences ,
+                          validate: Validate.notNull,
+                          textCapitalization: TextCapitalization.sentences,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           controller: reportController.reportSolutionController,
                           label: 'Report Description',
@@ -206,7 +207,7 @@ class _AttendenceCreateNewReportScreenState
                                               ),
                                               const SizedBox(height: 5),
                                               Text(
-                                                'Allowed file types: JPG, PDF\nonly Files under 1 Mb can be uploaded',
+                                                'Allowed file types: JPG, PDF\nonly Files under 1 Mb can be uploaded\nMaximum 3 files are allowed',
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .displaySmall
@@ -239,39 +240,43 @@ class _AttendenceCreateNewReportScreenState
                               SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(children: [
-                                  reportController.selectedFiles.length>=3?const SizedBox():  
-                                  GestureDetector(
-                                    onTap: reportController.pickFiles,
-                                    child: SizedBox(
-                                      width: 109.w,
-                                      height: 60.h,
-                                      child: Card(
-                                        elevation: 0,
-                                        margin: EdgeInsets.only(right: 10.w),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(12.0),
-                                          child: Column(
-                                            children: [
-                                              Icon(
-                                                Iconsax.add,
-                                                color: kneon,
-                                                size: 30.w,
+                                  reportController.selectedFiles.length >= 3
+                                      ? const SizedBox()
+                                      : GestureDetector(
+                                          onTap: reportController.pickFiles,
+                                          child: SizedBox(
+                                            width: 109.w,
+                                            height: 60.h,
+                                            child: Card(
+                                              elevation: 0,
+                                              margin:
+                                                  EdgeInsets.only(right: 10.w),
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.all(12.0),
+                                                child: Column(
+                                                  children: [
+                                                    Icon(
+                                                      Iconsax.add,
+                                                      color: kneon,
+                                                      size: 30.w,
+                                                    ),
+                                                    Text(
+                                                      'Add File',
+                                                      maxLines: 1,
+                                                      softWrap: true,
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall
+                                                          ?.copyWith(
+                                                              fontSize: 9),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
-                                              Text(
-                                                'Add File',
-                                                maxLines: 1,
-                                                softWrap: true,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall
-                                                    ?.copyWith(fontSize: 9),
-                                              ),
-                                            ],
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  ),
                                   ...reportController.selectedFiles
                                       .map(
                                         (file) => Stack(

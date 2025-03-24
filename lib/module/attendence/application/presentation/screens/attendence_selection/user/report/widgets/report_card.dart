@@ -69,16 +69,19 @@ class ReportCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 5),
-                          child: Text(
-                            title1,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                                    color: textColor,
-                                    fontWeight: FontWeight.bold),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 5),
+                            child: Text(
+                              title1,
+                              overflow: TextOverflow.fade,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(
+                                      color: textColor,
+                                      fontWeight: FontWeight.bold),
+                            ),
                           ),
                         ),
                         if (name != null && name!.isNotEmpty)
@@ -133,22 +136,22 @@ class ReportCard extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        if (read != null && read == true)
-                          Flash(  
+                        if (read != null && read != true)
+                          Flash(
                               animate: Get.find<ReportController>().fromAdmin
                                   ? false
                                   : true,
                               infinite: true,
                               child: const Icon(
                                 Icons.radio_button_checked_rounded,
-                                color: kgrey,
+                                color: kred,
                               )),
                         Text(
                           'Pending',
                           style: Theme.of(context)
                               .textTheme
                               .displaySmall
-                              ?.copyWith(color: kDarkRed),
+                              ?.copyWith(color: kred),
                         ),
                       ],
                     ),

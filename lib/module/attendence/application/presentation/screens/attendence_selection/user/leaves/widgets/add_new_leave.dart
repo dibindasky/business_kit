@@ -289,50 +289,58 @@ class _AttendenceAddNewLeaveScreenState
                         ),
                       ),
                       adjustHieght(10.h),
-                      GestureDetector(
-                        onTap: leaveController.pickFiles,
-                        child: Card(
-                          elevation: 0,
-                          child: Container(
-                            height: 45.h,
-                            decoration: BoxDecoration(
-                              borderRadius: kBorderRadius5,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 17),
-                                  child: Text(
-                                    'Attachments if any',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall,
-                                  ),
+                      Obx(() {
+                        if (leaveController.selectedFiles.isEmpty) {
+                          return GestureDetector(
+                            onTap: leaveController.pickFiles,
+                            child: Card(
+                              elevation: 0,
+                              child: Container(
+                                height: 45.h,
+                                decoration: BoxDecoration(
+                                  borderRadius: kBorderRadius5,
                                 ),
-                                Container(
-                                  decoration: const BoxDecoration(
-                                    color: kblack,
-                                    borderRadius: BorderRadius.only(
-                                      topRight: Radius.circular(10),
-                                      bottomRight: Radius.circular(10),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 17),
+                                      child: Text(
+                                        'Attachments if any',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      ),
                                     ),
-                                  ),
-                                  width: 105.w,
-                                  height: 55.h,
-                                  child: Center(
-                                    child: Text(
-                                      'Browse',
-                                      style:
-                                          Theme.of(context).textTheme.bodySmall,
+                                    Container(
+                                      decoration: const BoxDecoration(
+                                        color: kblack,
+                                        borderRadius: BorderRadius.only(
+                                          topRight: Radius.circular(10),
+                                          bottomRight: Radius.circular(10),
+                                        ),
+                                      ),
+                                      width: 105.w,
+                                      height: 55.h,
+                                      child: Center(
+                                        child: Text(
+                                          'Browse',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                      ),
                                     ),
-                                  ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
-                          ),
-                        ),
-                      ),
+                          );
+                        } else {
+                          return adjustWidth(0);
+                        }
+                      }),
                       adjustHieght(10.h),
                       Padding(
                         padding: const EdgeInsets.only(right: 50, left: 10),
@@ -345,7 +353,6 @@ class _AttendenceAddNewLeaveScreenState
                               ?.copyWith(color: kGreyNormal, fontSize: 10),
                         ),
                       ),
-                      adjustHieght(10.h),
                       Obx(() {
                         if (leaveController.selectedFiles.isNotEmpty) {
                           return Column(
@@ -688,7 +695,7 @@ class _AttendenceAddNewLeaveScreenState
                               leaveController.leaveDateError.value = true;
                               error = true;
                             } else {
-                              leaveController.leaveTypeError.value = false;
+                              leaveController.leaveDateError.value = false;
                             }
                           } else {
                             // If multiple selection mode, ensure at least one date is selected
@@ -696,7 +703,7 @@ class _AttendenceAddNewLeaveScreenState
                               leaveController.leaveDateError.value = true;
                               error = true;
                             } else {
-                              leaveController.leaveTypeError.value = false;
+                              leaveController.leaveDateError.value = false;
                             }
                           }
 

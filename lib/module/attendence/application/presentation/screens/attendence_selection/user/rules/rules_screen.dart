@@ -91,51 +91,72 @@ class AttendenceRulesScreen extends StatelessWidget {
                                     child: Builder(builder: (context) {
                                       final TabController tabController =
                                           DefaultTabController.of(context);
-                                      return TabBar(
-                                        isScrollable: true,
-                                        tabAlignment: TabAlignment.start,
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 10),
-                                        indicator: BoxDecoration(
-                                          color: kblack,
-                                          borderRadius:
-                                              BorderRadius.circular(15),
-                                        ),
-                                        tabs: List.generate(
-                                          rules.length,
-                                          (index) {
-                                            return StatefulBuilder(
-                                                builder: (context, setState) {
-                                              tabController.addListener(() {
-                                                setState(() {});
-                                              });
-                                              final isSelected =
-                                                  tabController.index == index;
-                                              return Container(
-                                                height: 30,
-                                                decoration: BoxDecoration(
-                                                  border: isSelected
-                                                      ? null
-                                                      : Border.all(
-                                                          color: Colors.grey),
-                                                  borderRadius:
-                                                      BorderRadius.circular(15),
-                                                ),
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          left: 10, right: 10),
-                                                  child: Tab(
-                                                    text:
-                                                        rules[index].category ??
-                                                            '',
+                                      if (rules.length > 1) {
+                                        return TabBar(
+                                          isScrollable: true,
+                                          tabAlignment: TabAlignment.start,
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10),
+                                          indicator: BoxDecoration(
+                                            color: kblack,
+                                            borderRadius:
+                                                BorderRadius.circular(15),
+                                          ),
+                                          tabs: List.generate(
+                                            rules.length,
+                                            (index) {
+                                              return StatefulBuilder(
+                                                  builder: (context, setState) {
+                                                tabController.addListener(() {
+                                                  setState(() {});
+                                                });
+                                                final isSelected =
+                                                    tabController.index ==
+                                                        index;
+                                                return Container(
+                                                  height: 30,
+                                                  decoration: BoxDecoration(
+                                                    border: isSelected
+                                                        ? null
+                                                        : Border.all(
+                                                            color: Colors.grey),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            15),
                                                   ),
-                                                ),
-                                              );
-                                            });
-                                          },
-                                        ),
-                                      );
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 10,
+                                                            right: 10),
+                                                    child: Tab(
+                                                      text: rules[index]
+                                                              .category ??
+                                                          '',
+                                                    ),
+                                                  ),
+                                                );
+                                              });
+                                            },
+                                          ),
+                                        );
+                                      } else {
+                                        return Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          children: [
+                                            adjustWidth(10),
+                                            Text(
+                                                (rules.isEmpty)
+                                                    ? ''
+                                                    : rules.first.category ??
+                                                        '',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displayMedium),
+                                          ],
+                                        );
+                                      }
                                     }),
                                   ),
                                 ),

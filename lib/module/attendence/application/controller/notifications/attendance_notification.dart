@@ -11,7 +11,6 @@ import 'package:get/get.dart';
 class AttendanceNotificationController extends GetxController {
   @override
   void onInit() {
-    print('attendance notification connection');
     connectChannel();
     super.onInit();
   }
@@ -121,5 +120,11 @@ class AttendanceNotificationController extends GetxController {
     } catch (e) {
       log('Channel close error : $e', name: 'attendance notification');
     }
+  }
+
+  @override
+  InternalFinalCallback<void> get onDelete {
+    closeConnection();
+    return super.onDelete;
   }
 }

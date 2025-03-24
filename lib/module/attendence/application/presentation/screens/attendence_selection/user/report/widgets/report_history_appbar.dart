@@ -18,30 +18,34 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    adjustWidth(10),
-                    GestureDetector(
-                      onTap: () {
-                        GoRouter.of(context).pop(context);
-                      },
-                      child: CircleAvatar(
-                        backgroundColor:
-                            Theme.of(context).colorScheme.onPrimary,
-                        child: Icon(
-                          Icons.arrow_back_ios_new,
-                          size: 18.sp,
-                          color: Theme.of(context).colorScheme.onTertiary,
+                Expanded(
+                  child: Row(
+                    children: [
+                      adjustWidth(10),
+                      GestureDetector(
+                        onTap: () {
+                          GoRouter.of(context).pop(context);
+                        },
+                        child: CircleAvatar(
+                          backgroundColor:
+                              Theme.of(context).colorScheme.onPrimary,
+                          child: Icon(
+                            Icons.arrow_back_ios_new,
+                            size: 18.sp,
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
                         ),
                       ),
-                    ),
-                    adjustWidth(10.w),
-                    Text(
-                      reportController.reportDetail.value.reportAbout ??
-                          'Report History',
-                      style: Theme.of(context).textTheme.displayMedium,
-                    ),
-                  ],
+                      adjustWidth(10.w),
+                      Expanded(
+                        child: Text(
+                          reportController.reportDetail.value.reportAbout ??
+                              'Report History',
+                          style: Theme.of(context).textTheme.displayMedium,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 reportController.reportResolveLoading.value
                     ? Padding(

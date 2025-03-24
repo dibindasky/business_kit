@@ -142,4 +142,10 @@ class MessageCountController extends GetxController {
     if (id == '') return;
     unreadCounts[id] = 0.obs;
   }
+
+  @override
+  InternalFinalCallback<void> get onDelete {
+    closeConnetion();
+    return super.onDelete;
+  }
 }
