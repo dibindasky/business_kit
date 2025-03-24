@@ -19,10 +19,12 @@ import 'package:dio/dio.dart';
 class PellAndPeltService implements PellAndPeltRepo {
   final ApiService apiService = ApiService();
   @override
-  Future<Either<Failure, OwnPeltAndPellDetails>>
-      getOwnPeltAndPellDetails() async {
+  Future<Either<Failure, OwnPeltAndPellDetails>> getOwnPeltAndPellDetails(
+      {String? employeeId}) async {
     try {
-      final response = await apiService.get(ApiEndPoints.pellAndPeltDetails);
+      final response = await apiService.get(ApiEndPoints.pellAndPeltDetails,
+          queryParameters:
+              employeeId != null ? {'employee_id': employeeId} : null);
 
       return Right(OwnPeltAndPellDetails.fromJson(response.data));
     } on DioException catch (e) {
@@ -97,13 +99,15 @@ class PellAndPeltService implements PellAndPeltRepo {
   }
 
   @override
-  Future<Either<Failure, SuccessResponseModel>> msAcceptOrReject({required PellAndPeltAcceptOrReject pellAndPeltAcceptOrReject})async {
-      try {
-        log("  ${pellAndPeltAcceptOrReject.toJson()}");
+  Future<Either<Failure, SuccessResponseModel>> msAcceptOrReject(
+      {required PellAndPeltAcceptOrReject pellAndPeltAcceptOrReject}) async {
+    try {
+      log("  ${pellAndPeltAcceptOrReject.toJson()}");
       await apiService.patch(ApiEndPoints.pellAndPeltAcceptOrReject,
           data: pellAndPeltAcceptOrReject.toJson());
-          
-      return Right(SuccessResponseModel(message: 'pell and pelt accept or reject success'));
+
+      return Right(SuccessResponseModel(
+          message: 'pell and pelt accept or reject success'));
     } on DioException catch (e) {
       return Left(Failure(message: e.toString()));
     } catch (e) {

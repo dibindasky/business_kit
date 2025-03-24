@@ -110,7 +110,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
               if (customDates.length > 1) adjustHieght(4.h),
               if (customDates.length > 1)
                 CustomExpansionTileWidget(
-                  borderColor: kGrayLight,
+                  borderColor: knill,
                   child: Row(
                     children: [
                       Container(
@@ -142,12 +142,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   ),
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
-                      child: ExpandableViewMoreViewLessContainer(
-                        collapsedHeight: 80.h,
-                        buttonColor: kblack,
-                        buttonTextStyle:
-                            Theme.of(context).textTheme.displaySmall,
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
                         child: Wrap(
                           spacing: 6.0,
                           runSpacing: 0.0,
@@ -163,9 +158,30 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                               elevation: 2,
                             );
                           }).toList(),
-                        ),
-                      ),
-                    )
+                        )
+                        //  ExpandableViewMoreViewLessContainer(
+                        //   collapsedHeight: 80.h,
+                        //   buttonColor: kblack,
+                        //   buttonTextStyle:
+                        //       Theme.of(context).textTheme.displaySmall,
+                        //   child: Wrap(
+                        //     spacing: 6.0,
+                        //     runSpacing: 0.0,
+                        //     children: customDates.map((date) {
+                        //       return Chip(
+                        //         label: Text(date,
+                        //             style: Theme.of(context)
+                        //                 .textTheme
+                        //                 .displaySmall
+                        //                 ?.copyWith(fontSize: 11.sp)),
+                        //         side: BorderSide.none,
+                        //         backgroundColor: kneon.withOpacity(0.2),
+                        //         elevation: 2,
+                        //       );
+                        //     }).toList(),
+                        //   ),
+                        // ),
+                        )
                   ],
                 ),
               if (customDates.length > 1) adjustHieght(4.h),

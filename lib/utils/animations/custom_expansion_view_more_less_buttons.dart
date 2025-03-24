@@ -26,16 +26,26 @@ class ExpandableViewMoreViewLessContainer extends StatefulWidget {
 class _ExpandableViewMoreViewLessContainerState
     extends State<ExpandableViewMoreViewLessContainer> {
   bool isExpanded = false;
-  late GlobalKey _contentKey;
+  final GlobalKey _contentKey = GlobalKey();
   double? contentHeight;
+  bool get shouldShowButton => contentHeight != null && contentHeight! > widget.collapsedHeight;
 
   @override
   void initState() {
     super.initState();
-    _contentKey = GlobalKey();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _measureContentHeight();
     });
+  }
+
+  @override
+  void didUpdateWidget(ExpandableViewMoreViewLessContainer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.child != widget.child) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _measureContentHeight();
+      });
+    }
   }
 
   void _measureContentHeight() {
@@ -50,39 +60,58 @@ class _ExpandableViewMoreViewLessContainerState
 
   @override
   Widget build(BuildContext context) {
-    // If content height is not yet measured or less than collapsed height,
-    // just show the content without buttons
-    if (contentHeight == null || contentHeight! <= widget.collapsedHeight) {
-      return Container(
-        key: _contentKey,
-        child: widget.child,
-      );
-    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Use actual content height or the collapsed height whichever is smaller when not expanded
+        final double displayHeight = contentHeight == null 
+            ? constraints.maxHeight
+            : !shouldShowButton 
+                ? contentHeight! // If content is short, use its actual height
+                : isExpanded 
+                    ? contentHeight! // When expanded, use full content height
+                    : widget.collapsedHeight; // When collapsed, use collapsed height
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          height: isExpanded ? contentHeight : widget.collapsedHeight,
-          child: SingleChildScrollView(
-            physics: const NeverScrollableScrollPhysics(),
-            child: Container(
-              key: _contentKey,
-              child: widget.child,
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Hidden widget for measurement
+            Offstage(
+              offstage: contentHeight != null,
+              child: Container(
+                key: _contentKey,
+                child: widget.child,
+              ),
             ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        _buildExpandButton(context),
-      ],
+            
+            // The actual visible content
+            if (contentHeight != null)
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 300),
+                height: displayHeight,
+                clipBehavior: Clip.antiAlias,
+                decoration: const BoxDecoration(),
+                child: SingleChildScrollView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  child: widget.child,
+                ),
+              ),
+            
+            // Show button only if needed
+            if (shouldShowButton) ...[
+              const SizedBox(height: 8),
+              _buildExpandButton(context),
+            ],
+          ],
+        );
+      },
     );
   }
 
   Widget _buildExpandButton(BuildContext context) {
     final defaultStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: widget.buttonColor ?? Theme.of(context).primaryColor,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w500,
         );
 
     return InkWell(
@@ -93,6 +122,7 @@ class _ExpandableViewMoreViewLessContainerState
       },
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             isExpanded ? widget.viewLessText : widget.viewMoreText,
@@ -101,6 +131,7 @@ class _ExpandableViewMoreViewLessContainerState
           const SizedBox(width: 4),
           Icon(
             isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+            size: 18,
             color: widget.buttonColor ?? Theme.of(context).primaryColor,
           ),
         ],
