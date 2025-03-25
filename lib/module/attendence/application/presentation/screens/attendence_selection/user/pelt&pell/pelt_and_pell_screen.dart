@@ -22,8 +22,8 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () async {
-             peltAndPellController.fetchPendingPellAndPelReq('pending');
-             peltAndPellController.fetchPeltAndPellDetails();
+            peltAndPellController.fetchPendingPellAndPelReq('pending');
+            peltAndPellController.fetchPeltAndPellDetails();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
@@ -33,6 +33,17 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                 children: [
                   const AttendencePeltAndPellAppbar(title: 'PELT & PELL'),
                   kHeight20,
+                  adjustHieght(10.h),
+                  Text(
+                    'Assigned Pell & Pelt',
+                    style: Theme.of(context)
+                        .textTheme
+                        .displaySmall
+                        ?.copyWith(fontSize: 15.sp),
+                  ),
+                  adjustHieght(8.h),
+                  const AvailableRequestsList(),
+                  adjustHieght(8.h),
                   if (peltAndPellController.pellAndPeltPendingList.isNotEmpty)
                     Text(
                       'Pending Request',
@@ -47,16 +58,6 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                           : 0),
                   if (peltAndPellController.pellAndPeltPendingList.isNotEmpty)
                     const PendingRequestsList(),
-                  adjustHieght(10.h),
-                  Text(
-                    'Available Pell & Pelt',
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(fontSize: 15.sp),
-                  ),
-                  adjustHieght(8.h),
-                  const AvailableRequestsList(),
                 ],
               ),
             ),
