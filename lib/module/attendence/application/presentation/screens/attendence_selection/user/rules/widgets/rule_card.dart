@@ -36,20 +36,23 @@ class RuleList extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Card(
-                  elevation: 0,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          rulesController.rule.value.rules?[categoryIndex]
-                                  .rules?[index] ??
-                              '',
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ),
-                      ],
+                SizedBox(
+                  width: double.infinity,
+                  child: Card(
+                    elevation: 0,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            rulesController.rule.value.rules?[categoryIndex]
+                                    .rules?[index] ??
+                                '',
+                            style: Theme.of(context).textTheme.displaySmall,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
