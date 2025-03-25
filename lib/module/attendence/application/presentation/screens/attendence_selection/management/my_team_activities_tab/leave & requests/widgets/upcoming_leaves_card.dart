@@ -1,4 +1,5 @@
 import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_details_bottom_sheet.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_approve_or_reject/leave_approve_or_reject.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
@@ -30,6 +31,7 @@ class UpcomingLeavesCard extends StatelessWidget {
   final bool showProfilePicture;
   final Request? pastRequests;
   final Request? upcomingRequests;
+  final VoidCallback? onTap;
 
   const UpcomingLeavesCard({
     super.key,
@@ -46,6 +48,7 @@ class UpcomingLeavesCard extends StatelessWidget {
     required this.lastLeave,
     required this.requestId,
     this.showProfilePicture = true,
+    this.onTap,
   });
 
   @override
@@ -55,9 +58,12 @@ class UpcomingLeavesCard extends StatelessWidget {
         Get.find<InternetConnectionController>();
     return GestureDetector(
       onTap: () {
-        GoRouter.of(context).pushNamed(
-            Routes.attendenceMsLeaveRequestDetailedView,
-            extra: ifPastOrUpcoming ? pastRequests : upcomingRequests);
+        // GoRouter.of(context).pushNamed(
+        //     Routes.attendenceMsLeaveRequestDetailedView,
+        //     extra: ifPastOrUpcoming ? pastRequests : upcomingRequests);
+        if (onTap != null) {
+          onTap!();
+        }
       },
       child: Card(
         elevation: 0,
@@ -72,22 +78,23 @@ class UpcomingLeavesCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if(showProfilePicture)
-                  CircleAvatar(
-                    radius: 23,
-                    backgroundColor: kneon.withOpacity(0.2),
-                    child: NetworkImageWithLoader(
-                      radius: 50,
-                      imageUrl,
-                      errorWidget: Text(
-                        employeeName.substring(0, 2).toUpperCase(),
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: kblack,
-                              fontSize: 20.sp,
-                            ),
+                  if (showProfilePicture)
+                    CircleAvatar(
+                      radius: 23,
+                      backgroundColor: kneon.withOpacity(0.2),
+                      child: NetworkImageWithLoader(
+                        radius: 50,
+                        imageUrl,
+                        errorWidget: Text(
+                          employeeName.substring(0, 2).toUpperCase(),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: kblack,
+                                    fontSize: 20.sp,
+                                  ),
+                        ),
                       ),
                     ),
-                  ),
                   SizedBox(width: 8.w),
                   Expanded(
                     child: Column(

@@ -43,6 +43,7 @@ class RuleList extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        adjustWidth(double.infinity),
                         Text(
                           rulesController.rule.value.rules?[categoryIndex]
                                   .rules?[index] ??

@@ -95,7 +95,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                             EdgeInsets.symmetric(horizontal: 2, vertical: 10),
                         child: Padding(
                           padding: EdgeInsets.all(8.0),
-                          child: CalendarWidget(),
+                          child: CalendarWidget(todayHighlightColor: kyellow),
                         ),
                       ),
                     ),
@@ -129,6 +129,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                               if (leavesController
                                   .isFetchingLeaveRequests.value) {
                                 return ListView.separated(
+                                  physics: const NeverScrollableScrollPhysics(),
                                   itemCount: 10,
                                   separatorBuilder: (context, index) =>
                                       adjustHieght(5),
@@ -140,6 +141,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                               if (leavesController.leavesrequests.isEmpty) {
                                 return ErrorRefreshIndicator(
                                   image: emptyNodata2,
+                                  physics: const NeverScrollableScrollPhysics(),
                                   onRefresh: () {
                                     Get.find<HolidayController>()
                                         .getHolidayInDateRange(
@@ -158,6 +160,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                                 );
                               }
                               return ListView.builder(
+                                physics: const NeverScrollableScrollPhysics(),
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 2),
                                 itemCount:
@@ -195,7 +198,8 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                                               .displaySmall,
                                         ),
                                         trailing: Text(
-                                          (data.status ?? '').capitalizeFirstChar(),
+                                          (data.status ?? '')
+                                              .capitalizeFirstChar(),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall
@@ -221,6 +225,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                               if (holidayController.isFetchingHolidays.value) {
                                 return ListView.separated(
                                   itemCount: 10,
+                                  physics: const NeverScrollableScrollPhysics(),
                                   separatorBuilder: (context, index) =>
                                       adjustHieght(5),
                                   itemBuilder: (context, index) =>
@@ -231,6 +236,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                               if (holidayController.sortedHolidays.isEmpty) {
                                 return ErrorRefreshIndicator(
                                   image: emptyNodata2,
+                                  physics: const NeverScrollableScrollPhysics(),
                                   onRefresh: () {
                                     Get.find<HolidayController>()
                                         .getHolidayInDateRange(
@@ -242,6 +248,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                                 );
                               }
                               return ListView.builder(
+                                physics: const NeverScrollableScrollPhysics(),
                                 padding: const EdgeInsets.all(10),
                                 itemCount:
                                     holidayController.sortedHolidays.length,

@@ -215,50 +215,60 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                           : '',
                   context,
                 ),
+              if (leave.reason != null) adjustHieght(10.h),
+              if (leave.reason != null)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      border: Border.all(color: kGreyDark, width: 0.3),
+                      borderRadius: kBorderRadius10),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Reason for leave request',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(color: kGreyNormal)),
+                        adjustHieght(5.h),
+                        Text(leave.reason ?? '',
+                            textAlign: TextAlign.start,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 3,
+                            style: Theme.of(context).textTheme.displaySmall),
+                      ]),
+                ),
               if (leave.status == 'rejected' &&
                   (leave.rejectedReason?.isNotEmpty ?? false))
                 adjustHieght(10.h),
               if (leave.status == 'rejected' &&
                   (leave.rejectedReason?.isNotEmpty ?? false))
-                Text('Rejected Reason',
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(color: kGreyNormal)),
-              if (leave.status == 'rejected' &&
-                  (leave.rejectedReason?.isNotEmpty ?? false))
-                adjustHieght(5.h),
-              if (leave.status == 'rejected' &&
-                  (leave.rejectedReason?.isNotEmpty ?? false))
-                Text(leave.rejectedReason ?? '',
-                    textAlign: TextAlign.start,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 3,
-                    style: Theme.of(context).textTheme.displaySmall),
-              adjustHieght(10.h),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                width: double.infinity,
-                decoration: BoxDecoration(
-                    border: Border.all(color: kGreyDark, width: 0.3),
-                    borderRadius: kBorderRadius10),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Reason',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(color: kGreyNormal)),
-                      adjustHieght(5.h),
-                      Text(leave.reason ?? '',
-                          textAlign: TextAlign.start,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 3,
-                          style: Theme.of(context).textTheme.displaySmall),
-                    ]),
-              ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      border: Border.all(color: kGreyDark, width: 0.3),
+                      borderRadius: kBorderRadius10),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Rejected Reason',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(color: kGreyNormal)),
+                        adjustHieght(5.h),
+                        Text(leave.rejectedReason ?? '',
+                            textAlign: TextAlign.start,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 3,
+                            style: Theme.of(context).textTheme.displaySmall),
+                      ]),
+                ),
+
               // adjustHieght(10.h),
               if (leave.attachments?.isNotEmpty ?? false)
                 Divider(

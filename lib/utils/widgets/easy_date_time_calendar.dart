@@ -75,22 +75,39 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        DateTimeFormater.getWeekDay(
-                                            date.weekday),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(
-                                              color:
-                                                  isSelected ? kwhite : kblack,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                  adjustHieght(3),
+                                  if (isSelected)
+                                    Text(
+                                      (isSelected && date.day != 1)
+                                          ? "${DateTimeFormater.getMonth(date.month)}, ${date.year}"
+                                          : (date.day == 1)
+                                              ? ' ${date.year}'
+                                              : DateTimeFormater.getWeekDay(
+                                                  date.weekday),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            color: isSelected ? kwhite : kblack,
+                                          ),
+                                    ),
+                                  if (!isSelected)
+                                    Row(
+                                      children: [
+                                        Text(
+                                          DateTimeFormater.getWeekDay(
+                                              date.weekday),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                color: isSelected
+                                                    ? kwhite
+                                                    : kblack,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                  if (!isSelected) adjustHieght(4),
                                   Row(
                                     children: [
                                       Text(
@@ -106,16 +123,16 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  if (isSelected && (date.day != 1))
+                                  if (isSelected)
                                     Row(
                                       children: [
                                         Text(
-                                          DateTimeFormater.getMonth(date.month),
+                                          DateTimeFormater.getWeekDay(
+                                              date.weekday),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .bodySmall
+                                              .displaySmall
                                               ?.copyWith(
-                                                fontSize: 12.sp,
                                                 color: isSelected
                                                     ? kwhite
                                                     : kblack,
