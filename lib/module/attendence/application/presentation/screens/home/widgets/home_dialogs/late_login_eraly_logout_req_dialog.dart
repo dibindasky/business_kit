@@ -13,6 +13,8 @@ import 'package:lottie/lottie.dart';
 
 lateLoginEarlyLogoutDialog({required BuildContext context}) {
   final controller = Get.find<AttendenceController>();
+  controller.errorEarlylog.value = false;
+  
   return showDialog(
     context: context,
     builder: (BuildContext context) {

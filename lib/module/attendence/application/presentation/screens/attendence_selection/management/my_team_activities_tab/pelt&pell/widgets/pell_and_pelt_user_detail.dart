@@ -1,4 +1,5 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/pelt&pell/pelt_and_pell.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/widgets/pell_and_pelt_card_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -117,22 +118,22 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                       child: SizedBox(
                         width: double.infinity,
                         height: 50.h,
-                        child: Card(
-                          elevation: 1,
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 10, right: 10),
-                            child: GestureDetector(
-                              onTap: () {
-                                showPellAndPeltBottomSheet(context,
-                                    pellAndPeltController:
-                                        pellAndPeltController);
-                              },
+                        child: GestureDetector(
+                          onTap: () {
+                            showPellAndPeltBottomSheet(context,
+                                pellAndPeltController: pellAndPeltController);
+                          },
+                          child: Card(
+                            elevation: 1,
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.only(left: 10, right: 10),
                               child: Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Center(
-                                    child: Text('Assign pell and pelt',
+                                    child: Text('Assign pell & pelt',
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleMedium),
@@ -235,13 +236,14 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                             pellAndPeltController,
                                         pellAndPeltId: pellAndPeltController
                                             .msPellAndPeltPendingList[index].id,
+                                        workMode: data.workMode,
                                       );
                                     }),
                               )),
                     kHeight10,
                     Padding(
                       padding: const EdgeInsets.only(left: 20),
-                      child: Text('Available Pell And Pelts',
+                      child: Text('Available Pell & Pelts',
                           style: Theme.of(context).textTheme.titleMedium),
                     ),
                     Obx(
@@ -380,176 +382,40 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                             ?.availableMsPellAndPelt
                             .value
                             .availablePellAndPelt?[index];
-                        return Obx(() => (pellAndPeltController
-                                    ?.assignPellAndPeltListLoading
-                                    .contains(peltAndPellDetails?.id ?? '') ??
-                                false)
-                            ? const ShimmerLoaderTile(
-                                height: 100,
-                                width: double.infinity,
-                              )
-                            : GestureDetector(
-                                onTap: () {
-                                  showConfirmationDialog(
-                                    title: 'Assign Pell and Pelt',
-                                    actionButton: 'Assign',
-                                    heading:
-                                        'Are you sure you want to Assign this Pell and Pelt',
-                                    context,
-                                    onPressed: () {
-                                      pellAndPeltController?.assignpPellAndPelt(
-                                          branchId: pellAndPeltController
-                                                  .availableMsPellAndPelt
-                                                  .value
-                                                  .branchId ??
-                                              '',
-                                          pellAndPeltId:
-                                              peltAndPellDetails?.id ?? '');
-                                    },
-                                  );
-                                },
-                                child: Card(
-                                  margin: const EdgeInsets.only(bottom: 10),
-                                  elevation: 2,
-                                  child: Container(
-                                    width: 320.w,
-                                    // height: 90.h,
-                                    decoration: BoxDecoration(
-                                      borderRadius: kBorderRadius10,
-                                    ),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 15, top: 10, bottom: 10),
-                                          child: Align(
-                                            alignment: Alignment.topLeft,
-                                            child: Text(
-                                              peltAndPellDetails?.shift ?? '',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall,
-                                            ),
-                                          ),
-                                        ),
-
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceEvenly,
-                                          children: [
-                                            // kWidth10,
-                                            Container(
-                                              height: 35.h,
-                                              width: 90.w,
-                                              decoration: BoxDecoration(
-                                                  color: const Color.fromARGB(
-                                                      255, 233, 233, 233),
-                                                  borderRadius:
-                                                      BorderRadius.circular(5)),
-                                              child: Center(
-                                                  child: Text(
-                                                peltAndPellDetails?.workMode ??
+                        return Obx(
+                          () => (pellAndPeltController
+                                      ?.assignPellAndPeltListLoading
+                                      .contains(peltAndPellDetails?.id ?? '') ??
+                                  false)
+                              ? const ShimmerLoaderTile(
+                                  height: 100,
+                                  width: double.infinity,
+                                )
+                              : PellAndPeltOrgCard(
+                                  onTap: () {
+                                    showConfirmationDialog(
+                                      title: 'Assign Pell and Pelt',
+                                      actionButton: 'Assign',
+                                      heading:
+                                          'Are you sure you want to Assign this Pell and Pelt',
+                                      context,
+                                      onPressed: () {
+                                        pellAndPeltController
+                                            ?.assignpPellAndPelt(
+                                                branchId: pellAndPeltController
+                                                        .availableMsPellAndPelt
+                                                        .value
+                                                        .branchId ??
                                                     '',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall,
-                                              )),
-                                            ),
-                                            // kWidth10,
-                                            Container(
-                                              height: 35.h,
-                                              width: 90.w,
-                                              decoration: BoxDecoration(
-                                                  color: const Color.fromARGB(
-                                                      255, 233, 233, 233),
-                                                  borderRadius:
-                                                      BorderRadius.circular(5)),
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  Text(
-                                                    'Login',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall
-                                                        ?.copyWith(
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                  ),
-                                                  Text(
-                                                      peltAndPellDetails
-                                                              ?.loginTime ??
-                                                          '',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .displaySmall),
-                                                ],
-                                              ),
-                                            ),
-                                            // kWidth10,
-                                            Container(
-                                              height: 35.h,
-                                              width: 90.w,
-                                              decoration: BoxDecoration(
-                                                  color: const Color.fromARGB(
-                                                      255, 233, 233, 233),
-                                                  borderRadius:
-                                                      BorderRadius.circular(5)),
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  Text(
-                                                    'Logout',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall
-                                                        ?.copyWith(
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                  ),
-                                                  Text(
-                                                      peltAndPellDetails
-                                                              ?.logoutTime ??
-                                                          '',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .displaySmall),
-                                                ],
-                                              ),
-                                            ),
-                                            // kWidth10,
-                                          ],
-                                        ),
-                                        // adjustHieght(15),
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 15,
-                                              right: 10,
-                                              top: 10,
-                                              bottom: 15),
-                                          child: Align(
-                                            alignment: Alignment.topLeft,
-                                            child: Text(
-                                              peltAndPellDetails
-                                                      ?.expectedLocationString ??
-                                                  '',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall,
-                                            ),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
+                                                pellAndPeltId:
+                                                    peltAndPellDetails?.id ??
+                                                        '');
+                                      },
+                                    );
+                                  },
+                                  availableList: peltAndPellDetails,
                                 ),
-                              ));
+                        );
                       },
                     )),
               ),

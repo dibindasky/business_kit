@@ -1,4 +1,5 @@
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -44,7 +45,7 @@ class AttendanceRecordItem extends StatelessWidget {
                   ),
                   adjustHieght(2.h),
                   Text(
-                    location,
+                    location.capitalizeFirstChar(),
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
                         color: location == 'absent'
                             ? kred

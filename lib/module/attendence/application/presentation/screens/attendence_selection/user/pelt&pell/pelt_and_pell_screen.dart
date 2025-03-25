@@ -49,7 +49,7 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
                     const PendingRequestsList(),
                   adjustHieght(10.h),
                   Text(
-                    'Available Request',
+                    'Available Pell & Pelt',
                     style: Theme.of(context)
                         .textTheme
                         .displaySmall
