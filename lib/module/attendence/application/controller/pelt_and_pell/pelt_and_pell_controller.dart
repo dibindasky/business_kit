@@ -154,26 +154,29 @@ class PeltAndPellController extends GetxController {
 
   ///function created for user side pell and pelt create and request to the management
   Future<void> peltAndPellRequest(BuildContext context) async {
-    loginTimeReq.isEmpty
-        ? errorCheckReq.value = true
-        : errorCheckReq.value = false;
-    logoutTimeReq.isEmpty
-        ? errorCheckReq.value = true
-        : errorCheckReq.value = false;
-    peltOptionReq.isEmpty
-        ? errorCheckReq.value = true
-        : errorCheckReq.value = false;
-    fromDateController.text.isEmpty
-        ? errorCheckReq.value = true
-        : errorCheckReq.value = false;
-    toDateController.text.isEmpty
-        ? errorCheckReq.value = true
-        : errorCheckReq.value = false;
-    reasonController.text.isEmpty
-        ? errorCheckReq.value = true
-        : errorCheckReq.value = false;
+    bool errror = false;
+    if (loginTimeReq.isEmpty) {
+      errror = true;
+    }
+    if (logoutTimeReq.isEmpty) {
+      errror = true;
+    }
+    if (peltOptionReq.isEmpty) {
+      errror = true;
+    }
+    if (fromDateController.text.isEmpty) {
+      errror = true;
+    }
+    if (toDateController.text.isEmpty) {
+      errror = true;
+    }
+    if (reasonController.text.isEmpty) {
+      errror = true;
+      errorCheckReq.value = true;
+    }
     if (fomrKeypeltAndPellReq.currentState!.validate()) {
-      if (errorCheckReq.value) {
+      if (errror) {
+        
         return;
       }
       pellAndPeltReqLoading.value = true;
