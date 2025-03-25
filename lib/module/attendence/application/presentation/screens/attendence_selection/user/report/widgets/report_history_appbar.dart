@@ -1,6 +1,7 @@
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -48,8 +49,8 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
                   ),
                 ),
                 reportController.reportResolveLoading.value
-                    ? Padding(
-                        padding: const EdgeInsets.all(8.0),
+                    ? const Padding(
+                        padding: EdgeInsets.all(8.0),
                         child: SizedBox(),
                       )
                     : !reportController.fromAdmin
@@ -57,12 +58,34 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
                             itemBuilder: (context) => [
                                   PopupMenuItem(
                                     onTap: () {
-                                      reportController
-                                                  .reportDetail.value.status ==
-                                              'pending'
-                                          ? reportController.reportResolve()
-                                          : reportController.reportResolve(
-                                              reOpen: true);
+                                      showConfirmationDialog(
+                                        title: reportController.reportDetail
+                                                    .value.status ==
+                                                'pending'
+                                            ? 'Resolve Report'
+                                            : 'Re Open Report',
+                                        actionButton: reportController
+                                                    .reportDetail
+                                                    .value
+                                                    .status ==
+                                                'pending'
+                                            ? 'Resolve'
+                                            : 'Re Open',
+                                        heading: reportController.reportDetail
+                                                    .value.status ==
+                                                'pending'
+                                            ? 'Are you sure you want to Resolve this Report?'
+                                            : 'Are you sure you want to Re Open this Report?',
+                                        context,
+                                        onPressed: () {
+                                          reportController.reportDetail.value
+                                                      .status ==
+                                                  'pending'
+                                              ? reportController.reportResolve()
+                                              : reportController.reportResolve(
+                                                  reOpen: true);
+                                        },
+                                      );
                                     },
                                     value: 1,
                                     child: Text(reportController

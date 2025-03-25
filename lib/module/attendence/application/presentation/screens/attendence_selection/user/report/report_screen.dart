@@ -45,17 +45,19 @@ class AttendenceReportScreen extends StatelessWidget {
                         ? const SizedBox()
                         : Row(
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left: 5),
-                                child: Text(
-                                  'Pending Reports',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(fontSize: 14.sp),
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 5),
+                                  child: Text(
+                                    'Pending Reports',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(fontSize: 14.sp),
+                                  ),
                                 ),
                               ),
-                              adjustWidth(15.h),
+                              // adjustWidth(15.h),
                               if (reportController.fromAdmin)
                                 Obx(() => Expanded(
                                       child: Container(
@@ -65,17 +67,19 @@ class AttendenceReportScreen extends StatelessWidget {
                                               color: knill,
                                               borderRadius: kBorderRadius10,
                                               border: Border.all(
-                                                  color: reportController
-                                                              .departmentErrorCheckk
-                                                              .value &&
-                                                          (reportController
-                                                                  .selectedPendingDepartment
-                                                                  .value
-                                                                  .id
-                                                                  ?.isEmpty ??
-                                                              true)
-                                                      ? kred
-                                                      : kGreyNormal
+                                                  color:
+                                                  //  reportController
+                                                  //             .departmentErrorCheckk
+                                                  //             .value &&
+                                                  //         (reportController
+                                                  //                 .selectedPendingDepartment
+                                                  //                 .value
+                                                  //                 .id
+                                                  //                 ?.isEmpty ??
+                                                  //             true)
+                                                  //     ? kred
+                                                  //     :
+                                                       kGreyNormal
                                                           .withOpacity(0.4))),
                                           child: Obx(() {
                                             return DropdownButtonHideUnderline(
@@ -245,15 +249,17 @@ class AttendenceReportScreen extends StatelessWidget {
                     adjustHieght(15.h),
                     Row(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 5),
-                          child: Text('Report History',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 14.sp)),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 5),
+                            child: Text('Report History',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(fontSize: 14.sp)),
+                          ),
                         ),
-                        adjustWidth(15),
+                        // adjustWidth(15),
                         if (reportController.fromAdmin)
                           Obx(() => Expanded(
                                 child: Container(
@@ -263,17 +269,19 @@ class AttendenceReportScreen extends StatelessWidget {
                                         color: knill,
                                         borderRadius: kBorderRadius10,
                                         border: Border.all(
-                                            color: reportController
-                                                        .departmentErrorCheckk
-                                                        .value &&
-                                                    (reportController
-                                                            .selectedResolvedDepartment
-                                                            .value
-                                                            .id
-                                                            ?.isEmpty ??
-                                                        true)
-                                                ? kred
-                                                : kGreyNormal
+                                            color:
+                                            //  reportController
+                                            //             .departmentErrorCheckk
+                                            //             .value &&
+                                            //         (reportController
+                                            //                 .selectedResolvedDepartment
+                                            //                 .value
+                                            //                 .id
+                                            //                 ?.isEmpty ??
+                                            //             true)
+                                            //     ? kred
+                                            //     :
+                                                 kGreyNormal
                                                     .withOpacity(0.4))),
                                     child: Obx(() {
                                       return DropdownButtonHideUnderline(
