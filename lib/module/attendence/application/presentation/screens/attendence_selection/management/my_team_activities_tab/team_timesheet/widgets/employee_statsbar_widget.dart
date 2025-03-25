@@ -84,7 +84,7 @@ class EmployeeStatsBar extends StatelessWidget {
             Expanded(
               flex: 3,
               child: Text(
-                'Checkin',
+                'CheckIn',
                 style: Theme.of(context)
                     .textTheme
                     .displayMedium
@@ -95,7 +95,7 @@ class EmployeeStatsBar extends StatelessWidget {
             Expanded(
               flex: 3,
               child: Text(
-                'Checkout',
+                'CheckOut',
                 style: Theme.of(context)
                     .textTheme
                     .displayMedium

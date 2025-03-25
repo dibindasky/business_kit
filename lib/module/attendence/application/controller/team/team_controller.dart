@@ -258,6 +258,7 @@ class TeamController extends GetxController {
     var list = await Get.find<LeaveController>().getAllLeaveInDateRange(
       fromDate: date,
       toDate: date,
+      viewAll: true,
       employeeIds: empId,
       limit: empId.length * 2,
     );

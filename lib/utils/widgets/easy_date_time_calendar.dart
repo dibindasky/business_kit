@@ -41,7 +41,7 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
               hPadding: 0,
             ),
             firstDate: firstDate,
-            lastDate:lastDate,
+            lastDate: lastDate,
             focusDate: focusDate,
             showTimelineHeader: false,
             itemBuilder: (context, date, isSelected, onTap) {
@@ -106,6 +106,23 @@ class DateSelectionAttendanceTimeSheet extends StatelessWidget {
                                       ),
                                     ],
                                   ),
+                                  if (isSelected && (date.day != 1))
+                                    Row(
+                                      children: [
+                                        Text(
+                                          DateTimeFormater.getMonth(date.month),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                fontSize: 12.sp,
+                                                color: isSelected
+                                                    ? kwhite
+                                                    : kblack,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
                                 ],
                               ),
                             ),

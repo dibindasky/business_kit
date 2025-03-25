@@ -252,7 +252,7 @@ class _BizCardAchivementCreationAndUpdationState
                               ),
                             ),
                           ),
-                          adjustHieght(khieght * .02),
+                          adjustHieght(20),
                           // date selection section
                           InkWell(
                             onTap: () => showModalBottomSheet(
@@ -312,7 +312,7 @@ class _BizCardAchivementCreationAndUpdationState
                               ),
                             ),
                           ),
-                          kHeight5,
+                          adjustHieght(10),
                           // Events section
                           AutocompleteTextField(
                               textCapitalization: TextCapitalization.words,
@@ -322,6 +322,7 @@ class _BizCardAchivementCreationAndUpdationState
                               controller: personalController.achievementEvent,
                               label: 'Event',
                               autocompleteItems: achivementEvents),
+                          adjustHieght(10),
                           // Title
                           CustomTextFormField(
                             controller: personalController.achievementTitle,
@@ -333,7 +334,10 @@ class _BizCardAchivementCreationAndUpdationState
                             labelText: 'Title',
                             inputType: TextInputType.name,
                             validate: Validate.notNull,
+                            autoValidateMode:
+                                AutovalidateMode.onUserInteraction,
                           ),
+                          adjustHieght(10),
                           // Description section
                           CustomTextFormField(
                             controller:
@@ -349,6 +353,8 @@ class _BizCardAchivementCreationAndUpdationState
                             hintText: 'Enter description (Max: 500 characters)',
                             inputType: TextInputType.name,
                             validate: Validate.notNull,
+                            autoValidateMode:
+                                AutovalidateMode.onUserInteraction,
                           ),
                           adjustHieght(khieght * .02),
                           // save or update button

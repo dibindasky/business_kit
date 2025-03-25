@@ -46,7 +46,10 @@ class AttendenceMsLeaveRequestDetailedViewScreen extends StatelessWidget {
                   value: leaveRequests?.leaveCategory ?? 'N/A',
                 ),
                 adjustHieght(10.h),
-
+                _buildDetailSection(context,
+                    title: 'Leave Status',
+                    value: leaveRequests?.status ?? 'N/A'),
+                adjustHieght(10.h),
                 if ((leaveRequests?.customDates?.length ?? 0) > 1)
                   CustomExpansionTileWidget(
                     borderColor: kGrayLight,

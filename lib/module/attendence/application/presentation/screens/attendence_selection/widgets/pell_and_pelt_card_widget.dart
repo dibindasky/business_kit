@@ -19,12 +19,13 @@ class PellAndPeltCard extends StatelessWidget {
     this.isPending = false,
     this.pellAndPeltController,
     this.pellAndPeltId,
-    this.isDefault=false,
-
+    this.isDefault = false,
+    this.workMode,
   });
   final String? loginTime;
   final String? logoutTime;
   final String? fromDate;
+  final String? workMode;
   final String? toDate;
   final bool? isPending;
   final PeltAndPellController? pellAndPeltController;
@@ -133,6 +134,12 @@ class PellAndPeltCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              if (workMode != null)
+                pellAndPeltCardDetails(context,
+                    icon: Icons.login_outlined,
+                    title: 'Work Mode',
+                    time: workMode ?? ''),
+              if (workMode != null) kHeight15,
               pellAndPeltCardDetails(context,
                   icon: Icons.login_outlined,
                   title: 'Login',
