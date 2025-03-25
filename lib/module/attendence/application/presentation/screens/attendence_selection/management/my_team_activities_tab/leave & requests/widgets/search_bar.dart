@@ -350,6 +350,13 @@ class _LeaveCustomExpansionTileWidgetState
                               leavesController.showDropdown.value = false;
                               leavesController.selectedDepartment.value =
                                   Department();
+                              if (leavesController.upcomingOrPast.value) {
+                                leavesController.showDropdown.value = true;
+                                leavesController.getUpcomingLeaveRequests();
+                              } else {
+                                leavesController.showDropdown.value = true;
+                                leavesController.getPastLeaveRequests();
+                              }
                             },
                             child: const Icon(Iconsax.close_circle,
                                 size: 20, color: kneon),
