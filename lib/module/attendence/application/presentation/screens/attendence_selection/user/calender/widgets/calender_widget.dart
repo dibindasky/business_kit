@@ -10,8 +10,10 @@ import 'package:get/get.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class CalendarWidget extends StatefulWidget {
-  const CalendarWidget({super.key, this.leaves = true});
+  const CalendarWidget(
+      {super.key, this.leaves = true, this.todayHighlightColor});
   final bool leaves;
+  final Color? todayHighlightColor;
 
   @override
   _CalendarWidgetState createState() => _CalendarWidgetState();
@@ -194,6 +196,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                             showNavigationArrow: false,
                             enablePastDates: true,
                             allowViewNavigation: true,
+                            todayHighlightColor: widget.todayHighlightColor,
                             initialDisplayDate: DateTime.now(),
                           );
                         }),

@@ -136,8 +136,9 @@ class LeaveStatusList extends StatelessWidget {
     BuildContext context, {
     required bool isGridCard,
   }) {
-    final total = taken + available;
-    final progress = total > 0 ? taken / total : 0.0;
+    final total = available;
+    final progress =
+        (taken >= total) ? (1.0) : (total > 0 ? (taken / total) : 0.0);
 
     return FadeInDown(
       animate: true,
