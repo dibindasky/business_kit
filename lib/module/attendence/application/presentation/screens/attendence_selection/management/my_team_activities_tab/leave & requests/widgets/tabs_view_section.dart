@@ -1,7 +1,9 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_details_bottom_sheet.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
@@ -148,6 +150,28 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                       ? FadeInLeft(
                           animate: true,
                           child: UpcomingLeavesCard(
+                            onTap: () {
+                              showModalBottomSheet(
+                                  context: context,
+                                  showDragHandle: true,
+                                  enableDrag: true,
+                                  builder: (context) {
+                                    return LeaveDetailsBottomSheet(
+                                      appliedDays: 1,
+                                      leave: leaveReq,
+                                      customDates:
+                                          leaveReq.cancelledDates ?? [],
+                                      fromDate: leaveReq.fromDate ?? '',
+                                      isCustomDates: leaveReq.customDates?.isNotEmpty??false,
+                                      displayDate: 'display date',
+                                      leaveId: leaveReq.id??'',
+                                      cancelledDates: leaveReq.cancelledDates,
+                                      text: 'text',
+                                      textClr: kred,
+                                      toDate: 'To date',
+                                    );
+                                  });
+                            },
                             ifPastOrUpcoming: false,
                             requestId: leaveReq.id ?? '',
                             imageUrl: leaveReq.profilePicture ?? '',

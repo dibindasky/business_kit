@@ -39,8 +39,12 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: ClipRRect(
-                        borderRadius: kBorderRadius10,
-                        child: const CalendarWidget(leaves: false)),
+                      borderRadius: kBorderRadius10,
+                      child: const CalendarWidget(
+                        leaves: false,
+                        todayHighlightColor: kyellow,
+                      ),
+                    ),
                   ),
                 ),
                 adjustHieght(10.h),
