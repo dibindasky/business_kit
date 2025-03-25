@@ -416,9 +416,9 @@ class LeaveController extends GetxController {
     upcomingDateRange();
     if (!managementSide.value) {
       leavesFilterModel = LeavesFilterModel(
-        fromDate: filterFromDate.value,
-        toDate: filterToDate.value,
-      );
+          fromDate: filterFromDate.value,
+          toDate: filterToDate.value,
+          );
     } else {
       leavesFilterModel = LeavesFilterModel(
         fromDate: filterFromDate.value,

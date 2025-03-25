@@ -3,7 +3,6 @@ import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
-import 'package:bizkit/utils/animations/custom_expansion_view_more_less_buttons.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -31,11 +30,13 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
       required this.leaveId,
       required this.text,
       this.cancelledDates,
+      this.fromManagement = false,
       required this.customDates});
 
   final Request leave;
   final int appliedDays;
   final bool isCustomDates;
+  final bool fromManagement;
   final String displayDate;
   final Color textClr;
   final String leaveId;
@@ -318,7 +319,8 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   ),
                 ),
               adjustHieght(15.h),
-              if (leave.status == 'pending' || leave.status == 'approved')
+              if (!fromManagement &&
+                  (leave.status == 'pending' || leave.status == 'approved'))
                 Center(
                   child: FadeInUp(
                     animate: true,

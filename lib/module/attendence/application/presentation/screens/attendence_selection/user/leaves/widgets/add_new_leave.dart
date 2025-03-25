@@ -248,6 +248,7 @@ class _AttendenceAddNewLeaveScreenState
                           maxLines: 11,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           textCapitalization: TextCapitalization.sentences,
+                          maxlegth: 300,
                           // validator: (value) {
                           //   if (value!.trim().isEmpty) {
                           //     return 'Reason is required';

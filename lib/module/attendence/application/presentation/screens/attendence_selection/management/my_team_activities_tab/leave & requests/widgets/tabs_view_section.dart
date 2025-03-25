@@ -153,22 +153,44 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                             onTap: () {
                               showModalBottomSheet(
                                   context: context,
-                                  showDragHandle: true,
                                   enableDrag: true,
+                                  isDismissible: true,
+                                  showDragHandle: true,
+                                  isScrollControlled: true,
+                                  constraints:
+                                      BoxConstraints(maxHeight: khieght * 0.9),
+                                  backgroundColor:
+                                      Theme.of(context).scaffoldBackgroundColor,
                                   builder: (context) {
                                     return LeaveDetailsBottomSheet(
-                                      appliedDays: 1,
+                                      fromManagement: true,
+                                      appliedDays:
+                                          _calculateAppliedDays(leaveReq),
                                       leave: leaveReq,
                                       customDates:
                                           leaveReq.cancelledDates ?? [],
                                       fromDate: leaveReq.fromDate ?? '',
-                                      isCustomDates: leaveReq.customDates?.isNotEmpty??false,
-                                      displayDate: 'display date',
-                                      leaveId: leaveReq.id??'',
+                                      isCustomDates:
+                                          leaveReq.customDates?.isNotEmpty ??
+                                              false,
+                                      displayDate: _formatLeaveDates(leaveReq),
+                                      leaveId: leaveReq.id ?? '',
                                       cancelledDates: leaveReq.cancelledDates,
-                                      text: 'text',
-                                      textClr: kred,
-                                      toDate: 'To date',
+                                      text: leaveReq.status == 'approved'
+                                          ? 'Approved By'
+                                          : leaveReq.status == 'rejected'
+                                              ? 'Rejected By'
+                                              : '',
+                                      textClr: leaveReq.status == 'pending'
+                                          ? kyellow
+                                          : leaveReq.status == 'approved'
+                                              ? kgreen
+                                              : leaveReq.status == 'rejected' ||
+                                                      leaveReq.status ==
+                                                          'cancelled'
+                                                  ? kred
+                                                  : kblack,
+                                      toDate: leaveReq.toDate ?? '',
                                     );
                                   });
                             },
