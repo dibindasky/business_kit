@@ -59,15 +59,15 @@ class AttendenceReportScreen extends StatelessWidget {
                               ),
                               // adjustWidth(15.h),
                               if (reportController.fromAdmin)
-                                Obx(() => Expanded(
-                                      child: Container(
-                                          // width: 200.w,
-                                          height: 40.h,
-                                          decoration: BoxDecoration(
-                                              color: knill,
-                                              borderRadius: kBorderRadius10,
-                                              border: Border.all(
-                                                  color:
+                                Expanded(
+                                  child: Container(
+                                      // width: 200.w,
+                                      height: 40.h,
+                                      decoration: BoxDecoration(
+                                          color: knill,
+                                          borderRadius: kBorderRadius10,
+                                          border: Border.all(
+                                              color:
                                                   //  reportController
                                                   //             .departmentErrorCheckk
                                                   //             .value &&
@@ -79,79 +79,78 @@ class AttendenceReportScreen extends StatelessWidget {
                                                   //             true)
                                                   //     ? kred
                                                   //     :
-                                                       kGreyNormal
-                                                          .withOpacity(0.4))),
-                                          child: Obx(() {
-                                            return DropdownButtonHideUnderline(
-                                              child: DropdownButton<Department>(
-                                                isExpanded: true,
-                                                icon: Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
+                                                  kGreyNormal
+                                                      .withOpacity(0.4))),
+                                      child: Obx(() {
+                                        return DropdownButtonHideUnderline(
+                                          child: DropdownButton<Department>(
+                                            isExpanded: true,
+                                            icon: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
                                                       horizontal: 15),
-                                                  child: reportController
-                                                          .departmentReportLoading
-                                                          .value
-                                                      ? const SizedBox(
-                                                          height: 20,
-                                                          width: 20,
-                                                          child:
-                                                              CircularProgressIndicator(
-                                                            strokeWidth: 2,
-                                                          ))
-                                                      : const Icon(Icons
-                                                          .keyboard_arrow_down_rounded),
-                                                ),
-                                                hint: Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
+                                              child: reportController
+                                                      .departmentReportLoading
+                                                      .value
+                                                  ? const SizedBox(
+                                                      height: 20,
+                                                      width: 20,
+                                                      child:
+                                                          CircularProgressIndicator(
+                                                        strokeWidth: 2,
+                                                      ))
+                                                  : const Icon(Icons
+                                                      .keyboard_arrow_down_rounded),
+                                            ),
+                                            hint: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
                                                       horizontal: 17),
-                                                  child: Text(
-                                                    reportController
-                                                            .selectedPendingDepartment
-                                                            .value
-                                                            .department ??
-                                                        'Department',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall,
-                                                  ),
-                                                ),
-                                                items: reportController
-                                                        .departmentReport
-                                                        .value
-                                                        .departments
-                                                        ?.map<
-                                                                DropdownMenuItem<
-                                                                    Department>>(
-                                                            (Department dept) {
-                                                      return DropdownMenuItem<
-                                                          Department>(
-                                                        value:
-                                                            dept, // Extract department name
-                                                        child: Text(
-                                                          dept.department ?? '',
-                                                          style:
-                                                              Theme.of(context)
-                                                                  .textTheme
-                                                                  .displaySmall,
-                                                        ),
-                                                      );
-                                                    }).toList() ??
-                                                    [],
-                                                onChanged: (Department? value) {
-                                                  if (value != null) {
-                                                    reportController
+                                              child: Text(
+                                                reportController
                                                         .selectedPendingDepartment
-                                                        .value = value;
-                                                    reportController
-                                                        .fetchPendingReportList();
-                                                  }
-                                                },
+                                                        .value
+                                                        .department ??
+                                                    'Department',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
                                               ),
-                                            );
-                                          })),
-                                    )),
+                                            ),
+                                            items: reportController
+                                                    .departmentReport
+                                                    .value
+                                                    .departments
+                                                    ?.map<
+                                                            DropdownMenuItem<
+                                                                Department>>(
+                                                        (Department dept) {
+                                                  return DropdownMenuItem<
+                                                      Department>(
+                                                    value:
+                                                        dept, // Extract department name
+                                                    child: Text(
+                                                      dept.department ?? '',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall,
+                                                    ),
+                                                  );
+                                                }).toList() ??
+                                                [],
+                                            onChanged: (Department? value) {
+                                              if (value != null) {
+                                                reportController
+                                                    .selectedPendingDepartment
+                                                    .value = value;
+                                                reportController
+                                                    .fetchPendingReportList();
+                                              }
+                                            },
+                                          ),
+                                        );
+                                      })),
+                                )
                             ],
                           ),
                     reportController.pendingreportList.isEmpty &&
@@ -261,15 +260,15 @@ class AttendenceReportScreen extends StatelessWidget {
                         ),
                         // adjustWidth(15),
                         if (reportController.fromAdmin)
-                          Obx(() => Expanded(
-                                child: Container(
-                                    // width: 200.w,
-                                    height: 40.h,
-                                    decoration: BoxDecoration(
-                                        color: knill,
-                                        borderRadius: kBorderRadius10,
-                                        border: Border.all(
-                                            color:
+                          Expanded(
+                            child: Container(
+                                // width: 200.w,
+                                height: 40.h,
+                                decoration: BoxDecoration(
+                                    color: knill,
+                                    borderRadius: kBorderRadius10,
+                                    border: Border.all(
+                                        color:
                                             //  reportController
                                             //             .departmentErrorCheckk
                                             //             .value &&
@@ -281,76 +280,71 @@ class AttendenceReportScreen extends StatelessWidget {
                                             //             true)
                                             //     ? kred
                                             //     :
-                                                 kGreyNormal
-                                                    .withOpacity(0.4))),
-                                    child: Obx(() {
-                                      return DropdownButtonHideUnderline(
-                                        child: DropdownButton<Department>(
-                                          isExpanded: true,
-                                          icon: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 15),
-                                            child: reportController
-                                                    .departmentReportLoading
-                                                    .value
-                                                ? const SizedBox(
-                                                    height: 20,
-                                                    width: 20,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      strokeWidth: 2,
-                                                    ))
-                                                : const Icon(Icons
-                                                    .keyboard_arrow_down_rounded),
-                                          ),
-                                          hint: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 17),
-                                            child: Text(
-                                              reportController
-                                                      .selectedResolvedDepartment
-                                                      .value
-                                                      .department ??
-                                                  'Department',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall,
-                                            ),
-                                          ),
-                                          items: reportController
-                                                  .departmentReport
-                                                  .value
-                                                  .departments
-                                                  ?.map<
-                                                          DropdownMenuItem<
-                                                              Department>>(
-                                                      (Department dept) {
-                                                return DropdownMenuItem<
-                                                    Department>(
-                                                  value:
-                                                      dept, // Extract department name
-                                                  child: Text(
-                                                    dept.department ?? '',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall,
-                                                  ),
-                                                );
-                                              }).toList() ??
-                                              [],
-                                          onChanged: (Department? value) {
-                                            if (value != null) {
-                                              reportController
+                                            kGreyNormal.withOpacity(0.4))),
+                                child: Obx(() {
+                                  return DropdownButtonHideUnderline(
+                                    child: DropdownButton<Department>(
+                                      isExpanded: true,
+                                      icon: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15),
+                                        child: reportController
+                                                .departmentReportLoading.value
+                                            ? const SizedBox(
+                                                height: 20,
+                                                width: 20,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  strokeWidth: 2,
+                                                ))
+                                            : const Icon(Icons
+                                                .keyboard_arrow_down_rounded),
+                                      ),
+                                      hint: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 17),
+                                        child: Text(
+                                          reportController
                                                   .selectedResolvedDepartment
-                                                  .value = value;
-                                              reportController
-                                                  .fetchResolvedReportList();
-                                            }
-                                          },
+                                                  .value
+                                                  .department ??
+                                              'Department',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
                                         ),
-                                      );
-                                    })),
-                              )),
+                                      ),
+                                      items: reportController.departmentReport
+                                              .value.departments
+                                              ?.map<
+                                                      DropdownMenuItem<
+                                                          Department>>(
+                                                  (Department dept) {
+                                            return DropdownMenuItem<Department>(
+                                              value:
+                                                  dept, // Extract department name
+                                              child: Text(
+                                                dept.department ?? '',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
+                                              ),
+                                            );
+                                          }).toList() ??
+                                          [],
+                                      onChanged: (Department? value) {
+                                        if (value != null) {
+                                          reportController
+                                              .selectedResolvedDepartment
+                                              .value = value;
+                                          reportController
+                                              .fetchResolvedReportList();
+                                        }
+                                      },
+                                    ),
+                                  );
+                                })),
+                          ),
                       ],
                     ),
                     adjustHieght(10.h),
@@ -415,11 +409,9 @@ class AttendenceReportScreen extends StatelessWidget {
                                                     const EdgeInsets.all(15.0),
                                                 child: Column(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .center,
+                                                      MainAxisAlignment.center,
                                                   crossAxisAlignment:
-                                                      CrossAxisAlignment
-                                                          .start,
+                                                      CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
                                                       resovledData
@@ -435,11 +427,9 @@ class AttendenceReportScreen extends StatelessWidget {
                                                                       .bold),
                                                     ),
                                                     adjustHieght(5.h),
-                                                    (resovledData.name !=
-                                                            null)
+                                                    (resovledData.name != null)
                                                         ? Text(
-                                                            resovledData
-                                                                    .name ??
+                                                            resovledData.name ??
                                                                 '',
                                                             style: Theme.of(
                                                                     context)
@@ -450,32 +440,27 @@ class AttendenceReportScreen extends StatelessWidget {
                                                                         FontWeight
                                                                             .w200))
                                                         : const SizedBox(),
-                                                    (resovledData.name !=
-                                                            null)
+                                                    (resovledData.name != null)
                                                         ? adjustHieght(5.h)
                                                         : const SizedBox(),
                                                     Text(
-                                                      resovledData
-                                                              .department ??
+                                                      resovledData.department ??
                                                           '',
                                                       style: Theme.of(context)
                                                           .textTheme
                                                           .displaySmall
                                                           ?.copyWith(
-                                                              color:
-                                                                  kGreyDark),
+                                                              color: kGreyDark),
                                                     ),
                                                     adjustHieght(5.h),
                                                     Text(
-                                                      resovledData
-                                                              .reportedAt ??
+                                                      resovledData.reportedAt ??
                                                           '',
                                                       style: Theme.of(context)
                                                           .textTheme
                                                           .displaySmall
                                                           ?.copyWith(
-                                                              color:
-                                                                  kGreyDark),
+                                                              color: kGreyDark),
                                                     )
                                                   ],
                                                 ),

@@ -131,6 +131,11 @@ class PellAndPeltOrgCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = ((availableList?.isDefault ?? false)
+        ? kblue
+        : ((availableList?.temporayDetails ?? false)
+            ? kyellow
+            : ((availableList?.requestedDetails ?? false) ? kgreen : null)));
     return GestureDetector(
       onTap: onTap,
       child: Card(
@@ -139,8 +144,9 @@ class PellAndPeltOrgCard extends StatelessWidget {
           width: 320.w,
           // height: 90.h,
           decoration: BoxDecoration(
-            borderRadius: kBorderRadius10,
-          ),
+              border: Border.all(width: 0.1),
+              borderRadius: kBorderRadius10,
+              color: color?.withOpacity(0.1)),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
@@ -157,9 +163,18 @@ class PellAndPeltOrgCard extends StatelessWidget {
                         ),
                       ),
                       if (availableList?.isDefault ?? false)
-                        Text(
-                          'Default',
-                          style: Theme.of(context).textTheme.displaySmall,
+                        Container(
+                          decoration: BoxDecoration(
+                              color: color, borderRadius: kBorderRadius10),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 5),
+                          child: Text(
+                            'Default',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(color: kwhite),
+                          ),
                         ),
                       adjustWidth(20)
                     ],
@@ -179,6 +194,7 @@ class PellAndPeltOrgCard extends StatelessWidget {
                     child: Center(
                         child: Text(
                       availableList?.workMode ?? '',
+                      textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.displaySmall,
                     )),
                   ),
