@@ -613,6 +613,26 @@ class _AttendenceAddNewLeaveScreenState
                         }
                         return adjustHieght(0);
                       }),
+                      Obx(() {
+                        if (leaveController.fromDate.isNotEmpty &&
+                            leaveController.toDate.isNotEmpty &&
+                            leaveController
+                                .alredyAppliedDatesError.isNotEmpty) {
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              adjustHieght(10),
+                              Text(
+                                  'Leave request for ${leaveController.alredyAppliedDatesError.toString().replaceFirst(']', '').replaceFirst('[', '')} dates',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(color: kred.withOpacity(0.5))),
+                            ],
+                          );
+                        }
+                        return adjustHieght(0);
+                      }),
                       Obx(() => leaveController.selectedDates.isNotEmpty
                           ? Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -630,26 +650,35 @@ class _AttendenceAddNewLeaveScreenState
                                     runSpacing: 0.0,
                                     children: leaveController.selectedDates
                                         .map((date) {
-                                      return Chip(
-                                        label: Text(
-                                            DateTimeFormater.dateTimeFormat(
-                                                date),
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(fontSize: 11.sp)),
-                                        side: BorderSide.none,
-                                        deleteIconColor: kblack,
-                                        onDeleted: () {
-                                          if (leaveController
-                                              .isSubmittingLeaveRequest
-                                              .value) return;
-                                          leaveController.selectedDates
-                                              .remove(date);
-                                        },
-                                        backgroundColor: kneon.withOpacity(0.2),
-                                        elevation: 2,
-                                      );
+                                      return Obx(() {
+                                        final chipColor = (leaveController
+                                                    .alredyAppliedDatesError
+                                                    .contains(DateTimeFormater
+                                                        .dateTimeFormat(date))
+                                                ? kred
+                                                : kneon)
+                                            .withOpacity(0.2);
+                                        return Chip(
+                                          label: Text(
+                                              DateTimeFormater.dateTimeFormat(
+                                                  date),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(fontSize: 11.sp)),
+                                          side: BorderSide.none,
+                                          deleteIconColor: kblack,
+                                          onDeleted: () {
+                                            if (leaveController
+                                                .isSubmittingLeaveRequest
+                                                .value) return;
+                                            leaveController.selectedDates
+                                                .remove(date);
+                                          },
+                                          backgroundColor: chipColor,
+                                          elevation: 2,
+                                        );
+                                      });
                                     }).toList(),
                                   ),
                                 ),

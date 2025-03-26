@@ -20,7 +20,9 @@ class LeaveCancelModel {
   Map<String, dynamic> toJson() {
     Map<String, dynamic> data = {};
     if (requestId != null) data['request_id'] = requestId;
-    if (cancelledDates != null) data['cancelled_dates'] = cancelledDates;
+    if (cancelledDates != null && cancelledDates!.isNotEmpty) {
+      data['cancelled_dates'] = cancelledDates;
+    }
     return data;
   }
 }

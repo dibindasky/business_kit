@@ -167,8 +167,7 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                                       appliedDays:
                                           _calculateAppliedDays(leaveReq),
                                       leave: leaveReq,
-                                      customDates:
-                                          leaveReq.cancelledDates ?? [],
+                                      customDates: leaveReq.customDates ?? [],
                                       fromDate: leaveReq.fromDate ?? '',
                                       isCustomDates:
                                           leaveReq.customDates?.isNotEmpty ??
