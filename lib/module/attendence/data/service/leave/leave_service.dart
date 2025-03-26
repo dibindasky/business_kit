@@ -100,6 +100,16 @@ class LeaveService implements LeaveRepo {
       return Right(LeaveRequestSuccessResponce.fromJson(response.data));
     } on DioException catch (e) {
       log('DioException leaveRequest $e');
+      if (e.response?.statusCode == 400) {
+        try {
+          final data = e.response?.data as Map<String, dynamic>?;
+          return Left(Failure(
+              message: (data?['error'] as String?) ?? errorMessage,
+              data: (data?['conflicting_dates'] as List?) ?? []));
+        } catch (er) {
+          return Left(Failure(message: e.message ?? errorMessage));
+        }
+      }
       return Left(Failure(message: e.message ?? errorMessage));
     } catch (e) {
       log('catch leaveRequest $e');
