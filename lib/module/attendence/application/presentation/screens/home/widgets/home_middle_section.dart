@@ -152,7 +152,9 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Bounce(
-                          infinite: true, child: const Icon(Iconsax.location)),
+                          from: 10,
+                          infinite: true,
+                          child: const Icon(Iconsax.location)),
                       adjustWidth(10),
                       Text(
                           attendanceController.locationFetchingLoading.value
@@ -283,7 +285,7 @@ class _RealTimeTimeDateUpdationState extends State<RealTimeTimeDateUpdation> {
 
   void _updateTime() {
     setState(() {
-      time = DateFormat.jm().format(DateTime.now());
+      time = DateFormat.Hm().format(DateTime.now()); // 24-hour format
       date = DateFormat('EEEE, d MMM').format(DateTime.now());
     });
   }
@@ -304,7 +306,7 @@ class _RealTimeTimeDateUpdationState extends State<RealTimeTimeDateUpdation> {
             style: Theme.of(context)
                 .textTheme
                 .displayMedium
-                ?.copyWith(fontSize: 30.sp),
+                ?.copyWith(fontSize: 40.sp),
           ),
         ),
         SizedBox(height: 8.h),

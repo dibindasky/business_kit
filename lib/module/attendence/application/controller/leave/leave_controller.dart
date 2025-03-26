@@ -263,12 +263,11 @@ class LeaveController extends GetxController {
       leaveRequestModel.fromDate = fromDate.value;
       leaveRequestModel.toDate = toDate.value;
     } else {
-      leaveRequestModel.customDates = selectedDates.isNotEmpty
-          ? selectedDates
+      leaveRequestModel.customDates = (selectedDates.isNotEmpty
+          ? (selectedDates..sort())
               .map((date) => DateTimeFormater.dateTimeFormat(date))
               .toList()
-          : [];
-
+          : []);
       // leaveRequestModel.customDates!.add(fromDate.value);
     }
 
@@ -416,9 +415,9 @@ class LeaveController extends GetxController {
     upcomingDateRange();
     if (!managementSide.value) {
       leavesFilterModel = LeavesFilterModel(
-          fromDate: filterFromDate.value,
-          toDate: filterToDate.value,
-          );
+        fromDate: filterFromDate.value,
+        toDate: filterToDate.value,
+      );
     } else {
       leavesFilterModel = LeavesFilterModel(
         fromDate: filterFromDate.value,

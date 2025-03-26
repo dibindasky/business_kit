@@ -28,14 +28,23 @@ class AccessController extends GetxController {
   /// has access to leaveManagent
   RxBool accessToLeaveManagement = false.obs;
 
+  /// has access to leave approval or rejection
+  RxBool accessToLeaveManagementApprovalOrRejection = false.obs;
+
   /// has access to pell and pelt
   RxBool accessToPellAndPeltManagement = false.obs;
+
+  /// has access to pell and pelt approval or rejection
+  RxBool accessToPellAndPeltManagementApprovalOrRejection = false.obs;
 
   /// has access to holiday or calender
   RxBool accessToHolidayManagement = false.obs;
 
   /// has access to report
   RxBool accessToReportManagement = false.obs;
+
+  /// has access to report rplay
+  RxBool accessToReportManagementReplay = false.obs;
 
   /// access checking loading
   RxBool accessCheckingLoading = false.obs;
@@ -130,20 +139,30 @@ class AccessController extends GetxController {
 
   /// check wether user have access to leave management module
   bool hasAccessToLeaveManagement() {
+    accessToLeaveManagement.value = false;
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' && (a.access == Access.leaveManagement)));
-    accessToLeaveManagement.value =
-        (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
+    if (index != -1) {
+      accessToLeaveManagement.value =
+          (accessList[index].permissions ?? []).contains('read');
+      accessToLeaveManagementApprovalOrRejection.value =
+          (accessList[index].permissions ?? []).contains('accept-reject');
+    }
     return accessToLeaveManagement.value;
   }
 
   /// check wether user have access to pell and pelt management module
   bool hasAccessToPellAndPeltManagement() {
+    accessToPellAndPeltManagement.value = false;
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' &&
         (a.access == Access.pellAndPeltManagement)));
-    accessToPellAndPeltManagement.value =
-        (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
+    if (index != -1) {
+      accessToPellAndPeltManagement.value =
+          (accessList[index].permissions ?? []).contains('read');
+      accessToPellAndPeltManagementApprovalOrRejection.value =
+          (accessList[index].permissions ?? []).contains('accept-reject');
+    }
     return accessToPellAndPeltManagement.value;
   }
 
@@ -160,10 +179,15 @@ class AccessController extends GetxController {
 
   /// check wether user have report management module
   bool hasAccessToReportManagement() {
+    accessToReportManagement.value = false;
     final index = accessList.indexWhere(((a) =>
         a.comesUnder == 'attendence' && (a.access == Access.reportManagement)));
-    accessToReportManagement.value =
-        (index != -1) && (accessList[index].permissions ?? []).isNotEmpty;
+    if (index != -1) {
+      accessToReportManagement.value =
+          (accessList[index].permissions ?? []).contains('read');
+      accessToReportManagementReplay.value =
+          (accessList[index].permissions ?? []).contains('respond');
+    }
     return accessToReportManagement.value;
   }
 }

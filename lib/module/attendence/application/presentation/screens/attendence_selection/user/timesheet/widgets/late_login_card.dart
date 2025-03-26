@@ -70,13 +70,36 @@ class LeaveTimeSheetCard extends StatelessWidget {
                         adjustHieght(4),
                         Text(
                           request.reason ?? "",
-                          style: Theme.of(context).textTheme.displaySmall,
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(color: kGreyNormal),
                         ),
                       ],
                     ),
                   ),
                 ],
               ),
+              if (request.rejectedReason?.isNotEmpty ?? false) adjustHieght(4),
+              if (request.rejectedReason?.isNotEmpty ?? false)
+                Wrap(
+                  children: [
+                    Text(
+                      'Reason for rejection',
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(fontSize: 13.sp),
+                    ),
+                    Text(
+                      request.rejectedReason ?? "",
+                      style: Theme.of(context)
+                          .textTheme
+                          .displaySmall
+                          ?.copyWith(color: kGreyNormal),
+                    ),
+                  ],
+                ),
             ],
           ),
         ),
