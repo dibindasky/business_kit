@@ -195,6 +195,7 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
                                             reason: leaveReq.reason ?? '',
                                             pastRequests: leaveReq,
                                             upcomingRequests: null,
+                                            request: leaveReq,
                                           );
                                         });
                                   }

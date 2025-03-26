@@ -240,155 +240,157 @@ class _AttendenceReportHistoryScreenState
                             },
                           )),
                   ),
-                  Obx(() => (reportController.reportDetail.value.status ==
-                              'pending' &&
-                          accessController
-                              .accessToReportManagementReplay.isTrue)
-                      ? Container(
-                          //  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(25),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.withOpacity(0.1),
-                                spreadRadius: 1,
-                                blurRadius: 10,
-                                offset: const Offset(0, -1),
-                              ),
-                            ],
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(15),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 45,
-                                    child: TextFormField(
-                                      controller: reportController.reportData,
-                                      onChanged: (value) {
-                                        reportController
-                                            .disableUserInteractionOnReportChat();
-                                      },
-                                      textCapitalization:
-                                          TextCapitalization.sentences,
-                                      decoration: InputDecoration(
-                                        contentPadding:
-                                            const EdgeInsets.symmetric(
-                                          horizontal: 16,
-                                          vertical: 8, // Reduced from default
+                  Obx(
+                    () => (reportController.reportDetail.value.status ==
+                                'pending' &&
+                            accessController
+                                .accessToReportManagementReplay.isTrue)
+                        ? Container(
+                            //  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(25),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.grey.withOpacity(0.1),
+                                  spreadRadius: 1,
+                                  blurRadius: 10,
+                                  offset: const Offset(0, -1),
+                                ),
+                              ],
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(15),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: SizedBox(
+                                      height: 45,
+                                      child: TextFormField(
+                                        controller: reportController.reportData,
+                                        onChanged: (value) {
+                                          reportController
+                                              .disableUserInteractionOnReportChat();
+                                        },
+                                        textCapitalization:
+                                            TextCapitalization.sentences,
+                                        decoration: InputDecoration(
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                            vertical: 8, // Reduced from default
+                                          ),
+                                          hintText: "Type your message...",
+                                          border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(24),
+                                            borderSide:
+                                                const BorderSide(color: kneon),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(24),
+                                            borderSide:
+                                                const BorderSide(color: kneon),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(24),
+                                            borderSide:
+                                                const BorderSide(color: kneon),
+                                          ),
+                                          filled: true,
+                                          fillColor: Colors.white,
                                         ),
-                                        hintText: "Type your message...",
-                                        border: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(24),
-                                          borderSide:
-                                              const BorderSide(color: kneon),
-                                        ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(24),
-                                          borderSide:
-                                              const BorderSide(color: kneon),
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(24),
-                                          borderSide:
-                                              const BorderSide(color: kneon),
-                                        ),
-                                        filled: true,
-                                        fillColor: Colors.white,
                                       ),
                                     ),
                                   ),
-                                ),
-                                adjustWidth(10),
-                                reportController.reportRespondLoading.value
-                                    ? const SizedBox(
-                                        width: 25,
-                                        height: 25,
-                                        child: CircularProgressIndicator(
-                                          color: kneon,
-                                          strokeWidth: 3,
-                                        ),
-                                      )
-                                    : Material(
-                                        color: Colors.transparent,
-                                        child: InkWell(
-                                          borderRadius:
-                                              BorderRadius.circular(50),
-                                          onTap: () {
-                                            reportController.reportRespond();
-                                            FocusScope.of(context).unfocus();
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.all(10),
-                                            decoration: const BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: kneon,
-                                            ),
-                                            child: const Icon(
-                                              Icons.send_rounded,
-                                              color: Colors.white,
-                                              size: 22,
+                                  adjustWidth(10),
+                                  reportController.reportRespondLoading.value
+                                      ? const SizedBox(
+                                          width: 25,
+                                          height: 25,
+                                          child: CircularProgressIndicator(
+                                            color: kneon,
+                                            strokeWidth: 3,
+                                          ),
+                                        )
+                                      : Material(
+                                          color: Colors.transparent,
+                                          child: InkWell(
+                                            borderRadius:
+                                                BorderRadius.circular(50),
+                                            onTap: () {
+                                              reportController.reportRespond();
+                                              FocusScope.of(context).unfocus();
+                                            },
+                                            child: Container(
+                                              padding: const EdgeInsets.all(10),
+                                              decoration: const BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: kneon,
+                                              ),
+                                              child: const Icon(
+                                                Icons.send_rounded,
+                                                color: Colors.white,
+                                                size: 22,
+                                              ),
                                             ),
                                           ),
                                         ),
+                                ],
+                              ),
+                            ),
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Container(
+                                  width: 120.w,
+                                  height: 2.h,
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      top: BorderSide(
+                                        // width: 2,
+                                        color: kgrey.withOpacity(0.3),
                                       ),
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  width: 10,
+                                  height: 10,
+                                  decoration: const BoxDecoration(
+                                    color: kneon,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                Text(
+                                  (reportController.reportDetail.value.status ??
+                                          '')
+                                      .capitalizeFirstChar(),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium
+                                      ?.copyWith(color: kneon),
+                                ),
+                                Container(
+                                  width: 120.w,
+                                  height: 2.h,
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      top: BorderSide(
+                                        color: kgrey.withOpacity(0.3),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                        )
-                      : Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                width: 120.w,
-                                height: 2.h,
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                    top: BorderSide(
-                                      // width: 2,
-                                      color: kgrey.withOpacity(0.3),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                width: 10,
-                                height: 10,
-                                decoration: const BoxDecoration(
-                                  color: kneon,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              Text(
-                                (reportController.reportDetail.value.status ??
-                                        '')
-                                    .capitalizeFirstChar(),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(color: kneon),
-                              ),
-                              Container(
-                                width: 120.w,
-                                height: 2.h,
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                    top: BorderSide(
-                                      color: kgrey.withOpacity(0.3),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
+                  ),
                 ],
               ),
             ),

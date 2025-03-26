@@ -33,6 +33,7 @@ class UpcomingLeavesCard extends StatelessWidget {
   final bool showProfilePicture;
   final Request? pastRequests;
   final Request? upcomingRequests;
+  final Request? request;
   final VoidCallback? onTap;
 
   const UpcomingLeavesCard({
@@ -40,6 +41,7 @@ class UpcomingLeavesCard extends StatelessWidget {
     required this.imageUrl,
     this.pastRequests,
     this.upcomingRequests,
+    this.request,
     this.ifPastOrUpcoming = false,
     required this.employeeName,
     required this.date,
@@ -176,7 +178,9 @@ class UpcomingLeavesCard extends StatelessWidget {
                       ),
                       SizedBox(height: 6.h),
                       Text(
-                        '${!ifPastOrUpcoming ? upcomingRequests?.leaveCategory?.capitalizeFirst : upcomingRequests?.leaveCategory?.capitalizeFirst}',
+                        request != null
+                            ? (request!.leaveCategory?.capitalizeFirst ?? '')
+                            : '${!ifPastOrUpcoming ? upcomingRequests?.leaveCategory?.capitalizeFirst : upcomingRequests?.leaveCategory?.capitalizeFirst}',
                         style: Theme.of(context)
                             .textTheme
                             .displayMedium
