@@ -1,8 +1,10 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_history_appbar.dart';
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,6 +23,7 @@ class AttendenceReportHistoryScreen extends StatefulWidget {
 class _AttendenceReportHistoryScreenState
     extends State<AttendenceReportHistoryScreen> {
   final reportController = Get.find<ReportController>();
+  final accessController = Get.find<AccessController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -237,8 +240,10 @@ class _AttendenceReportHistoryScreenState
                             },
                           )),
                   ),
-                  Obx(() => reportController.reportDetail.value.status ==
-                          'pending'
+                  Obx(() => (reportController.reportDetail.value.status ==
+                              'pending' &&
+                          accessController
+                              .accessToReportManagementReplay.isTrue)
                       ? Container(
                           //  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
@@ -362,7 +367,9 @@ class _AttendenceReportHistoryScreenState
                                 ),
                               ),
                               Text(
-                                'Resolved',
+                                (reportController.reportDetail.value.status ??
+                                        '')
+                                    .capitalizeFirstChar(),
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayMedium
