@@ -1,3 +1,4 @@
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'available_pell_and_pelt.g.dart';
@@ -47,7 +48,26 @@ class AvailablePellAndPelt {
   });
 
   factory AvailablePellAndPelt.fromJson(Map<String, dynamic> json) {
-    return _$AvailablePellAndPeltFromJson(json);
+    // return _$AvailablePellAndPeltFromJson(json);
+    return AvailablePellAndPelt(
+      shift: json['shift'] as String?,
+      loginTime:
+          DateTimeFormater.convertHHMMutcToLocal(json['login_time'] as String?),
+      logoutTime: DateTimeFormater.convertHHMMutcToLocal(
+          json['logout_time'] as String?),
+      bufferTime: json['buffer_time'] as String?,
+      workMode: json['work_mode'] as String?,
+      isDefault: json['is_default'] as bool?,
+      locationCoordinates: (json['location_coordinates'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      id: json['_id'] as String?,
+      fromDate: json['from_date'] as String?,
+      toDate: json['to_date'] as String?,
+      topPriority: json['top_priority'] as bool?,
+      locationRequired: json['location_required'] as bool?,
+      expectedLocationString: json['expected_location_string'] as String?,
+    );
   }
 
   Map<String, dynamic> toJson() => _$AvailablePellAndPeltToJson(this);
