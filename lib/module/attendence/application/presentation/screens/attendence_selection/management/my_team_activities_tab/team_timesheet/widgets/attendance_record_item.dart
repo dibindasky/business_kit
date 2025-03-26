@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AttendanceRecordItem extends StatelessWidget {
   final String date;
-  final String location;
+  final String status;
   final String checkIn;
   final String checkOut;
   final String totalHours;
@@ -13,7 +13,7 @@ class AttendanceRecordItem extends StatelessWidget {
   const AttendanceRecordItem({
     Key? key,
     required this.date,
-    required this.location,
+    required this.status,
     required this.checkIn,
     required this.checkOut,
     required this.totalHours,
@@ -45,11 +45,11 @@ class AttendanceRecordItem extends StatelessWidget {
                   ),
                   adjustHieght(2.h),
                   Text(
-                    location.capitalizeFirstChar(),
+                    status.capitalizeFirstChar(),
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                        color: location == 'absent'
+                        color: status == 'absent'
                             ? kred
-                            : location == 'present'
+                            : status == 'present'
                                 ? kgreen
                                 : kyellow),
                     textAlign: TextAlign.center,

@@ -185,7 +185,7 @@ class EmployeeAttendanceLastMonthCard extends StatelessWidget {
                                     animate: true,
                                     child: AttendanceRecordItem(
                                       date: data.date ?? '',
-                                      location: data.status ?? 'N/A',
+                                      status: data.status ?? 'N/A',
                                       checkIn: data.attendance?.attendaceRecord
                                               ?.first.loginTime ??
                                           'N/A',
