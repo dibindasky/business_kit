@@ -398,7 +398,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
       );
     } else if (['jpg', 'jpeg', 'png'].contains(fileType)) {
       urls = List.from(urls);
-      urls.removeWhere((e) => e == url);
+      urls.removeWhere((e) => e.split('.').last == 'pdf');
       int index = urls.indexWhere((e) => e == url);
       GoRouter.of(context).pushNamed(
         Routes.slidablePhotoGallery,

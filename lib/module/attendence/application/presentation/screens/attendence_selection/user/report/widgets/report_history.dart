@@ -243,8 +243,11 @@ class _AttendenceReportHistoryScreenState
                   Obx(
                     () => (reportController.reportDetail.value.status ==
                                 'pending' &&
-                            accessController
-                                .accessToReportManagementReplay.isTrue)
+                            (!reportController.fromAdmin ||
+                                (reportController.fromAdmin &&
+                                    accessController
+                                        .accessToReportManagementReplay
+                                        .isTrue)))
                         ? Container(
                             //  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
@@ -430,7 +433,7 @@ class _AttendenceReportHistoryScreenState
       );
     } else if (['jpg', 'jpeg', 'png'].contains(fileType)) {
       urls = List.from(urls);
-      urls.removeWhere((e) => e == url);
+      urls.removeWhere((e) => e.split('.').last == 'pdf');
       int index = urls.indexWhere((e) => e == url);
       GoRouter.of(context).pushNamed(
         Routes.slidablePhotoGallery,
