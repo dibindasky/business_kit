@@ -512,7 +512,7 @@ void showCancelLeaveDialog(
                 child: CancelCustomDateSelectionWidget(
                     allDates: allDates, selectedDates: selectedDates),
               ),
-              adjustHieght(10),
+              // adjustHieght(10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -586,6 +586,7 @@ class CancelCustomDateSelectionWidget extends StatefulWidget {
 
 class _CancelCustomDateSelectionWidgetState
     extends State<CancelCustomDateSelectionWidget> {
+  bool selectAll = false;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -634,6 +635,23 @@ class _CancelCustomDateSelectionWidgetState
             ),
           ),
         ),
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          activeColor: kneon,
+          checkColor: kwhite,
+          side: const BorderSide(color: kGreyNormal),
+          title: Text('   Select all',
+              style: Theme.of(context).textTheme.displaySmall),
+          value: widget.selectedDates.length == widget.allDates.length,
+          onChanged: (bool? value) {
+            setState(() {
+              widget.selectedDates.clear();
+              if (value == true) {
+                widget.selectedDates.addAll(widget.allDates);
+              }
+            });
+          },
+        )
       ],
     );
   }

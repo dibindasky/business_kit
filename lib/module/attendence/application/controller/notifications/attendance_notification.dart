@@ -48,22 +48,27 @@ class AttendanceNotificationController extends GetxController {
               jsonDecode((event as String?) ?? '') as Map<String, dynamic>;
 
           if (decodedData.containsKey('notifications')) {
-            for (var notification
-                in (decodedData['notifications'] as List<dynamic>?) ?? []) {
-              final index = attendanceNotifications.indexWhere(
-                (value) => value.id == notification['_id'] as String?,
-              );
+            final list = (decodedData['notifications'] as List<dynamic>?) ?? [];
+            attendanceNotifications.value = List.generate(
+                list.length,
+                (index) => AttendanceNotification.fromJson(
+                    (list[index] as Map<String, dynamic>?) ?? {}));
+            // for (var notification
+            //     in (decodedData['notifications'] as List<dynamic>?) ?? []) {
+            //   final index = attendanceNotifications.indexWhere(
+            //     (value) => value.id == notification['_id'] as String?,
+            //   );
 
-              final attendanceNotification = AttendanceNotification.fromJson(
-                  (notification as Map<String, dynamic>?) ?? {});
+            //   final attendanceNotification = AttendanceNotification.fromJson(
+            //       (notification as Map<String, dynamic>?) ?? {});
 
-              if (index == -1) {
-                attendanceNotifications.add(attendanceNotification);
-                viewed.value = true;
-              } else {
-                attendanceNotifications[index] = attendanceNotification;
-              }
-            }
+            //   if (index == -1) {
+            //     attendanceNotifications.add(attendanceNotification);
+            //     viewed.value = true;
+            //   } else {
+            //     attendanceNotifications[index] = attendanceNotification;
+            //   }
+            // }
           } else if (decodedData['type'] == 'attendance_notification') {
             final message =
                 decodedData['message'] ?? 'You have a new notification.';
