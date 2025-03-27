@@ -60,6 +60,9 @@ class LeaveController extends GetxController {
 
   RxBool showDropdown = false.obs;
 
+  /// will show the dates that alredy applied for leaves which alredy approved
+  RxList<String> alredyAppliedDatesError = <String>[].obs;
+
 // Pagination controls
   int upcomingLeavePage = 1, pageSize = 5;
   int pastLeavePage = 1;
@@ -247,6 +250,7 @@ class LeaveController extends GetxController {
       {required LeaveRequestModel leaveRequestModel,
       required BuildContext context}) async {
     isSubmittingLeaveRequest.value = true;
+    alredyAppliedDatesError.value = [];
 
     // Convert selected files to Base64 encoding or pass an empty list if none
     reportDocuments.value = [];
@@ -263,12 +267,11 @@ class LeaveController extends GetxController {
       leaveRequestModel.fromDate = fromDate.value;
       leaveRequestModel.toDate = toDate.value;
     } else {
-      leaveRequestModel.customDates = selectedDates.isNotEmpty
-          ? selectedDates
+      leaveRequestModel.customDates = (selectedDates.isNotEmpty
+          ? (selectedDates..sort())
               .map((date) => DateTimeFormater.dateTimeFormat(date))
               .toList()
-          : [];
-
+          : []);
       // leaveRequestModel.customDates!.add(fromDate.value);
     }
 
@@ -278,7 +281,14 @@ class LeaveController extends GetxController {
     result.fold(
       (failure) {
         isSubmittingLeaveRequest.value = false;
-        showCustomToast(message: errorMessage, backgroundColor: kred);
+        print('date error => ${failure.data}');
+        showCustomToast(
+            message: failure.message ?? errorMessage, backgroundColor: kred);
+        alredyAppliedDatesError.value = (failure.data as List<dynamic>?)
+                ?.map((e) => e.toString())
+                .toList() ??
+            [];
+        print('date error => ${alredyAppliedDatesError.value}');
       },
       (success) {
         isSubmittingLeaveRequest.value = false;
@@ -306,6 +316,11 @@ class LeaveController extends GetxController {
       (success) {
         isCancellingLeave.value = false;
         showCustomToast(message: success.message ?? '');
+        if (upcomingOrPast.value) {
+          getUpcomingLeaveRequests();
+        } else {
+          getPastLeaveRequests();
+        }
       },
     );
   }

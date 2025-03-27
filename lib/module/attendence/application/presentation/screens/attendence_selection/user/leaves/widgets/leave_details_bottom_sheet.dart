@@ -1,9 +1,9 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
-import 'package:bizkit/utils/animations/custom_expansion_view_more_less_buttons.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -17,6 +17,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class LeaveDetailsBottomSheet extends StatelessWidget {
   const LeaveDetailsBottomSheet(
@@ -31,11 +32,13 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
       required this.leaveId,
       required this.text,
       this.cancelledDates,
+      this.fromManagement = false,
       required this.customDates});
 
   final Request leave;
   final int appliedDays;
   final bool isCustomDates;
+  final bool fromManagement;
   final String displayDate;
   final Color textClr;
   final String leaveId;
@@ -293,12 +296,8 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                       aspectRatio: 0.8,
                       child: GestureDetector(
                         onTap: () {
-                          GoRouter.of(context)
-                              .pushNamed(Routes.slidablePhotoGallery, extra: {
-                            'images': leave.attachments,
-                            'initial': index,
-                            'memory': false,
-                          });
+                          openDocument(leave.attachments![index], context,
+                              leave.attachments ?? []);
                         },
                         child: Container(
                           margin: const EdgeInsets.symmetric(vertical: 5),
@@ -318,7 +317,8 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   ),
                 ),
               adjustHieght(15.h),
-              if (leave.status == 'pending' || leave.status == 'approved')
+              if (!fromManagement &&
+                  (leave.status == 'pending' || leave.status == 'approved'))
                 Center(
                   child: FadeInUp(
                     animate: true,
@@ -351,11 +351,11 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                                 );
                               },
                             );
-                            GoRouter.of(context).pop(context);
+                            // GoRouter.of(context).pop(context);
                           } else {
+                            GoRouter.of(context).pop(context);
                             showCancelLeaveDialog(context, leaveController,
                                 leaveId, fromDate, toDate, customDates);
-                            GoRouter.of(context).pop(context);
                           }
                         }),
                   ),
@@ -367,7 +367,55 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
       ),
     );
   }
+
+  void openDocument(String url, BuildContext context, List<String> urls) {
+    String fileType =
+        url.split('.').last.toLowerCase(); // Extract file extension
+    if (fileType == 'pdf') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Scaffold(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            primary: true,
+            appBar: AppBar(
+              surfaceTintColor: knill,
+              title: Text(
+                'PDF Viewer',
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(fontSize: 19),
+              ),
+            ),
+            body: SfPdfViewer.network(
+              url,
+              canShowPageLoadingIndicator: true,
+              key: _pdfViewerKey,
+            ),
+          ),
+        ),
+      );
+    } else if (['jpg', 'jpeg', 'png'].contains(fileType)) {
+      urls = List.from(urls);
+      urls.removeWhere((e) => e.split('.').last == 'pdf');
+      int index = urls.indexWhere((e) => e == url);
+      GoRouter.of(context).pushNamed(
+        Routes.slidablePhotoGallery,
+        extra: {
+          'images': urls, // Passing only one image, modify as needed
+          'memory': false,
+          'initial': index == -1 ? 0 : index
+        },
+      );
+    } else {
+      // Handle unsupported file types if necessary
+      print("Unsupported file type: $fileType");
+    }
+  }
 }
+
+final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
 
 Widget buildInfoRow(
     IconData icon, String label, String value, BuildContext context,
@@ -430,12 +478,9 @@ void showCancelLeaveDialog(
   List<String> allDates = [];
   List<String> selectedDates = [];
 
-  if (fromDate != null &&
-      fromDate.isNotEmpty &&
-      toDate != null &&
-      toDate.isNotEmpty) {
-    DateTime start = DateTime.parse(fromDate);
-    DateTime end = DateTime.parse(toDate);
+  if ((fromDate?.isNotEmpty ?? false) && (toDate?.isNotEmpty ?? false)) {
+    DateTime start = DateTime.parse(fromDate!);
+    DateTime end = DateTime.parse(toDate!);
     allDates = List.generate(
       end.difference(start).inDays + 1,
       (index) => DateTimeFormater.formatDateOnly(
@@ -450,62 +495,75 @@ void showCancelLeaveDialog(
   showDialog(
     context: context,
     builder: (BuildContext dialogContext) {
-      return AlertDialog(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        title: Text(
-          "Cancel Leave Request",
-          style: Theme.of(context)
-              .textTheme
-              .displaySmall
-              ?.copyWith(fontSize: 16.sp),
-        ),
-        content: CancelCustomDateSelectionWidget(
-            allDates: allDates, selectedDates: selectedDates),
-        actions: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      return Dialog(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: EventButton(
-                  onTap: () => GoRouter.of(dialogContext).pop(),
-                  text: "Cancel",
-                  outlineBorder: true,
-                  textColr: kneon,
-                  outlineBorderClr: kneon,
-                ),
+              Text(
+                "Cancel Leave Request",
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall
+                    ?.copyWith(fontSize: 16.sp),
               ),
-              adjustWidth(5.w),
-              Obx(() => Expanded(
+              Flexible(
+                child: CancelCustomDateSelectionWidget(
+                    allDates: allDates, selectedDates: selectedDates),
+              ),
+              adjustHieght(10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
                     child: EventButton(
-                      onTap: () {
-                        if (selectedDates.isNotEmpty) {
-                          List<String> formattedDates =
-                              selectedDates.map((date) {
-                            return DateTimeFormater.formatYearMonthDate2(date);
-                          }).toList();
-                          leaveController.cancelLeaveRequest(
-                            leaveCancelModel: LeaveCancelModel(
-                              requestId: leaveId,
-                              cancelledDates: formattedDates,
-                            ),
-                          );
-                          GoRouter.of(dialogContext).pop();
-                        } else {
-                          showCustomToast(
-                              message: "Please select at least one date.",
-                              backgroundColor: kred);
-                        }
-                      },
-                      textColr: kwhite,
-                      showGradiant: false,
-                      text: leaveController.isCancellingLeave.value
-                          ? 'Loading...'
-                          : "Confirm",
+                      onTap: () => GoRouter.of(dialogContext).pop(),
+                      text: "Cancel",
+                      outlineBorder: true,
+                      textColr: kneon,
+                      outlineBorderClr: kneon,
                     ),
-                  )),
+                  ),
+                  adjustWidth(10.w),
+                  Expanded(
+                    child: Obx(
+                      () => EventButton(
+                        onTap: () {
+                          if (selectedDates.isNotEmpty) {
+                            List<String> formattedDates = [];
+                            if (selectedDates.length != allDates.length) {
+                              formattedDates = selectedDates.map((date) {
+                                return DateTimeFormater.formatYearMonthDate2(
+                                    date);
+                              }).toList();
+                            }
+                            leaveController.cancelLeaveRequest(
+                              leaveCancelModel: LeaveCancelModel(
+                                requestId: leaveId,
+                                cancelledDates: formattedDates,
+                              ),
+                            );
+                            GoRouter.of(dialogContext).pop();
+                          } else {
+                            showCustomToast(
+                                message: "Please select at least one date.",
+                                backgroundColor: kred);
+                          }
+                        },
+                        textColr: kwhite,
+                        showGradiant: false,
+                        text: leaveController.isCancellingLeave.value
+                            ? 'Loading...'
+                            : "Confirm",
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
-        ],
+        ),
       );
     },
   );
@@ -535,37 +593,45 @@ class _CancelCustomDateSelectionWidgetState
       children: [
         Text("Select the leave dates you want to cancel",
             style: Theme.of(context).textTheme.displaySmall),
-        SizedBox(
-          height: 190.h,
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: widget.allDates.length,
-            itemBuilder: (context, index) {
-              String date = widget.allDates[index];
-              bool isSelected = widget.selectedDates.contains(date);
-
-              return Card(
-                color: kneon.withOpacity(0.1),
-                elevation: 0,
-                child: CheckboxListTile(
-                  activeColor: kneon,
-                  checkColor: kwhite,
-                  side: const BorderSide(color: kGreyNormal),
-                  title: Text(date,
-                      style: Theme.of(context).textTheme.displaySmall),
-                  value: isSelected,
-                  onChanged: (bool? value) {
-                    setState(() {
-                      if (value == true) {
-                        widget.selectedDates.add(date);
-                      } else {
-                        widget.selectedDates.remove(date);
-                      }
-                    });
-                  },
-                ),
-              );
-            },
+        adjustHieght(5),
+        Flexible(
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: kBorderRadius10,
+              border: Border.all(width: 0.3),
+              color: kwhite,
+            ),
+            child: ListView.separated(
+              shrinkWrap: true,
+              itemCount: widget.allDates.length,
+              separatorBuilder: (context, index) => adjustHieght(0),
+              itemBuilder: (context, index) {
+                String date = widget.allDates[index];
+                bool isSelected = widget.selectedDates.contains(date);
+                // return Container(height: 50, width: 200, color: kred);
+                return Card(
+                  color: kneon.withOpacity(0.1),
+                  elevation: 0,
+                  child: CheckboxListTile(
+                    activeColor: kneon,
+                    checkColor: kwhite,
+                    side: const BorderSide(color: kGreyNormal),
+                    title: Text(date,
+                        style: Theme.of(context).textTheme.displaySmall),
+                    value: isSelected,
+                    onChanged: (bool? value) {
+                      setState(() {
+                        if (value == true) {
+                          widget.selectedDates.add(date);
+                        } else {
+                          widget.selectedDates.remove(date);
+                        }
+                      });
+                    },
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ],

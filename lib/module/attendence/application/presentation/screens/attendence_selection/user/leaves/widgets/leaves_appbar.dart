@@ -59,6 +59,7 @@ class AttendenceLeavesAppbar extends StatelessWidget {
                 leaveController.leaveTypeError.value = false;
                 leaveController.leaveDateError.value = false;
                 leaveController.isDateRangeEnabled.value = false;
+                leaveController.alredyAppliedDatesError.value = [];
                 GoRouter.of(context).pushNamed(Routes.attendenceAddNewLeave);
               } else {
                 showCustomToast(

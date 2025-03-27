@@ -2,6 +2,8 @@ import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/leave_details_bottom_sheet.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_approve_or_reject/leave_approve_or_reject.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
@@ -31,6 +33,7 @@ class UpcomingLeavesCard extends StatelessWidget {
   final bool showProfilePicture;
   final Request? pastRequests;
   final Request? upcomingRequests;
+  final Request? request;
   final VoidCallback? onTap;
 
   const UpcomingLeavesCard({
@@ -38,6 +41,7 @@ class UpcomingLeavesCard extends StatelessWidget {
     required this.imageUrl,
     this.pastRequests,
     this.upcomingRequests,
+    this.request,
     this.ifPastOrUpcoming = false,
     required this.employeeName,
     required this.date,
@@ -54,6 +58,7 @@ class UpcomingLeavesCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final LeaveController leaveController = Get.find<LeaveController>();
+    final AccessController accessController = Get.find<AccessController>();
     final internetConnectinController =
         Get.find<InternetConnectionController>();
     return GestureDetector(
@@ -173,7 +178,9 @@ class UpcomingLeavesCard extends StatelessWidget {
                       ),
                       SizedBox(height: 6.h),
                       Text(
-                        '${!ifPastOrUpcoming ? upcomingRequests?.leaveCategory?.capitalizeFirst : upcomingRequests?.leaveCategory?.capitalizeFirst}',
+                        request != null
+                            ? (request!.leaveCategory?.capitalizeFirst ?? '')
+                            : '${!ifPastOrUpcoming ? upcomingRequests?.leaveCategory?.capitalizeFirst : upcomingRequests?.leaveCategory?.capitalizeFirst}',
                         style: Theme.of(context)
                             .textTheme
                             .displayMedium
@@ -259,7 +266,22 @@ class UpcomingLeavesCard extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 10.h),
-              if (leaveStatus == 'rejected')
+              if (accessController
+                  .accessToLeaveManagementApprovalOrRejection.isFalse)
+                Container(
+                  height: 33.h,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor,
+                    borderRadius: kBorderRadius5,
+                  ),
+                  child: Center(
+                    child: Text(
+                      leaveStatus.capitalizeFirstChar(),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                )
+              else if (leaveStatus == 'rejected')
                 Container(
                   height: 33.h,
                   decoration: BoxDecoration(

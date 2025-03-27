@@ -1,6 +1,7 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/pelt&pell/pelt_and_pell.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/widgets/pell_and_pelt_card_widget.dart';
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
@@ -17,6 +18,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pellAndPeltController = Get.find<PeltAndPellController>();
+    final AccessController accessController = Get.find<AccessController>();
     WidgetsBinding.instance.addPersistentFrameCallback((_) {
       if (pellAndPeltController.availableMsPellAndPelt == null) {
         pellAndPeltController.getAvailableMsPellAndPelt();
@@ -34,7 +36,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const PopupBackButton(
-                  title: 'User Pell and Pelt',
+                  title: 'User Pell & Pelt',
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,42 +114,142 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                             ),
                           ),
                         )),
-                    Padding(
-                      padding:
-                          const EdgeInsets.only(left: 15, right: 15, top: 10),
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 50.h,
-                        child: GestureDetector(
-                          onTap: () {
-                            showPellAndPeltBottomSheet(context,
-                                pellAndPeltController: pellAndPeltController);
-                          },
-                          child: Card(
-                            elevation: 1,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.only(left: 10, right: 10),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Center(
-                                    child: Text('Assign pell & pelt',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium),
-                                  ),
-                                  const Icon(Icons.arrow_circle_down_rounded)
-                                ],
+                    if (accessController
+                        .accessToPellAndPeltManagementApprovalOrRejection
+                        .isTrue)
+                      Padding(
+                        padding:
+                            const EdgeInsets.only(left: 15, right: 15, top: 10),
+                        child: SizedBox(
+                          width: double.infinity,
+                          height: 50.h,
+                          child: GestureDetector(
+                            onTap: () {
+                              showPellAndPeltBottomSheet(context,
+                                  pellAndPeltController: pellAndPeltController);
+                            },
+                            child: Card(
+                              elevation: 1,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.only(left: 10, right: 10),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Center(
+                                      child: Text('Assign pell & pelt',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium),
+                                    ),
+                                    const Icon(Icons.arrow_circle_down_rounded)
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
                     const SizedBox(
                       height: 10,
+                    ),
+                    SizedBox(
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: Text('Pending Requests',
+                            style: Theme.of(context).textTheme.titleMedium),
+                      ),
+                    ),
+                    Obx(
+                      () => pellAndPeltController
+                              .msPellAndPeltPendingLoading.value
+                          ? const Padding(
+                              padding:
+                                  EdgeInsets.only(top: 15, left: 20, right: 40),
+                              child: ShimmerLoader(
+                                  itemCount: 1, height: 220, width: 300),
+                            )
+                          : pellAndPeltController
+                                  .msPellAndPeltPendingList.isEmpty
+                              ? GestureDetector(
+                                  onTap: () {
+                                    pellAndPeltController
+                                        .fetchMsPendingPellAndPeltReq(
+                                            'pending');
+                                  },
+                                  child: SizedBox(
+                                      height: 220,
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          const Icon(Icons.refresh,
+                                              color: kgrey),
+                                          Center(
+                                              child: Container(
+                                                  decoration: BoxDecoration(
+                                                      color: kblack,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              20)),
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 15,
+                                                            right: 15,
+                                                            top: 10,
+                                                            bottom: 10),
+                                                    child: Text(
+                                                      pellAndPeltController
+                                                              .msPellAndPeltPendingErrorCheck
+                                                              .value
+                                                          ? 'Try Again'
+                                                          : 'Refresh',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall
+                                                          ?.copyWith(
+                                                              color: kwhite),
+                                                    ),
+                                                  ))),
+                                          kHeight5,
+                                          !pellAndPeltController
+                                                  .msPellAndPeltPendingErrorCheck
+                                                  .value
+                                              ? Text(
+                                                  'There is no pending requrests',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall)
+                                              : const SizedBox()
+                                        ],
+                                      )),
+                                )
+                              : SizedBox(
+                                  height: 255.h,
+                                  child: ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: pellAndPeltController
+                                          .msPellAndPeltPendingList.length,
+                                      itemBuilder: (context, index) {
+                                        final data = pellAndPeltController
+                                            .msPellAndPeltPendingList[index];
+                                        return PellAndPeltCard(
+                                          isPending: true,
+                                          loginTime: data.loginTime,
+                                          logoutTime: data.logoutTime,
+                                          fromDate: data.fromDate,
+                                          toDate: data.toDate,
+                                          pellAndPeltController:
+                                              pellAndPeltController,
+                                          pellAndPeltId: pellAndPeltController
+                                              .msPellAndPeltPendingList[index]
+                                              .id,
+                                          workMode: data.workMode,
+                                        );
+                                      }),
+                                ),
                     ),
                     kHeight10,
                     Padding(

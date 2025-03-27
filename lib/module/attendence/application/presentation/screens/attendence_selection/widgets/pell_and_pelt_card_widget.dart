@@ -1,5 +1,6 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pell_and_pelt_accept_or_reject/pell_and_pelt_accept_or_reject/pell_and_pelt_accept_or_reject.dart';
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
@@ -123,6 +124,7 @@ class PellAndPeltCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AccessController accessController = Get.find<AccessController>();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 5),
       width: 260.h,
@@ -159,90 +161,105 @@ class PellAndPeltCard extends StatelessWidget {
                   icon: Icons.date_range_outlined,
                   title: 'To Date',
                   time: toDate ?? 'Default'),
-              isPending == true
-                  ? Obx(() => pellAndPeltController!.acceptOrRejectListLoading
-                          .contains(pellAndPeltId)
-                      ? const Padding(
-                          padding: EdgeInsets.all(10),
-                          child: SizedBox(
-                              height: 50, width: 50, child: LoadingAnimation()),
-                        )
-                      : Column(
-                          children: [
-                            kHeight5,
-                            Row(
-                              children: [
-                                TextButton(
-                                  onPressed: () {
-                                    showConfirmationDialog(
-                                      title: 'Reject Pell And Pelt',
-                                      actionButton: 'Reject',
-                                      heading:
-                                          'Are you sure you want to Reject this Pell and Pelt',
-                                      context,
-                                      onPressed: () {
-                                        pellAndPeltController
-                                            ?.pendingReqAcceptOrReject(
-                                                pellAndPeltAcceptOrReject:
-                                                    PellAndPeltAcceptOrReject(
-                                                        status: 'rejected',
-                                                        bufferTime: '10',
-                                                        requestId:
-                                                            pellAndPeltId));
+              if (accessController
+                  .accessToPellAndPeltManagementApprovalOrRejection.isTrue)
+                isPending == true
+                    ? Obx(() => pellAndPeltController!.acceptOrRejectListLoading
+                            .contains(pellAndPeltId)
+                        ? const Padding(
+                            padding: EdgeInsets.all(10),
+                            child: SizedBox(
+                                height: 50,
+                                width: 50,
+                                child: LoadingAnimation()),
+                          )
+                        : Column(
+                            children: [
+                              kHeight5,
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        showConfirmationDialog(
+                                          title: 'Reject Pell And Pelt',
+                                          actionButton: 'Reject',
+                                          heading:
+                                              'Are you sure you want to Reject this Pell and Pelt',
+                                          context,
+                                          onPressed: () {
+                                            pellAndPeltController
+                                                ?.pendingReqAcceptOrReject(
+                                                    pellAndPeltAcceptOrReject:
+                                                        PellAndPeltAcceptOrReject(
+                                                            status: 'rejected',
+                                                            bufferTime: '10',
+                                                            requestId:
+                                                                pellAndPeltId));
+                                          },
+                                        );
                                       },
-                                    );
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        border: Border.all(color: kneon)),
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: 10,
-                                          right: 10,
-                                          top: 5,
-                                          bottom: 5),
-                                      child: Text(
-                                        "Reject",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(color: kblack),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            border: Border.all(color: kneon)),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                              left: 10,
+                                              right: 10,
+                                              top: 5,
+                                              bottom: 5),
+                                          child: Center(
+                                            child: Text(
+                                              "Reject",
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(color: kblack),
+                                            ),
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                kWidth50,
-                                TextButton(
-                                  onPressed: () {
-                                    _showBufferTimeDialog(context);
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        border: Border.all(color: kGreyNormal),
-                                        color: kneon),
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: 10,
-                                          right: 10,
-                                          top: 5,
-                                          bottom: 5),
-                                      child: Text(
-                                        "Accept",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(color: kwhite),
+                                  kWidth20,
+                                  Expanded(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        _showBufferTimeDialog(context);
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            border:
+                                                Border.all(color: kGreyNormal),
+                                            color: kneon),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                              left: 10,
+                                              right: 10,
+                                              top: 5,
+                                              bottom: 5),
+                                          child: Center(
+                                            child: Text(
+                                              "Accept",
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(color: kwhite),
+                                            ),
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                )
-                              ],
-                            )
-                          ],
-                        ))
-                  : const SizedBox(),
+                                  )
+                                ],
+                              )
+                            ],
+                          ))
+                    : const SizedBox(),
             ],
           ),
         ),

@@ -16,6 +16,10 @@ class AvailablePellAndPelt {
   String? workMode;
   @JsonKey(name: 'is_default')
   bool? isDefault;
+  @JsonKey(name: 'temporay_details')
+  bool? temporayDetails;
+  @JsonKey(name: 'requested_details')
+  bool? requestedDetails;
   @JsonKey(name: 'location_coordinates')
   List<String>? locationCoordinates;
   @JsonKey(name: '_id')
@@ -38,6 +42,8 @@ class AvailablePellAndPelt {
     this.bufferTime,
     this.workMode,
     this.isDefault,
+    this.temporayDetails,
+    this.requestedDetails,
     this.locationCoordinates,
     this.id,
     this.fromDate,
@@ -48,6 +54,7 @@ class AvailablePellAndPelt {
   });
 
   factory AvailablePellAndPelt.fromJson(Map<String, dynamic> json) {
+    // return _$AvailablePellAndPeltFromJson(json);
     return AvailablePellAndPelt(
       shift: json['shift'] as String?,
       loginTime:

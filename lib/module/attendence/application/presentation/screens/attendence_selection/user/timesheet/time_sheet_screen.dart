@@ -68,11 +68,30 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
                           itemCount: leaveList?.length ?? 0,
                           itemBuilder: (context, index) {
                             final data = leaveList![index];
-                            return FadeInRight(
-                              animate: true,
-                              child: LeaveTimeSheetCard(
-                                request: data,
-                              ),
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (index == 0)
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      adjustWidth(10),
+                                      Text(
+                                        'Leaves',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall
+                                            ?.copyWith(fontSize: 14.sp),
+                                      ),
+                                    ],
+                                  ),
+                                FadeInRight(
+                                  animate: true,
+                                  child: LeaveTimeSheetCard(
+                                    request: data,
+                                  ),
+                                ),
+                              ],
                             );
                           },
                         ),
