@@ -39,7 +39,8 @@ class _AttendenceSelectionManagementSideState
                   if (accessController.showAttendaceManagementTab.value)
                     TabsSection(tabController: tabController),
                   adjustHieght(15.h),
-                  GridViewSection(tabController: tabController)
+                  if (!accessController.accessCheckingLoading.value)
+                    GridViewSection(tabController: tabController)
                 ],
               )),
         ),
