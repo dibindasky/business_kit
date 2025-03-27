@@ -45,8 +45,10 @@ class AvailablePellAndPelt {
     // return _$AvailablePellAndPeltFromJson(json);
     return AvailablePellAndPelt(
       shift: json['shift'] as String?,
-      loginTime:DateTimeFormater.convertHHMMutcToLocal(json['login_time'] as String?),
-      logoutTime: DateTimeFormater.convertHHMMutcToLocal(json['logout_time'] as String?),
+      loginTime:
+          DateTimeFormater.convertHHMMutcToLocal(json['login_time'] as String?),
+      logoutTime: DateTimeFormater.convertHHMMutcToLocal(
+          json['logout_time'] as String?),
       bufferTime: json['buffer_time'] as String?,
       workMode: json['work_mode'] as String?,
       isDefault: json['is_default'] as bool?,
