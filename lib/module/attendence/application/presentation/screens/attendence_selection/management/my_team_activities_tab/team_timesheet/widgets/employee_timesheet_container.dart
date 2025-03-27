@@ -1,5 +1,6 @@
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 
@@ -54,7 +55,7 @@ class EmployeeTimeSheetContainer extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(vertical: 3, horizontal: 7),
                   child: Text(
-                    attendence!,
+                  capitalizeEachWord(attendence!) ,
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
                         fontSize: 10,
                         color: attendence == 'present' ? kwhite : kblack),
@@ -65,4 +66,8 @@ class EmployeeTimeSheetContainer extends StatelessWidget {
       ),
     );
   }
+
+  String capitalizeEachWord(String text) {
+  return text.split(' ').map((word) => capitalizeFirstLetter(word)).join(' ');
+}
 }
