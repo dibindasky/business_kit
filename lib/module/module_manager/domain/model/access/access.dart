@@ -23,6 +23,7 @@ class Access {
           ? (((json['permissions'] as String?) ?? '')
               .split(',')
               .where((m) => m != '')
+              .map((e) => e.trim())
               .toList())
           : (json['permissions'] as List<dynamic>?)
               ?.map((e) => e as String)
