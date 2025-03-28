@@ -3,10 +3,8 @@ import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pe
 import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/available_ms_pell_and_pelt/available_pell_and_pelt.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
-import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -60,7 +58,7 @@ class _AttendenceMsPeltAndPellScreenState
                 ),
               ),
               kHeight10,
-              Text('  Available Pell And Pelt',
+              Text('  Available Pell & Pelt',
                   style: Theme.of(context).textTheme.titleMedium),
               kHeight5,
               Expanded(
