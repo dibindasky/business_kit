@@ -158,7 +158,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 20),
-                      child: Text('Assigned Pelt and Pell',
+                      child: Text('Assigned Pell & Pelt',
                           style: Theme.of(context).textTheme.titleMedium),
                     ),
                     Obx(
@@ -255,7 +255,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                     SizedBox(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 20),
-                        child: Text('Pending Pelt & Pell Requests',
+                        child: Text('Pending Pell & Pelt Requests',
                             style: Theme.of(context).textTheme.titleMedium),
                       ),
                     ),
