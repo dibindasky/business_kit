@@ -1,7 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leave_cancel_model/leave_cancel_model.dart';
 import 'package:bizkit/module/attendence/domain/model/leaves/leaves_responce/request.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
@@ -20,33 +19,14 @@ import 'package:iconsax/iconsax.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class LeaveDetailsBottomSheet extends StatelessWidget {
-  const LeaveDetailsBottomSheet(
-      {super.key,
-      required this.leave,
-      required this.appliedDays,
-      required this.isCustomDates,
-      required this.displayDate,
-      required this.textClr,
-      required this.fromDate,
-      required this.toDate,
-      required this.leaveId,
-      required this.text,
-      this.cancelledDates,
-      this.fromManagement = false,
-      required this.customDates});
+  const LeaveDetailsBottomSheet({
+    super.key,
+    required this.leaveId,
+    this.fromManagement = false,
+  });
 
-  final Request leave;
-  final int appliedDays;
-  final bool isCustomDates;
   final bool fromManagement;
-  final String displayDate;
-  final Color textClr;
   final String leaveId;
-  final String fromDate;
-  final List<String> customDates;
-  final String toDate;
-  final String text;
-  final List<String>? cancelledDates;
 
   @override
   Widget build(BuildContext context) {
@@ -56,8 +36,27 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
       width: double.infinity,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: SingleChildScrollView(
-          child: Column(
+        child: SingleChildScrollView(child: Obx(() {
+          final leaveReq = leaveController.selectedLeaveRequest.value;
+          final int appliedDays = leaveReq.calculateAppliedDays();
+          final String displayDate = leaveReq.formatLeaveDates();
+          final Color textClr = leaveReq.status == 'pending'
+              ? kyellow
+              : leaveReq.status == 'approved'
+                  ? kgreen
+                  : leaveReq.status == 'rejected' ||
+                          leaveReq.status == 'cancelled'
+                      ? kred
+                      : kblack;
+          final String fromDate = leaveReq.fromDate ?? '';
+          final String toDate = leaveReq.toDate ?? '';
+          final String text = leaveReq.status == 'approved'
+              ? 'Approved By'
+              : leaveReq.status == 'rejected'
+                  ? 'Rejected By'
+                  : '';
+          final List<String> customDates = leaveReq.customDates ?? [];
+          return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
@@ -67,9 +66,9 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                       radius: 25,
                       child: NetworkImageWithLoader(
                         radius: 50,
-                        leave.profilePicture ?? '',
+                        leaveReq.profilePicture ?? '',
                         errorWidget: Text(
-                          leave.name?.substring(0, 2).toUpperCase() ?? '',
+                          leaveReq.name?.substring(0, 2).toUpperCase() ?? '',
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
@@ -79,7 +78,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   adjustWidth(5.w),
                   Expanded(
                     child: Text(
-                      " ${leave.name ?? ''} on ${leave.leaveCategory} | $appliedDays ${customDates.length == 1 ? "Day" : "Days"}",
+                      " ${leaveReq.name ?? ''} on ${leaveReq.leaveCategory} | $appliedDays ${customDates.length == 1 ? "Day" : "Days"}",
                       // overflow: TextOverflow.ellipsis,
                       style: Theme.of(context)
                           .textTheme
@@ -97,7 +96,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
               buildInfoRow(
                 Icons.assignment_turned_in,
                 'Leave Type',
-                leave.leaveCategory?.capitalizeFirst ?? '',
+                leaveReq.leaveCategory?.capitalizeFirst ?? '',
                 context,
               ),
               if (customDates.length == 1 ||
@@ -197,13 +196,13 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
               buildInfoRow(
                 Icons.history,
                 'Applied on',
-                DateTimeFormater.formatTimeAMPMDate(leave.createdAt),
+                DateTimeFormater.formatTimeAMPMDate(leaveReq.createdAt),
                 context,
               ),
               buildInfoRow(
                 Iconsax.status_up5,
                 'Status',
-                '${leave.status?.toUpperCase()}',
+                '${leaveReq.status?.toUpperCase()}',
                 context,
                 textcolor: textClr,
               ),
@@ -211,15 +210,15 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                 buildInfoRow(
                   Iconsax.user_tick,
                   text,
-                  leave.status == 'approved'
-                      ? leave.approvedByUserName ?? ''
-                      : leave.status == 'rejected'
-                          ? leave.rejectedByUserName ?? ''
+                  leaveReq.status == 'approved'
+                      ? leaveReq.approvedByUserName ?? ''
+                      : leaveReq.status == 'rejected'
+                          ? leaveReq.rejectedByUserName ?? ''
                           : '',
                   context,
                 ),
-              if (leave.reason != null) adjustHieght(10.h),
-              if (leave.reason != null)
+              if (leaveReq.reason != null) adjustHieght(10.h),
+              if (leaveReq.reason != null)
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -236,18 +235,18 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                                 .displaySmall
                                 ?.copyWith(color: kGreyNormal)),
                         adjustHieght(5.h),
-                        Text(leave.reason ?? '',
+                        Text(leaveReq.reason ?? '',
                             textAlign: TextAlign.start,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 3,
                             style: Theme.of(context).textTheme.displaySmall),
                       ]),
                 ),
-              if (leave.status == 'rejected' &&
-                  (leave.rejectedReason?.isNotEmpty ?? false))
+              if (leaveReq.status == 'rejected' &&
+                  (leaveReq.rejectedReason?.isNotEmpty ?? false))
                 adjustHieght(10.h),
-              if (leave.status == 'rejected' &&
-                  (leave.rejectedReason?.isNotEmpty ?? false))
+              if (leaveReq.status == 'rejected' &&
+                  (leaveReq.rejectedReason?.isNotEmpty ?? false))
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -264,7 +263,7 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                                 .displaySmall
                                 ?.copyWith(color: kGreyNormal)),
                         adjustHieght(5.h),
-                        Text(leave.rejectedReason ?? '',
+                        Text(leaveReq.rejectedReason ?? '',
                             textAlign: TextAlign.start,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 3,
@@ -273,31 +272,31 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                 ),
 
               // adjustHieght(10.h),
-              if (leave.attachments?.isNotEmpty ?? false)
+              if (leaveReq.attachments?.isNotEmpty ?? false)
                 Divider(
                   thickness: 1,
                   color: kGreyNormal.withOpacity(0.3),
                 ),
-              if (leave.attachments?.isNotEmpty ?? false) adjustHieght(10.h),
-              if (leave.attachments?.isNotEmpty ?? false)
+              if (leaveReq.attachments?.isNotEmpty ?? false) adjustHieght(10.h),
+              if (leaveReq.attachments?.isNotEmpty ?? false)
                 Text('Leave Attachments',
                     style: Theme.of(context)
                         .textTheme
                         .displaySmall
                         ?.copyWith(color: kGreyNormal)),
-              if (leave.attachments?.isNotEmpty ?? false)
+              if (leaveReq.attachments?.isNotEmpty ?? false)
                 SizedBox(
                   height: 60.h,
                   child: ListView.separated(
                     separatorBuilder: (context, index) => kWidth5,
                     scrollDirection: Axis.horizontal,
-                    itemCount: leave.attachments!.length,
+                    itemCount: leaveReq.attachments!.length,
                     itemBuilder: (context, index) => AspectRatio(
                       aspectRatio: 0.8,
                       child: GestureDetector(
                         onTap: () {
-                          openDocument(leave.attachments![index], context,
-                              leave.attachments ?? []);
+                          openDocument(leaveReq.attachments![index], context,
+                              leaveReq.attachments ?? []);
                         },
                         child: Container(
                           margin: const EdgeInsets.symmetric(vertical: 5),
@@ -306,9 +305,9 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                             border: Border.all(color: klightgrey, width: 0.9),
                           ),
                           child: NetworkImageWithLoader(
-                            leave.attachments?.isEmpty ?? true
+                            leaveReq.attachments?.isEmpty ?? true
                                 ? ''
-                                : leave.attachments?[index] ?? '',
+                                : leaveReq.attachments?[index] ?? '',
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -317,26 +316,39 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                   ),
                 ),
               adjustHieght(15.h),
-              if (!fromManagement &&
-                  (leave.status == 'pending' || leave.status == 'approved'))
-                Center(
-                  child: FadeInUp(
-                    animate: true,
-                    child: EventButton(
-                        outlineBorder: true,
-                        outlineBorderClr: kred.withOpacity(0.7),
-                        borderRadius: 5,
-                        textColr: kred.withOpacity(0.7),
-                        width: double.infinity,
-                        text: 'Cancel Leave Request',
-                        onTap: () async {
-                          /// cancel directly if status is pending,
-                          /// custom dates length is 1 and for date range
-                          if (leave.status == 'pending' ||
-                              (customDates.length <= 1 ||
-                                  ((leave.toDate?.isNotEmpty ?? false) &&
-                                      (leave.fromDate?.isNotEmpty ?? false)))) {
-                            GoRouter.of(context).pop(context);
+              Obx(() {
+                if (!fromManagement &&
+                    (leaveController.selectedLeaveRequest.value.status ==
+                            'pending' ||
+                        leaveController.selectedLeaveRequest.value.status ==
+                            'approved')) {
+                  return Center(
+                    child: FadeInUp(
+                      animate: true,
+                      child: EventButton(
+                          outlineBorder: true,
+                          outlineBorderClr: kred.withOpacity(0.7),
+                          borderRadius: 5,
+                          textColr: kred.withOpacity(0.7),
+                          width: double.infinity,
+                          text: 'Cancel Leave Request',
+                          onTap: () async {
+                            /// cancel directly if status is pending,
+                            /// custom dates length is 1 and for date range
+                            ///
+                            /// rmoved the functionality to cancel particular dates form multiple dates
+                            /// if needed in future un coment the following condition
+                            // if (leaveController
+                            //             .selectedLeaveRequest.value.status ==
+                            //         'pending' ||
+                            //     (customDates.length <= 1 ||
+                            //         ((leaveController.selectedLeaveRequest.value
+                            //                     .toDate?.isNotEmpty ??
+                            //                 false) &&
+                            //             (leaveController.selectedLeaveRequest
+                            //                     .value.fromDate?.isNotEmpty ??
+                            //                 false)))) {
+                            // GoRouter.of(context).pop(context);
                             showConfirmationDialog(
                               title: 'Cancel Leave Request',
                               actionButton: 'Confirm',
@@ -352,18 +364,21 @@ class LeaveDetailsBottomSheet extends StatelessWidget {
                               },
                             );
                             // GoRouter.of(context).pop(context);
-                          } else {
-                            GoRouter.of(context).pop(context);
-                            showCancelLeaveDialog(context, leaveController,
-                                leaveId, fromDate, toDate, customDates);
-                          }
-                        }),
-                  ),
-                ),
+                            // } else {
+                            //   // GoRouter.of(context).pop(context);
+                            //   showCancelLeaveDialog(context, leaveController,
+                            //       leaveId, fromDate, toDate, customDates);
+                            // }
+                          }),
+                    ),
+                  );
+                }
+                return adjustHieght(0);
+              }),
               adjustHieght(20.h),
             ],
-          ),
-        ),
+          );
+        })),
       ),
     );
   }

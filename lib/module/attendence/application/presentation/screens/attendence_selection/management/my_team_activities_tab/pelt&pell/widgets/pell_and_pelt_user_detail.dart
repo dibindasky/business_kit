@@ -4,6 +4,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
@@ -99,11 +100,12 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 3, horizontal: 7),
                                   child: Text(
-                                    pellAndPeltController
-                                            .msUserDetailfromEmployeeList
-                                            .value
-                                            .status ??
-                                        '',
+                                    (pellAndPeltController
+                                                .msUserDetailfromEmployeeList
+                                                .value
+                                                .status ??
+                                            '')
+                                        .capitalizeFirstChar(),
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall

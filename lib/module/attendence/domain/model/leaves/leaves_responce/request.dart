@@ -1,3 +1,5 @@
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
+import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'request.g.dart';
@@ -142,5 +144,40 @@ class Request {
       rejectedByUserId: rejectedByUserId ?? this.rejectedByUserId,
       rejectedReason: rejectedReason ?? this.rejectedReason,
     );
+  }
+
+  int calculateAppliedDays() {
+    if (fromDate != null && toDate != null) {
+      return DateTime.parse(toDate ?? "")
+              .difference(DateTime.parse(fromDate ?? ""))
+              .inDays +
+          1;
+    } else if (customDates != null) {
+      return customDates?.length ?? 0;
+    }
+    return 1;
+  }
+
+  /// Formats leave date string
+  String formatLeaveDates() {
+    String fromDateStr = fromDate ?? '';
+    String toDateStr = toDate ?? '';
+    List<String> customDates = this.customDates ?? [];
+
+    try {
+      if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
+        return "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
+      } else if (customDates.isNotEmpty) {
+        return customDates
+            .map((date) => DateTimeFormater.formatDateOnly(date))
+            .join(", ");
+      } else if (fromDateStr.isNotEmpty) {
+        return DateTimeFormater.formatDateOnly(fromDateStr);
+      }
+    } catch (e) {
+      debugPrint("Error formatting leave dates: $e");
+      return "Invalid Date";
+    }
+    return "Invalid Date";
   }
 }

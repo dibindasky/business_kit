@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-showConfirmationDialog(
+Future<dynamic> showConfirmationDialog(
   BuildContext context, {
   String? title,
   bool noButton = false,
@@ -14,7 +14,7 @@ showConfirmationDialog(
   String? actionButton,
   void Function()? onPressed,
 }) async {
-  return showDialog(
+  return await showDialog(
     context: context,
     builder: (context) {
       return Dialog(

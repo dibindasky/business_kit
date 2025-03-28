@@ -163,6 +163,9 @@ class PellAndPeltCard extends StatelessWidget {
                   time: toDate ?? 'Default'),
               if (accessController
                   .accessToPellAndPeltManagementApprovalOrRejection.isTrue)
+                kHeight15,
+              if (accessController
+                  .accessToPellAndPeltManagementApprovalOrRejection.isTrue)
                 isPending == true
                     ? Obx(() => pellAndPeltController!.acceptOrRejectListLoading
                             .contains(pellAndPeltId)
