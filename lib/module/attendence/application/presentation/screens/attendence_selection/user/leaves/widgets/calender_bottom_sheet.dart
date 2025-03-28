@@ -141,9 +141,10 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                                   onChanged: (value) {
                                     leaveController.isDateRangeEnabled.value =
                                         value;
-                                    leaveController.selectedDates.clear();
-                                    leaveController.fromDate.value = '';
-                                    leaveController.toDate.value = '';
+                                    leaveController.selectedDatesCalendar
+                                        .clear();
+                                    leaveController.fromDateCalendar.value = '';
+                                    leaveController.toDateCalendar.value = '';
                                   },
                                 )),
                           ],
@@ -274,7 +275,7 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                                               .multiple,
                                       allowViewNavigation: true,
                                       initialSelectedDates:
-                                          leaveController.selectedDates,
+                                          leaveController.selectedDatesCalendar,
                                       initialSelectedRange:
                                           leaveController.selectedRange.value,
                                       onSelectionChanged:
@@ -308,8 +309,8 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                                           leaveController.leaveDateError.value =
                                               false;
                                           // Multiple dates selection
-                                          leaveController.selectedDates.value =
-                                              args.value;
+                                          leaveController.selectedDatesCalendar
+                                              .value = args.value;
                                         }
                                       },
                                       initialDisplayDate: DateTime.now(),
@@ -348,7 +349,8 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                                 ),
                                 if (leaveController.isDateRangeEnabled.value)
                                   Text(
-                                      leaveController.toDate.value.isNotEmpty
+                                      leaveController
+                                              .toDateCalendar.value.isNotEmpty
                                           ? 'End'
                                           : '',
                                       style: Theme.of(context)
@@ -363,7 +365,7 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                           children: [
                             Obx(() => leaveController.isDateRangeEnabled.value
                                 ? Text(
-                                    leaveController.fromDate.value,
+                                    leaveController.fromDateCalendar.value,
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall,
@@ -372,7 +374,8 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                                     child: Wrap(
                                       spacing: 6.0,
                                       runSpacing: 0.0,
-                                      children: leaveController.selectedDates
+                                      children: leaveController
+                                          .selectedDatesCalendar
                                           .map((date) {
                                         return Chip(
                                           label: Text(
@@ -392,7 +395,7 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                                     ),
                                   )),
                             Obx(() => leaveController.isDateRangeEnabled.value
-                                ? Text(leaveController.toDate.value,
+                                ? Text(leaveController.toDateCalendar.value,
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall)
@@ -402,9 +405,9 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                       ],
                     ),
                   ),
-                  if (leaveController.selectedDates.isNotEmpty ||
-                      leaveController.fromDate.value.isNotEmpty ||
-                      leaveController.toDate.value.isNotEmpty)
+                  if (leaveController.selectedDatesCalendar.isNotEmpty ||
+                      leaveController.fromDateCalendar.value.isNotEmpty ||
+                      leaveController.toDateCalendar.value.isNotEmpty)
                     adjustHieght(60.h)
                   else
                     adjustHieght(0.h)
@@ -419,18 +422,29 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
             child: Padding(
               padding: const EdgeInsets.only(left: 15, right: 20),
               child: Obx(() {
-                if (leaveController.selectedDates.isNotEmpty ||
-                    leaveController.fromDate.value.isNotEmpty ||
-                    leaveController.toDate.value.isNotEmpty) {
+                if (leaveController.selectedDatesCalendar.isNotEmpty ||
+                    leaveController.fromDateCalendar.value.isNotEmpty ||
+                    leaveController.toDateCalendar.value.isNotEmpty) {
                   return FadeInUp(
                     animate: true,
                     child: EventButton(
-                      text: 'Close',
+                      text: 'Confirm',
                       textColr: kwhite,
-
                       onTap: () {
                         FocusScope.of(context).unfocus();
                         GoRouter.of(context).pop();
+                        if (leaveController.fromDateCalendar.value.isNotEmpty) {
+                          leaveController.fromDate.value =
+                              leaveController.fromDateCalendar.value;
+                        }
+                        if (leaveController.toDateCalendar.value.isNotEmpty) {
+                          leaveController.toDate.value =
+                              leaveController.toDateCalendar.value;
+                        }
+                        if (leaveController.selectedDatesCalendar.isNotEmpty) {
+                          leaveController.selectedDates.value =
+                              leaveController.selectedDatesCalendar;
+                        }
                       },
                       width: 320.w,
                       borderRadius: 10,

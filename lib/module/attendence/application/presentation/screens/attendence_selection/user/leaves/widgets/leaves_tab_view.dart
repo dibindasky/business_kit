@@ -136,9 +136,8 @@ class LeavesTabView extends StatelessWidget {
                 }
                 final leave = leavesList[index];
 
-                String displayDate = _formatLeaveDates(leave);
-                int appliedDays = _calculateAppliedDays(leave);
-                bool isCustomDates = leave.customDates?.isNotEmpty ?? false;
+                String displayDate = leave.formatLeaveDates();
+                int appliedDays = leave.calculateAppliedDays();
                 final Color textClr = leave.status == 'pending'
                     ? kyellow
                     : leave.status == 'approved'
@@ -147,12 +146,6 @@ class LeavesTabView extends StatelessWidget {
                                 leave.status == 'cancelled'
                             ? kred
                             : kblack;
-
-                final String text = leave.status == 'approved'
-                    ? 'Approved By'
-                    : leave.status == 'rejected'
-                        ? 'Rejected By'
-                        : '';
 
                 final IconData? satusIcon = leave.status == 'pending'
                     ? Iconsax.clock
@@ -168,6 +161,7 @@ class LeavesTabView extends StatelessWidget {
                   animate: true,
                   child: GestureDetector(
                     onTap: () {
+                      leaveController.selectedLeaveRequest.value = leave;
                       showModalBottomSheet(
                         context: context,
                         enableDrag: true,
@@ -179,16 +173,7 @@ class LeavesTabView extends StatelessWidget {
                             Theme.of(context).scaffoldBackgroundColor,
                         builder: (BuildContext context) {
                           return LeaveDetailsBottomSheet(
-                            text: text,
-                            customDates: leave.customDates ?? [],
-                            fromDate: leave.fromDate ?? '',
-                            toDate: leave.toDate ?? '',
                             leaveId: leave.id ?? '',
-                            leave: leave,
-                            appliedDays: appliedDays,
-                            isCustomDates: isCustomDates,
-                            displayDate: displayDate,
-                            textClr: textClr,
                           );
                         },
                       );
@@ -374,78 +359,5 @@ class LeavesTabView extends StatelessWidget {
         }),
       ),
     );
-  }
-
-  /// Builds the PopupMenuButton for cancel leave option
-  Widget _buildPopupMenu(
-      LeaveController leaveController,
-      String leaveId,
-      BuildContext context,
-      List<String> appliedDates,
-      String fromDate,
-      String toDate) {
-    return PopupMenuButton<String>(
-      iconSize: 20,
-      onSelected: (String value) {
-        if (value == 'cancel') {
-          showCancelLeaveDialog(context, leaveController, leaveId, fromDate,
-              toDate, appliedDates);
-        }
-      },
-      itemBuilder: (BuildContext context) => [
-        PopupMenuItem(
-          value: 'cancel',
-          child: Text(
-            'Cancel Leave',
-            style:
-                Theme.of(context).textTheme.displaySmall?.copyWith(color: kred),
-          ),
-        ),
-      ],
-      icon: const Icon(
-        Icons.more_vert,
-        color: kblack,
-      ),
-    );
-  }
-
-  /// Formats leave date string
-  /// Formats leave date string
-  String _formatLeaveDates(Request leave) {
-    String fromDateStr = leave.fromDate ?? '';
-    String toDateStr = leave.toDate ?? '';
-    List<String> customDates = leave.customDates ?? [];
-
-    try {
-      if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
-        return "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
-      } else if (customDates.isNotEmpty) {
-        // Correctly format each date before joining
-        return customDates
-            .map((date) => DateTimeFormater.formatDateOnly(date))
-            .join(", ");
-      } else if (fromDateStr.isNotEmpty) {
-        return DateTimeFormater.formatDateOnly(fromDateStr);
-      }
-    } catch (e) {
-      debugPrint("Error formatting leave dates: $e");
-      return "Invalid Date";
-    }
-
-    return "Invalid Date";
-  }
-
-  /// Calculates applied days
-  /// Calculates applied days
-  int _calculateAppliedDays(Request leave) {
-    if (leave.fromDate != null && leave.toDate != null) {
-      return DateTime.parse(leave.toDate ?? "")
-              .difference(DateTime.parse(leave.fromDate ?? ""))
-              .inDays +
-          1;
-    } else if (leave.customDates != null) {
-      return leave.customDates?.length ?? 0;
-    }
-    return 1;
   }
 }
