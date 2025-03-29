@@ -111,6 +111,7 @@ class AttendanceNotificationController extends GetxController {
 
   void addMessageToChannel({required Map<String, dynamic> data}) async {
     try {
+      log('add message -> ${data.toString()}');
       webSocketService.sendMessage(jsonEncode(data));
       log('addmessage successfully');
     } catch (e) {

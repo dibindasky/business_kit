@@ -180,4 +180,20 @@ class Request {
     }
     return "Invalid Date";
   }
+
+  bool hasLeaveStartDatePassed() {
+    DateTime now = DateTime.now();
+    DateTime? referenceDate;
+
+    if (customDates != null && customDates!.isNotEmpty) {
+      referenceDate = DateTime.tryParse(customDates!.first);
+    } else if (fromDate != null) {
+      referenceDate = DateTime.tryParse(fromDate!);
+    } else {
+      return false;
+    }
+
+    return (referenceDate != null && now.isAfter(referenceDate)) ||
+        now.isAtSameMomentAs(referenceDate!);
+  }
 }

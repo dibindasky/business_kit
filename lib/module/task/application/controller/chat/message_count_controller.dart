@@ -101,9 +101,9 @@ class MessageCountController extends GetxController {
     for (var id in ids) {
       taskNotification.removeWhere((value) => value.id == id);
     }
-    for (var values in taskNotification) {
-      log(values.id.toString());
-    }
+    // for (var values in taskNotification) {
+    //   log(values.id.toString());
+    // }
   }
 
   void addMessageToChannel({required Map<String, dynamic> data}) async {
