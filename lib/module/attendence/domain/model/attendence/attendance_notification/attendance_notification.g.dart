@@ -9,7 +9,7 @@ part of 'attendance_notification.dart';
 AttendanceNotification _$AttendanceNotificationFromJson(
         Map<String, dynamic> json) =>
     AttendanceNotification(
-      id: json['id'] as String?,
+      id: json['_id'] as String?,
       userId: json['user_id'] as String?,
       title: json['title'] as String?,
       message: json['message'] as String?,
@@ -22,7 +22,7 @@ AttendanceNotification _$AttendanceNotificationFromJson(
 Map<String, dynamic> _$AttendanceNotificationToJson(
         AttendanceNotification instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      '_id': instance.id,
       'user_id': instance.userId,
       'title': instance.title,
       'message': instance.message,

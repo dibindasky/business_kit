@@ -128,9 +128,6 @@ class AccessController extends GetxController {
   /// check access for tab bar items
   void checkAccess() {
     accessCheckingLoading.value = true;
-    for (var x in accessList) {
-      log('access -> ${x.access} >>> "${x.permissions?.last}"');
-    }
     hasAccessToHolidayManagement();
     hasAccessToLeaveManagement();
     hasAccessToPellAndPeltManagement();

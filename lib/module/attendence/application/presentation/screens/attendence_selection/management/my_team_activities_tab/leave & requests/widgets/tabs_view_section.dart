@@ -110,30 +110,29 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
               final leaveReq = leaveRequests[index];
               return Builder(
                 builder: (context) {
+                  onTap() {
+                    leaveController.selectedLeaveRequest.value = leaveReq;
+                    showModalBottomSheet(
+                        context: context,
+                        enableDrag: true,
+                        isDismissible: true,
+                        showDragHandle: true,
+                        isScrollControlled: true,
+                        constraints: BoxConstraints(maxHeight: khieght * 0.9),
+                        backgroundColor:
+                            Theme.of(context).scaffoldBackgroundColor,
+                        builder: (context) {
+                          return LeaveDetailsBottomSheet(
+                            fromManagement: true,
+                            leaveId: leaveReq.id ?? '',
+                          );
+                        });
+                  }
                   return isUpcoming
                       ? FadeInLeft(
                           animate: true,
                           child: UpcomingLeavesCard(
-                            onTap: () {
-                              leaveController.selectedLeaveRequest.value =
-                                  leaveReq;
-                              showModalBottomSheet(
-                                  context: context,
-                                  enableDrag: true,
-                                  isDismissible: true,
-                                  showDragHandle: true,
-                                  isScrollControlled: true,
-                                  constraints:
-                                      BoxConstraints(maxHeight: khieght * 0.9),
-                                  backgroundColor:
-                                      Theme.of(context).scaffoldBackgroundColor,
-                                  builder: (context) {
-                                    return LeaveDetailsBottomSheet(
-                                      fromManagement: true,
-                                      leaveId: leaveReq.id ?? '',
-                                    );
-                                  });
-                            },
+                            onTap: onTap,
                             ifPastOrUpcoming: false,
                             requestId: leaveReq.id ?? '',
                             imageUrl: leaveReq.profilePicture ?? '',
@@ -152,6 +151,7 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                       : FadeInRight(
                           animate: true,
                           child: UpcomingLeavesCard(
+                            onTap: onTap,
                             leaveStatus: leaveReq.status ?? '',
                             ifPastOrUpcoming: true,
                             requestId: leaveReq.id ?? '',

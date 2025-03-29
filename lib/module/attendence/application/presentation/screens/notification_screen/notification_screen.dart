@@ -85,7 +85,8 @@ class _AttendanceNotificationScreenState
                               child: Obx(
                                 () {
                                   return ListView.separated(
-                                    physics: NeverScrollableScrollPhysics(),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     controller: scrollController,
                                     shrinkWrap: true,
                                     separatorBuilder: (context, index) {
@@ -109,6 +110,8 @@ class _AttendanceNotificationScreenState
                                                 ''
                                           ]);
                                         },
+                                        confirmDismiss: (direction) async =>
+                                            true,
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 10),
@@ -194,12 +197,12 @@ class _AttendanceNotificationScreenState
 
   void clearNotifications(
       AttendanceNotificationController notificationController) {
-    final bizcardNotificationIds = notificationController
+    final attendanceNotificationIds = notificationController
         .attendanceNotifications
         .map((notification) => notification.id)
         .toList();
 
-    notificationController.clearNotification(bizcardNotificationIds);
+    notificationController.clearNotification(attendanceNotificationIds);
   }
 }
 

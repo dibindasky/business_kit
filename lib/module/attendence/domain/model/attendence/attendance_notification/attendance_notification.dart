@@ -4,6 +4,7 @@ part 'attendance_notification.g.dart';
 
 @JsonSerializable()
 class AttendanceNotification {
+  @JsonKey(name: '_id')
   String? id;
   @JsonKey(name: 'user_id')
   String? userId;
