@@ -228,7 +228,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                               : Padding(
                                   padding: const EdgeInsets.only(left: 10),
                                   child: SizedBox(
-                                    height: 220.h,
+                                    height: 200.h,
                                     child: ListView.builder(
                                         scrollDirection: Axis.horizontal,
                                         itemCount: pellAndPeltController
@@ -237,6 +237,16 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                           final data = pellAndPeltController
                                               .msPellAndPeltavailbleList[index];
                                           return PellAndPeltCard(
+                                            workMode: (data.defaultDetails ??
+                                                    false)
+                                                ? 'Default'
+                                                : ((data.temporayDetails ??
+                                                        false)
+                                                    ? 'Temporary'
+                                                    : ((data.requestedDetails ??
+                                                            false)
+                                                        ? 'Requested'
+                                                        : 'N/A')),
                                             loginTime: data.availablePellAndPelt
                                                 ?.loginTime,
                                             logoutTime: data
@@ -326,8 +336,8 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                   height: accessController
                                           .accessToPellAndPeltManagementApprovalOrRejection
                                           .isTrue
-                                      ? 285.h
-                                      : 250.h,
+                                      ? 250.h
+                                      : 200.h,
                                   child: ListView.builder(
                                       scrollDirection: Axis.horizontal,
                                       itemCount: pellAndPeltController

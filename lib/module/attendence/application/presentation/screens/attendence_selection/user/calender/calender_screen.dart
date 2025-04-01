@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/calender/widgets/calender_widget.dart';
 import 'package:bizkit/utils/extensions/string/string_extensions.dart';
@@ -19,8 +18,7 @@ class AttendenceCalenderScreen extends StatefulWidget {
   const AttendenceCalenderScreen({Key? key}) : super(key: key);
 
   @override
-  State<AttendenceCalenderScreen> createState() =>
-      _AttendenceCalenderScreenState();
+  State<AttendenceCalenderScreen> createState() => _AttendenceCalenderScreenState();
 }
 
 class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
@@ -48,25 +46,21 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
     final leavesController = Get.find<LeaveController>();
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-            child: Stack(
-              children: [
-                Column(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 5.h),
+          child: Stack(
+            children: [
+              SingleChildScrollView(
+                controller: _scrollController,
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Back Button & Title
                     Row(
                       children: [
                         GestureDetector(
-                          onTap: () {
-                            GoRouter.of(context).pop();
-                          },
+                          onTap: () => context.pop(),
                           child: CircleAvatar(
-                            backgroundColor:
-                                Theme.of(context).colorScheme.onPrimary,
+                            backgroundColor: Theme.of(context).colorScheme.onPrimary,
                             child: Icon(
                               Icons.arrow_back_ios_new,
                               size: 18.sp,
@@ -82,31 +76,21 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                       ],
                     ),
                     SizedBox(height: 20.h),
-
                     Container(
-                      key: const ValueKey('calendar'),
                       decoration: BoxDecoration(
-                        border:
-                            Border.all(color: kgrey.withOpacity(0.2), width: 1),
+                        border: Border.all(color: kgrey.withOpacity(0.2), width: 1),
                         borderRadius: kBorderRadius15,
                       ),
                       child: const Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 2, vertical: 10),
-                        child: Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: CalendarWidget(todayHighlightColor: kyellow),
-                        ),
+                        padding: EdgeInsets.all(8.0),
+                        child: CalendarWidget(todayHighlightColor: kyellow),
                       ),
                     ),
-
-                    adjustHieght(10.h),
-
-                    // TabBar
+                    SizedBox(height: 10.h),
                     TabBar(
                       controller: _tabController,
                       overlayColor: WidgetStateProperty.all(knill),
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
                       unselectedLabelColor: kGreyNormal,
                       labelColor: kneon,
                       labelStyle: Theme.of(context).textTheme.displaySmall,
@@ -116,199 +100,120 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                         Tab(child: Text('Holidays')),
                       ],
                     ),
-
+                    SizedBox(height: 10.h),
                     SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.7,
+                      height: 400.h,
                       child: TabBarView(
                         controller: _tabController,
-                        physics: const BouncingScrollPhysics(),
                         children: [
-                          // Leaves Tab Content
-                          Obx(
-                            () {
-                              if (leavesController
-                                  .isFetchingLeaveRequests.value) {
-                                return ListView.separated(
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: 10,
-                                  separatorBuilder: (context, index) =>
-                                      adjustHieght(5),
-                                  itemBuilder: (context, index) =>
-                                      ShimmerLoaderTile(
-                                          height: 70.h, width: double.infinity),
-                                );
-                              }
-                              if (leavesController.leavesrequests.isEmpty) {
-                                return ErrorRefreshIndicator(
-                                  image: emptyNodata2,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  onRefresh: () {
-                                    Get.find<HolidayController>()
-                                        .getHolidayInDateRange(
-                                            start:
-                                                leavesController.fromDateView,
-                                            end: leavesController.endDateView);
-                                    leavesController.getAllLeaveInDateRange(
-                                        fromDate:
-                                            DateTimeFormater.dateTimeFormat(
-                                                leavesController.fromDateView),
-                                        toDate: DateTimeFormater.dateTimeFormat(
-                                            leavesController.endDateView),
-                                        limit: 30);
-                                  },
-                                  errorMessage: 'No leaves found',
-                                );
-                              }
-                              return ListView.builder(
-                                physics: const NeverScrollableScrollPhysics(),
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 2),
-                                itemCount:
-                                    leavesController.leavesrequests.length,
-                                itemBuilder: (context, index) {
-                                  final data =
-                                      leavesController.leavesrequests[index];
-                                  final bool dateRange = data.fromDate != null;
-                                  return FadeInRight(
-                                    child: Card(
-                                      elevation: 0,
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: 8),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12)),
-                                      child: ListTile(
-                                        leading: const Icon(Icons.cabin,
-                                            color: kneon),
-                                        title: Text(
-                                          '${data.leaveCategory}',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        ),
-                                        subtitle: Text(
-                                          dateRange
-                                              ? '${data.fromDate} to ${data.toDate}'
-                                              : data.customDates
-                                                  .toString()
-                                                  .replaceFirst('[', '')
-                                                  .replaceFirst(']', ''),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        ),
-                                        trailing: Text(
-                                          (data.status ?? '')
-                                              .capitalizeFirstChar(),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(
-                                                  color:
-                                                      data.status == 'approved'
-                                                          ? kgreen
-                                                          : data.status ==
-                                                                  'rejected'
-                                                              ? kDarkRed
-                                                              : kyellow),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              );
-                            },
-                          ),
-
-                          Obx(
-                            () {
-                              if (holidayController.isFetchingHolidays.value) {
-                                return ListView.separated(
-                                  itemCount: 10,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  separatorBuilder: (context, index) =>
-                                      adjustHieght(5),
-                                  itemBuilder: (context, index) =>
-                                      ShimmerLoaderTile(
-                                          height: 70.h, width: double.infinity),
-                                );
-                              }
-                              if (holidayController.sortedHolidays.isEmpty) {
-                                return ErrorRefreshIndicator(
-                                  image: emptyNodata2,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  onRefresh: () {
-                                    Get.find<HolidayController>()
-                                        .getHolidayInDateRange(
-                                            start:
-                                                leavesController.fromDateView,
-                                            end: leavesController.endDateView);
-                                  },
-                                  errorMessage: 'No holiday found',
-                                );
-                              }
-                              return ListView.builder(
-                                physics: const NeverScrollableScrollPhysics(),
-                                padding: const EdgeInsets.all(10),
-                                itemCount:
-                                    holidayController.sortedHolidays.length,
-                                itemBuilder: (context, index) {
-                                  final data =
-                                      holidayController.sortedHolidays[index];
-                                  return FadeInLeft(
-                                    child: Card(
-                                      elevation: 0,
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: 8),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12)),
-                                      child: ListTile(
-                                        leading: const Icon(Icons.beach_access,
-                                            color: kneon),
-                                        title: Text(
-                                          'Holiday - ${data.date}',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        ),
-                                        subtitle: Text(
-                                          (data.label ?? [])
-                                              .toString()
-                                              .replaceFirst('[', '')
-                                              .replaceFirst(']', ''),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .labelMedium
-                                              ?.copyWith(color: kDarkRed),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              );
-                            },
-                          ),
+                          Obx(() => _buildLeavesTab(leavesController)),
+                          Obx(() => _buildHolidaysTab(holidayController)),
                         ],
                       ),
                     ),
-
-                    const SizedBox(height: 10),
                   ],
                 ),
-                Positioned(
-                  bottom: 10,
-                  right: 10,
-                  child: ScrollToTopButton(
-                    fromAttendence: true,
-                    scrollController: _scrollController,
-                  ),
-                )
-              ],
-            ),
+              ),
+              Positioned(
+                bottom: 10.h,
+                right: 10.w,
+                child: ScrollToTopButton(
+                  fromAttendence: true,
+                  scrollController: _scrollController,
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
+
+  Widget _buildLeavesTab(LeaveController leavesController) {
+    if (leavesController.isFetchingLeaveRequests.value) {
+      return _buildShimmerLoader();
+    }
+    if (leavesController.leavesrequests.isEmpty) {
+      return ErrorRefreshIndicator(
+        image: emptyNodata2,
+        onRefresh: () => leavesController.getAllLeaveInDateRange(
+          fromDate: DateTimeFormater.dateTimeFormat(leavesController.fromDateView),
+          toDate: DateTimeFormater.dateTimeFormat(leavesController.endDateView),
+          limit: 30,
+        ),
+        errorMessage: 'No leaves found',
+      );
+    }
+    return _buildLeavesList(leavesController);
+  }
+
+  Widget _buildLeavesList(LeaveController leavesController) {
+    return ListView.builder(
+      shrinkWrap: true,
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
+      itemCount: leavesController.leavesrequests.length,
+      itemBuilder: (context, index) {
+        final data = leavesController.leavesrequests[index];
+        return FadeInRight(
+          child: Card(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            child: ListTile(
+              leading: const Icon(Icons.cabin, color: kneon),
+              title: Text('${data.leaveCategory}', style: Theme.of(context).textTheme.displaySmall),
+              subtitle: Text(
+                data.fromDate != null ? '${data.fromDate} to ${data.toDate}' : data.customDates.toString(),
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
+              trailing: Text(
+                data.status?.capitalizeFirstChar() ?? '',
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  color: data.status == 'approved' ? kgreen : data.status == 'rejected' ? kDarkRed : kyellow,
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildHolidaysTab(HolidayController holidayController) {
+    if (holidayController.isFetchingHolidays.value) {
+      return _buildShimmerLoader();
+    }
+    if (holidayController.sortedHolidays.isEmpty) {
+      return ErrorRefreshIndicator(
+        image: emptyNodata2,
+        onRefresh: holidayController.getHolidayInDateRange,
+        errorMessage: 'No holiday found',
+      );
+    }
+    return _buildHolidaysList(holidayController);
+  }
+
+  Widget _buildHolidaysList(HolidayController holidayController) {
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: holidayController.sortedHolidays.length,
+      itemBuilder: (context, index) {
+        final data = holidayController.sortedHolidays[index];
+        return FadeInLeft(
+          child: Card(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            child: ListTile(
+              leading: const Icon(Icons.beach_access, color: kneon),
+              title: Text('Holiday - ${data.date}', style: Theme.of(context).textTheme.displaySmall),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildShimmerLoader() => ListView.separated(
+        shrinkWrap: true,
+        itemCount: 10,
+        separatorBuilder: (_, __) => SizedBox(height: 5.h),
+        itemBuilder: (_, __) => ShimmerLoaderTile(height: 70.h, width: double.infinity),
+      );
 }

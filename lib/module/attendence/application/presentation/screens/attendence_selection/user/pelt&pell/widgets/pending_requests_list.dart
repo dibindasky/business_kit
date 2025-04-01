@@ -16,7 +16,7 @@ class PendingRequestsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final peltAndPellController = Get.find<PeltAndPellController>();
     return SizedBox(
-      height: 210.h, 
+      height: 200.h,
       child: Obx(
         () {
           if (peltAndPellController.pellAndPeltPendingLoading.value) {
@@ -38,12 +38,13 @@ class PendingRequestsList extends StatelessWidget {
                 final data =
                     peltAndPellController.pellAndPeltPendingList[index];
                 return PellAndPeltCard(
+                    workMode: data.workMode ?? 'N/A',
                     loginTime: data.loginTime,
                     logoutTime: data.logoutTime,
                     fromDate: data.fromDate,
                     toDate: data.toDate);
               },
-              separatorBuilder: (context, index) =>const SizedBox(),
+              separatorBuilder: (context, index) => const SizedBox(),
             );
           }
         },

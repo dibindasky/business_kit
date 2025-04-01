@@ -159,6 +159,15 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                               blackoutDates: specialDates,
                             ),
                             monthCellStyle: DateRangePickerMonthCellStyle(
+                              todayCellDecoration: BoxDecoration(
+                                color: kneon.withOpacity(0.08),
+                                border: Border.all(color: kneon, width: 1),
+                                shape: BoxShape.circle,
+                              ),
+                              todayTextStyle: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: kneon),
                               textStyle:
                                   Theme.of(context).textTheme.displaySmall,
                               specialDatesTextStyle: Theme.of(context)
