@@ -170,7 +170,7 @@ class Request {
       } else if (customDates.isNotEmpty) {
         return customDates
             .map((date) => DateTimeFormater.formatDateOnly(date))
-            .join(", ");
+            .join("-");
       } else if (fromDateStr.isNotEmpty) {
         return DateTimeFormater.formatDateOnly(fromDateStr);
       }

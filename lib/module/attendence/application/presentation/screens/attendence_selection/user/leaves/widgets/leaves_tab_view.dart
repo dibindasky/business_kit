@@ -137,6 +137,7 @@ class LeavesTabView extends StatelessWidget {
                 final leave = leavesList[index];
 
                 String displayDate = leave.formatLeaveDates();
+                final fromTo = displayDate.contains('to');
                 int appliedDays = leave.calculateAppliedDays();
                 final Color textClr = leave.status == 'pending'
                     ? kyellow
@@ -227,22 +228,29 @@ class LeavesTabView extends StatelessWidget {
                                 ],
                               ),
                               adjustHieght(7.h),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 1,
-                                      displayDate,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displayMedium
-                                          ?.copyWith(fontSize: 12.sp),
-                                    ),
-                                  ),
-                                ],
+                              SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  children: fromTo
+                                      ? [
+                                          _dateContainer(
+                                              leave.fromDate ?? '', context),
+                                          Text(
+                                            ' to ',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displayMedium
+                                                ?.copyWith(fontSize: 12.sp),
+                                          ),
+                                          _dateContainer(
+                                              leave.toDate ?? '', context),
+                                        ]
+                                      : displayDate
+                                          .split('-')
+                                          .map(
+                                              (e) => _dateContainer(e, context))
+                                          .toList(),
+                                ),
                               ),
                               adjustHieght(7.h),
                               const Divider(
@@ -266,7 +274,7 @@ class LeavesTabView extends StatelessWidget {
                                     ),
                                     const Spacer(),
                                     Text(
-                                      'Apply Days',
+                                      'Applied Days',
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall
@@ -357,6 +365,28 @@ class LeavesTabView extends StatelessWidget {
             );
           }
         }),
+      ),
+    );
+  }
+
+  Container _dateContainer(String e, BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: kgrey.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+      margin: const EdgeInsets.only(
+        right: 5,
+      ),
+      child: Text(
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+        e,
+        style: Theme.of(context)
+            .textTheme
+            .displayMedium
+            ?.copyWith(fontSize: 12.sp),
       ),
     );
   }

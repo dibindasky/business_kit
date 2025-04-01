@@ -15,7 +15,7 @@ class AvailableRequestsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final peltAndPellController = Get.find<PeltAndPellController>();
     return SizedBox(
-      height: 210.h,
+      height: 200.h,
       child: Obx(() {
         if (peltAndPellController.peltAndPellLoading.value) {
           return Padding(
@@ -43,6 +43,7 @@ class AvailableRequestsList extends StatelessWidget {
                 logoutTime: data?.logoutTime,
                 fromDate: data?.fromDate,
                 toDate: data?.toDate,
+                workMode: data?.workMode ?? 'N/A',
               );
             },
             separatorBuilder: (context, index) => const SizedBox(),
