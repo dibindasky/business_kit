@@ -98,12 +98,17 @@ class _AttendenceLeavesScreeenState extends State<AttendenceLeavesScreeen>
                   ),
 
                   /// Leaves TabView Section [ Upcoming and Past Leaves ]
-                  SliverFillRemaining(
-                    hasScrollBody: true,
+                  SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
-                      child: LeavesTabView(
-                        tabController: tabController,
+                      child: SizedBox(
+                        height: MediaQuery.of(context).size.height -
+                            kToolbarHeight - // AppBar height
+                            kTextTabBarHeight - // Approx height of the tab bar
+                            10.h, // Any additional spacing
+                        child: LeavesTabView(
+                          tabController: tabController,
+                        ),
                       ),
                     ),
                   ),
