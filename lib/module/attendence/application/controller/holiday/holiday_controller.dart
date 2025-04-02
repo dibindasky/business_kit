@@ -20,6 +20,7 @@ class HolidayController extends GetxController {
   DateTime today = DateTime.now();
 
   Future<void> getHolidays() async {
+      print('getHolidayInDateRange => getHolidays');
     // if (holidays.isEmpty) {
     isFetchingHolidays.value = true;
     isFetchingHolidaysError.value = false;

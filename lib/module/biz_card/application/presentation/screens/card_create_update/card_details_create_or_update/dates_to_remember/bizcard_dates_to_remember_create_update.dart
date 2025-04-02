@@ -26,6 +26,8 @@ class BizcardDatesToRememberCreateUpdateScreen extends StatefulWidget {
 
 class _BizcardDatesToRememberCreateUpdateScreenState
     extends State<BizcardDatesToRememberCreateUpdateScreen> {
+  final GlobalKey<FormState> _dateToRememberKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     final personalController = Get.find<PersonalDetailsController>();
@@ -42,231 +44,241 @@ class _BizcardDatesToRememberCreateUpdateScreenState
           child: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  kHeight10,
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          GoRouter.of(context).pop();
+              child: Form(
+                key: _dateToRememberKey,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    kHeight10,
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            GoRouter.of(context).pop();
+                          },
+                          child: CircleAvatar(
+                            backgroundColor:
+                                Theme.of(context).colorScheme.onPrimary,
+                            child: Icon(
+                              Icons.arrow_back_ios_new,
+                              size: 15.sp,
+                              color: Theme.of(context).scaffoldBackgroundColor,
+                            ),
+                          ),
+                        ),
+                        kWidth10,
+                        Text('Date to remember',
+                            style: Theme.of(context).textTheme.displayMedium)
+                      ],
+                    ),
+                    kHeight20,
+                    Text('Select Date',
+                        style: Theme.of(context).textTheme.displayMedium),
+                    kHeight10,
+                    InkWell(
+                      onTap: () => showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        builder: (BuildContext context) {
+                          return DatePickingBottomSheet(
+                            year: 500,
+                            last: 500,
+                            onPressed: (date) {
+                              setState(() {
+                                personalController
+                                    .personalDatesToReminderDate.text = date;
+                              });
+                              personalController.isDateToRememberIsEmpty.value =
+                                  false;
+                              // Navigator.pop(context);
+                            },
+                            initialDate: DateTime.tryParse(personalController
+                                .personalDatesToReminderDate.text),
+                            datePicker:
+                                personalController.personalDatesToReminderDate,
+                          );
                         },
-                        child: CircleAvatar(
-                          backgroundColor:
-                              Theme.of(context).colorScheme.onPrimary,
-                          child: Icon(
-                            Icons.arrow_back_ios_new,
-                            size: 15.sp,
-                            color: Theme.of(context).scaffoldBackgroundColor,
+                      ),
+                      child: Obx(
+                        () => Container(
+                          padding: const EdgeInsets.only(left: 10, right: 12),
+                          height: 60,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                                color: (personalController
+                                            .isDateToRememberIsEmpty.value &&
+                                        personalController
+                                            .personalDatesToReminderDate
+                                            .text
+                                            .isEmpty)
+                                    ? kred
+                                    : Theme.of(context).colorScheme.secondary),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  personalController.personalDatesToReminderDate
+                                          .text.isEmpty
+                                      ? 'Choose Date'
+                                      : personalController
+                                          .personalDatesToReminderDate.text,
+                                  style:
+                                      Theme.of(context).textTheme.displaySmall,
+                                ),
+                              ),
+                              Icon(Icons.calendar_month,
+                                  color: Theme.of(context).colorScheme.primary),
+                            ],
                           ),
                         ),
                       ),
-                      kWidth10,
-                      Text('Date to remember',
-                          style: Theme.of(context).textTheme.displayMedium)
-                    ],
-                  ),
-                  kHeight20,
-                  Text('Select Date',
-                      style: Theme.of(context).textTheme.displayMedium),
-                  kHeight10,
-                  InkWell(
-                    onTap: () => showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      builder: (BuildContext context) {
-                        return DatePickingBottomSheet(
-                          year: 500,
-                          last: 500,
-                          onPressed: (date) {
-                            setState(() {
-                              personalController
-                                  .personalDatesToReminderDate.text = date;
-                            });
-                            // Navigator.pop(context);
-                          },
-                          datePicker:
-                              personalController.personalDatesToReminderDate,
-                        );
-                      },
                     ),
-                    child: Container(
-                      padding: const EdgeInsets.only(left: 10, right: 12),
-                      height: 60,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                            color: Theme.of(context).colorScheme.secondary),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              personalController
-                                      .personalDatesToReminderDate.text.isEmpty
-                                  ? 'Choose Date'
-                                  : personalController
-                                      .personalDatesToReminderDate.text,
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                          ),
-                          Icon(Icons.calendar_month,
-                              color: Theme.of(context).colorScheme.surface),
-                        ],
+                    kHeight20,
+                    Text('Message  *',
+                        style: Theme.of(context).textTheme.displayMedium),
+                    kHeight10,
+                    CustomTextFormField(
+                      textCapitalization: TextCapitalization.sentences,
+                      validate: Validate.notNull,
+                      maxlegth: 250,
+                      maxLines: 6,
+                      labelText: 'Enter Message',
+                      hintText: '(Max: 500 characters)',
+                      controller:
+                          personalController.personalDatesToReminderMessage,
+                    ),
+                    kHeight40,
+                    Center(
+                      child: Obx(
+                        () {
+                          if (personalController.isLoading.value) {
+                            return const LoadingAnimation();
+                          }
+                          return EventButton(
+                            showGradiant: false,
+                            text: 'Add',
+                            onTap: () {
+                              FocusScope.of(context).unfocus();
+                              personalController.personalDatesToRemiderAdding(
+                                  context: context,
+                                  formKey: _dateToRememberKey);
+                            },
+                          );
+                        },
                       ),
                     ),
-                  ),
-                  kHeight20,
-                  Text('Message  *',
-                      style: Theme.of(context).textTheme.displayMedium),
-                  kHeight10,
-                  CustomTextFormField(
-                    textCapitalization: TextCapitalization.sentences,
-                    maxlegth: 250,
-                    maxLines: 6,
-                    labelText: 'Enter Message',
-                    hintText: '(Max: 500 characters)',
-                    controller:
-                        personalController.personalDatesToReminderMessage,
-                  ),
-                  kHeight40,
-                  Center(
-                    child: Obx(
-                      () {
-                        if (personalController.isLoading.value) {
-                          return const LoadingAnimation();
-                        }
-                        return EventButton(
-                          text: 'Add',
-                          onTap: () {
-                            FocusScope.of(context).unfocus();
-                            if (personalController
-                                    .personalDatesToReminderDate.text.isEmpty ||
-                                personalController
-                                    .personalDatesToReminderMessage
-                                    .text
-                                    .isEmpty) {
-                              showSnackbar(context,
-                                  message: personalController
-                                          .personalDatesToReminderDate
-                                          .text
-                                          .isEmpty
-                                      ? 'Choose Date For Reminder'
-                                      : 'Enter Message',
-                                  backgroundColor: kred);
-                              return;
-                            }
-                            personalController.personalDatesToRemiderAdding(
-                                context: context);
-                          },
-                        );
-                      },
-                    ),
-                  ),
-                  kHeight40,
-                  Obx(
-                    () => personalController.deleteLoading.value
-                        ? const Center(child: CircularProgressIndicator())
-                        : Wrap(
-                            children: List.generate(
-                              (cardController
-                                      .bizcardDetail
-                                      .value
-                                      .personalDetails
-                                      ?.datesToRemember
-                                      ?.length ??
-                                  0),
-                              (index) {
-                                return Stack(
-                                  children: [
-                                    Container(
-                                      width: double.infinity,
-                                      margin: const EdgeInsets.all(8),
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 15, vertical: 8),
-                                      decoration: BoxDecoration(
-                                          border: Border.all(color: neonShade),
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(10))),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                              cardController
-                                                      .bizcardDetail
-                                                      .value
-                                                      .personalDetails
-                                                      ?.datesToRemember?[index]
-                                                      .description ??
-                                                  '',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall),
-                                          kHeight5,
-                                          Text(
-                                              DateTimeFormater
-                                                  .getDateByDayMonthYear(
-                                                      cardController
-                                                              .bizcardDetail
-                                                              .value
-                                                              .personalDetails
-                                                              ?.datesToRemember?[
-                                                                  index]
-                                                              .date ??
-                                                          ''),
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall
-                                                  ?.copyWith(fontSize: 12.sp)),
-                                        ],
+                    kHeight40,
+                    Obx(
+                      () => personalController.deleteLoading.value
+                          ? const Center(child: CircularProgressIndicator())
+                          : Wrap(
+                              children: List.generate(
+                                (cardController
+                                        .bizcardDetail
+                                        .value
+                                        .personalDetails
+                                        ?.datesToRemember
+                                        ?.length ??
+                                    0),
+                                (index) {
+                                  return Stack(
+                                    children: [
+                                      Container(
+                                        width: double.infinity,
+                                        margin: const EdgeInsets.all(8),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15, vertical: 8),
+                                        decoration: BoxDecoration(
+                                            border:
+                                                Border.all(color: neonShade),
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(10))),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                                DateTimeFormater
+                                                    .getDateByDayMonthYear(
+                                                        cardController
+                                                                .bizcardDetail
+                                                                .value
+                                                                .personalDetails
+                                                                ?.datesToRemember?[
+                                                                    index]
+                                                                .date ??
+                                                            ''),
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall
+                                                    ?.copyWith(
+                                                        fontSize: 12.sp)),
+                                            kHeight5,
+                                            Text(
+                                                cardController
+                                                        .bizcardDetail
+                                                        .value
+                                                        .personalDetails
+                                                        ?.datesToRemember?[
+                                                            index]
+                                                        .description ??
+                                                    '',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    Positioned(
-                                      right: 0,
-                                      top: 0,
-                                      child: InkWell(
-                                        onTap: () {
-                                          showCustomConfirmationDialogue(
-                                              context: context,
-                                              description:
-                                                  'Are you sure you want to delete this Date to Reminder?',
-                                              title: 'Delete Confirmation',
-                                              buttonText: 'Delete',
-                                              onTap: () {
-                                                personalController
-                                                    .personalDatesToReminderDelete(
-                                                        context: context,
-                                                        index);
-                                              });
-                                        },
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                          child: ColoredBox(
-                                            color: kblack,
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(5),
-                                              child: Icon(
-                                                Icons.close,
-                                                size: 12.w,
-                                                color: kwhite,
+                                      Positioned(
+                                        right: 0,
+                                        top: 0,
+                                        child: InkWell(
+                                          onTap: () {
+                                            showCustomConfirmationDialogue(
+                                                context: context,
+                                                description:
+                                                    'Are you sure you want to delete this Date to Reminder?',
+                                                title: 'Delete Confirmation',
+                                                buttonText: 'Delete',
+                                                onTap: () {
+                                                  personalController
+                                                      .personalDatesToReminderDelete(
+                                                          context: context,
+                                                          index);
+                                                });
+                                          },
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(20),
+                                            child: ColoredBox(
+                                              color: kblack,
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.all(5),
+                                                child: Icon(
+                                                  Icons.close,
+                                                  size: 12.w,
+                                                  color: kwhite,
+                                                ),
                                               ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    )
-                                  ],
-                                );
-                              },
+                                      )
+                                    ],
+                                  );
+                                },
+                              ),
                             ),
-                          ),
-                  ),
-                  kHeight20
-                ],
+                    ),
+                    kHeight20
+                  ],
+                ),
               ),
             ),
           ),

@@ -6,6 +6,7 @@ import 'package:bizkit/module/biz_card/domain/model/connections/unfollow_connect
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
@@ -143,22 +144,42 @@ class ConnectionsTab extends StatelessWidget {
                                                     .imageUrl ??
                                                 '',
                                             radius: 50,
-                                            errorWidget: Image.asset(
-                                              userProfileDummy,
-                                              height: 50,
-                                              fit: BoxFit.cover,
+                                            errorWidget: CircleAvatar(
+                                              backgroundColor: kblack,
+                                              child: Text(
+                                                (connectionsController
+                                                            .connectionsSearchList[
+                                                                index]
+                                                            .username ??
+                                                        'N/A')
+                                                    .getFirstTwoCharInUpperCase(),
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .bodyLarge
+                                                    ?.copyWith(color: kwhite),
+                                              ),
                                             ),
                                           ),
                                         )),
                                   )
-                                : const CircleAvatar(
-                                    backgroundColor: kGreyDark,
-                                    child: Icon(Icons.person),
+                                : CircleAvatar(
+                                    backgroundColor: kblack,
+                                    child: Text(
+                                      (connectionsController
+                                                  .connectionsSearchList[index]
+                                                  .username ??
+                                              '')
+                                          .getFirstTwoCharInUpperCase(),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge
+                                          ?.copyWith(color: kwhite),
+                                    ),
                                   ),
                             title: Text(
                               connectionsController
                                       .connectionsSearchList[index].username ??
-                                  'Name',
+                                  'N/A',
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context)
                                   .textTheme

@@ -31,7 +31,7 @@ class _OverflowMarqueeTextState extends State<OverflowMarqueeText>
     _scrollController = ScrollController();
     _animationController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 20), // Slower scrolling
+      duration: const Duration(seconds: 10), // Slower scrolling
     );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -73,7 +73,7 @@ class _OverflowMarqueeTextState extends State<OverflowMarqueeText>
 
         _scrollController.animateTo(
           currentScroll,
-          duration: const Duration(milliseconds: 500), // Smooth scrolling
+          duration: Duration(milliseconds: widget.milliseconds), // Smooth scrolling
           curve: Curves.linear,
         );
       }

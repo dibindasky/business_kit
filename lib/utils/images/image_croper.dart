@@ -114,6 +114,7 @@ class _CroperState extends State<Croper> {
                     ? const Center(
                         child: SizedBox(width: 60, child: LoadingAnimation()))
                     : EventButton(
+                        showGradiant: false,
                         text: 'Add',
                         onTap: () {
                           setState(() {
