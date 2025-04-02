@@ -60,6 +60,9 @@ class PersonalDetailsController extends GetxController {
       mat.TextEditingController();
   RxBool showStoryToConnections = true.obs;
 
+  /// personal details field scroll controllers
+  final ScrollController personalDetailsScrollController = ScrollController();
+
   /// personal phone numberes
   RxList<String> personalPhoneNumbers = <String>[].obs;
 
@@ -81,6 +84,9 @@ class PersonalDetailsController extends GetxController {
   TextEditingController personalDatesToReminderDate = TextEditingController();
   TextEditingController personalDatesToReminderMessage =
       TextEditingController();
+
+  /// show date to remember error
+  RxBool isDateToRememberIsEmpty = false.obs;
 
   addDate({required String date}) {
     achievementDateChange.value = date;
@@ -156,6 +162,8 @@ class PersonalDetailsController extends GetxController {
       required BuildContext context}) async {
     if (personalNameController.text.isEmpty) {
       showCustomToast(message: 'Please Add Name', backgroundColor: kred);
+      personalDetailsScrollController.animateTo(0,
+          duration: const Duration(milliseconds: 200), curve: Curves.easeIn);
       return;
     }
     isLoading.value = true;
@@ -206,6 +214,8 @@ class PersonalDetailsController extends GetxController {
         update();
         showCustomToast(message: 'Successfully added personal details');
         GoRouter.of(context).pop();
+        cardController.cardDetail(
+            cardId: cardController.bizcardDetail.value.bizcardId ?? '');
       },
     );
     isLoading.value = false;
@@ -421,7 +431,14 @@ class PersonalDetailsController extends GetxController {
   }
 
   void personalDatesToRemiderAdding(
-      {required BuildContext context, bool fromIner = true}) async {
+      {required BuildContext context, bool fromIner = true,required GlobalKey<FormState> formKey}) async {
+        formKey.currentState?.validate();
+    if (personalDatesToReminderDate.text.isEmpty ||
+        personalDatesToReminderMessage.text.isEmpty) {
+      isDateToRememberIsEmpty.value = true;
+      return;
+    }
+    isDateToRememberIsEmpty.value = false;
     isLoading.value = true;
     final cardController = Get.find<CardController>();
     PersonalDayesToReminderModel personalDatesToReminderModel =

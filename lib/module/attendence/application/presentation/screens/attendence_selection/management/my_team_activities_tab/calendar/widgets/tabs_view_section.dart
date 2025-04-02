@@ -24,7 +24,6 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final holidayController = Get.find<HolidayController>();
-    final teamController = Get.find<TeamController>();
     return Expanded(
       child: TabBarView(
         controller: tabController,

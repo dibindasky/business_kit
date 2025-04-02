@@ -5,7 +5,9 @@ import 'package:bizkit/module/biz_card/application/presentation/screens/card_and
 import 'package:bizkit/module/biz_card/domain/model/connections/my_connections_responce/connection.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
+import 'package:bizkit/utils/marquee/overflow_marquee_text.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -242,33 +244,42 @@ class MyConnectionSection extends StatelessWidget {
                                         child: NetworkImageWithLoader(
                                           card?.imageUrl ?? '',
                                           radius: 50,
-                                          errorWidget: Image.asset(
-                                            userProfileDummy,
-                                            height: 50,
-                                            fit: BoxFit.cover,
+                                          errorWidget: CircleAvatar(
+                                            radius: 33,
+                                            backgroundColor: kblack,
+                                            child: Text(
+                                              (connection.username ?? '')
+                                                  .getFirstTwoCharInUpperCase(),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodyLarge
+                                                  ?.copyWith(color: kwhite),
+                                            ),
                                           ),
                                         ),
                                       )
-                                    : const CircleAvatar(
+                                    : CircleAvatar(
                                         radius: 33,
                                         backgroundColor: kblack,
-                                        child: Image(
-                                          image: AssetImage(
-                                            userProfileDummy,
-                                          ),
-                                          height: 50,
-                                          fit: BoxFit.cover,
+                                        child: Text(
+                                          (connection.username ?? '')
+                                              .getFirstTwoCharInUpperCase(),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyLarge
+                                              ?.copyWith(color: kwhite),
                                         ),
                                       )),
                             adjustHieght(5.h),
                             SizedBox(
                               width: 75,
                               child: Center(
-                                child: Text(
-                                  connection.username ?? '',
+                                child: OverflowMarqueeText(
+                                  milliseconds: 100,
+                                text:  connection.username ?? '',
                                   style:
                                       Theme.of(context).textTheme.displaySmall,
-                                  overflow: TextOverflow.ellipsis,
+                                  // overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ),

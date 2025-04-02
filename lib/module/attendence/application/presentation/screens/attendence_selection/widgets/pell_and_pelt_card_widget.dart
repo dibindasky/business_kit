@@ -23,6 +23,7 @@ class PellAndPeltCard extends StatelessWidget {
     this.isDefault = false,
     this.workMode,
   });
+
   final String? loginTime;
   final String? logoutTime;
   final String? fromDate;
@@ -40,33 +41,75 @@ class PellAndPeltCard extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Accept Pell and Pelt',
-              style: Theme.of(context).textTheme.displayMedium),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+          title: Text(
+            'Accept Pell and Pelt',
+            style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Please select buffer time (in minutes):',
-                  style: Theme.of(context).textTheme.displaySmall),
+              Text(
+                'Please select buffer time (in minutes):',
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
               kHeight15,
               StatefulBuilder(
                 builder: (context, setState) {
                   return Column(
                     children: [
-                      Text('$bufferTime minutes',
-                          style: Theme.of(context).textTheme.displaySmall),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: kneon.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              '$bufferTime minutes',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(
+                                    color: kneon,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
                       kHeight15,
-                      Slider(
-                        value: bufferTime.toDouble(),
-                        min: 0,
-                        max: 60,
-                        divisions: 12,
-                        activeColor: kneon,
-                        label: bufferTime.toString(),
-                        onChanged: (double value) {
-                          setState(() {
-                            bufferTime = value.round();
-                          });
-                        },
+                      SliderTheme(
+                        data: SliderThemeData(
+                          trackHeight: 4,
+                          thumbShape: const RoundSliderThumbShape(
+                              enabledThumbRadius: 10),
+                          overlayShape:
+                              const RoundSliderOverlayShape(overlayRadius: 20),
+                          valueIndicatorShape:
+                              const PaddleSliderValueIndicatorShape(),
+                        ),
+                        child: Slider(
+                          value: bufferTime.toDouble(),
+                          min: 0,
+                          max: 60,
+                          divisions: 12,
+                          activeColor: kneon,
+                          inactiveColor: kGrayLight,
+                          label: bufferTime.toString(),
+                          onChanged: (double value) {
+                            setState(() {
+                              bufferTime = value.round();
+                            });
+                          },
+                        ),
                       ),
                     ],
                   );
@@ -75,45 +118,44 @@ class PellAndPeltCard extends StatelessWidget {
             ],
           ),
           actions: [
-            OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: kneon),
-                  backgroundColor: knill,
-                  overlayColor: knill
-
-                  // padding: const EdgeInsets.symmetric(horizontal: 40),
-                  ),
+            TextButton(
               onPressed: () {
                 GoRouter.of(context).pop();
               },
               child: Text(
                 'Cancel',
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall
-                    ?.copyWith(color: kneon),
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      color: Colors.grey[700],
+                    ),
               ),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  overlayColor: knill
-                  // padding: const EdgeInsets.symmetric(horizontal: 40),
-                  ),
+                backgroundColor: kneon,
+                foregroundColor: kwhite,
+                elevation: 0,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
               onPressed: () {
                 GoRouter.of(context).pop(false);
                 pellAndPeltController?.pendingReqAcceptOrReject(
-                    pellAndPeltAcceptOrReject: PellAndPeltAcceptOrReject(
-                        bufferTime: bufferTime.toString(),
-                        status: 'accepted',
-                        requestId: pellAndPeltId));
+                  pellAndPeltAcceptOrReject: PellAndPeltAcceptOrReject(
+                    bufferTime: bufferTime.toString(),
+                    status: 'accepted',
+                    requestId: pellAndPeltId,
+                  ),
+                );
               },
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  'Accept',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+              child: Text(
+                'Accept',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: kwhite,
+                      fontWeight: FontWeight.w600,
+                    ),
               ),
             ),
           ],
@@ -125,187 +167,249 @@ class PellAndPeltCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AccessController accessController = Get.find<AccessController>();
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 5),
-      width: 260.h,
-      child: Card(
-        elevation: 1,
-        child: Padding(
-          padding: const EdgeInsets.only(left: 20, right: 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (workMode != null)
-                pellAndPeltCardDetails(context,
-                    icon: Icons.login_outlined,
-                    title: 'Work Mode',
-                    time: workMode ?? ''),
-              if (workMode != null) kHeight15,
-              pellAndPeltCardDetails(context,
-                  icon: Icons.login_outlined,
-                  title: 'Login',
-                  time: loginTime ?? ''),
-              kHeight15,
-              pellAndPeltCardDetails(context,
-                  icon: Icons.logout_outlined,
-                  title: 'Logout',
-                  time: logoutTime ?? ''),
-              kHeight15,
-              pellAndPeltCardDetails(context,
-                  icon: Icons.date_range,
-                  title: 'From Date',
-                  time: fromDate ?? 'Default'),
-              kHeight15,
-              pellAndPeltCardDetails(context,
-                  icon: Icons.date_range_outlined,
-                  title: 'To Date',
-                  time: toDate ?? 'Default'),
-              if (accessController
-                  .accessToPellAndPeltManagementApprovalOrRejection.isTrue)
-                isPending == true
-                    ? Obx(() => pellAndPeltController!.acceptOrRejectListLoading
-                            .contains(pellAndPeltId)
-                        ? const Padding(
-                            padding: EdgeInsets.all(10),
-                            child: SizedBox(
-                                height: 50,
-                                width: 50,
-                                child: LoadingAnimation()),
-                          )
-                        : Column(
-                            children: [
-                              kHeight5,
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        showConfirmationDialog(
-                                          title: 'Reject Pell And Pelt',
-                                          actionButton: 'Reject',
-                                          heading:
-                                              'Are you sure you want to Reject this Pell and Pelt',
-                                          context,
-                                          onPressed: () {
-                                            pellAndPeltController
-                                                ?.pendingReqAcceptOrReject(
-                                                    pellAndPeltAcceptOrReject:
-                                                        PellAndPeltAcceptOrReject(
-                                                            status: 'rejected',
-                                                            bufferTime: '10',
-                                                            requestId:
-                                                                pellAndPeltId));
-                                          },
-                                        );
-                                      },
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            border: Border.all(color: kneon)),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 10,
-                                              right: 10,
-                                              top: 5,
-                                              bottom: 5),
-                                          child: Center(
-                                            child: Text(
-                                              "Reject",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall
-                                                  ?.copyWith(color: kblack),
-                                            ),
-                                          ),
+    return Obx(() {
+      return Container(
+        width: 260.h,
+        child: Card(
+          elevation: 2,
+          shadowColor: Colors.black12,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(
+              color: isPending == true
+                  ? kneon.withOpacity(0.3)
+                  : Colors.transparent,
+              width: 1,
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Header section with work mode if available
+                if (workMode != null) ...[
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: kneon.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.badge_outlined,
+                          size: 16,
+                          color: kneon,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          workMode!,
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(
+                                color: kneon,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+
+                // Time details section
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.grey[50],
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _buildDetailRow(
+                        context,
+                        icon: Icons.login_outlined,
+                        title: 'Login',
+                        value: loginTime ?? '-',
+                        showDivider: true,
+                      ),
+                      _buildDetailRow(
+                        context,
+                        icon: Icons.logout_outlined,
+                        title: 'Logout',
+                        value: logoutTime ?? '-',
+                        showDivider: true,
+                      ),
+                      _buildDetailRow(
+                        context,
+                        icon: Icons.date_range,
+                        title: 'From',
+                        value: fromDate ?? 'Default',
+                        showDivider: true,
+                      ),
+                      _buildDetailRow(
+                        context,
+                        icon: Icons.date_range_outlined,
+                        title: 'To',
+                        value: toDate ?? 'Default',
+                        showDivider: false,
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Action buttons for pending requests
+                if (accessController
+                        .accessToPellAndPeltManagementApprovalOrRejection
+                        .isTrue &&
+                    isPending == true) ...[
+                  adjustHieght(20),
+                  pellAndPeltController!.acceptOrRejectListLoading
+                          .contains(pellAndPeltId)
+                      ? const SizedBox(
+                          height: 40,
+                          width: 40,
+                          child: LoadingAnimation(),
+                        )
+                      : Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: () {
+                                  showConfirmationDialog(
+                                    title: 'Reject Pell And Pelt',
+                                    actionButton: 'Reject',
+                                    heading:
+                                        'Are you sure you want to Reject this Pell and Pelt',
+                                    context,
+                                    onPressed: () {
+                                      pellAndPeltController
+                                          ?.pendingReqAcceptOrReject(
+                                        pellAndPeltAcceptOrReject:
+                                            PellAndPeltAcceptOrReject(
+                                          status: 'rejected',
+                                          bufferTime: '10',
+                                          requestId: pellAndPeltId,
                                         ),
-                                      ),
-                                    ),
+                                      );
+                                    },
+                                  );
+                                },
+                                style: OutlinedButton.styleFrom(
+                                  side: BorderSide(color: Colors.red[400]!),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
                                   ),
-                                  kWidth20,
-                                  Expanded(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        _showBufferTimeDialog(context);
-                                      },
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            border:
-                                                Border.all(color: kGreyNormal),
-                                            color: kneon),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 10,
-                                              right: 10,
-                                              top: 5,
-                                              bottom: 5),
-                                          child: Center(
-                                            child: Text(
-                                              "Accept",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall
-                                                  ?.copyWith(color: kwhite),
-                                            ),
-                                          ),
-                                        ),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 12),
+                                ),
+                                child: Text(
+                                  "Reject",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                        color: Colors.red[400],
+                                        fontWeight: FontWeight.w500,
                                       ),
-                                    ),
-                                  )
-                                ],
-                              )
-                            ],
-                          ))
-                    : const SizedBox(),
+                                ),
+                              ),
+                            ),
+                            kWidth20,
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  _showBufferTimeDialog(context);
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: kneon,
+                                  foregroundColor: kwhite,
+                                  elevation: 0,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 12),
+                                ),
+                                child: Text(
+                                  "Accept",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                        color: kwhite,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
+  Widget _buildDetailRow(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String value,
+    required bool showDivider,
+  }) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+          child: Row(
+            children: [
+              Icon(
+                icon,
+                color: kneon,
+                size: 18,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 2,
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        color: Colors.grey[700],
+                      ),
+                ),
+              ),
+              Expanded(
+                flex: 3,
+                child: Text(
+                  value,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                  textAlign: TextAlign.end,
+                ),
+              ),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Container pellAndPeltCardDetails(BuildContext context,
-      {required IconData icon, required String title, required String time}) {
-    return Container(
-      width: 300,
-      decoration: BoxDecoration(
-          border: Border.all(color: kGrayLight),
-          borderRadius: BorderRadius.circular(5)),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Row(
-          children: [
-            Expanded(
-              child: SizedBox(
-                child: Row(
-                  children: [
-                    kWidth10,
-                    Icon(
-                      icon,
-                      color: kneon,
-                      size: 17,
-                    ),
-                    kWidth10,
-                    Text(title, style: Theme.of(context).textTheme.displaySmall)
-                  ],
-                ),
-              ),
-            ),
-            Container(
-              height: 15,
-              width: 1.5,
-              color: kneonShade,
-            ),
-            Expanded(
-                child: Center(
-                    child: Text(time,
-                        style: Theme.of(context).textTheme.displaySmall)))
-          ],
-        ),
-      ),
+        if (showDivider)
+          Divider(
+            height: 1,
+            thickness: 1,
+            color: Colors.grey[200],
+            indent: 12,
+            endIndent: 12,
+          ),
+      ],
     );
   }
 }

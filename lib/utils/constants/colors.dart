@@ -4,21 +4,23 @@ import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+const Color kwhite = Colors.white;
 const Color koffWhite = Color.fromARGB(255, 245, 247, 250);
-const Color kblack = Colors.black;
+const Color kdarkOffWhite = Color.fromARGB(255, 240, 241, 242);
+const Color kGrayLight = Color.fromARGB(255, 216, 216, 214);
+const Color klightgrey = Color.fromARGB(223, 231, 231, 233);
+const Color smallBigGrey = Color.fromRGBO(255, 255, 255, 0.162);
+const Color kGreyNormal = Colors.grey;
+const Color kgrey = Color.fromARGB(255, 117, 115, 115);
 const Color kGreyDark = Color.fromARGB(255, 56, 56, 57);
+const Color kblack = Colors.black;
 const Color kneon = Color.fromARGB(255, 60, 189, 189);
 const Color kneonDark = Color.fromARGB(255, 44, 143, 138);
 const Color kblue = Colors.blue;
-const Color kgrey = Color.fromARGB(255, 117, 115, 115);
+const Color kOrange = Color.fromARGB(255, 201, 121, 2);
 const Color kred = Color.fromARGB(255, 255, 0, 0);
 const Color kDarkRed = Color.fromARGB(255, 207, 1, 1);
-const Color kGrayLight = Color.fromARGB(255, 216, 216, 214);
-const Color kGreyNormal = Colors.grey;
-const Color klightgrey = Color.fromARGB(223, 231, 231, 233);
-const Color smallBigGrey = Color.fromRGBO(255, 255, 255, 0.162);
-const Color kdarkOffWhite = Color.fromARGB(255, 240, 241, 242);
-const Color kOrange = Color.fromARGB(255, 201, 121, 2);
+
 // ---------------------------------------------------------
 
 const Color textFieldFillColr = Colors.white;
@@ -26,7 +28,6 @@ const Color textFieldFillColr = Colors.white;
 const Color bottomsheetContainerclr = Color.fromRGBO(49, 49, 49, 1);
 
 const Color kNotificationColor = Color(0xFF333333);
-const Color kwhite = Colors.white;
 const Color kgreen = Colors.green;
 const Color kyellow = Color(0xFFFFCE30);
 const Color klightGrey = Color(0xFFF5F5F5);

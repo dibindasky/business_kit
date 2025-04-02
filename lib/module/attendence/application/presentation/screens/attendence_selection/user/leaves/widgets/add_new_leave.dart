@@ -504,7 +504,9 @@ class _AttendenceAddNewLeaveScreenState
                               .isFetchingHolidaysError.value) {
                             holidaysController.getHolidays();
                           }
-
+                          leaveController.selectedDatesCalendar.clear();
+                          leaveController.fromDateCalendar.value = '';
+                          leaveController.toDateCalendar.value = '';
                           showModalBottomSheet(
                             context: context,
                             enableDrag: true,
@@ -518,7 +520,7 @@ class _AttendenceAddNewLeaveScreenState
                             builder: (BuildContext context) {
                               return CalendarBottomSheet(
                                 datePicker: selectDateTextEditingController,
-                                onPressed: (p0) {},
+                                onPressed: (_) {},
                               );
                             },
                           );

@@ -81,6 +81,8 @@ class LeaveController extends GetxController {
   /// From and To dates for leave requests
   RxString fromDate = "".obs;
   RxString toDate = "".obs;
+  RxString fromDateCalendar = "".obs;
+  RxString toDateCalendar = "".obs;
 
   /// From and To dates for leave requests
   RxString filterFromDate = "".obs;
@@ -112,11 +114,16 @@ class LeaveController extends GetxController {
   RxList<Request> upcomingLeveRequests = <Request>[].obs;
   RxList<Request> pastLeaveRequests = <Request>[].obs;
 
+  /// selected leave request for leave detail view and spot udation of leave
+  /// accouring to the cancel and acception and rejection
+  Rx<Request> selectedLeaveRequest = Request().obs;
+
   var leaveStatus = <String, LeaveBalanceModel>{}.obs;
 
   RxList leaveTypes = [].obs;
 
   RxList<DateTime> selectedDates = <DateTime>[].obs; // Store multiple dates
+  RxList<DateTime> selectedDatesCalendar = <DateTime>[].obs; // Store multiple dates
 
   final mat.TextEditingController leaveReasonController =
       mat.TextEditingController();
@@ -235,12 +242,12 @@ class LeaveController extends GetxController {
 
   /// Updates the 'From Date' value for leave requests
   void changeFromDate(String date) {
-    fromDate.value = date;
+    fromDateCalendar.value = date;
   }
 
   /// Updates the 'To Date' value for leave requests
   void changeToDate(String date) {
-    toDate.value = date;
+    toDateCalendar.value = date;
   }
 
   final reportDocuments = <Document>[].obs;
@@ -316,6 +323,22 @@ class LeaveController extends GetxController {
       (success) {
         isCancellingLeave.value = false;
         showCustomToast(message: success.message ?? '');
+
+        /// for canceling custom dates add if condition and
+        /// add proper logic in the else conditon to cancel rebuild detail poup
+        // if (leaveCancelModel.cancelledDates?.isEmpty ?? false) {
+        selectedLeaveRequest.value =
+            selectedLeaveRequest.value.copyWith(status: 'cancelled');
+        // } else {
+        //   selectedLeaveRequest.value = selectedLeaveRequest.value.copyWith(
+        //       status: selectedLeaveRequest.value.customDates?.length == 1
+        //           ? 'cancelled'
+        //           : selectedLeaveRequest.value.status,
+        //       customDates: selectedLeaveRequest.value.customDates
+        //           ?.where((element) =>
+        //               !leaveCancelModel.cancelledDates!.contains(element))
+        //           .toList());
+        // }
         if (upcomingOrPast.value) {
           getUpcomingLeaveRequests();
         } else {

@@ -18,42 +18,6 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
   const AttedenceMsLeavesAndRequestsTabsViewsSection(
       {super.key, required this.tabController});
 
-  /// Calculates applied days
-  int _calculateAppliedDays(Request leave) {
-    if (leave.fromDate != null && leave.toDate != null) {
-      return DateTime.parse(leave.toDate ?? "")
-              .difference(DateTime.parse(leave.fromDate ?? ""))
-              .inDays +
-          1;
-    } else if (leave.customDates != null) {
-      return leave.customDates?.length ?? 0;
-    }
-    return 1;
-  }
-
-  /// Formats leave date string
-  String _formatLeaveDates(Request leave) {
-    String fromDateStr = leave.fromDate ?? '';
-    String toDateStr = leave.toDate ?? '';
-    List<String> customDates = leave.customDates ?? [];
-
-    try {
-      if (fromDateStr.isNotEmpty && toDateStr.isNotEmpty) {
-        return "${DateTimeFormater.formatDateOnly(fromDateStr)} to ${DateTimeFormater.formatDateOnly(toDateStr)}";
-      } else if (customDates.isNotEmpty) {
-        return customDates
-            .map((date) => DateTimeFormater.formatDateOnly(date))
-            .join(", ");
-      } else if (fromDateStr.isNotEmpty) {
-        return DateTimeFormater.formatDateOnly(fromDateStr);
-      }
-    } catch (e) {
-      debugPrint("Error formatting leave dates: $e");
-      return "Invalid Date";
-    }
-    return "Invalid Date";
-  }
-
   @override
   Widget build(BuildContext context) {
     final LeaveController leaveController = Get.find<LeaveController>();
@@ -146,59 +110,35 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
               final leaveReq = leaveRequests[index];
               return Builder(
                 builder: (context) {
+                  onTap() {
+                    leaveController.selectedLeaveRequest.value = leaveReq;
+                    showModalBottomSheet(
+                        context: context,
+                        enableDrag: true,
+                        isDismissible: true,
+                        showDragHandle: true,
+                        isScrollControlled: true,
+                        constraints: BoxConstraints(maxHeight: khieght * 0.9),
+                        backgroundColor:
+                            Theme.of(context).scaffoldBackgroundColor,
+                        builder: (context) {
+                          return LeaveDetailsBottomSheet(
+                            fromManagement: true,
+                            leaveId: leaveReq.id ?? '',
+                          );
+                        });
+                  }
                   return isUpcoming
                       ? FadeInLeft(
                           animate: true,
                           child: UpcomingLeavesCard(
-                            onTap: () {
-                              showModalBottomSheet(
-                                  context: context,
-                                  enableDrag: true,
-                                  isDismissible: true,
-                                  showDragHandle: true,
-                                  isScrollControlled: true,
-                                  constraints:
-                                      BoxConstraints(maxHeight: khieght * 0.9),
-                                  backgroundColor:
-                                      Theme.of(context).scaffoldBackgroundColor,
-                                  builder: (context) {
-                                    return LeaveDetailsBottomSheet(
-                                      fromManagement: true,
-                                      appliedDays:
-                                          _calculateAppliedDays(leaveReq),
-                                      leave: leaveReq,
-                                      customDates: leaveReq.customDates ?? [],
-                                      fromDate: leaveReq.fromDate ?? '',
-                                      isCustomDates:
-                                          leaveReq.customDates?.isNotEmpty ??
-                                              false,
-                                      displayDate: _formatLeaveDates(leaveReq),
-                                      leaveId: leaveReq.id ?? '',
-                                      cancelledDates: leaveReq.cancelledDates,
-                                      text: leaveReq.status == 'approved'
-                                          ? 'Approved By'
-                                          : leaveReq.status == 'rejected'
-                                              ? 'Rejected By'
-                                              : '',
-                                      textClr: leaveReq.status == 'pending'
-                                          ? kyellow
-                                          : leaveReq.status == 'approved'
-                                              ? kgreen
-                                              : leaveReq.status == 'rejected' ||
-                                                      leaveReq.status ==
-                                                          'cancelled'
-                                                  ? kred
-                                                  : kblack,
-                                      toDate: leaveReq.toDate ?? '',
-                                    );
-                                  });
-                            },
+                            onTap: onTap,
                             ifPastOrUpcoming: false,
                             requestId: leaveReq.id ?? '',
                             imageUrl: leaveReq.profilePicture ?? '',
                             appliedDays:
-                                '${_calculateAppliedDays(leaveReq)} Days',
-                            date: _formatLeaveDates(leaveReq),
+                                '${leaveReq.calculateAppliedDays()} Days',
+                            date: leaveReq.formatLeaveDates(),
                             employeeName: leaveReq.name ?? '',
                             lastLeave: 'Jan 1st 2024',
                             leaveBalance: '15',
@@ -211,13 +151,14 @@ class AttedenceMsLeavesAndRequestsTabsViewsSection extends StatelessWidget {
                       : FadeInRight(
                           animate: true,
                           child: UpcomingLeavesCard(
+                            onTap: onTap,
                             leaveStatus: leaveReq.status ?? '',
                             ifPastOrUpcoming: true,
                             requestId: leaveReq.id ?? '',
                             imageUrl: leaveReq.profilePicture ?? '',
                             appliedDays:
-                                '${_calculateAppliedDays(leaveReq)} Days',
-                            date: _formatLeaveDates(leaveReq),
+                                '${leaveReq.calculateAppliedDays()} Days',
+                            date: leaveReq.formatLeaveDates(),
                             employeeName: leaveReq.name ?? '',
                             lastLeave: 'Jan 1st 2024',
                             leaveBalance: '15',

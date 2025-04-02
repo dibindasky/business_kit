@@ -176,7 +176,9 @@ class _AttendenceReportHistoryScreenState
                               final message = reportController
                                   .reportDetail.value.conversations?.reversed
                                   .toList()[index];
-                              final isUser = message?.reportedFrom != null;
+                              final isUser = reportController.fromAdmin
+                                  ? (message?.respondedFrom != null)
+                                  : (message?.reportedFrom != null);
 
                               return Align(
                                 alignment: isUser

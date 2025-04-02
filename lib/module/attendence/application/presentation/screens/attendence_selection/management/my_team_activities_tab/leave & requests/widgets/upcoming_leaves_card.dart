@@ -115,15 +115,32 @@ class UpcomingLeavesCard extends StatelessWidget {
                               ?.copyWith(fontSize: 13),
                         ),
                         SizedBox(height: 3.h),
-                        Text(
-                          date,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(fontSize: 10),
-                        ),
+                        SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: date.split('-').map((e) {
+                                return Container(
+                                  decoration: BoxDecoration(
+                                    color: kgrey.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 5, vertical: 3),
+                                  margin: const EdgeInsets.only(
+                                    right: 5,
+                                  ),
+                                  child: Text(
+                                    e,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(fontSize: 10),
+                                  ),
+                                );
+                              }).toList(),
+                            )),
                         SizedBox(height: 4.h),
                         Text(
                           reason,
@@ -267,17 +284,30 @@ class UpcomingLeavesCard extends StatelessWidget {
               ),
               SizedBox(height: 10.h),
               if (accessController
-                  .accessToLeaveManagementApprovalOrRejection.isFalse)
+                      .accessToLeaveManagementApprovalOrRejection.isFalse ||
+                  leaveStatus == 'cancelled')
                 Container(
                   height: 33.h,
                   decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor,
+                    border: Border.all(
+                      color: leaveStatus == 'cancelled' ? kred : knill,
+                    ),
+                    color: leaveStatus == 'cancelled'
+                        ? knill
+                        : Theme.of(context).primaryColor,
                     borderRadius: kBorderRadius5,
                   ),
                   child: Center(
                     child: Text(
                       leaveStatus.capitalizeFirstChar(),
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                            color: leaveStatus != 'cancelled'
+                                ? kwhite
+                                : Theme.of(context)
+                                    .colorScheme
+                                    .error
+                                    .withOpacity(0.6),
+                          ),
                     ),
                   ),
                 )

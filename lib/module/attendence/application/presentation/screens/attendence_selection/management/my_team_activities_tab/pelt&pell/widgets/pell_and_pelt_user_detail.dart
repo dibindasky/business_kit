@@ -4,6 +4,7 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
@@ -99,11 +100,12 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 3, horizontal: 7),
                                   child: Text(
-                                    pellAndPeltController
-                                            .msUserDetailfromEmployeeList
-                                            .value
-                                            .status ??
-                                        '',
+                                    (pellAndPeltController
+                                                .msUserDetailfromEmployeeList
+                                                .value
+                                                .status ??
+                                            '')
+                                        .capitalizeFirstChar(),
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall
@@ -155,7 +157,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                     kHeight10,
                     Padding(
                       padding: const EdgeInsets.only(left: 20),
-                      child: Text('Assigned Pelt and Pell',
+                      child: Text('Assigned Pell & Pelt',
                           style: Theme.of(context).textTheme.titleMedium),
                     ),
                     Obx(
@@ -223,9 +225,9 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                       )),
                                 )
                               : Padding(
-                                padding: const EdgeInsets.only(left: 10),
-                                child: SizedBox(
-                                    height: 220.h,
+                                  padding: const EdgeInsets.only(left: 10),
+                                  child: SizedBox(
+                                    height: 200.h,
                                     child: ListView.builder(
                                         scrollDirection: Axis.horizontal,
                                         itemCount: pellAndPeltController
@@ -234,24 +236,35 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                           final data = pellAndPeltController
                                               .msPellAndPeltavailbleList[index];
                                           return PellAndPeltCard(
-                                            loginTime: data
-                                                .availablePellAndPelt?.loginTime,
+                                            workMode: (data.defaultDetails ??
+                                                    false)
+                                                ? 'Default'
+                                                : ((data.temporayDetails ??
+                                                        false)
+                                                    ? 'Temporary'
+                                                    : ((data.requestedDetails ??
+                                                            false)
+                                                        ? 'Requested'
+                                                        : 'N/A')),
+                                            loginTime: data.availablePellAndPelt
+                                                ?.loginTime,
                                             logoutTime: data
-                                                .availablePellAndPelt?.logoutTime,
+                                                .availablePellAndPelt
+                                                ?.logoutTime,
                                             fromDate: data
                                                 .availablePellAndPelt?.fromDate,
-                                            toDate:
-                                                data.availablePellAndPelt?.toDate,
+                                            toDate: data
+                                                .availablePellAndPelt?.toDate,
                                           );
                                         }),
                                   ),
-                              ),
+                                ),
                     ),
                     kHeight15,
                     SizedBox(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 20),
-                        child: Text('Pending Pelt and Pell Requests',
+                        child: Text('Pending Pell & Pelt Requests',
                             style: Theme.of(context).textTheme.titleMedium),
                       ),
                     ),
@@ -317,9 +330,13 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                     )),
                               )
                             : Padding(
-                              padding: const EdgeInsets.only(left:10),
-                              child: SizedBox(
-                                  height: 285.h,
+                                padding: const EdgeInsets.only(left: 10),
+                                child: SizedBox(
+                                  height: accessController
+                                          .accessToPellAndPeltManagementApprovalOrRejection
+                                          .isTrue
+                                      ? 250.h
+                                      : 200.h,
                                   child: ListView.builder(
                                       scrollDirection: Axis.horizontal,
                                       itemCount: pellAndPeltController
@@ -336,12 +353,13 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                           pellAndPeltController:
                                               pellAndPeltController,
                                           pellAndPeltId: pellAndPeltController
-                                              .msPellAndPeltPendingList[index].id,
+                                              .msPellAndPeltPendingList[index]
+                                              .id,
                                           workMode: data.workMode,
                                         );
                                       }),
                                 ),
-                            )),
+                              )),
                   ],
                 ),
               ],

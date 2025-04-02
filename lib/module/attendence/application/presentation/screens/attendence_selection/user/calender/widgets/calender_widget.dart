@@ -21,6 +21,7 @@ class CalendarWidget extends StatefulWidget {
 
 class _CalendarWidgetState extends State<CalendarWidget> {
   final DateRangePickerController _controller = DateRangePickerController();
+  int count = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -122,8 +123,10 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 
                           return SfDateRangePicker(
                             onViewChanged: (data) {
-                              if (data.visibleDateRange.startDate?.month ==
-                                  leavesController.fromDateView.month) return;
+                              /// to avoid unnecessary call in the initial building
+                              if (count++ == 0) {
+                                return;
+                              }
                               holidayController.getHolidayInDateRange(
                                   start: data.visibleDateRange.startDate,
                                   end: data.visibleDateRange.endDate);
@@ -159,22 +162,35 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                               blackoutDates: specialDates,
                             ),
                             monthCellStyle: DateRangePickerMonthCellStyle(
+                              // todayCellDecoration: BoxDecoration(
+                              //   color: kneon,
+                              //   border: Border.all(color: kneon, width: 1),
+                              //   shape: BoxShape.circle,
+                              // ),
+                              todayTextStyle: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(
+                                      color: kneon,
+                                      fontWeight: FontWeight.w900),
                               textStyle:
                                   Theme.of(context).textTheme.displaySmall,
                               specialDatesTextStyle: Theme.of(context)
                                   .textTheme
                                   .displaySmall
-                                  ?.copyWith(color: kneon),
+                                  ?.copyWith(color: kOrange),
                               specialDatesDecoration: BoxDecoration(
+                                color: kOrange.withOpacity(0.05),
                                 border: Border.all(
-                                    color: kneon.withOpacity(0.5), width: 1),
+                                    color: kOrange.withOpacity(0.5), width: 1),
                                 shape: BoxShape.circle,
                               ),
                               blackoutDateTextStyle: Theme.of(context)
                                   .textTheme
                                   .displaySmall
                                   ?.copyWith(color: kred),
-                              blackoutDatesDecoration: BoxDecoration(
+                              blackoutDatesDecoration: BoxDecoration( 
+                                color: kred.withOpacity(0.05),
                                 border: Border.all(
                                     color: kred.withOpacity(0.5), width: 1),
                                 shape: BoxShape.circle,
@@ -196,7 +212,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                             showNavigationArrow: false,
                             enablePastDates: true,
                             allowViewNavigation: true,
-                            todayHighlightColor: widget.todayHighlightColor,
+                            todayHighlightColor: knill,
                             initialDisplayDate: DateTime.now(),
                           );
                         }),
@@ -218,7 +234,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                       SizedBox(width: 20.w),
                       if (widget.leaves)
                         Obx(() {
-                          return _buildLegendItem(context, kneon, "Leaves",
+                          return _buildLegendItem(context, kOrange, "Leaves",
                               loading: leavesController
                                   .isFetchingLeaveRequests.value);
                         }),

@@ -144,8 +144,8 @@ class _DatesToRememberScreenState extends State<DatesToRememberScreen> {
                                 backgroundColor: kred);
                             return;
                           }
-                          personalController.personalDatesToRemiderAdding(
-                              context: context);
+                          // personalController.personalDatesToRemiderAdding(
+                          //     context: context);
                         },
                       );
                     },
