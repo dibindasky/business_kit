@@ -153,9 +153,8 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                           ),
                         ),
                       ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+                    
+                    kHeight10,
                     Padding(
                       padding: const EdgeInsets.only(left: 20),
                       child: Text('Assigned Pell & Pelt',
