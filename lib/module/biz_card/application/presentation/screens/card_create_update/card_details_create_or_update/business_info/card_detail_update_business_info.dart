@@ -242,9 +242,14 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                           extra: {'fromBusiness': true});
                     },
                     child: const CardDetailEditingButtonContainer(
+                        margin: EdgeInsets.only(bottom: 10),
                         text: 'Company Social Media Handles'),
                   )),
-              kHeight10,
+              Obx(() => (cardController.bizcardDetail.value.businessDetails
+                          ?.businessSocialMedia?.isEmpty ??
+                      true)
+                  ? kHeight20
+                  : kHeight10),
               // Company branch adding section
               Obx(
                 () => ImageOrTextPreviewUnderWidget(
@@ -299,6 +304,7 @@ class CardUpdateBusinesstDetails extends StatelessWidget {
                           .toList() ??
                       [],
                   child: const CardDetailEditingButtonContainer(
+                    margin: EdgeInsets.only(bottom: 10),
                     text: 'Branch Offices',
                   ),
                 ),

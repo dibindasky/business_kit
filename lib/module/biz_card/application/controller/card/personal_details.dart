@@ -85,6 +85,9 @@ class PersonalDetailsController extends GetxController {
   TextEditingController personalDatesToReminderMessage =
       TextEditingController();
 
+  /// show date to remember error
+  RxBool isDateToRememberIsEmpty = false.obs;
+
   addDate({required String date}) {
     achievementDateChange.value = date;
     achievementDate.text = date;
@@ -428,7 +431,14 @@ class PersonalDetailsController extends GetxController {
   }
 
   void personalDatesToRemiderAdding(
-      {required BuildContext context, bool fromIner = true}) async {
+      {required BuildContext context, bool fromIner = true,required GlobalKey<FormState> formKey}) async {
+        formKey.currentState?.validate();
+    if (personalDatesToReminderDate.text.isEmpty ||
+        personalDatesToReminderMessage.text.isEmpty) {
+      isDateToRememberIsEmpty.value = true;
+      return;
+    }
+    isDateToRememberIsEmpty.value = false;
     isLoading.value = true;
     final cardController = Get.find<CardController>();
     PersonalDayesToReminderModel personalDatesToReminderModel =

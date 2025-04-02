@@ -21,6 +21,7 @@ class CalendarWidget extends StatefulWidget {
 
 class _CalendarWidgetState extends State<CalendarWidget> {
   final DateRangePickerController _controller = DateRangePickerController();
+  int count = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -122,8 +123,10 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 
                           return SfDateRangePicker(
                             onViewChanged: (data) {
-                              if (data.visibleDateRange.startDate?.month ==
-                                  leavesController.fromDateView.month) return;
+                              print('count --> $count');
+                              if (count++ == 0) {
+                                return;
+                              }
                               holidayController.getHolidayInDateRange(
                                   start: data.visibleDateRange.startDate,
                                   end: data.visibleDateRange.endDate);

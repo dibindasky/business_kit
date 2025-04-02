@@ -87,7 +87,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                   decoration: BoxDecoration(
-                    // border:Border.all(color: task.taskSpotLightColorChanger()) ,
+                      // border:Border.all(color: task.taskSpotLightColorChanger()) ,
                       boxShadow: [
                         BoxShadow(blurRadius: 5, color: kblack.withOpacity(0.5))
                       ],
@@ -98,8 +98,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                   child: Row(children: [
                     Flash(
                       child: Container(
-                        decoration: const BoxDecoration(
-                            shape: BoxShape.circle),
+                        decoration: const BoxDecoration(shape: BoxShape.circle),
                         // padding: EdgeInsets.all(0.5.w),
                         child: Icon(Icons.radio_button_checked,
                             color: task.taskSpotLightColorChanger(),
@@ -127,7 +126,8 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                     : 0),
             child: Card(
               elevation: 0,
-              child: Container(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
                 padding: EdgeInsets.all(10.w),
                 decoration: BoxDecoration(
                   borderRadius: kBorderRadius10,
@@ -930,12 +930,17 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                       ],
                     ),
                     // visitors log
-                    if (task.recentVisitLogs?.isNotEmpty ?? false)
-                      Column(
+                    // if (task.recentVisitLogs?.isNotEmpty ?? false)
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      height: (task.recentVisitLogs?.isNotEmpty ?? false)
+                          ? null
+                          : 0,
+                      child: Column(
                         children: [
                           kHeight10,
                           ...List.generate(
-                            task.recentVisitLogs?.length ?? 0,
+                            (task.recentVisitLogs?.length ?? 0),
                             (index) {
                               final visitor = task.recentVisitLogs?[index];
                               if (visitor?.userId ==
@@ -944,50 +949,55 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                                       .value) {
                                 return kempty;
                               }
-                              return Card(
-                                  child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 10.w, vertical: 5.h),
-                                child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          const AnimatedGrowShrinkContainer(
-                                            animate: true,
-                                            milliseconds: 200,
-                                            child: Icon(
-                                              Icons.radio_button_checked,
-                                              // color: Theme.of(context)
-                                              //     .colorScheme
-                                              //     .primary
-                                              color: kred,
+                              return FadeInDown(
+                                from: 20,
+                                child: Card(
+                                    child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 10.w, vertical: 5.h),
+                                  child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            const AnimatedGrowShrinkContainer(
+                                              animate: true,
+                                              milliseconds: 200,
+                                              child: Icon(
+                                                Icons.radio_button_checked,
+                                                // color: Theme.of(context)
+                                                //     .colorScheme
+                                                //     .primary
+                                                color: kred,
+                                              ),
                                             ),
-                                          ),
-                                          kWidth5,
-                                          Expanded(
-                                            child: Text(
-                                                '${visitor?.designation} has viewed',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall),
-                                          )
-                                        ],
-                                      ),
-                                      Text(
-                                          DateTimeFormater.timeAgoString(
-                                              visitor?.time ?? '',
-                                              uts: false),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(fontSize: 8.sp))
-                                    ]),
-                              ));
+                                            kWidth5,
+                                            Expanded(
+                                              child: Text(
+                                                  '${visitor?.designation} has viewed',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall),
+                                            )
+                                          ],
+                                        ),
+                                        Text(
+                                            DateTimeFormater.timeAgoString(
+                                                visitor?.time ?? '',
+                                                uts: false),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(fontSize: 8.sp))
+                                      ]),
+                                )),
+                              );
                             },
                           )
                         ],
                       ),
+                    ),
                   ],
                 ),
               ),
