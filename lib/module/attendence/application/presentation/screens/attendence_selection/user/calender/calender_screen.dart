@@ -18,7 +18,8 @@ class AttendenceCalenderScreen extends StatefulWidget {
   const AttendenceCalenderScreen({Key? key}) : super(key: key);
 
   @override
-  State<AttendenceCalenderScreen> createState() => _AttendenceCalenderScreenState();
+  State<AttendenceCalenderScreen> createState() =>
+      _AttendenceCalenderScreenState();
 }
 
 class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
@@ -60,7 +61,8 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                         GestureDetector(
                           onTap: () => context.pop(),
                           child: CircleAvatar(
-                            backgroundColor: Theme.of(context).colorScheme.onPrimary,
+                            backgroundColor:
+                                Theme.of(context).colorScheme.onPrimary,
                             child: Icon(
                               Icons.arrow_back_ios_new,
                               size: 18.sp,
@@ -78,7 +80,8 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                     SizedBox(height: 20.h),
                     Container(
                       decoration: BoxDecoration(
-                        border: Border.all(color: kgrey.withOpacity(0.2), width: 1),
+                        border:
+                            Border.all(color: kgrey.withOpacity(0.2), width: 1),
                         borderRadius: kBorderRadius15,
                       ),
                       child: const Padding(
@@ -137,7 +140,8 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
       return ErrorRefreshIndicator(
         image: emptyNodata2,
         onRefresh: () => leavesController.getAllLeaveInDateRange(
-          fromDate: DateTimeFormater.dateTimeFormat(leavesController.fromDateView),
+          fromDate:
+              DateTimeFormater.dateTimeFormat(leavesController.fromDateView),
           toDate: DateTimeFormater.dateTimeFormat(leavesController.endDateView),
           limit: 30,
         ),
@@ -156,19 +160,27 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
         final data = leavesController.leavesrequests[index];
         return FadeInRight(
           child: Card(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             child: ListTile(
               leading: const Icon(Icons.cabin, color: kneon),
-              title: Text('${data.leaveCategory}', style: Theme.of(context).textTheme.displaySmall),
+              title: Text('${data.leaveCategory}',
+                  style: Theme.of(context).textTheme.displaySmall),
               subtitle: Text(
-                data.fromDate != null ? '${data.fromDate} to ${data.toDate}' : data.customDates.toString(),
+                data.fromDate != null
+                    ? '${data.fromDate} to ${data.toDate}'
+                    : data.customDates.toString(),
                 style: Theme.of(context).textTheme.displaySmall,
               ),
               trailing: Text(
                 data.status?.capitalizeFirstChar() ?? '',
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                  color: data.status == 'approved' ? kgreen : data.status == 'rejected' ? kDarkRed : kyellow,
-                ),
+                      color: data.status == 'approved'
+                          ? kgreen
+                          : data.status == 'rejected'
+                              ? kDarkRed
+                              : kyellow,
+                    ),
               ),
             ),
           ),
@@ -199,10 +211,24 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
         final data = holidayController.sortedHolidays[index];
         return FadeInLeft(
           child: Card(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             child: ListTile(
-              leading: const Icon(Icons.beach_access, color: kneon),
-              title: Text('Holiday - ${data.date}', style: Theme.of(context).textTheme.displaySmall),
+              leading: const Icon(
+                Icons.beach_access,
+                color: kneon,
+              ),
+              title: Text(
+                'Holiday - ${data.date}',
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
+              subtitle: Text(
+                data.description ?? '',
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontSize: 10.sp,
+                      color: kGreyNormal,
+                    ),
+              ),
             ),
           ),
         );
@@ -214,6 +240,7 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
         shrinkWrap: true,
         itemCount: 10,
         separatorBuilder: (_, __) => SizedBox(height: 5.h),
-        itemBuilder: (_, __) => ShimmerLoaderTile(height: 70.h, width: double.infinity),
+        itemBuilder: (_, __) =>
+            ShimmerLoaderTile(height: 70.h, width: double.infinity),
       );
 }

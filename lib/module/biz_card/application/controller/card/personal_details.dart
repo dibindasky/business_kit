@@ -60,6 +60,9 @@ class PersonalDetailsController extends GetxController {
       mat.TextEditingController();
   RxBool showStoryToConnections = true.obs;
 
+  /// personal details field scroll controllers
+  final ScrollController personalDetailsScrollController = ScrollController();
+
   /// personal phone numberes
   RxList<String> personalPhoneNumbers = <String>[].obs;
 
@@ -156,6 +159,8 @@ class PersonalDetailsController extends GetxController {
       required BuildContext context}) async {
     if (personalNameController.text.isEmpty) {
       showCustomToast(message: 'Please Add Name', backgroundColor: kred);
+      personalDetailsScrollController.animateTo(0,
+          duration: const Duration(milliseconds: 200), curve: Curves.easeIn);
       return;
     }
     isLoading.value = true;
@@ -206,6 +211,8 @@ class PersonalDetailsController extends GetxController {
         update();
         showCustomToast(message: 'Successfully added personal details');
         GoRouter.of(context).pop();
+        cardController.cardDetail(
+            cardId: cardController.bizcardDetail.value.bizcardId ?? '');
       },
     );
     isLoading.value = false;
