@@ -164,11 +164,27 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                     Obx(
                       () => pellAndPeltController
                               .msPellAndPeltavailableLoading.value
-                          ? const Padding(
-                              padding:
-                                  EdgeInsets.only(top: 15, left: 20, right: 40),
-                              child: ShimmerLoader(
-                                  itemCount: 1, height: 220, width: 300),
+                          ? SizedBox(
+                              width: double.infinity,
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: List.generate(
+                                    4,
+                                    (index) => Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        ShimmerLoaderTile(
+                                          height: 200.h,
+                                          width: 260.h,
+                                        ),
+                                        adjustWidth(10.w),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
                             )
                           : pellAndPeltController
                                   .msPellAndPeltavailbleList.isEmpty
@@ -227,37 +243,33 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                 )
                               : Padding(
                                   padding: const EdgeInsets.only(left: 10),
-                                  child: SizedBox(
-                                    height: 200.h,
-                                    child: ListView.builder(
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: pellAndPeltController
-                                            .msPellAndPeltavailbleList.length,
-                                        itemBuilder: (context, index) {
-                                          final data = pellAndPeltController
-                                              .msPellAndPeltavailbleList[index];
-                                          return PellAndPeltCard(
-                                            workMode: (data.defaultDetails ??
-                                                    false)
-                                                ? 'Default'
-                                                : ((data.temporayDetails ??
-                                                        false)
-                                                    ? 'Temporary'
-                                                    : ((data.requestedDetails ??
-                                                            false)
-                                                        ? 'Requested'
-                                                        : 'N/A')),
-                                            loginTime: data.availablePellAndPelt
-                                                ?.loginTime,
-                                            logoutTime: data
-                                                .availablePellAndPelt
-                                                ?.logoutTime,
-                                            fromDate: data
-                                                .availablePellAndPelt?.fromDate,
-                                            toDate: data
-                                                .availablePellAndPelt?.toDate,
-                                          );
-                                        }),
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: pellAndPeltController
+                                          .msPellAndPeltavailbleList
+                                          .map((data) {
+                                        return PellAndPeltCard(
+                                          workMode: (data.defaultDetails ??
+                                                  false)
+                                              ? 'Default'
+                                              : ((data.temporayDetails ?? false)
+                                                  ? 'Temporary'
+                                                  : ((data.requestedDetails ??
+                                                          false)
+                                                      ? 'Requested'
+                                                      : 'N/A')),
+                                          loginTime: data
+                                              .availablePellAndPelt?.loginTime,
+                                          logoutTime: data
+                                              .availablePellAndPelt?.logoutTime,
+                                          fromDate: data
+                                              .availablePellAndPelt?.fromDate,
+                                          toDate:
+                                              data.availablePellAndPelt?.toDate,
+                                        );
+                                      }).toList(),
+                                    ),
                                   ),
                                 ),
                     ),
@@ -269,82 +281,95 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                             style: Theme.of(context).textTheme.titleMedium),
                       ),
                     ),
-                    Obx(() => pellAndPeltController
-                            .msPellAndPeltPendingLoading.value
-                        ? const Padding(
-                            padding:
-                                EdgeInsets.only(top: 15, left: 20, right: 40),
-                            child: ShimmerLoader(
-                                itemCount: 1, height: 220, width: 300),
-                          )
-                        : pellAndPeltController.msPellAndPeltPendingList.isEmpty
-                            ? GestureDetector(
-                                onTap: () {
-                                  pellAndPeltController
-                                      .fetchMsPendingPellAndPeltReq('pending');
-                                },
-                                child: SizedBox(
-                                    height: 220,
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                    Obx(
+                      () => pellAndPeltController
+                              .msPellAndPeltPendingLoading.value
+                          ? SizedBox(
+                              width: double.infinity,
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: List.generate(
+                                    4,
+                                    (index) => Row(
+                                      mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        const Icon(Icons.refresh, color: kgrey),
-                                        Center(
-                                            child: Container(
-                                                decoration: BoxDecoration(
-                                                    color: kblack,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            20)),
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          left: 15,
-                                                          right: 15,
-                                                          top: 10,
-                                                          bottom: 10),
-                                                  child: Text(
-                                                    pellAndPeltController
-                                                            .msPellAndPeltPendingErrorCheck
-                                                            .value
-                                                        ? 'Try Again'
-                                                        : 'Refresh',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall
-                                                        ?.copyWith(
-                                                            color: kwhite),
-                                                  ),
-                                                ))),
-                                        kHeight5,
-                                        !pellAndPeltController
-                                                .msPellAndPeltPendingErrorCheck
-                                                .value
-                                            ? Text(
-                                                'There is no pending requrests',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall)
-                                            : const SizedBox()
+                                        ShimmerLoaderTile(
+                                          height: 200.h,
+                                          width: 260.h,
+                                        ),
+                                        adjustWidth(10.w),
                                       ],
-                                    )),
-                              )
-                            : Padding(
-                                padding: const EdgeInsets.only(left: 10),
-                                child: SizedBox(
-                                  height: accessController
-                                          .accessToPellAndPeltManagementApprovalOrRejection
-                                          .isTrue
-                                      ? 250.h
-                                      : 200.h,
-                                  child: ListView.builder(
-                                      scrollDirection: Axis.horizontal,
-                                      itemCount: pellAndPeltController
-                                          .msPellAndPeltPendingList.length,
-                                      itemBuilder: (context, index) {
-                                        final data = pellAndPeltController
-                                            .msPellAndPeltPendingList[index];
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
+                          : pellAndPeltController
+                                  .msPellAndPeltPendingList.isEmpty
+                              ? GestureDetector(
+                                  onTap: () {
+                                    pellAndPeltController
+                                        .fetchMsPendingPellAndPeltReq(
+                                            'pending');
+                                  },
+                                  child: SizedBox(
+                                      height: 220,
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          const Icon(Icons.refresh,
+                                              color: kgrey),
+                                          Center(
+                                              child: Container(
+                                                  decoration: BoxDecoration(
+                                                      color: kblack,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              20)),
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 15,
+                                                            right: 15,
+                                                            top: 10,
+                                                            bottom: 10),
+                                                    child: Text(
+                                                      pellAndPeltController
+                                                              .msPellAndPeltPendingErrorCheck
+                                                              .value
+                                                          ? 'Try Again'
+                                                          : 'Refresh',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall
+                                                          ?.copyWith(
+                                                              color: kwhite),
+                                                    ),
+                                                  ))),
+                                          kHeight5,
+                                          !pellAndPeltController
+                                                  .msPellAndPeltPendingErrorCheck
+                                                  .value
+                                              ? Text(
+                                                  'There is no pending requrests',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall)
+                                              : const SizedBox()
+                                        ],
+                                      )),
+                                )
+                              : Padding(
+                                  padding: const EdgeInsets.only(left: 10),
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: pellAndPeltController
+                                          .msPellAndPeltPendingList
+                                          .map((data) {
                                         return PellAndPeltCard(
                                           isPending: true,
                                           loginTime: data.loginTime,
@@ -353,14 +378,15 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                           toDate: data.toDate,
                                           pellAndPeltController:
                                               pellAndPeltController,
-                                          pellAndPeltId: pellAndPeltController
-                                              .msPellAndPeltPendingList[index]
-                                              .id,
+                                          pellAndPeltId: data.id,
                                           workMode: data.workMode,
                                         );
-                                      }),
+                                      }).toList(),
+                                    ),
+                                  ),
                                 ),
-                              )),
+                    ),
+                    adjustHieght(50.h),
                   ],
                 ),
               ],

@@ -27,6 +27,7 @@ class ShimmerLoader extends StatelessWidget {
     this.baseColor,
     this.seprator = const SizedBox(),
     this.scrollDirection = Axis.vertical,
+    this.shrinkWrap = true,
   }) : super(key: key);
 
   final int itemCount;
@@ -36,13 +37,14 @@ class ShimmerLoader extends StatelessWidget {
   final Widget seprator;
   final Color? baseColor;
   final Color? highlightColor;
+  final bool shrinkWrap;
 
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
       separatorBuilder: (context, index) => seprator,
       physics: const BouncingScrollPhysics(),
-      shrinkWrap: true,
+      shrinkWrap: shrinkWrap,
       itemCount: itemCount,
       scrollDirection: scrollDirection,
       itemBuilder: (context, index) {

@@ -28,37 +28,40 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
             child: Obx(
-              () => ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  const AttendencePeltAndPellAppbar(title: 'PELT & PELL'),
-                  kHeight20,
-                  adjustHieght(10.h),
-                  Text(
-                    'Assigned Pell & Pelt',
-                    style: Theme.of(context)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(fontSize: 15.sp),
-                  ),
-                  adjustHieght(8.h),
-                  const AvailableRequestsList(),
-                  adjustHieght(8.h),
-                  if (peltAndPellController.pellAndPeltPendingList.isNotEmpty)
+              () => SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const AttendencePeltAndPellAppbar(title: 'PELT & PELL'),
+                    kHeight20,
+                    adjustHieght(10.h),
                     Text(
-                      'Pending Request',
+                      'Assigned Pell & Pelt',
                       style: Theme.of(context)
                           .textTheme
                           .displaySmall
                           ?.copyWith(fontSize: 15.sp),
                     ),
-                  adjustHieght(
-                      peltAndPellController.pellAndPeltPendingList.isNotEmpty
-                          ? 8.h
-                          : 0),
-                  if (peltAndPellController.pellAndPeltPendingList.isNotEmpty)
-                    const PendingRequestsList(),
-                ],
+                    adjustHieght(8.h),
+                    const AvailableRequestsList(),
+                    adjustHieght(8.h),
+                    if (peltAndPellController.pellAndPeltPendingList.isNotEmpty)
+                      Text(
+                        'Pending Request',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontSize: 15.sp),
+                      ),
+                    adjustHieght(
+                        peltAndPellController.pellAndPeltPendingList.isNotEmpty
+                            ? 8.h
+                            : 0),
+                    if (peltAndPellController.pellAndPeltPendingList.isNotEmpty)
+                      const PendingRequestsList(),
+                  ],
+                ),
               ),
             ),
           ),

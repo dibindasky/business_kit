@@ -288,11 +288,11 @@ class ActivityListDayWiseTimeSheet extends StatelessWidget {
                         subTitle: attendance
                                     ?.value.attendance?.lateLoginAcceptedBy !=
                                 null
-                            ? ("accepted by:\n${attendance?.value.attendance?.lateLoginAcceptedBy?.name ?? ''}")
+                            ? ("Accepted by:\n${attendance?.value.attendance?.lateLoginAcceptedBy?.name ?? ''}")
                             : attendance?.value.attendance
                                         ?.lateLoginRejectedBy !=
                                     null
-                                ? ("rejected by:\n${attendance?.value.attendance?.lateLoginRejectedBy?.name ?? ''}")
+                                ? ("Rejected by:\n${attendance?.value.attendance?.lateLoginRejectedBy?.name ?? ''}")
                                 : 'Requested',
                         status:
                             attendance?.value.attendance?.lateLoginAcceptedBy !=
@@ -310,11 +310,11 @@ class ActivityListDayWiseTimeSheet extends StatelessWidget {
                         subTitle: attendance
                                     ?.value.attendance?.earlyLogoutAcceptedBy !=
                                 null
-                            ? ("accepted by:\n${attendance?.value.attendance?.earlyLogoutAcceptedBy?.name ?? ''}")
+                            ? ("Accepted by:\n${attendance?.value.attendance?.earlyLogoutAcceptedBy?.name ?? ''}")
                             : attendance?.value.attendance
                                         ?.earlyLogoutRejectedBy !=
                                     null
-                                ? ("rejected by:\n${attendance?.value.attendance?.earlyLogoutRejectedBy?.name ?? ''}")
+                                ? ("Rejected by:\n${attendance?.value.attendance?.earlyLogoutRejectedBy?.name ?? ''}")
                                 : 'Requested',
                         status: attendance
                                     ?.value.attendance?.earlyLogoutAcceptedBy !=
