@@ -1,6 +1,11 @@
+import 'dart:developer';
+import 'dart:ui';
+
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/created_user_details.dart';
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/recent_visit_log.dart';
 import 'package:bizkit/module/task/domain/model/task/get_task_responce/visit_log.dart';
+import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../next_action_date_responce/next_action_date_responce.dart';
@@ -88,11 +93,10 @@ class GetTaskResponce {
     this.nextActionDate,
     this.updatedAt,
     this.updatedField,
-
-    // this.isPinned,
-    // this.localId,
-    // this.spotlightOn,
-    // this.taskType,
+    this.isPinned,
+    this.localId,
+    this.spotlightOn,
+    this.taskType,
   });
 
   factory GetTaskResponce.fromJson(Map<String, dynamic> json,
@@ -139,11 +143,15 @@ class GetTaskResponce {
           .toList(),
       updatedAt: json['updated_at'] as String?,
       updatedField: json['updated_field'] as String?,
-    )
-      ..localId = json['localId'] as int?
-      ..taskType = json['taskType'] as String?
-      ..spotlightOn = json['spotlightOn'] as bool?
-      ..isPinned = json['isPinned'] as bool?;
+      taskType: json['task_type'] as String?,
+      spotlightOn: json['spotlight_on'] != null
+          ? (json['spotlight_on'] as bool)
+          : (json['task_spotlight_on'] as bool?),
+      isPinned: json['task_is_pinned'] as bool?,
+    )..localId = json['localId'] as int?;
+    // ..taskType = json['taskType'] as String?
+    // ..spotlightOn = json['spotlightOn'] as bool?
+    // ..isPinned = json['isPinned'] as bool?;
     // add creater to assignes/participants
     List<AssignedToDetail> assignedUsers = task.assignedToDetails ?? [];
     assignedUsers.insert(
@@ -160,9 +168,9 @@ class GetTaskResponce {
   GetTaskResponce copyWith(
       {
       // int? localId,
-      // String? taskType,
-      // bool? spotlightOn,
-      // bool? isPinned,
+      String? taskType,
+      bool? spotlightOn,
+      bool? isPinned,
       String? id,
       String? createdBy,
       String? title,
@@ -189,9 +197,9 @@ class GetTaskResponce {
       String? updatedField}) {
     return GetTaskResponce(
       // localId: localId ?? this.localId,
-      // taskType: taskType ?? this.taskType,
-      // spotlightOn: spotlightOn ?? this.spotlightOn,
-      // isPinned: isPinned ?? this.isPinned,
+      taskType: taskType ?? this.taskType,
+      spotlightOn: spotlightOn ?? this.spotlightOn,
+      isPinned: isPinned ?? this.isPinned,
       id: id ?? this.id,
       createdBy: createdBy ?? this.createdBy,
       title: title ?? this.title,
@@ -327,6 +335,35 @@ class GetTaskResponce {
     if (user1 == null || user2 == null) return false;
 
     return user1.equals(user2);
+  }
+
+  // Task module - [ Method for spotlight color changing ]
+  Color taskSpotLightColorChanger() {
+    if (deadLine == null || createdAt == null) {
+      log('Invalid date(s): deadLine=$deadLine, createdAt=$createdAt',
+          name: 'TaskContainer');
+      return kneon;
+    }
+
+    try {
+      final int first =
+          DateTimeFormater.calculateDifferenceInHours(deadLine!, createdAt!);
+      final int second = DateTimeFormater.calculateDifferenceInHours(
+          deadLine!, DateTime.now().toString());
+
+      if (first < second) return kred;
+      final int part = (first / 3).round();
+      if ((part * 2) <= second) {
+        return leaveBorderClr;
+      } else if (part <= second) {
+        return kneon;
+      } else {
+        return kblue;
+      }
+    } catch (e) {
+      // log('Error calculating difference in hours: $e', name: 'TaskContainer');
+      return kneon;
+    }
   }
 
   static const colTaskLocalId = 'task_local_id';

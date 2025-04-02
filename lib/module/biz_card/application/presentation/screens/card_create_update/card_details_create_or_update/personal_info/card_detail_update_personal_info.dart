@@ -41,6 +41,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
         }
       },
       child: SingleChildScrollView(
+        controller: personalController.personalDetailsScrollController,
         child: Form(
           key: personalDeatilFormKey,
           child: Padding(
@@ -250,12 +251,11 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       // personal name field
                       AutocompleteTextField(
                         validate: Validate.notNull,
-
+                        autoValidateMode: AutovalidateMode.onUserInteraction,
                         inputFormatters: [AlphabeticInputFormatter()],
                         label: 'Name',
                         controller: personalController.personalNameController,
                         inputType: TextInputType.text,
-
                         textCapitalization: TextCapitalization.words,
                         // autocompleteItems: ['febin', 'sebin'],
                       ),
@@ -568,6 +568,8 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                         continueText: 'Update',
                         onTap: () {
                           if (personalDeatilFormKey.currentState!.validate()) {
+                            personalDataFirstFormKey.currentState!.validate();
+                            personalDataPhoneNumber.currentState!.validate();
                             personalController.createPersonalDetails(
                                 context: context,
                                 bizcardId: cardController
