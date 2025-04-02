@@ -176,7 +176,6 @@ class PeltAndPellController extends GetxController {
     }
     if (fomrKeypeltAndPellReq.currentState!.validate()) {
       if (errror) {
-        
         return;
       }
       pellAndPeltReqLoading.value = true;
@@ -404,7 +403,8 @@ class PeltAndPellController extends GetxController {
       }
       msPellAndPeltPendingList.removeAt(pellIndex);
       showCustomToast(
-          message: 'successfully done accept or reject the pell and pelt');
+          message:
+              'successfully ${pellAndPeltAcceptOrReject.status == 'rejected' ? "rejected" : "accepted"} pell & pelt request');
     });
     acceptOrRejectListLoading.add(pellAndPeltAcceptOrReject.requestId ?? '');
   }

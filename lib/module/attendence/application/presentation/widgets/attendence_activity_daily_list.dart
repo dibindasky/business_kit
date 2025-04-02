@@ -149,11 +149,11 @@ class ActivityListDayWise extends StatelessWidget {
                             subTitle: controller.attendence.value.attendance
                                         ?.lateLoginAcceptedBy !=
                                     null
-                                ? ("accepted by:\n${controller.attendence.value.attendance?.lateLoginAcceptedBy?.name ?? ''}")
+                                ? ("Accepted by:\n${controller.attendence.value.attendance?.lateLoginAcceptedBy?.name ?? ''}")
                                 : controller.attendence.value.attendance
                                             ?.lateLoginRejectedBy !=
                                         null
-                                    ? ("rejected by:\n${controller.attendence.value.attendance?.lateLoginRejectedBy?.name ?? ''}")
+                                    ? ("Rejected by:\n${controller.attendence.value.attendance?.lateLoginRejectedBy?.name ?? ''}")
                                     : 'Requested',
                             status: controller.attendence.value.attendance
                                         ?.lateLoginAcceptedBy !=
@@ -172,11 +172,11 @@ class ActivityListDayWise extends StatelessWidget {
                             subTitle: controller.attendence.value.attendance
                                         ?.earlyLogoutAcceptedBy !=
                                     null
-                                ? ("accepted by:\n${controller.attendence.value.attendance?.earlyLogoutAcceptedBy?.name ?? ''}")
+                                ? ("Accepted by:\n${controller.attendence.value.attendance?.earlyLogoutAcceptedBy?.name ?? ''}")
                                 : controller.attendence.value.attendance
                                             ?.earlyLogoutRejectedBy !=
                                         null
-                                    ? ("rejected by:\n${controller.attendence.value.attendance?.earlyLogoutRejectedBy?.name ?? ''}")
+                                    ? ("Rejected by:\n${controller.attendence.value.attendance?.earlyLogoutRejectedBy?.name ?? ''}")
                                     : 'Requested',
                             status: controller.attendence.value.attendance
                                         ?.earlyLogoutAcceptedBy !=
