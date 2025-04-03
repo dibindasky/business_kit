@@ -42,11 +42,11 @@ class ReportCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Container(
             // margin: const EdgeInsets.all(8),
             // padding: const EdgeInsets.all(10),
-            width: 200.w,
+            width: 230.w,
             decoration: BoxDecoration(
               color: kwhite,
               border: icon == null ? Border.all(color: kGreyDark) : null,
@@ -64,26 +64,26 @@ class ReportCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 5),
-                            child: Text(
-                              title1,
-                              overflow: TextOverflow.fade,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(
-                                      color: textColor,
-                                      fontWeight: FontWeight.bold),
-                            ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 5),
+                          child: Text(
+                            title1,
+                            overflow: TextOverflow.fade,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                    color: textColor,
+                                    fontWeight: FontWeight.bold),
                           ),
                         ),
+                        if (name == null || name == '') adjustHieght(10.h),
                         if (name != null && name!.isNotEmpty)
                           Padding(
                             padding: const EdgeInsets.only(top: 0, left: 5),
@@ -122,30 +122,38 @@ class ReportCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                      color: kred.withOpacity(.1),
-                      borderRadius: const BorderRadius.only(
-                          bottomRight: Radius.circular(12),
-                          topRight: Radius.circular(12))),
+                const SizedBox(
+                  height: 50,
+                  child: VerticalDivider(
+                    color: kblack,
+                    thickness: 1,
+                    width: 1,
+                  ),
+                ),
+                SizedBox(
+                  // decoration: BoxDecoration(
+                  //     // color: kred.withOpacity(.1),
+                  //     borderRadius: const BorderRadius.only(
+                  //         bottomRight: Radius.circular(12),
+                  //         topRight: Radius.circular(12))),
                   width: 30.w,
-                  height: double.infinity,
-                  child: Center(
-                      child: RotatedBox(
+                  child: RotatedBox(
                     quarterTurns: 1,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         if (read != null && read != true)
                           Flash(
-                              animate: Get.find<ReportController>().fromAdmin
-                                  ? false
-                                  : true,
-                              infinite: true,
-                              child: const Icon(
-                                Icons.radio_button_checked_rounded,
-                                color: kred,
-                              )),
+                            animate: Get.find<ReportController>().fromAdmin
+                                ? false
+                                : true,
+                            infinite: true,
+                            child: const Icon(
+                              Icons.radio_button_checked_rounded,
+                              color: kred,
+                            ),
+                          ),
+                        if (read != null && read != true) adjustWidth(5.w),
                         Text(
                           'Pending',
                           style: Theme.of(context)
@@ -155,7 +163,7 @@ class ReportCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                  )),
+                  ),
                 )
               ],
             ),

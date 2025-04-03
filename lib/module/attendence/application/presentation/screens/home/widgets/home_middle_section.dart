@@ -7,12 +7,12 @@ import 'package:bizkit/module/attendence/application/controller/holiday/holiday_
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/clocks_widget.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/break_in_confirmation_dialog.dart';
+// import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/break_in_confirmation_dialog.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/home_dialogs/late_login_eraly_logout_req_dialog.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/widgets/three_cards.dart';
 import 'package:bizkit/utils/constants/constant.dart';
-import 'package:bizkit/utils/snackbar/flutter_toast.dart';
-import 'package:bizkit/utils/widgets/event_button.dart';
+// import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+// import 'package:bizkit/utils/widgets/event_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -22,7 +22,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../../../utils/constants/colors.dart';
 import '../../../../controller/home/home_controller.dart';
-import 'home_dialogs/break_dialog.dart';
+// import 'home_dialogs/break_dialog.dart';
 import 'home_dialogs/clockin_or_location_dialog.dart';
 import 'home_dialogs/cockout_location_dialoge.dart';
 
@@ -217,41 +217,50 @@ class AttendenceHomeMiddleSection extends StatelessWidget {
                   final dataNotEmpty = attendanceController.attendence.value
                           .attendance?.attendaceRecord?.first.loginTime !=
                       null;
-                  return ClocksContainerWidget(
-                    color: dataNotEmpty ? kblack : kGreyNormal,
-                    text1: attendanceController.attendence.value.attendance
-                            ?.attendaceRecord?.first.loginTime ??
-                        peltAndPellController.toDaysPellAndPelt.value
-                            .availablePellAndPelt?.loginTime ??
-                        "00:00",
-                    text2: 'Clock-In',
-                    loading: attendanceController.attendenceLoading.value,
+                  return Expanded(
+                    child: ClocksContainerWidget(
+                      color: dataNotEmpty ? kblack : kGreyNormal,
+                      text1: attendanceController.attendence.value.attendance
+                              ?.attendaceRecord?.first.loginTime ??
+                          peltAndPellController.toDaysPellAndPelt.value
+                              .availablePellAndPelt?.loginTime ??
+                          "00:00",
+                      text2: 'Clock-In',
+                      loading: attendanceController.attendenceLoading.value,
+                    ),
                   );
                 }),
+                adjustWidth(10.w),
                 Obx(() {
                   final dataNotEmpty = attendanceController.attendence.value
                           .attendance?.attendaceRecord?.last.logoutTime !=
                       null;
-                  return ClocksContainerWidget(
-                      color: dataNotEmpty ? kblack : kGreyNormal,
-                      text1: attendanceController.attendence.value.attendance
-                              ?.attendaceRecord?.last.logoutTime ??
-                          peltAndPellController.toDaysPellAndPelt.value
-                              .availablePellAndPelt?.logoutTime ??
-                          '00:00',
-                      text2: 'Clock-Out',
-                      loading: attendanceController.attendenceLoading.value,
-                      decoration: true);
+                  return Expanded(
+                    child: ClocksContainerWidget(
+                        color: dataNotEmpty ? kblack : kGreyNormal,
+                        text1: attendanceController.attendence.value.attendance
+                                ?.attendaceRecord?.last.logoutTime ??
+                            peltAndPellController.toDaysPellAndPelt.value
+                                .availablePellAndPelt?.logoutTime ??
+                            '00:00',
+                        text2: 'Clock-Out',
+                        loading: attendanceController.attendenceLoading.value,
+                        decoration: true),
+                  );
                 }),
-                ClocksContainerWidget(
-                    text1:
-                        '${attendanceController.workingHours.value.splitMapJoin(':', onMatch: (p0) => 'h:')}m',
-                    useText: false,
-                    text2: 'Working Hrs',
-                    loading: attendanceController.attendenceLoading.value ||
-                        attendanceController.isUserClockIn(),
-                    color:
-                        attendanceController.isUserClockIn() ? kblack : kgrey),
+                adjustWidth(10.w),
+                Expanded(
+                  child: ClocksContainerWidget(
+                      text1:
+                          '${attendanceController.workingHours.value.splitMapJoin(':', onMatch: (p0) => 'h:')}m',
+                      useText: false,
+                      text2: 'Working Hrs',
+                      loading: attendanceController.attendenceLoading.value ||
+                          attendanceController.isUserClockIn(),
+                      color: attendanceController.isUserClockIn()
+                          ? kblack
+                          : kgrey),
+                ),
               ],
             ),
           ],
