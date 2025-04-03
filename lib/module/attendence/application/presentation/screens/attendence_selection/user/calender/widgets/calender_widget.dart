@@ -75,31 +75,35 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                           if (widget.leaves) {
                             for (var leave in leavesController.leavesrequests) {
                               try {
-                                // Add fromDate and toDate if available
-                                if (leave.fromDate != null &&
-                                    leave.toDate != null) {
-                                  DateTime fromDate =
-                                      DateTime.parse(leave.fromDate!);
-                                  DateTime toDate =
-                                      DateTime.parse(leave.toDate!);
+                                // show only approved leaves in calendar
+                                if (leave.status == "approved") {
+                                  // Add fromDate and toDate if available
+                                  if (leave.fromDate != null &&
+                                      leave.toDate != null) {
+                                    DateTime fromDate =
+                                        DateTime.parse(leave.fromDate!);
+                                    DateTime toDate =
+                                        DateTime.parse(leave.toDate!);
 
-                                  // Add all dates from fromDate to toDate
-                                  for (DateTime d = fromDate;
-                                      d.isBefore(
-                                          toDate.add(const Duration(days: 1)));
-                                      d = d.add(const Duration(days: 1))) {
-                                    blackoutDates.add(d);
+                                    // Add all dates from fromDate to toDate
+                                    for (DateTime d = fromDate;
+                                        d.isBefore(toDate
+                                            .add(const Duration(days: 1)));
+                                        d = d.add(const Duration(days: 1))) {
+                                      blackoutDates.add(d);
+                                    }
+                                  } else if (leave.fromDate != null) {
+                                    blackoutDates
+                                        .add(DateTime.parse(leave.fromDate!));
                                   }
-                                } else if (leave.fromDate != null) {
-                                  blackoutDates
-                                      .add(DateTime.parse(leave.fromDate!));
-                                }
 
-                                // Add custom dates if available
-                                if (leave.customDates != null &&
-                                    leave.customDates!.isNotEmpty) {
-                                  for (String dateStr in leave.customDates!) {
-                                    blackoutDates.add(DateTime.parse(dateStr));
+                                  // Add custom dates if available
+                                  if (leave.customDates != null &&
+                                      leave.customDates!.isNotEmpty) {
+                                    for (String dateStr in leave.customDates!) {
+                                      blackoutDates
+                                          .add(DateTime.parse(dateStr));
+                                    }
                                   }
                                 }
                               } catch (e) {
@@ -189,7 +193,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                   .textTheme
                                   .displaySmall
                                   ?.copyWith(color: kred),
-                              blackoutDatesDecoration: BoxDecoration( 
+                              blackoutDatesDecoration: BoxDecoration(
                                 color: kred.withOpacity(0.05),
                                 border: Border.all(
                                     color: kred.withOpacity(0.5), width: 1),

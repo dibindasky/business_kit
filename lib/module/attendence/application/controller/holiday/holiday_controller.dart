@@ -20,7 +20,6 @@ class HolidayController extends GetxController {
   DateTime today = DateTime.now();
 
   Future<void> getHolidays() async {
-      print('getHolidayInDateRange => getHolidays');
     // if (holidays.isEmpty) {
     isFetchingHolidays.value = true;
     isFetchingHolidaysError.value = false;
@@ -40,20 +39,28 @@ class HolidayController extends GetxController {
       },
       (success) {
         isFetchingHolidays.value = false;
-        holidays.value = success.holidays ?? <Holiday>[];
+        holidays.value = (success.holidays ?? <Holiday>[]);
+        holidays.sort(
+          (a, b) {
+            DateTime? dateA = DateTime.tryParse(a.date ?? '');
+            DateTime? dateB = DateTime.tryParse(b.date ?? '');
+            if (dateA == null || dateB == null) return 0;
+            return dateA.compareTo(dateB);
+          },
+        );
       },
     );
   }
 
   void getHolidayInDateRange({DateTime? start, DateTime? end}) {
-    print('getHolidayInDateRange =>${start?.day}  ${end?.day}');
     if (start == null || end == null) {
       start = DateTime(today.year, today.month, 1);
       end = DateTime(today.month == 12 ? today.year + 1 : today.year,
           today.month == 12 ? 1 : today.month + 1, 1);
     }
-    start = start.subtract(const Duration(days: 1));
-    end = end.add(const Duration(days: 1));
+    start = DateTime(start.year, start.month, start.day)
+        .subtract(const Duration(minutes: 1));
+    end = DateTime(end.year, end.month, end.day).add(const Duration(minutes: 1));
     List<Holiday> temp = [];
     for (var holiday in holidays) {
       DateTime? date = DateTime.tryParse(holiday.date ?? '');
@@ -62,6 +69,14 @@ class HolidayController extends GetxController {
         temp.add(holiday);
       }
     }
+    temp.sort(
+      (a, b) {
+        DateTime? dateA = DateTime.tryParse(a.date ?? '');
+        DateTime? dateB = DateTime.tryParse(b.date ?? '');
+        if (dateA == null || dateB == null) return 0;
+        return dateA.compareTo(dateB);
+      },
+    );
     sortedHolidays.value = temp;
   }
 }

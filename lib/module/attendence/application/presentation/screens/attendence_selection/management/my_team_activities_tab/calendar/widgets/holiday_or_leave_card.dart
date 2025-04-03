@@ -5,15 +5,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HolidayOrLeaveCard extends StatelessWidget {
   final String title;
-  final String names;
-  final String date;
+  final String? subtitle;
+  final List<String>? subtitles;
+  final String description;
   final Color borderClr;
 
   const HolidayOrLeaveCard({
     super.key,
     required this.title,
-    required this.names,
-    required this.date,
+    this.subtitle,
+    this.subtitles,
+    required this.description,
     required this.borderClr,
   });
 
@@ -39,53 +41,58 @@ class HolidayOrLeaveCard extends StatelessWidget {
               style: Theme.of(context).textTheme.displayMedium,
             ),
             adjustHieght(7.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      names,
+            if (subtitle != null)
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      subtitle!,
+                      maxLines: 6,
+                      overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.displaySmall,
                     ),
-                    adjustHieght(2.h),
-                    Text(
-                      date,
-                      style: Theme.of(context).textTheme.displaySmall,
-                    ),
-                  ],
+                  ),
+                ],
+              ),
+            if (subtitles?.isNotEmpty ?? false)
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: subtitles!
+                      .map((e) => _dateContainer(e, context))
+                      .toList(),
                 ),
-                // SizedBox(
-                //   width: 100.w,
-                //   height: 40,
-                //   child: const Stack(
-                //     alignment: Alignment.centerRight,
-                //     children: [
-                //       CircleAvatar(
-                //         radius: 15,
-                //         backgroundColor: kblack,
-                //         backgroundImage: AssetImage(
-                //           dummyPersonImage,
-                //         ),
-                //       ),
-                //       Positioned(
-                //         right: 15,
-                //         child: CircleAvatar(
-                //           radius: 15,
-                //           backgroundColor: kwhite,
-                //           backgroundImage: AssetImage(
-                //             userProfileDummy,
-                //           ),
-                //         ),
-                //       ),
-                //     ],
-                //   ),
-                // ),
-              ],
+              ),
+            adjustHieght(2.h),
+            Text(
+              description,
+              style: Theme.of(context).textTheme.displaySmall,
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Container _dateContainer(String e, BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: kgrey.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+      margin: const EdgeInsets.only(
+        right: 5,
+      ),
+      child: Text(
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+        e,
+        style: Theme.of(context)
+            .textTheme
+            .displayMedium
+            ?.copyWith(fontSize: 12.sp),
       ),
     );
   }
