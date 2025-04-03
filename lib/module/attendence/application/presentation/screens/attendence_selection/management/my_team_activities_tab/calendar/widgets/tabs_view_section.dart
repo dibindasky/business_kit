@@ -79,8 +79,8 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
                           final data = holidayController.sortedHolidays[index];
                           return HolidayOrLeaveCard(
                             borderClr: Theme.of(context).colorScheme.error,
-                            date: data.description ?? '',
-                            names: (data.label ?? [])
+                            description: data.description ?? '',
+                            subtitle: (data.label ?? [])
                                 .toString()
                                 .replaceFirst('[', '')
                                 .replaceFirst(']', ''),
@@ -122,8 +122,8 @@ class AttendenceMsCalendarTabsViewSection extends StatelessWidget {
                 final data = holidayController.holidays[index];
                 return HolidayOrLeaveCard(
                   borderClr: holidayBorderClr,
-                  date: data.description ?? '',
-                  names: (data.label ?? [])
+                  description: data.description ?? '',
+                  subtitle: (data.label ?? [])
                       .toString()
                       .replaceFirst('[', '')
                       .replaceFirst(']', ''),
@@ -190,8 +190,8 @@ class AttendanceMsLeavesTeamWidgetTab extends StatelessWidget {
                       padding: const EdgeInsets.all(8),
                       child: HolidayOrLeaveCard(
                         borderClr: Theme.of(context).primaryColor,
-                        date: 'Head : ${data.teamHead?.name ?? 'N/A'}',
-                        names: '${(data.teamMembers?.length ?? 0)} members',
+                        description: 'Head : ${data.teamHead?.name ?? 'N/A'}',
+                        subtitle: '${(data.teamMembers?.length ?? 0)} members',
                         title: data.teamName ?? "N/A",
                       ),
                     ),

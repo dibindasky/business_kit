@@ -442,6 +442,8 @@ class _CalendarBottomSheetState extends State<CalendarBottomSheet> {
                               leaveController.toDateCalendar.value;
                         }
                         if (leaveController.selectedDatesCalendar.isNotEmpty) {
+                          leaveController.selectedDatesCalendar.sort((a, b) =>
+                              a.compareTo(b));
                           leaveController.selectedDates.value =
                               leaveController.selectedDatesCalendar;
                         }

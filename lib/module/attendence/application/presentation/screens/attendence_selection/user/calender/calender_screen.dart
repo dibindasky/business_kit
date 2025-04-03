@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/calendar/widgets/holiday_or_leave_card.dart';
 import 'package:bizkit/module/biz_card/application/presentation/screens/home/widgets/scroll_to_top_button.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
@@ -154,35 +155,24 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
   Widget _buildLeavesList(LeaveController leavesController) {
     return ListView.builder(
       shrinkWrap: true,
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
+      // padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
       itemCount: leavesController.leavesrequests.length,
       itemBuilder: (context, index) {
         final data = leavesController.leavesrequests[index];
         return FadeInRight(
-          child: Card(
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            child: ListTile(
-              leading: const Icon(Icons.cabin, color: kneon),
-              title: Text('${data.leaveCategory}',
-                  style: Theme.of(context).textTheme.displaySmall),
-              subtitle: Text(
-                data.fromDate != null
-                    ? '${data.fromDate} to ${data.toDate}'
-                    : data.customDates.toString(),
-                style: Theme.of(context).textTheme.displaySmall,
-              ),
-              trailing: Text(
-                data.status?.capitalizeFirstChar() ?? '',
-                style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                      color: data.status == 'approved'
-                          ? kgreen
-                          : data.status == 'rejected'
-                              ? kDarkRed
-                              : kyellow,
-                    ),
-              ),
-            ),
+          child: HolidayOrLeaveCard(
+            borderClr: data.status == 'approved'
+                ? kgreen
+                : data.status == 'rejected'
+                    ? kDarkRed
+                    : kyellow,
+            description: data.status?.capitalizeFirstChar() ?? '',
+            subtitles: (data.customDates?.isNotEmpty ?? false)
+                ? (data.customDates!)
+                    .map((e) => DateTimeFormater.formatDateOnly(e))
+                    .toList()
+                : ['${data.fromDate} to ${data.toDate}'],
+            title: data.leaveCategory ?? '',
           ),
         );
       },
@@ -210,26 +200,11 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
       itemBuilder: (context, index) {
         final data = holidayController.sortedHolidays[index];
         return FadeInLeft(
-          child: Card(
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            child: ListTile(
-              leading: const Icon(
-                Icons.beach_access,
-                color: kneon,
-              ),
-              title: Text(
-                'Holiday - ${data.date}',
-                style: Theme.of(context).textTheme.displaySmall,
-              ),
-              subtitle: Text(
-                data.description ?? '',
-                style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                      fontSize: 10.sp,
-                      color: kGreyNormal,
-                    ),
-              ),
-            ),
+          child: HolidayOrLeaveCard(
+            borderClr: kred,
+            description: data.description ?? '',
+            subtitles: data.label,
+            title: data.date ?? '',
           ),
         );
       },
