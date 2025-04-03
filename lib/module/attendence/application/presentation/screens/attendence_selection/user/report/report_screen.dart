@@ -40,23 +40,27 @@ class AttendenceReportScreen extends StatelessWidget {
                     ),
                     // adjustHieght(15.h),
                     // const AttendenceReportSearchbar(),
-                    adjustHieght(15.h),
+                    adjustHieght(10.h),
                     // pending report
                     Row(
                       children: [
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.only(left: 5),
-                            child: Text(
-                              'Pending Reports',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(fontSize: 14.sp),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                'Pending Reports',
+                                textAlign: TextAlign.start,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(fontSize: 14.sp),
+                              ),
                             ),
                           ),
                         ),
-                        // adjustWidth(15.h),
+                        adjustWidth(5.h),
                         if (reportController.fromAdmin)
                           Expanded(
                             child: Container(
@@ -101,15 +105,18 @@ class AttendenceReportScreen extends StatelessWidget {
                                       hint: Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 17),
-                                        child: Text(
-                                          reportController
-                                                  .selectedPendingDepartment
-                                                  .value
-                                                  .department ??
-                                              'Department',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            reportController
+                                                    .selectedPendingDepartment
+                                                    .value
+                                                    .department ??
+                                                'Department',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
                                         ),
                                       ),
                                       items: reportController.departmentReport
@@ -151,8 +158,8 @@ class AttendenceReportScreen extends StatelessWidget {
                         : adjustHieght(10.h),
                     reportController.pendingreportList.isEmpty &&
                             !reportController.pendingReportLoading.value
-                        ? SizedBox(
-                            height: 100.h,
+                        ? Padding(
+                            padding: EdgeInsets.symmetric(vertical: 10.h),
                             child: Center(
                               child: Text(
                                 reportController.selectedPendingDepartment.value
@@ -170,102 +177,133 @@ class AttendenceReportScreen extends StatelessWidget {
                             ),
                           )
                         : SizedBox(
-                            height: 100.h,
-                            child: Obx(() => reportController
-                                    .pendingReportLoading.value
-                                ? ShimmerLoader(
-                                    scrollDirection: Axis.horizontal,
-                                    itemCount: 3,
-                                    width: 200.w,
-                                    height: 90,
-                                    seprator: kWidth10,
-                                  )
-                                : reportController.pendingErrorCheck.value
-                                    ? Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Center(
-                                              child: Text(
-                                            errorMessage,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(fontSize: 13),
-                                            textAlign: TextAlign.center,
-                                          )),
-                                          adjustHieght(10.h),
-                                          Center(
-                                            child: EventButton(
-                                              textColr: Get.isDarkMode
-                                                  ? kblack
-                                                  : kwhite,
-                                              color: LinearGradient(
-                                                  colors: Get.isDarkMode
-                                                      ? [kblack, kblack]
-                                                      : [kblack, kblack]),
-                                              text: 'Try Again',
-                                              onTap: () {
-                                                reportController
-                                                    .fetchPendingReportList();
-                                              },
-                                            ),
+                            width: double.infinity,
+                            child: Obx(
+                              () => reportController.pendingReportLoading.value
+                                  ? SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: List.generate(
+                                          4,
+                                          (index) => Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              ShimmerLoaderTile(
+                                                height: 150.h,
+                                                width: 240.h,
+                                              ),
+                                              adjustWidth(10.w),
+                                            ],
                                           ),
-                                        ],
-                                      )
-                                    : ListView.builder(
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: reportController
-                                            .pendingreportList.length,
-                                        itemBuilder: (context, index) {
-                                          final pendingReport = reportController
-                                              .pendingreportList[index];
-                                          return ReportCard(
-                                            onTap: () {
-                                              GoRouter.of(context).pushNamed(
-                                                  Routes
-                                                      .attendenceReportHistory);
-                                              reportController
-                                                  .fetchReportDetail(
-                                                      caseId:
-                                                          pendingReport.id ??
+                                        ),
+                                      ),
+                                    )
+                                  : reportController.pendingErrorCheck.value
+                                      ? Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Center(
+                                                child: Text(
+                                              errorMessage,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(fontSize: 13),
+                                              textAlign: TextAlign.center,
+                                            )),
+                                            adjustHieght(10.h),
+                                            Center(
+                                              child: EventButton(
+                                                textColr: Get.isDarkMode
+                                                    ? kblack
+                                                    : kwhite,
+                                                color: LinearGradient(
+                                                    colors: Get.isDarkMode
+                                                        ? [kblack, kblack]
+                                                        : [kblack, kblack]),
+                                                text: 'Try Again',
+                                                onTap: () {
+                                                  reportController
+                                                      .fetchPendingReportList();
+                                                },
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      : SingleChildScrollView(
+                                          scrollDirection: Axis.horizontal,
+                                          padding: EdgeInsets.zero,
+                                          child: Row(
+                                            // mainAxisSize: MainAxisSize.min,
+                                            children: List.generate(
+                                                reportController
+                                                    .pendingreportList
+                                                    .length, (index) {
+                                              final pendingReport =
+                                                  reportController
+                                                      .pendingreportList[index];
+                                              return ReportCard(
+                                                onTap: () {
+                                                  GoRouter.of(context)
+                                                      .pushNamed(Routes
+                                                          .attendenceReportHistory);
+                                                  reportController
+                                                      .fetchReportDetail(
+                                                          caseId: pendingReport
+                                                                  .id ??
                                                               '',
-                                                      model: pendingReport);
-                                              reportController.fromAdmin
-                                                  ? pendingReport
-                                                      .responderViewed = false
-                                                  : pendingReport
-                                                      .reporterViewed = false;
-                                            },
-                                            read: reportController.fromAdmin
-                                                ? pendingReport.responderViewed
-                                                : pendingReport.reporterViewed,
-                                            color: kneon.withOpacity(0.2),
-                                            title1:
-                                                pendingReport.reportAbout ?? '',
-                                            status: pendingReport.status ?? '',
-                                            department:
-                                                pendingReport.department ?? '',
-                                            name: pendingReport.name ?? '',
-                                            date: pendingReport.reportedAt,
-                                            icon: Icons.priority_high,
-                                            iconColor: kDarkRed,
-                                            textColor: kblack,
-                                          );
-                                        })),
+                                                          model: pendingReport);
+                                                  reportController.fromAdmin
+                                                      ? pendingReport
+                                                              .responderViewed =
+                                                          false
+                                                      : pendingReport
+                                                              .reporterViewed =
+                                                          false;
+                                                },
+                                                read: reportController.fromAdmin
+                                                    ? pendingReport
+                                                        .responderViewed
+                                                    : pendingReport
+                                                        .reporterViewed,
+                                                color: kneon.withOpacity(0.2),
+                                                title1:
+                                                    pendingReport.reportAbout ??
+                                                        '',
+                                                status:
+                                                    pendingReport.status ?? '',
+                                                department:
+                                                    pendingReport.department ??
+                                                        '',
+                                                name: pendingReport.name ?? '',
+                                                date: pendingReport.reportedAt,
+                                                icon: Icons.priority_high,
+                                                iconColor: kDarkRed,
+                                                textColor: kblack,
+                                              );
+                                            }),
+                                          ),
+                                        ),
+                            ),
                           ),
-                    adjustHieght(15.h),
+                    adjustHieght(10.h),
                     // report history
                     Row(
                       children: [
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.only(left: 5),
-                            child: Text('Report History',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(fontSize: 14.sp)),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text('Report History',
+                                  textAlign: TextAlign.start,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(fontSize: 14.sp)),
+                            ),
                           ),
                         ),
                         // adjustWidth(15),
@@ -278,19 +316,7 @@ class AttendenceReportScreen extends StatelessWidget {
                                     color: knill,
                                     borderRadius: kBorderRadius10,
                                     border: Border.all(
-                                        color:
-                                            //  reportController
-                                            //             .departmentErrorCheckk
-                                            //             .value &&
-                                            //         (reportController
-                                            //                 .selectedResolvedDepartment
-                                            //                 .value
-                                            //                 .id
-                                            //                 ?.isEmpty ??
-                                            //             true)
-                                            //     ? kred
-                                            //     :
-                                            kGreyNormal.withOpacity(0.4))),
+                                        color: kGreyNormal.withOpacity(0.4))),
                                 child: Obx(() {
                                   return DropdownButtonHideUnderline(
                                     child: DropdownButton<Department>(
@@ -313,15 +339,18 @@ class AttendenceReportScreen extends StatelessWidget {
                                       hint: Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 17),
-                                        child: Text(
-                                          reportController
-                                                  .selectedResolvedDepartment
-                                                  .value
-                                                  .department ??
-                                              'Department',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            reportController
+                                                    .selectedResolvedDepartment
+                                                    .value
+                                                    .department ??
+                                                'Department',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
                                         ),
                                       ),
                                       items: reportController.departmentReport
@@ -403,14 +432,10 @@ class AttendenceReportScreen extends StatelessWidget {
                                         },
                                         child: Container(
                                           width: double.infinity.w,
-                                          height: reportController.fromAdmin
-                                              ? 125.h
-                                              : 107.h,
                                           decoration: BoxDecoration(
                                               borderRadius: kBorderRadius10),
                                           child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
+                                            mainAxisSize: MainAxisSize.min,
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                             children: [
@@ -418,10 +443,10 @@ class AttendenceReportScreen extends StatelessWidget {
                                                 padding:
                                                     const EdgeInsets.all(15.0),
                                                 child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
                                                   children: [
                                                     Text(
                                                       resovledData
@@ -475,34 +500,31 @@ class AttendenceReportScreen extends StatelessWidget {
                                                   ],
                                                 ),
                                               ),
-                                              Expanded(
-                                                child: Container(
-                                                  // height: 25.h,
-                                                  width: double.infinity,
-                                                  decoration: const BoxDecoration(
-                                                      color: kneon,
-                                                      borderRadius:
-                                                          BorderRadius.only(
-                                                              bottomRight:
-                                                                  Radius
-                                                                      .circular(
-                                                                          10),
-                                                              bottomLeft: Radius
-                                                                  .circular(
-                                                                      10))),
-                                                  child: Center(
-                                                    child: Text(
-                                                      resovledData.status ==
-                                                              "resolved"
-                                                          ? 'Resolved'
-                                                          : 'Pending',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .displaySmall
-                                                          ?.copyWith(
-                                                              fontSize: 15.sp,
-                                                              color: kwhite),
-                                                    ),
+                                              Container(
+                                                width: double.infinity,
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 5.h),
+                                                decoration: const BoxDecoration(
+                                                    color: kneon,
+                                                    borderRadius:
+                                                        BorderRadius.only(
+                                                            bottomRight: Radius
+                                                                .circular(10),
+                                                            bottomLeft:
+                                                                Radius.circular(
+                                                                    10))),
+                                                child: Center(
+                                                  child: Text(
+                                                    resovledData.status ==
+                                                            "resolved"
+                                                        ? 'Resolved'
+                                                        : 'Pending',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displaySmall
+                                                        ?.copyWith(
+                                                            fontSize: 15.sp,
+                                                            color: kwhite),
                                                   ),
                                                 ),
                                               )
