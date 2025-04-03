@@ -78,6 +78,7 @@ class _AttendanceMiddleThreeTileState extends State<AttendanceMiddleThreeTile> {
             child: Column(
               children: [
                 Expanded(
+                  flex: 3,
                   child: widget.image
                       ? Image.asset(
                           widget.icon,
@@ -90,9 +91,14 @@ class _AttendanceMiddleThreeTileState extends State<AttendanceMiddleThreeTile> {
                           height: 10.h),
                 ),
                 // if (center)
-                Text(
-                  widget.label,
-                  style: Theme.of(context).textTheme.displaySmall,
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      widget.label,
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
+                  ),
                 )
               ],
             ),

@@ -29,29 +29,38 @@ class ClocksContainerWidget extends StatelessWidget {
   Card _card(BuildContext context) {
     return Card(
       elevation: 0,
-      child: SizedBox(
-        width: 90.w,
-        height: 80.h,
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+        // width: 90.w,
+        // height: 80.h,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
+            adjustHieght(4.h),
             CustomClockAnimation(
                 time: useText ? text1 : '09:00',
                 color: color,
                 loading: loading),
             adjustHieght(8.h),
-            Text(
-              text1,
-              style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    fontSize: 14.sp,
-                    color: color,
-                  ),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                text1,
+                style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                      fontSize: 14.sp,
+                      color: color,
+                    ),
+              ),
             ),
-            Text(
-              text2,
-              style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                    fontSize: 11.sp,
-                  ),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                text2,
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontSize: 11.sp,
+                    ),
+              ),
             ),
             adjustHieght(4.h),
           ],
