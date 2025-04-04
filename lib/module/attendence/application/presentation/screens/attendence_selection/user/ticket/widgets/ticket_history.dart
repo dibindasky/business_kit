@@ -1,6 +1,6 @@
 import 'package:bizkit/core/routes/routes.dart';
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_history_appbar.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/ticket/widgets/ticket_history_appbar.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -22,7 +22,7 @@ class AttendenceReportHistoryScreen extends StatefulWidget {
 
 class _AttendenceReportHistoryScreenState
     extends State<AttendenceReportHistoryScreen> {
-  final reportController = Get.find<ReportController>();
+  final reportController = Get.find<TicketController>();
   final accessController = Get.find<AccessController>();
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,4 @@
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,7 +15,7 @@ class AttendenceReportAppbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reportController = Get.find<ReportController>();
+    final reportController = Get.find<TicketController>();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

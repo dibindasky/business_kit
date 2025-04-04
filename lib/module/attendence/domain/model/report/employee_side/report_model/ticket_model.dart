@@ -3,10 +3,10 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'conversation.dart';
 
-part 'report_model.g.dart';
+part 'ticket_model.g.dart';
 
 @JsonSerializable()
-class ReportModel {
+class TicketModel {
   @JsonKey(name: '_id')
   String? id;
 
@@ -42,7 +42,7 @@ class ReportModel {
   @JsonKey(name: 'responder_viewed')
   bool? responderViewed;
 
-  ReportModel({
+  TicketModel({
     this.id,
     this.departmentId,
     this.reportAbout,
@@ -59,8 +59,8 @@ class ReportModel {
     this.responderViewed,
   });
 
-  factory ReportModel.fromJson(Map<String, dynamic> json) {
-    return ReportModel(
+  factory TicketModel.fromJson(Map<String, dynamic> json) {
+    return TicketModel(
       id: json['_id'] as String?,
       departmentId: json['department_id'] as String?,
       reportAbout: json['report_about'] as String?,
@@ -84,13 +84,13 @@ class ReportModel {
   }
 
   Map<String, dynamic> toJson() {
-    final json = _$ReportModelToJson(this);
+    final json = _$TicketModelToJson(this);
     json.removeWhere(
         (key, value) => value == null || (value is String && value.isEmpty));
     return json;
   }
 
-  ReportModel copyWith({
+  TicketModel copyWith({
     String? id,
     String? departmentId,
     String? reportAbout,
@@ -106,7 +106,7 @@ class ReportModel {
     bool? reporterViewed,
     bool? responderViewed,
   }) {
-    return ReportModel(
+    return TicketModel(
       id: id ?? this.id,
       departmentId: departmentId ?? this.departmentId,
       reportAbout: reportAbout ?? this.reportAbout,

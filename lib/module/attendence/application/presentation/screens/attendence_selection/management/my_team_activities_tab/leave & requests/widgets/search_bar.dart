@@ -1,5 +1,5 @@
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -164,7 +164,7 @@ class _AttendenceMsLeaveRequestsSearchBarState
 
   /// Department Selection Dropdown
   Widget _buildDepartmentDropdown(LeaveController leavesController) {
-    final reportController = Get.find<ReportController>();
+    final reportController = Get.find<TicketController>();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5),
       child: Row(
@@ -250,7 +250,7 @@ class _LeaveCustomExpansionTileWidgetState
   @override
   Widget build(BuildContext context) {
     final LeaveController leavesController = Get.find<LeaveController>();
-    final ReportController reportController = Get.find<ReportController>();
+    final TicketController reportController = Get.find<TicketController>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

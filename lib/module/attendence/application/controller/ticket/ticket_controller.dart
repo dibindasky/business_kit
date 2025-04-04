@@ -2,16 +2,16 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:bizkit/module/attendence/data/service/report/report_service.dart';
+import 'package:bizkit/module/attendence/data/service/ticket/ticket_service.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/create_report/create_report.dart';
 import 'package:bizkit/module/attendence/domain/model/attendence/create_report/document.dart';
 import 'package:bizkit/module/attendence/domain/model/report/admin_side/admin_report_query/admin_report_query.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_model/conversation.dart';
-import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_model/report_model.dart';
+import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_model/ticket_model.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department_report_model.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/report_respond/report_respond.dart';
-import 'package:bizkit/module/attendence/domain/repository/service/report_repo.dart';
+import 'package:bizkit/module/attendence/domain/repository/service/ticket_repo.dart';
 import 'package:bizkit/packages/file_picker/file_picker_helper.dart';
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
@@ -21,17 +21,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
-class ReportController extends GetxController {
-  final ReportRepo reportService = ReportService();
+class TicketController extends GetxController {
+  final TicketRepo reportService = TicketService();
 
   ///this varibale for list of resolved report data.
-  RxList<ReportModel> resolvedreportList = <ReportModel>[].obs;
+  RxList<TicketModel> resolvedreportList = <TicketModel>[].obs;
 
   ///this varibale for list of pending report data.
-  RxList<ReportModel> pendingreportList = <ReportModel>[].obs;
+  RxList<TicketModel> pendingreportList = <TicketModel>[].obs;
 
   ///this varibale for detailed report data.
-  Rx<ReportModel> reportDetail = ReportModel().obs;
+  Rx<TicketModel> reportDetail = TicketModel().obs;
 
   ///for loading the fetch pending report
   RxBool pendingReportLoading = false.obs;
@@ -53,11 +53,11 @@ class ReportController extends GetxController {
     pendingreportList.value = [];
     pendingReportLoading.value = true;
     final result = fromAdmin
-        ? await reportService.fetchAdminReportList(
+        ? await reportService.fetchAdminTicketList(
             adminReportQuery: AdminReportQuery(
                 reportType: 'pending',
                 departmentId: selectedPendingDepartment.value.id))
-        : await reportService.fetchReportList(reportType: 'pending');
+        : await reportService.fetchTicketsList(reportType: 'pending');
     result.fold((failed) {
       pendingErrorCheck.value = false;
       showCustomToast(
@@ -86,11 +86,11 @@ class ReportController extends GetxController {
     resolvedreportList.value = [];
     resolvedeportLoading.value = true;
     final result = fromAdmin
-        ? await reportService.fetchAdminReportList(
+        ? await reportService.fetchAdminTicketList(
             adminReportQuery: AdminReportQuery(
                 reportType: 'resolved',
                 departmentId: selectedResolvedDepartment.value.id))
-        : await reportService.fetchReportList(reportType: 'resolved');
+        : await reportService.fetchTicketsList(reportType: 'resolved');
     result.fold((failed) {
       resolveErrorCheck.value = true;
       showCustomToast(
@@ -111,13 +111,13 @@ class ReportController extends GetxController {
   ///function created for fetch the report detail data.
   Future<void> fetchReportDetail(
       {required String caseId,
-      ReportModel? model,
+      TicketModel? model,
       bool refresh = false}) async {
     caseid = caseId;
     if (model != null) {
       reportDetail.value = model;
     } else {
-      reportDetail.value = ReportModel();
+      reportDetail.value = TicketModel();
       fetchDetailLoading.value = true;
     }
     if (reportDetail.value.conversations?.isEmpty ?? true) {
@@ -127,9 +127,9 @@ class ReportController extends GetxController {
       fetchDetailLoading.value = true;
     }
     final result = fromAdmin
-        ? await reportService.fetchAdminReportDetail(
+        ? await reportService.fetchAdminTicketDetail(
             adminReportQuery: AdminReportQuery(caseId: caseId))
-        : await reportService.fetchReportDetail(caseId: caseId);
+        : await reportService.fetchTicketDetail(caseId: caseId);
     result.fold((failed) {
       showCustomToast(message: 'failed to fetch detailed report');
     }, (success) {
@@ -182,7 +182,7 @@ class ReportController extends GetxController {
         reportOrSolution: reportSolutionController.text,
         documents: reportDocuments,
       );
-      final result = await reportService.createReport(createReport: report);
+      final result = await reportService.createTicket(createReport: report);
       result.fold((failed) {
         showCustomToast(message: 'failed to create report');
       }, (success) {
@@ -202,7 +202,7 @@ class ReportController extends GetxController {
     if (departmentReport.value == null) {
       departmentReportLoading.value = true;
     }
-    final result = await reportService.getReportDepartments(
+    final result = await reportService.getTicketDepartments(
         branchIdIfAdmin: branchIdIfAdmin);
     result.fold((failed) {
       // showCustomToast(message: 'failed to fetch department');
@@ -250,7 +250,7 @@ class ReportController extends GetxController {
         reportData.text.isEmpty) return;
     reportRespondLoading.value = true;
     reportString = reportData.text;
-    final result = await reportService.reportRespond(
+    final result = await reportService.ticketRespond(
         reportRepond:
             ReportRespond(caseId: caseid, reportOrSolution: reportString),
         fromAdmin: fromAdmin);
@@ -284,7 +284,7 @@ class ReportController extends GetxController {
   ///function created for marking the report resolve.or re open
   Future<void> reportResolve({bool reOpen = false}) async {
     reportResolveLoading.value = true;
-    final result = await reportService.reportRespond(
+    final result = await reportService.ticketRespond(
         reportRepond: ReportRespond(
             caseId: caseid,
             status: reOpen == true ? '' : 'resolved',

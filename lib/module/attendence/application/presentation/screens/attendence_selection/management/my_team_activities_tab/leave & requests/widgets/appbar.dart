@@ -184,7 +184,7 @@
 // }
 
 import 'package:animate_do/animate_do.dart';
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -202,7 +202,7 @@ class AttendenceMsLeavesAppbar extends StatelessWidget {
   });
 
   void _showFilterBottomSheet(BuildContext context) {
-    final ReportController reportController = Get.find<ReportController>();
+    final TicketController reportController = Get.find<TicketController>();
     // Track filter states
     final RxBool showApproved = false.obs;
     final RxBool showRejected = false.obs;

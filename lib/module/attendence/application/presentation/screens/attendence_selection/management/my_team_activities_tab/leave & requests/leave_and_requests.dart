@@ -1,4 +1,5 @@
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/widgets/appbar.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/widgets/search_bar.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/management/my_team_activities_tab/leave%20&%20requests/widgets/tabs_section.dart';
@@ -8,7 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../../../../utils/constants/colors.dart';
-import '../../../../../../controller/report/report_controller.dart';
 
 class AttendenceMSLeaveAndRequestsScreen extends StatefulWidget {
   const AttendenceMSLeaveAndRequestsScreen({super.key});
@@ -22,7 +22,7 @@ class _AttendenceMSLeaveAndRequestsScreenState
     extends State<AttendenceMSLeaveAndRequestsScreen>
     with TickerProviderStateMixin {
   final LeaveController leaveController = Get.find<LeaveController>();
-  final reportController = Get.find<ReportController>();
+  final reportController = Get.find<TicketController>();
   @override
   void initState() {
     leaveController.upcomingOrPast.value = true;

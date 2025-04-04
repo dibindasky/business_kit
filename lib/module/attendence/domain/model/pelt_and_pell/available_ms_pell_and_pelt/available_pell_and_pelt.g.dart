@@ -15,6 +15,8 @@ AvailablePellAndPelt _$AvailablePellAndPeltFromJson(
       bufferTime: json['buffer_time'] as String?,
       workMode: json['work_mode'] as String?,
       isDefault: json['is_default'] as bool?,
+      temporayDetails: json['temporay_details'] as bool?,
+      requestedDetails: json['requested_details'] as bool?,
       locationCoordinates: (json['location_coordinates'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
@@ -35,6 +37,8 @@ Map<String, dynamic> _$AvailablePellAndPeltToJson(
       'buffer_time': instance.bufferTime,
       'work_mode': instance.workMode,
       'is_default': instance.isDefault,
+      'temporay_details': instance.temporayDetails,
+      'requested_details': instance.requestedDetails,
       'location_coordinates': instance.locationCoordinates,
       '_id': instance.id,
       'from_date': instance.fromDate,

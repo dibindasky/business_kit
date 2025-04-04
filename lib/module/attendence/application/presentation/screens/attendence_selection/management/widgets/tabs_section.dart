@@ -1,4 +1,4 @@
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +21,7 @@ class TabsSection extends StatelessWidget {
       ),
       child: TabBar(
         onTap: (value) {
-          Get.find<ReportController>().fromTab(value == 1);
+          Get.find<TicketController>().fromTab(value == 1);
         },
         indicatorPadding: const EdgeInsets.all(3),
         dividerColor: Colors.transparent,

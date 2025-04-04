@@ -34,8 +34,8 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
-    gh.factory<_i232.ApiService>(() => _i232.ApiService());
     gh.factory<_i1008.TeamService>(() => _i1008.TeamService());
+    gh.factory<_i232.ApiService>(() => _i232.ApiService());
     gh.lazySingleton<_i1008.PathProvider>(() => _i1008.PathProvider());
     gh.lazySingleton<_i209.TaskChatLocalServiceRepo>(
         () => _i578.TaskChatLocalService());

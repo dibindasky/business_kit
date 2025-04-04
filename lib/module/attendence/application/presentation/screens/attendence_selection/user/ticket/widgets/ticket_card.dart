@@ -1,5 +1,5 @@
 import 'package:animate_do/animate_do.dart';
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
 import 'package:bizkit/utils/animations/custom_shrinking_animation.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -144,7 +144,7 @@ class ReportCard extends StatelessWidget {
                       children: [
                         if (read != null && read != true)
                           Flash(
-                            animate: Get.find<ReportController>().fromAdmin
+                            animate: Get.find<TicketController>().fromAdmin
                                 ? false
                                 : true,
                             infinite: true,

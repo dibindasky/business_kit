@@ -2,7 +2,7 @@ import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/attendence/application/controller/holiday/holiday_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/leave/leave_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/rule/rules_controller.dart';
 import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
@@ -22,7 +22,7 @@ class GridViewSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reportController = Get.find<ReportController>();
+    final reportController = Get.find<TicketController>();
     final leavesController = Get.find<LeaveController>();
     final rulesController = Get.find<RulesController>();
     final accessController = Get.find<AccessController>();

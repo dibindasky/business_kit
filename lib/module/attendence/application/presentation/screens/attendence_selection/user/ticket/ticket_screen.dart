@@ -1,7 +1,7 @@
 import 'package:animate_do/animate_do.dart';
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_appbar.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_card.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/ticket/widgets/ticket_appbar.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/ticket/widgets/ticket_card.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
@@ -19,19 +19,21 @@ class AttendenceReportScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reportController = Get.find<ReportController>();
+    final reportController = Get.find<TicketController>();
     return Scaffold(
-        body: SafeArea(
-      child: RefreshIndicator(
-        onRefresh: () async {
-          reportController.fetchPendingReportList();
-          reportController.fetchResolvedReportList();
-        },
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 0),
-            child: Obx(() => Column(
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            reportController.fetchPendingReportList();
+            reportController.fetchResolvedReportList();
+          },
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 14.0, vertical: 0),
+              child: Obx(
+                () => Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     adjustHieght(10.h),
@@ -387,160 +389,175 @@ class AttendenceReportScreen extends StatelessWidget {
                       ],
                     ),
                     adjustHieght(10.h),
-                    Obx(() => reportController.resolvedeportLoading.value
-                        ? ShimmerLoader(
-                            itemCount: 3,
-                            width: 320.w,
-                            height: 75.h,
-                            seprator: kHeight10,
-                          )
-                        : reportController.resolvedreportList.isEmpty
-                            ? ErrorRefreshIndicator(
-                                refreshOrTryAgain:
-                                    !reportController.resolveErrorCheck.value,
-                                onRefresh: () {
-                                  reportController.fetchResolvedReportList(
-                                      refresh: true);
-                                },
-                                errorMessage:
-                                    reportController.resolveErrorCheck.value
-                                        ? 'Try Again'
-                                        : 'There is no resolved report',
-                                image: emptyNodata2,
-                                shrinkWrap: true,
-                              )
-                            : ListView.separated(
-                                physics: const NeverScrollableScrollPhysics(),
-                                shrinkWrap: true,
-                                separatorBuilder: (context, index) => kHeight5,
-                                itemCount:
-                                    reportController.resolvedreportList.length,
-                                itemBuilder: (context, index) {
-                                  final resovledData = reportController
-                                      .resolvedreportList[index];
-                                  return FadeIn(
-                                    animate: true,
-                                    child: Card(
-                                      elevation: 0,
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          GoRouter.of(context).pushNamed(
-                                              Routes.attendenceReportHistory);
-                                          reportController.fetchReportDetail(
-                                              caseId: resovledData.id ?? '',
-                                              model: resovledData);
-                                        },
-                                        child: Container(
-                                          width: double.infinity.w,
-                                          decoration: BoxDecoration(
-                                              borderRadius: kBorderRadius10),
-                                          child: Column(
-                                            mainAxisSize: MainAxisSize.min,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.all(15.0),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Text(
-                                                      resovledData
-                                                              .reportAbout ??
-                                                          '',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .titleMedium
-                                                          ?.copyWith(
-                                                              color: kblack,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold),
-                                                    ),
-                                                    adjustHieght(5.h),
-                                                    (resovledData.name != null)
-                                                        ? Text(
-                                                            resovledData.name ??
-                                                                '',
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .displayMedium
-                                                                ?.copyWith(
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w200))
-                                                        : const SizedBox(),
-                                                    (resovledData.name != null)
-                                                        ? adjustHieght(5.h)
-                                                        : const SizedBox(),
-                                                    Text(
-                                                      resovledData.department ??
-                                                          '',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .displaySmall
-                                                          ?.copyWith(
-                                                              color: kGreyDark),
-                                                    ),
-                                                    adjustHieght(5.h),
-                                                    Text(
-                                                      resovledData.reportedAt ??
-                                                          '',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .displaySmall
-                                                          ?.copyWith(
-                                                              color: kGreyDark),
-                                                    )
-                                                  ],
-                                                ),
-                                              ),
-                                              Container(
-                                                width: double.infinity,
-                                                padding: EdgeInsets.symmetric(
-                                                    vertical: 5.h),
-                                                decoration: const BoxDecoration(
-                                                    color: kneon,
-                                                    borderRadius:
-                                                        BorderRadius.only(
-                                                            bottomRight: Radius
-                                                                .circular(10),
-                                                            bottomLeft:
-                                                                Radius.circular(
-                                                                    10))),
-                                                child: Center(
-                                                  child: Text(
-                                                    resovledData.status ==
-                                                            "resolved"
-                                                        ? 'Resolved'
-                                                        : 'Pending',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall
-                                                        ?.copyWith(
-                                                            fontSize: 15.sp,
-                                                            color: kwhite),
+                    Obx(
+                      () => reportController.resolvedeportLoading.value
+                          ? ShimmerLoader(
+                              itemCount: 3,
+                              width: 320.w,
+                              height: 75.h,
+                              seprator: kHeight10,
+                            )
+                          : reportController.resolvedreportList.isEmpty
+                              ? ErrorRefreshIndicator(
+                                  refreshOrTryAgain:
+                                      !reportController.resolveErrorCheck.value,
+                                  onRefresh: () {
+                                    reportController.fetchResolvedReportList(
+                                        refresh: true);
+                                  },
+                                  errorMessage:
+                                      reportController.resolveErrorCheck.value
+                                          ? 'Try Again'
+                                          : 'There is no resolved report',
+                                  image: emptyNodata2,
+                                  shrinkWrap: true,
+                                )
+                              : ListView.separated(
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  shrinkWrap: true,
+                                  separatorBuilder: (context, index) =>
+                                      kHeight5,
+                                  itemCount: reportController
+                                      .resolvedreportList.length,
+                                  itemBuilder: (context, index) {
+                                    final resovledData = reportController
+                                        .resolvedreportList[index];
+                                    return FadeIn(
+                                      animate: true,
+                                      child: Card(
+                                        elevation: 0,
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            GoRouter.of(context).pushNamed(
+                                                Routes.attendenceReportHistory);
+                                            reportController.fetchReportDetail(
+                                                caseId: resovledData.id ?? '',
+                                                model: resovledData);
+                                          },
+                                          child: Container(
+                                            width: double.infinity.w,
+                                            decoration: BoxDecoration(
+                                                borderRadius: kBorderRadius10),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Padding(
+                                                  padding: const EdgeInsets.all(
+                                                      15.0),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Text(
+                                                        resovledData
+                                                                .reportAbout ??
+                                                            '',
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .titleMedium
+                                                            ?.copyWith(
+                                                                color: kblack,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold),
+                                                      ),
+                                                      adjustHieght(5.h),
+                                                      (resovledData.name !=
+                                                              null)
+                                                          ? Text(
+                                                              resovledData
+                                                                      .name ??
+                                                                  '',
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .displayMedium
+                                                                  ?.copyWith(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w200))
+                                                          : const SizedBox(),
+                                                      (resovledData.name !=
+                                                              null)
+                                                          ? adjustHieght(5.h)
+                                                          : const SizedBox(),
+                                                      Text(
+                                                        resovledData
+                                                                .department ??
+                                                            '',
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .displaySmall
+                                                            ?.copyWith(
+                                                                color:
+                                                                    kGreyDark),
+                                                      ),
+                                                      adjustHieght(5.h),
+                                                      Text(
+                                                        resovledData
+                                                                .reportedAt ??
+                                                            '',
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .displaySmall
+                                                            ?.copyWith(
+                                                                color:
+                                                                    kGreyDark),
+                                                      )
+                                                    ],
                                                   ),
                                                 ),
-                                              )
-                                            ],
+                                                Container(
+                                                  width: double.infinity,
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: 5.h),
+                                                  decoration: const BoxDecoration(
+                                                      color: kneon,
+                                                      borderRadius:
+                                                          BorderRadius.only(
+                                                              bottomRight:
+                                                                  Radius
+                                                                      .circular(
+                                                                          10),
+                                                              bottomLeft: Radius
+                                                                  .circular(
+                                                                      10))),
+                                                  child: Center(
+                                                    child: Text(
+                                                      resovledData.status ==
+                                                              "resolved"
+                                                          ? 'Resolved'
+                                                          : 'Pending',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall
+                                                          ?.copyWith(
+                                                              fontSize: 15.sp,
+                                                              color: kwhite),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  );
-                                },
-                              ))
+                                    );
+                                  },
+                                ),
+                    )
                   ],
-                )),
+                ),
+              ),
+            ),
           ),
         ),
       ),
-    ));
+    );
   }
 }

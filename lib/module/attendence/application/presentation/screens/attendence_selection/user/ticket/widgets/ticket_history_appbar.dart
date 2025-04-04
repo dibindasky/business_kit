@@ -1,4 +1,4 @@
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
@@ -13,7 +13,7 @@ class AttendenceReportHistoryAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reportController = Get.find<ReportController>();
+    final reportController = Get.find<TicketController>();
     return Obx(() => Column(
           children: [
             Row(
