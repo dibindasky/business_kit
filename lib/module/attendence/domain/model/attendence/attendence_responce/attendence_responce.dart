@@ -1,3 +1,4 @@
+import 'package:bizkit/core/routes/route_generator.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import 'attendance.dart';
@@ -31,4 +32,9 @@ class AttendenceResponce {
   }
 
   Map<String, dynamic> toJson() => _$AttendenceResponceToJson(this);
+
+  bool showLateReasonField() {
+    if (attendance?.lateLoginRequestId != null) return false;
+    return true;
+  }
 }

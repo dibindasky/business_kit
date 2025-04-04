@@ -159,13 +159,15 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
       itemCount: leavesController.leavesrequests.length,
       itemBuilder: (context, index) {
         final data = leavesController.leavesrequests[index];
+        final color = data.status == 'approved'
+            ? kgreen
+            : data.status == 'rejected'
+                ? kDarkRed
+                : kyellow;
         return FadeInRight(
           child: HolidayOrLeaveCard(
-            borderClr: data.status == 'approved'
-                ? kgreen
-                : data.status == 'rejected'
-                    ? kDarkRed
-                    : kyellow,
+            borderClr: color,
+            descriptionClr: color,
             description: data.status?.capitalizeFirstChar() ?? '',
             subtitles: (data.customDates?.isNotEmpty ?? false)
                 ? (data.customDates!)

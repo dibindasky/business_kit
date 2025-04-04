@@ -174,6 +174,7 @@ lateLoginEarlyLogoutDialog({required BuildContext context}) {
                       validate: Validate.notNull,
                       controller: controller.earlyLoginLogoutReasonController,
                       maxLines: 3,
+                      maxlegth: 250,
                       labelText:
                           'Reason for ${controller.selectedRequestString.value}',
                     ),

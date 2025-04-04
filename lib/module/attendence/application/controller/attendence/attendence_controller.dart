@@ -49,6 +49,10 @@ class AttendenceController extends GetxController {
   /// break label text controller
   final TextEditingController breakLabelController = TextEditingController();
 
+  /// late logitn clockin text controller
+  final TextEditingController lateReasonClockinController =
+      TextEditingController();
+
   /// brak validation form key
   final formkey = GlobalKey<FormState>();
 
@@ -405,6 +409,7 @@ class AttendenceController extends GetxController {
       loginLocation: location.map((e) => e.toString()).toList(),
       selectedWorkMode: selectedWorkMode.value,
       locationString: await getcurrentLocation(),
+      lateLoginReason: lateReasonClockinController.text.trim(),
     ));
 
     result.fold(

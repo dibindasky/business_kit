@@ -392,7 +392,9 @@ class PeltAndPellController extends GetxController {
     final result = await pellAndPeltService.msAcceptOrReject(
         pellAndPeltAcceptOrReject: pellAndPeltAcceptOrReject!);
     result.fold((failure) {
-      showCustomToast(message: 'failed to accept or reject the pell and pelt');
+      showCustomToast(
+          message:
+              'failed to ${pellAndPeltAcceptOrReject.status ?? 'perform action in'} pell & pelt');
     }, (success) {
       var pellIndex = msPellAndPeltPendingList.indexWhere(
           (value) => value.id == pellAndPeltAcceptOrReject.requestId);
@@ -404,8 +406,8 @@ class PeltAndPellController extends GetxController {
       msPellAndPeltPendingList.removeAt(pellIndex);
       showCustomToast(
           message:
-              'successfully ${pellAndPeltAcceptOrReject.status == 'rejected' ? "rejected" : "accepted"} pell & pelt request');
+              'successfully ${pellAndPeltAcceptOrReject.status} pell & pelt request');
     });
-    acceptOrRejectListLoading.add(pellAndPeltAcceptOrReject.requestId ?? '');
+    acceptOrRejectListLoading.remove(pellAndPeltAcceptOrReject.requestId ?? '');
   }
 }

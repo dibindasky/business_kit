@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:json_annotation/json_annotation.dart';
 
 import 'available_pell_and_pelt.dart';
@@ -49,4 +51,22 @@ class PeltAndPellDetails {
   }
 
   Map<String, dynamic> toJson() => _$PeltAndPellDetailsToJson(this);
+
+  bool showLateReasonField() {
+    if (availablePellAndPelt?.loginTime == null) return false;
+    final time = (availablePellAndPelt?.loginTime?.split(':') ?? ['00', '00'])
+        .map((e) => int.parse(e))
+        .toList();
+    final today = DateTime.now();
+    final date = DateTime(today.year, today.month, today.day)
+        .add(Duration(hours: time.first, minutes: time.last));
+    if (date
+        .add(Duration(
+            minutes:
+                int.tryParse(availablePellAndPelt?.bufferTime ?? "0") ?? 0))
+        .isBefore(DateTime.now())) {
+      return true;
+    }
+    return false;
+  }
 }
