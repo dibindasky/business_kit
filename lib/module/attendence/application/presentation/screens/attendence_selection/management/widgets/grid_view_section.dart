@@ -7,7 +7,9 @@ import 'package:bizkit/module/attendence/application/controller/rule/rules_contr
 import 'package:bizkit/module/attendence/application/controller/team/team_controller.dart';
 import 'package:bizkit/module/attendence/domain/model/report/employee_side/department_report_model/department.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
@@ -63,15 +65,17 @@ class GridViewSection extends StatelessWidget {
       },
     ];
     return Expanded(
-      child: TabBarView(
-        physics: const NeverScrollableScrollPhysics(),
-        controller: tabController,
+      child: Column(
+        // physics: const NeverScrollableScrollPhysics(),
+        // controller: tabController,
         children: [
           AttendenceSelectionGridView(
+            tab: 'My Activities',
             images: myActivitiesImageUrls,
             onTaps: myActivitiesOnTaps,
             titles: myActivitiesTitles,
           ),
+          adjustHieght(20.h),
           // if user have access to management side.. then only show the tab
           if (Get.find<AccessController>().showAttendaceManagementTab.value)
             Obx(() {
@@ -140,6 +144,7 @@ class GridViewSection extends StatelessWidget {
                 title.add(myTeamActivitiesTitles[4]);
               }
               return AttendenceSelectionGridView(
+                tab: 'My Team Activities',
                 images: images,
                 onTaps: myTeamActivitiesOnTaps,
                 titles: title,

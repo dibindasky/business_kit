@@ -85,7 +85,7 @@ const List<String> titles = [
   'Leaves',
   'Rules',
   'Team Timesheet',
-  'Report',
+  'Tickets',
   'Calendar',
   'PELT&PELL',
 ];
@@ -144,7 +144,7 @@ const List<String> myTeamActivitiesTitles = [
   'Calendar',
   'Leaves & Requests',
   'PELT&PELL',
-  'Reports'
+  'Tickets'
 ];
 // ================ My Activities Tab GridView - Management Side ================
 

@@ -36,8 +36,8 @@ class _AttendenceSelectionManagementSideState
                   const AttendenceAppBar(),
                   adjustHieght(15.h),
                   // if user have access to management side.. then only show the tab
-                  if (accessController.showAttendaceManagementTab.value)
-                    TabsSection(tabController: tabController),
+                  // if (accessController.showAttendaceManagementTab.value)
+                  //   TabsSection(tabController: tabController),
                   adjustHieght(15.h),
                   if (!accessController.accessCheckingLoading.value)
                     GridViewSection(tabController: tabController)
