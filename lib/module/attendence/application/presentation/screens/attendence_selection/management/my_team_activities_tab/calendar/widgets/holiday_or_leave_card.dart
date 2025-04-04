@@ -9,6 +9,7 @@ class HolidayOrLeaveCard extends StatelessWidget {
   final List<String>? subtitles;
   final String description;
   final Color borderClr;
+  final Color descriptionClr;
 
   const HolidayOrLeaveCard({
     super.key,
@@ -17,6 +18,7 @@ class HolidayOrLeaveCard extends StatelessWidget {
     this.subtitles,
     required this.description,
     required this.borderClr,
+    this.descriptionClr = kblack,
   });
 
   @override
@@ -67,7 +69,9 @@ class HolidayOrLeaveCard extends StatelessWidget {
             adjustHieght(2.h),
             Text(
               description,
-              style: Theme.of(context).textTheme.displaySmall,
+              style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                color: descriptionClr,
+              ),
             ),
           ],
         ),
