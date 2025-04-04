@@ -48,11 +48,11 @@ GetTaskResponce _$GetTaskResponceFromJson(Map<String, dynamic> json) =>
           .toList(),
       updatedAt: json['updated_at'] as String?,
       updatedField: json['updated_field'] as String?,
-    )
-      ..localId = json['localId'] as int?
-      ..taskType = json['taskType'] as String?
-      ..spotlightOn = json['spotlightOn'] as bool?
-      ..isPinned = json['isPinned'] as bool?;
+      isPinned: json['isPinned'] as bool?,
+      localId: json['localId'] as int?,
+      spotlightOn: json['spotlightOn'] as bool?,
+      taskType: json['taskType'] as String?,
+    );
 
 Map<String, dynamic> _$GetTaskResponceToJson(GetTaskResponce instance) =>
     <String, dynamic>{

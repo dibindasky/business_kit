@@ -1,12 +1,12 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'report_model.dart';
+part of 'ticket_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-ReportModel _$ReportModelFromJson(Map<String, dynamic> json) => ReportModel(
+TicketModel _$TicketModelFromJson(Map<String, dynamic> json) => TicketModel(
       id: json['_id'] as String?,
       departmentId: json['department_id'] as String?,
       reportAbout: json['report_about'] as String?,
@@ -27,7 +27,7 @@ ReportModel _$ReportModelFromJson(Map<String, dynamic> json) => ReportModel(
       responderViewed: json['responder_viewed'] as bool?,
     );
 
-Map<String, dynamic> _$ReportModelToJson(ReportModel instance) =>
+Map<String, dynamic> _$TicketModelToJson(TicketModel instance) =>
     <String, dynamic>{
       '_id': instance.id,
       'department_id': instance.departmentId,

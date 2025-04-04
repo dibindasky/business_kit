@@ -1,6 +1,6 @@
 import 'package:bizkit/core/routes/routes.dart';
-import 'package:bizkit/module/attendence/application/controller/report/report_controller.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_history_appbar.dart';
+import 'package:bizkit/module/attendence/application/controller/ticket/ticket_controller.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/ticket/widgets/ticket_history_appbar.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -12,17 +12,17 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
-class AttendenceReportHistoryScreen extends StatefulWidget {
-  const AttendenceReportHistoryScreen({super.key});
+class AttendenceTicketHistoryScreen extends StatefulWidget {
+  const AttendenceTicketHistoryScreen({super.key});
 
   @override
-  _AttendenceReportHistoryScreenState createState() =>
-      _AttendenceReportHistoryScreenState();
+  _AttendenceTicketHistoryScreenState createState() =>
+      _AttendenceTicketHistoryScreenState();
 }
 
-class _AttendenceReportHistoryScreenState
-    extends State<AttendenceReportHistoryScreen> {
-  final reportController = Get.find<ReportController>();
+class _AttendenceTicketHistoryScreenState
+    extends State<AttendenceTicketHistoryScreen> {
+  final reportController = Get.find<TicketController>();
   final accessController = Get.find<AccessController>();
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class _AttendenceReportHistoryScreenState
         child: Column(
           children: [
             adjustHieght(10),
-            const AttendenceReportHistoryAppBar(title: 'Report History'),
+            const AttendenceTicketHistoryAppBar(title: 'Report History'),
             Align(
                 alignment: Alignment.topCenter,
                 child: CustomExpansionTileWidget(

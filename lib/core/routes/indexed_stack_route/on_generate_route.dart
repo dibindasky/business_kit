@@ -16,9 +16,9 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/leaves/widgets/add_new_leave.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/pelt_and_pell_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/pelt&pell/widgets/pelt_and_pell_request_to_change.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/report_screen.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/create_new_report.dart';
-import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/report/widgets/report_history.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/ticket/ticket_screen.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/ticket/widgets/create_new_ticket.dart';
+import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/ticket/widgets/ticket_history.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/user/timesheet/time_sheet_screen.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/home/home_screen.dart';
 import 'package:bizkit/module/task/application/presentation/screens/calender_view/calender_view.dart';
@@ -128,10 +128,10 @@ class RouteGenerator {
             builder: (ctx) => const AttendenceAddNewLeaveScreen());
       case Routes.attendenceCreateNewReport:
         return MaterialPageRoute(
-            builder: (ctx) => const AttendenceCreateNewReportScreen());
+            builder: (ctx) => const AttendenceCreateNewTicketScreen());
       case Routes.attendenceReportHistory:
         return MaterialPageRoute(
-            builder: (ctx) => const AttendenceReportHistoryScreen());
+            builder: (ctx) => const AttendenceTicketHistoryScreen());
       case Routes.attendencePeltAndPellRequestChange:
         return MaterialPageRoute(
             builder: (ctx) => const AttendencePPRequestToChangeScreen());
