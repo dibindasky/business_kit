@@ -120,7 +120,14 @@ class _AttendenceTicketHistoryScreenState
                                 },
                               ),
                             )
-                          : const SizedBox();
+                          : SizedBox(
+                              child: Text(
+                              'No Attachments Found',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(color: kGreyNormal),
+                            ));
                     }),
                   ],
                   child: Container(

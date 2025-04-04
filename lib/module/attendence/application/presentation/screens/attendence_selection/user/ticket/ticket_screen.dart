@@ -101,8 +101,24 @@ class AttendenceReportScreen extends StatelessWidget {
                                                     CircularProgressIndicator(
                                                   strokeWidth: 2,
                                                 ))
-                                            : const Icon(Icons
-                                                .keyboard_arrow_down_rounded),
+                                            : reportController
+                                                        .selectedPendingDepartment
+                                                        .value
+                                                        .department !=
+                                                    null
+                                                ? InkWell(
+                                                    onTap: () {
+                                                      reportController
+                                                          .selectedPendingDepartment
+                                                          .value = Department();
+                                                      reportController
+                                                          .fetchPendingReportList();
+                                                    },
+                                                    child:
+                                                        const Icon(Icons.close),
+                                                  )
+                                                : const Icon(Icons
+                                                    .keyboard_arrow_down_rounded),
                                       ),
                                       hint: Padding(
                                         padding: const EdgeInsets.symmetric(
@@ -335,8 +351,24 @@ class AttendenceReportScreen extends StatelessWidget {
                                                     CircularProgressIndicator(
                                                   strokeWidth: 2,
                                                 ))
-                                            : const Icon(Icons
-                                                .keyboard_arrow_down_rounded),
+                                            : reportController
+                                                        .selectedResolvedDepartment
+                                                        .value
+                                                        .department !=
+                                                    null
+                                                ? InkWell(
+                                                    onTap: () {
+                                                      reportController
+                                                          .selectedResolvedDepartment
+                                                          .value = Department();
+                                                      reportController
+                                                          .fetchResolvedReportList();
+                                                    },
+                                                    child:
+                                                        const Icon(Icons.close),
+                                                  )
+                                                : const Icon(Icons
+                                                    .keyboard_arrow_down_rounded),
                                       ),
                                       hint: Padding(
                                         padding: const EdgeInsets.symmetric(
