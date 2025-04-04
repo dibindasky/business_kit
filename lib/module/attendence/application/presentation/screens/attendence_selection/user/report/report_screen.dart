@@ -36,7 +36,7 @@ class AttendenceReportScreen extends StatelessWidget {
                   children: [
                     adjustHieght(10.h),
                     const AttendenceReportAppbar(
-                      title: 'Report',
+                      title: 'Ticket',
                     ),
                     // adjustHieght(15.h),
                     // const AttendenceReportSearchbar(),
@@ -50,7 +50,7 @@ class AttendenceReportScreen extends StatelessWidget {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                'Pending Reports',
+                                'Pending Tickets',
                                 textAlign: TextAlign.start,
                                 style: Theme.of(context)
                                     .textTheme
@@ -297,7 +297,7 @@ class AttendenceReportScreen extends StatelessWidget {
                             padding: const EdgeInsets.only(left: 5),
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: Text('Report History',
+                              child: Text('Ticket History',
                                   textAlign: TextAlign.start,
                                   style: Theme.of(context)
                                       .textTheme

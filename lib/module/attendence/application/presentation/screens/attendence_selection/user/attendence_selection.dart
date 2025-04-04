@@ -25,6 +25,7 @@ class AttendenceSelection extends StatelessWidget {
               const AttendenceAppBar(),
               adjustHieght(45.h),
               AttendenceSelectionGridView(
+                tab: 'Attendance',
                 images: imageUrls,
                 titles: titles,
                 onTaps: [
