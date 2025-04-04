@@ -7,9 +7,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
-class AttendenceReportHistoryAppBar extends StatelessWidget {
+class AttendenceTicketHistoryAppBar extends StatelessWidget {
   final String title;
-  const AttendenceReportHistoryAppBar({super.key, required this.title});
+  const AttendenceTicketHistoryAppBar({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {

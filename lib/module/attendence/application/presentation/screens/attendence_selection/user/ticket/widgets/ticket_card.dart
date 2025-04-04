@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class ReportCard extends StatelessWidget {
+class TicketCard extends StatelessWidget {
   final Color color;
   final Color textColor;
   final String title1;
@@ -20,7 +20,7 @@ class ReportCard extends StatelessWidget {
   final Color? iconColor;
   final VoidCallback? onTap;
 
-  const ReportCard({
+  const TicketCard({
     super.key,
     required this.color,
     required this.title1,

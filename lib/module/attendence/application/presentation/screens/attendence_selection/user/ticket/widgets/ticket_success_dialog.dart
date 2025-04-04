@@ -6,7 +6,7 @@ import '../../../../../../../../../utils/constants/colors.dart';
 import '../../../../../../../../../utils/constants/constant.dart';
 import '../../../../../../../../../utils/widgets/event_button.dart';
 
-showReportSuccessDialog({required BuildContext context}) {
+showTicketSuccessDialog({required BuildContext context}) {
   return showDialog(
     context: context,
     builder: (context) {

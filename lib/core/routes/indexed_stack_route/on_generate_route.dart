@@ -128,10 +128,10 @@ class RouteGenerator {
             builder: (ctx) => const AttendenceAddNewLeaveScreen());
       case Routes.attendenceCreateNewReport:
         return MaterialPageRoute(
-            builder: (ctx) => const AttendenceCreateNewReportScreen());
+            builder: (ctx) => const AttendenceCreateNewTicketScreen());
       case Routes.attendenceReportHistory:
         return MaterialPageRoute(
-            builder: (ctx) => const AttendenceReportHistoryScreen());
+            builder: (ctx) => const AttendenceTicketHistoryScreen());
       case Routes.attendencePeltAndPellRequestChange:
         return MaterialPageRoute(
             builder: (ctx) => const AttendencePPRequestToChangeScreen());

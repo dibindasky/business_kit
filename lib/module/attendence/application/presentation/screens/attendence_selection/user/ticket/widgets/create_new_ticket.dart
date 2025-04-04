@@ -14,16 +14,16 @@ import 'package:iconsax/iconsax.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import '../../../../../../../../../utils/widgets/event_button.dart';
 
-class AttendenceCreateNewReportScreen extends StatefulWidget {
-  const AttendenceCreateNewReportScreen({super.key});
+class AttendenceCreateNewTicketScreen extends StatefulWidget {
+  const AttendenceCreateNewTicketScreen({super.key});
 
   @override
-  State<AttendenceCreateNewReportScreen> createState() =>
-      _AttendenceCreateNewReportScreenState();
+  State<AttendenceCreateNewTicketScreen> createState() =>
+      _AttendenceCreateNewTicketScreenState();
 }
 
-class _AttendenceCreateNewReportScreenState
-    extends State<AttendenceCreateNewReportScreen> {
+class _AttendenceCreateNewTicketScreenState
+    extends State<AttendenceCreateNewTicketScreen> {
   String? reportType;
   // String? departmentType;
   final reportController = Get.find<TicketController>();

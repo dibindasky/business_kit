@@ -37,7 +37,7 @@ class AttendenceReportScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     adjustHieght(10.h),
-                    const AttendenceReportAppbar(
+                    const AttendenceTicketAppbar(
                       title: 'Ticket',
                     ),
                     // adjustHieght(15.h),
@@ -246,7 +246,7 @@ class AttendenceReportScreen extends StatelessWidget {
                                               final pendingReport =
                                                   reportController
                                                       .pendingreportList[index];
-                                              return ReportCard(
+                                              return TicketCard(
                                                 onTap: () {
                                                   GoRouter.of(context)
                                                       .pushNamed(Routes

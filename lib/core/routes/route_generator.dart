@@ -1291,7 +1291,7 @@ class GoRouterConfig {
       pageBuilder: (context, state) {
         return FadeTransitionPage(
           key: state.pageKey,
-          child: const AttendenceCreateNewReportScreen(),
+          child: const AttendenceCreateNewTicketScreen(),
         );
       },
     ),
@@ -1303,7 +1303,7 @@ class GoRouterConfig {
       pageBuilder: (context, state) {
         return FadeTransitionPage(
           key: state.pageKey,
-          child: const AttendenceReportHistoryScreen(),
+          child: const AttendenceTicketHistoryScreen(),
         );
       },
     ),

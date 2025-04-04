@@ -9,9 +9,9 @@ import 'package:iconsax/iconsax.dart';
 import '../../../../../../../../../core/routes/routes.dart';
 import '../../../../../../../../../utils/constants/colors.dart';
 
-class AttendenceReportAppbar extends StatelessWidget {
+class AttendenceTicketAppbar extends StatelessWidget {
   final String title;
-  const AttendenceReportAppbar({super.key, required this.title});
+  const AttendenceTicketAppbar({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
