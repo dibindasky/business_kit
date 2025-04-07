@@ -69,6 +69,8 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                         height: 300.h,
                         child: Obx(() {
                           final date = DateTime.now();
+                          bool toDayLeave = false;
+                          bool toDayHoliday = false;
 
                           // Extract blackout dates from leaves
                           List<DateTime> blackoutDates = [];
@@ -90,19 +92,40 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                         d.isBefore(toDate
                                             .add(const Duration(days: 1)));
                                         d = d.add(const Duration(days: 1))) {
-                                      blackoutDates.add(d);
+                                      if (date.year == d.year &&
+                                          date.month == d.month &&
+                                          date.day == d.day) {
+                                        toDayLeave = true;
+                                      } else {
+                                        blackoutDates.add(d);
+                                      }
                                     }
                                   } else if (leave.fromDate != null) {
-                                    blackoutDates
-                                        .add(DateTime.parse(leave.fromDate!));
+                                    final fromDate =
+                                        DateTime.parse(leave.fromDate!);
+
+                                    if (date.year == fromDate.year &&
+                                        date.month == fromDate.month &&
+                                        date.day == fromDate.day) {
+                                      toDayLeave = true;
+                                    } else {
+                                      blackoutDates.add(fromDate);
+                                    }
                                   }
 
                                   // Add custom dates if available
                                   if (leave.customDates != null &&
                                       leave.customDates!.isNotEmpty) {
                                     for (String dateStr in leave.customDates!) {
-                                      blackoutDates
-                                          .add(DateTime.parse(dateStr));
+                                      final customDay = DateTime.parse(dateStr);
+
+                                      if (date.year == customDay.year &&
+                                          date.month == customDay.month &&
+                                          date.day == customDay.day) {
+                                        toDayLeave = true;
+                                      } else {
+                                        blackoutDates.add(customDay);
+                                      }
                                     }
                                   }
                                 }
@@ -118,13 +141,45 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                             try {
                               if (holiday.date != null &&
                                   holiday.date!.isNotEmpty) {
-                                specialDates.add(DateTime.parse(holiday.date!));
+                                final holiDayDate =
+                                    DateTime.parse(holiday.date!);
+                                if (date.year == holiDayDate.year &&
+                                    date.month == holiDayDate.month &&
+                                    date.day == holiDayDate.day) {
+                                  toDayHoliday = true;
+                                } else {
+                                  specialDates.add(holiDayDate);
+                                }
                               }
                             } catch (e) {
                               debugPrint("Error parsing holiday date: $e");
                             }
                           }
-
+                          final todayTextStyle = Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(
+                                  color: kneon, fontWeight: FontWeight.w900);
+                          final specialDatesTextStyle = Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(color: kOrange);
+                          final specialDatesDecoration = BoxDecoration(
+                            color: kOrange.withOpacity(0.05),
+                            border: Border.all(
+                                color: kOrange.withOpacity(0.5), width: 1),
+                            shape: BoxShape.circle,
+                          );
+                          final blackoutDateTextStyle = Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(color: kred);
+                          final blackoutDatesDecoration = BoxDecoration(
+                            color: kred.withOpacity(0.05),
+                            border: Border.all(
+                                color: kred.withOpacity(0.5), width: 1),
+                            shape: BoxShape.circle,
+                          );
                           return SfDateRangePicker(
                             onViewChanged: (data) {
                               /// to avoid unnecessary call in the initial building
@@ -166,39 +221,26 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                               blackoutDates: specialDates,
                             ),
                             monthCellStyle: DateRangePickerMonthCellStyle(
-                              // todayCellDecoration: BoxDecoration(
-                              //   color: kneon,
-                              //   border: Border.all(color: kneon, width: 1),
-                              //   shape: BoxShape.circle,
-                              // ),
-                              todayTextStyle: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(
-                                      color: kneon,
-                                      fontWeight: FontWeight.w900),
+                              todayCellDecoration: BoxDecoration(
+                                color: (toDayHoliday
+                                    ? kred.withOpacity(0.1)
+                                    : toDayLeave
+                                        ? kOrange.withOpacity(0.1)
+                                        : knill),
+                                border: Border.all(color: kneon, width: 1),
+                                shape: BoxShape.circle,
+                              ),
+                              todayTextStyle: toDayHoliday
+                                  ? blackoutDateTextStyle
+                                  : toDayLeave
+                                      ? specialDatesTextStyle
+                                      : todayTextStyle,
                               textStyle:
                                   Theme.of(context).textTheme.displaySmall,
-                              specialDatesTextStyle: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(color: kOrange),
-                              specialDatesDecoration: BoxDecoration(
-                                color: kOrange.withOpacity(0.05),
-                                border: Border.all(
-                                    color: kOrange.withOpacity(0.5), width: 1),
-                                shape: BoxShape.circle,
-                              ),
-                              blackoutDateTextStyle: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(color: kred),
-                              blackoutDatesDecoration: BoxDecoration(
-                                color: kred.withOpacity(0.05),
-                                border: Border.all(
-                                    color: kred.withOpacity(0.5), width: 1),
-                                shape: BoxShape.circle,
-                              ),
+                              specialDatesTextStyle: specialDatesTextStyle,
+                              specialDatesDecoration: specialDatesDecoration,
+                              blackoutDateTextStyle: blackoutDateTextStyle,
+                              blackoutDatesDecoration: blackoutDatesDecoration,
                             ),
                             showTodayButton: false,
                             headerStyle: DateRangePickerHeaderStyle(
