@@ -221,20 +221,12 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                               blackoutDates: specialDates,
                             ),
                             monthCellStyle: DateRangePickerMonthCellStyle(
-                              todayCellDecoration: BoxDecoration(
-                                color: (toDayHoliday
-                                    ? kred.withOpacity(0.1)
-                                    : toDayLeave
-                                        ? kOrange.withOpacity(0.1)
-                                        : knill),
-                                border: Border.all(color: kneon, width: 1),
-                                shape: BoxShape.circle,
-                              ),
-                              todayTextStyle: toDayHoliday
-                                  ? blackoutDateTextStyle
+                              todayCellDecoration: toDayHoliday
+                                  ? blackoutDatesDecoration
                                   : toDayLeave
-                                      ? specialDatesTextStyle
-                                      : todayTextStyle,
+                                      ? specialDatesDecoration
+                                      : null,
+                              todayTextStyle: todayTextStyle,
                               textStyle:
                                   Theme.of(context).textTheme.displaySmall,
                               specialDatesTextStyle: specialDatesTextStyle,

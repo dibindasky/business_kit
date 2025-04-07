@@ -91,23 +91,51 @@ class _AttendenceCalenderScreenState extends State<AttendenceCalenderScreen>
                       ),
                     ),
                     SizedBox(height: 10.h),
-                    TabBar(
-                      controller: _tabController,
-                      overlayColor: WidgetStateProperty.all(knill),
-                      padding: EdgeInsets.symmetric(horizontal: 10.w),
-                      unselectedLabelColor: kGreyNormal,
-                      labelColor: kneon,
-                      labelStyle: Theme.of(context).textTheme.displaySmall,
-                      dividerColor: kGreyNormal.withOpacity(0.2),
-                      tabs: const [
-                        Tab(child: Text('Leaves')),
-                        Tab(child: Text('Holidays')),
-                      ],
+                    Container(
+                      // height: 45.h,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: kneon,
+                        ),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(23),
+                        ),
+                      ),
+                      child: TabBar(
+                        isScrollable: false,
+                        physics: const NeverScrollableScrollPhysics(),
+                        indicatorPadding: const EdgeInsets.all(3),
+                        dividerColor: Colors.transparent,
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        controller: _tabController,
+                        indicator: BoxDecoration(
+                          color: kneon,
+                          borderRadius: kBorderRadius20,
+                        ),
+                        labelStyle: Theme.of(context).textTheme.bodySmall,
+                        labelColor: kwhite,
+                        automaticIndicatorColorAdjustment: true,
+                        unselectedLabelStyle:
+                            Theme.of(context).textTheme.displaySmall,
+                        tabs: const [
+                          Tab(
+                            child: Text(
+                              'Leaves',
+                            ),
+                          ),
+                          Tab(
+                            child: Text(
+                              'Holidays',
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(height: 10.h),
                     SizedBox(
                       height: 400.h,
                       child: TabBarView(
+                        physics: const NeverScrollableScrollPhysics(),
                         controller: _tabController,
                         children: [
                           Obx(() => _buildLeavesTab(leavesController)),
