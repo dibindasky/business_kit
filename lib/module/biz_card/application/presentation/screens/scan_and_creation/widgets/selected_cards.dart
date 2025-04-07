@@ -157,18 +157,19 @@ class _SelectedCardsState extends State<SelectedCards> {
                                 color: Theme.of(context).colorScheme.primary),
                           ),
                         ),
-                      if (textExtractionController.pickedImageUrl.isNotEmpty)
-                        Positioned(
-                          right: 10.h,
-                          top: 0.h,
-                          child: IconButton(
-                            onPressed: () {
-                              textExtractionController.deleteImage();
-                            },
-                            icon: Icon(Icons.delete_outlined,
-                                color: Theme.of(context).colorScheme.primary),
-                          ),
-                        )
+                      if (!textExtractionController.continueLoading.value)
+                        if (textExtractionController.pickedImageUrl.isNotEmpty)
+                          Positioned(
+                            right: 10.h,
+                            top: 0.h,
+                            child: IconButton(
+                              onPressed: () {
+                                textExtractionController.deleteImage();
+                              },
+                              icon: Icon(Icons.delete_outlined,
+                                  color: Theme.of(context).colorScheme.primary),
+                            ),
+                          )
                     ],
                   ),
                 )),
