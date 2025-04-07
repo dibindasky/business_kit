@@ -149,6 +149,7 @@ showClockInOrTrunOnLocationDialog({required BuildContext context}) {
                             maxlegth: 250,
                             labelText: 'Late Login Reason',
                             maxLines: 3,
+                            textCapitalization: TextCapitalization.sentences,
                           ),
                         adjustHieght(10.h),
                         Obx(
