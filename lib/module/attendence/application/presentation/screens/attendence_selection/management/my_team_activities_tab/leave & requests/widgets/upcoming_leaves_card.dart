@@ -283,16 +283,19 @@ class UpcomingLeavesCard extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 10.h),
-              if (accessController
+              if (ifPastOrUpcoming ||
+                  accessController
                       .accessToLeaveManagementApprovalOrRejection.isFalse ||
                   leaveStatus == 'cancelled')
                 Container(
                   height: 33.h,
                   decoration: BoxDecoration(
                     border: Border.all(
-                      color: leaveStatus == 'cancelled' ? kred : knill,
+                      color: (leaveStatus == 'cancelled' || ifPastOrUpcoming)
+                          ? kred
+                          : knill,
                     ),
-                    color: leaveStatus == 'cancelled'
+                    color: (leaveStatus == 'cancelled' || ifPastOrUpcoming)
                         ? knill
                         : Theme.of(context).primaryColor,
                     borderRadius: kBorderRadius5,
@@ -301,7 +304,8 @@ class UpcomingLeavesCard extends StatelessWidget {
                     child: Text(
                       leaveStatus.capitalizeFirstChar(),
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                            color: leaveStatus != 'cancelled'
+                            color: (leaveStatus != 'cancelled' &&
+                                    !ifPastOrUpcoming)
                                 ? kwhite
                                 : Theme.of(context)
                                     .colorScheme
