@@ -44,8 +44,6 @@ class TicketCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Container(
-            // margin: const EdgeInsets.all(8),
-            // padding: const EdgeInsets.all(10),
             width: 230.w,
             decoration: BoxDecoration(
               color: kwhite,
@@ -59,113 +57,107 @@ class TicketCard extends StatelessWidget {
                 ),
               ],
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 5),
-                          child: Text(
-                            title1,
-                            overflow: TextOverflow.fade,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 8),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 5),
+                            child: Text(
+                              title1,
+                              overflow: TextOverflow.fade,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(
+                                      color: textColor,
+                                      fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                          if (name == null || name == '') adjustHieght(10.h),
+                          if (name != null && name!.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 0, left: 5),
+                              child: Text(
+                                name!,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(color: textColor),
+                              ),
+                            ),
+                          if (department != null && department!.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4, left: 5),
+                              child: Text(
+                                overflow: TextOverflow.ellipsis,
+                                department!,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(color: kGreyDark),
+                              ),
+                            ),
+                          if (date != null && date!.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4, left: 5),
+                              child: Text(
+                                date!,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(color: kGreyDark),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Container(
+                    decoration: BoxDecoration(
+                        color: kred.withOpacity(.1),
+                        borderRadius: const BorderRadius.only(
+                            bottomRight: Radius.circular(12),
+                            topRight: Radius.circular(12))),
+                    width: 30.w,
+                    child: RotatedBox(
+                      quarterTurns: 1,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          if (read != null && read != true)
+                            Flash(
+                              animate: Get.find<TicketController>().fromAdmin
+                                  ? false
+                                  : true,
+                              infinite: true,
+                              child: const Icon(
+                                Icons.radio_button_checked_rounded,
+                                color: kred,
+                              ),
+                            ),
+                          if (read != null && read != true) adjustWidth(5.w),
+                          Text(
+                            'Pending',
                             style: Theme.of(context)
                                 .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                                    color: textColor,
-                                    fontWeight: FontWeight.bold),
+                                .displaySmall
+                                ?.copyWith(color: kred),
                           ),
-                        ),
-                        if (name == null || name == '') adjustHieght(10.h),
-                        if (name != null && name!.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 0, left: 5),
-                            child: Text(
-                              name!,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(color: textColor),
-                            ),
-                          ),
-                        if (department != null && department!.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 4, left: 5),
-                            child: Text(
-                              overflow: TextOverflow.ellipsis,
-                              department!,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(color: kGreyDark),
-                            ),
-                          ),
-                        if (date != null && date!.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 4, left: 5),
-                            child: Text(
-                              date!,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(color: kGreyDark),
-                            ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 50,
-                  child: VerticalDivider(
-                    color: kblack,
-                    thickness: 1,
-                    width: 1,
-                  ),
-                ),
-                SizedBox(
-                  // decoration: BoxDecoration(
-                  //     // color: kred.withOpacity(.1),
-                  //     borderRadius: const BorderRadius.only(
-                  //         bottomRight: Radius.circular(12),
-                  //         topRight: Radius.circular(12))),
-                  width: 30.w,
-                  child: RotatedBox(
-                    quarterTurns: 1,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        if (read != null && read != true)
-                          Flash(
-                            animate: Get.find<TicketController>().fromAdmin
-                                ? false
-                                : true,
-                            infinite: true,
-                            child: const Icon(
-                              Icons.radio_button_checked_rounded,
-                              color: kred,
-                            ),
-                          ),
-                        if (read != null && read != true) adjustWidth(5.w),
-                        Text(
-                          'Pending',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(color: kred),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              ],
+                  )
+                ],
+              ),
             ),
           ),
         ),

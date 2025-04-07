@@ -157,7 +157,7 @@ class _AttendenceCreateNewTicketScreenState
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           controller: reportController.reportSolutionController,
                           label: 'Ticket Description',
-                          hintText: 'write here',
+                          hintText: 'write here (Max 250 words)',
                           maxLines: 5,
                           maxLength: 250,
                         ),
