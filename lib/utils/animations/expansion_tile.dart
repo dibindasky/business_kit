@@ -18,7 +18,7 @@ class CustomExpansionTileWidget extends StatefulWidget {
   final bool isExpandable;
   final bool isBorder;
   final Color? expansionColor;
-  final Function(bool)? whileTap;
+  final Function(bool value)? whileTap;
   final Color? borderColor;
 
   @override
