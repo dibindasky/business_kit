@@ -46,13 +46,13 @@ class CardTextExtractionController extends GetxController {
     cardController.companyNameController.clear();
     cardController.designationController.clear();
     cardController.businessCategeryController.clear();
-    pickedImageUrl.clear();
+
     continueLoading.value = true;
     isLoading.value = true;
 
     final data = await textExtractionService.textExtracion(
         textExtractionModel: textExtractionModel);
-
+    pickedImageUrl.clear();
     data.fold(
       (failure) {
         continueLoading.value = false;

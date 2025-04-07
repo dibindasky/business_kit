@@ -12,6 +12,7 @@ import 'package:bizkit/utils/formating/text_input_formating.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:bizkit/utils/loading_indicator/loading_animation.dart';
+import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/show_dialogue/confirmation_dialog.dart';
 import 'package:bizkit/utils/show_dialogue/dailog.dart';
 import 'package:bizkit/utils/show_dialogue/show_dailogue.dart';
@@ -104,7 +105,7 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                       // return
                       // personal imags
                       Obx(
-                        () => Stack(
+                        () =>  Stack(
                           children: [
                             GestureDetector(
                               onTap: () {
@@ -136,48 +137,51 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                           })
                                     : null;
                               },
-                              child: Obx(() => Container(
-                                    height: 100.h,
-                                    width: 100.h,
-                                    decoration: BoxDecoration(
-                                        image: personalController
-                                                .personalImages.isEmpty
-                                            ? null
-                                            : DecorationImage(
-                                                fit: BoxFit.cover,
-                                                image: MemoryImage(base64Decode(
-                                                    personalController
-                                                        .personalImages
-                                                        .first))),
-                                        borderRadius:
-                                            BorderRadius.circular(100.h),
-                                        border: Border.all(
-                                            color: personalController
-                                                    .personalImages.isEmpty
-                                                ? Theme.of(context)
-                                                    .colorScheme
-                                                    .secondary
-                                                    .withOpacity(0.2)
-                                                : Theme.of(context)
-                                                    .colorScheme
-                                                    .primary)),
-                                    child: personalController
-                                            .personalImages.isNotEmpty
-                                        ? null
-                                        : (cardController
-                                                .personalInfoNetworkImage
-                                                .value
-                                                .isNotEmpty)
-                                            ? NetworkImageWithLoader(
-                                                cardController
-                                                    .personalInfoNetworkImage
-                                                    .value,
-                                                radius: 100,
-                                              )
-                                            : Image.asset(iconPersonOutline,
-                                                color: kGreyNormal
-                                                    .withOpacity(0.5)),
-                                  )),
+                              child: Obx(
+                                  () =>Container(
+                                          height: 100.h,
+                                          width: 100.h,
+                                          decoration: BoxDecoration(
+                                              image: personalController
+                                                      .personalImages.isEmpty
+                                                  ? null
+                                                  : DecorationImage(
+                                                      fit: BoxFit.cover,
+                                                      image: MemoryImage(base64Decode(
+                                                          personalController
+                                                              .personalImages
+                                                              .first))),
+                                              borderRadius:
+                                                  BorderRadius.circular(100.h),
+                                              border: Border.all(
+                                                  color: personalController
+                                                          .personalImages
+                                                          .isEmpty
+                                                      ? Theme.of(context)
+                                                          .colorScheme
+                                                          .secondary
+                                                          .withOpacity(0.2)
+                                                      : Theme.of(context)
+                                                          .colorScheme
+                                                          .primary)),
+                                          child: personalController
+                                                  .personalImages.isNotEmpty
+                                              ? null
+                                              : (cardController
+                                                      .personalInfoNetworkImage
+                                                      .value
+                                                      .isNotEmpty)
+                                                  ? NetworkImageWithLoader(
+                                                      cardController
+                                                          .personalInfoNetworkImage
+                                                          .value,
+                                                      radius: 100,
+                                                    )
+                                                  : Image.asset(
+                                                      iconPersonOutline,
+                                                      color: kGreyNormal
+                                                          .withOpacity(0.5)),
+                                        )),
                             ),
                             Positioned(
                               bottom: 10.h,
@@ -475,8 +479,17 @@ class CardUpdatePersonalDetails extends StatelessWidget {
                                 : e.images?[0] ?? '')
                             .toList() ??
                         [],
-                    child: const CardDetailEditingButtonContainer(
-                        text: 'Personal Achievements'),
+                    child:  Stack(
+                      children: [
+                        CardDetailEditingButtonContainer(
+                            text: 'Personal Achievements'),
+                      //      ( (cardController.bizcardDetail.value
+                      //   .personalDetails?.personalAchievements
+                      //   ?.indexWhere(
+                      // (element) =>
+                      //     element.id == personalController.deletingId.value))??false)?CircularProgressIndicator():SizedBox()
+                      ],
+                    ),
                   ),
                 ),
                 kHeight15,

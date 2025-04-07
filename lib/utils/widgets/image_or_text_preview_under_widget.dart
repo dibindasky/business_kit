@@ -111,7 +111,13 @@ class ImageOrTextPreviewUnderWidget extends StatelessWidget {
                                   ),
                                   removeItem == null ||
                                           deleteItemLoadingIndex == index
-                                      ? const SizedBox()
+                                      ? SizedBox(
+                                          height: 15,
+                                          width: 15,
+                                          child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: Theme.of(context)
+                                                  .primaryColor))
                                       : InkWell(
                                           onTap: () {
                                             if (removeItem != null) {
