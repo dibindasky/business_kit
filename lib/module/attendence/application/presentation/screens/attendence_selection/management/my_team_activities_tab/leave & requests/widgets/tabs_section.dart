@@ -39,7 +39,7 @@ class AttedenceMsLeavesAndRequestsTabsSection extends StatelessWidget {
         ),
         Tab(
           child: Text(
-            'Past requests',
+            'Past Requests',
           ),
         ),
       ],

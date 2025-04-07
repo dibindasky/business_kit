@@ -123,7 +123,8 @@ class LeaveController extends GetxController {
   RxList leaveTypes = [].obs;
 
   RxList<DateTime> selectedDates = <DateTime>[].obs; // Store multiple dates
-  RxList<DateTime> selectedDatesCalendar = <DateTime>[].obs; // Store multiple dates
+  RxList<DateTime> selectedDatesCalendar =
+      <DateTime>[].obs; // Store multiple dates
 
   final mat.TextEditingController leaveReasonController =
       mat.TextEditingController();
@@ -591,7 +592,7 @@ class LeaveController extends GetxController {
   }
 
   Future<void> fetchMorePastLeaveRequests() async {
-    if (isPastLeavesLoadMore.value = true) {
+    if (isPastLeavesLoadMore.value == true) {
       return;
     }
     isPastLeavesLoadMore.value = true;
