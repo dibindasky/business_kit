@@ -47,6 +47,8 @@ class TicketController extends GetxController {
 
   RxBool pendingErrorCheck = false.obs;
 
+  RxBool attachmentDropDown=false.obs;
+
   ///function created for fetch the pending report list of datas.
   Future<void> fetchPendingReportList({bool refresh = false}) async {
     pendingErrorCheck.value = false;
