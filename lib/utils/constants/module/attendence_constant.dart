@@ -160,7 +160,7 @@ const List<String> myActivitiesTitles = [
   'Timesheet',
   'Leaves',
   'Rules',
-  'Reports',
+  'Tickets',
   'Calendar',
   'PELT&PELL',
 ];
