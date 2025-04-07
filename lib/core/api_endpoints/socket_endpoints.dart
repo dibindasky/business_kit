@@ -38,19 +38,19 @@ class SocketEndpoints {
 
   // ----------------------------------------------------------------------------
   // [ staging base url sockets ]
-  static const taskChat = 'wss://admin.bizkit.spaces-india.in/ws/task/{task_id}/';
-  static const messageCount = 'wss://admin.bizkit.spaces-india.in/ws/messages/tasks/';
-  static const taskDetail = 'wss://admin.bizkit.spaces-india.in/ws/task_detail/{task_id}/';
-  static const bizcardNotification = 'wss://admin.bizkit.spaces-india.in/ws/messages/bizcards/';
-  static const attendanceNotification =
-      'wss://admin.bizkit.spaces-india.in/ws/messages/attendance/';
+  // static const taskChat = 'wss://admin.bizkit.spaces-india.in/ws/task/{task_id}/';
+  // static const messageCount = 'wss://admin.bizkit.spaces-india.in/ws/messages/tasks/';
+  // static const taskDetail = 'wss://admin.bizkit.spaces-india.in/ws/task_detail/{task_id}/';
+  // static const bizcardNotification = 'wss://admin.bizkit.spaces-india.in/ws/messages/bizcards/';
+  // static const attendanceNotification =
+  //     'wss://admin.bizkit.spaces-india.in/ws/messages/attendance/';
 
   // ----------------------------------------------------------------------------
   // [ beta launch AWS base url sockets ]
-  // static const taskChat = 'wss://bizkit.club/ws/task/{task_id}/';
-  // static const messageCount = 'wss://bizkit.club/ws/messages/tasks/';
-  // static const taskDetail = 'wss://bizkit.club/ws/task_detail/{task_id}/';
-  // static const bizcardNotification = 'wss://bizkit.club/ws/messages/bizcards/';
-  // static const attendanceNotification =
-  //     'wss://bizkit.club/ws/messages/attendance/';
+  static const taskChat = 'wss://bizkit.club/ws/task/{task_id}/';
+  static const messageCount = 'wss://bizkit.club/ws/messages/tasks/';
+  static const taskDetail = 'wss://bizkit.club/ws/task_detail/{task_id}/';
+  static const bizcardNotification = 'wss://bizkit.club/ws/messages/bizcards/';
+  static const attendanceNotification =
+      'wss://bizkit.club/ws/messages/attendance/';
 }

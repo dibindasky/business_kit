@@ -4,12 +4,14 @@ import 'package:bizkit/module/attendence/application/presentation/screens/attend
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/utils/animations/expansion_tile.dart';
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class AttendenceTicketHistoryScreen extends StatefulWidget {
@@ -34,122 +36,157 @@ class _AttendenceTicketHistoryScreenState
             const AttendenceTicketHistoryAppBar(title: 'Report History'),
             Align(
                 alignment: Alignment.topCenter,
-                child: CustomExpansionTileWidget(
-                  isBorder: false,
-                  children: [
-                    Obx(() {
-                      final documents =
-                          reportController.reportDetail.value.document ?? [];
-                      return documents.isNotEmpty
-                          ? Container(
-                              decoration: const BoxDecoration(color: kwhite),
-                              height: 70.h,
-                              child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 14, vertical: 8),
-                                itemCount: documents.length,
-                                itemBuilder: (context, index) {
-                                  final document = documents[index];
-                                  return GestureDetector(
-                                      onTap: () {
-                                        openDocument(
-                                            document, context, documents);
-                                      },
-                                      child: Container(
-                                        width: 70.w,
-                                        // height: 70.h,
-                                        margin:
-                                            const EdgeInsets.only(right: 10),
-                                        decoration: BoxDecoration(
-                                          color: kneon.withOpacity(0.05),
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          border: Border.all(
-                                              color: kneon.withOpacity(0.3),
-                                              width: 1.5),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: kneon.withOpacity(0.1),
-                                              blurRadius: 10,
-                                              offset: const Offset(0, 4),
+                child: Obx(() => CustomExpansionTileWidget(
+                      whileTap: (value) {
+                        reportController.attachmentDropDown.value = value;
+                      },
+                      isBorder: false,
+                      children: [
+                        Obx(() {
+                          final documents =
+                              reportController.reportDetail.value.document ??
+                                  [];
+                          return documents.isNotEmpty
+                              ? Container(
+                                  decoration:
+                                      const BoxDecoration(color: kwhite),
+                                  height: 70.h,
+                                  child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 14, vertical: 8),
+                                    itemCount: documents.length,
+                                    itemBuilder: (context, index) {
+                                      final document = documents[index];
+                                      return GestureDetector(
+                                          onTap: () {
+                                            openDocument(
+                                                document, context, documents);
+                                          },
+                                          child: Container(
+                                            width: 70.w,
+                                            // height: 70.h,
+                                            margin: const EdgeInsets.only(
+                                                right: 10),
+                                            decoration: BoxDecoration(
+                                              color: kneon.withOpacity(0.05),
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              border: Border.all(
+                                                  color: kneon.withOpacity(0.3),
+                                                  width: 1.5),
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: kneon.withOpacity(0.1),
+                                                  blurRadius: 10,
+                                                  offset: const Offset(0, 4),
+                                                ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
-                                        child: Stack(
-                                          children: [
-                                            // Background pattern (optional)
-                                            Positioned(
-                                              right: -10,
-                                              bottom: -10,
-                                              child: Icon(
-                                                Icons.file_copy_outlined,
-                                                size: 50.sp,
-                                                color: kneon.withOpacity(0.1),
-                                              ),
-                                            ),
-                                            // Main content
-                                            Center(
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  Icon(
-                                                    Icons.insert_drive_file,
-                                                    color: kneon,
-                                                    size: 32.sp,
+                                            child: Stack(
+                                              children: [
+                                                // Background pattern (optional)
+                                                Positioned(
+                                                  right: -10,
+                                                  bottom: -10,
+                                                  child: Icon(
+                                                    Icons.file_copy_outlined,
+                                                    size: 50.sp,
+                                                    color:
+                                                        kneon.withOpacity(0.1),
                                                   ),
-                                                  SizedBox(height: 4.h),
-                                                  Text(
-                                                    document
-                                                        .split('.')
-                                                        .last, // Or any other text you want to show
-                                                    style: TextStyle(
-                                                      color: kneon,
-                                                      fontSize: 10.sp,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
+                                                ),
+                                                // Main content
+                                                Center(
+                                                  child: Column(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Icon(
+                                                        Icons.insert_drive_file,
+                                                        color: kneon,
+                                                        size: 32.sp,
+                                                      ),
+                                                      SizedBox(height: 4.h),
+                                                      Text(
+                                                        document
+                                                            .split('.')
+                                                            .last, // Or any other text you want to show
+                                                        style: TextStyle(
+                                                          color: kneon,
+                                                          fontSize: 10.sp,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
-                                                ],
-                                              ),
+                                                ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
-                                      ));
-                                },
+                                          ));
+                                    },
+                                  ),
+                                )
+                              : SizedBox(
+                                  child: Text(
+                                  'No Attachments Found',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium
+                                      ?.copyWith(color: kGreyNormal),
+                                ));
+                        }),
+                      ],
+                      child: Container(
+                        color: kwhite,
+                        width: double.infinity,
+                        height: 35.h,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 20, right: 20),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Attachments',
+                                style: Theme.of(context).textTheme.titleMedium,
                               ),
-                            )
-                          : SizedBox(
-                              child: Text(
-                              'No Attachments Found',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(color: kGreyNormal),
-                            ));
-                    }),
-                  ],
-                  child: Container(
-                    color: kwhite,
-                    width: double.infinity,
-                    height: 35.h,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 20, right: 20),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Attachments',
-                            style: Theme.of(context).textTheme.titleMedium,
+                              AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 500),
+                                transitionBuilder: (child, animation) =>
+                                    RotationTransition(
+                                  turns: reportController
+                                          .attachmentDropDown.value
+                                      ? animation
+                                      : animation
+                                          .drive(Tween(begin: 1.0, end: 0.0)),
+                                  child: child,
+                                ),
+                                child: Container(
+                                  key: ValueKey(reportController
+                                      .attachmentDropDown.value),
+                                  width: 38.h,
+                                  height: 38.h,
+                                  decoration: BoxDecoration(
+                                    borderRadius: kBorderRadius5,
+                                    border: Border.all(
+                                        color: kgrey.withOpacity(0.3)),
+                                    color: knill,
+                                  ),
+                                  child: Icon(
+                                    reportController.attachmentDropDown.value
+                                        ? Iconsax.arrow_square_up
+                                        : Iconsax.arrow_square_down,
+                                    color: kgrey,
+                                  ),
+                                ),
+                              )
+                            ],
                           ),
-                          const Icon(Icons.arrow_drop_down_circle,
-                              color: kGreyNormal)
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
-                )),
+                    ))),
             adjustHieght(5),
             Expanded(
               child: Column(
