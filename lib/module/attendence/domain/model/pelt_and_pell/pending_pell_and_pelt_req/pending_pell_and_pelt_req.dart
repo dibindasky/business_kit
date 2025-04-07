@@ -44,8 +44,10 @@ class PendingPellAndPeltReq {
     // return _$PendingPellAndPeltReqFromJson(json);
     return PendingPellAndPeltReq(
       id: json['_id'] as String?,
-      loginTime:DateTimeFormater.convertHHMMutcToLocal(json['login_time'] as String?),
-      logoutTime: DateTimeFormater.convertHHMMutcToLocal(json['logout_time'] as String?),
+      loginTime:
+          DateTimeFormater.convertHHMMutcToLocal(json['login_time'] as String?),
+      logoutTime: DateTimeFormater.convertHHMMutcToLocal(
+          json['logout_time'] as String?),
       workMode: json['work_mode'] as String?,
       fromDate: json['from_date'] as String?,
       toDate: json['to_date'] as String?,
@@ -84,5 +86,17 @@ class PendingPellAndPeltReq {
       employeeId: employeeId ?? this.employeeId,
       branchId: branchId ?? this.branchId,
     );
+  }
+
+  bool isExpiredPendingPellAndPelt() {
+    final data = DateTime.tryParse(toDate ?? '');
+    if (data == null) {
+      return false;
+    }
+    if (DateTime.now().isAfter(data)) {
+      return true;
+    } else {
+      return false;
+    }
   }
 }

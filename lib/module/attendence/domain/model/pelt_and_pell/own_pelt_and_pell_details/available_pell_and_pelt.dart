@@ -62,5 +62,17 @@ class AvailablePellAndPelt {
     );
   }
 
+  bool isExpiredAvailblePellAndPelt() {
+    final data = DateTime.tryParse(toDate ?? '');
+    if (data == null) {
+      return false;
+    }
+    if (DateTime.now().isAfter(data)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   Map<String, dynamic> toJson() => _$AvailablePellAndPeltToJson(this);
 }
