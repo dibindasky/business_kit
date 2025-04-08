@@ -71,6 +71,7 @@ class ScreenTeamAttendanceAndLeavesList extends StatelessWidget {
                         await controller.getMyTeamAttendance();
                       },
                       child: ListView.separated(
+                        physics: const AlwaysScrollableScrollPhysics(),
                         controller: controller.teamAttendanceListContoller,
                         shrinkWrap: true,
                         itemCount: controller.myTeamAttendenceList.length +

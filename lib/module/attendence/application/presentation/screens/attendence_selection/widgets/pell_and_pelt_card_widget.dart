@@ -11,18 +11,18 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class PellAndPeltCard extends StatelessWidget {
-  const PellAndPeltCard({
-    super.key,
-    this.loginTime,
-    this.logoutTime,
-    this.fromDate,
-    this.toDate,
-    this.isPending = false,
-    this.pellAndPeltController,
-    this.pellAndPeltId,
-    this.isDefault = false,
-    this.workMode,
-  });
+  const PellAndPeltCard(
+      {super.key,
+      this.loginTime,
+      this.logoutTime,
+      this.fromDate,
+      this.toDate,
+      this.isPending = false,
+      this.pellAndPeltController,
+      this.pellAndPeltId,
+      this.isDefault = false,
+      this.workMode,
+      this.isExpired});
 
   final String? loginTime;
   final String? logoutTime;
@@ -33,6 +33,7 @@ class PellAndPeltCard extends StatelessWidget {
   final PeltAndPellController? pellAndPeltController;
   final String? pellAndPeltId;
   final bool? isDefault;
+  final bool? isExpired;
 
   void _showBufferTimeDialog(BuildContext context) {
     int bufferTime = 10; // Default buffer time in minutes
@@ -190,34 +191,58 @@ class PellAndPeltCard extends StatelessWidget {
               children: [
                 // Header section with work mode if available
                 if (workMode != null) ...[
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-                    decoration: BoxDecoration(
-                      color: kneon.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.badge_outlined,
-                          size: 16,
-                          color: kneon,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 6, horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: kneon.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(20),
                         ),
-                        const SizedBox(width: 6),
-                        Text(
-                          workMode!,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(
-                                color: kneon,
-                                fontWeight: FontWeight.w600,
-                              ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.badge_outlined,
+                              size: 16,
+                              color: kneon,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              workMode!,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(
+                                    color: kneon,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                      if (isExpired ?? false)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 6, horizontal: 12),
+                          decoration: BoxDecoration(
+                            color: kneon.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            'Expired',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                  color: kneon,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                 ],

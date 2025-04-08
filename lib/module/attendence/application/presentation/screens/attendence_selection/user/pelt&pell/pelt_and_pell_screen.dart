@@ -29,13 +29,14 @@ class AttendencePeltAndPellScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
             child: Obx(
               () => SingleChildScrollView(
+                 physics: AlwaysScrollableScrollPhysics(),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const AttendencePeltAndPellAppbar(title: 'PELT & PELL'),
                     kHeight20,
-                    adjustHieght(10.h),
+                    // adjustHieght(10.h),
                     Text(
                       'Assigned Pell & Pelt',
                       style: Theme.of(context)

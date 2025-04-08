@@ -45,6 +45,7 @@ class AvailableRequestsList extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: peltAndPellController.peltAndPellDetailsList
                   .map((data) => PellAndPeltCard(
+                    isExpired: data.availablePellAndPelt?.isExpiredAvailblePellAndPelt(),
                         isDefault: data.availablePellAndPelt?.isDefault,
                         loginTime: data.availablePellAndPelt?.loginTime,
                         logoutTime: data.availablePellAndPelt?.logoutTime,

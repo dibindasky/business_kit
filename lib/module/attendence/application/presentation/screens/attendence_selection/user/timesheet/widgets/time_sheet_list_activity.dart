@@ -27,63 +27,68 @@ class AttendanceTimeSheetListActivity extends StatelessWidget {
 
     return SizedBox(
       width: double.infinity,
-      child: ListView.separated(
-        reverse: true,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        separatorBuilder: (context, index) => kHeight5,
-        itemCount: totalItems,
-        itemBuilder: (context, index) {
-          // Find the correct record and determine if it's a login or logout
-          int currentRecord = 0;
-          bool isLogin = true;
-          int processedItems = 0;
-
-          for (int i = 0; i < attendanceRecords.length; i++) {
-            if (attendanceRecords[i].loginTime != null) {
-              if (processedItems == index) {
-                currentRecord = i;
-                isLogin = true;
-                break;
-              }
-              processedItems++;
-            }
-
-            if (attendanceRecords[i].logoutTime != null) {
-              if (processedItems == index) {
-                currentRecord = i;
-                isLogin = false;
-                break;
-              }
-              processedItems++;
-            }
-          }
-
-          final record = attendanceRecords[currentRecord];
-
-          // Get marked by information
-          String markedByText = '';
-          if (isLogin && record.loginMarkedBy != null) {
-            markedByText = 'Marked by: ${record.loginMarkedBy?.name ?? ''}';
-          } else if (!isLogin && record.logoutMarkedBy != null) {
-            markedByText = 'Marked by: ${record.logoutMarkedBy?.name ?? ''}';
-          }
-
-          return AttendenceActivityContainerWidget(
-            color: isLogin
-                ? const Color(0xFFE3F8E9)
-                : const Color(0xFFFEC8C3), // Green for login, Red for logout
-            icon: isLogin ? Icons.login : Icons.logout,
-            title: isLogin ? 'Clock-In' : 'Clock-Out',
-            subTitle: markedByText.isEmpty
-                ? (record.loginLocationString ?? 'Location not available')
-                : markedByText,
-            trailingStatus: '',
-            trailingTime:
-                isLogin ? (record.loginTime ?? '') : (record.logoutTime ?? ''),
-            width: double.infinity,
-          );
+      child: RefreshIndicator(
+        onRefresh: ()async {
+          
         },
+        child: ListView.separated(
+          reverse: true,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          separatorBuilder: (context, index) => kHeight5,
+          itemCount: totalItems,
+          itemBuilder: (context, index) {
+            // Find the correct record and determine if it's a login or logout
+            int currentRecord = 0;
+            bool isLogin = true;
+            int processedItems = 0;
+        
+            for (int i = 0; i < attendanceRecords.length; i++) {
+              if (attendanceRecords[i].loginTime != null) {
+                if (processedItems == index) {
+                  currentRecord = i;
+                  isLogin = true;
+                  break;
+                }
+                processedItems++;
+              }
+        
+              if (attendanceRecords[i].logoutTime != null) {
+                if (processedItems == index) {
+                  currentRecord = i;
+                  isLogin = false;
+                  break;
+                }
+                processedItems++;
+              }
+            }
+        
+            final record = attendanceRecords[currentRecord];
+        
+            // Get marked by information
+            String markedByText = '';
+            if (isLogin && record.loginMarkedBy != null) {
+              markedByText = 'Marked by: ${record.loginMarkedBy?.name ?? ''}';
+            } else if (!isLogin && record.logoutMarkedBy != null) {
+              markedByText = 'Marked by: ${record.logoutMarkedBy?.name ?? ''}';
+            }
+        
+            return AttendenceActivityContainerWidget(
+              color: isLogin
+                  ? const Color(0xFFE3F8E9)
+                  : const Color(0xFFFEC8C3), // Green for login, Red for logout
+              icon: isLogin ? Icons.login : Icons.logout,
+              title: isLogin ? 'Clock-In' : 'Clock-Out',
+              subTitle: markedByText.isEmpty
+                  ? (record.loginLocationString ?? 'Location not available')
+                  : markedByText,
+              trailingStatus: '',
+              trailingTime:
+                  isLogin ? (record.loginTime ?? '') : (record.logoutTime ?? ''),
+              width: double.infinity,
+            );
+          },
+        ),
       ),
     );
   }
