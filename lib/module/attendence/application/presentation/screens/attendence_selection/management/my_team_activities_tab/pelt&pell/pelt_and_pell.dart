@@ -27,89 +27,99 @@ class _AttendenceMsPeltAndPellScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const AttendenceMsPeltAndPellAppbar(title: 'PELT & PELL'),
-              GestureDetector(
-                onTap: () {
-                  GoRouter.of(context)
-                      .pushNamed(Routes.attendancePellAndPeltMsEmployeeList);
-                  pellAndPeltController.getAttendanceemployeeList();
-                },
-                child: Card(
-                  elevation: 1,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          pellAndPeltController.getAvailableMsPellAndPelt();
+        },
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AttendenceMsPeltAndPellAppbar(title: 'PELT & PELL'),
+                GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context)
+                        .pushNamed(Routes.attendancePellAndPeltMsEmployeeList);
+                    pellAndPeltController.getAttendanceemployeeList();
+                  },
                   child: Padding(
-                    padding: const EdgeInsets.all(15),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Employee List',
-                          style: Theme.of(context).textTheme.titleMedium,
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Card(
+                      elevation: 1,
+                      child: Padding(
+                        padding: const EdgeInsets.all(15),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Employee List',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const Icon(Icons.arrow_forward_rounded)
+                          ],
                         ),
-                        const Icon(Icons.arrow_forward_rounded)
-                      ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              kHeight10,
-              Text('  Available Pell & Pelt',
-                  style: Theme.of(context).textTheme.titleMedium),
-              kHeight5,
-              Expanded(
-                child: Obx(() => pellAndPeltController
-                            .availableMsPellAndPeltLoading.value &&
-                        (pellAndPeltController.availableMsPellAndPelt.value
-                                .availablePellAndPelt?.isEmpty ??
-                            true)
-                    ? ShimmerLoader(
-                        itemCount: 5,
-                        height: 100,
-                        width: double.infinity,
-                        seprator: kHeight10,
-                      )
-                    : (pellAndPeltController.availableMsPellAndPelt.value
-                                .availablePellAndPelt?.isEmpty ??
-                            true)
-                        ? ErrorRefreshIndicator(
-                            onRefresh: () {
-                              pellAndPeltController.errorCheck.value
-                                  ? pellAndPeltController
-                                      .getAvailableMsPellAndPelt()
-                                  : pellAndPeltController
-                                      .getAvailableMsPellAndPelt();
-                            },
-                            errorMessage: pellAndPeltController.errorCheck.value
-                                ? 'Try Again'
-                                : 'There is No Availble Pell and Pelt',
-                            image: emptyNodata2,
-                          )
-                        : ListView.separated(
-                            separatorBuilder: (context, index) {
-                              return kHeight10;
-                            },
-                            itemCount: pellAndPeltController
+                kHeight10,
+                Text('  Available Pell & Pelt',
+                    style: Theme.of(context).textTheme.titleMedium),
+                kHeight5,
+                Expanded(
+                  child: Obx(() => pellAndPeltController
+                              .availableMsPellAndPeltLoading.value &&
+                          (pellAndPeltController.availableMsPellAndPelt.value
+                                  .availablePellAndPelt?.isEmpty ??
+                              true)
+                      ? ShimmerLoader(
+                          itemCount: 5,
+                          height: 100,
+                          width: double.infinity,
+                          seprator: kHeight10,
+                        )
+                      : (pellAndPeltController.availableMsPellAndPelt.value
+                                  .availablePellAndPelt?.isEmpty ??
+                              true)
+                          ? ErrorRefreshIndicator(
+                              onRefresh: () {
+                                pellAndPeltController.errorCheck.value
+                                    ? pellAndPeltController
+                                        .getAvailableMsPellAndPelt()
+                                    : pellAndPeltController
+                                        .getAvailableMsPellAndPelt();
+                              },
+                              errorMessage:
+                                  pellAndPeltController.errorCheck.value
+                                      ? 'Try Again'
+                                      : 'There is No Availble Pell and Pelt',
+                              image: emptyNodata2,
+                            )
+                          : ListView.separated(
+                            physics:const AlwaysScrollableScrollPhysics(),
+                              separatorBuilder: (context, index) {
+                                return kHeight10;
+                              },
+                              itemCount: pellAndPeltController
+                                      .availableMsPellAndPelt
+                                      .value
+                                      .availablePellAndPelt
+                                      ?.length ??
+                                  0,
+                              itemBuilder: (context, index) {
+                                final availableList = pellAndPeltController
                                     .availableMsPellAndPelt
                                     .value
-                                    .availablePellAndPelt
-                                    ?.length ??
-                                0,
-                            itemBuilder: (context, index) {
-                              final availableList = pellAndPeltController
-                                  .availableMsPellAndPelt
-                                  .value
-                                  .availablePellAndPelt?[index];
-                              return PellAndPeltOrgCard(
-                                  availableList: availableList);
-                            },
-                          )),
-              )
-            ],
+                                    .availablePellAndPelt?[index];
+                                return PellAndPeltOrgCard(
+                                    availableList: availableList);
+                              },
+                            )),
+                )
+              ],
+            ),
           ),
         ),
       ),

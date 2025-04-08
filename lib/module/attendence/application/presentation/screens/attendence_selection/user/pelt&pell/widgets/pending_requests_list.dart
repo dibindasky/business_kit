@@ -1,5 +1,6 @@
 import 'package:bizkit/module/attendence/application/controller/pelt_and_pell/pelt_and_pell_controller.dart';
 import 'package:bizkit/module/attendence/application/presentation/screens/attendence_selection/widgets/pell_and_pelt_card_widget.dart';
+import 'package:bizkit/module/attendence/domain/model/pelt_and_pell/pending_pell_and_pelt_req/pending_pell_and_pelt_req.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
@@ -47,6 +48,7 @@ class PendingRequestsList extends StatelessWidget {
                     (data) => Padding(
                       padding: EdgeInsets.only(right: 8.w),
                       child: PellAndPeltCard(
+                        isExpired:data.isExpiredPendingPellAndPelt(),
                         workMode: data.workMode ?? 'N/A',
                         loginTime: data.loginTime,
                         logoutTime: data.logoutTime,

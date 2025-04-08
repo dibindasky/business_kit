@@ -20,36 +20,37 @@ class EmployesListView extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<TeamController>();
     return Expanded(
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 1.0, vertical: 8.0),
-          child: Obx(() {
-            if (controller.teamListLoader.value) {
-              return ShimmerLoader(
-                height: 100,
-                itemCount: 20,
-                seprator: kHeight10,
-                width: double.infinity,
-              );
-            } else if (controller.errorTeamListFetching.value ||
-                controller.teamMembers.isEmpty) {
-              return SizedBox(
-                height: 390.h,
-                child: ErrorRefreshIndicator(
-                  onRefresh: () {
-                    controller.getTeam(refresh: true);
-                  },
-                  image: emptyNodata2,
-                  errorMessage: 'No team found',
-                  refreshOrTryAgain: !controller.errorTeamListFetching.value,
-                ),
-              );
-            }
-            return RefreshIndicator(
-              onRefresh: () async {
-                await controller.getTeam(refresh: true);
-              },
-              child: ListView.separated(
+      child: RefreshIndicator(
+        onRefresh: () async {
+          await controller.getTeam(refresh: true);
+        },
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 1.0, vertical: 8.0),
+            child: Obx(() {
+              if (controller.teamListLoader.value) {
+                return ShimmerLoader(
+                  height: 100,
+                  itemCount: 20,
+                  seprator: kHeight10,
+                  width: double.infinity,
+                );
+              } else if (controller.errorTeamListFetching.value ||
+                  controller.teamMembers.isEmpty) {
+                return SizedBox(
+                  height: 390.h,
+                  child: ErrorRefreshIndicator(
+                    onRefresh: () {
+                      controller.getTeam(refresh: true);
+                    },
+                    image: emptyNodata2,
+                    errorMessage: 'No team found',
+                    refreshOrTryAgain: !controller.errorTeamListFetching.value,
+                  ),
+                );
+              }
+              return ListView.separated(
                 physics: const NeverScrollableScrollPhysics(),
                 separatorBuilder: (context, index) => const SizedBox(
                   height: 1,
@@ -75,9 +76,9 @@ class EmployesListView extends StatelessWidget {
                     ),
                   );
                 },
-              ),
-            );
-          }),
+              );
+            }),
+          ),
         ),
       ),
     );

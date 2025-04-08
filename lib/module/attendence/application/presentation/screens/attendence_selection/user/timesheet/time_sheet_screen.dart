@@ -23,6 +23,9 @@ class AttendenceTimeSheetScreen extends StatefulWidget {
 }
 
 class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
+
+ DateTime dateTime= DateTime.now();
+
   @override
   Widget build(BuildContext context) {
     final attendanceController = Get.find<AttendenceController>();
@@ -32,93 +35,100 @@ class _AttendenceTimeSheetScreenState extends State<AttendenceTimeSheetScreen> {
       },
     );
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              attendanceTimeSheetAppBar(context),
-              AttendanceTimeSheetSortDropDown(
-                  attendanceController: attendanceController),
-              // calender & list view
-              Obx(() => DateSelectionAttendanceTimeSheet(
-                    loading: attendanceController.timeSheetCalenderLoader.value,
-                    onPressed: (date) {
-                      attendanceController.handleDateSelection(date);
-                    },
-                    firstDate: attendanceController.firstDate.value,
-                    lastDate: attendanceController.lastDate.value,
-                    focusDate: attendanceController.selectedDate.value,
-                  )),
-              // leaves
-              Obx(() {
-                final date = DateTimeFormater.dateTimeFormat(
-                    attendanceController.selectedDate.value);
-                final selectedModel = attendanceController.attendenceList[date];
-                final leaveList = attendanceController.leaveList[date];
-                return Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        ActivityListDayWiseTimeSheet(attendance: selectedModel),
-                        ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: leaveList?.length ?? 0,
-                          itemBuilder: (context, index) {
-                            final data = leaveList![index];
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (index == 0)
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      adjustWidth(10),
-                                      Text(
-                                        'Leaves',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(fontSize: 14.sp),
-                                      ),
-                                    ],
+      body: RefreshIndicator(
+        onRefresh: ()async {
+          attendanceController.handleDateSelection(dateTime);
+        },
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                attendanceTimeSheetAppBar(context),
+                AttendanceTimeSheetSortDropDown(
+                    attendanceController: attendanceController),
+                // calender & list view
+                Obx(() => DateSelectionAttendanceTimeSheet(
+                      loading: attendanceController.timeSheetCalenderLoader.value,
+                      onPressed: (date) {
+                        dateTime=date;
+                        attendanceController.handleDateSelection(date);
+                      },
+                      firstDate: attendanceController.firstDate.value,
+                      lastDate: attendanceController.lastDate.value,
+                      focusDate: attendanceController.selectedDate.value,
+                    )),
+                // leaves
+                Obx(() {
+                  final date = DateTimeFormater.dateTimeFormat(
+                      attendanceController.selectedDate.value);
+                  final selectedModel = attendanceController.attendenceList[date];
+                  final leaveList = attendanceController.leaveList[date];
+                  return Expanded(
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      child: Column(
+                        children: [
+                          ActivityListDayWiseTimeSheet(attendance: selectedModel),
+                          ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: leaveList?.length ?? 0,
+                            itemBuilder: (context, index) {
+                              final data = leaveList![index];
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (index == 0)
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        adjustWidth(10),
+                                        Text(
+                                          'Leaves',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(fontSize: 14.sp),
+                                        ),
+                                      ],
+                                    ),
+                                  FadeInRight(
+                                    animate: true,
+                                    child: LeaveTimeSheetCard(
+                                      request: data,
+                                    ),
                                   ),
-                                FadeInRight(
-                                  animate: true,
-                                  child: LeaveTimeSheetCard(
-                                    request: data,
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                        // adjustHieght(1.h),
-                        // FadeInRight(
-                        //   animate: true,
-                        //   child: const LateLoginCard(
-                        //     duration: 20,
-                        //     reason: 'Traffic',
-                        //     approvedBy: 'Joshua',
-                        //   ),
-                        // ),
-                        // adjustHieght(1.h),
-                        // FadeInRight(
-                        //   animate: true,
-                        //   child: const LateLoginCard(
-                        //     duration: 20,
-                        //     reason: 'Traffic',
-                        //     approvedBy: 'Joshua',
-                        //   ),
-                        // ),
-                      ],
+                                ],
+                              );
+                            },
+                          ),
+                          // adjustHieght(1.h),
+                          // FadeInRight(
+                          //   animate: true,
+                          //   child: const LateLoginCard(
+                          //     duration: 20,
+                          //     reason: 'Traffic',
+                          //     approvedBy: 'Joshua',
+                          //   ),
+                          // ),
+                          // adjustHieght(1.h),
+                          // FadeInRight(
+                          //   animate: true,
+                          //   child: const LateLoginCard(
+                          //     duration: 20,
+                          //     reason: 'Traffic',
+                          //     approvedBy: 'Joshua',
+                          //   ),
+                          // ),
+                        ],
+                      ),
                     ),
-                  ),
-                );
-              }),
-            ],
+                  );
+                }),
+              ],
+            ),
           ),
         ),
       ),
