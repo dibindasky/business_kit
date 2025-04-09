@@ -126,18 +126,16 @@ class AttendenceReportScreen extends StatelessWidget {
                                       hint: Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 17),
-                                        child: FittedBox(
-                                          fit: BoxFit.scaleDown,
-                                          child: Text(
-                                            reportController
-                                                    .selectedPendingDepartment
-                                                    .value
-                                                    .department ??
-                                                'Department',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall,
-                                          ),
+                                        child: Text(
+                                          reportController
+                                                  .selectedPendingDepartment
+                                                  .value
+                                                  .department ??
+                                              'Department',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                              overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                       items: reportController.departmentReport
@@ -379,18 +377,16 @@ class AttendenceReportScreen extends StatelessWidget {
                                       hint: Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 17),
-                                        child: FittedBox(
-                                          fit: BoxFit.scaleDown,
-                                          child: Text(
-                                            reportController
-                                                    .selectedResolvedDepartment
-                                                    .value
-                                                    .department ??
-                                                'Department',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall,
-                                          ),
+                                        child: Text(
+                                          reportController
+                                                  .selectedResolvedDepartment
+                                                  .value
+                                                  .department ??
+                                              'Department',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                              overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                       items: reportController.departmentReport

@@ -99,6 +99,7 @@ class GridViewSection extends StatelessWidget {
                   () {
                     leavesController.leaveReqSearchController.clear();
                     leavesController.selectedDepartment.value = Department();
+                    leavesController.selectTab(0);
                     GoRouter.of(context)
                         .pushNamed(Routes.attendenceMSLeaveAndRequests);
                   },

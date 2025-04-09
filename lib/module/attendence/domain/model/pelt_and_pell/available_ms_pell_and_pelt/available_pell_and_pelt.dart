@@ -110,4 +110,16 @@ class AvailablePellAndPelt {
           expectedLocationString ?? this.expectedLocationString,
     );
   }
+
+  bool isExpiredMsPellAndPelt() {
+    final data = DateTime.tryParse(toDate ?? '');
+    if (data == null) {
+      return false;
+    }
+    if (DateTime.now().isAfter(data)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 }
