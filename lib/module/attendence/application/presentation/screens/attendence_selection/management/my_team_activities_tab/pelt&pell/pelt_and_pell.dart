@@ -156,7 +156,7 @@ class PellAndPeltOrgCard extends StatelessWidget {
           decoration: BoxDecoration(
               border: Border.all(width: 0.1),
               borderRadius: kBorderRadius10,
-              color: color?.withOpacity(0.1)),
+              color:availableList!.isExpiredMsPellAndPelt()?kDarkRed.withOpacity(0.05): color?.withOpacity(0.1)),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
@@ -186,6 +186,7 @@ class PellAndPeltOrgCard extends StatelessWidget {
                                 ?.copyWith(color: kwhite,fontSize: 11),
                           ),
                         ),
+                        kWidth10,
                         if(availableList!=null)
                         if(availableList!.isExpiredMsPellAndPelt()&& fromBottomSheet==false)
                          Container(
