@@ -442,6 +442,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                   width: double.infinity,
                                 )
                               : PellAndPeltOrgCard(
+                                fromBottomSheet: true,
                                   onTap: () {
                                     showConfirmationDialog(
                                       title: 'Assign Pell and Pelt',
