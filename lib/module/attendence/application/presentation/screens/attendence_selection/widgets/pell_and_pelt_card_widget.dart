@@ -231,7 +231,7 @@ class PellAndPeltCard extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               vertical: 6, horizontal: 12),
                           decoration: BoxDecoration(
-                            color: kneon.withOpacity(0.1),
+                           border: Border.all(color: kDarkRed),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
@@ -240,7 +240,7 @@ class PellAndPeltCard extends StatelessWidget {
                                 .textTheme
                                 .displaySmall
                                 ?.copyWith(
-                                  color: kneon,
+                                  color: kDarkRed ,
                                   fontWeight: FontWeight.w600,
                                 ),
                           ),

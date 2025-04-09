@@ -5,6 +5,7 @@ import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/refresh_indicator/refresh_custom.dart';
 import 'package:bizkit/utils/shimmer/shimmer.dart';
+import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -98,7 +99,7 @@ class _AttendenceMsPeltAndPellScreenState
                               image: emptyNodata2,
                             )
                           : ListView.separated(
-                            physics:const AlwaysScrollableScrollPhysics(),
+                              physics: const AlwaysScrollableScrollPhysics(),
                               separatorBuilder: (context, index) {
                                 return kHeight10;
                               },
@@ -132,7 +133,7 @@ class PellAndPeltOrgCard extends StatelessWidget {
     super.key,
     required this.availableList,
     this.onTap,
-    this.fromBottomSheet=false,
+    this.fromBottomSheet = false,
   });
 
   final AvailablePellAndPelt? availableList;
@@ -146,8 +147,10 @@ class PellAndPeltOrgCard extends StatelessWidget {
         : ((availableList?.temporayDetails ?? false)
             ? kyellow
             : ((availableList?.requestedDetails ?? false) ? kgreen : null)));
-    return GestureDetector(
-      onTap: onTap,
+    return InkWell(
+      onTap: availableList!.isExpiredMsPellAndPelt()
+          ? () => showCustomToast(message: 'You cant accept expired')
+          : onTap,
       child: Card(
         elevation: 0,
         child: Container(
@@ -156,7 +159,9 @@ class PellAndPeltOrgCard extends StatelessWidget {
           decoration: BoxDecoration(
               border: Border.all(width: 0.1),
               borderRadius: kBorderRadius10,
-              color:availableList!.isExpiredMsPellAndPelt()?kDarkRed.withOpacity(0.05): color?.withOpacity(0.1)),
+              color: availableList!.isExpiredMsPellAndPelt()
+                  ? kDarkRed.withOpacity(0.05)
+                  : color?.withOpacity(0.1)),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
@@ -183,25 +188,26 @@ class PellAndPeltOrgCard extends StatelessWidget {
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall
-                                ?.copyWith(color: kwhite,fontSize: 11),
+                                ?.copyWith(color: kwhite, fontSize: 11),
                           ),
                         ),
-                        kWidth10,
-                        if(availableList!=null)
-                        if(availableList!.isExpiredMsPellAndPelt()&& fromBottomSheet==false)
-                         Container(
-                          decoration: BoxDecoration(
-                              borderRadius: kBorderRadius20,border: Border.all(color: kDarkRed)),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                          child: Text(
-                            'Expired',
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(color: kDarkRed,fontSize: 11),
+                      kWidth10,
+                      if (availableList != null)
+                        if (availableList!.isExpiredMsPellAndPelt())
+                          Container(
+                            decoration: BoxDecoration(
+                                borderRadius: kBorderRadius20,
+                                border: Border.all(color: kDarkRed)),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
+                            child: Text(
+                              'Expired',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(color: kDarkRed, fontSize: 11),
+                            ),
                           ),
-                        ),
                       adjustWidth(20)
                     ],
                   ),
