@@ -11,18 +11,20 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class PellAndPeltCard extends StatelessWidget {
-  const PellAndPeltCard(
-      {super.key,
-      this.loginTime,
-      this.logoutTime,
-      this.fromDate,
-      this.toDate,
-      this.isPending = false,
-      this.pellAndPeltController,
-      this.pellAndPeltId,
-      this.isDefault = false,
-      this.workMode,
-      this.isExpired});
+  const PellAndPeltCard({
+    super.key,
+    this.loginTime,
+    this.logoutTime,
+    this.fromDate,
+    this.toDate,
+    this.isPending = false,
+    this.pellAndPeltController,
+    this.pellAndPeltId,
+    this.isDefault = false,
+    this.workMode,
+    this.isExpired,
+    this.isAdminPendingCard = false,
+  });
 
   final String? loginTime;
   final String? logoutTime;
@@ -34,6 +36,7 @@ class PellAndPeltCard extends StatelessWidget {
   final String? pellAndPeltId;
   final bool? isDefault;
   final bool? isExpired;
+  final bool? isAdminPendingCard;
 
   void _showBufferTimeDialog(BuildContext context) {
     int bufferTime = 10; // Default buffer time in minutes
@@ -88,14 +91,14 @@ class PellAndPeltCard extends StatelessWidget {
                       ),
                       kHeight15,
                       SliderTheme(
-                        data: SliderThemeData(
+                        data: const SliderThemeData(
                           trackHeight: 4,
-                          thumbShape: const RoundSliderThumbShape(
-                              enabledThumbRadius: 10),
+                          thumbShape:
+                              RoundSliderThumbShape(enabledThumbRadius: 10),
                           overlayShape:
-                              const RoundSliderOverlayShape(overlayRadius: 20),
+                              RoundSliderOverlayShape(overlayRadius: 20),
                           valueIndicatorShape:
-                              const PaddleSliderValueIndicatorShape(),
+                              PaddleSliderValueIndicatorShape(),
                         ),
                         child: Slider(
                           value: bufferTime.toDouble(),
@@ -169,7 +172,7 @@ class PellAndPeltCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AccessController accessController = Get.find<AccessController>();
     return Obx(() {
-      return Container(
+      return SizedBox(
         width: 260.h,
         child: Card(
           elevation: 2,
@@ -223,7 +226,7 @@ class PellAndPeltCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      if (isExpired ?? false)
+                      if (isExpired == true && isAdminPendingCard == false)
                         Container(
                           padding: const EdgeInsets.symmetric(
                               vertical: 6, horizontal: 12),
@@ -302,30 +305,11 @@ class PellAndPeltCard extends StatelessWidget {
                           width: 40,
                           child: LoadingAnimation(),
                         )
-                      : Row(
-                          children: [
-                            Expanded(
+                      : isAdminPendingCard==true && isExpired == true
+                          ? SizedBox(
+                              width: double.infinity,
                               child: OutlinedButton(
-                                onPressed: () {
-                                  showConfirmationDialog(
-                                    title: 'Reject Pell And Pelt',
-                                    actionButton: 'Reject',
-                                    heading:
-                                        'Are you sure you want to Reject this Pell and Pelt',
-                                    context,
-                                    onPressed: () {
-                                      pellAndPeltController
-                                          ?.pendingReqAcceptOrReject(
-                                        pellAndPeltAcceptOrReject:
-                                            PellAndPeltAcceptOrReject(
-                                          status: 'rejected',
-                                          bufferTime: '10',
-                                          requestId: pellAndPeltId,
-                                        ),
-                                      );
-                                    },
-                                  );
-                                },
+                                onPressed: () {},
                                 style: OutlinedButton.styleFrom(
                                   side: BorderSide(color: Colors.red[400]!),
                                   shape: RoundedRectangleBorder(
@@ -335,7 +319,7 @@ class PellAndPeltCard extends StatelessWidget {
                                       const EdgeInsets.symmetric(vertical: 12),
                                 ),
                                 child: Text(
-                                  "Reject",
+                                  "Expired",
                                   style: Theme.of(context)
                                       .textTheme
                                       .displaySmall
@@ -345,37 +329,81 @@ class PellAndPeltCard extends StatelessWidget {
                                       ),
                                 ),
                               ),
-                            ),
-                            kWidth20,
-                            Expanded(
-                              child: ElevatedButton(
-                                onPressed: () {
-                                  _showBufferTimeDialog(context);
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: kneon,
-                                  foregroundColor: kwhite,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 12),
-                                ),
-                                child: Text(
-                                  "Accept",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                        color: kwhite,
-                                        fontWeight: FontWeight.w500,
+                            )
+                          : Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      showConfirmationDialog(
+                                        title: 'Reject Pell And Pelt',
+                                        actionButton: 'Reject',
+                                        heading:
+                                            'Are you sure you want to Reject this Pell and Pelt',
+                                        context,
+                                        onPressed: () {
+                                          pellAndPeltController
+                                              ?.pendingReqAcceptOrReject(
+                                            pellAndPeltAcceptOrReject:
+                                                PellAndPeltAcceptOrReject(
+                                              status: 'rejected',
+                                              bufferTime: '10',
+                                              requestId: pellAndPeltId,
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      side: BorderSide(color: Colors.red[400]!),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
                                       ),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 12),
+                                    ),
+                                    child: Text(
+                                      "Reject",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            color: Colors.red[400],
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                    ),
+                                  ),
                                 ),
-                              ),
+                                kWidth20,
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      _showBufferTimeDialog(context);
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: kneon,
+                                      foregroundColor: kwhite,
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 12),
+                                    ),
+                                    child: Text(
+                                      "Accept",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                            color: kwhite,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
                 ],
               ],
             ),

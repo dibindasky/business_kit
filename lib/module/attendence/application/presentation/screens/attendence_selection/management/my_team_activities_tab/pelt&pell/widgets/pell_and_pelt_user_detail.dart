@@ -363,6 +363,7 @@ class PellAndPeltMsUserDetails extends StatelessWidget {
                                         .msPellAndPeltPendingList
                                         .map((data) {
                                       return PellAndPeltCard(
+                                        isAdminPendingCard: true,
                                         isExpired: data
                                             .isExpiredPendingPellAndPelt(),
                                         isPending: true,

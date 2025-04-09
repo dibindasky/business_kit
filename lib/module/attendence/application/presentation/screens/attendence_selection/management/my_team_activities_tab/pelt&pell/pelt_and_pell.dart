@@ -132,10 +132,12 @@ class PellAndPeltOrgCard extends StatelessWidget {
     super.key,
     required this.availableList,
     this.onTap,
+    this.fromBottomSheet=false,
   });
 
   final AvailablePellAndPelt? availableList;
   final VoidCallback? onTap;
+  final bool? fromBottomSheet;
 
   @override
   Widget build(BuildContext context) {
@@ -173,7 +175,7 @@ class PellAndPeltOrgCard extends StatelessWidget {
                       if (availableList?.isDefault ?? false)
                         Container(
                           decoration: BoxDecoration(
-                              color: color, borderRadius: kBorderRadius10),
+                              color: color, borderRadius: kBorderRadius20),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           child: Text(
@@ -181,7 +183,22 @@ class PellAndPeltOrgCard extends StatelessWidget {
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall
-                                ?.copyWith(color: kwhite),
+                                ?.copyWith(color: kwhite,fontSize: 11),
+                          ),
+                        ),
+                        if(availableList!=null)
+                        if(availableList!.isExpiredMsPellAndPelt()&& fromBottomSheet==false)
+                         Container(
+                          decoration: BoxDecoration(
+                              borderRadius: kBorderRadius20,border: Border.all(color: kDarkRed)),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 5),
+                          child: Text(
+                            'Expired',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(color: kDarkRed,fontSize: 11),
                           ),
                         ),
                       adjustWidth(20)
