@@ -226,7 +226,7 @@ class PellAndPeltCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      if (isExpired == true && isAdminPendingCard == false)
+                      if (isExpired == true && isAdminPendingCard == false || accessController.accessToPellAndPeltManagementApprovalOrRejection.isFalse && isAdminPendingCard==true)
                         Container(
                           padding: const EdgeInsets.symmetric(
                               vertical: 6, horizontal: 12),
@@ -293,10 +293,7 @@ class PellAndPeltCard extends StatelessWidget {
                 ),
 
                 // Action buttons for pending requests
-                if (accessController
-                        .accessToPellAndPeltManagementApprovalOrRejection
-                        .isTrue &&
-                    isPending == true) ...[
+                if (accessController.accessToPellAndPeltManagementApprovalOrRejection.isTrue && isPending == true) ...[
                   adjustHieght(20),
                   pellAndPeltController!.acceptOrRejectListLoading
                           .contains(pellAndPeltId)
