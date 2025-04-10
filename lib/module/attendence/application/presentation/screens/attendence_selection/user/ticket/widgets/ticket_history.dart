@@ -152,35 +152,23 @@ class _AttendenceTicketHistoryScreenState
                                 'Attachments',
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 500),
-                                transitionBuilder: (child, animation) =>
-                                    RotationTransition(
-                                  turns: reportController
-                                          .attachmentDropDown.value
-                                      ? animation
-                                      : animation
-                                          .drive(Tween(begin: 1.0, end: 0.0)),
-                                  child: child,
-                                ),
-                                child: Container(
-                                  key: ValueKey(reportController
-                                      .attachmentDropDown.value),
-                                  width: 38.h,
-                                  height: 38.h,
-                                  decoration: BoxDecoration(
-                                    borderRadius: kBorderRadius5,
-                                    border: Border.all(
-                                        color: kgrey.withOpacity(0.3)),
-                                    color: knill,
+                              Stack(
+                                children: [
+                                  AnimatedRotation(
+                                    duration: const Duration(
+                                        milliseconds:
+                                            700), // Longer, smoother rotation
+                                    turns: reportController
+                                            .attachmentDropDown.value
+                                        ? 0.5
+                                        : 0.0,
+                                    curve: Curves
+                                        .easeInOutCubic, // Very smooth curve
+                                    child: const Icon(
+                                        Iconsax.arrow_square_down,
+                                        color: kgrey),
                                   ),
-                                  child: Icon(
-                                    reportController.attachmentDropDown.value
-                                        ? Iconsax.arrow_square_up
-                                        : Iconsax.arrow_square_down,
-                                    color: kgrey,
-                                  ),
-                                ),
+                                ],
                               )
                             ],
                           ),
