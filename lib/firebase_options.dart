@@ -44,30 +44,30 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBj-cIudlcLeAwOB_TFjL2e9Cqk22uPHAA',
-    appId: '1:142144748161:web:c2918d91b1892f41d12b80',
-    messagingSenderId: '142144748161',
-    projectId: 'bizkit-a2182',
-    authDomain: 'bizkit-a2182.firebaseapp.com',
-    storageBucket: 'bizkit-a2182.appspot.com',
-    measurementId: 'G-J8F25LXPYR',
+    apiKey: 'AIzaSyCUgjrJsqU8Mb3QLTvUCLB2426TXpTfREI',
+    appId: '1:313437375228:web:e1c53ac3c9b7cbc7592579',
+    messagingSenderId: '313437375228',
+    projectId: 'bizkit-252eb',
+    authDomain: 'bizkit-252eb.firebaseapp.com',
+    storageBucket: 'bizkit-252eb.firebasestorage.app',
+    measurementId: 'G-43HBKLEX0F',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAdDdIrcFlXNq491V1aIRG8ibD3GNirpck',
-    appId: '1:142144748161:android:67912704b8e4a250d12b80',
-    messagingSenderId: '142144748161',
-    projectId: 'bizkit-a2182',
-    storageBucket: 'bizkit-a2182.appspot.com',
+    apiKey: 'AIzaSyBWqFkZg7U7pfngm5OQxoLCiUlF_LTnQko',
+    appId: '1:313437375228:android:41f69c9e8577e391592579',
+    messagingSenderId: '313437375228',
+    projectId: 'bizkit-252eb',
+    storageBucket: 'bizkit-252eb.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDJAZdJDMuws9IspvzbMqLo1eELc7OP_Cw',
-    appId: '1:142144748161:ios:8ff50287cc708475d12b80',
-    messagingSenderId: '142144748161',
-    projectId: 'bizkit-a2182',
-    storageBucket: 'bizkit-a2182.appspot.com',
-    iosBundleId: 'com.example.bizkit',
+    apiKey: 'AIzaSyDo2Fusx8VoSUTSgnQKE8m0djg5nUImiWs',
+    appId: '1:313437375228:ios:a8e98d44bf8df94e592579',
+    messagingSenderId: '313437375228',
+    projectId: 'bizkit-252eb',
+    storageBucket: 'bizkit-252eb.firebasestorage.app',
+    iosBundleId: 'com.bizkit.mobile',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
