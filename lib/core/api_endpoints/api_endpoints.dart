@@ -3,16 +3,16 @@ class ApiEndPoints {
   // static const String baseUrl = 'https://bizkit.onrender.com';
 
   // [ Local base url  ]
-  // static const String baseUrl = 'https://sg2nx54h-10000.inc1.devtunnels.ms';
+  static const String baseUrl = 'https://sg2nx54h-10000.inc1.devtunnels.ms';
 
   // [ AWS base url ]
   // static const String baseUrl = 'http://3.111.38.64';
 
   // [ staging server url ]
-  static const String baseUrl = 'https://admin.bizkit.spaces-india.in';
+  // static const String baseUrl = 'https://admin.bizkit.spaces-india.in';
 
   // [ beta launch AWS base url ]
-  // static const String baseUrl = 'https://bizkit.club';
+  // static const String baseUrl = 'https://api.bizkit.club';
 
   // Refesh token
   static const String refreshUrl = '/token/';
@@ -35,6 +35,7 @@ class ApiEndPoints {
 
   /// [ profile ]
   static const String nameAndImage = '/update-pic-or-name/';
+  static const String updateFcmToken = '/update-fcm/';
 
   ///update phone and update email
   static const String updateEmailorPhone = '/update-contact/';

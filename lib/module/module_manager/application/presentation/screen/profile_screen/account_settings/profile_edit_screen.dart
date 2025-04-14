@@ -1,3 +1,4 @@
+import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/profile_controller/profile_controller.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/widgets/profile_edit_widgets/profile_image_widget.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/profile_screen/widgets/profile_screen_bottom_sheet.dart';
@@ -17,6 +18,7 @@ class ScreenProfileEdit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ProfileController controller = Get.find<ProfileController>();
+    final AccessController accessController = Get.find<AccessController>();
     return Scaffold(
         body: SafeArea(
       child: Column(
@@ -176,6 +178,7 @@ class ScreenProfileEdit extends StatelessWidget {
                                 onChanaged: (value) {
                                   controller.emailOnChanges(value);
                                 },
+                                enabled: !accessController.isEmployee(),
                                 suffixIcon: controller
                                         .emailChangingLoading.value
                                     ? const Padding(
@@ -199,6 +202,9 @@ class ScreenProfileEdit extends StatelessWidget {
                     }),
                     kHeight5,
                     Obx(() {
+                      if (accessController.isEmployee()) {
+                        return kempty;
+                      }
                       return Form(
                         key: controller.phoneKey,
                         child: controller.isLoadingPhone.value

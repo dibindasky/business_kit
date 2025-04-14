@@ -6,6 +6,7 @@ class AuthPostmodel {
   String? password;
   String? emailOrPhone;
   String? deviceId;
+  String? fcmToken;
 
   AuthPostmodel(
       {this.otp,
@@ -14,7 +15,8 @@ class AuthPostmodel {
       this.phoneNumber,
       this.password,
       this.deviceId,
-      this.emailOrPhone});
+      this.emailOrPhone,
+      this.fcmToken,});
 
   factory AuthPostmodel.fromJson(Map<String, dynamic> json) {
     return AuthPostmodel(
@@ -25,6 +27,7 @@ class AuthPostmodel {
       password: json['password'] as String?,
       emailOrPhone: json['email_or_phone'] as String?,
       deviceId: json['device_id'] as String?,
+      fcmToken: json['fcm_token'] as String?,
     );
   }
 
@@ -37,6 +40,7 @@ class AuthPostmodel {
     if (password != null) data['password'] = password;
     if (emailOrPhone != null) data['email_or_phone'] = emailOrPhone;
     if (deviceId != null) data['device_id'] = deviceId;
+    if (fcmToken != null) data['fcm_token'] = fcmToken;
     return data;
   }
 
@@ -47,6 +51,7 @@ class AuthPostmodel {
     String? phoneNumber,
     String? password,
     String? deviceId,
+    String? fcmToken,
   }) {
     return AuthPostmodel(
       otp: otp ?? this.otp,
@@ -55,6 +60,7 @@ class AuthPostmodel {
       phoneNumber: phoneNumber ?? this.phoneNumber,
       password: password ?? this.password,
       deviceId: deviceId ?? this.deviceId,
+      fcmToken: fcmToken ?? this.fcmToken,
     );
   }
 }

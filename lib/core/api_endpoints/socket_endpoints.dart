@@ -7,16 +7,16 @@ class SocketEndpoints {
   // Task Module
 
   // [ Local base url sockets ]
-  // static const taskChat =
-  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task/{task_id}/';
-  // static const messageCount =
-  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/tasks/';
-  // static const taskDetail =
-  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
-  // static const bizcardNotification =
-  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/bizcards/';
-  // static const attendanceNotification =
-  //     'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/attendance/';
+  static const taskChat =
+      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task/{task_id}/';
+  static const messageCount =
+      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/tasks/';
+  static const taskDetail =
+      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
+  static const bizcardNotification =
+      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/bizcards/';
+  static const attendanceNotification =
+      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/attendance/';
 
   // [ Render base url sockets ]
   // static const taskChat = 'ws://bizkit.onrender.com/ws/task/{task_id}/';
@@ -38,19 +38,19 @@ class SocketEndpoints {
 
   // ----------------------------------------------------------------------------
   // [ staging base url sockets ]
-  static const taskChat = 'wss://admin.bizkit.spaces-india.in/ws/task/{task_id}/';
-  static const messageCount = 'wss://admin.bizkit.spaces-india.in/ws/messages/tasks/';
-  static const taskDetail = 'wss://admin.bizkit.spaces-india.in/ws/task_detail/{task_id}/';
-  static const bizcardNotification = 'wss://admin.bizkit.spaces-india.in/ws/messages/bizcards/';
-  static const attendanceNotification =
-      'wss://admin.bizkit.spaces-india.in/ws/messages/attendance/';
+  // static const taskChat = 'wss://admin.bizkit.spaces-india.in/ws/task/{task_id}/';
+  // static const messageCount = 'wss://admin.bizkit.spaces-india.in/ws/messages/tasks/';
+  // static const taskDetail = 'wss://admin.bizkit.spaces-india.in/ws/task_detail/{task_id}/';
+  // static const bizcardNotification = 'wss://admin.bizkit.spaces-india.in/ws/messages/bizcards/';
+  // static const attendanceNotification =
+  //     'wss://admin.bizkit.spaces-india.in/ws/messages/attendance/';
 
   // ----------------------------------------------------------------------------
   // [ beta launch AWS base url sockets ]
-  // static const taskChat = 'wss://bizkit.club/ws/task/{task_id}/';
-  // static const messageCount = 'wss://bizkit.club/ws/messages/tasks/';
-  // static const taskDetail = 'wss://bizkit.club/ws/task_detail/{task_id}/';
-  // static const bizcardNotification = 'wss://bizkit.club/ws/messages/bizcards/';
+  // static const taskChat = 'wss://api.bizkit.club/ws/task/{task_id}/';
+  // static const messageCount = 'wss://api.bizkit.club/ws/messages/tasks/';
+  // static const taskDetail = 'wss://api.bizkit.club/ws/task_detail/{task_id}/';
+  // static const bizcardNotification = 'wss://api.bizkit.club/ws/messages/bizcards/';
   // static const attendanceNotification =
-  //     'wss://bizkit.club/ws/messages/attendance/';
+  //     'wss://api.bizkit.club/ws/messages/attendance/';
 }
