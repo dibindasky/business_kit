@@ -8,15 +8,14 @@ import 'package:bizkit/module/module_manager/domain/model/profile_model/profile_
 import 'package:bizkit/module/module_manager/domain/repository/service/profile_repo/profile_repo.dart';
 import 'package:bizkit/module/module_manager/domain/repository/sqflite/users_local_service_repo.dart';
 import 'package:bizkit/module/task/data/local_storage/local_storage_preference.dart';
+import 'package:bizkit/packages/device_info/device_ino.dart';
 import 'package:bizkit/service/secure_storage/flutter_secure_storage.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/image_picker/image_picker.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
-import 'package:bizkit/utils/snackbar/snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:go_router/go_router.dart';
 import 'package:bizkit/module/biz_card/data/local_storage/local_storage_preference.dart';
 
@@ -74,6 +73,15 @@ class ProfileController extends GetxController {
     userPhone.dispose();
     userMail.dispose();
     super.onClose();
+  }
+
+  /// update firebase notification token
+  Future<void> updateFcmToken() async {
+    await profileService.updateFcmToken(data: {
+      "device_id": await DeviceInformation.getDeviceInformation(),
+      "fcm_token":
+          await Get.find<AuthenticationController>().getFcmToken() ?? ''
+    });
   }
 
   /// Function to retrieve the user's preference for storing BizCards locally.

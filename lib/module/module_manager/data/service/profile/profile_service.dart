@@ -109,4 +109,19 @@ class ProfileService implements ProfileRepo {
       return Left(Failure(message: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, SuccessResponce>> updateFcmToken(
+      {required Map<String, String> data}) async {
+    try {
+      await apiService.post(ApiEndPoints.updateFcmToken, data: data);
+      return Right(SuccessResponce(message: 'successfully done'));
+    } on DioException catch (e) {
+      log(e.message.toString());
+      return Left(Failure(message: e.message));
+    } catch (e) {
+      log(e.toString());
+      return Left(Failure(message: e.toString()));
+    }
+  }
 }

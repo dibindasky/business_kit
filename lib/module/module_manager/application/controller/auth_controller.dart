@@ -17,6 +17,7 @@ import 'package:bizkit/module/module_manager/domain/repository/service/authentic
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -71,6 +72,18 @@ class AuthenticationController extends GetxController {
     super.onInit();
   }
 
+  Future<String?> getFcmToken() async {
+    // final fcmToken = await SecureStorage.getfcmToken();
+    // if (fcmToken?.isNotEmpty ?? false) {
+    //   log('fcm token  =>> $fcmToken');
+    //   return fcmToken;
+    // }
+    final nwToken = await FirebaseMessaging.instance.getToken();
+    await SecureStorage.setfcmToken(fcmToken: nwToken ?? '');
+    log('fcm token  =>> $nwToken');
+    return nwToken;
+  }
+
   /// register user to bizkit
   Future<void> registerUser(
     BuildContext context, {
@@ -113,6 +126,7 @@ class AuthenticationController extends GetxController {
     final result = await authRepo.otpVerification(
         authPostmodel: registerPostModel.value.copyWith(
             otp: otp,
+            fcmToken: await getFcmToken(),
             deviceId: await DeviceInformation.getDeviceInformation()));
     result.fold((l) {
       // GoRouter.of(context).pop();
@@ -212,12 +226,14 @@ class AuthenticationController extends GetxController {
             ? {
                 'otp': otp,
                 'email': registerPostModel.value.email,
-                'device_id': deviceId
+                'device_id': deviceId,
+                'fcm_token': await getFcmToken(),
               }
             : {
                 'otp': otp,
                 'phone_number': registerPostModel.value.phoneNumber,
-                'device_id': deviceId
+                'device_id': deviceId,
+                'fcm_token': await getFcmToken(),
               });
     result.fold((l) {
       // GoRouter.of(context).pop();
@@ -246,6 +262,7 @@ class AuthenticationController extends GetxController {
       {required AuthPostmodel authPostModel}) async {
     loadingLoginPassword.value = true;
     authPostModel.deviceId = await DeviceInformation.getDeviceInformation();
+    authPostModel.fcmToken = await getFcmToken();
     final data =
         await authRepo.loginUsingPassword(authPostmodel: authPostModel);
     data.fold((l) {
@@ -378,8 +395,9 @@ class AuthenticationController extends GetxController {
       doAccountSwitching.value = false;
       final uid = await SecureStorage.getUserId();
       if (uid == userId) return;
-      Get.find<ModuleController>().deleteAllControlers();
+      await Get.find<ModuleController>().deleteAllControlers();
       Get.find<ProfileController>().clearData();
+      await Get.find<ProfileController>().updateFcmToken();
       final result = await usersLocalRepo.getUserWithUid(userId: userId);
       result.fold((l) => log('get user id false'), (r) {
         log('get user and token succes ');

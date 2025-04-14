@@ -15,6 +15,7 @@ class SecureStorage {
   static const String hasCardKey = 'has_card';
   static const String hasConnectionKey = 'has_connection';
   static const String companyNameKey = 'company_name';
+  static const String fcmTokenKey = 'fcm_token';
 
   static Future<SharedPreferences> _getPrefs() async =>
       await SharedPreferences.getInstance();
@@ -181,5 +182,16 @@ class SecureStorage {
     final prefs = await _getPrefs();
     final hasConnection = prefs.getBool(hasConnectionKey);
     return hasConnection ?? false;
+  }
+
+  static Future<void> setfcmToken({required String fcmToken}) async {
+    final prefs = await _getPrefs();
+    await prefs.setString(fcmTokenKey, fcmToken);
+  }
+
+  static Future<String?> getfcmToken() async {
+    final prefs = await _getPrefs();
+    final fcmToken = prefs.getString(fcmTokenKey);
+    return fcmToken;
   }
 }
