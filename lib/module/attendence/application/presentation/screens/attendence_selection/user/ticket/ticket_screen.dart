@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax/iconsax.dart';
 import '../../../../../../../../core/routes/routes.dart';
 
 class AttendenceReportScreen extends StatelessWidget {
@@ -72,11 +73,11 @@ class AttendenceReportScreen extends StatelessWidget {
                                 // width: 200.w,
                                 height: 35.h,
                                 decoration: BoxDecoration(
-                                    color: kneon.withOpacity(0.1),
-                                    borderRadius: kBorderRadius10,
-                                    // border: Border.all(
-                                    //     color:kGreyNormal.withOpacity(0.4))
-                                        ),
+                                  color: kneon.withOpacity(0.1),
+                                  borderRadius: kBorderRadius10,
+                                  // border: Border.all(
+                                  //     color:kGreyNormal.withOpacity(0.4))
+                                ),
                                 child: Obx(() {
                                   return DropdownButtonHideUnderline(
                                     child: DropdownButton<Department>(
@@ -106,11 +107,16 @@ class AttendenceReportScreen extends StatelessWidget {
                                                       reportController
                                                           .fetchPendingReportList();
                                                     },
-                                                    child:
-                                                        const Icon(Icons.close),
+                                                    child: const Icon(
+                                                        Iconsax.close_circle,
+                                                        size: 20,
+                                                        color: kneon),
                                                   )
-                                                : const Icon(Icons
-                                                    .keyboard_arrow_down_rounded,color: kneon,),
+                                                : const Icon(
+                                                    Icons
+                                                        .keyboard_arrow_down_rounded,
+                                                    color: kneon,
+                                                  ),
                                       ),
                                       hint: Padding(
                                         padding: const EdgeInsets.symmetric(
@@ -123,8 +129,9 @@ class AttendenceReportScreen extends StatelessWidget {
                                               'Department',
                                           style: Theme.of(context)
                                               .textTheme
-                                              .displaySmall?.copyWith(color: kneon),
-                                              overflow: TextOverflow.ellipsis,
+                                              .displaySmall
+                                              ?.copyWith(color: kneon),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                       items: reportController.departmentReport
@@ -324,11 +331,11 @@ class AttendenceReportScreen extends StatelessWidget {
                                 // width: 200.w,
                                 height: 35.h,
                                 decoration: BoxDecoration(
-                                    color: kneon.withOpacity(0.1), 
-                                    borderRadius: kBorderRadius10,
-                                    // border: Border.all(
-                                    //     color: kGreyNormal.withOpacity(0.4))
-                                        ),
+                                  color: kneon.withOpacity(0.1),
+                                  borderRadius: kBorderRadius10,
+                                  // border: Border.all(
+                                  //     color: kGreyNormal.withOpacity(0.4))
+                                ),
                                 child: Obx(() {
                                   return DropdownButtonHideUnderline(
                                     child: DropdownButton<Department>(
@@ -359,10 +366,16 @@ class AttendenceReportScreen extends StatelessWidget {
                                                           .fetchResolvedReportList();
                                                     },
                                                     child:
-                                                        const Icon(Icons.close),
+                                                        const Icon(
+                                                        Iconsax.close_circle,
+                                                        size: 20,
+                                                        color: kneon),
                                                   )
-                                                : const Icon(Icons
-                                                    .keyboard_arrow_down_rounded,color: kneon,),
+                                                : const Icon(
+                                                    Icons  
+                                                        .keyboard_arrow_down_rounded,
+                                                    color: kneon,
+                                                  ),
                                       ),
                                       hint: Padding(
                                         padding: const EdgeInsets.symmetric(
@@ -375,8 +388,9 @@ class AttendenceReportScreen extends StatelessWidget {
                                               'Department',
                                           style: Theme.of(context)
                                               .textTheme
-                                              .displaySmall?.copyWith(color: kneon),
-                                              overflow: TextOverflow.ellipsis,
+                                              .displaySmall
+                                              ?.copyWith(color: kneon),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                       items: reportController.departmentReport
