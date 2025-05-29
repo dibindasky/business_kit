@@ -1,6 +1,8 @@
 import 'package:bizkit/module/task/domain/model/quick_task/quick_tasks_responce/assigned_to.dart';
 import 'package:bizkit/module/task/domain/model/quick_task/quick_tasks_responce/quick_tasks.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:bizkit/utils/images/network_image_with_loader.dart';
 import 'package:flutter/material.dart';
 
@@ -33,6 +35,9 @@ class AssinessQuickTaskList extends StatelessWidget {
                 ),
                 title: Text(item.name ?? '',
                     style: Theme.of(context).textTheme.displaySmall),
+                trailing: Text((item.status ?? 'accepted').capitalizeFirstChar(),
+                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        color: item.status == 'pending' ? kyellow : kgreen)),
               );
             },
             separatorBuilder: (context, index) => const Divider(thickness: 0.1),
