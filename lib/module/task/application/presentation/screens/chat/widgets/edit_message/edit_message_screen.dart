@@ -24,41 +24,48 @@ class ScreenChatMessageEdit extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Edit Message'),
         ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
+        body: Stack(
           children: [
-            ChatBubble(
-              message: controller.editingMessage!,
-              fromEdit: true,
-            ),
-            adjustHieght(10),
-            const MentionListData(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: CustomTextFormField(
-                      labelText: '',
-                      autofocus: true,
-                      controller: controller.controller,
-                      onChanaged: (value) {
-                        controller.checkForMentions(value);
-                      },
-                    ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                // ChatBubble(
+                //   message: controller.editingMessage!,
+                //   fromEdit: true,
+                // ),
+                adjustHieght(10),
+                const MentionListData(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: CustomTextFormField(
+                          textInputAction: TextInputAction.newline,
+                          labelText: '',
+                          autofocus: true,
+                          controller: controller.controller,
+                          minLines: 1,
+                          maxLines: 10,
+                          onChanaged: (value) {
+                            controller.checkForMentions(value);
+                          },
+                        ),
+                      ),
+                      adjustWidth(10),
+                      InkWell(
+                        onTap: () {
+                          controller.editTextMessage();
+                          GoRouter.of(context).pop();
+                        },
+                        child: const Icon(Icons.send),
+                      )
+                    ],
                   ),
-                  adjustWidth(10),
-                  InkWell(
-                    onTap: () {
-                      controller.editTextMessage();
-                      GoRouter.of(context).pop();
-                    },
-                    child: const Icon(Icons.send),
-                  )
-                ],
-              ),
-            )
+                )
+              ],
+            ),
           ],
         ),
       ),

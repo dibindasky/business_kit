@@ -36,6 +36,9 @@ class GetTaskResponce {
   bool? recurrentTask;
   @JsonKey(name: 'is_completed')
   bool? isCompleted;
+
+  /// [isOwned] is find by checking the [createdBy] and [uid] to check if the task is owned by the user,
+  /// checking happens in the [GetTaskResponce.fromJson] method.
   @JsonKey(name: 'is_owned')
   bool? isOwned;
   @JsonKey(name: 'dead_line')
@@ -57,6 +60,9 @@ class GetTaskResponce {
   int? totalTime;
   @JsonKey(name: 'total_expense')
   int? totalExpense;
+
+  /// will return the [recentVisitLogs] that with in 48 hours form the [GetTaskResponce.fromJson] method
+  /// in response all last 3 visit logs will be there
   @JsonKey(name: 'recent_visit_logs')
   List<RecentVisitLog>? recentVisitLogs;
   @JsonKey(name: 'next_action_date')
@@ -133,7 +139,12 @@ class GetTaskResponce {
               json['created_user_details'] as Map<String, dynamic>),
       recentVisitLogs: (json['recent_visit_logs'] as List<dynamic>?)
           ?.map((e) => RecentVisitLog.fromJson(e as Map<String, dynamic>))
-          .toList(),
+          .where((log) {
+        if (log.time == null) return false;
+        final logTime = DateTime.tryParse(log.time!);
+        if (logTime == null) return false;
+        return DateTime.now().difference(logTime).inHours <= 48;
+      }).toList(),
       visitLogs: (json['visit_logs'] as List<dynamic>?)
           ?.map((e) => VisitLog.fromJson(e as Map<String, dynamic>))
           .toList(),

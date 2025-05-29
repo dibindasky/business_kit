@@ -15,6 +15,7 @@ import 'package:bizkit/utils/shimmer/shimmer.dart';
 import 'package:bizkit/utils/snackbar/flutter_toast.dart';
 import 'package:bizkit/utils/widgets/circle_status_percentage.dart';
 import 'package:bizkit/utils/widgets/event_button.dart';
+import 'package:bizkit/utils/extensions/string/string_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -68,7 +69,7 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                       borderRadius: BorderRadius.only(
                           bottomLeft: Radius.circular(5.r),
                           bottomRight: Radius.circular(5.r))),
-                  child: Text(task.taskType ?? 'N/A',
+                  child: Text((task.taskType ?? 'N/A').capitalizeFirstChar(),
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
                             fontSize: 10.sp,
                             color: kwhite,
@@ -952,46 +953,47 @@ class TaskDetailUserInfoSection extends StatelessWidget {
                               return FadeInDown(
                                 from: 20,
                                 child: Card(
-                                    child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 10.w, vertical: 5.h),
-                                  child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            const AnimatedGrowShrinkContainer(
-                                              animate: true,
-                                              milliseconds: 200,
-                                              child: Icon(
-                                                Icons.radio_button_checked,
-                                                // color: Theme.of(context)
-                                                //     .colorScheme
-                                                //     .primary
-                                                color: kred,
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 10.w, vertical: 5.h),
+                                    child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              const AnimatedGrowShrinkContainer(
+                                                animate: true,
+                                                milliseconds: 200,
+                                                child: Icon(
+                                                  Icons.radio_button_checked,
+                                                  // color: Theme.of(context)
+                                                  //     .colorScheme
+                                                  //     .primary
+                                                  color: kred,
+                                                ),
                                               ),
-                                            ),
-                                            kWidth5,
-                                            Expanded(
-                                              child: Text(
-                                                  '${visitor?.designation} has viewed',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displaySmall),
-                                            )
-                                          ],
-                                        ),
-                                        Text(
-                                            DateTimeFormater.timeAgoString(
-                                                visitor?.time ?? '',
-                                                uts: false),
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(fontSize: 8.sp))
-                                      ]),
-                                )),
+                                              kWidth5,
+                                              Expanded(
+                                                child: Text(
+                                                    '${visitor!.designation?.capitalizeFirstChar()} has viewed',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displaySmall),
+                                              )
+                                            ],
+                                          ),
+                                          Text(
+                                              DateTimeFormater.timeAgoString(
+                                                  visitor.time ?? '',
+                                                  uts: false),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(fontSize: 8.sp))
+                                        ]),
+                                  ),
+                                ),
                               );
                             },
                           )

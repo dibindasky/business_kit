@@ -2,6 +2,7 @@ import 'package:bizkit/module/attendence/data/service/holiday/holiday_service.da
 import 'package:bizkit/module/attendence/domain/model/holiday/get_holiday_query_params/get_holiday_query_params.dart';
 import 'package:bizkit/module/attendence/domain/model/holiday/holidays_responce/holiday.dart';
 import 'package:bizkit/module/attendence/domain/repository/service/holiday_repo.dart';
+import 'package:bizkit/utils/intl/intl_date_formater.dart';
 import 'package:get/get.dart';
 
 class HolidayController extends GetxController {
@@ -16,6 +17,9 @@ class HolidayController extends GetxController {
 
   /// lsit of all holidays for search and sort
   RxList<Holiday> sortedHolidays = <Holiday>[].obs;
+
+  /// lsit of all holidays for search and sort
+  RxList<Holiday> sortedHolidaysCalendar = <Holiday>[].obs;
 
   DateTime today = DateTime.now();
 
@@ -48,6 +52,7 @@ class HolidayController extends GetxController {
             return dateA.compareTo(dateB);
           },
         );
+        sortedHolidays.value = _removeWeekOff(holidays);
       },
     );
   }
@@ -60,7 +65,8 @@ class HolidayController extends GetxController {
     }
     start = DateTime(start.year, start.month, start.day)
         .subtract(const Duration(minutes: 1));
-    end = DateTime(end.year, end.month, end.day).add(const Duration(minutes: 1));
+    end =
+        DateTime(end.year, end.month, end.day).add(const Duration(minutes: 1));
     List<Holiday> temp = [];
     for (var holiday in holidays) {
       DateTime? date = DateTime.tryParse(holiday.date ?? '');
@@ -77,6 +83,17 @@ class HolidayController extends GetxController {
         return dateA.compareTo(dateB);
       },
     );
-    sortedHolidays.value = temp;
+    sortedHolidaysCalendar.value = temp;
+    sortedHolidays.value = _removeWeekOff(temp);
+  }
+
+  List<Holiday> _removeWeekOff(List<Holiday> holidays) {
+    return holidays.where((e) {
+      final weekDay = DateTimeFormater.getCompleteWeekDay(
+              DateTime.tryParse(e.date ?? '')?.weekday)
+          .toLowerCase();
+      // Return true if any of the labels do not match the weekday
+      return (e.label ?? []).any((label) => weekDay != label.toLowerCase());
+    }).toList();
   }
 }

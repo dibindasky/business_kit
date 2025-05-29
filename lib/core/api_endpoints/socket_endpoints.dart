@@ -8,15 +8,15 @@ class SocketEndpoints {
 
   // [ Local base url sockets ]
   static const taskChat =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task/{task_id}/';
+      'wss://sg2nx54h-8005.inc1.devtunnels.ms/ws/task/{task_id}/';
   static const messageCount =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/tasks/';
+      'wss://sg2nx54h-8005.inc1.devtunnels.ms/ws/messages/tasks/';
   static const taskDetail =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
+      'wss://sg2nx54h-8005.inc1.devtunnels.ms/ws/task_detail/{task_id}/';
   static const bizcardNotification =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/bizcards/';
+      'wss://sg2nx54h-8005.inc1.devtunnels.ms/ws/messages/bizcards/';
   static const attendanceNotification =
-      'wss://sg2nx54h-10000.inc1.devtunnels.ms/ws/messages/attendance/';
+      'wss://sg2nx54h-8005.inc1.devtunnels.ms/ws/messages/attendance/';
 
   // [ Render base url sockets ]
   // static const taskChat = 'ws://bizkit.onrender.com/ws/task/{task_id}/';

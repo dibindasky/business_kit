@@ -83,6 +83,7 @@ class ScreenTaskChat extends StatelessWidget {
                                       Expanded(
                                         child: Obx(
                                           () {
+                                            // if any images selected for send it will show.. otherwise show chat
                                             return chatController
                                                     .loadedImages.isNotEmpty
                                                 ? const PreviewContainer()

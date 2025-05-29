@@ -325,7 +325,7 @@ class DateTimeFormater {
   }
 
 // will return week day
-  static String getWeekDay(int day) {
+  static String getWeekDay(int? day) {
     switch (day) {
       case DateTime.monday:
         return 'Mon';
@@ -341,6 +341,27 @@ class DateTimeFormater {
         return 'Sat';
       case DateTime.sunday:
         return 'Sun';
+      default:
+        return '';
+    }
+  }
+// will return week day
+  static String getCompleteWeekDay(int? day) {
+    switch (day) {
+      case DateTime.monday:
+        return 'Monday';
+      case DateTime.tuesday:
+        return 'Tuesday';
+      case DateTime.wednesday:
+        return 'Wednesday';
+      case DateTime.thursday:
+        return 'Thursday';
+      case DateTime.friday:
+        return 'Friday';
+      case DateTime.saturday:
+        return 'Saturday';
+      case DateTime.sunday:
+        return 'Sunday';
       default:
         return '';
     }
