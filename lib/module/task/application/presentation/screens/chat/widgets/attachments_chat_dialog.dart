@@ -1,5 +1,6 @@
 import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
+import 'package:bizkit/module/task/application/controller/task/task_controller.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/next_action_date/next_action_date_create_update_dialoge.dart';
 import 'package:bizkit/module/task/application/presentation/screens/chat/time_expence/expence_time_creation.dart';
 import 'package:bizkit/module/task/application/presentation/screens/task_detail/widgets/nex_actiondate_section.dart';
@@ -18,6 +19,7 @@ class AttachmentsChatDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<ChatController>();
+    final taskController = Get.find<CreateTaskController>();
     return SizedBox(
       height: 200.h,
       width: 200.h,
@@ -86,21 +88,22 @@ class AttachmentsChatDialog extends StatelessWidget {
                       );
                     },
                     text: 'Current Location'),
-                AttachmentTile(
-                    iconData: Icons.date_range_outlined,
-                    onTap: () {
-                      GoRouter.of(context).pop();
-                      showDialog(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return NADCreateAndUpdateDialog(
-                            taskId: controller.chatTaskId,
-                            chat: true,
-                          );
-                        },
-                      );
-                    },
-                    text: 'Next Action Date'),
+                if (taskController.singleTask.value.isOwned ?? false)
+                  AttachmentTile(
+                      iconData: Icons.date_range_outlined,
+                      onTap: () {
+                        GoRouter.of(context).pop();
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return NADCreateAndUpdateDialog(
+                              taskId: controller.chatTaskId,
+                              chat: true,
+                            );
+                          },
+                        );
+                      },
+                      text: 'Next Action Date'),
                 // AttachmentTile(
                 //     iconData: Icons.contact_page_outlined,
                 //     onTap: () {},

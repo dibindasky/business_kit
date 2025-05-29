@@ -137,7 +137,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 
                           // Extract special dates (holidays)
                           List<DateTime> specialDates = [];
-                          for (var holiday in holidayController.holidays) {
+                          for (var holiday in holidayController.sortedHolidaysCalendar) {
                             try {
                               if (holiday.date != null &&
                                   holiday.date!.isNotEmpty) {

@@ -18,6 +18,7 @@ class CustomTextFormField extends StatefulWidget {
   final int? maxlegth;
   final double? height;
   final int? maxLines;
+  final int? minLines;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final Widget? prefix;
@@ -38,6 +39,7 @@ class CustomTextFormField extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
   final AutovalidateMode? autoValidateMode;
   final Color? fillColor;
+  final TextInputAction? textInputAction;
   const CustomTextFormField(
       {Key? key,
       this.padding,
@@ -61,6 +63,7 @@ class CustomTextFormField extends StatefulWidget {
       this.maxlegth,
       this.height,
       this.maxLines,
+      this.minLines,
       this.function,
       this.onTap,
       this.onChanaged,
@@ -69,6 +72,7 @@ class CustomTextFormField extends StatefulWidget {
       this.validator,
       this.textSize = 0.033,
       this.fillColor,
+      this.textInputAction,
       this.textCapitalization = TextCapitalization.none,
       this.onTapOutside})
       : super(key: key);
@@ -102,6 +106,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: widget.padding ?? 0),
       child: TextFormField(
+        textInputAction: widget.textInputAction,
         inputFormatters: widget.inputFormatters,
         autofocus: widget.autofocus,
         autovalidateMode: widget.autoValidateMode,
@@ -115,6 +120,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         onTap: widget.onTap,
         textCapitalization: widget.textCapitalization,
         maxLines: widget.maxLines ?? 1,
+        minLines: widget.minLines,
         style: Theme.of(context).textTheme.displaySmall,
         maxLength: widget.maxlegth,
         onChanged: widget.onChanaged,
