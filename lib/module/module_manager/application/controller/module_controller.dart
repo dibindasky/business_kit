@@ -47,6 +47,8 @@ class ModuleController extends GetxController {
   Rx<Module?> currentModule = Module.none.obs;
 
   /// chooose a module
+  /// pass [navigateToModule] as false if you want to just initialize the module controllers
+  /// and not navigate to the module
   Future<void> chooseModule(BuildContext context,
       {required Module? module, bool navigateToModule = true}) async {
     log('choose module -----> $module');
@@ -65,7 +67,7 @@ class ModuleController extends GetxController {
             getStringFromModule(module)!);
         currentModule.value = Module.card;
         break;
-      
+
       case Module.task:
         if (module == currentModule.value) {
           Get.find<TaskNavbarController>().changeBottomIndex(1);
@@ -80,7 +82,7 @@ class ModuleController extends GetxController {
             getStringFromModule(module)!);
         currentModule.value = Module.task;
         break;
-      
+
       case Module.attendance:
         if (module == currentModule.value) {
           Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
@@ -95,7 +97,22 @@ class ModuleController extends GetxController {
             getStringFromModule(module)!);
         currentModule.value = Module.attendance;
         break;
-     
+
+      case Module.meet:
+        if (module == currentModule.value) {
+          // TODO: add meeting navbar controller and change bottom index to 0
+          return;
+        }
+        await initAttendanceControllers();
+        if (navigateToModule) {
+          // TODO: add navigation to meeting navbar
+        }
+        // TODO: add meeting navbar controller and change bottom index to 0;
+        await LocalStoragePreference.setLastUsedModule(
+            getStringFromModule(module)!);
+        currentModule.value = Module.attendance;
+        break;
+
       default:
         if (navigateToModule) {
           navigatorKey.currentContext!.go(Routes.moduleSelector);
@@ -154,6 +171,12 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => TeamController());
   }
 
+  /// initilize all controllers in ATTENDANCE module [Module.meet] and delte other module controllers
+  Future<void> initMeetingControllers() async {
+    await deleteAllControlers(Module.meet);
+    // TODO: Add initilize meeting controllers here
+  }
+
 // [--------------------------------delete controlleres------------------------]
 
   /// delete all controllers
@@ -166,6 +189,7 @@ class ModuleController extends GetxController {
     await deleteCardControllers();
     await deleteAttendanceControllers();
     await deleteTaskControllers();
+    await deleteMeetingControllers();
   }
 
   /// delete card controllers
@@ -274,5 +298,10 @@ class ModuleController extends GetxController {
     if (Get.isRegistered<TeamController>()) {
       await Get.delete<TeamController>();
     }
+  }
+
+  /// delete meeting controllers
+  Future<void> deleteMeetingControllers() async {
+    // TODO: implement delete meeting controllers
   }
 }
