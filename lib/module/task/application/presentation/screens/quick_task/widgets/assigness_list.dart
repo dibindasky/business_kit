@@ -35,7 +35,9 @@ class AssinessQuickTaskList extends StatelessWidget {
                 ),
                 title: Text(item.name ?? '',
                     style: Theme.of(context).textTheme.displaySmall),
-                trailing: Text((item.status ?? 'accepted').capitalizeFirstChar(),
+                trailing: Text(
+                    (item.status == 'pending' ? 'Pending' : '')
+                        .capitalizeFirstChar(),
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
                         color: item.status == 'pending' ? kyellow : kgreen)),
               );

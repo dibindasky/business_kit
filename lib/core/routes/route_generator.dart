@@ -973,8 +973,10 @@ class GoRouterConfig {
           return FadeTransitionPage(
             key: state.pageKey,
             child: ScreenTaskDetailPage(
-                taskId: taskId,
-                fromHeirarchy: (extra?['fromHeirarchy'] as bool?) ?? false),
+              taskId: taskId,
+              fromHeirarchy: (extra?['fromHeirarchy'] as bool?) ?? false,
+              fromNotification: (extra?['fromNotification'] as bool?) ?? false,
+            ),
           );
         } else {
           return _errorScreen();

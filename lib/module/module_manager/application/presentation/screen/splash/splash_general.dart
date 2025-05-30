@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/core/routes/route_generator.dart';
 import 'package:bizkit/module/module_manager/application/controller/auth_controller.dart';
 import 'package:bizkit/service/firebase_notification_api/firebase_messaging.dart';
 import 'package:bizkit/utils/constants/colors.dart';
@@ -13,16 +14,40 @@ class ScreenGeneralSplash extends StatefulWidget {
 }
 
 class _ScreenGeneralSplashState extends State<ScreenGeneralSplash> {
-  NotificationServices notificationServices = NotificationServices();
+  final NotificationServices _notificationServices = NotificationServices();
 
   @override
   void initState() {
     super.initState();
-    notificationServices.requestNotificationPermission();
-    notificationServices.forgroundMessage();
-    notificationServices.firebaseInit(context);
-    notificationServices.setupInteractMessage(context);
-    notificationServices.isTokenRefresh();
+    _initializeNotifications();
+  }
+
+  Future<void> _initializeNotifications() async {
+    try {
+      // Initialize the notification service
+      await _notificationServices.initialize(navigatorKey);
+
+      // Request permissions
+      bool permissionGranted =
+          await _notificationServices.requestNotificationPermission();
+
+      if (permissionGranted) {
+        // Setup initial message handling (for app launch from notification)
+        await _notificationServices.setupInitialMessage();
+
+        // Get and store the FCM token
+        // String? token = await _notificationServices.getDeviceToken();
+        // if (token != null) {
+        //   print('FCM Token: $token');
+        //   // Send token to your server if needed
+        // }
+      } else {
+        print('Notification permission denied');
+        // Handle permission denial (show dialog, etc.)
+      }
+    } catch (e) {
+      print('Error initializing notifications: $e');
+    }
   }
 
   @override
