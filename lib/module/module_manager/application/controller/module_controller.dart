@@ -48,7 +48,7 @@ class ModuleController extends GetxController {
 
   /// chooose a module
   Future<void> chooseModule(BuildContext context,
-      {required Module? module}) async {
+      {required Module? module, bool navigateToModule = true}) async {
     log('choose module -----> $module');
     switch (module) {
       case Module.card:
@@ -57,38 +57,49 @@ class ModuleController extends GetxController {
           return;
         }
         await initCardControllers();
-        navigatorKey.currentContext!.go(Routes.bizCardNavbar);
+        if (navigateToModule) {
+          navigatorKey.currentContext!.go(Routes.bizCardNavbar);
+        }
         Get.find<NavbarController>().changeBottomBar(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
         currentModule.value = Module.card;
         break;
+      
       case Module.task:
         if (module == currentModule.value) {
           Get.find<TaskNavbarController>().changeBottomIndex(1);
           return;
         }
         await initTaskControllers();
-        navigatorKey.currentContext!.go(Routes.taskNavbar);
+        if (navigateToModule) {
+          navigatorKey.currentContext!.go(Routes.taskNavbar);
+        }
         Get.find<TaskNavbarController>().changeBottomIndex(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
         currentModule.value = Module.task;
         break;
+      
       case Module.attendance:
         if (module == currentModule.value) {
           Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
           return;
         }
         await initAttendanceControllers();
-        navigatorKey.currentContext!.go(Routes.attendenceNavbar);
+        if (navigateToModule) {
+          navigatorKey.currentContext!.go(Routes.attendenceNavbar);
+        }
         Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
         currentModule.value = Module.attendance;
         break;
+     
       default:
-        navigatorKey.currentContext!.go(Routes.moduleSelector);
+        if (navigateToModule) {
+          navigatorKey.currentContext!.go(Routes.moduleSelector);
+        }
     }
   }
 

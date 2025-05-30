@@ -1,6 +1,7 @@
 // import 'dart:developer';
 import 'dart:math' as math;
 import 'package:animate_do/animate_do.dart';
+import 'package:bizkit/core/routes/routes.dart';
 // import 'package:bizkit/core/routes/routes.dart';
 import 'package:bizkit/module/module_manager/application/controller/internet_controller.dart';
 // import 'package:bizkit/module/task/application/controller/chat/chat_controller.dart';
@@ -19,9 +20,11 @@ import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
 class TaskDetailHeaderSection extends StatelessWidget {
-  const TaskDetailHeaderSection({super.key, required this.fromHeirarchy});
+  const TaskDetailHeaderSection(
+      {super.key, required this.fromHeirarchy, required this.onBackPressed});
 
   final bool fromHeirarchy;
+  final VoidCallback onBackPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -41,8 +44,7 @@ class TaskDetailHeaderSection extends StatelessWidget {
               kWidth5,
               GestureDetector(
                 onTap: () {
-                  GoRouter.of(context).pop(context);
-                  taskController.disConnectChannel();
+                  onBackPressed();
                 },
                 child: CircleAvatar(
                   backgroundColor: Theme.of(context).colorScheme.onPrimary,
