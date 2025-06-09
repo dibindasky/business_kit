@@ -37,6 +37,14 @@ class ScreenModuleSelector extends StatelessWidget {
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.attendance),
+    _ListItemData(
+        color: yellowShadeGradient,
+        height: 100.h,
+        // imageUrl: image,
+        title: 'Biz Meet',
+        subtitle:
+            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+        module: Module.meet),
   ];
 
   @override
@@ -203,16 +211,21 @@ class ListItem extends StatelessWidget {
                   item.title,
                   style: Theme.of(context).textTheme.displaySmall?.copyWith(
                       fontSize: 19,
-                      color:
-                          item.color == whiteShadeGradient ? kblack : kwhite),
+                      color: item.color == whiteShadeGradient
+                          ? kblack
+                          : item.color == yellowShadeGradient
+                              ? kblack
+                              : kwhite),
                 ),
                 subtitle: Text(
                   item.subtitle,
                   style: Theme.of(context).textTheme.displaySmall?.copyWith(
                         fontSize: 12,
                         color: item.color == whiteShadeGradient
-                            ? kblack
-                            : klightgrey,
+                          ? kblack
+                          : item.color == yellowShadeGradient
+                              ? kblack
+                              : kwhite
                       ),
                 ),
               ),

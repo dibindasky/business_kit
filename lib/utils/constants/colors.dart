@@ -40,6 +40,7 @@ const Color backgroundColour = Color.fromRGBO(41, 41, 41, 1);
 const Color lightColr = Color.fromRGBO(53, 53, 53, .42);
 Color lightGrey = Colors.grey[800] ?? Colors.grey;
 const klightGreyClr = Color(0xFF313131);
+const klightGreyNormal = Color.fromARGB(255, 209, 208, 208);
 const Color holidayBorderClr = Color(0xFF5E77FF);
 const Color leaveBorderClr = Color(0xFFFF814C);
 const klightDarkGrey = Color.fromARGB(255, 40, 40, 40);
@@ -122,6 +123,15 @@ LinearGradient blackShadeGradient = const LinearGradient(
     Color.fromRGBO(0, 0, 0, 1),
     Color.fromRGBO(33, 39, 38, 1),
     Color.fromRGBO(1, 44, 38, 1),
+  ],
+  begin: Alignment.topCenter,
+  end: Alignment.bottomRight,
+);
+LinearGradient yellowShadeGradient = const LinearGradient(
+  colors: [
+    Color.fromRGBO(238, 240, 117, 1),
+    Color.fromRGBO(238, 240, 117, 1),
+    Color.fromRGBO(238, 240, 117, 1),
   ],
   begin: Alignment.topCenter,
   end: Alignment.bottomRight,

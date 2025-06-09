@@ -26,6 +26,7 @@ import 'package:bizkit/module/biz_card/application/controller/prompt/prompt_cont
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/text_extraction/text_extraction_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/received_card/received_card_controller.dart';
+import 'package:bizkit/module/biz_meet/application/controller/navbar/navbar_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/matcho_meter/matcho_meter_screen_controller.dart';
 import 'package:bizkit/module/module_manager/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/module/task/application/controller/caleder_view/calender_view.dart';
@@ -87,6 +88,18 @@ class ModuleController extends GetxController {
             getStringFromModule(module)!);
         currentModule.value = Module.attendance;
         break;
+      case Module.meet:
+        if (module == currentModule.value) {
+          Get.find<BizMeetNavBarConroller>().changeBottomIndex(1);
+          return;
+        }
+        await initialBizMeetControllers();
+        navigatorKey.currentContext!.go(Routes.bizMeetNavbar);
+        Get.find<BizMeetNavBarConroller>().changeBottomIndex(1);
+        await LocalStoragePreference.setLastUsedModule(
+            getStringFromModule(module)!);
+        currentModule.value = Module.meet;
+        break;
       default:
         navigatorKey.currentContext!.go(Routes.moduleSelector);
     }
@@ -143,6 +156,13 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => TeamController());
   }
 
+
+  /// initilize all controllers in BizMeet module [Module.meet] and delte other module controllers
+  Future<void>initialBizMeetControllers()async{
+    await deleteAllControlers(Module.meet);
+    Get.lazyPut(()=>BizMeetNavBarConroller());
+  }
+
 // [--------------------------------delete controlleres------------------------]
 
   /// delete all controllers
@@ -155,6 +175,7 @@ class ModuleController extends GetxController {
     await deleteCardControllers();
     await deleteAttendanceControllers();
     await deleteTaskControllers();
+    await deleteBizMeetControllers();
   }
 
   /// delete card controllers
@@ -264,4 +285,11 @@ class ModuleController extends GetxController {
       await Get.delete<TeamController>();
     }
   }
+
+   //delete BizMeet Controllers
+   Future<void> deleteBizMeetControllers() async {
+    if (Get.isRegistered<BizMeetNavBarConroller>()) {
+      await Get.delete<BizMeetNavBarConroller>();
+    }
+   }
 }

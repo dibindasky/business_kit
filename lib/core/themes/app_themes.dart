@@ -62,6 +62,8 @@ class AppThemes {
       //   ),
       // ),
       textTheme: const TextTheme(
+        headlineSmall: TextStyle(
+              fontSize: 13, color: kwhite, fontWeight: FontWeight.w500),
           headlineLarge: TextStyle(
               color: kblack, fontSize: 32, fontWeight: FontWeight.bold),
           bodyMedium: TextStyle(
