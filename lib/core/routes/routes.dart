@@ -154,4 +154,7 @@ class Routes {
       '/attendance_ms_pell&_user_details';
   static const String attendanceMSTeamAttendanceAndLeaves =
       '/attendance_ms_team_leaves_and_activitys';
+
+      //bizMeet Module
+    static const String bizMeetNavbar = '/bizMeet_navbar';
 }

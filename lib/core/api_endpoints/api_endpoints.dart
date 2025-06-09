@@ -3,7 +3,7 @@ class ApiEndPoints {
   // static const String baseUrl = 'https://bizkit.onrender.com';
 
   // [ Local base url  ]
-  static const String baseUrl = 'https://sg2nx54h-8005.inc1.devtunnels.ms';
+  // static const String baseUrl = 'https://sg2nx54h-8005.inc1.devtunnels.ms';
   // static const String baseUrl = 'https://sg2nx54h-10000.inc1.devtunnels.ms';
 
   // [ AWS base url ]
@@ -13,7 +13,7 @@ class ApiEndPoints {
 //   static const String baseUrl = 'https://admin.bizkit.spaces-india.in';
 
   // [ beta launch AWS base url ]
-  // static const String baseUrl = 'https://api.bizkit.club';
+  static const String baseUrl = 'https://api.bizkit.club';
 
   // Refesh token
   static const String refreshUrl = '/token/';

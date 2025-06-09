@@ -63,7 +63,7 @@ enum Validate {
 }
 
 /// modules enum
-enum Module { none, card, task, attendance }
+enum Module { none, card, task, attendance,meet }
 
 /// will return the enum string
 String? getStringFromModule(Module? module) {
@@ -74,6 +74,8 @@ String? getStringFromModule(Module? module) {
       return 'Task Module';
     case Module.attendance:
       return 'Attendance Module';
+    case Module.meet:
+      return 'Meet Module';
     default:
       return '';
   }

@@ -11,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 
 class ProfileBottomSheet extends StatefulWidget {
   const ProfileBottomSheet({Key? key}) : super(key: key);
@@ -52,11 +53,16 @@ class _ProfileBottomSheetState extends State<ProfileBottomSheet> {
                 label: 'Gallery',
                 color: kneon,
                 onTap: () async {
-                  final pickedImage =
-                      await pickImage(source: ImageSource.gallery);
-                  if (pickedImage != null) {
-                    _showCropper(context, pickedImage);
-                  }
+                  try {
+  final pickedImage = await pickImage(source: ImageSource.gallery);
+  if (pickedImage != null) {
+    File? compressedFile = await compressImage(pickedImage);
+    _showCropper(context, compressedFile!);
+  }
+} catch (e, st) {
+  debugPrint('Error picking image: $e');
+  debugPrintStack(stackTrace: st);
+}
                 },
               ),
               controller.image.value.isEmpty
@@ -130,6 +136,17 @@ class _ProfileBottomSheetState extends State<ProfileBottomSheet> {
       'imageFile': imageFile,
     });
   }
+}
+
+Future<File?> compressImage(File file) async {
+  final XFile? result = await FlutterImageCompress.compressAndGetFile(
+    file.absolute.path,
+    '${file.parent.path}/temp_compressed.jpg',
+    quality: 70, // Adjust quality as needed
+  );
+
+  if (result == null) return null;
+  return File(result.path); // Convert XFile to File
 }
 
 class ProfileImageCropper extends StatelessWidget {
