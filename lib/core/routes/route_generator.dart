@@ -69,6 +69,7 @@ import 'package:bizkit/module/biz_card/application/presentation/screens2/pdf/pdf
 import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/achievement.dart';
 import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/product.dart';
 import 'package:bizkit/module/biz_card/domain/model/reminder/reminders_success_responce/reminder.dart';
+import 'package:bizkit/module/biz_meet/application/presentation/screens/create_meet/create_meet.dart';
 import 'package:bizkit/module/biz_meet/application/presentation/screens/navbar/navbar.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/auth/varification_screen.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/onboarding/onboarding_general.dart';
@@ -1439,6 +1440,16 @@ class GoRouterConfig {
         );
       },
     ),
+    GoRoute(
+      name: Routes.createMeet,
+      path: Routes.createMeet,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const CreateMeetScreen(),
+        );
+      },
+    )
   ];
 
   static _errorScreen() {

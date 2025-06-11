@@ -19,6 +19,8 @@ const String taskProgresBarBtnImage = 'asset/images/task/progres_bar_btn.png';
 
 enum TaskType { official, personal, others }
 
+enum MeetType { offline, online }
+
 enum PriorityLevel { medium, low, high }
 
 enum FilterTypes { all, selftoself, selftoothers, otherstoself }

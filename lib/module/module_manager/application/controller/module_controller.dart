@@ -26,6 +26,7 @@ import 'package:bizkit/module/biz_card/application/controller/prompt/prompt_cont
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/text_extraction/text_extraction_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/received_card/received_card_controller.dart';
+import 'package:bizkit/module/biz_meet/application/controller/create_meet/create_meet.dart';
 import 'package:bizkit/module/biz_meet/application/controller/navbar/navbar_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/matcho_meter/matcho_meter_screen_controller.dart';
 import 'package:bizkit/module/module_manager/data/local_storage/local_storage_preference.dart';
@@ -161,6 +162,8 @@ class ModuleController extends GetxController {
   Future<void>initialBizMeetControllers()async{
     await deleteAllControlers(Module.meet);
     Get.lazyPut(()=>BizMeetNavBarConroller());
+    Get.lazyPut(()=>CreateMeetController());
+    
   }
 
 // [--------------------------------delete controlleres------------------------]
@@ -290,6 +293,9 @@ class ModuleController extends GetxController {
    Future<void> deleteBizMeetControllers() async {
     if (Get.isRegistered<BizMeetNavBarConroller>()) {
       await Get.delete<BizMeetNavBarConroller>();
+    }
+    if (Get.isRegistered<CreateMeetController>()) {
+      await Get.delete<CreateMeetController>();
     }
    }
 }

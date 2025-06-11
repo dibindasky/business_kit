@@ -1,7 +1,10 @@
+import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/biz_meet/application/presentation/widgets/biz_meet_data_widget.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class BizMeetHomePage extends StatelessWidget {
   const BizMeetHomePage({super.key});
@@ -12,6 +15,18 @@ class BizMeetHomePage extends StatelessWidget {
       length: 4,
       child: SafeArea(
         child: Scaffold(
+          floatingActionButton: Padding(
+            padding:  EdgeInsets.only(
+                bottom: 50.h),// Adjust this based on nav bar height
+            child: FloatingActionButton.extended(
+              onPressed: () {
+                GoRouter.of(context).pushNamed(Routes.createMeet);
+              },
+              label: const Text('New'),
+              icon: const Icon(Icons.add),
+              backgroundColor: kyellow,
+            ),
+          ),
           body: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -109,16 +124,34 @@ class BizMeetHomePage extends StatelessWidget {
                     Tab(text: 'Past'),
                   ],
                 ),
+                kHeight10,
 
                 /// 📄 Tab content
                 Expanded(
                   child: TabBarView(
                     children: [
-                      Center(
-                        child: Text(
-                          'Content for Tab 1',
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
+                      ListView.separated(
+                        itemCount: 2,
+                        itemBuilder: (context, index) {
+                          return MeetingCard(
+                            title: 'Business Strategy Presentation',
+                            date: 'June 6, 2025',
+                            time: '10:00 AM - 11:15 AM',
+                            organizer: 'Emily Johnson',
+                            location: 'Conference Room A',
+                            participantImages: const [
+                              'user1',
+                              'user2',
+                              'user3'
+                            ], // Placeholder for actual image URLs
+                            additionalParticipants: 1,
+                            status: 'Ongoing',
+                            onMessageTap: () => print('Message tapped'),
+                            onFolderTap: () => print('Folder tapped'),
+                            onJoinTap: () => print('Join tapped'),
+                          );
+                        },
+                        separatorBuilder: (context, index) => kHeight20,
                       ),
                       Center(
                         child: Text(

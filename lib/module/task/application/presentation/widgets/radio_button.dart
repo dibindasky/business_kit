@@ -8,11 +8,13 @@ class CustomRadioButton extends StatelessWidget {
     required this.selected,
     required this.text,
     required this.onChanged,
+    this.selectedColor,
   });
 
   final bool selected;
   final String text;
   final VoidCallback onChanged;
+  final Color?selectedColor;
 
   @override
   Widget build(BuildContext context) {
@@ -30,14 +32,14 @@ class CustomRadioButton extends StatelessWidget {
                     radius: 7,
                   ),
                 )
-              : const CircleAvatar(
+              :  CircleAvatar(
                   backgroundColor: kblack,
                   radius: 8,
                   child: CircleAvatar(
                     backgroundColor: kblack,
                     radius: 7,
                     child: CircleAvatar(
-                      backgroundColor: kneon,
+                      backgroundColor:selectedColor?? kneon,
                       radius: 8,
                     ),
                   ),
