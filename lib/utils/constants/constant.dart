@@ -90,6 +90,8 @@ Module? getModuleFromString(String? moduleString) {
       return Module.task;
     case 'Attendance Module':
       return Module.attendance;
+    case 'Meeting Module':
+      return Module.meet;
     default:
       return Module.none;
   }
