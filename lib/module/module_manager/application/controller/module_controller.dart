@@ -26,6 +26,8 @@ import 'package:bizkit/module/biz_card/application/controller/prompt/prompt_cont
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/text_extraction/text_extraction_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/received_card/received_card_controller.dart';
+import 'package:bizkit/module/biz_meet/application/controller/create_meet/create_meet.dart';
+import 'package:bizkit/module/biz_meet/application/controller/navbar/navbar_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/matcho_meter/matcho_meter_screen_controller.dart';
 import 'package:bizkit/module/module_manager/data/local_storage/local_storage_preference.dart';
 import 'package:bizkit/module/task/application/controller/caleder_view/calender_view.dart';
@@ -97,22 +99,18 @@ class ModuleController extends GetxController {
             getStringFromModule(module)!);
         currentModule.value = Module.attendance;
         break;
-
       case Module.meet:
         if (module == currentModule.value) {
-          // TODO: add meeting navbar controller and change bottom index to 0
+          Get.find<BizMeetNavBarConroller>().changeBottomIndex(1);
           return;
         }
-        await initAttendanceControllers();
-        if (navigateToModule) {
-          // TODO: add navigation to meeting navbar
-        }
-        // TODO: add meeting navbar controller and change bottom index to 0;
+        await initialBizMeetControllers();
+        navigatorKey.currentContext!.go(Routes.bizMeetNavbar);
+        Get.find<BizMeetNavBarConroller>().changeBottomIndex(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
-        currentModule.value = Module.attendance;
+        currentModule.value = Module.meet;
         break;
-
       default:
         if (navigateToModule) {
           navigatorKey.currentContext!.go(Routes.moduleSelector);
@@ -171,10 +169,13 @@ class ModuleController extends GetxController {
     Get.lazyPut(() => TeamController());
   }
 
-  /// initilize all controllers in ATTENDANCE module [Module.meet] and delte other module controllers
-  Future<void> initMeetingControllers() async {
+
+  /// initilize all controllers in BizMeet module [Module.meet] and delte other module controllers
+  Future<void>initialBizMeetControllers()async{
     await deleteAllControlers(Module.meet);
-    // TODO: Add initilize meeting controllers here
+    Get.lazyPut(()=>BizMeetNavBarConroller());
+    Get.lazyPut(()=>CreateMeetController());
+    
   }
 
 // [--------------------------------delete controlleres------------------------]
@@ -189,7 +190,7 @@ class ModuleController extends GetxController {
     await deleteCardControllers();
     await deleteAttendanceControllers();
     await deleteTaskControllers();
-    await deleteMeetingControllers();
+    await deleteBizMeetControllers();
   }
 
   /// delete card controllers
@@ -300,8 +301,13 @@ class ModuleController extends GetxController {
     }
   }
 
-  /// delete meeting controllers
-  Future<void> deleteMeetingControllers() async {
-    // TODO: implement delete meeting controllers
-  }
+   //delete BizMeet Controllers
+   Future<void> deleteBizMeetControllers() async {
+    if (Get.isRegistered<BizMeetNavBarConroller>()) {
+      await Get.delete<BizMeetNavBarConroller>();
+    }
+    if (Get.isRegistered<CreateMeetController>()) {
+      await Get.delete<CreateMeetController>();
+    }
+   }
 }
