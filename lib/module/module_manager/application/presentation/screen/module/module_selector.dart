@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:bizkit/module/module_manager/application/controller/access/access_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/module_controller.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/module/account_switch_widget.dart';
+import 'package:bizkit/module/module_manager/application/presentation/screen/splash/splash_general.dart';
 import 'package:bizkit/utils/constants/colors.dart';
 import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,14 +14,14 @@ class ScreenModuleSelector extends StatelessWidget {
 
   /// modules list
   final List<_ListItemData> listItems = [
-    _ListItemData(
-        color: neonShadeGradientTopToBottom,
-        height: 100.h,
-        // imageUrl: image,
-        title: 'Biz Card',
-        subtitle:
-            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-        module: Module.card),
+    // _ListItemData(
+    //     color: neonShadeGradientTopToBottom,
+    //     height: 100.h,
+    //     // imageUrl: image,
+    //     title: 'Biz Card',
+    //     subtitle:
+    //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+    //     module: Module.card),
     _ListItemData(
         color: whiteShadeGradient,
         height: 100.h,
@@ -29,22 +30,22 @@ class ScreenModuleSelector extends StatelessWidget {
         subtitle:
             'We believe development must be an enjoyable, creative experience to be truly fulfilling',
         module: Module.task),
-    _ListItemData(
-        color: blackShadeGradient,
-        height: 100.h,
-        // imageUrl: image,
-        title: 'Biz Time',
-        subtitle:
-            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-        module: Module.attendance),
-    _ListItemData(
-        color: yellowShadeGradient,
-        height: 100.h,
-        // imageUrl: image,
-        title: 'Biz Meet',
-        subtitle:
-            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-        module: Module.meet),
+    // _ListItemData(
+    //     color: blackShadeGradient,
+    //     height: 100.h,
+    //     // imageUrl: image,
+    //     title: 'Biz Time',
+    //     subtitle:
+    //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+    //     module: Module.attendance),
+    // _ListItemData(
+    //     color: yellowShadeGradient,
+    //     height: 100.h,
+    //     // imageUrl: image,
+    //     title: 'Biz Meet',
+    //     subtitle:
+    //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+    //     module: Module.meet),
   ];
 
   @override
@@ -220,13 +221,12 @@ class ListItem extends StatelessWidget {
                 subtitle: Text(
                   item.subtitle,
                   style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                        fontSize: 12,
-                        color: item.color == whiteShadeGradient
+                      fontSize: 12,
+                      color: item.color == whiteShadeGradient
                           ? kblack
                           : item.color == yellowShadeGradient
                               ? kblack
-                              : kwhite
-                      ),
+                              : kwhite),
                 ),
               ),
             ),
