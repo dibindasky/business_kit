@@ -55,13 +55,38 @@ class _ScreenGeneralSplashState extends State<ScreenGeneralSplash> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _navigateToSignInPage(context);
     });
+
     return Scaffold(
-      body: FadeInUp(
-        duration: const Duration(milliseconds: 800),
-        delay: const Duration(milliseconds: 800),
-        child: Center(
-          child: Image.asset('asset/images/Bizkit.png', color: kneonShade2),
-        ),
+      body: Stack(
+        children: [
+          // Splash image with animation
+          Center(
+            child: FadeInUp(
+              duration: const Duration(milliseconds: 800),
+              delay: const Duration(milliseconds: 800),
+              child: Image.asset(
+                'asset/images/Bizkit.png',
+                color: kneonShade2,
+              ),
+            ),
+          ),
+
+          // Version text at the bottom center
+          const Positioned(
+            bottom: 20,
+            left: 0,
+            right: 0,
+            child: Text(
+              'V1.0.1',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.grey,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
