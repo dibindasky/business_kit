@@ -22,14 +22,14 @@ class ScreenModuleSelector extends StatelessWidget {
     //     subtitle:
     //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
     //     module: Module.card),
-    _ListItemData(
-        color: whiteShadeGradient,
-        height: 100.h,
-        imageUrl: taskLogo,
-        title: 'Biz Task',
-        subtitle:
-            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-        module: Module.task),
+    // _ListItemData(
+    //     color: whiteShadeGradient,
+    //     height: 100.h,
+    //     imageUrl: taskLogo,
+    //     title: 'Biz Task',
+    //     subtitle:
+    //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+    //     module: Module.task),
     // _ListItemData(
     //     color: blackShadeGradient,
     //     height: 100.h,
@@ -38,14 +38,14 @@ class ScreenModuleSelector extends StatelessWidget {
     //     subtitle:
     //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
     //     module: Module.attendance),
-    // _ListItemData(
-    //     color: yellowShadeGradient,
-    //     height: 100.h,
-    //     // imageUrl: image,
-    //     title: 'Biz Meet',
-    //     subtitle:
-    //         'We believe development must be an enjoyable, creative experience to be truly fulfilling',
-    //     module: Module.meet),
+    _ListItemData(
+        color: yellowShadeGradient,
+        height: 100.h,
+        // imageUrl: image,
+        title: 'Biz Meet',
+        subtitle:
+            'We believe development must be an enjoyable, creative experience to be truly fulfilling',
+        module: Module.meet),
   ];
 
   @override
