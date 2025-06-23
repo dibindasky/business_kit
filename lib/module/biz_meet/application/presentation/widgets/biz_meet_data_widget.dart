@@ -13,6 +13,7 @@ class MeetingCard extends StatelessWidget {
   final VoidCallback? onMessageTap;
   final VoidCallback? onFolderTap;
   final VoidCallback? onJoinTap;
+  final VoidCallback? navigateMeetingDetail;
 
   const MeetingCard({
     Key? key,
@@ -27,110 +28,114 @@ class MeetingCard extends StatelessWidget {
     this.onMessageTap,
     this.onFolderTap,
     this.onJoinTap,
+    this.navigateMeetingDetail,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // height: 200.h,
-      // margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
-          ),
-        ],
-        border: Border(
-          left: BorderSide(
-            color: status == 'Ongoing'
-                ? Colors.green.shade400
-                : Colors.blue.shade400,
-            width: 4,
+    return GestureDetector(
+      onTap:navigateMeetingDetail,
+      child: Container(
+        // height: 200.h,
+        // margin: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 20,
+              offset: const Offset(0, 4),
+            ),
+          ],
+          border: Border(
+            left: BorderSide(
+              color: status == 'Ongoing'
+                  ? Colors.green.shade400
+                  : Colors.blue.shade400,
+              width: 4,
+            ),
           ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header with title and status
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 3,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.green.shade100,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Text(status,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleSmall
-                        ?.copyWith(color: kgreen, fontSize: 12)),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 10),
-
-          // Meeting details
-          _buildDetailRow(Icons.calendar_today_outlined, date, context),
-
-          const SizedBox(height: 5),
-
-          _buildDetailRow(Icons.access_time_outlined, time, context),
-
-          const SizedBox(height: 5),
-
-          _buildDetailRow(Icons.person_outline, organizer, context),
-
-          const SizedBox(height: 5),
-
-          _buildDetailRow(Icons.location_on_outlined, location, context),
-
-          const SizedBox(height: 10),
-
-          // Bottom section with participants and actions
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Participant avatars
-              _buildParticipantAvatars(),
-
-              // Action buttons
-              Row(
-                children: [
-                  _buildActionButton(
-                    Icons.message_outlined,
-                    onMessageTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header with title and status
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(width: 12),
-                  _buildActionButton(
-                    Icons.folder_outlined,
-                    onFolderTap,
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 3,
                   ),
-                  const SizedBox(width: 12),
-                  _buildJoinButton(),
-                ],
-              ),
-            ],
-          ),
-        ],
+                  decoration: BoxDecoration(
+                    color: Colors.green.shade100,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Text(status,
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleSmall
+                          ?.copyWith(color: kgreen, fontSize: 12)),
+                ),
+              ],
+            ),
+      
+            const SizedBox(height: 10),
+      
+            // Meeting details
+            _buildDetailRow(Icons.calendar_today_outlined, date, context),
+      
+            const SizedBox(height: 5),
+      
+            _buildDetailRow(Icons.access_time_outlined, time, context),
+      
+            const SizedBox(height: 5),
+      
+            _buildDetailRow(Icons.person_outline, organizer, context),
+      
+            const SizedBox(height: 5),
+      
+            _buildDetailRow(Icons.location_on_outlined, location, context),
+      
+            const SizedBox(height: 10),
+      
+            // Bottom section with participants and actions
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Participant avatars
+                _buildParticipantAvatars(),
+      
+                // Action buttons
+                Row(
+                  children: [
+                    _buildActionButton(
+                      Icons.message_outlined,
+                      onMessageTap,
+                    ),
+                    const SizedBox(width: 12),
+                    _buildActionButton(
+                      Icons.folder_outlined,
+                      onFolderTap,
+                    ),
+                    const SizedBox(width: 12),
+                    _buildJoinButton(),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

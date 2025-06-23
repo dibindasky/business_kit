@@ -16,8 +16,8 @@ class BizMeetHomePage extends StatelessWidget {
       child: SafeArea(
         child: Scaffold(
           floatingActionButton: Padding(
-            padding:  EdgeInsets.only(
-                bottom: 50.h),// Adjust this based on nav bar height
+            padding: EdgeInsets.only(
+                bottom: 50.h), // Adjust this based on nav bar height
             child: FloatingActionButton.extended(
               onPressed: () {
                 GoRouter.of(context).pushNamed(Routes.createMeet);
@@ -139,6 +139,8 @@ class BizMeetHomePage extends StatelessWidget {
                             time: '10:00 AM - 11:15 AM',
                             organizer: 'Emily Johnson',
                             location: 'Conference Room A',
+                            navigateMeetingDetail: () => GoRouter.of(context)
+                                .pushReplacementNamed(Routes.bizMeetDetails),
                             participantImages: const [
                               'user1',
                               'user2',
