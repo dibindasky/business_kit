@@ -148,6 +148,15 @@ LinearGradient whiteShadeGradient = const LinearGradient(
   end: Alignment.bottomRight,
 );
 
+const LinearGradient yellowGradient = LinearGradient(
+  colors: [
+    Color(0xFFFFCE30),     // Your base yellow
+    Color(0xFFFFCE30),
+  ],
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+);
+
 TextStyle custumText({
   FontWeight? fontWeight,
   double? fontSize,

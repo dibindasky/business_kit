@@ -10,10 +10,13 @@ class ApiEndPoints {
   // static const String baseUrl = 'http://3.111.38.64';
 
   // [ staging server url ]
-//   static const String baseUrl = 'https://admin.bizkit.spaces-india.in';
+  // static const String baseUrl = 'https://admin.bizkit.spaces-india.in';
 
   // [ beta launch AWS base url ]
   static const String baseUrl = 'https://api.bizkit.club';
+
+  //[Live Api]
+//   static const String baseUrl = 'https://apiv1.bizkit.club';
 
   // Refesh token
   static const String refreshUrl = '/token/';
@@ -205,4 +208,7 @@ class ApiEndPoints {
   // [ Team ]
   static const getTeams = '/attendance/get-team-members-recursively/';
   static const getMyTeams = '/organization/get-teams/';
+
+
+  ///Biz Meet
 }

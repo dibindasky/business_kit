@@ -157,4 +157,7 @@ class Routes {
 
       //bizMeet Module
     static const String bizMeetNavbar = '/bizMeet_navbar';
+    static const String createMeet = '/create_meet';
+    static const String bizMeetDetails = '/bizMeet_details';
+    static const String bizMeetOnGoing = '/bizMeet_on_going';
 }

@@ -486,8 +486,9 @@ class CreateTaskController extends GetxController {
       webSocketService.disconnect();
       // channel.sink.close(status.goingAway);
       channelConnected = false;
+      print('Channel closed');
     } catch (e) {
-      log('Channel close error =>$e');
+      print('Channel close error =>$e');
     }
   }
 

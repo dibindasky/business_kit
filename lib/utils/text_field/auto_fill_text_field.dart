@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class AutocompleteTextField extends StatefulWidget {
-  final String label;
+  final String? label;
   final String? hintText;
   final TextEditingController? controller;
   final TextInputType? inputType;
@@ -31,8 +31,10 @@ class AutocompleteTextField extends StatefulWidget {
   final TextCapitalization textCapitalization;
   final AutovalidateMode? autoValidateMode;
   final List<TextInputFormatter>? inputFormatters;
+  final Color? borderColor;
 
   const AutocompleteTextField({
+    this.borderColor,
     this.autoValidateMode,
     this.border,
     Key? key,
@@ -43,7 +45,7 @@ class AutocompleteTextField extends StatefulWidget {
     this.showDropdownOnTap = false,
     this.validate = Validate.none,
     this.onDropDownSelection,
-    required this.label,
+    this.label,
     this.controller,
     this.inputType,
     this.obscureText = false,
@@ -213,7 +215,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
                     focusedBorder: widget.border ??
                         OutlineInputBorder(
                           borderRadius: kBorderRadius10,
-                          borderSide: const BorderSide(color: kneon),
+                          borderSide:  BorderSide(color:widget.borderColor?? kneon),
                         ),
                     filled: true,
                     hintText: widget.hintText,
@@ -239,7 +241,7 @@ class _AutocompleteTextFieldState extends State<AutocompleteTextField> {
                 validator: (value) {
                   return ValidationTextField.validateTextField(
                       validate: widget.validate,
-                      labelText: widget.label,
+                      labelText: widget.label??'',
                       value: value);
                 }),
           ),

@@ -26,6 +26,7 @@ import 'package:bizkit/module/biz_card/application/controller/prompt/prompt_cont
 import 'package:bizkit/module/biz_card/application/controller/reminder/reminder_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/text_extraction/text_extraction_controller.dart';
 import 'package:bizkit/module/biz_card/application/controller/received_card/received_card_controller.dart';
+import 'package:bizkit/module/biz_meet/application/controller/create_meet/create_meet_controller.dart';
 import 'package:bizkit/module/biz_meet/application/controller/navbar/navbar_controller.dart';
 import 'package:bizkit/module/module_manager/application/controller/matcho_meter/matcho_meter_screen_controller.dart';
 import 'package:bizkit/module/module_manager/data/local_storage/local_storage_preference.dart';
@@ -48,8 +49,10 @@ class ModuleController extends GetxController {
   Rx<Module?> currentModule = Module.none.obs;
 
   /// chooose a module
+  /// pass [navigateToModule] as false if you want to just initialize the module controllers
+  /// and not navigate to the module
   Future<void> chooseModule(BuildContext context,
-      {required Module? module}) async {
+      {required Module? module, bool navigateToModule = true}) async {
     log('choose module -----> $module');
     switch (module) {
       case Module.card:
@@ -58,31 +61,39 @@ class ModuleController extends GetxController {
           return;
         }
         await initCardControllers();
-        navigatorKey.currentContext!.go(Routes.bizCardNavbar);
+        if (navigateToModule) {
+          navigatorKey.currentContext!.go(Routes.bizCardNavbar);
+        }
         Get.find<NavbarController>().changeBottomBar(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
         currentModule.value = Module.card;
         break;
+
       case Module.task:
         if (module == currentModule.value) {
           Get.find<TaskNavbarController>().changeBottomIndex(1);
           return;
         }
         await initTaskControllers();
-        navigatorKey.currentContext!.go(Routes.taskNavbar);
+        if (navigateToModule) {
+          navigatorKey.currentContext!.go(Routes.taskNavbar);
+        }
         Get.find<TaskNavbarController>().changeBottomIndex(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
         currentModule.value = Module.task;
         break;
+
       case Module.attendance:
         if (module == currentModule.value) {
           Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
           return;
         }
         await initAttendanceControllers();
-        navigatorKey.currentContext!.go(Routes.attendenceNavbar);
+        if (navigateToModule) {
+          navigatorKey.currentContext!.go(Routes.attendenceNavbar);
+        }
         Get.find<AttendenceNavBarConroller>().changeBottomIndex(1);
         await LocalStoragePreference.setLastUsedModule(
             getStringFromModule(module)!);
@@ -101,7 +112,9 @@ class ModuleController extends GetxController {
         currentModule.value = Module.meet;
         break;
       default:
-        navigatorKey.currentContext!.go(Routes.moduleSelector);
+        if (navigateToModule) {
+          navigatorKey.currentContext!.go(Routes.moduleSelector);
+        }
     }
   }
 
@@ -161,6 +174,8 @@ class ModuleController extends GetxController {
   Future<void>initialBizMeetControllers()async{
     await deleteAllControlers(Module.meet);
     Get.lazyPut(()=>BizMeetNavBarConroller());
+    Get.lazyPut(()=>CreateMeetController());
+    
   }
 
 // [--------------------------------delete controlleres------------------------]
@@ -290,6 +305,9 @@ class ModuleController extends GetxController {
    Future<void> deleteBizMeetControllers() async {
     if (Get.isRegistered<BizMeetNavBarConroller>()) {
       await Get.delete<BizMeetNavBarConroller>();
+    }
+    if (Get.isRegistered<CreateMeetController>()) {
+      await Get.delete<CreateMeetController>();
     }
    }
 }

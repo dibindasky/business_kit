@@ -1,15 +1,16 @@
 import 'package:bizkit/utils/constants/colors.dart';
+import 'package:bizkit/utils/constants/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomDropDown extends StatelessWidget {
   const CustomDropDown(
       {super.key,
-      required this.label,
+       this.label,
       required this.value,
       required this.items,
       required this.onChanged});
-  final String label;
+  final String? label;
   final String value;
   final List<String> items;
   final ValueChanged<String?> onChanged;
@@ -19,13 +20,14 @@ class CustomDropDown extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        label!=null?
         Text(
-          label,
+          label!,
           style: Theme.of(context).textTheme.displaySmall?.copyWith(
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
               ),
-        ),
+        ):kempty,
         adjustHieght(3.h),
         DropdownButtonFormField<String>(
           value: value,

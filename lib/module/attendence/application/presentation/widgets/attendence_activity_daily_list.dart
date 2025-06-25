@@ -129,10 +129,14 @@ class ActivityListDayWise extends StatelessWidget {
                                     0xFFFEC8C3), // Green for login, Red for logout
                             icon: isLogin ? Icons.login : Icons.logout,
                             title: isLogin ? 'Clock-In' : 'Clock-Out',
-                            subTitle: markedByText.isEmpty
-                                ? (record.loginLocationString ??
-                                    'Location not available')
-                                : markedByText,
+                            subTitle: isLogin
+                                ? (record.loginLocationString ?? '')
+                                : (record.logoutLocationString ?? '')
+                            //  markedByText.isEmpty
+                            //     ? (record.loginLocationString ??
+                            //         'Location not available')
+                            //     : markedByText
+                            ,
                             trailingStatus: '',
                             trailingTime: isLogin
                                 ? (record.loginTime ?? '')

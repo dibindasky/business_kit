@@ -164,7 +164,7 @@ class AuthenticationController extends GetxController {
     userName.value = token.name ?? '';
     currentUserId.value = token.uid ?? '';
     companyName.value = token.companyName ?? '';
-    log('USer name ${userName.value}');
+    log('User name ${userName.value}');
   }
 
   /// login user using email and phone
