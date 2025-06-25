@@ -140,7 +140,7 @@ class BizMeetHomePage extends StatelessWidget {
                             organizer: 'Emily Johnson',
                             location: 'Conference Room A',
                             navigateMeetingDetail: () => GoRouter.of(context)
-                                .pushReplacementNamed(Routes.bizMeetDetails),
+                                .pushNamed(Routes.bizMeetDetails),
                             participantImages: const [
                               'user1',
                               'user2',

@@ -71,6 +71,7 @@ import 'package:bizkit/module/biz_card/domain/model/cards/card_detail_model/prod
 import 'package:bizkit/module/biz_card/domain/model/reminder/reminders_success_responce/reminder.dart';
 import 'package:bizkit/module/biz_meet/application/presentation/screens/create_meet/create_meet.dart';
 import 'package:bizkit/module/biz_meet/application/presentation/screens/detail_page/biz_meet_details.dart';
+import 'package:bizkit/module/biz_meet/application/presentation/screens/meeting_ongoing/meeting_ongoing.dart';
 import 'package:bizkit/module/biz_meet/application/presentation/screens/navbar/navbar.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/auth/varification_screen.dart';
 import 'package:bizkit/module/module_manager/application/presentation/screen/onboarding/onboarding_general.dart';
@@ -1460,6 +1461,16 @@ class GoRouterConfig {
         return FadeTransitionPage(
           key: state.pageKey,
           child: const MeetingDetailsPage(),
+        );
+      },
+    ),
+    GoRoute(
+      name: Routes.bizMeetOnGoing,
+      path: Routes.bizMeetOnGoing,
+      pageBuilder: (context, state) {
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: const PresentationPage(),
         );
       },
     )
