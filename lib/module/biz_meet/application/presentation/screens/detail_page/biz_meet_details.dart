@@ -1,4 +1,8 @@
+import 'package:bizkit/core/routes/routes.dart';
+import 'package:bizkit/module/biz_meet/application/presentation/screens/meeting_ongoing/meeting_ongoing.dart';
+import 'package:bizkit/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class MeetingDetailsPage extends StatefulWidget {
   const MeetingDetailsPage({super.key});
@@ -32,18 +36,18 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.more_vert, color: Colors.black),
+            icon: const Icon(Icons.more_vert, color: Colors.black),
             onPressed: () {},
           ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -53,59 +57,54 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
               children: [
                 Text(
                   'Details',
-                  style: TextStyle(
-                    color: Color(0xFFFFD700),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: kyellow,
+                      ),
                 ),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    GoRouter.of(context).pushNamed(Routes.bizMeetOnGoing);
+                  },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xFFFFD700),
+                    backgroundColor: const Color(0xFFFFD700),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 12),
                   ),
                   child: Text(
                     'Start Meeting',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                    ),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(color: kwhite, fontSize: 14),
                   ),
                 ),
               ],
             ),
-            
-            SizedBox(height: 24),
-            
+            const SizedBox(height: 25),
             // Meeting Title
             Text(
               'Business Strategy Presentation',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontSize: 16,
+                    // fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
             ),
-            
-            SizedBox(height: 8),
-            
+
+            const SizedBox(height: 8),
+
             // Meeting Description
             Text(
               'Lorem ipsum dolor sit amet consectetur. Et molestie pharetra quam cras mauris cursus.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey[600],
-                height: 1.4,
-              ),
+              style: Theme.of(context).textTheme.titleSmall,
             ),
-            
-            SizedBox(height: 24),
-            
+
+            const SizedBox(height: 24),
+
             // Meeting Details Grid
             Row(
               children: [
@@ -114,23 +113,23 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
                     icon: Icons.calendar_today,
                     label: 'Date',
                     value: 'June 06, Tue',
-                    color: Color(0xFFFFD700),
+                    color: const Color(0xFFFFD700),
                   ),
                 ),
-                SizedBox(width: 16),
+                const SizedBox(width: 16),
                 Expanded(
                   child: _buildDetailItem(
                     icon: Icons.access_time,
                     label: 'Time',
                     value: '10:00 - 11:00 AM',
-                    color: Color(0xFFFFD700),
+                    color: const Color(0xFFFFD700),
                   ),
                 ),
               ],
             ),
-            
-            SizedBox(height: 16),
-            
+
+            const SizedBox(height: 16),
+
             Row(
               children: [
                 Expanded(
@@ -138,65 +137,63 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
                     icon: Icons.person,
                     label: 'Mode',
                     value: 'Offline',
-                    color: Color(0xFFFFD700),
+                    color: const Color(0xFFFFD700),
                   ),
                 ),
-                SizedBox(width: 16),
+                const SizedBox(width: 16),
                 Expanded(
                   child: _buildDetailItem(
                     icon: Icons.schedule,
                     label: 'Buffer Time',
                     value: '15 minutes',
-                    color: Color(0xFFFFD700),
+                    color: const Color(0xFFFFD700),
                   ),
                 ),
               ],
             ),
-            
-            SizedBox(height: 16),
-            
+
+            const SizedBox(height: 16),
+
             _buildDetailItem(
               icon: Icons.location_on,
               label: 'Venue',
               value: 'Conference Room A, XYZ Street,',
-              color: Color(0xFFFFD700),
+              color: const Color(0xFFFFD700),
               fullWidth: true,
             ),
-            
-            SizedBox(height: 32),
-            
+
+            const SizedBox(height: 32),
+
             // Agenda Section
             Text(
               'Agenda',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFFFFD700),
-              ),
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(color: kyellow),
             ),
-            
-            SizedBox(height: 16),
-            
+
+            const SizedBox(height: 16),
+
             // Agenda Items
             _buildAgendaItem('01', 'Welcome & Introductions'),
             _buildAgendaItem('02', 'Concept Overview'),
             _buildAgendaItem('03', 'Market Analysis'),
             _buildAgendaItem('04', 'Strategic Goals'),
-            
-            SizedBox(height: 32),
-            
+
+            const SizedBox(height: 32),
+
             // Participants Section
             Text(
               'Participants (08)',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFFFFD700),
-              ),
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(color: kyellow),
             ),
-            
-            SizedBox(height: 16),
-            
+
+            const SizedBox(height: 16),
+
             // Participants Tabs
             Container(
               decoration: BoxDecoration(
@@ -212,9 +209,9 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
                 ],
               ),
             ),
-            
-            SizedBox(height: 16),
-            
+
+            const SizedBox(height: 16),
+
             // Participants List
             if (_selectedTab == 0) ...[
               _buildParticipantItem('Alexandra Jose', '(Me)', true),
@@ -226,7 +223,7 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
       ),
     );
   }
-  
+
   Widget _buildDetailItem({
     required IconData icon,
     required String label,
@@ -242,59 +239,43 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
           Row(
             children: [
               Icon(icon, size: 16, color: color),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Text(
                 label,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: color,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: Theme.of(context)
+                    .textTheme
+                    .titleSmall
+                    ?.copyWith(color: color),
               ),
             ],
           ),
-          SizedBox(height: 4),
+          const SizedBox(height: 4),
           Padding(
-            padding: EdgeInsets.only(left: 24),
-            child: Text(
-              value,
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.black,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            padding: const EdgeInsets.only(left: 24),
+            child: Text(value, style: Theme.of(context).textTheme.titleSmall),
           ),
         ],
       ),
     );
   }
-  
+
   Widget _buildAgendaItem(String number, String title) {
     return Container(
-      margin: EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
           Container(
             width: 24,
             child: Text(
               number,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
+              style: Theme.of(context).textTheme.titleSmall,
             ),
           ),
-          SizedBox(width: 16),
+          const SizedBox(width: 16),
           Expanded(
             child: Text(
               title,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.black,
-                fontWeight: FontWeight.w500,
-              ),
+              style: Theme.of(context).textTheme.titleSmall,
             ),
           ),
           Icon(
@@ -306,7 +287,7 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
       ),
     );
   }
-  
+
   Widget _buildTabItem(String title, int index) {
     bool isSelected = _selectedTab == index;
     return GestureDetector(
@@ -316,11 +297,11 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
         });
       },
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
-              color: isSelected ? Color(0xFFFFD700) : Colors.transparent,
+              color: isSelected ? const Color(0xFFFFD700) : Colors.transparent,
               width: 2,
             ),
           ),
@@ -329,41 +310,37 @@ class _MeetingDetailsPageState extends State<MeetingDetailsPage>
           title,
           style: TextStyle(
             fontSize: 14,
-            color: isSelected ? Color(0xFFFFD700) : Colors.grey[600],
+            color: isSelected ? const Color(0xFFFFD700) : Colors.grey[600],
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
           ),
         ),
       ),
     );
   }
-  
+
   Widget _buildParticipantItem(String name, String subtitle, bool isMe) {
     return Container(
-      margin: EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
           CircleAvatar(
-            radius: 20,
-            backgroundColor: Color(0xFFFFD700),
+            radius: 15,
+            backgroundColor: const Color(0xFFFFD700),
             child: Text(
               name[0],
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
-                fontSize: 16,
+                fontSize: 14,
               ),
             ),
           ),
-          SizedBox(width: 12),
+          const SizedBox(width: 12),
           Expanded(
             child: RichText(
               text: TextSpan(
                 text: name,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: Theme.of(context).textTheme.titleSmall,
                 children: [
                   if (subtitle.isNotEmpty)
                     TextSpan(
